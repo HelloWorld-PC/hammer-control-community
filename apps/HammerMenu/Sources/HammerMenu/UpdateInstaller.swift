@@ -10,6 +10,10 @@ enum UpdateInstaller {
             )
         }
 
+        guard pkgURL.scheme?.lowercased() == "https" else {
+            throw UpdateInstallError(message: "The installer URL must use https.")
+        }
+
         if let minimum = release.minMacOS, !supports(minimum) {
             throw UpdateInstallError(
                 message: "Hammer Control \(release.version) requires macOS \(minimum) or newer."

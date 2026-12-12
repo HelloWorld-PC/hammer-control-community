@@ -197,6 +197,21 @@ impl State {
             let _ = std::fs::remove_file(&temp);
             return Err(format!("{}: {error}", temp.display()).into());
         }
+
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+
+            if let Some(parent) = temp.parent() {
+                let _ = std::fs::set_permissions(parent, std::fs::Permissions::from_mode(0o700));
+            }
+            if let Err(error) =
+                std::fs::set_permissions(&temp, std::fs::Permissions::from_mode(0o600))
+            {
+                let _ = std::fs::remove_file(&temp);
+                return Err(format!("{}: {error}", temp.display()).into());
+            }
+        }
         if let Err(error) = std::fs::rename(&temp, path) {
             let _ = std::fs::remove_file(&temp);
             return Err(format!("{}: {error}", path.display()).into());

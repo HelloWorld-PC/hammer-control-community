@@ -88,7 +88,7 @@ always runs.
 
 When an update is available, the app downloads the pkg, verifies its SHA-256
 and notarized signature, then opens Installer for the administrator prompt. It
-never installs silently. See [Versioning and releases](../../docs/src/content/docs/reference/versioning.md).
+never installs silently. See [Versioning and releases](https://helloworld-pc.github.io/patch-engine/reference/versioning/).
 
 ## Privacy
 

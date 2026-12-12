@@ -240,6 +240,12 @@ jobs:
           set -euo pipefail
           curl -fsSL -o "$RUNNER_TEMP/swiftDialog.dmg" \
             "https://github.com/swiftDialog/swiftDialog/releases/download/v2.5.6/swiftDialog.dmg"
+          expected=53f143b04de7333831a14f457161826e9f72571524329dadf5457ac2aa496bdd
+          actual=$(shasum -a 256 "$RUNNER_TEMP/swiftDialog.dmg" | awk '{print $1}')
+          if [ "$actual" != "$expected" ]; then
+            echo "swiftDialog checksum mismatch" >&2
+            exit 1
+          fi
           mkdir -p "$RUNNER_TEMP/swiftDialog"
           hdiutil attach "$RUNNER_TEMP/swiftDialog.dmg" -nobrowse -mountpoint "$RUNNER_TEMP/swiftDialog"
           app=$(find "$RUNNER_TEMP/swiftDialog" -maxdepth 2 -name 'Dialog.app' -type d | head -1)

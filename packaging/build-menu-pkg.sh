@@ -37,8 +37,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleExecutable</key><string>HammerMenu</string>
     <key>CFBundleIdentifier</key><string>com.helloworldpc.hammer-menu</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleName</key><string>HammerMenu</string>
-    <key>CFBundleDisplayName</key><string>Hammer</string>
+    <key>CFBundleName</key><string>Hammer Control</string>
+    <key>CFBundleDisplayName</key><string>Hammer Control</string>
+    <key>NSHumanReadableCopyright</key><string>© 2026 HelloWorld PC</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>$VERSION</string>

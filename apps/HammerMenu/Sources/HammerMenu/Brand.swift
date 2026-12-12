@@ -1,0 +1,99 @@
+import SwiftUI
+
+enum Brand {
+    static let name = "Hammer Control"
+    static let shortName = "Hammer"
+    static let tagline = "Mac app patching and fleet evidence"
+    static let company = "HelloWorld PC"
+    static let copyright = "© 2026 HelloWorld PC"
+
+    static let forge = Color(red: 0.918, green: 0.345, blue: 0.047)
+
+    static let website = URL(string: "https://hammercontrol.com")!
+    static let docs = URL(string: "https://docs.hammercontrol.com")!
+    static let privacy = URL(string: "https://hammercontrol.com/privacy")!
+    static let support = URL(string: "https://hammercontrol.com/contact")!
+    static let source = URL(string: "https://github.com/HelloWorld-PC/patch-engine")!
+
+    static var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
+    }
+
+    static var build: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? version
+    }
+}
+
+/// The Hammer Control mark from the product site, drawn as a vector so the
+/// menu bar app uses the same logo at every size.
+struct HammerMark: Shape {
+    func path(in rect: CGRect) -> Path {
+        let scale = min(rect.width, rect.height) / 32
+        let originX = rect.midX - 16 * scale
+        let originY = rect.midY - 16 * scale
+
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: originX + x * scale, y: originY + y * scale)
+        }
+
+        var path = Path()
+        path.move(to: point(4.4, 7.2))
+        path.addLine(to: point(27.6, 7.2))
+        path.addLine(to: point(23.6, 14.2))
+        path.addLine(to: point(18.5, 14.2))
+        path.addLine(to: point(18.5, 18.4))
+        path.addLine(to: point(22.8, 18.4))
+        path.addLine(to: point(22.8, 21.7))
+        path.addLine(to: point(9.2, 21.7))
+        path.addLine(to: point(9.2, 18.4))
+        path.addLine(to: point(13.5, 18.4))
+        path.addLine(to: point(13.5, 14.2))
+        path.addLine(to: point(8.5, 14.2))
+        path.closeSubpath()
+
+        path.addRect(
+            CGRect(
+                x: originX + 7.6 * scale,
+                y: originY + 23.8 * scale,
+                width: 16.8 * scale,
+                height: 3.4 * scale
+            )
+        )
+
+        return path
+    }
+}
+
+struct BrandMark: View {
+    var size: CGFloat = 26
+    var color: Color = Brand.forge
+
+    var body: some View {
+        HammerMark()
+            .fill(color)
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+struct BrandLockup: View {
+    var subtitle: String?
+    var size: CGFloat = 26
+
+    var body: some View {
+        HStack(spacing: 10) {
+            BrandMark(size: size)
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(Brand.name)
+                    .font(.system(size: 14, weight: .semibold))
+
+                if let subtitle {
+                    Text(subtitle)
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+}

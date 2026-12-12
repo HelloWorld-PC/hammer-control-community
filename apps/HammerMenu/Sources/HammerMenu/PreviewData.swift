@@ -33,6 +33,8 @@ enum PreviewData {
           "pending_count": 3,
           "deferrals_left": 1,
           "last_error": null,
+          "last_report": 1765500000,
+          "last_report_error": null,
           "catalog": {
             "source": "https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json",
             "digest": "sha256:0f75bfbb888ddb83a104e138bfcb72a8800e4991126aac482adc552f3fb21e4c",

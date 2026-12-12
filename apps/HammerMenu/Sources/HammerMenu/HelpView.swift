@@ -120,7 +120,7 @@ struct HelpView: View {
             )
             disclosure(
                 "What data leaves this Mac",
-                "Status and updates stay local. The Dashboard button opens the configured control plane in your browser. Automatic update checks contact GitHub at most once a day and can be turned off in Settings; manual checks always run when you ask."
+                "The app reads local engine state. If your organization configures fleet reporting, the engine sends a status snapshot to the control plane. The Dashboard button opens the web app in your browser. Automatic update checks contact GitHub at most once a day and can be turned off in Settings; manual checks always run when you ask."
             )
         }
     }

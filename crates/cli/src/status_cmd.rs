@@ -236,6 +236,8 @@ pub fn build_report(
         pending_updates: pending,
         deferrals_left,
         last_error: state.last_error.clone(),
+        last_report: state.last_report,
+        last_report_error: state.last_report_error.clone(),
         catalog,
         effective_interval_hours: schedule.effective_interval_hours,
         last_check: schedule.last_check,

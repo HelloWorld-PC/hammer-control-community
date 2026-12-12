@@ -8,6 +8,7 @@ mod logging;
 mod os;
 #[cfg(target_os = "macos")]
 mod profile;
+mod report_cmd;
 mod run_cmd;
 #[cfg(target_os = "macos")]
 mod schedule;
@@ -117,6 +118,8 @@ enum Command {
         #[arg(long = "for", value_enum)]
         when: DeferWhen,
     },
+    /// Report the local status to the configured Hammer Control organization
+    Report,
     /// Catalog maintenance: keys, build, verify
     Catalog {
         #[command(subcommand)]
@@ -173,6 +176,7 @@ async fn run(cli: Cli) -> Result<()> {
                 Err("defer is macOS-only".into())
             }
         }
+        Command::Report => report_cmd::run(cli.dry_run).await,
         Command::Plan { app, json } => {
             run_cmd::plan(
                 cli.catalog.as_deref(),

@@ -20,6 +20,8 @@ final class StatusReportTests: XCTestCase {
           "pending_count": 1,
           "deferrals_left": 2,
           "last_error": "one app failed",
+          "last_report": 1765500000,
+          "last_report_error": null,
           "catalog": {
             "source": "https://catalog.example.com/catalog.json",
             "digest": "sha256:abcdef",
@@ -72,6 +74,8 @@ final class StatusReportTests: XCTestCase {
         XCTAssertEqual(report.pendingCount, 1)
         XCTAssertEqual(report.pendingUpdates.first?.app, "Slack")
         XCTAssertEqual(report.pendingUpdates.first?.deferralsLeft, 2)
+        XCTAssertEqual(report.lastReport, 1765500000)
+        XCTAssertNil(report.lastReportError)
         XCTAssertEqual(report.catalog?.schemaVersion, 2)
         XCTAssertEqual(report.effectiveIntervalHours, 4)
         XCTAssertEqual(report.managedApps.first?.manager, "Jamf")

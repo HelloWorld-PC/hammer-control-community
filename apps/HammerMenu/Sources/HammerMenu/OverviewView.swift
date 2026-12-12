@@ -24,7 +24,7 @@ struct OverviewView: View {
                         lastRun(run)
                     }
 
-                    controlPlane
+                    controlPlane(status)
 
                     if let lastError = status.lastError, !lastError.isEmpty {
                         engineIssue(lastError)
@@ -317,7 +317,7 @@ struct OverviewView: View {
         }
     }
 
-    private var controlPlane: some View {
+    private func controlPlane(_ status: StatusReport) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             SectionHeader(title: "Fleet")
 
@@ -327,6 +327,31 @@ struct OverviewView: View {
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+
+                    if let lastReport = status.lastReport {
+                        HStack {
+                            Text("Last report")
+                                .font(.system(size: 10))
+                                .foregroundStyle(.secondary)
+
+                            Spacer()
+
+                            Text(Format.relative(lastReport))
+                                .font(.system(size: 10))
+                                .foregroundStyle(.primary)
+                        }
+                    } else {
+                        Text("Fleet reporting is not configured by your organization.")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.tertiary)
+                    }
+
+                    if let error = status.lastReportError, !error.isEmpty {
+                        Text("Last report failed: \(error)")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.orange)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
 
                     HStack(spacing: 8) {
                         Button("Open dashboard") {

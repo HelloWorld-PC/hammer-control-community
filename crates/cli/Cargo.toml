@@ -23,6 +23,7 @@ serde_json.workspace = true
 [target.'cfg(target_os = "macos")'.dependencies]
 patch-engine-macos.workspace = true
 plist.workspace = true
+reqwest.workspace = true
 tracing-appender.workspace = true
 
 [dev-dependencies]

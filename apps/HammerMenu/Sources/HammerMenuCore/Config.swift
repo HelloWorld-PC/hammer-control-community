@@ -104,7 +104,15 @@ public enum Config {
             at: supportDirectory,
             withIntermediateDirectories: true
         )
+        try FileManager.default.setAttributes(
+            [.posixPermissions: 0o700],
+            ofItemAtPath: supportDirectory.path
+        )
         try text.write(to: reportConfigURL, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes(
+            [.posixPermissions: 0o600],
+            ofItemAtPath: reportConfigURL.path
+        )
     }
 
     public static func parse(_ text: String) -> [String: String] {

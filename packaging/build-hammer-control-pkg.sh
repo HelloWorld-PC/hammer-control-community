@@ -127,6 +127,8 @@ cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.helper.plist" \
     "$STAGE/Library/LaunchDaemons/"
 cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.agent-unified.plist" \
     "$STAGE/Library/LaunchAgents/com.helloworldpc.patch-engine.agent.plist"
+cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.report.plist" \
+    "$STAGE/Library/LaunchAgents/com.helloworldpc.patch-engine.report.plist"
 ditto "$DIALOG_APP" "$STAGE/Library/Application Support/Hammer Control/Dialog.app"
 cp "$ROOT_DIR/packaging/THIRD_PARTY_NOTICES.md" \
     "$STAGE/Library/Application Support/Hammer Control/THIRD_PARTY_NOTICES.md"

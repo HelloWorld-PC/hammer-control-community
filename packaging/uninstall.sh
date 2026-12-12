@@ -99,6 +99,7 @@ fi
 try_run launchctl bootout system/com.helloworldpc.patch-engine.helper
 remove_path /Library/LaunchDaemons/com.helloworldpc.patch-engine.helper.plist
 remove_path /Library/LaunchAgents/com.helloworldpc.patch-engine.agent.plist
+remove_path /Library/LaunchAgents/com.helloworldpc.patch-engine.report.plist
 remove_path /usr/local/libexec/patch-engine-helper
 remove_path /usr/local/bin/patch-engine
 remove_dir "/Applications/Hammer Control.app"

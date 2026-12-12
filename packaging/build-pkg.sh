@@ -27,6 +27,7 @@ cp target/release/patch-engine "$ROOT/usr/local/bin/"
 cp target/release/patch-engine-helper "$ROOT/usr/local/libexec/"
 cp packaging/com.helloworldpc.patch-engine.helper.plist "$ROOT/Library/LaunchDaemons/"
 cp packaging/com.helloworldpc.patch-engine.agent.plist "$ROOT/Library/LaunchAgents/"
+cp packaging/com.helloworldpc.patch-engine.report.plist "$ROOT/Library/LaunchAgents/"
 
 OUT="patch-engine-$VERSION.pkg"
 pkgbuild \

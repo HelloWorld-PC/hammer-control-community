@@ -111,6 +111,10 @@ pub struct StatusReport {
     pub deferrals_left: u32,
     pub last_error: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_report: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_report_error: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub catalog: Option<CatalogStatus>,
     #[serde(default)]
     pub effective_interval_hours: u32,
@@ -159,6 +163,8 @@ mod tests {
             pending_count: 1,
             deferrals_left: 2,
             last_error: None,
+            last_report: None,
+            last_report_error: None,
             catalog: None,
             effective_interval_hours: 4,
             last_check: None,

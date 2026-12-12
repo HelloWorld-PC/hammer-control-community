@@ -145,6 +145,12 @@ pub struct State {
     /// Last run-level error, such as a quiet-hours skip or a dialog failure.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_error: Option<String>,
+    /// Unix time of the last successful control plane report.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_report: Option<i64>,
+    /// Last control plane report error.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_report_error: Option<String>,
     /// The last successfully loaded catalog.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub catalog: Option<CatalogState>,

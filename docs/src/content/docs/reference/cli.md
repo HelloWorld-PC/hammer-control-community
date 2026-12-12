@@ -299,6 +299,23 @@ deferred 1 update(s)
 `--for` accepts `1h`, `4h` or `tomorrow`. Without `--app`, every pending update
 is deferred. The menu bar app uses this command for its Defer action.
 
+## `report`
+
+Publishes the local status snapshot to the organization configured by the
+managed profile.
+
+```console
+$ patch-engine report
+reported 0190d3d2-4a0e-4f2a-9f4e-6a1f5a8b9c10 to https://api.hammercontrol.com/v1/ingest/patch
+
+$ patch-engine report --dry-run
+{ "report_id": "...", "module": "patch", ... }
+```
+
+The command reads `control_plane_url` and `ingest_token` from the managed
+profile. `HAMMER_URL` and `HAMMER_INGEST_TOKEN` are development fallbacks only.
+The report is idempotent for one `report_id`; retries reuse it.
+
 ## `catalog keygen`
 
 ```console

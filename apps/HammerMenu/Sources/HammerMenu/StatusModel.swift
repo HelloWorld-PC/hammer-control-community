@@ -36,12 +36,22 @@ final class StatusModel: ObservableObject {
     private var previousPendingCount = 0
 
     init(autoRefresh: Bool = true, isPreview: Bool = false) {
-        self.isPreview = isPreview
+        let demo = isPreview || ProcessInfo.processInfo.arguments.contains("--demo")
+
+        self.isPreview = demo
         notificationsEnabled = UserDefaults.standard.bool(forKey: notificationsKey)
         autoCheckUpdates = UserDefaults.standard.object(forKey: autoCheckKey) as? Bool ?? true
         refreshLaunchAtLogin()
 
-        if autoRefresh && !isPreview {
+        if demo {
+            status = PreviewData.status
+            doctorReport = PreviewData.doctor
+            engineAvailable = true
+            lastChecked = Date()
+            return
+        }
+
+        if autoRefresh {
             refresh()
             Task {
                 await autoCheckIfDue()

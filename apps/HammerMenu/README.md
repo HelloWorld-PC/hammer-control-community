@@ -14,6 +14,12 @@ Rust engine, the root helper, the LaunchDaemons and the bundled swiftDialog copy
 in one pass. The app opens in the menu bar; no engine path or second package is
 needed.
 
+To preview the full interface with sample data, launch with `--demo`:
+
+```sh
+open "/Applications/Hammer Control.app" --args --demo
+```
+
 For development you need macOS 13 or newer and Swift 5.9+.
 
 ## What it does

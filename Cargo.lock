@@ -874,6 +874,7 @@ dependencies = [
  "patch-engine-macos",
  "patch-engine-protocol",
  "plist",
+ "reqwest",
  "serde",
  "serde_json",
  "tokio",

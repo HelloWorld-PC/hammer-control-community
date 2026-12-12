@@ -32,7 +32,7 @@ pub trait FleetReporter {
 - `ReportContext` — report ID, collected-at time and `AssetIdentity`
 - `StatusReport` — pending updates, deferrals, managed apps, app history and recent runs
 
-`NoopFleetReporter` discards the report for builds that do not need a fleet.
+`NoopFleetReporter` discards the report for builds that do not need a fleet. `patch-engine report` uses the directory's fleet reporter and the managed profile.
 
 ### Asset identity
 
@@ -98,4 +98,17 @@ The control plane deduplicates on `(organization, module, report_id)`.
 
 ## Privacy
 
-The context deliberately contains no user name, home directory, file path, installed-app inventory or file contents. `machine_id` is a hash. The status payload is the same data already exposed by `status --json`.
+`patch-engine report` builds the envelope and posts it to
+`<control_plane_url>/v1/ingest/patch` with the profile's `ingest_token`.
+`patch-engine report --dry-run` prints the envelope without sending it. The
+report agent runs at login and every four hours when the profile configures a
+control plane.
+
+The context deliberately contains no user name, home directory, file path,
+installed-app inventory or file contents. `machine_id` is a hash. The optional
+`serial` is sent for asset matching and is never used as the machine ID. The
+status payload is the same data already exposed by `status --json`.
+
+If no `control_plane_url` or `ingest_token` is present, the report command does
+nothing and exits successfully. The agent can run on every Mac without
+reporting errors.

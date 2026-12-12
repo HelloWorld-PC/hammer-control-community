@@ -108,7 +108,7 @@ enum UpdateChecker {
         struct Payload: Decodable {
             let tagName: String
             let htmlUrl: String
-            let body: String
+            let body: String?
             let publishedAt: String?
 
             enum CodingKeys: String, CodingKey {
@@ -133,7 +133,7 @@ enum UpdateChecker {
             sha256: nil,
             minMacOS: nil,
             channel: "stable",
-            notes: payload.body,
+            notes: payload.body ?? "Release notes are available on the release page.",
             publishedAt: payload.publishedAt
         )
     }

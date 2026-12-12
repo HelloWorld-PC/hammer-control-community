@@ -92,6 +92,8 @@ public struct StatusReport: Codable, Sendable {
     public let pendingCount: Int
     public let deferralsLeft: Int
     public let lastError: String?
+    public let lastReport: Int?
+    public let lastReportError: String?
     public let catalog: CatalogStatus?
     public let effectiveIntervalHours: Int
     public let lastCheck: Int?
@@ -109,6 +111,8 @@ public struct StatusReport: Codable, Sendable {
         case pendingCount = "pending_count"
         case deferralsLeft = "deferrals_left"
         case lastError = "last_error"
+        case lastReport = "last_report"
+        case lastReportError = "last_report_error"
         case catalog
         case effectiveIntervalHours = "effective_interval_hours"
         case lastCheck = "last_check"
@@ -127,6 +131,8 @@ public struct StatusReport: Codable, Sendable {
         pendingCount = try container.decodeIfPresent(Int.self, forKey: .pendingCount) ?? pendingUpdates.count
         deferralsLeft = try container.decodeIfPresent(Int.self, forKey: .deferralsLeft) ?? 0
         lastError = try container.decodeIfPresent(String.self, forKey: .lastError)
+        lastReport = try container.decodeIfPresent(Int.self, forKey: .lastReport)
+        lastReportError = try container.decodeIfPresent(String.self, forKey: .lastReportError)
         catalog = try container.decodeIfPresent(CatalogStatus.self, forKey: .catalog)
         effectiveIntervalHours = try container.decodeIfPresent(Int.self, forKey: .effectiveIntervalHours) ?? 0
         lastCheck = try container.decodeIfPresent(Int.self, forKey: .lastCheck)

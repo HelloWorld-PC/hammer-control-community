@@ -33,6 +33,17 @@ swift build
 swift run
 ```
 
+To see the full interface with sample pending updates, deferrals and doctor
+output, launch demo mode:
+
+```sh
+swift run HammerMenu --demo
+# or from the built app
+open "build/Hammer Control.app" --args --demo
+```
+
+Demo mode never runs the engine. It is for screenshots and layout feedback.
+
 The app has no Dock icon. Look for the Hammer Control icon in the menu bar and
 click it. To stop it:
 

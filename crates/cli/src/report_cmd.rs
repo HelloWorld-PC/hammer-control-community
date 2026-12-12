@@ -1,0 +1,183 @@
+//! `report`: publish the local status snapshot to a Hammer Control org.
+//!
+//! The control plane URL and ingest token come from the root-owned managed
+//! profile. Environment variables are a development fallback only.
+
+use std::time::Duration;
+
+use patch_engine_core::{clock, FleetReport, ReportContext, Result, State};
+use patch_engine_protocol::StatusReport;
+
+#[cfg(target_os = "macos")]
+use crate::profile::Profile;
+#[cfg(target_os = "macos")]
+use crate::schedule::Schedule;
+#[cfg(target_os = "macos")]
+use crate::status_cmd;
+
+pub async fn run(dry_run: bool) -> Result<()> {
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = dry_run;
+        Err("report is macOS-only".into())
+    }
+
+    #[cfg(target_os = "macos")]
+    {
+        run_macos(dry_run).await
+    }
+}
+
+#[cfg(target_os = "macos")]
+async fn run_macos(dry_run: bool) -> Result<()> {
+    let profile = Profile::load()?;
+    let state_path = patch_engine_macos::state_path()?;
+    let mut state = State::load(&state_path)?;
+    let now = clock::now();
+    let schedule = Schedule::current(&profile, &state, now.timestamp().as_second());
+    let status = status_cmd::build_report(
+        &state,
+        &profile.policy,
+        env!("CARGO_PKG_VERSION"),
+        schedule.status(),
+    );
+
+    let Some(base) = profile
+        .control_plane_url
+        .clone()
+        .or_else(|| std::env::var("HAMMER_URL").ok())
+    else {
+        println!("fleet reporting is not configured");
+        return Ok(());
+    };
+    let Some(token) = profile
+        .ingest_token
+        .clone()
+        .or_else(|| std::env::var("HAMMER_INGEST_TOKEN").ok())
+        .filter(|token| !token.trim().is_empty())
+    else {
+        println!("fleet reporting is not configured");
+        return Ok(());
+    };
+
+    let base = normalize_base(base)?;
+
+    let identity = patch_engine_macos::machine_identity()?;
+    let context = ReportContext::new(identity);
+    let report_id = context.report_id.clone();
+    let report = FleetReport::new(context, status);
+    let envelope = envelope(&report);
+
+    if dry_run {
+        println!("{}", serde_json::to_string_pretty(&envelope)?);
+        return Ok(());
+    }
+
+    let endpoint = format!("{base}/v1/ingest/patch");
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(15))
+        .user_agent(format!("patch-engine/{}", env!("CARGO_PKG_VERSION")))
+        .build()
+        .map_err(|e| format!("HTTP client: {e}"))?;
+    let response = match client
+        .post(&endpoint)
+        .bearer_auth(token.trim())
+        .json(&envelope)
+        .send()
+        .await
+    {
+        Ok(response) => response,
+        Err(error) => {
+            let message = format!("control plane request: {error}");
+            state.last_report_error = Some(message.clone());
+            state.save(&state_path)?;
+            return Err(message.into());
+        }
+    };
+
+    if !response.status().is_success() {
+        let status = response.status();
+        let body = response.text().await.unwrap_or_default();
+        let message = format!("control plane returned {status}: {body}");
+        state.last_report_error = Some(message.clone());
+        state.save(&state_path)?;
+        return Err(message.into());
+    }
+
+    state.last_report = Some(now.timestamp().as_second());
+    state.last_report_error = None;
+    state.save(&state_path)?;
+
+    println!("reported {report_id} to {endpoint}");
+
+    Ok(())
+}
+
+#[cfg(target_os = "macos")]
+fn envelope(report: &FleetReport) -> serde_json::Value {
+    let status: &StatusReport = &report.status;
+
+    serde_json::json!({
+        "report_id": report.context.report_id,
+        "module": "patch",
+        "asset": report.context.asset,
+        "collected_at": report.context.collected_at,
+        "schema": "patch-status/v1",
+        "payload": status,
+    })
+}
+
+#[cfg(target_os = "macos")]
+fn normalize_base(raw: String) -> Result<String> {
+    let trimmed = raw.trim().trim_end_matches('/').to_string();
+    let url = reqwest::Url::parse(&trimmed).map_err(|e| format!("control plane URL: {e}"))?;
+
+    match url.scheme() {
+        "https" => {}
+        "http" if matches!(url.host_str(), Some("localhost" | "127.0.0.1")) => {}
+        _ => return Err("control plane URL must use https, or http on localhost".into()),
+    }
+
+    Ok(trimmed)
+}
+
+#[cfg(all(test, target_os = "macos"))]
+mod tests {
+    use super::*;
+    use patch_engine_core::{AssetIdentity, ReportContext};
+
+    fn report() -> FleetReport {
+        let context = ReportContext::at(
+            AssetIdentity {
+                machine_id: "sha256:test".into(),
+                hostname: "mac-01".into(),
+                os: "macOS 15.2".into(),
+                serial: Some("C02TEST".into()),
+                model: Some("MacBook Pro".into()),
+            },
+            "2026-12-12T00:00:00Z",
+        );
+
+        FleetReport::new(context, StatusReport::default())
+    }
+
+    #[test]
+    fn envelope_has_the_ingest_shape() {
+        let envelope = envelope(&report());
+
+        assert_eq!(envelope["module"], "patch");
+        assert_eq!(envelope["schema"], "patch-status/v1");
+        assert_eq!(envelope["asset"]["machine_id"], "sha256:test");
+        assert_eq!(envelope["asset"]["serial"], "C02TEST");
+        assert!(envelope["report_id"].as_str().is_some());
+    }
+
+    #[test]
+    fn control_plane_urls_require_https_or_localhost() {
+        assert!(normalize_base("https://api.hammercontrol.com".into()).is_ok());
+        assert!(normalize_base("http://localhost:8000".into()).is_ok());
+        assert!(normalize_base("http://127.0.0.1:8000".into()).is_ok());
+        assert!(normalize_base("http://api.hammercontrol.com".into()).is_err());
+        assert!(normalize_base("ftp://api.hammercontrol.com".into()).is_err());
+    }
+}

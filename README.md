@@ -22,6 +22,13 @@ so Windows and Linux can follow the Mac version through their own adapters.
 > signed/notarized pkg pipeline is in place and the two-Mac pilot remains. Safari
 > is intentionally excluded; it updates with macOS.
 
+## Hammer Control for macOS
+
+End users install one `HammerControl.pkg`. It contains the native SwiftUI menu
+bar app, the Rust engine, the root helper, the launchd jobs and a private
+swiftDialog copy. The app is the front end; the engine stays open source. See
+[the menu bar app](apps/HammerMenu/README.md).
+
 ## Quick start
 
 From crates.io (needs Rust 1.88 or newer):

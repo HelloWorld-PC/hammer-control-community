@@ -1,3 +1,4 @@
+import HammerMenuCore
 import SwiftUI
 
 struct ActivityView: View {
@@ -5,57 +6,135 @@ struct ActivityView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 8) {
-                if let status = model.status, !status.recentRuns.isEmpty {
-                    ForEach(Array(status.recentRuns.enumerated()), id: \.offset) { _, run in
-                        row(run)
+            VStack(alignment: .leading, spacing: 14) {
+                if let status = model.status, !status.recentRuns.isEmpty || !status.appHistory.isEmpty {
+                    if !status.recentRuns.isEmpty {
+                        VStack(alignment: .leading, spacing: 7) {
+                            SectionHeader(title: "Recent runs")
+
+                            ForEach(status.recentRuns.reversed()) { run in
+                                runRow(run)
+                            }
+                        }
+                    }
+
+                    if !status.appHistory.isEmpty {
+                        appHistory(status.appHistory)
                     }
                 } else {
-                    MenuEmptyState(
+                    EmptyStateView(
                         icon: "clock",
-                        title: "No runs yet",
-                        message: "Run an update to start the history."
+                        title: "No activity yet",
+                        message: "Run an update to start the local history."
                     )
                 }
             }
-            .padding(14)
+            .padding(.horizontal, Layout.horizontal)
+            .padding(.vertical, 12)
         }
-        .frame(maxHeight: 400)
+        .frame(minHeight: 260, maxHeight: 480)
     }
 
-    private func row(_ run: RunSummary) -> some View {
-        HStack(alignment: .top, spacing: 7) {
-            Circle()
-                .fill(Format.outcomeColor(run.outcome))
-                .frame(width: 6, height: 6)
-                .padding(.top, 4)
+    private func runRow(_ run: RunSummary) -> some View {
+        HStack(alignment: .top, spacing: 9) {
+            Image(systemName: StatusStyle.icon(for: run.outcome))
+                .font(.system(size: 13))
+                .foregroundStyle(StatusStyle.color(for: run.outcome))
+                .padding(.top, 1)
 
-            VStack(alignment: .leading, spacing: 1) {
-                HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .firstTextBaseline) {
                     Text(Format.outcomeLabel(run.outcome))
-                        .font(.system(size: 11, weight: .medium))
+                        .font(.system(size: 12, weight: .medium))
 
                     Spacer()
 
                     Text(Format.relative(run.at))
-                        .font(.system(size: 9))
+                        .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }
 
                 Text("\(run.installed) installed · \(run.failed) failed")
-                    .font(.system(size: 9))
+                    .font(.system(size: 10))
                     .foregroundStyle(.secondary)
+                    .monospacedDigit()
 
                 if let detail = run.detail, !detail.isEmpty {
                     Text(detail)
-                        .font(.system(size: 9))
+                        .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                         .lineLimit(2)
                 }
             }
         }
-        .padding(9)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.3), in: RoundedRectangle(cornerRadius: 8))
+        .padding(10)
+        .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 10))
     }
+
+    private func appHistory(_ history: [AppHistory]) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            SectionHeader(title: "App history")
+
+            ForEach(history) { app in
+                DisclosureGroup {
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(app.entries.suffix(4).reversed()) { entry in
+                            HStack(alignment: .top, spacing: 7) {
+                                Circle()
+                                    .fill(StatusStyle.color(for: entry.outcome))
+                                    .frame(width: 5, height: 5)
+                                    .padding(.top, 4)
+
+                                VStack(alignment: .leading, spacing: 1) {
+                                    HStack(alignment: .firstTextBaseline) {
+                                        Text(Format.outcomeLabel(entry.outcome))
+                                            .font(.system(size: 10, weight: .medium))
+
+                                        if let version = entry.version {
+                                            Text(version)
+                                                .font(.system(size: 9))
+                                                .foregroundStyle(.tertiary)
+                                                .monospacedDigit()
+                                        }
+
+                                        Spacer()
+
+                                        Text(Format.relative(entry.at))
+                                            .font(.system(size: 9))
+                                            .foregroundStyle(.tertiary)
+                                    }
+
+                                    if let detail = entry.detail, !detail.isEmpty {
+                                        Text(detail)
+                                            .font(.system(size: 9))
+                                            .foregroundStyle(.secondary)
+                                            .lineLimit(2)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .padding(.top, 5)
+                    .padding(.leading, 2)
+                } label: {
+                    HStack {
+                        Text(app.app)
+                            .font(.system(size: 11, weight: .medium))
+
+                        Spacer()
+
+                        Text(Format.count(app.entries.count, "run"))
+                            .font(.system(size: 9))
+                            .foregroundStyle(.tertiary)
+                    }
+                }
+                .padding(10)
+                .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 10))
+            }
+        }
+    }
+}
+
+#Preview("Activity") {
+    ActivityView(model: .preview())
 }

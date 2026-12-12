@@ -8,6 +8,7 @@ mod logging;
 mod os;
 #[cfg(target_os = "macos")]
 mod profile;
+mod report_cmd;
 mod run_cmd;
 #[cfg(target_os = "macos")]
 mod schedule;
@@ -15,8 +16,28 @@ mod snapshots;
 #[cfg(target_os = "macos")]
 mod status_cmd;
 
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, ValueEnum};
 use patch_engine_core::Result;
+
+#[derive(Debug, Clone, Copy, ValueEnum)]
+enum DeferWhen {
+    #[value(name = "1h")]
+    Hour,
+    #[value(name = "4h")]
+    FourHours,
+    #[value(name = "tomorrow")]
+    Tomorrow,
+}
+
+impl From<DeferWhen> for patch_engine_core::DeferChoice {
+    fn from(value: DeferWhen) -> Self {
+        match value {
+            DeferWhen::Hour => Self::Hour,
+            DeferWhen::FourHours => Self::FourHours,
+            DeferWhen::Tomorrow => Self::Tomorrow,
+        }
+    }
+}
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -88,6 +109,17 @@ enum Command {
         /// App id or name
         app: String,
     },
+    /// Defer pending updates without prompting
+    Defer {
+        /// Only defer this app id or name; repeatable
+        #[arg(long = "app", value_name = "ID")]
+        app: Vec<String>,
+        /// How long to defer
+        #[arg(long = "for", value_enum)]
+        when: DeferWhen,
+    },
+    /// Report the local status to the configured Hammer Control organization
+    Report,
     /// Catalog maintenance: keys, build, verify
     Catalog {
         #[command(subcommand)]
@@ -133,6 +165,18 @@ async fn run(cli: Cli) -> Result<()> {
             )
             .await
         }
+        Command::Defer { app, when } => {
+            #[cfg(target_os = "macos")]
+            {
+                run_cmd::defer(&app, when.into(), cli.dry_run)
+            }
+            #[cfg(not(target_os = "macos"))]
+            {
+                let _ = (app, when);
+                Err("defer is macOS-only".into())
+            }
+        }
+        Command::Report => report_cmd::run(cli.dry_run).await,
         Command::Plan { app, json } => {
             run_cmd::plan(
                 cli.catalog.as_deref(),

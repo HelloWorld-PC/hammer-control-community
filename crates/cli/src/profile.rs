@@ -30,6 +30,10 @@ pub struct Profile {
     pub catalog_public_key: Option<String>,
     /// Managed fleet check interval in hours. Only the managed profile sets it.
     pub check_interval_hours: u32,
+    /// Control plane base URL for status reporting.
+    pub control_plane_url: Option<String>,
+    /// Ingest token for the control plane. The profile is root-owned.
+    pub ingest_token: Option<String>,
 }
 
 impl Default for Profile {
@@ -42,6 +46,8 @@ impl Default for Profile {
             catalog_url: None,
             catalog_public_key: None,
             check_interval_hours: DEFAULT_CHECK_INTERVAL_HOURS,
+            control_plane_url: None,
+            ingest_token: None,
         }
     }
 }
@@ -107,6 +113,24 @@ impl Profile {
             ),
         };
         let check_interval_hours = check_interval(dict);
+        let control_plane_url = match dict.get("control_plane_url") {
+            None => None,
+            Some(value) => Some(
+                value
+                    .as_string()
+                    .ok_or("profile control_plane_url must be a string")?
+                    .to_string(),
+            ),
+        };
+        let ingest_token = match dict.get("ingest_token") {
+            None => None,
+            Some(value) => Some(
+                value
+                    .as_string()
+                    .ok_or("profile ingest_token must be a string")?
+                    .to_string(),
+            ),
+        };
 
         Ok(Self {
             policy,
@@ -116,6 +140,8 @@ impl Profile {
             catalog_url,
             catalog_public_key,
             check_interval_hours,
+            control_plane_url,
+            ingest_token,
         })
     }
 
@@ -391,6 +417,11 @@ mod tests {
                 "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".to_string(),
             ),
         );
+        dict.insert(
+            "control_plane_url".into(),
+            plist::Value::from("https://api.hammercontrol.com"),
+        );
+        dict.insert("ingest_token".into(), plist::Value::from("hc_test"));
         plist::Value::Dictionary(dict)
     }
 
@@ -403,6 +434,11 @@ mod tests {
         assert_eq!(profile.policy.quiet_start_hour, 20);
         assert_eq!(profile.policy.quiet_end_hour, 7);
         assert_eq!(profile.check_interval_hours, DEFAULT_CHECK_INTERVAL_HOURS);
+        assert_eq!(
+            profile.control_plane_url.as_deref(),
+            Some("https://api.hammercontrol.com")
+        );
+        assert_eq!(profile.ingest_token.as_deref(), Some("hc_test"));
         assert_eq!(
             profile.allowed_apps,
             Some(vec!["slack".into(), "chrome".into()])

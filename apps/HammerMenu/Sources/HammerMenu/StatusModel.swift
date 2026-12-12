@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import HammerMenuCore
 import ServiceManagement
 
 @MainActor
@@ -9,83 +10,432 @@ final class StatusModel: ObservableObject {
     @Published var actionMessage: String?
     @Published var loading = false
     @Published var running = false
+    @Published var deferring = false
     @Published var launchAtLogin = false
+    @Published var notificationsEnabled = false
+    @Published var lastChecked: Date?
+    @Published var runStartedAt: Date?
+    @Published var enginePath = Config.patchEngineBinary
+    @Published var engineAvailable = Config.isExecutable(Config.patchEngineBinary)
+    @Published var doctorReport: DoctorReport?
+    @Published var doctorLoading = false
+    @Published var doctorError: String?
+    @Published var availableRelease: ReleaseInfo?
+    @Published var checkingForUpdates = false
+    @Published var updateCheckMessage: String?
+    @Published var installingUpdate = false
+    @Published var updateInstallMessage: String?
+    @Published var autoCheckUpdates = true
 
-    init() {
-        refresh()
+    private let notificationsKey = "HammerMenu.notificationsEnabled"
+    private let autoCheckKey = "HammerMenu.autoCheckUpdates"
+    private let lastUpdateCheckKey = "HammerMenu.lastUpdateCheck"
+    private let isPreview: Bool
+    private var runHandle: ProcessHandle?
+    private var refreshTask: Task<Void, Never>?
+    private var previousPendingCount = 0
+
+    init(autoRefresh: Bool = true, isPreview: Bool = false) {
+        let demo = isPreview || ProcessInfo.processInfo.arguments.contains("--demo")
+
+        self.isPreview = demo
+        notificationsEnabled = UserDefaults.standard.bool(forKey: notificationsKey)
+        autoCheckUpdates = UserDefaults.standard.object(forKey: autoCheckKey) as? Bool ?? true
         refreshLaunchAtLogin()
+
+        if demo {
+            status = PreviewData.status
+            doctorReport = PreviewData.doctor
+            engineAvailable = true
+            lastChecked = Date()
+            return
+        }
+
+        if autoRefresh {
+            refresh()
+            Task {
+                await autoCheckIfDue()
+            }
+        }
     }
 
+    static func preview(status: StatusReport? = PreviewData.status) -> StatusModel {
+        let model = StatusModel(autoRefresh: false, isPreview: true)
+        model.status = status
+        model.lastChecked = Date()
+        model.engineAvailable = status != nil
+        model.doctorReport = PreviewData.doctor
+        return model
+    }
+
+    var isUpToDate: Bool {
+        status?.isUpToDate == true
+    }
+
+    var allPendingDeferred: Bool {
+        guard let status, !status.pendingUpdates.isEmpty else {
+            return false
+        }
+
+        let now = Int(Date().timeIntervalSince1970)
+
+        return status.pendingUpdates.allSatisfy { ($0.deferUntil ?? 0) > now }
+    }
+
+    var nextDeferral: Int? {
+        let now = Int(Date().timeIntervalSince1970)
+
+        return status?.pendingUpdates
+            .compactMap(\.deferUntil)
+            .filter { $0 > now }
+            .min()
+    }
+
+    var needsSetup: Bool {
+        status == nil && !engineAvailable
+    }
+
+    var engineVersion: String? {
+        status?.engineVersion
+    }
+
+    var engineVersionMismatch: Bool {
+        guard let engineVersion,
+              engineVersion != "dev",
+              Brand.version != "dev"
+        else {
+            return false
+        }
+
+        return VersionComparator.compare(engineVersion, Brand.version) != .orderedSame
+    }
 
     func refresh() {
-        guard !loading else { return }
-        loading = true
-        error = nil
-
         Task {
-            let result = await Task.detached { Self.loadStatus() }.value
+            await refreshNow()
+        }
+    }
 
-            switch result {
-            case .success(let report):
+    func refreshNow() async {
+        guard !isPreview, !loading else {
+            return
+        }
+
+        loading = true
+        defer { loading = false }
+
+        let path = Config.patchEngineBinary
+        enginePath = path
+        engineAvailable = Config.isExecutable(path)
+
+        let result = await ProcessRunner.run(
+            executable: path,
+            arguments: ["status", "--json"],
+            timeout: 12
+        )
+
+        switch result {
+        case .success(let output):
+            do {
+                let report = try JSONDecoder().decode(
+                    StatusReport.self,
+                    from: Data(output.stdout.utf8)
+                )
+
+                let previous = previousPendingCount
                 status = report
-            case .failure(let failure):
-                error = failure.message
+                error = nil
+                lastChecked = Date()
+                previousPendingCount = report.pendingCount
+
+                if notificationsEnabled, report.pendingCount > previous {
+                    NotificationService.shared.send(
+                        title: "Updates ready",
+                        body: "\(Format.count(report.pendingCount, "app")) can be updated."
+                    )
+                }
+            } catch {
+                self.error = "The engine returned status the app could not read. \(error.localizedDescription)"
             }
 
-            loading = false
+        case .failure(let failure):
+            error = friendlyMessage(failure)
+            lastChecked = Date()
         }
     }
 
     func runUpdate() {
-        guard !running else { return }
+        guard (status?.pendingCount ?? 0) > 0 else {
+            actionMessage = "Everything is up to date."
+            return
+        }
+
+        run(
+            arguments: ["run"],
+            successMessage: "Update finished. Refreshing status…",
+            notificationTitle: "Update finished",
+            notificationBody: "Hammer Control finished the run."
+        )
+    }
+
+    func runAppUpdate(appId: String, appName: String) {
+        run(
+            arguments: ["run", "--app", appId],
+            successMessage: "\(appName) update finished. Refreshing status…",
+            notificationTitle: "\(appName) updated",
+            notificationBody: "The update finished."
+        )
+    }
+
+    private func run(
+        arguments: [String],
+        successMessage: String,
+        notificationTitle: String,
+        notificationBody: String
+    ) {
+        guard !isPreview, !running else {
+            return
+        }
+
         running = true
+        runStartedAt = Date()
         actionMessage = nil
         error = nil
 
+        let handle = ProcessHandle()
+        runHandle = handle
+        let path = Config.patchEngineBinary
+
         Task {
-            let result = await Task.detached {
-                ProcessRunner.run(Config.patchEngineBinary, ["run"])
-            }.value
+            let result = await ProcessRunner.run(
+                executable: path,
+                arguments: arguments,
+                timeout: nil,
+                handle: handle,
+                environment: Config.dialogEnvironment
+            )
+
+            running = false
+            runHandle = nil
+            runStartedAt = nil
 
             switch result {
             case .success:
-                actionMessage = "Update run finished."
+                actionMessage = successMessage
+                if notificationsEnabled {
+                    NotificationService.shared.send(
+                        title: notificationTitle,
+                        body: notificationBody
+                    )
+                }
             case .failure(let failure):
-                error = failure.message
+                if case .cancelled = failure {
+                    actionMessage = "Update cancelled."
+                } else {
+                    error = failure.message
+                    if notificationsEnabled {
+                        NotificationService.shared.send(
+                            title: "Update failed",
+                            body: failure.message
+                        )
+                    }
+                }
             }
 
-            running = false
             refresh()
         }
     }
 
-    func openHammerControl() {
-        if let url = Config.hammerURL {
-            NSWorkspace.shared.open(url)
-        } else {
-            error = "HAMMER_URL is not configured in report.env."
+    func runDoctor() async {
+        guard !isPreview, !doctorLoading else {
+            return
+        }
+
+        doctorLoading = true
+        doctorError = nil
+
+        let result = await ProcessRunner.run(
+            executable: Config.patchEngineBinary,
+            arguments: ["doctor", "--json"],
+            timeout: 30,
+            allowNonZero: true
+        )
+
+        switch result {
+        case .success(let output):
+            do {
+                doctorReport = try JSONDecoder().decode(
+                    DoctorReport.self,
+                    from: Data(output.stdout.utf8)
+                )
+            } catch {
+                doctorError = "Could not read the diagnostics output. \(error.localizedDescription)"
+            }
+        case .failure(let failure):
+            doctorError = failure.message
+        }
+
+        doctorLoading = false
+    }
+
+    func checkForUpdates(automatic: Bool = false) async {
+        guard !isPreview, !checkingForUpdates else {
+            return
+        }
+
+        checkingForUpdates = true
+        updateCheckMessage = nil
+
+        do {
+            let release = try await UpdateChecker.latest()
+            availableRelease = release
+            UserDefaults.standard.set(Date(), forKey: lastUpdateCheckKey)
+
+            if release.isNewer {
+                updateCheckMessage = "Hammer Control \(release.version) is available."
+            } else if !automatic {
+                updateCheckMessage = "You are on the latest version."
+            }
+        } catch {
+            if !automatic {
+                updateCheckMessage = "Could not check for updates. \(error.localizedDescription)"
+            }
+        }
+
+        checkingForUpdates = false
+    }
+
+    func autoCheckIfDue() async {
+        guard !isPreview, autoCheckUpdates, Brand.version != "dev" else {
+            return
+        }
+
+        if let last = UserDefaults.standard.object(forKey: lastUpdateCheckKey) as? Date,
+           Date().timeIntervalSince(last) < 86_400
+        {
+            return
+        }
+
+        await checkForUpdates(automatic: true)
+    }
+
+    func setAutoCheckUpdates(_ enabled: Bool) {
+        autoCheckUpdates = enabled
+        UserDefaults.standard.set(enabled, forKey: autoCheckKey)
+
+        if enabled {
+            Task {
+                await autoCheckIfDue()
+            }
         }
     }
 
-    func openLogs() {
-        try? FileManager.default.createDirectory(
-            at: Config.logsDirectory,
-            withIntermediateDirectories: true
-        )
-        NSWorkspace.shared.open(Config.logsDirectory)
+    func installUpdate() {
+        guard let release = availableRelease,
+              release.isNewer,
+              release.pkgURL != nil,
+              !installingUpdate
+        else {
+            return
+        }
+
+        installingUpdate = true
+        updateInstallMessage = nil
+        error = nil
+
+        Task {
+            do {
+                let pkg = try await UpdateInstaller.prepare(release)
+                updateInstallMessage = "Verified. Installer opened; follow the prompts."
+                NSWorkspace.shared.open(pkg)
+            } catch {
+                updateInstallMessage = "Update failed: \(error.localizedDescription)"
+            }
+
+            installingUpdate = false
+        }
     }
 
-    func open(_ url: URL) {
-        NSWorkspace.shared.open(url)
+    func deferUpdates(appId: String? = nil, period: DeferPeriod) {
+        guard !isPreview, !deferring, !running else {
+            return
+        }
+
+        deferring = true
+        actionMessage = nil
+        error = nil
+
+        var arguments = ["defer"]
+
+        if let appId {
+            arguments.append(contentsOf: ["--app", appId])
+        }
+
+        arguments.append(contentsOf: ["--for", period.rawValue])
+
+        Task {
+            let result = await ProcessRunner.run(
+                executable: Config.patchEngineBinary,
+                arguments: arguments,
+                timeout: 15
+            )
+
+            deferring = false
+
+            switch result {
+            case .success:
+                actionMessage = "Deferred for \(period.label.lowercased())."
+                refresh()
+            case .failure(let failure):
+                error = failure.message
+            }
+        }
     }
 
-    func saveSettings(enginePath: String, hammerURL: String) {
-        Config.update([
-            "PATCH_ENGINE_BIN": enginePath,
-            "HAMMER_URL": hammerURL,
-        ])
+    func cancelRun() {
+        runHandle?.cancel()
+        actionMessage = "Cancelling…"
+    }
+
+    func saveSettings(enginePath: String, hammerURL: String) async -> Bool {
+        let path = enginePath.trimmingCharacters(in: .whitespacesAndNewlines)
+        let url = hammerURL.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard Config.isExecutable(path) else {
+            error = "Choose an executable patch-engine binary."
+            return false
+        }
+
+        if !url.isEmpty {
+            guard let parsed = URL(string: url), let scheme = parsed.scheme?.lowercased(),
+                  scheme == "https" || (scheme == "http" && parsed.host == "localhost")
+            else {
+                error = "The control plane URL must use https, or http on localhost."
+                return false
+            }
+        }
+
+        do {
+            try Config.update([
+                "PATCH_ENGINE_BIN": path,
+                "HAMMER_URL": url,
+            ])
+        } catch {
+            self.error = "Could not save settings: \(error.localizedDescription)"
+            return false
+        }
+
+        self.enginePath = path
+        engineAvailable = true
         actionMessage = "Settings saved."
-        refresh()
+        await refreshNow()
+        return true
+    }
+
+    func useEnginePath(_ path: String) async {
+        self.enginePath = path
+        engineAvailable = Config.isExecutable(path)
+        _ = await saveSettings(enginePath: path, hammerURL: Config.hammerURL?.absoluteString ?? "")
     }
 
     func refreshLaunchAtLogin() {
@@ -100,7 +450,9 @@ final class StatusModel: ObservableObject {
                 try SMAppService.mainApp.unregister()
             }
 
-            actionMessage = enabled ? "Hammer Control will open at login." : "Login item removed."
+            actionMessage = enabled
+                ? "Hammer Control will open at login."
+                : "Login item removed."
         } catch {
             self.error = "Login item: \(error.localizedDescription)"
         }
@@ -108,11 +460,76 @@ final class StatusModel: ObservableObject {
         refreshLaunchAtLogin()
     }
 
+    func setNotificationsEnabled(_ enabled: Bool) async {
+        if enabled {
+            let granted = await NotificationService.shared.requestAuthorization()
+
+            guard granted else {
+                notificationsEnabled = false
+                UserDefaults.standard.set(false, forKey: notificationsKey)
+                error = "Notifications are disabled in System Settings."
+                return
+            }
+        }
+
+        notificationsEnabled = enabled
+        UserDefaults.standard.set(enabled, forKey: notificationsKey)
+    }
+
+    func startAutoRefresh() {
+        guard !isPreview, refreshTask == nil else {
+            return
+        }
+
+        refreshTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(60))
+
+                guard !Task.isCancelled, let self else {
+                    break
+                }
+
+                await self.refreshNow()
+            }
+        }
+    }
+
+    func stopAutoRefresh() {
+        refreshTask?.cancel()
+        refreshTask = nil
+    }
+
+    func openHammerControl() {
+        if let url = Config.hammerURL {
+            NSWorkspace.shared.open(url)
+        } else {
+            error = "HAMMER_URL is not configured."
+        }
+    }
+
+    func openLogs() {
+        try? FileManager.default.createDirectory(
+            at: Config.logsDirectory,
+            withIntermediateDirectories: true
+        )
+        NSWorkspace.shared.open(Config.logsDirectory)
+    }
+
+    func openConfigFile() {
+        NSWorkspace.shared.activateFileViewerSelecting([Config.reportConfigURL])
+    }
+
+    func open(_ url: URL) {
+        NSWorkspace.shared.open(url)
+    }
+
     func copyDiagnostics() {
         var lines = [
             "\(Brand.name) \(Brand.version) (\(Brand.build))",
             "Engine: \(Config.patchEngineBinary)",
             "Control plane: \(Config.hammerURL?.absoluteString ?? "not set")",
+            "Config: \(Config.reportConfigURL.path)",
+            "Last checked: \(lastChecked.map { ISO8601DateFormatter().string(from: $0) } ?? "never")",
         ]
 
         if let status {
@@ -120,10 +537,24 @@ final class StatusModel: ObservableObject {
             lines.append("Pending: \(status.pendingCount)")
             lines.append("Deferrals left: \(status.deferralsLeft)")
             lines.append("Last run: \(status.lastRun.map(String.init) ?? "never")")
+            lines.append("Last error: \(status.lastError ?? "none")")
+
+            if let catalog = status.catalog {
+                lines.append("Catalog: \(catalog.source)")
+                lines.append("Catalog digest: \(catalog.digest)")
+            }
         }
 
         if let error {
-            lines.append("Error: \(error)")
+            lines.append("App error: \(error)")
+        }
+
+        if let status, let json = try? JSONEncoder().encode(status),
+           let text = String(data: json, encoding: .utf8)
+        {
+            lines.append("")
+            lines.append("Status JSON:")
+            lines.append(text)
         }
 
         let pasteboard = NSPasteboard.general
@@ -132,24 +563,38 @@ final class StatusModel: ObservableObject {
         actionMessage = "Diagnostics copied."
     }
 
+    func uninstall() {
+        guard let script = Bundle.main.url(forResource: "uninstall", withExtension: "sh") else {
+            error = "Uninstall is available from the installed app in /Applications."
+            return
+        }
+
+        let escaped = script.path
+            .replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "\"", with: "\\\"")
+        let source = "do shell script \"/bin/sh \" & quoted form of \"\(escaped)\" with administrator privileges"
+
+        var details: NSDictionary?
+        NSAppleScript(source: source)?.executeAndReturnError(&details)
+
+        if let details, details.count > 0 {
+            error = "Uninstall failed: \(details[NSAppleScript.errorMessage] ?? "unknown error")"
+            return
+        }
+
+        NSApp.terminate(nil)
+    }
+
     func quit() {
         NSApp.terminate(nil)
     }
 
-    nonisolated private static func loadStatus() -> Result<StatusReport, HammerError> {
-        let result = ProcessRunner.run(Config.patchEngineBinary, ["status", "--json"])
-
-        switch result {
-        case .failure(let failure):
-            return .failure(failure)
-        case .success(let data):
-            do {
-                let decoder = JSONDecoder()
-                decoder.keyDecodingStrategy = .convertFromSnakeCase
-                return .success(try decoder.decode(StatusReport.self, from: data))
-            } catch {
-                return .failure(HammerError(message: "Invalid status JSON: \(error.localizedDescription)"))
-            }
+    private func friendlyMessage(_ failure: ProcessRunnerError) -> String {
+        switch failure {
+        case .cannotRun:
+            return "patch-engine was not found at \(Config.patchEngineBinary). Choose the binary in Settings."
+        default:
+            return failure.message
         }
     }
 }

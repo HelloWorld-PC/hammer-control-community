@@ -1,3 +1,4 @@
+import HammerMenuCore
 import SwiftUI
 
 struct ContentView: View {
@@ -5,11 +6,14 @@ struct ContentView: View {
 
     @State private var tab: Tab = .overview
     @State private var route: Route = .main
+    @State private var showRunConfirmation = false
+    @State private var selectedUpdate: PendingUpdate?
 
-    enum Tab: String, CaseIterable, Identifiable {
+    enum Tab: String, CaseIterable, Hashable, Identifiable {
         case overview
         case updates
         case activity
+        case apps
 
         var id: String { rawValue }
 
@@ -18,149 +22,251 @@ struct ContentView: View {
             case .overview: return "Overview"
             case .updates: return "Updates"
             case .activity: return "Activity"
+            case .apps: return "Apps"
             }
         }
     }
 
-    enum Route {
+    enum Route: Equatable {
         case main
         case settings
         case about
+        case health
+        case help
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
+        ZStack {
+            PanelBackground()
 
-            Divider()
+            VStack(spacing: 0) {
+                header
 
-            switch route {
-            case .settings:
-                SettingsView(model: model) { route = .main }
-            case .about:
-                AboutView { route = .main }
-            case .main:
-                tabBar
-                content
-                Divider()
-                actionBar
+                DividerLine()
+
+                if route == .settings {
+                    SettingsView(
+                        model: model,
+                        onClose: { route = .main },
+                        onOpenHealth: { route = .health },
+                        onOpenHelp: { route = .help }
+                    )
+                } else if route == .about {
+                    AboutView { route = .main }
+                } else if route == .health {
+                    HealthView(model: model) { route = .main }
+                } else if route == .help {
+                    HelpView(model: model) { route = .main }
+                } else if model.needsSetup {
+                    SetupView(model: model) { route = .settings }
+                } else {
+                    tabBar
+                    errorBanner
+                    content
+                    DividerLine()
+                    actionBar
+                }
+
+                DividerLine()
+                footer
             }
-
-            Divider()
-            footer
         }
-        .frame(width: 390)
+        .frame(width: Layout.width)
+        .onAppear {
+            model.refresh()
+            model.startAutoRefresh()
+        }
+        .onDisappear {
+            model.stopAutoRefresh()
+        }
+        .confirmationDialog(
+            runConfirmationTitle,
+            isPresented: $showRunConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Install now") {
+                model.runUpdate()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This runs patch-engine with your current policy. Some installs may require a restart.")
+        }
+        .sheet(item: $selectedUpdate) { update in
+            AppDetailView(model: model, update: update)
+        }
     }
 
     private var header: some View {
-        HStack(spacing: 9) {
-            BrandMark(size: 24)
+        HStack(spacing: 10) {
+            BrandLockup(subtitle: subtitle, size: 26)
 
-            VStack(alignment: .leading, spacing: 0) {
-                Text(Brand.name)
-                    .font(.system(size: 12, weight: .semibold))
-
-                Text(subtitle)
-                    .font(.system(size: 9))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-
-            Spacer()
+            Spacer(minLength: 8)
 
             if model.loading {
                 ProgressView()
                     .controlSize(.small)
+                    .scaleEffect(0.8)
             }
 
-            Button {
+            IconButton(
+                systemName: "arrow.clockwise",
+                help: "Refresh status",
+                disabled: model.loading || model.running
+            ) {
                 model.refresh()
-            } label: {
-                Image(systemName: "arrow.clockwise")
-                    .font(.system(size: 11, weight: .medium))
             }
-            .buttonStyle(.plain)
-            .help("Refresh status")
-            .disabled(model.loading || model.running)
 
             Menu {
                 menu
             } label: {
                 Image(systemName: "ellipsis.circle")
-                    .font(.system(size: 12))
+                    .font(.system(size: 14))
+                    .foregroundStyle(.secondary)
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
-            .help("More")
+            .help("More actions")
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 9)
+        .padding(.horizontal, Layout.horizontal)
+        .padding(.vertical, 11)
     }
 
     private var subtitle: String {
-        if model.loading {
-            return "Checking…"
+        if model.loading && model.status == nil {
+            return "Checking status…"
+        }
+
+        if model.needsSetup {
+            return "patch-engine not found"
+        }
+
+        if model.error != nil {
+            return "Needs attention"
         }
 
         if let status = model.status {
-            if status.pendingCount == 0 {
-                return "Up to date · v\(Brand.version)"
-            }
-
-            return "\(Format.count(status.pendingCount, "update")) ready · v\(Brand.version)"
+            return status.isUpToDate
+                ? "Up to date"
+                : "\(Format.count(status.pendingCount, "update")) ready"
         }
 
-        return "Open engine · v\(Brand.version)"
+        return "Not connected"
     }
 
     @ViewBuilder
     private var menu: some View {
-        Button("Open \(Brand.name)") { model.openHammerControl() }
-        Button("Run update") { model.runUpdate() }
-            .disabled(model.running || model.loading)
-        Button("Refresh") { model.refresh() }
-            .disabled(model.loading)
+        Button {
+            showRunConfirmation = true
+        } label: {
+            Label("Install updates", systemImage: "arrow.down.circle")
+        }
+        .disabled(model.running || model.loading || (model.status?.pendingCount ?? 0) == 0)
+        .keyboardShortcut("u", modifiers: .command)
+
+        Button {
+            model.refresh()
+        } label: {
+            Label("Check status", systemImage: "arrow.clockwise")
+        }
+        .disabled(model.loading)
+        .keyboardShortcut("r", modifiers: .command)
+
+        Button {
+            model.openHammerControl()
+        } label: {
+            Label("Open dashboard", systemImage: "safari")
+        }
 
         Divider()
 
-        Button("Open logs") { model.openLogs() }
-        Button("Copy diagnostics") { model.copyDiagnostics() }
+        Button {
+            model.openLogs()
+        } label: {
+            Label("Open logs", systemImage: "doc.text")
+        }
+
+        Button {
+            model.copyDiagnostics()
+        } label: {
+            Label("Copy diagnostics", systemImage: "doc.on.doc")
+        }
+
+        Button {
+            route = .health
+        } label: {
+            Label("Run diagnostics", systemImage: "stethoscope")
+        }
+
+        Button {
+            route = .help
+        } label: {
+            Label("Help", systemImage: "questionmark.circle")
+        }
+
+        Button {
+            model.open(Brand.releases)
+        } label: {
+            Label("Check for app updates", systemImage: "arrow.triangle.2.circlepath")
+        }
+
+        if let release = model.availableRelease, release.isNewer, release.pkgURL != nil {
+            Button {
+                model.installUpdate()
+            } label: {
+                Label("Install Hammer Control \(release.version)", systemImage: "arrow.down.circle")
+            }
+            .disabled(model.installingUpdate)
+        }
 
         Divider()
 
-        Button("Settings…") { route = .settings }
-        Button("About \(Brand.name)") { route = .about }
+        Button {
+            route = .settings
+        } label: {
+            Label("Settings…", systemImage: "gearshape")
+        }
+        .keyboardShortcut(",", modifiers: .command)
+
+        Button {
+            route = .about
+        } label: {
+            Label("About \(Brand.name)", systemImage: "info.circle")
+        }
 
         Divider()
 
-        Button("Quit \(Brand.name)") { model.quit() }
+        Button {
+            model.quit()
+        } label: {
+            Label("Quit \(Brand.name)", systemImage: "power")
+        }
+        .keyboardShortcut("q", modifiers: .command)
     }
 
     private var tabBar: some View {
-        HStack(spacing: 0) {
+        Picker("Section", selection: $tab) {
             ForEach(Tab.allCases) { item in
-                Button {
-                    tab = item
-                } label: {
-                    Text(item.title)
-                        .font(.system(size: 10, weight: .medium))
-                        .foregroundStyle(tab == item ? Color.primary : Color.secondary)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .overlay(alignment: .bottom) {
-                            Rectangle()
-                                .fill(tab == item ? Brand.forge : Color.clear)
-                                .frame(height: 2)
-                        }
-                }
-                .buttonStyle(.plain)
+                Text(item.title).tag(item)
             }
-
-            Spacer()
         }
-        .padding(.horizontal, 6)
-        .overlay(alignment: .bottom) {
-            Divider()
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .padding(.horizontal, Layout.horizontal)
+        .padding(.top, 8)
+        .padding(.bottom, 6)
+    }
+
+    @ViewBuilder
+    private var errorBanner: some View {
+        if let error = model.error, !model.needsSetup {
+            ErrorBanner(
+                message: error,
+                retry: { model.refresh() },
+                secondaryTitle: "Open settings",
+                secondary: { route = .settings }
+            )
+            .padding(.horizontal, Layout.horizontal)
+            .padding(.bottom, 6)
         }
     }
 
@@ -168,75 +274,187 @@ struct ContentView: View {
     private var content: some View {
         switch tab {
         case .overview:
-            OverviewView(model: model) { tab = .updates }
+            OverviewView(
+                model: model,
+                onShowUpdates: { tab = .updates },
+                onShowApps: { tab = .apps },
+                onOpenSettings: { route = .settings }
+            )
         case .updates:
-            UpdatesView(model: model)
+            UpdatesView(model: model) { update in
+                selectedUpdate = update
+            }
         case .activity:
             ActivityView(model: model)
+        case .apps:
+            AppsView(model: model)
         }
     }
 
     private var actionBar: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 7) {
-                Button {
-                    model.runUpdate()
-                } label: {
-                    if model.running {
-                        ProgressView()
-                            .controlSize(.small)
-                    } else {
-                        Label("Run update", systemImage: "arrow.down.circle")
+        VStack(alignment: .leading, spacing: 6) {
+            if model.running {
+                HStack(spacing: 9) {
+                    ProgressView()
+                        .controlSize(.small)
+
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Installing updates…")
+                            .font(.system(size: 12, weight: .medium))
+
+                        if let started = model.runStartedAt {
+                            TimelineView(.periodic(from: .now, by: 1)) { context in
+                                Text("Running for \(Format.elapsed(since: started, now: context.date))")
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(.secondary)
+                                    .monospacedDigit()
+                            }
+                        }
                     }
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(Brand.forge)
-                .controlSize(.small)
-                .disabled(model.running || model.loading)
 
-                Button {
-                    model.openHammerControl()
-                } label: {
-                    Label("Dashboard", systemImage: "safari")
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                    Spacer()
 
-                Button {
-                    model.openLogs()
-                } label: {
-                    Image(systemName: "doc.text")
+                    Button("Cancel") {
+                        model.cancelRun()
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .help("Open logs")
+                .padding(11)
+                .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
+            } else {
+                HStack(spacing: 8) {
+                    Button {
+                        showRunConfirmation = true
+                    } label: {
+                        Label(
+                            model.allPendingDeferred
+                                ? "Deferred"
+                                : (model.status?.pendingCount ?? 0) > 0
+                                    ? "Install \(model.status?.pendingCount ?? 0)"
+                                    : "Up to date",
+                            systemImage: model.allPendingDeferred ? "clock" : "arrow.down.circle.fill"
+                        )
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Brand.forge)
+                    .controlSize(.regular)
+                    .disabled(
+                        model.loading ||
+                            model.allPendingDeferred ||
+                            (model.status?.pendingCount ?? 0) == 0
+                    )
 
-                Spacer()
+                    deferMenu
+
+                    Button {
+                        model.openHammerControl()
+                    } label: {
+                        Label("Dashboard", systemImage: "safari")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.regular)
+
+                    Button {
+                        model.openLogs()
+                    } label: {
+                        Image(systemName: "doc.text")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.regular)
+                    .help("Open logs")
+
+                    Spacer()
+                }
+
+                if model.allPendingDeferred, let next = model.nextDeferral {
+                    Text("Deferred \(Format.relative(next)).")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                }
             }
 
             if let message = model.actionMessage {
                 Text(message)
-                    .font(.system(size: 9))
+                    .font(.system(size: 10))
                     .foregroundStyle(.secondary)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 9)
+        .padding(.horizontal, Layout.horizontal)
+        .padding(.vertical, 10)
+    }
+
+    private var deferMenu: some View {
+        Menu {
+            ForEach(DeferPeriod.allCases) { period in
+                Button(period.label) {
+                    model.deferUpdates(period: period)
+                }
+            }
+        } label: {
+            Label("Defer", systemImage: "clock")
+        }
+        .menuStyle(.borderedButton)
+        .controlSize(.regular)
+        .disabled(
+            model.loading ||
+                model.running ||
+                model.deferring ||
+                model.allPendingDeferred ||
+                (model.status?.pendingCount ?? 0) == 0 ||
+                (model.status?.deferralsLeft ?? 0) == 0
+        )
+        .help("Defer pending updates")
     }
 
     private var footer: some View {
-        HStack {
-            Text(Brand.copyright)
-                .font(.system(size: 8))
-                .foregroundStyle(.tertiary)
+        HStack(spacing: 6) {
+            if let lastChecked = model.lastChecked {
+                Circle()
+                    .fill(model.error == nil ? Color.green : Color.orange)
+                    .frame(width: 5, height: 5)
+
+                Text("Checked \(Format.relative(Int(lastChecked.timeIntervalSince1970)))")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.tertiary)
+            } else {
+                Text("Local status only")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.tertiary)
+            }
+
+            if let version = model.engineVersion {
+                Text("·")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.tertiary)
+
+                Text("Engine \(version)")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.tertiary)
+            }
 
             Spacer()
 
             Text("v\(Brand.version)")
-                .font(.system(size: 8))
+                .font(.system(size: 9))
                 .foregroundStyle(.tertiary)
+                .monospacedDigit()
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 6)
+        .padding(.horizontal, Layout.horizontal)
+        .padding(.vertical, 7)
     }
+
+    private var runConfirmationTitle: String {
+        let count = model.status?.pendingCount ?? 0
+
+        if count == 0 {
+            return "Run patch-engine?"
+        }
+
+        return "Install \(Format.count(count, "update"))?"
+    }
+}
+
+#Preview("Hammer Control") {
+    ContentView(model: .preview())
 }

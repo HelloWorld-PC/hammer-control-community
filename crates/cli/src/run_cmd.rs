@@ -597,6 +597,95 @@ fn apps_for_ids<'a>(apps: &'a [App], ids: &[String]) -> Result<Vec<&'a App>> {
         .collect()
 }
 
+/// Defer one or more pending updates without prompting.
+#[cfg(target_os = "macos")]
+pub fn defer(apps: &[String], choice: DeferChoice, dry_run: bool) -> Result<()> {
+    let profile = Profile::load()?;
+    let base = PolicyConfig::default();
+    let now = clock::now();
+    let state_path = patch_engine_macos::state_path()?;
+    let mut state = State::load(&state_path)?;
+
+    let ids: Vec<String> = if apps.is_empty() {
+        state.apps.keys().cloned().collect()
+    } else {
+        let mut matched = Vec::new();
+
+        for wanted in apps {
+            let id = state
+                .apps
+                .iter()
+                .find(|(id, app)| {
+                    id.eq_ignore_ascii_case(wanted)
+                        || app
+                            .app_name
+                            .as_deref()
+                            .is_some_and(|name| name.eq_ignore_ascii_case(wanted))
+                })
+                .map(|(id, _)| id.clone())
+                .ok_or_else(|| format!("{wanted}: not pending"))?;
+
+            if !matched.contains(&id) {
+                matched.push(id);
+            }
+        }
+
+        matched
+    };
+
+    if ids.is_empty() {
+        return Err("no pending updates to defer".into());
+    }
+
+    for id in &ids {
+        let name = state
+            .apps
+            .get(id)
+            .and_then(|app| app.app_name.clone())
+            .unwrap_or_else(|| id.clone());
+        let config = profile.policy_for_id_name(id, &name, &base);
+
+        if policy::remaining_deferrals(state.app_mut(id), &config) == 0 {
+            return Err(format!("{id}: no deferrals left").into());
+        }
+    }
+
+    if dry_run {
+        println!("would defer {} update(s)", ids.len());
+        return Ok(());
+    }
+
+    for id in &ids {
+        let name = state
+            .apps
+            .get(id)
+            .and_then(|app| app.app_name.clone())
+            .unwrap_or_else(|| id.clone());
+        let version = state
+            .apps
+            .get(id)
+            .and_then(|app| app.latest_version.clone());
+        let config = profile.policy_for_id_name(id, &name, &base);
+
+        if policy::record_deferral(state.app_mut(id), &now, choice, &config) {
+            record_app_outcome(
+                &mut state,
+                id,
+                &name,
+                now.timestamp().as_second(),
+                AppOutcome::Deferred,
+                version,
+                defer_detail(choice),
+            );
+        }
+    }
+
+    state.save(&state_path)?;
+    println!("deferred {} update(s)", ids.len());
+
+    Ok(())
+}
+
 #[cfg(target_os = "macos")]
 fn prompt_apps(rows: &[CheckRow], ids: &[String]) -> Vec<PromptApp> {
     ids.iter()

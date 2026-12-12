@@ -22,6 +22,8 @@ The profile is optional. Missing keys keep their defaults.
 | `catalog_url` | string | CLI default | Signed manifest URL used by `run` |
 | `catalog_public_key` | string | none | Ed25519 public key for a per-environment catalog |
 | `check_interval_hours` | integer 1–24 | `4` | Managed fleet check interval |
+| `control_plane_url` | string | none | Hammer Control base URL for status reporting |
+| `ingest_token` | string | none | Ingest token scoped to the environment |
 
 `allowed_apps` and `blocked_apps` match ids or display names, case-insensitively. A blocked app always wins over an allowed one. `catalog_url` is used only when `--catalog` is omitted; an explicitly passed `--catalog` wins.
 
@@ -34,6 +36,18 @@ The LaunchAgent wakes every hour. `run` reads `check_interval_hours` and exits b
 `check_interval_hours` is managed-only. There is no user profile or environment override, so a local file cannot slow a managed fleet down. Values outside 1–24, floats and strings are rejected: the engine logs the reason and uses four hours.
 
 A stable per-Mac jitter of up to five minutes is added to the next check so a fleet does not hit the catalog at the same second. `run --force` checks immediately, `plan` always checks, and a manual run scoped with `--app` is not gated.
+
+## Fleet reporting
+
+`control_plane_url` and `ingest_token` let the `patch-engine report` agent send
+the local status snapshot to the organization. The token should be scoped to the
+environment and the `patch` module. Both keys are read from the root-owned
+profile; do not put a production token in a user-writable file.
+
+The report agent runs at login and every four hours. It sends a hashed
+`machine_id`, hostname, OS, model and, when available, the serial number for
+asset matching. It does not send user names, home paths or installed-app
+inventory.
 
 ## Example payload
 
@@ -61,6 +75,10 @@ A stable per-Mac jitter of up to five minutes is added to the next check so a fl
 </dict>
 <key>catalog_url</key>
 <string>https://example.com/catalog.json</string>
+<key>control_plane_url</key>
+<string>https://api.hammercontrol.com</string>
+<key>ingest_token</key>
+<string>hc_...</string>
 ```
 
 As a `.mobileconfig`, wrap the keys in a `PayloadContent` dictionary with `PayloadType` `com.helloworldpc.patch-engine` and a unique `PayloadIdentifier`.

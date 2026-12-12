@@ -1,16 +1,23 @@
+import AppKit
 import SwiftUI
 
 enum Brand {
     static let name = "Hammer Control"
     static let shortName = "Hammer"
-    static let tagline = "Mac app patching and fleet evidence"
+    static let tagline = "Mac app patching and fleet assurance"
     static let company = "HelloWorld PC"
     static let copyright = "© 2026 HelloWorld PC"
 
     static let forge = Color(red: 0.918, green: 0.345, blue: 0.047)
+    static let forgeDeep = Color(red: 0.780, green: 0.263, blue: 0.020)
 
     static let website = URL(string: "https://hammercontrol.com")!
-    static let docs = URL(string: "https://docs.hammercontrol.com")!
+    static let docs = URL(string: "https://helloworld-pc.github.io/patch-engine/")!
+    static let controlPlaneDocs = URL(string: "https://docs.hammercontrol.com")!
+    static let installGuide = URL(
+        string: "https://helloworld-pc.github.io/patch-engine/getting-started/install/"
+    )!
+    static let releases = URL(string: "https://github.com/HelloWorld-PC/patch-engine/releases")!
     static let privacy = URL(string: "https://hammercontrol.com/privacy")!
     static let support = URL(string: "https://hammercontrol.com/contact")!
     static let source = URL(string: "https://github.com/HelloWorld-PC/patch-engine")!
@@ -22,6 +29,26 @@ enum Brand {
     static var build: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? version
     }
+
+    /// A monochrome template image for the menu bar. AppKit tints it for the
+    /// current menu bar appearance and accessibility settings.
+    static let menuBarImage: NSImage = {
+        let size = NSSize(width: 18, height: 18)
+        let image = NSImage(size: size, flipped: false) { rect in
+            guard let context = NSGraphicsContext.current?.cgContext else {
+                return false
+            }
+
+            context.setFillColor(NSColor.black.cgColor)
+            let path = HammerMark().path(in: CGRect(origin: .zero, size: rect.size))
+            context.addPath(path.cgPath)
+            context.fillPath()
+
+            return true
+        }
+        image.isTemplate = true
+        return image
+    }()
 }
 
 /// The Hammer Control mark from the product site, drawn as a vector so the
@@ -78,19 +105,20 @@ struct BrandMark: View {
 
 struct BrandLockup: View {
     var subtitle: String?
-    var size: CGFloat = 26
+    var size: CGFloat = 28
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 11) {
             BrandMark(size: size)
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(Brand.name)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.primary)
 
                 if let subtitle {
                     Text(subtitle)
-                        .font(.system(size: 10))
+                        .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                 }
             }

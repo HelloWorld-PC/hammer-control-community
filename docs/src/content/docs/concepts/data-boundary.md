@@ -3,7 +3,7 @@ title: Data boundary
 description: Every network request patch-engine makes, and what it never sends.
 ---
 
-patch-engine has no backend, no account and no control plane. Every request it makes is declared by the catalog or configured by the profile.
+The open build has no account and no default backend. Every request it makes is declared by the catalog, configured by the profile, or started by you.
 
 ## Every outbound request
 
@@ -12,10 +12,11 @@ patch-engine has no backend, no account and no control plane. Every request it m
 | Catalog manifest | `check`, `plan`, `run`, `install`, `doctor` load the catalog | The `--catalog` URL, or the profile `catalog_url`, or a local file/directory |
 | Latest version | Once per app per `check`/`plan`/`run` | The app's `version_source` URL (`vendor_json`, `sparkle_feed`, `redirect_header`) |
 | Artifact download | When an install actually runs | The app's `download_url` |
+| Fleet status report | `report` at login and every four hours, when configured | The profile `control_plane_url` plus `/v1/ingest/patch` |
 
 `fixed_url` version sources do not make a request; the version is parsed from the URL.
 
-There is nothing else. No telemetry, analytics, crash reporting, licence check, update ping, account sync or vendor control plane.
+There is no vendor telemetry, analytics, crash reporting, licence check, account sync or update ping. Fleet reporting is off unless your organization puts a control plane URL and ingest token in the root-owned managed profile.
 
 ## What is sent
 
@@ -25,7 +26,20 @@ A standard HTTPS request to the catalog or vendor host:
 - the user agent `patch-engine/<version>`,
 - normal HTTP headers and the source IP.
 
-It does **not** send the app inventory, installed versions, user name, hostname, serial number, state file or a device identifier. The vendor sees the request it would see from a browser or its own updater.
+Vendor requests do **not** send the app inventory, installed versions, user name,
+hostname, serial number, state file or a device identifier. The vendor sees the
+request it would see from a browser or its own updater.
+
+The fleet report is different. When the profile configures reporting, it sends:
+
+- a hashed `machine_id` (`sha256:...`) and a new report ID,
+- hostname, OS version, model and, when available, the serial number for asset
+  matching,
+- engine version, pending updates, deferrals, managed apps, app history and the
+  last run.
+
+It does not send user names, home directories, file paths, installed-app
+inventory or file contents. The serial is never used as the machine ID.
 
 ## What stays local
 
@@ -51,12 +65,17 @@ The daily catalog refresh runs in GitHub Actions, not on the fleet. The Mac only
 ```sh
 patch-engine catalog verify catalog/catalog.json --key catalog/catalog.pub
 patch-engine plan --verbose
+patch-engine report --dry-run
 ```
+
+`report --dry-run` prints the fleet envelope without sending it. With no
+control plane configured, the report command exits without sending anything.
 
 `plan` is read-only and prints the catalog it loaded. Use a network monitor or a proxy to observe the requests; they should match the table above.
 
 ## Next
 
 - [Security model](/patch-engine/concepts/security-model/) for the privilege boundary.
+- [Connect to your organization](/patch-engine/guides/organization/) for reporting setup.
 - [Catalog trust](/patch-engine/concepts/catalog-trust/) for the signed catalog.
 - [No-root mode](/patch-engine/guides/no-root/) for the helper-free path.

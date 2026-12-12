@@ -1,53 +1,162 @@
+import HammerMenuCore
 import SwiftUI
 
 struct UpdatesView: View {
     @ObservedObject var model: StatusModel
+    let onSelect: (PendingUpdate) -> Void
+    @State private var query = ""
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
                 if let status = model.status, !status.pendingUpdates.isEmpty {
-                    Text(Format.count(status.pendingCount, "app") + " to update")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(.secondary)
+                    header(status)
 
-                    ForEach(status.pendingUpdates) { update in
-                        row(update)
+                    if status.pendingUpdates.count > 5 {
+                        TextField("Filter apps", text: $query)
+                            .textFieldStyle(.roundedBorder)
+                            .font(.system(size: 11))
+                    }
+
+                    ForEach(filtered(status.pendingUpdates)) { update in
+                        Button {
+                            onSelect(update)
+                        } label: {
+                            row(update)
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            ForEach(DeferPeriod.allCases) { period in
+                                Button("Defer \(period.label)") {
+                                    model.deferUpdates(appId: update.appId, period: period)
+                                }
+                                .disabled(
+                                    model.running ||
+                                        model.deferring ||
+                                        update.deferralsLeft == 0 ||
+                                        deferred(update)
+                                )
+                            }
+                        }
+                    }
+
+                    if filtered(status.pendingUpdates).isEmpty {
+                        EmptyStateView(
+                            icon: "magnifyingglass",
+                            title: "No matching apps",
+                            message: "Try a different name."
+                        )
                     }
                 } else {
-                    MenuEmptyState(
+                    EmptyStateView(
                         icon: "checkmark.circle",
-                        title: "Nothing to install",
-                        message: "Every managed app is on an approved version."
+                        title: "Everything is approved",
+                        message: "No managed app is waiting for an update."
                     )
                 }
             }
-            .padding(14)
+            .padding(.horizontal, Layout.horizontal)
+            .padding(.vertical, 12)
         }
-        .frame(maxHeight: 400)
+        .frame(minHeight: 260, maxHeight: 480)
+    }
+
+    private func header(_ status: StatusReport) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(Format.count(status.pendingUpdates.count, "app") + " ready")
+                .font(.system(size: 12, weight: .semibold))
+
+            Spacer()
+
+            Text("\(status.deferralsLeft) deferrals left")
+                .font(.system(size: 10))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func filtered(_ updates: [PendingUpdate]) -> [PendingUpdate] {
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard !term.isEmpty else {
+            return updates
+        }
+
+        return updates.filter {
+            $0.app.localizedCaseInsensitiveContains(term)
+                || $0.appId.localizedCaseInsensitiveContains(term)
+        }
+    }
+
+    private func deferred(_ update: PendingUpdate) -> Bool {
+        guard let until = update.deferUntil else {
+            return false
+        }
+
+        return until > Int(Date().timeIntervalSince1970)
     }
 
     private func row(_ update: PendingUpdate) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack {
-                Text(update.app)
-                    .font(.system(size: 11, weight: .medium))
+        HStack(alignment: .top, spacing: 10) {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Brand.forge.opacity(0.10))
+                .frame(width: 30, height: 30)
+                .overlay(
+                    Image(systemName: "app.dashed")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Brand.forge)
+                )
 
-                Spacer()
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(update.app)
+                        .font(.system(size: 12, weight: .medium))
+                        .lineLimit(1)
 
-                if update.deferralsLeft > 0 {
-                    Text("\(update.deferralsLeft) deferrals")
-                        .font(.system(size: 8))
+                    Spacer(minLength: 4)
+
+                    if update.deferralsLeft > 0 {
+                        StatusPill(
+                            label: "\(update.deferralsLeft)",
+                            color: .orange,
+                            icon: "clock"
+                        )
+                        .help("\(update.deferralsLeft) deferrals remaining")
+                    }
+                }
+
+                HStack(spacing: 5) {
+                    Text(Format.version(update.installedVersion))
+                        .foregroundStyle(.secondary)
+
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 8, weight: .semibold))
+                        .foregroundStyle(.tertiary)
+
+                    Text(Format.version(update.latestVersion))
+                        .foregroundStyle(.primary)
+                }
+                .font(.system(size: 10))
+                .monospacedDigit()
+
+                if let until = update.deferUntil {
+                    Text("Deferred \(Format.relative(until))")
+                        .font(.system(size: 9))
                         .foregroundStyle(.tertiary)
                 }
             }
 
-            Text("\(update.installedVersion ?? "not installed") → \(update.latestVersion ?? "unknown")")
-                .font(.system(size: 9))
-                .foregroundStyle(.secondary)
+            Image(systemName: "chevron.right")
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(.tertiary)
+                .padding(.top, 2)
         }
-        .padding(9)
+        .contentShape(Rectangle())
+        .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.3), in: RoundedRectangle(cornerRadius: 8))
+        .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 10))
     }
+}
+
+#Preview("Updates") {
+    UpdatesView(model: .preview(), onSelect: { _ in })
 }

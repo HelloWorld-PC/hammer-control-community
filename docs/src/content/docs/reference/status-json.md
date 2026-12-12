@@ -15,6 +15,8 @@ description: "The StatusReport shape printed by patch-engine status --json and r
 | `pending_count` | integer | Length of `pending_updates` |
 | `deferrals_left` | integer | Fewest deferrals left across pending apps |
 | `last_error` | string or `null` | Last run error, if any |
+| `last_report` | integer or `null` | Unix seconds of the last successful control plane report |
+| `last_report_error` | string or `null` | Last control plane report error, if any |
 | `catalog` | object or omitted | Identity of the catalog the agent last loaded |
 | `effective_interval_hours` | integer | Managed check interval in hours |
 | `last_check` | integer or `null` | Unix seconds of the last successful check |

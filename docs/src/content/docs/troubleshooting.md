@@ -23,7 +23,7 @@ catalog signature does not match any trusted key
 swiftDialog not found
 ```
 
-Install swiftDialog at `/usr/local/bin/dialog` (or the `/Library/Application Support/Dialog/Dialog.app` bundle). Debug builds can set `PATCH_ENGINE_DIALOG` to a test binary. `plan` does not need swiftDialog; `run` does when a prompt is due.
+Install swiftDialog at `/usr/local/bin/dialog` (or the `/Library/Application Support/Dialog/Dialog.app` bundle), or set `PATCH_ENGINE_DIALOG` to a bundled copy. The unified Hammer Control installer does the latter. `plan` does not need swiftDialog; `run` does when a prompt is due.
 
 ## No console user
 

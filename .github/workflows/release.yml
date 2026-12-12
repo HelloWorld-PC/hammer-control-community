@@ -235,60 +235,77 @@ jobs:
             --key "$RUNNER_TEMP/AuthKey.p8" \
             --key-id "$KEY_ID" \
             --issuer "$ISSUER_ID"
-      - name: Build, sign and notarize the pkg
-        env:
-          PATCH_ENGINE_INSTALLER_IDENTITY: ${{ vars.PATCH_ENGINE_INSTALLER_IDENTITY }}
-          PATCH_ENGINE_NOTARY_PROFILE: patch-engine-notary
+      - name: Download the bundled prompt component
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
-          packaging/build-pkg.sh "$version"
-      - name: Build, sign and notarize HammerMenu
+          curl -fsSL -o "$RUNNER_TEMP/swiftDialog.dmg" \
+            "https://github.com/swiftDialog/swiftDialog/releases/download/v2.5.6/swiftDialog.dmg"
+          expected=53f143b04de7333831a14f457161826e9f72571524329dadf5457ac2aa496bdd
+          actual=$(shasum -a 256 "$RUNNER_TEMP/swiftDialog.dmg" | awk '{print $1}')
+          if [ "$actual" != "$expected" ]; then
+            echo "swiftDialog checksum mismatch" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/swiftDialog"
+          hdiutil attach "$RUNNER_TEMP/swiftDialog.dmg" -nobrowse -mountpoint "$RUNNER_TEMP/swiftDialog"
+          app=$(find "$RUNNER_TEMP/swiftDialog" -maxdepth 2 -name 'Dialog.app' -type d | head -1)
+          ditto "$app" "$RUNNER_TEMP/Dialog.app"
+          hdiutil detach "$RUNNER_TEMP/swiftDialog"
+          codesign --verify --deep --strict "$RUNNER_TEMP/Dialog.app"
+      - name: Build, sign and notarize Hammer Control
         env:
           CODESIGN_IDENTITY: ${{ vars.PATCH_ENGINE_DEVELOPER_ID_APPLICATION }}
           INSTALLER_IDENTITY: ${{ vars.PATCH_ENGINE_INSTALLER_IDENTITY }}
           NOTARY_PROFILE: patch-engine-notary
+          DIALOG_APP: ${{ runner.temp }}/Dialog.app
+          UNIVERSAL: "1"
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          packaging/build-menu-pkg.sh "$version"
+          notes="$RUNNER_TEMP/RELEASE_NOTES.md"
+          awk -v ver="$version" '
+            $0 ~ "^## \\[" ver "\\]" { flag = 1 }
+            flag && $0 ~ "^## \\[" && $0 !~ "^## \\[" ver "\\]" { flag = 0 }
+            flag { print }
+          ' CHANGELOG.md > "$notes"
+          if [ ! -s "$notes" ]; then
+            cp apps/HammerMenu/Resources/RELEASE_NOTES.md "$notes"
+          fi
+          RELEASE_NOTES="$notes" packaging/build-hammer-control-pkg.sh "$version"
+          sha=$(shasum -a 256 "build/HammerControl-${version}.pkg" | awk '{print $1}')
+          jq -n \
+            --arg version "$version" \
+            --arg min_macos "13.0" \
+            --arg channel "stable" \
+            --arg pkg_url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/HammerControl.pkg" \
+            --arg pkg_sha256 "$sha" \
+            --arg release_url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}" \
+            --arg published_at "$(date -u +%FT%TZ)" \
+            --rawfile notes "$notes" \
+            '{version: $version, min_macos: $min_macos, channel: $channel, pkg_url: $pkg_url, pkg_sha256: $pkg_sha256, release_url: $release_url, published_at: $published_at, notes: $notes}' \
+            > build/HammerControl-latest.json
       - name: Verify the pkg
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          pkg="patch-engine-${version}.pkg"
+          pkg="build/HammerControl-${version}.pkg"
           pkgutil --check-signature "$pkg"
           spctl --assess --type install -vv "$pkg"
           xcrun stapler validate "$pkg"
-      - name: Publish the pkg
+      - name: Publish Hammer Control
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          pkg="patch-engine-${version}.pkg"
+          pkg="build/HammerControl-${version}.pkg"
           shasum -a 256 "$pkg" > "$pkg.sha256"
-          cp "$pkg" patch-engine.pkg
-          shasum -a 256 patch-engine.pkg > patch-engine.pkg.sha256
+          cp "$pkg" build/HammerControl.pkg
+          shasum -a 256 build/HammerControl.pkg > build/HammerControl.pkg.sha256
           gh release upload "$GITHUB_REF_NAME" \
             "$pkg" "$pkg.sha256" \
-            patch-engine.pkg patch-engine.pkg.sha256 --clobber
-      - name: Verify and publish HammerMenu
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
-          pkg="build/HammerMenu-${version}.pkg"
-          pkgutil --check-signature "$pkg"
-          spctl --assess --type install -vv "$pkg"
-          xcrun stapler validate "$pkg"
-          shasum -a 256 "$pkg" > "$pkg.sha256"
-          cp "$pkg" build/HammerMenu.pkg
-          shasum -a 256 build/HammerMenu.pkg > build/HammerMenu.pkg.sha256
-          gh release upload "$GITHUB_REF_NAME" \
-            "$pkg" "$pkg.sha256" \
-            build/HammerMenu.pkg build/HammerMenu.pkg.sha256 --clobber
+            build/HammerControl.pkg build/HammerControl.pkg.sha256 \
+            build/HammerControl-latest.json --clobber
       - name: Remove the signing keychain
         if: always()
         run: |

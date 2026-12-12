@@ -145,6 +145,12 @@ pub struct State {
     /// Last run-level error, such as a quiet-hours skip or a dialog failure.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_error: Option<String>,
+    /// Unix time of the last successful control plane report.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_report: Option<i64>,
+    /// Last control plane report error.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_report_error: Option<String>,
     /// The last successfully loaded catalog.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub catalog: Option<CatalogState>,
@@ -190,6 +196,21 @@ impl State {
         if let Err(error) = std::fs::write(&temp, bytes) {
             let _ = std::fs::remove_file(&temp);
             return Err(format!("{}: {error}", temp.display()).into());
+        }
+
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+
+            if let Some(parent) = temp.parent() {
+                let _ = std::fs::set_permissions(parent, std::fs::Permissions::from_mode(0o700));
+            }
+            if let Err(error) =
+                std::fs::set_permissions(&temp, std::fs::Permissions::from_mode(0o600))
+            {
+                let _ = std::fs::remove_file(&temp);
+                return Err(format!("{}: {error}", temp.display()).into());
+            }
         }
         if let Err(error) = std::fs::rename(&temp, path) {
             let _ = std::fs::remove_file(&temp);

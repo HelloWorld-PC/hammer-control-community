@@ -1,0 +1,108 @@
+import CryptoKit
+import Foundation
+import HammerMenuCore
+
+enum UpdateInstaller {
+    static func prepare(_ release: ReleaseInfo) async throws -> URL {
+        guard let pkgURL = release.pkgURL, let expected = release.sha256 else {
+            throw UpdateInstallError(
+                message: "This release does not publish a verifiable installer. Open the release page instead."
+            )
+        }
+
+        guard pkgURL.scheme?.lowercased() == "https" else {
+            throw UpdateInstallError(message: "The installer URL must use https.")
+        }
+
+        if let minimum = release.minMacOS, !supports(minimum) {
+            throw UpdateInstallError(
+                message: "Hammer Control \(release.version) requires macOS \(minimum) or newer."
+            )
+        }
+
+        let (temporary, response) = try await URLSession.shared.download(from: pkgURL)
+
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw UpdateInstallError(message: "The installer download failed.")
+        }
+
+        let directory = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Caches/hammer-control/updates", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+
+        let destination = directory.appendingPathComponent("HammerControl-\(release.version).pkg")
+
+        if FileManager.default.fileExists(atPath: destination.path) {
+            try? FileManager.default.removeItem(at: destination)
+        }
+
+        try FileManager.default.moveItem(at: temporary, to: destination)
+
+        let data = try Data(contentsOf: destination, options: .mappedIfSafe)
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+
+        guard digest.caseInsensitiveCompare(expected) == .orderedSame else {
+            try? FileManager.default.removeItem(at: destination)
+            throw UpdateInstallError(message: "The installer checksum does not match the release manifest.")
+        }
+
+        let signature = await ProcessRunner.run(
+            executable: "/usr/sbin/pkgutil",
+            arguments: ["--check-signature", destination.path],
+            timeout: 30
+        )
+
+        switch signature {
+        case .failure(let error):
+            throw UpdateInstallError(message: "The installer signature is not valid. \(error.message)")
+        case .success(let output):
+            guard output.stdout.contains("PU4229499S") else {
+                throw UpdateInstallError(
+                    message: "The installer was not signed by the Hammer Control team."
+                )
+            }
+        }
+
+        let assessment = await ProcessRunner.run(
+            executable: "/usr/sbin/spctl",
+            arguments: ["--assess", "--type", "install", "-vv", destination.path],
+            timeout: 30
+        )
+
+        if case .failure(let error) = assessment {
+            throw UpdateInstallError(message: "macOS did not accept the installer. \(error.message)")
+        }
+
+        return destination
+    }
+
+    private static func supports(_ minimum: String) -> Bool {
+        let required = minimum.split(separator: ".").compactMap { Int($0) }
+        let current = ProcessInfo.processInfo.operatingSystemVersion
+
+        guard !required.isEmpty else {
+            return true
+        }
+
+        let values = [current.majorVersion, current.minorVersion, current.patchVersion]
+
+        for index in 0..<max(required.count, values.count) {
+            let a = index < required.count ? required[index] : 0
+            let b = index < values.count ? values[index] : 0
+
+            if b < a {
+                return false
+            }
+
+            if b > a {
+                return true
+            }
+        }
+
+        return true
+    }
+}
+
+struct UpdateInstallError: Error, Sendable {
+    let message: String
+}

@@ -2,72 +2,113 @@ import AppKit
 import SwiftUI
 
 struct AboutView: View {
-    let onBack: () -> Void
+    let onClose: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
-            MenuSubHeader(title: "About", onBack: onBack)
+            HStack(spacing: 8) {
+                Button(action: onClose) {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 11, weight: .semibold))
+                }
+                .buttonStyle(.plain)
+                .help("Back")
+
+                Text("About")
+                    .font(.system(size: 13, weight: .semibold))
+
+                Spacer()
+            }
+            .padding(.horizontal, Layout.horizontal)
+            .padding(.vertical, 9)
+
+            DividerLine()
 
             ScrollView {
-                VStack(spacing: 8) {
-                    BrandMark(size: 52)
-                        .padding(.top, 8)
+                VStack(spacing: 16) {
+                    appIcon
 
-                    Text(Brand.name)
-                        .font(.system(size: 17, weight: .semibold))
+                    VStack(spacing: 4) {
+                        Text(Brand.name)
+                            .font(.system(size: 18, weight: .semibold))
 
-                    Text(Brand.tagline)
-                        .font(.system(size: 10))
+                        Text(Brand.tagline)
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+
+                        Text("Version \(Brand.version) (\(Brand.build))")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.tertiary)
+                            .monospacedDigit()
+                    }
+
+                    Text("The local menu for the open patch engine. Status, updates and diagnostics stay on this Mac; only the Dashboard action opens the control plane.")
+                        .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: 320)
 
-                    Text("Version \(Brand.version) (\(Brand.build))")
+                    VStack(spacing: 7) {
+                        link("Engine documentation", Brand.docs)
+                        link("Control plane documentation", Brand.controlPlaneDocs)
+                        link("Install guide", Brand.installGuide)
+                        link("Source code", Brand.source)
+                        link("Privacy", Brand.privacy)
+                        link("Support", Brand.support)
+                    }
+                    .frame(maxWidth: 280)
+
+                    Spacer(minLength: 4)
+
+                    Text("\(Brand.copyright). The engine is open source under MIT or Apache-2.0.")
                         .font(.system(size: 9))
                         .foregroundStyle(.tertiary)
-
-                    Divider()
-                        .padding(.vertical, 4)
-
-                    link("Website", Brand.website)
-                    link("Documentation", Brand.docs)
-                    link("Privacy", Brand.privacy)
-                    link("Source", Brand.source)
-                    link("Support", Brand.support)
-
-                    Divider()
-                        .padding(.vertical, 4)
-
-                    Text(Brand.copyright)
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
-
-                    Text("Licensed MIT OR Apache-2.0.")
-                        .font(.system(size: 8))
-                        .foregroundStyle(.tertiary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: 300)
                 }
-                .padding(14)
-                .frame(maxWidth: .infinity)
+                .padding(.horizontal, Layout.horizontal)
+                .padding(.vertical, 22)
             }
         }
     }
 
-    private func link(_ label: String, _ url: URL) -> some View {
+    private var appIcon: some View {
+        Group {
+            if let icon = NSApp.applicationIconImage {
+                Image(nsImage: icon)
+                    .resizable()
+                    .frame(width: 72, height: 72)
+            } else {
+                BrandMark(size: 64)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func link(_ title: String, _ url: URL) -> some View {
         Button {
             NSWorkspace.shared.open(url)
         } label: {
             HStack {
-                Text(label)
-                    .font(.system(size: 10))
+                Text(title)
+                    .font(.system(size: 11))
 
                 Spacer()
 
                 Image(systemName: "arrow.up.right")
-                    .font(.system(size: 8))
+                    .font(.system(size: 9, weight: .semibold))
                     .foregroundStyle(.tertiary)
             }
-            .contentShape(Rectangle())
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
-        .padding(.vertical, 2)
     }
+}
+
+#Preview("About") {
+    AboutView(onClose: {})
 }

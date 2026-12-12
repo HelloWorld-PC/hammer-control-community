@@ -24,6 +24,8 @@ struct OverviewView: View {
                         lastRun(run)
                     }
 
+                    controlPlane
+
                     if let lastError = status.lastError, !lastError.isEmpty {
                         engineIssue(lastError)
                     }
@@ -296,6 +298,41 @@ struct OverviewView: View {
                                 .foregroundStyle(.tertiary)
                                 .lineLimit(2)
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    private var controlPlane: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            SectionHeader(title: "Fleet")
+
+            Card {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Fleet status, evidence and audit history live in the Hammer Control web app. The local menu works without an account.")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    HStack(spacing: 8) {
+                        Button("Open dashboard") {
+                            model.openHammerControl()
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+
+                        Button("Open evidence") {
+                            if let base = Config.hammerURL {
+                                model.open(base.appendingPathComponent("modules/evidence"))
+                            } else {
+                                onOpenSettings()
+                            }
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+
+                        Spacer()
                     }
                 }
             }

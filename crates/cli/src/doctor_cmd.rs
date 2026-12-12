@@ -311,23 +311,21 @@ fn configured_catalog(cli: Option<&str>) -> Option<String> {
 
 #[cfg(target_os = "macos")]
 fn dialog_check() -> Check {
-    if cfg!(debug_assertions) {
-        if let Some(path) = std::env::var_os("PATCH_ENGINE_DIALOG") {
-            return if Path::new(&path).is_file() {
-                Check::ok(
-                    "swiftDialog",
-                    format!("PATCH_ENGINE_DIALOG={}", path.to_string_lossy()),
-                )
-            } else {
-                Check::fail(
-                    "swiftDialog",
-                    format!(
-                        "PATCH_ENGINE_DIALOG={} is not a file",
-                        path.to_string_lossy()
-                    ),
-                )
-            };
-        }
+    if let Some(path) = std::env::var_os("PATCH_ENGINE_DIALOG") {
+        return if Path::new(&path).is_file() {
+            Check::ok(
+                "swiftDialog",
+                format!("PATCH_ENGINE_DIALOG={}", path.to_string_lossy()),
+            )
+        } else {
+            Check::fail(
+                "swiftDialog",
+                format!(
+                    "PATCH_ENGINE_DIALOG={} is not a file",
+                    path.to_string_lossy()
+                ),
+            )
+        };
     }
     for candidate in [
         "/usr/local/bin/dialog",

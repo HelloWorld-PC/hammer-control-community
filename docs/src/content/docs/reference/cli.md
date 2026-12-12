@@ -180,7 +180,6 @@ Development helpers for debug builds, not deployment settings:
 | --- | --- |
 | `PATCH_ENGINE_NOW_UNIX` | Treat this Unix timestamp as the local clock; use it to test the five-day deadline in minutes |
 | `PATCH_ENGINE_COUNTDOWN_SECONDS` | Shorten the countdown dialog timer |
-| `PATCH_ENGINE_DIALOG` | Use a specific swiftDialog binary instead of `/usr/local/bin/dialog` |
 
 ## `status`
 

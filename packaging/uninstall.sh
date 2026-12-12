@@ -89,9 +89,10 @@ case "$console_user" in
     ;;
 esac
 
-# Stop the per-user agent first.
+# Stop the menu app and the per-user agent first.
 if [ -n "$console_uid" ]; then
   try_run launchctl bootout "gui/$console_uid/com.helloworldpc.patch-engine.agent"
+  try_run launchctl asuser "$console_uid"     sudo -u "$console_user" pkill -f "/Applications/Hammer Control.app/Contents/MacOS/HammerMenu"
 fi
 
 # Stop and remove the helper daemon.
@@ -100,6 +101,9 @@ remove_path /Library/LaunchDaemons/com.helloworldpc.patch-engine.helper.plist
 remove_path /Library/LaunchAgents/com.helloworldpc.patch-engine.agent.plist
 remove_path /usr/local/libexec/patch-engine-helper
 remove_path /usr/local/bin/patch-engine
+remove_dir "/Applications/Hammer Control.app"
+remove_dir "/Applications/HammerMenu.app"
+remove_dir "/Library/Application Support/Hammer Control"
 
 # User data, unless kept.
 if [ -n "$console_home" ]; then

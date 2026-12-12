@@ -16,17 +16,22 @@ Run from the repo root on a Mac:
 
 ```sh
 cargo build --release -p patch-engine -p patch-engine-helper
-packaging/build-pkg.sh 0.2.5
+UNIVERSAL=1 packaging/build-hammer-control-pkg.sh 0.2.5
 ```
 
-The script produces `patch-engine-0.2.5.pkg` with:
+The script produces one `HammerControl-0.2.5.pkg` with:
 
 | Path on the Mac | What |
 | --- | --- |
+| `/Applications/Hammer Control.app` | The SwiftUI menu bar app |
 | `/usr/local/bin/patch-engine` | The CLI and agent |
 | `/usr/local/libexec/patch-engine-helper` | The root helper |
 | `/Library/LaunchDaemons/com.helloworldpc.patch-engine.helper.plist` | Helper daemon, `RunAtLoad` |
 | `/Library/LaunchAgents/com.helloworldpc.patch-engine.agent.plist` | Per-user `run` agent, at login and every 4 hours |
+| `/Library/Application Support/Hammer Control/Dialog.app` | Private, signed swiftDialog used by prompts |
+
+The engine-only `packaging/build-pkg.sh` path remains for a headless Mac or a
+policy that must not install the menu bar app.
 
 The pkg postinstall loads the helper with `launchctl bootstrap system`. The agent is loaded by launchd at the next login; if the user is already logged in, bootstrap it for that session with:
 
@@ -85,16 +90,16 @@ Upload each script as a Jamf Computer Extension Attribute. They use `/usr/bin/pl
 Set the identity and notary profile when building the pkg:
 
 ```sh
-PATCH_ENGINE_INSTALLER_IDENTITY="Developer ID Installer: <Your Org> (<TEAMID>)" \
-PATCH_ENGINE_NOTARY_PROFILE=<keychain-profile> \
-packaging/build-pkg.sh 0.2.5
+CODESIGN_IDENTITY="Developer ID Application: <Your Org> (<TEAMID>)" \
+INSTALLER_IDENTITY="Developer ID Installer: <Your Org> (<TEAMID>)" \
+NOTARY_PROFILE=<keychain-profile> \
+UNIVERSAL=1 \
+packaging/build-hammer-control-pkg.sh 0.2.5
 ```
 
-The script calls `productsign`, `notarytool submit --wait` and `stapler staple`. Sign the engine and helper with the Developer ID Application certificate before building the pkg, as described in the [security model](/patch-engine/concepts/security-model/#signing-and-notarization).
-
-:::caution[Not wired into CI yet]
-The release workflow publishes signed, checksummed archives, but it does not run `packaging/build-pkg.sh` with a notarized pkg. The pkg signing path is documented and supported locally; the CI pkg is still on the roadmap.
-:::
+The script signs the app, engine and helper, calls `productsign`, submits with
+`notarytool --wait` and staples the result. The release workflow builds and
+notarizes `HammerControl.pkg` on every tagged release.
 
 ## Upgrade
 

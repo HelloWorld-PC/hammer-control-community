@@ -32,6 +32,15 @@ A release build fails if `PATCH_ENGINE_CATALOG_PUBKEY` is unset. `scripts/releas
 
 The helper reads these at startup. Changing them requires restarting the daemon.
 
+## Dialog selection
+
+| Variable | Effect |
+| --- | --- |
+| `PATCH_ENGINE_DIALOG` | Use a specific swiftDialog binary instead of `/usr/local/bin/dialog` |
+
+This works in release builds. The unified Hammer Control installer uses it to
+point at the private, signed swiftDialog copy it ships.
+
 ## Debug and test overrides
 
 These are compiled out of release builds.
@@ -40,7 +49,6 @@ These are compiled out of release builds.
 | --- | --- |
 | `PATCH_ENGINE_NOW_UNIX` | Treat this Unix timestamp as the local clock |
 | `PATCH_ENGINE_COUNTDOWN_SECONDS` | Shorten the countdown dialog timer |
-| `PATCH_ENGINE_DIALOG` | Use a specific swiftDialog binary instead of `/usr/local/bin/dialog` |
 
 ## Packaging
 

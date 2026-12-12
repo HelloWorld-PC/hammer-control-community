@@ -3,6 +3,22 @@ title: Install
 description: "Install patch-engine from crates.io, from a signed release, or from source; install the helper and verify the catalog."
 ---
 
+## Install Hammer Control
+
+For a normal Mac, download and install one package:
+
+```sh
+curl -LO https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/HammerControl.pkg
+sudo installer -pkg HammerControl.pkg -target /
+```
+
+That one install writes the menu bar app, the engine, the root helper, the
+helper daemon, the per-user agent and the private swiftDialog copy. The app
+opens in the menu bar; there is no second package and no engine path setup.
+
+Use the menu bar app for status, updates and diagnostics. The rest of this page
+covers the developer, CLI and headless paths.
+
 ## From crates.io
 
 ```sh
@@ -71,9 +87,11 @@ PATCH_ENGINE_CATALOG_PUBKEY="$(cat catalog/catalog.pub)" \
 
 `scripts/release-build.sh` refuses to build with the committed *development* key, so use it for a real release. See [Catalog signing](/patch-engine/guides/signing/).
 
-## Install the helper
+## Engine-only install (advanced)
 
-The helper is a LaunchDaemon. The pkg installs and bootstraps it:
+The unified Hammer Control pkg is the normal path. For a headless Mac, a Jamf
+policy that must not install the menu bar app, or a custom image, build the
+engine-only pkg instead:
 
 ```sh
 packaging/build-pkg.sh 0.2.5
@@ -81,7 +99,11 @@ sudo installer -pkg patch-engine-0.2.5.pkg -target /
 launchctl print system/com.helloworldpc.patch-engine.helper
 ```
 
-To run it by hand for development:
+The engine-only pkg installs `patch-engine`, the helper, the LaunchDaemon and
+the LaunchAgent. It does not install the menu bar app or the bundled
+swiftDialog. Use the unified pkg unless you have a reason to omit the app.
+
+To run the helper by hand for development:
 
 ```sh
 sudo /usr/local/libexec/patch-engine-helper

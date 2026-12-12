@@ -51,9 +51,8 @@ Debug builds honour:
 | --- | --- |
 | `PATCH_ENGINE_NOW_UNIX` | Set the local clock to this Unix timestamp |
 | `PATCH_ENGINE_COUNTDOWN_SECONDS` | Shorten the countdown |
-| `PATCH_ENGINE_DIALOG` | Use a test swiftDialog binary |
 
-They are compiled out of release builds. See [Environment variables](/patch-engine/reference/environment/).
+They are compiled out of release builds. `PATCH_ENGINE_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/patch-engine/reference/environment/).
 
 ## Fuzzing
 

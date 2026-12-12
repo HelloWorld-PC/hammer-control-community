@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- One `HammerControl.pkg` installs the SwiftUI menu bar app, the engine, the root helper, the launchd jobs and a private swiftDialog copy. The user no longer installs the engine, the app and the prompt component separately.
+- The menu bar app now has onboarding and repair, validated settings, login item and notification opt-ins, auto-refresh, install confirmation, cancellation, diagnostics, a custom app icon and a template menu bar icon.
+- The app shows catalog identity, schedule, managed apps and per-app history from `status --json`.
+- Swift core tests cover config parsing, status decoding, formatting and process execution.
+
+### Changed
+
+- `PATCH_ENGINE_DIALOG` is honoured by release builds so the unified installer can point at its private prompt copy.
+- The release workflow publishes one notarized `HammerControl.pkg` instead of separate engine and menu app packages.
+
 ## [0.2.5] - 2026-12-12
 
 ### Added

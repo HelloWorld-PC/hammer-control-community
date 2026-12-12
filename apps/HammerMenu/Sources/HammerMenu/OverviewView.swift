@@ -1,85 +1,164 @@
+import Foundation
+import HammerMenuCore
 import SwiftUI
 
 struct OverviewView: View {
     @ObservedObject var model: StatusModel
     let onShowUpdates: () -> Void
+    let onOpenSettings: () -> Void
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                if let error = model.error {
-                    errorCard(error)
-                } else if let status = model.status {
+            VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+                if let status = model.status {
                     hero(status)
                     metrics(status)
                     nextUp(status)
 
-                    if let run = status.recentRuns.first {
+                    if !status.managedApps.isEmpty || status.catalog != nil {
+                        fleet(status)
+                    }
+
+                    if let run = status.recentRuns.last {
                         lastRun(run)
                     }
-                } else {
-                    MenuEmptyState(
+
+                    if let lastError = status.lastError, !lastError.isEmpty {
+                        engineIssue(lastError)
+                    }
+                } else if model.loading {
+                    EmptyStateView(
                         icon: "hourglass",
-                        title: "Reading patch-engine…",
-                        message: "The menu reads local status only."
+                        title: "Checking status",
+                        message: "Reading the local patch-engine state."
                     )
+                } else {
+                    setupPrompt
                 }
             }
-            .padding(14)
+            .padding(.horizontal, Layout.horizontal)
+            .padding(.vertical, 12)
         }
-        .frame(maxHeight: 400)
+        .frame(minHeight: 280, maxHeight: 480)
+    }
+
+    private var setupPrompt: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            EmptyStateView(
+                icon: "wrench.and.screwdriver",
+                title: "Connect patch-engine",
+                message: "The menu reads local status, so the engine must be installed on this Mac."
+            )
+
+            HStack {
+                Button("Open settings", action: onOpenSettings)
+                    .buttonStyle(.borderedProminent)
+                    .tint(Brand.forge)
+                    .controlSize(.regular)
+
+                Button("Install guide") {
+                    model.open(Brand.installGuide)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.regular)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .center)
     }
 
     private func hero(_ status: StatusReport) -> some View {
-        let upToDate = status.pendingCount == 0
+        let upToDate = status.isUpToDate
 
-        return HStack(spacing: 10) {
-            Image(systemName: upToDate ? "checkmark.seal.fill" : "arrow.down.circle.fill")
-                .font(.system(size: 22))
-                .foregroundStyle(upToDate ? Color.green : Brand.forge)
+        return HStack(alignment: .center, spacing: 14) {
+            ZStack {
+                Circle()
+                    .fill((upToDate ? Color.green : Brand.forge).opacity(0.12))
+                    .frame(width: 46, height: 46)
 
-            VStack(alignment: .leading, spacing: 1) {
-                Text(upToDate ? "Up to date" : "\(Format.count(status.pendingCount, "update")) ready")
-                    .font(.system(size: 14, weight: .semibold))
-
-                Text(upToDate ? "No pending updates." : names(status))
-                    .font(.system(size: 10))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                Image(systemName: upToDate ? "checkmark.seal.fill" : "arrow.down.circle.fill")
+                    .font(.system(size: 22, weight: .medium))
+                    .foregroundStyle(upToDate ? .green : Brand.forge)
             }
 
-            Spacer()
+            VStack(alignment: .leading, spacing: 3) {
+                Text(upToDate ? "Fleet is up to date" : "Updates are ready")
+                    .font(.system(size: 16, weight: .semibold))
+
+                Text(upToDate ? "No pending app updates." : names(status))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+
+                if let lastCheck = status.lastCheck {
+                    Text("Last check \(Format.relative(lastCheck))")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+
+            Spacer(minLength: 0)
         }
-        .padding(11)
-        .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 11))
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
+                .fill((upToDate ? Color.green : Brand.forge).opacity(0.07))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
+                .strokeBorder((upToDate ? Color.green : Brand.forge).opacity(0.16))
+        )
     }
 
     private func metrics(_ status: StatusReport) -> some View {
-        HStack(spacing: 7) {
-            MenuMetric(label: "Pending", value: "\(status.pendingCount)")
-            MenuMetric(label: "Deferrals", value: "\(status.deferralsLeft)")
-            MenuMetric(label: "Last run", value: Format.relative(status.lastRun))
+        HStack(spacing: 8) {
+            MetricCard(
+                label: "Pending",
+                value: "\(status.pendingCount)",
+                detail: status.pendingCount == 1 ? "app" : "apps",
+                tint: status.pendingCount > 0 ? Brand.forge : .primary
+            )
+
+            MetricCard(
+                label: "Deferrals",
+                value: "\(status.deferralsLeft)",
+                detail: "remaining",
+                tint: status.deferralsLeft > 0 ? .orange : .primary
+            )
+
+            MetricCard(
+                label: "Next check",
+                value: nextCheckValue(status),
+                detail: intervalLabel(status),
+                tint: .primary
+            )
         }
+    }
+
+    private func nextCheckValue(_ status: StatusReport) -> String {
+        guard let next = status.nextCheck else {
+            return "Not set"
+        }
+
+        return Format.relative(next)
+    }
+
+    private func intervalLabel(_ status: StatusReport) -> String {
+        guard status.effectiveIntervalHours > 0 else {
+            return "policy"
+        }
+
+        return "every \(status.effectiveIntervalHours)h"
     }
 
     @ViewBuilder
     private func nextUp(_ status: StatusReport) -> some View {
         if !status.pendingUpdates.isEmpty {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text("Next up")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(.secondary)
-
-                    Spacer()
-
-                    if status.pendingUpdates.count > 3 {
-                        Button("View all", action: onShowUpdates)
-                            .buttonStyle(.plain)
-                            .font(.system(size: 9))
-                            .foregroundStyle(Brand.forge)
-                    }
-                }
+            VStack(alignment: .leading, spacing: 7) {
+                SectionHeader(
+                    title: "Next up",
+                    actionTitle: status.pendingUpdates.count > 3 ? "View all" : nil,
+                    action: status.pendingUpdates.count > 3 ? onShowUpdates : nil
+                )
 
                 ForEach(status.pendingUpdates.prefix(3)) { update in
                     updateRow(update)
@@ -89,69 +168,150 @@ struct OverviewView: View {
     }
 
     private func updateRow(_ update: PendingUpdate) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(update.app)
-                .font(.system(size: 11, weight: .medium))
+        HStack(spacing: 10) {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Brand.forge.opacity(0.10))
+                .frame(width: 28, height: 28)
+                .overlay(
+                    Image(systemName: "app.dashed")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Brand.forge)
+                )
 
-            HStack(spacing: 5) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(update.app)
+                    .font(.system(size: 12, weight: .medium))
+                    .lineLimit(1)
+
                 Text(versionLine(update))
-                    .font(.system(size: 9))
+                    .font(.system(size: 10))
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
 
-                if update.deferralsLeft > 0 {
-                    Text("· \(update.deferralsLeft) deferrals")
-                        .font(.system(size: 9))
+            Spacer(minLength: 0)
+
+            if update.deferralsLeft > 0 {
+                StatusPill(
+                    label: "\(update.deferralsLeft) deferrals",
+                    color: .orange,
+                    icon: "clock"
+                )
+            }
+        }
+        .padding(9)
+        .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 9))
+    }
+
+    @ViewBuilder
+    private func fleet(_ status: StatusReport) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            SectionHeader(title: "Fleet")
+
+            Card {
+                VStack(alignment: .leading, spacing: 9) {
+                    if let catalog = status.catalog {
+                        HStack(alignment: .firstTextBaseline) {
+                            Label("Catalog", systemImage: "shippingbox")
+                                .font(.system(size: 11, weight: .medium))
+
+                            Spacer()
+
+                            Text("Schema \(catalog.schemaVersion)")
+                                .font(.system(size: 10))
+                                .foregroundStyle(.tertiary)
+                        }
+
+                        Text(catalogHost(catalog))
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+
+                        HStack(spacing: 8) {
+                            Text("Loaded \(Format.relative(catalog.loadedAt))")
+                            Text("·")
+                            Text(Format.shortDigest(catalog.digest))
+                        }
+                        .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
+                        .monospacedDigit()
+                    }
+
+                    if !status.managedApps.isEmpty {
+                        if status.catalog != nil {
+                            DividerLine()
+                        }
+
+                        HStack {
+                            Label(
+                                "\(Format.count(status.managedApps.count, "managed app"))",
+                                systemImage: "checkmark.shield"
+                            )
+                            .font(.system(size: 11, weight: .medium))
+
+                            Spacer()
+
+                            Text(managerSummary(status.managedApps))
+                                .font(.system(size: 10))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
                 }
             }
         }
-        .padding(8)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.3), in: RoundedRectangle(cornerRadius: 8))
     }
 
     private func lastRun(_ run: RunSummary) -> some View {
-        HStack(spacing: 5) {
-            Circle()
-                .fill(Format.outcomeColor(run.outcome))
-                .frame(width: 6, height: 6)
+        VStack(alignment: .leading, spacing: 7) {
+            SectionHeader(title: "Last run")
 
-            Text("Last run \(Format.relative(run.at))")
-                .font(.system(size: 9))
-                .foregroundStyle(.secondary)
+            Card {
+                HStack(alignment: .top, spacing: 9) {
+                    Image(systemName: StatusStyle.icon(for: run.outcome))
+                        .font(.system(size: 13))
+                        .foregroundStyle(StatusStyle.color(for: run.outcome))
 
-            Text("· \(run.installed) installed")
-                .font(.system(size: 9))
-                .foregroundStyle(.tertiary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(Format.outcomeLabel(run.outcome))
+                                .font(.system(size: 12, weight: .medium))
 
-            if run.failed > 0 {
-                Text("· \(run.failed) failed")
-                    .font(.system(size: 9))
-                    .foregroundStyle(.red)
+                            Spacer()
+
+                            Text(Format.relative(run.at))
+                                .font(.system(size: 10))
+                                .foregroundStyle(.tertiary)
+                        }
+
+                        Text("\(run.installed) installed · \(run.failed) failed")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+
+                        if let detail = run.detail, !detail.isEmpty {
+                            Text(detail)
+                                .font(.system(size: 10))
+                                .foregroundStyle(.tertiary)
+                                .lineLimit(2)
+                        }
+                    }
+                }
             }
-
-            Spacer()
         }
     }
 
-    private func errorCard(_ error: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Label("patch-engine needs attention", systemImage: "exclamationmark.triangle.fill")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.orange)
+    private func engineIssue(_ message: String) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            SectionHeader(title: "Engine reported")
 
-            Text(error)
-                .font(.system(size: 10))
-                .foregroundStyle(.secondary)
-                .textSelection(.enabled)
-
-            Text("Check the engine path in Settings.")
-                .font(.system(size: 9))
-                .foregroundStyle(.tertiary)
+            ErrorBanner(
+                message: message,
+                retry: { model.refresh() },
+                secondaryTitle: "Open logs",
+                secondary: { model.openLogs() }
+            )
         }
-        .padding(10)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: 9))
     }
 
     private func names(_ status: StatusReport) -> String {
@@ -163,9 +323,24 @@ struct OverviewView: View {
     }
 
     private func versionLine(_ update: PendingUpdate) -> String {
-        let installed = update.installedVersion ?? "not installed"
-        let latest = update.latestVersion ?? "unknown"
-
-        return "\(installed) → \(latest)"
+        "\(Format.version(update.installedVersion)) → \(Format.version(update.latestVersion))"
     }
+
+    private func catalogHost(_ catalog: CatalogStatus) -> String {
+        URL(string: catalog.source)?.host ?? catalog.source
+    }
+
+    private func managerSummary(_ apps: [ManagedApp]) -> String {
+        let managers = Array(Set(apps.map(\.manager))).sorted()
+
+        if managers.count == 1 {
+            return managers[0]
+        }
+
+        return "\(managers.count) managers"
+    }
+}
+
+#Preview("Overview") {
+    OverviewView(model: .preview(), onShowUpdates: {}, onOpenSettings: {})
 }

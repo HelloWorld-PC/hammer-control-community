@@ -1,0 +1,157 @@
+#!/bin/sh
+# Build one Hammer Control installer for macOS.
+#
+# Usage:
+#   packaging/build-hammer-control-pkg.sh <version>
+#
+# Optional:
+#   PATCH_ENGINE_BIN    path to the signed patch-engine binary
+#   PATCH_ENGINE_HELPER path to the signed patch-engine-helper binary
+#   DIALOG_APP          path to a swiftDialog Dialog.app bundle
+#   UNIVERSAL=1         build the menu bar app for arm64 and x86_64
+#   CODESIGN_IDENTITY   Developer ID Application identity
+#   INSTALLER_IDENTITY  Developer ID Installer identity
+#   NOTARY_PROFILE      notarytool keychain profile
+#
+# The resulting pkg installs the app, engine, helper, LaunchDaemon,
+# LaunchAgent and the private swiftDialog copy in one pass.
+set -eu
+
+VERSION="${1:?usage: build-hammer-control-pkg.sh <version>}"
+ROOT_DIR=$(cd "$(dirname "$0")/.." && pwd)
+PACKAGE="$ROOT_DIR/apps/HammerMenu"
+BUILD="$ROOT_DIR/build"
+APP="$BUILD/Hammer Control.app"
+PKG="$BUILD/HammerControl-$VERSION.pkg"
+STAGE=$(mktemp -d)
+trap 'rm -rf "$STAGE"' EXIT
+
+ENGINE_BIN="${PATCH_ENGINE_BIN:-$ROOT_DIR/target/release/patch-engine}"
+HELPER_BIN="${PATCH_ENGINE_HELPER:-$ROOT_DIR/target/release/patch-engine-helper}"
+DIALOG_APP="${DIALOG_APP:-/Library/Application Support/Dialog/Dialog.app}"
+
+for binary in "$ENGINE_BIN" "$HELPER_BIN"; do
+    if [ ! -x "$binary" ]; then
+        echo "missing executable: $binary" >&2
+        echo "run cargo build --release -p patch-engine -p patch-engine-helper first" >&2
+        exit 1
+    fi
+done
+
+if [ ! -d "$DIALOG_APP" ]; then
+    echo "missing Dialog.app: $DIALOG_APP" >&2
+    echo "set DIALOG_APP to a swiftDialog 2.5.6 Dialog.app bundle" >&2
+    exit 1
+fi
+
+cd "$PACKAGE"
+
+if [ "${UNIVERSAL:-0}" = "1" ]; then
+    swift build -c release --arch arm64 --arch x86_64
+    APP_BIN="$PACKAGE/.build/out/Products/Release/HammerMenu"
+else
+    swift build -c release
+    APP_BIN="$PACKAGE/.build/release/HammerMenu"
+fi
+
+if [ ! -x "$APP_BIN" ]; then
+    echo "missing app binary: $APP_BIN" >&2
+    exit 1
+fi
+
+rm -rf "$APP" "$PKG"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$BUILD"
+
+cp "$APP_BIN" "$APP/Contents/MacOS/HammerMenu"
+cp "$PACKAGE/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+
+cat > "$APP/Contents/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleExecutable</key><string>HammerMenu</string>
+    <key>CFBundleIdentifier</key><string>com.helloworldpc.hammer-control</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleName</key><string>Hammer Control</string>
+    <key>CFBundleDisplayName</key><string>Hammer Control</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>NSHumanReadableCopyright</key><string>© 2026 HelloWorld PC</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>$VERSION</string>
+    <key>CFBundleVersion</key><string>$VERSION</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
+PLIST
+
+if [ -n "${CODESIGN_IDENTITY:-}" ]; then
+    codesign --force --options runtime --timestamp \
+        --sign "$CODESIGN_IDENTITY" "$APP"
+    codesign --verify --strict --verbose=2 "$APP"
+else
+    codesign --force --sign - "$APP"
+fi
+
+mkdir -p \
+    "$STAGE/Applications" \
+    "$STAGE/usr/local/bin" \
+    "$STAGE/usr/local/libexec" \
+    "$STAGE/Library/LaunchDaemons" \
+    "$STAGE/Library/LaunchAgents" \
+    "$STAGE/Library/Application Support/Hammer Control"
+
+ditto "$APP" "$STAGE/Applications/Hammer Control.app"
+install -m 755 "$ENGINE_BIN" "$STAGE/usr/local/bin/patch-engine"
+install -m 755 "$HELPER_BIN" "$STAGE/usr/local/libexec/patch-engine-helper"
+cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.helper.plist" \
+    "$STAGE/Library/LaunchDaemons/"
+cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.agent-unified.plist" \
+    "$STAGE/Library/LaunchAgents/com.helloworldpc.patch-engine.agent.plist"
+ditto "$DIALOG_APP" "$STAGE/Library/Application Support/Hammer Control/Dialog.app"
+cp "$ROOT_DIR/packaging/THIRD_PARTY_NOTICES.md" \
+    "$STAGE/Library/Application Support/Hammer Control/THIRD_PARTY_NOTICES.md"
+printf '%s\n' "$VERSION" \
+    > "$STAGE/Library/Application Support/Hammer Control/VERSION"
+
+for binary in "$STAGE/usr/local/bin/patch-engine" "$STAGE/usr/local/libexec/patch-engine-helper"; do
+    if [ -n "${CODESIGN_IDENTITY:-}" ]; then
+        codesign --force --options runtime --timestamp \
+            --sign "$CODESIGN_IDENTITY" \
+            --identifier "$(basename "$binary" | sed 's/^patch-engine-helper$/com.helloworldpc.patch-engine.helper/; s/^patch-engine$/com.helloworldpc.patch-engine/')" \
+            "$binary"
+    else
+        codesign --force --sign - \
+            --identifier "$(basename "$binary" | sed 's/^patch-engine-helper$/com.helloworldpc.patch-engine.helper/; s/^patch-engine$/com.helloworldpc.patch-engine/')" \
+            "$binary"
+    fi
+done
+
+find "$STAGE" -name '._*' -delete
+find "$STAGE" -name '.DS_Store' -delete
+
+pkgbuild \
+    --root "$STAGE" \
+    --scripts "$ROOT_DIR/packaging/scripts" \
+    --ownership recommended \
+    --identifier com.helloworldpc.hammer-control \
+    --version "$VERSION" \
+    "$PKG"
+
+if [ -n "${INSTALLER_IDENTITY:-}" ]; then
+    SIGNED="$BUILD/HammerControl-$VERSION-signed.pkg"
+    productsign --sign "$INSTALLER_IDENTITY" "$PKG" "$SIGNED"
+    mv "$SIGNED" "$PKG"
+fi
+
+if [ -n "${NOTARY_PROFILE:-}" ] && [ -n "${INSTALLER_IDENTITY:-}" ]; then
+    xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait
+    xcrun stapler staple "$PKG"
+fi
+
+echo "Built $APP"
+echo "Built $PKG"

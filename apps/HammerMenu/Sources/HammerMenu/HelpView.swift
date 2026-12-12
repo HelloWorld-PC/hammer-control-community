@@ -107,6 +107,10 @@ struct HelpView: View {
                 "An app may be running, waiting on a deferral, or blocked by policy. Open the app detail and History for the last reason. Closing the app often lets the next run finish."
             )
             disclosure(
+                "Deferring an update",
+                "Use Defer in the menu bar for every pending update, or open one app and use its Defer menu. Choices are 1 hour, 4 hours or tomorrow. Your organization can cap the number of deferrals and set a deadline; the deadline overrides a pending deferral."
+            )
+            disclosure(
                 "The login item is off",
                 "Open Settings and turn on Open Hammer Control at login. The login item requires the signed app in /Applications."
             )
@@ -116,7 +120,7 @@ struct HelpView: View {
             )
             disclosure(
                 "What data leaves this Mac",
-                "Nothing for status or updates. The Dashboard button opens the configured control plane in your browser. Checking for app updates contacts GitHub only when you click it."
+                "Status and updates stay local. The Dashboard button opens the configured control plane in your browser. Automatic update checks contact GitHub at most once a day and can be turned off in Settings; manual checks always run when you ask."
             )
         }
     }

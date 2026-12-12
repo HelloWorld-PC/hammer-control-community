@@ -282,6 +282,23 @@ codesign --force --sign - --identifier com.helloworldpc.patch-engine \
   target/debug/patch-engine
 ```
 
+## `defer`
+
+Defers pending updates without showing the prompt. The policy still applies:
+deferrals stop at the configured cap and a deadline overrides a pending
+deferral.
+
+```console
+$ patch-engine defer --for 4h
+deferred 2 update(s)
+
+$ patch-engine defer --app slack --for tomorrow
+deferred 1 update(s)
+```
+
+`--for` accepts `1h`, `4h` or `tomorrow`. Without `--app`, every pending update
+is deferred. The menu bar app uses this command for its Defer action.
+
 ## `catalog keygen`
 
 ```console

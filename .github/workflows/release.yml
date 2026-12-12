@@ -256,7 +256,28 @@ jobs:
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          packaging/build-hammer-control-pkg.sh "$version"
+          notes="$RUNNER_TEMP/RELEASE_NOTES.md"
+          awk -v ver="$version" '
+            $0 ~ "^## \\[" ver "\\]" { flag = 1 }
+            flag && $0 ~ "^## \\[" && $0 !~ "^## \\[" ver "\\]" { flag = 0 }
+            flag { print }
+          ' CHANGELOG.md > "$notes"
+          if [ ! -s "$notes" ]; then
+            cp apps/HammerMenu/Resources/RELEASE_NOTES.md "$notes"
+          fi
+          RELEASE_NOTES="$notes" packaging/build-hammer-control-pkg.sh "$version"
+          sha=$(shasum -a 256 "build/HammerControl-${version}.pkg" | awk '{print $1}')
+          jq -n \
+            --arg version "$version" \
+            --arg min_macos "13.0" \
+            --arg channel "stable" \
+            --arg pkg_url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/HammerControl.pkg" \
+            --arg pkg_sha256 "$sha" \
+            --arg release_url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}" \
+            --arg published_at "$(date -u +%FT%TZ)" \
+            --rawfile notes "$notes" \
+            '{version: $version, min_macos: $min_macos, channel: $channel, pkg_url: $pkg_url, pkg_sha256: $pkg_sha256, release_url: $release_url, published_at: $published_at, notes: $notes}' \
+            > build/HammerControl-latest.json
       - name: Verify the pkg
         run: |
           set -euo pipefail
@@ -277,7 +298,8 @@ jobs:
           shasum -a 256 build/HammerControl.pkg > build/HammerControl.pkg.sha256
           gh release upload "$GITHUB_REF_NAME" \
             "$pkg" "$pkg.sha256" \
-            build/HammerControl.pkg build/HammerControl.pkg.sha256 --clobber
+            build/HammerControl.pkg build/HammerControl.pkg.sha256 \
+            build/HammerControl-latest.json --clobber
       - name: Remove the signing keychain
         if: always()
         run: |

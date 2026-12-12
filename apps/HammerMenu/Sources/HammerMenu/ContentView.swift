@@ -209,6 +209,15 @@ struct ContentView: View {
             Label("Check for app updates", systemImage: "arrow.triangle.2.circlepath")
         }
 
+        if let release = model.availableRelease, release.isNewer, release.pkgURL != nil {
+            Button {
+                model.installUpdate()
+            } label: {
+                Label("Install Hammer Control \(release.version)", systemImage: "arrow.down.circle")
+            }
+            .disabled(model.installingUpdate)
+        }
+
         Divider()
 
         Button {
@@ -319,16 +328,24 @@ struct ContentView: View {
                         showRunConfirmation = true
                     } label: {
                         Label(
-                            (model.status?.pendingCount ?? 0) > 0
-                                ? "Install \(model.status?.pendingCount ?? 0)"
-                                : "Up to date",
-                            systemImage: "arrow.down.circle.fill"
+                            model.allPendingDeferred
+                                ? "Deferred"
+                                : (model.status?.pendingCount ?? 0) > 0
+                                    ? "Install \(model.status?.pendingCount ?? 0)"
+                                    : "Up to date",
+                            systemImage: model.allPendingDeferred ? "clock" : "arrow.down.circle.fill"
                         )
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(Brand.forge)
                     .controlSize(.regular)
-                    .disabled(model.loading || (model.status?.pendingCount ?? 0) == 0)
+                    .disabled(
+                        model.loading ||
+                            model.allPendingDeferred ||
+                            (model.status?.pendingCount ?? 0) == 0
+                    )
+
+                    deferMenu
 
                     Button {
                         model.openHammerControl()
@@ -349,6 +366,12 @@ struct ContentView: View {
 
                     Spacer()
                 }
+
+                if model.allPendingDeferred, let next = model.nextDeferral {
+                    Text("Deferred \(Format.relative(next)).")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                }
             }
 
             if let message = model.actionMessage {
@@ -359,6 +382,29 @@ struct ContentView: View {
         }
         .padding(.horizontal, Layout.horizontal)
         .padding(.vertical, 10)
+    }
+
+    private var deferMenu: some View {
+        Menu {
+            ForEach(DeferPeriod.allCases) { period in
+                Button(period.label) {
+                    model.deferUpdates(period: period)
+                }
+            }
+        } label: {
+            Label("Defer", systemImage: "clock")
+        }
+        .menuStyle(.borderedButton)
+        .controlSize(.regular)
+        .disabled(
+            model.loading ||
+                model.running ||
+                model.deferring ||
+                model.allPendingDeferred ||
+                (model.status?.pendingCount ?? 0) == 0 ||
+                (model.status?.deferralsLeft ?? 0) == 0
+        )
+        .help("Defer pending updates")
     }
 
     private var footer: some View {

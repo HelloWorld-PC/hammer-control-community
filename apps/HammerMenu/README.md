@@ -71,11 +71,24 @@ HAMMER_URL=https://app.hammercontrol.com
 
 Settings edit the same file and preserve comments and unrelated keys.
 
+## Updates and versioning
+
+The app, engine, helper and pkg share one semantic version. The build script
+refuses to package a mismatched engine.
+
+The app checks the `HammerControl-latest.json` release manifest at launch and
+at most once every 24 hours. Automatic checks can be turned off. A manual check
+always runs.
+
+When an update is available, the app downloads the pkg, verifies its SHA-256
+and notarized signature, then opens Installer for the administrator prompt. It
+never installs silently. See [Versioning and releases](../../docs/src/content/docs/reference/versioning.md).
+
 ## Privacy
 
-The app makes no network requests for status or updates. Everything is read
-from the local engine. Only the Dashboard action opens the configured control
-plane URL in the browser.
+Status and update runs stay local. The Dashboard action opens the configured
+control plane URL in the browser. Update checks contact GitHub and can be turned
+off in Settings.
 
 ## Layout
 

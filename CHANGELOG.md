@@ -11,7 +11,13 @@ All notable changes to this project are documented here. The format follows
 - One `HammerControl.pkg` installs the SwiftUI menu bar app, the engine, the root helper, the launchd jobs and a private swiftDialog copy. The user no longer installs the engine, the app and the prompt component separately.
 - The menu bar app now has onboarding and repair, validated settings, login item and notification opt-ins, auto-refresh, install confirmation, cancellation, diagnostics, a custom app icon and a template menu bar icon.
 - The app shows catalog identity, schedule, managed apps and per-app history from `status --json`.
-- Swift core tests cover config parsing, status decoding, formatting and process execution.
+- Deferrals can be applied from the menu bar for every pending update or from one app's detail view: 1 hour, 4 hours or tomorrow. The engine still enforces the deferral cap and deadline.
+- `patch-engine defer --for 1h|4h|tomorrow` applies a deferral without showing the prompt. `--app` scopes it to one app.
+- Automatic app update checks at most once a day, with an opt-out in Settings.
+- A `HammerControl-latest.json` manifest with version, pkg URL, SHA-256, release URL and notes.
+- The app verifies the installer SHA-256 and signature before opening Installer.
+- Health runs `patch-engine doctor --json`; Help covers deferrals, updates and privacy.
+- Swift core tests cover config parsing, status decoding, doctor decoding, version comparison, formatting and process execution.
 
 ### Changed
 

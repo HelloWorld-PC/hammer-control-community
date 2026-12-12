@@ -4,14 +4,92 @@ import HammerMenuCore
 struct ReleaseInfo: Identifiable, Sendable {
     let version: String
     let url: URL
-    let body: String
+    let pkgURL: URL?
+    let sha256: String?
+    let minMacOS: String?
+    let channel: String
+    let notes: String
     let publishedAt: String?
 
     var id: String { version }
+
+    var isNewer: Bool {
+        VersionComparator.compare(version, Brand.version) == .orderedDescending
+    }
 }
 
 enum UpdateChecker {
+    static var manifestURL: URL {
+        if let raw = ProcessInfo.processInfo.environment["HAMMER_UPDATE_MANIFEST_URL"],
+           let url = URL(string: raw)
+        {
+            return url
+        }
+
+        return URL(
+            string: "https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/HammerControl-latest.json"
+        )!
+    }
+
     static func latest() async throws -> ReleaseInfo {
+        if let release = try? await manifest() {
+            return release
+        }
+
+        return try await githubRelease()
+    }
+
+    private static func manifest() async throws -> ReleaseInfo {
+        var request = URLRequest(url: manifestURL)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("HammerControl/\(Brand.version)", forHTTPHeaderField: "User-Agent")
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw UpdateCheckError(message: "The update manifest is unavailable.")
+        }
+
+        struct Payload: Decodable {
+            let version: String
+            let minMacOS: String?
+            let channel: String?
+            let pkgURL: String?
+            let pkgSHA256: String?
+            let releaseURL: String?
+            let notes: String?
+            let publishedAt: String?
+
+            enum CodingKeys: String, CodingKey {
+                case version
+                case minMacOS = "min_macos"
+                case channel
+                case pkgURL = "pkg_url"
+                case pkgSHA256 = "pkg_sha256"
+                case releaseURL = "release_url"
+                case notes
+                case publishedAt = "published_at"
+            }
+        }
+
+        let payload = try JSONDecoder().decode(Payload.self, from: data)
+        let releaseURL = URL(string: payload.releaseURL ?? "")
+            ?? URL(string: "https://github.com/HelloWorld-PC/patch-engine/releases")!
+
+        return ReleaseInfo(
+            version: payload.version,
+            url: releaseURL,
+            pkgURL: payload.pkgURL.flatMap(URL.init(string:)),
+            sha256: payload.pkgSHA256,
+            minMacOS: payload.minMacOS,
+            channel: payload.channel ?? "stable",
+            notes: payload.notes ?? "Release notes are available on the release page.",
+            publishedAt: payload.publishedAt
+        )
+    }
+
+    private static func githubRelease() async throws -> ReleaseInfo {
         guard let url = URL(string: "https://api.github.com/repos/HelloWorld-PC/patch-engine/releases/latest") else {
             throw UpdateCheckError(message: "The release URL is invalid.")
         }
@@ -51,7 +129,11 @@ enum UpdateChecker {
         return ReleaseInfo(
             version: version,
             url: releaseURL,
-            body: payload.body,
+            pkgURL: nil,
+            sha256: nil,
+            minMacOS: nil,
+            channel: "stable",
+            notes: payload.body,
             publishedAt: payload.publishedAt
         )
     }

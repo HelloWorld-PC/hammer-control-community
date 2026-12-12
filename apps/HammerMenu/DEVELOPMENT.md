@@ -67,6 +67,44 @@ Engine logs are under:
 ~/Library/Logs/hammer-control
 ```
 
+## Test deferrals
+
+Build the engine first. Then use a temporary state file so you do not change
+your real deferrals:
+
+```sh
+mkdir -p /tmp/hc-defer-home/Library/Application\ Support/patch-engine
+cat > "/tmp/hc-defer-home/Library/Application Support/patch-engine/state.json" <<'JSON'
+{"apps":{"slack":{"app_name":"Slack","installed_version":"4.41.0","latest_version":"4.41.98","deferrals":0}}}
+JSON
+
+HOME=/tmp/hc-defer-home target/debug/patch-engine defer --for 4h
+HOME=/tmp/hc-defer-home target/debug/patch-engine defer --app slack --for tomorrow
+```
+
+The app calls the same command from the Defer menus.
+
+## Test the update manifest
+
+The update checker reads `HAMMER_UPDATE_MANIFEST_URL` in development:
+
+```sh
+cd /tmp
+python3 -m http.server 8099
+```
+
+Create `/tmp/HammerControl-latest.json` with a higher version and a real pkg
+URL, then run the app with:
+
+```sh
+HAMMER_UPDATE_MANIFEST_URL=http://localhost:8099/HammerControl-latest.json \
+  swift run
+```
+
+The install step verifies the pkg SHA-256 and signature. To test it end to end,
+use a Developer ID signed and notarized pkg. The local ad-hoc pkg is intentionally
+rejected by `spctl`.
+
 ## Tests
 
 ```sh

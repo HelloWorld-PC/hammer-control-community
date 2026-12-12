@@ -38,6 +38,13 @@ for binary in "$ENGINE_BIN" "$HELPER_BIN"; do
     fi
 done
 
+engine_version=$("$ENGINE_BIN" --version 2>/dev/null | awk '{print $2}')
+if [ "$engine_version" != "$VERSION" ]; then
+    echo "engine version $engine_version does not match pkg version $VERSION" >&2
+    echo "rebuild patch-engine and patch-engine-helper for $VERSION" >&2
+    exit 1
+fi
+
 if [ ! -d "$DIALOG_APP" ]; then
     echo "missing Dialog.app: $DIALOG_APP" >&2
     echo "set DIALOG_APP to a swiftDialog 2.5.6 Dialog.app bundle" >&2
@@ -64,7 +71,12 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$BUILD"
 
 cp "$APP_BIN" "$APP/Contents/MacOS/HammerMenu"
 cp "$PACKAGE/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
-cp "$PACKAGE/Resources/RELEASE_NOTES.md" "$APP/Contents/Resources/RELEASE_NOTES.md"
+NOTES="${RELEASE_NOTES:-$PACKAGE/Resources/RELEASE_NOTES.md}"
+if [ ! -f "$NOTES" ]; then
+    echo "missing release notes: $NOTES" >&2
+    exit 1
+fi
+cp "$NOTES" "$APP/Contents/Resources/RELEASE_NOTES.md"
 cp "$ROOT_DIR/packaging/uninstall.sh" "$APP/Contents/Resources/uninstall.sh"
 chmod +x "$APP/Contents/Resources/uninstall.sh"
 

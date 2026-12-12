@@ -10,6 +10,7 @@ final class StatusModel: ObservableObject {
     @Published var actionMessage: String?
     @Published var loading = false
     @Published var running = false
+    @Published var deferring = false
     @Published var launchAtLogin = false
     @Published var notificationsEnabled = false
     @Published var lastChecked: Date?
@@ -22,8 +23,13 @@ final class StatusModel: ObservableObject {
     @Published var availableRelease: ReleaseInfo?
     @Published var checkingForUpdates = false
     @Published var updateCheckMessage: String?
+    @Published var installingUpdate = false
+    @Published var updateInstallMessage: String?
+    @Published var autoCheckUpdates = true
 
     private let notificationsKey = "HammerMenu.notificationsEnabled"
+    private let autoCheckKey = "HammerMenu.autoCheckUpdates"
+    private let lastUpdateCheckKey = "HammerMenu.lastUpdateCheck"
     private let isPreview: Bool
     private var runHandle: ProcessHandle?
     private var refreshTask: Task<Void, Never>?
@@ -32,10 +38,14 @@ final class StatusModel: ObservableObject {
     init(autoRefresh: Bool = true, isPreview: Bool = false) {
         self.isPreview = isPreview
         notificationsEnabled = UserDefaults.standard.bool(forKey: notificationsKey)
+        autoCheckUpdates = UserDefaults.standard.object(forKey: autoCheckKey) as? Bool ?? true
         refreshLaunchAtLogin()
 
         if autoRefresh && !isPreview {
             refresh()
+            Task {
+                await autoCheckIfDue()
+            }
         }
     }
 
@@ -52,6 +62,25 @@ final class StatusModel: ObservableObject {
         status?.isUpToDate == true
     }
 
+    var allPendingDeferred: Bool {
+        guard let status, !status.pendingUpdates.isEmpty else {
+            return false
+        }
+
+        let now = Int(Date().timeIntervalSince1970)
+
+        return status.pendingUpdates.allSatisfy { ($0.deferUntil ?? 0) > now }
+    }
+
+    var nextDeferral: Int? {
+        let now = Int(Date().timeIntervalSince1970)
+
+        return status?.pendingUpdates
+            .compactMap(\.deferUntil)
+            .filter { $0 > now }
+            .min()
+    }
+
     var needsSetup: Bool {
         status == nil && !engineAvailable
     }
@@ -61,7 +90,10 @@ final class StatusModel: ObservableObject {
     }
 
     var engineVersionMismatch: Bool {
-        guard let engineVersion, engineVersion != "dev" else {
+        guard let engineVersion,
+              engineVersion != "dev",
+              Brand.version != "dev"
+        else {
             return false
         }
 
@@ -236,7 +268,7 @@ final class StatusModel: ObservableObject {
         doctorLoading = false
     }
 
-    func checkForUpdates() async {
+    func checkForUpdates(automatic: Bool = false) async {
         guard !isPreview, !checkingForUpdates else {
             return
         }
@@ -247,17 +279,107 @@ final class StatusModel: ObservableObject {
         do {
             let release = try await UpdateChecker.latest()
             availableRelease = release
+            UserDefaults.standard.set(Date(), forKey: lastUpdateCheckKey)
 
-            if VersionComparator.compare(release.version, Brand.version) == .orderedDescending {
-                updateCheckMessage = "Version \(release.version) is available."
-            } else {
+            if release.isNewer {
+                updateCheckMessage = "Hammer Control \(release.version) is available."
+            } else if !automatic {
                 updateCheckMessage = "You are on the latest version."
             }
         } catch {
-            updateCheckMessage = "Could not check for updates. \(error.localizedDescription)"
+            if !automatic {
+                updateCheckMessage = "Could not check for updates. \(error.localizedDescription)"
+            }
         }
 
         checkingForUpdates = false
+    }
+
+    func autoCheckIfDue() async {
+        guard !isPreview, autoCheckUpdates, Brand.version != "dev" else {
+            return
+        }
+
+        if let last = UserDefaults.standard.object(forKey: lastUpdateCheckKey) as? Date,
+           Date().timeIntervalSince(last) < 86_400
+        {
+            return
+        }
+
+        await checkForUpdates(automatic: true)
+    }
+
+    func setAutoCheckUpdates(_ enabled: Bool) {
+        autoCheckUpdates = enabled
+        UserDefaults.standard.set(enabled, forKey: autoCheckKey)
+
+        if enabled {
+            Task {
+                await autoCheckIfDue()
+            }
+        }
+    }
+
+    func installUpdate() {
+        guard let release = availableRelease,
+              release.isNewer,
+              release.pkgURL != nil,
+              !installingUpdate
+        else {
+            return
+        }
+
+        installingUpdate = true
+        updateInstallMessage = nil
+        error = nil
+
+        Task {
+            do {
+                let pkg = try await UpdateInstaller.prepare(release)
+                updateInstallMessage = "Verified. Installer opened; follow the prompts."
+                NSWorkspace.shared.open(pkg)
+            } catch {
+                updateInstallMessage = "Update failed: \(error.localizedDescription)"
+            }
+
+            installingUpdate = false
+        }
+    }
+
+    func deferUpdates(appId: String? = nil, period: DeferPeriod) {
+        guard !isPreview, !deferring, !running else {
+            return
+        }
+
+        deferring = true
+        actionMessage = nil
+        error = nil
+
+        var arguments = ["defer"]
+
+        if let appId {
+            arguments.append(contentsOf: ["--app", appId])
+        }
+
+        arguments.append(contentsOf: ["--for", period.rawValue])
+
+        Task {
+            let result = await ProcessRunner.run(
+                executable: Config.patchEngineBinary,
+                arguments: arguments,
+                timeout: 15
+            )
+
+            deferring = false
+
+            switch result {
+            case .success:
+                actionMessage = "Deferred for \(period.label.lowercased())."
+                refresh()
+            case .failure(let failure):
+                error = failure.message
+            }
+        }
     }
 
     func cancelRun() {

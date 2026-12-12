@@ -155,11 +155,25 @@ struct AppDetailView: View {
                 Button {
                     model.runAppUpdate(appId: update.appId, appName: update.app)
                 } label: {
-                    Label("Update this app", systemImage: "arrow.down.circle.fill")
+                    Label(deferred ? "Deferred" : "Update this app", systemImage: deferred ? "clock" : "arrow.down.circle.fill")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(Brand.forge)
                 .controlSize(.regular)
+                .disabled(deferred)
+
+                Menu {
+                    ForEach(DeferPeriod.allCases) { period in
+                        Button(period.label) {
+                            model.deferUpdates(appId: update.appId, period: period)
+                        }
+                    }
+                } label: {
+                    Label("Defer", systemImage: "clock.arrow.circlepath")
+                }
+                .menuStyle(.borderedButton)
+                .controlSize(.regular)
+                .disabled(deferred || update.deferralsLeft == 0)
 
                 Button {
                     copyDetails()
@@ -179,6 +193,16 @@ struct AppDetailView: View {
                 .help("Open logs")
 
                 Spacer()
+            }
+
+            if deferred, let until = update.deferUntil {
+                Text("Deferred \(Format.relative(until)).")
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
+            } else if update.deferralsLeft == 0 {
+                Text("No deferrals left for this update.")
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
             }
         }
     }
@@ -228,6 +252,14 @@ struct AppDetailView: View {
                 }
             }
         }
+    }
+
+    private var deferred: Bool {
+        guard let until = update.deferUntil else {
+            return false
+        }
+
+        return until > Int(Date().timeIntervalSince1970)
     }
 
     private func copyDetails() {

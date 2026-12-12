@@ -268,6 +268,15 @@ struct SettingsView: View {
 
                     DividerLine()
 
+                    Toggle(
+                        "Check for updates automatically",
+                        isOn: Binding(
+                            get: { model.autoCheckUpdates },
+                            set: { model.setAutoCheckUpdates($0) }
+                        )
+                    )
+                    .font(.system(size: 11))
+
                     HStack(spacing: 8) {
                         Button {
                             Task {
@@ -283,6 +292,7 @@ struct SettingsView: View {
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.small)
+                        .disabled(model.checkingForUpdates)
 
                         Button("What's new") {
                             notesVersion = Brand.version
@@ -302,20 +312,35 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    if let release = model.availableRelease,
-                       VersionComparator.compare(release.version, Brand.version) == .orderedDescending
-                    {
+                    if let release = model.availableRelease, release.isNewer {
                         HStack(spacing: 8) {
-                            Button("Open \(release.version)") {
-                                model.open(release.url)
+                            if release.pkgURL != nil {
+                                Button {
+                                    model.installUpdate()
+                                } label: {
+                                    if model.installingUpdate {
+                                        ProgressView()
+                                            .controlSize(.small)
+                                    } else {
+                                        Label("Install \(release.version)", systemImage: "arrow.down.circle.fill")
+                                    }
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .tint(Brand.forge)
+                                .controlSize(.small)
+                                .disabled(model.installingUpdate)
+                            } else {
+                                Button("Open release") {
+                                    model.open(release.url)
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .tint(Brand.forge)
+                                .controlSize(.small)
                             }
-                            .buttonStyle(.borderedProminent)
-                            .tint(Brand.forge)
-                            .controlSize(.small)
 
                             Button("Release notes") {
                                 notesVersion = release.version
-                                notesBody = release.body
+                                notesBody = release.notes
                                 notesURL = release.url
                                 showNotes = true
                             }
@@ -324,9 +349,21 @@ struct SettingsView: View {
 
                             Spacer()
                         }
+
+                        Text("The installer is checked against the release SHA-256 and notarized signature before Installer opens.")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.tertiary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
 
-                    Text("Checking for updates contacts GitHub only when you click it.")
+                    if let message = model.updateInstallMessage {
+                        Text(message)
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Text("Automatic checks contact GitHub at most once a day. Manual checks always run.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }

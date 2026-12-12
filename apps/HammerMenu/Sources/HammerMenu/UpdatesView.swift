@@ -25,6 +25,19 @@ struct UpdatesView: View {
                             row(update)
                         }
                         .buttonStyle(.plain)
+                        .contextMenu {
+                            ForEach(DeferPeriod.allCases) { period in
+                                Button("Defer \(period.label)") {
+                                    model.deferUpdates(appId: update.appId, period: period)
+                                }
+                                .disabled(
+                                    model.running ||
+                                        model.deferring ||
+                                        update.deferralsLeft == 0 ||
+                                        deferred(update)
+                                )
+                            }
+                        }
                     }
 
                     if filtered(status.pendingUpdates).isEmpty {
@@ -74,6 +87,14 @@ struct UpdatesView: View {
         }
     }
 
+    private func deferred(_ update: PendingUpdate) -> Bool {
+        guard let until = update.deferUntil else {
+            return false
+        }
+
+        return until > Int(Date().timeIntervalSince1970)
+    }
+
     private func row(_ update: PendingUpdate) -> some View {
         HStack(alignment: .top, spacing: 10) {
             RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -118,7 +139,7 @@ struct UpdatesView: View {
                 .monospacedDigit()
 
                 if let until = update.deferUntil {
-                    Text("Deferred until \(Format.relative(until))")
+                    Text("Deferred \(Format.relative(until))")
                         .font(.system(size: 9))
                         .foregroundStyle(.tertiary)
                 }

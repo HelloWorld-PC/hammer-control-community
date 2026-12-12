@@ -71,23 +71,36 @@ struct OverviewView: View {
 
     private func hero(_ status: StatusReport) -> some View {
         let upToDate = status.isUpToDate
+        let deferred = model.allPendingDeferred
+        let tint: Color = upToDate ? .green : (deferred ? .orange : Brand.forge)
+        let icon = upToDate
+            ? "checkmark.seal.fill"
+            : (deferred ? "clock.fill" : "arrow.down.circle.fill")
+        let title = upToDate
+            ? "Fleet is up to date"
+            : (deferred ? "Updates are deferred" : "Updates are ready")
+        let detail = upToDate
+            ? "No pending app updates."
+            : (deferred && model.nextDeferral != nil
+                ? "Next attempt \(Format.relative(model.nextDeferral))"
+                : names(status))
 
         return HStack(alignment: .center, spacing: 14) {
             ZStack {
                 Circle()
-                    .fill((upToDate ? Color.green : Brand.forge).opacity(0.12))
+                    .fill(tint.opacity(0.12))
                     .frame(width: 46, height: 46)
 
-                Image(systemName: upToDate ? "checkmark.seal.fill" : "arrow.down.circle.fill")
+                Image(systemName: icon)
                     .font(.system(size: 22, weight: .medium))
-                    .foregroundStyle(upToDate ? .green : Brand.forge)
+                    .foregroundStyle(tint)
             }
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(upToDate ? "Fleet is up to date" : "Updates are ready")
+                Text(title)
                     .font(.system(size: 16, weight: .semibold))
 
-                Text(upToDate ? "No pending app updates." : names(status))
+                Text(detail)
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
@@ -104,11 +117,11 @@ struct OverviewView: View {
         .padding(14)
         .background(
             RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
-                .fill((upToDate ? Color.green : Brand.forge).opacity(0.07))
+                .fill(tint.opacity(0.07))
         )
         .overlay(
             RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
-                .strokeBorder((upToDate ? Color.green : Brand.forge).opacity(0.16))
+                .strokeBorder(tint.opacity(0.16))
         )
     }
 

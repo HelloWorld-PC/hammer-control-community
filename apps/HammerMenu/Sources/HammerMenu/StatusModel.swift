@@ -572,7 +572,7 @@ final class StatusModel: ObservableObject {
         let escaped = script.path
             .replacingOccurrences(of: "\\", with: "\\\\")
             .replacingOccurrences(of: "\"", with: "\\\"")
-        let source = "do shell script \"/bin/sh \\\"\(escaped)\\\"\" with administrator privileges"
+        let source = "do shell script \"/bin/sh \" & quoted form of \"\(escaped)\" with administrator privileges"
 
         var details: NSDictionary?
         NSAppleScript(source: source)?.executeAndReturnError(&details)

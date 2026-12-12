@@ -32,7 +32,7 @@ pub trait FleetReporter {
 - `ReportContext` — report ID, collected-at time and `AssetIdentity`
 - `StatusReport` — pending updates, deferrals, managed apps, app history and recent runs
 
-`NoopFleetReporter` discards the report for builds that do not need a fleet. `patch-engine report` uses the directory's fleet reporter and the managed profile.
+`NoopFleetReporter` discards the report for builds that do not need a fleet. `patch-engine report` builds the envelope directly and uses the managed profile.
 
 ### Asset identity
 

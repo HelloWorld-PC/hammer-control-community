@@ -3,115 +3,182 @@ import SwiftUI
 struct ContentView: View {
     @ObservedObject var model: StatusModel
 
+    @State private var tab: Tab = .overview
+    @State private var route: Route = .main
+
+    enum Tab: String, CaseIterable, Identifiable {
+        case overview
+        case updates
+        case activity
+
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .overview: return "Overview"
+            case .updates: return "Updates"
+            case .activity: return "Activity"
+            }
+        }
+    }
+
+    enum Route {
+        case main
+        case settings
+        case about
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             header
+
             Divider()
-            content
+
+            switch route {
+            case .settings:
+                SettingsView(model: model) { route = .main }
+            case .about:
+                AboutView { route = .main }
+            case .main:
+                tabBar
+                content
+                Divider()
+                actionBar
+            }
+
             Divider()
-            actions
+            footer
         }
-        .frame(width: 340)
+        .frame(width: 390)
     }
 
     private var header: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "hammer.fill")
-                .foregroundStyle(.tint)
-            Text("Hammer")
-                .font(.headline)
+        HStack(spacing: 9) {
+            BrandMark(size: 24)
+
+            VStack(alignment: .leading, spacing: 0) {
+                Text(Brand.name)
+                    .font(.system(size: 12, weight: .semibold))
+
+                Text(subtitle)
+                    .font(.system(size: 9))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+
             Spacer()
+
             if model.loading {
                 ProgressView()
                     .controlSize(.small)
             }
+
             Button {
                 model.refresh()
             } label: {
                 Image(systemName: "arrow.clockwise")
+                    .font(.system(size: 11, weight: .medium))
             }
             .buttonStyle(.plain)
             .help("Refresh status")
             .disabled(model.loading || model.running)
+
+            Menu {
+                menu
+            } label: {
+                Image(systemName: "ellipsis.circle")
+                    .font(.system(size: 12))
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .help("More")
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
+    }
+
+    private var subtitle: String {
+        if model.loading {
+            return "Checking…"
+        }
+
+        if let status = model.status {
+            if status.pendingCount == 0 {
+                return "Up to date · v\(Brand.version)"
+            }
+
+            return "\(Format.count(status.pendingCount, "update")) ready · v\(Brand.version)"
+        }
+
+        return "Open engine · v\(Brand.version)"
+    }
+
+    @ViewBuilder
+    private var menu: some View {
+        Button("Open \(Brand.name)") { model.openHammerControl() }
+        Button("Run update") { model.runUpdate() }
+            .disabled(model.running || model.loading)
+        Button("Refresh") { model.refresh() }
+            .disabled(model.loading)
+
+        Divider()
+
+        Button("Open logs") { model.openLogs() }
+        Button("Copy diagnostics") { model.copyDiagnostics() }
+
+        Divider()
+
+        Button("Settings…") { route = .settings }
+        Button("About \(Brand.name)") { route = .about }
+
+        Divider()
+
+        Button("Quit \(Brand.name)") { model.quit() }
+    }
+
+    private var tabBar: some View {
+        HStack(spacing: 0) {
+            ForEach(Tab.allCases) { item in
+                Button {
+                    tab = item
+                } label: {
+                    Text(item.title)
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(tab == item ? Color.primary : Color.secondary)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .overlay(alignment: .bottom) {
+                            Rectangle()
+                                .fill(tab == item ? Brand.forge : Color.clear)
+                                .frame(height: 2)
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+
+            Spacer()
+        }
+        .padding(.horizontal, 6)
+        .overlay(alignment: .bottom) {
+            Divider()
+        }
     }
 
     @ViewBuilder
     private var content: some View {
-        if let error = model.error {
-            Text(error)
-                .font(.caption)
-                .foregroundStyle(.red)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
-        } else if let status = model.status {
-            report(status)
-        } else {
-            Text(model.loading ? "Reading patch-engine…" : "No status available.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .padding(16)
+        switch tab {
+        case .overview:
+            OverviewView(model: model) { tab = .updates }
+        case .updates:
+            UpdatesView(model: model)
+        case .activity:
+            ActivityView(model: model)
         }
     }
 
-    private func report(_ status: StatusReport) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 8) {
-                    metric("Pending", value: "\(status.pendingCount)")
-                    metric("Deferrals", value: "\(status.deferralsLeft)")
-                    metric("Last run", value: relativeTime(status.lastRun))
-                }
-
-                if status.pendingUpdates.isEmpty {
-                    Label("Everything is up to date.", systemImage: "checkmark.circle")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("Pending updates")
-                        .font(.subheadline.weight(.semibold))
-
-                    VStack(alignment: .leading, spacing: 8) {
-                        ForEach(status.pendingUpdates) { update in
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(update.app)
-                                    .font(.callout.weight(.medium))
-                                Text(versionLine(update))
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                if update.deferralsLeft > 0 {
-                                    Text("\(update.deferralsLeft) deferrals left")
-                                        .font(.caption2)
-                                        .foregroundStyle(.tertiary)
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                    }
-                }
-
-                if let error = status.lastError, !error.isEmpty {
-                    Text(error)
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Text("patch-engine \(status.engineVersion)")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(16)
-        }
-        .frame(maxHeight: 360)
-    }
-
-    private var actions: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
+    private var actionBar: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 7) {
                 Button {
                     model.runUpdate()
                 } label: {
@@ -123,59 +190,53 @@ struct ContentView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
+                .tint(Brand.forge)
+                .controlSize(.small)
                 .disabled(model.running || model.loading)
 
                 Button {
                     model.openHammerControl()
                 } label: {
-                    Label("Hammer Control", systemImage: "safari")
+                    Label("Dashboard", systemImage: "safari")
                 }
                 .buttonStyle(.bordered)
+                .controlSize(.small)
 
                 Button {
                     model.openLogs()
                 } label: {
-                    Label("Logs", systemImage: "doc.text")
+                    Image(systemName: "doc.text")
                 }
                 .buttonStyle(.bordered)
+                .controlSize(.small)
+                .help("Open logs")
+
+                Spacer()
             }
 
             if let message = model.actionMessage {
                 Text(message)
-                    .font(.caption)
+                    .font(.system(size: 9))
                     .foregroundStyle(.secondary)
             }
         }
-        .padding(16)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
     }
 
-    private func metric(_ label: String, value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(label)
-                .font(.caption2)
+    private var footer: some View {
+        HStack {
+            Text(Brand.copyright)
+                .font(.system(size: 8))
                 .foregroundStyle(.tertiary)
-            Text(value)
-                .font(.title3.weight(.semibold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+
+            Spacer()
+
+            Text("v\(Brand.version)")
+                .font(.system(size: 8))
+                .foregroundStyle(.tertiary)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
-        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
-    }
-
-    private func versionLine(_ update: PendingUpdate) -> String {
-        let installed = update.installedVersion ?? "not installed"
-        let latest = update.latestVersion ?? "unknown"
-        return "\(installed) → \(latest)"
-    }
-
-    private func relativeTime(_ timestamp: Int?) -> String {
-        guard let timestamp else {
-            return "Never"
-        }
-
-        let date = Date(timeIntervalSince1970: TimeInterval(timestamp))
-        return RelativeDateTimeFormatter().localizedString(for: date, relativeTo: Date())
+        .padding(.horizontal, 14)
+        .padding(.vertical, 6)
     }
 }

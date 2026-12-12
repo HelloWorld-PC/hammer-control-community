@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import ServiceManagement
 
 @MainActor
 final class StatusModel: ObservableObject {
@@ -8,10 +9,13 @@ final class StatusModel: ObservableObject {
     @Published var actionMessage: String?
     @Published var loading = false
     @Published var running = false
+    @Published var launchAtLogin = false
 
     init() {
         refresh()
+        refreshLaunchAtLogin()
     }
+
 
     func refresh() {
         guard !loading else { return }
@@ -64,7 +68,72 @@ final class StatusModel: ObservableObject {
     }
 
     func openLogs() {
+        try? FileManager.default.createDirectory(
+            at: Config.logsDirectory,
+            withIntermediateDirectories: true
+        )
         NSWorkspace.shared.open(Config.logsDirectory)
+    }
+
+    func open(_ url: URL) {
+        NSWorkspace.shared.open(url)
+    }
+
+    func saveSettings(enginePath: String, hammerURL: String) {
+        Config.update([
+            "PATCH_ENGINE_BIN": enginePath,
+            "HAMMER_URL": hammerURL,
+        ])
+        actionMessage = "Settings saved."
+        refresh()
+    }
+
+    func refreshLaunchAtLogin() {
+        launchAtLogin = SMAppService.mainApp.status == .enabled
+    }
+
+    func setLaunchAtLogin(_ enabled: Bool) {
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+
+            actionMessage = enabled ? "Hammer Control will open at login." : "Login item removed."
+        } catch {
+            self.error = "Login item: \(error.localizedDescription)"
+        }
+
+        refreshLaunchAtLogin()
+    }
+
+    func copyDiagnostics() {
+        var lines = [
+            "\(Brand.name) \(Brand.version) (\(Brand.build))",
+            "Engine: \(Config.patchEngineBinary)",
+            "Control plane: \(Config.hammerURL?.absoluteString ?? "not set")",
+        ]
+
+        if let status {
+            lines.append("Engine version: \(status.engineVersion)")
+            lines.append("Pending: \(status.pendingCount)")
+            lines.append("Deferrals left: \(status.deferralsLeft)")
+            lines.append("Last run: \(status.lastRun.map(String.init) ?? "never")")
+        }
+
+        if let error {
+            lines.append("Error: \(error)")
+        }
+
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(lines.joined(separator: "\n"), forType: .string)
+        actionMessage = "Diagnostics copied."
+    }
+
+    func quit() {
+        NSApp.terminate(nil)
     }
 
     nonisolated private static func loadStatus() -> Result<StatusReport, HammerError> {

@@ -20,11 +20,37 @@ enum Config {
     }
 
     static var hammerURL: URL? {
-        guard let raw = values["HAMMER_URL"], !raw.isEmpty else {
-            return nil
+        if let raw = values["HAMMER_URL"], !raw.isEmpty, let url = URL(string: raw) {
+            return url
         }
 
-        return URL(string: raw)
+        return URL(string: "https://app.hammercontrol.com")
+    }
+
+    /// Rewrites report.env, keeping every key the app does not manage.
+    static func update(_ updates: [String: String]) {
+        var current = values
+
+        for (key, value) in updates {
+            let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+
+            if trimmed.isEmpty {
+                current.removeValue(forKey: key)
+            } else {
+                current[key] = trimmed
+            }
+        }
+
+        let text = current
+            .sorted { $0.key.localizedStandardCompare($1.key) == .orderedAscending }
+            .map { "\($0.key)=\($0.value)" }
+            .joined(separator: "\n")
+
+        try? FileManager.default.createDirectory(
+            at: supportDirectory,
+            withIntermediateDirectories: true
+        )
+        try? (text + "\n").write(to: reportConfigURL, atomically: true, encoding: .utf8)
     }
 
     static var values: [String: String] {

@@ -1,7 +1,10 @@
-# HammerMenu
+# Hammer Control menu bar app
 
-A small macOS menu bar app for the end user. It reads `patch-engine status
---json` and offers the actions a person needs without opening a terminal.
+The menu bar app for the end user. It reads `patch-engine status --json` and
+offers the actions a person needs without opening a terminal.
+
+The app ships as **Hammer Control**. The executable and package stay
+`HammerMenu` so existing packaging and login items keep working.
 
 ## Requirements
 
@@ -37,18 +40,32 @@ The app reads `~/Library/Application Support/hammer-control/report.env`:
 
 ```sh
 PATCH_ENGINE_BIN=/usr/local/bin/patch-engine
-HAMMER_URL=https://hammer.example.com
+HAMMER_URL=https://app.hammercontrol.com
 ```
 
-`HAMMER_URL` is only used for the **Hammer Control** button. The app makes no
-network requests of its own.
+`HAMMER_URL` is used for the dashboard action. It defaults to the hosted control
+plane. The app makes no network requests of its own.
+
+Settings inside the app edit the same file and can toggle the login item.
+
+## Views
+
+- **Overview**: current state, pending count, deferrals, next updates and the
+  last run.
+- **Updates**: every pending app with installed and approved versions.
+- **Activity**: recent runs with outcome, installed and failed counts.
+- **Settings**: engine path, control plane URL, login item and the config folder.
+- **About**: version, copyright, docs, privacy and source links.
+
+The menu has Open Hammer Control, Run update, Refresh, Open logs, Copy
+diagnostics, Settings, About and Quit.
 
 ## Actions
 
-- **Refresh** re-reads the local status.
 - **Run update** runs `patch-engine run` and refreshes afterwards.
-- **Hammer Control** opens the configured control plane.
+- **Dashboard** opens the configured control plane.
+- **Refresh** re-reads the local status.
 - **Logs** opens `~/Library/Logs/hammer-control`.
 
 Pending updates show the installed and latest version plus remaining
-deferrals. The footer shows the engine version.
+deferrals. The footer shows the app version and copyright.

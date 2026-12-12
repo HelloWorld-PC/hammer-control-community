@@ -5,10 +5,17 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var model: StatusModel
     let onClose: () -> Void
+    let onOpenHealth: () -> Void
+    let onOpenHelp: () -> Void
 
     @State private var enginePath = ""
     @State private var hammerURL = ""
     @State private var saving = false
+    @State private var showNotes = false
+    @State private var notesVersion = Brand.version
+    @State private var notesBody = ReleaseNotes.bundled
+    @State private var notesURL: URL?
+    @State private var showUninstall = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -35,7 +42,9 @@ struct SettingsView: View {
                     engineSection
                     controlPlaneSection
                     startupSection
+                    updatesSection
                     diagnosticsSection
+                    dangerZone
 
                     if let error = model.error {
                         ErrorBanner(message: error)
@@ -73,6 +82,27 @@ struct SettingsView: View {
         .onAppear {
             enginePath = model.enginePath
             hammerURL = Config.hammerURL?.absoluteString ?? ""
+        }
+        .sheet(isPresented: $showNotes) {
+            ReleaseNotesView(
+                title: "What's new",
+                version: notesVersion,
+                notes: notesBody,
+                url: notesURL,
+                onClose: { showNotes = false }
+            )
+        }
+        .confirmationDialog(
+            "Uninstall Hammer Control?",
+            isPresented: $showUninstall,
+            titleVisibility: .visible
+        ) {
+            Button("Uninstall", role: .destructive) {
+                model.uninstall()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This removes the app, engine, helper, launchd jobs, logs and local state. This cannot be undone.")
         }
     }
 
@@ -142,6 +172,22 @@ struct SettingsView: View {
                     Text("Used only for the Dashboard action.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
+
+                    HStack(spacing: 8) {
+                        Button("Open dashboard") {
+                            model.openHammerControl()
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+
+                        Button("Open evidence") {
+                            if let base = Config.hammerURL {
+                                model.open(base.appendingPathComponent("modules/evidence"))
+                            }
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                    }
                 }
             }
         }
@@ -183,6 +229,111 @@ struct SettingsView: View {
         }
     }
 
+    private var updatesSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionHeader(title: "Updates")
+
+            Card {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text("App")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+
+                        Spacer()
+
+                        Text("v\(Brand.version) (\(Brand.build))")
+                            .font(.system(size: 11, weight: .medium))
+                            .monospacedDigit()
+                    }
+
+                    HStack {
+                        Text("Engine")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+
+                        Spacer()
+
+                        Text(model.engineVersion.map { "v\($0)" } ?? "not reported")
+                            .font(.system(size: 11, weight: .medium))
+                            .monospacedDigit()
+                    }
+
+                    if model.engineVersionMismatch {
+                        Text("The app and engine versions differ. Install the matching HammerControl.pkg.")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.orange)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    DividerLine()
+
+                    HStack(spacing: 8) {
+                        Button {
+                            Task {
+                                await model.checkForUpdates()
+                            }
+                        } label: {
+                            if model.checkingForUpdates {
+                                ProgressView()
+                                    .controlSize(.small)
+                            } else {
+                                Text("Check for updates")
+                            }
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+
+                        Button("What's new") {
+                            notesVersion = Brand.version
+                            notesBody = ReleaseNotes.bundled
+                            notesURL = nil
+                            showNotes = true
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+
+                        Spacer()
+                    }
+
+                    if let message = model.updateCheckMessage {
+                        Text(message)
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                    }
+
+                    if let release = model.availableRelease,
+                       VersionComparator.compare(release.version, Brand.version) == .orderedDescending
+                    {
+                        HStack(spacing: 8) {
+                            Button("Open \(release.version)") {
+                                model.open(release.url)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(Brand.forge)
+                            .controlSize(.small)
+
+                            Button("Release notes") {
+                                notesVersion = release.version
+                                notesBody = release.body
+                                notesURL = release.url
+                                showNotes = true
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+
+                            Spacer()
+                        }
+                    }
+
+                    Text("Checking for updates contacts GitHub only when you click it.")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+        }
+    }
+
     private var diagnosticsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Support")
@@ -209,11 +360,46 @@ struct SettingsView: View {
                         .controlSize(.small)
                     }
 
+                    HStack(spacing: 8) {
+                        Button("Run diagnostics") {
+                            onOpenHealth()
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+
+                        Button("Help") {
+                            onOpenHelp()
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                    }
+
                     Text(Config.reportConfigURL.path)
                         .font(.system(size: 9, design: .monospaced))
                         .foregroundStyle(.tertiary)
                         .lineLimit(1)
                         .truncationMode(.middle)
+                }
+            }
+        }
+    }
+
+    private var dangerZone: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionHeader(title: "Uninstall")
+
+            Card {
+                VStack(alignment: .leading, spacing: 7) {
+                    Text("Remove Hammer Control from this Mac, including the engine, helper and local state.")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Button("Uninstall Hammer Control…", role: .destructive) {
+                        showUninstall = true
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
                 }
             }
         }
@@ -252,5 +438,5 @@ struct SettingsView: View {
 }
 
 #Preview("Settings") {
-    SettingsView(model: .preview(), onClose: {})
+    SettingsView(model: .preview(), onClose: {}, onOpenHealth: {}, onOpenHelp: {})
 }

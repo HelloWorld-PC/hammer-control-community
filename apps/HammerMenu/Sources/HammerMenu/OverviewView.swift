@@ -5,6 +5,7 @@ import SwiftUI
 struct OverviewView: View {
     @ObservedObject var model: StatusModel
     let onShowUpdates: () -> Void
+    let onShowApps: () -> Void
     let onOpenSettings: () -> Void
 
     var body: some View {
@@ -206,7 +207,7 @@ struct OverviewView: View {
     @ViewBuilder
     private func fleet(_ status: StatusReport) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            SectionHeader(title: "Fleet")
+            SectionHeader(title: "Fleet", actionTitle: "View all", action: onShowApps)
 
             Card {
                 VStack(alignment: .leading, spacing: 9) {
@@ -342,5 +343,5 @@ struct OverviewView: View {
 }
 
 #Preview("Overview") {
-    OverviewView(model: .preview(), onShowUpdates: {}, onOpenSettings: {})
+    OverviewView(model: .preview(), onShowUpdates: {}, onShowApps: {}, onOpenSettings: {})
 }

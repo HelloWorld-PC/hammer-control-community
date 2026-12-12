@@ -97,4 +97,21 @@ enum PreviewData {
 
         return try! JSONDecoder().decode(StatusReport.self, from: Data(json.utf8))
     }
+
+    static var doctor: DoctorReport {
+        let json = """
+        {
+          "engine_version": "0.2.5",
+          "checks": [
+            { "name": "platform", "status": "ok", "detail": "macOS 15.2 on arm64" },
+            { "name": "catalog", "status": "ok", "detail": "signed catalog loaded" },
+            { "name": "helper", "status": "ok", "detail": "daemon loaded" },
+            { "name": "schedule", "status": "warn", "detail": "next check is due in 20 minutes" }
+          ],
+          "summary": { "ok": 3, "warn": 1, "fail": 0 }
+        }
+        """
+
+        return try! JSONDecoder().decode(DoctorReport.self, from: Data(json.utf8))
+    }
 }

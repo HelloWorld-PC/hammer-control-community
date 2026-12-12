@@ -3,6 +3,7 @@ import SwiftUI
 
 struct UpdatesView: View {
     @ObservedObject var model: StatusModel
+    let onSelect: (PendingUpdate) -> Void
     @State private var query = ""
 
     var body: some View {
@@ -18,7 +19,12 @@ struct UpdatesView: View {
                     }
 
                     ForEach(filtered(status.pendingUpdates)) { update in
-                        row(update)
+                        Button {
+                            onSelect(update)
+                        } label: {
+                            row(update)
+                        }
+                        .buttonStyle(.plain)
                     }
 
                     if filtered(status.pendingUpdates).isEmpty {
@@ -117,7 +123,13 @@ struct UpdatesView: View {
                         .foregroundStyle(.tertiary)
                 }
             }
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(.tertiary)
+                .padding(.top, 2)
         }
+        .contentShape(Rectangle())
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 10))
@@ -125,5 +137,5 @@ struct UpdatesView: View {
 }
 
 #Preview("Updates") {
-    UpdatesView(model: .preview())
+    UpdatesView(model: .preview(), onSelect: { _ in })
 }

@@ -64,6 +64,9 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$BUILD"
 
 cp "$APP_BIN" "$APP/Contents/MacOS/HammerMenu"
 cp "$PACKAGE/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+cp "$PACKAGE/Resources/RELEASE_NOTES.md" "$APP/Contents/Resources/RELEASE_NOTES.md"
+cp "$ROOT_DIR/packaging/uninstall.sh" "$APP/Contents/Resources/uninstall.sh"
+chmod +x "$APP/Contents/Resources/uninstall.sh"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

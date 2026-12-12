@@ -16,6 +16,12 @@ final class StatusModel: ObservableObject {
     @Published var runStartedAt: Date?
     @Published var enginePath = Config.patchEngineBinary
     @Published var engineAvailable = Config.isExecutable(Config.patchEngineBinary)
+    @Published var doctorReport: DoctorReport?
+    @Published var doctorLoading = false
+    @Published var doctorError: String?
+    @Published var availableRelease: ReleaseInfo?
+    @Published var checkingForUpdates = false
+    @Published var updateCheckMessage: String?
 
     private let notificationsKey = "HammerMenu.notificationsEnabled"
     private let isPreview: Bool
@@ -38,6 +44,7 @@ final class StatusModel: ObservableObject {
         model.status = status
         model.lastChecked = Date()
         model.engineAvailable = status != nil
+        model.doctorReport = PreviewData.doctor
         return model
     }
 
@@ -51,6 +58,14 @@ final class StatusModel: ObservableObject {
 
     var engineVersion: String? {
         status?.engineVersion
+    }
+
+    var engineVersionMismatch: Bool {
+        guard let engineVersion, engineVersion != "dev" else {
+            return false
+        }
+
+        return VersionComparator.compare(engineVersion, Brand.version) != .orderedSame
     }
 
     func refresh() {
@@ -108,12 +123,35 @@ final class StatusModel: ObservableObject {
     }
 
     func runUpdate() {
-        guard !isPreview, !running else {
+        guard (status?.pendingCount ?? 0) > 0 else {
+            actionMessage = "Everything is up to date."
             return
         }
 
-        guard (status?.pendingCount ?? 0) > 0 else {
-            actionMessage = "Everything is up to date."
+        run(
+            arguments: ["run"],
+            successMessage: "Update finished. Refreshing status…",
+            notificationTitle: "Update finished",
+            notificationBody: "Hammer Control finished the run."
+        )
+    }
+
+    func runAppUpdate(appId: String, appName: String) {
+        run(
+            arguments: ["run", "--app", appId],
+            successMessage: "\(appName) update finished. Refreshing status…",
+            notificationTitle: "\(appName) updated",
+            notificationBody: "The update finished."
+        )
+    }
+
+    private func run(
+        arguments: [String],
+        successMessage: String,
+        notificationTitle: String,
+        notificationBody: String
+    ) {
+        guard !isPreview, !running else {
             return
         }
 
@@ -129,7 +167,7 @@ final class StatusModel: ObservableObject {
         Task {
             let result = await ProcessRunner.run(
                 executable: path,
-                arguments: ["run"],
+                arguments: arguments,
                 timeout: nil,
                 handle: handle,
                 environment: Config.dialogEnvironment
@@ -141,11 +179,11 @@ final class StatusModel: ObservableObject {
 
             switch result {
             case .success:
-                actionMessage = "Update finished. Refreshing status…"
+                actionMessage = successMessage
                 if notificationsEnabled {
                     NotificationService.shared.send(
-                        title: "Update finished",
-                        body: "Hammer Control finished the run."
+                        title: notificationTitle,
+                        body: notificationBody
                     )
                 }
             case .failure(let failure):
@@ -164,6 +202,62 @@ final class StatusModel: ObservableObject {
 
             refresh()
         }
+    }
+
+    func runDoctor() async {
+        guard !isPreview, !doctorLoading else {
+            return
+        }
+
+        doctorLoading = true
+        doctorError = nil
+
+        let result = await ProcessRunner.run(
+            executable: Config.patchEngineBinary,
+            arguments: ["doctor", "--json"],
+            timeout: 30,
+            allowNonZero: true
+        )
+
+        switch result {
+        case .success(let output):
+            do {
+                doctorReport = try JSONDecoder().decode(
+                    DoctorReport.self,
+                    from: Data(output.stdout.utf8)
+                )
+            } catch {
+                doctorError = "Could not read the diagnostics output. \(error.localizedDescription)"
+            }
+        case .failure(let failure):
+            doctorError = failure.message
+        }
+
+        doctorLoading = false
+    }
+
+    func checkForUpdates() async {
+        guard !isPreview, !checkingForUpdates else {
+            return
+        }
+
+        checkingForUpdates = true
+        updateCheckMessage = nil
+
+        do {
+            let release = try await UpdateChecker.latest()
+            availableRelease = release
+
+            if VersionComparator.compare(release.version, Brand.version) == .orderedDescending {
+                updateCheckMessage = "Version \(release.version) is available."
+            } else {
+                updateCheckMessage = "You are on the latest version."
+            }
+        } catch {
+            updateCheckMessage = "Could not check for updates. \(error.localizedDescription)"
+        }
+
+        checkingForUpdates = false
     }
 
     func cancelRun() {
@@ -335,6 +429,28 @@ final class StatusModel: ObservableObject {
         pasteboard.clearContents()
         pasteboard.setString(lines.joined(separator: "\n"), forType: .string)
         actionMessage = "Diagnostics copied."
+    }
+
+    func uninstall() {
+        guard let script = Bundle.main.url(forResource: "uninstall", withExtension: "sh") else {
+            error = "Uninstall is available from the installed app in /Applications."
+            return
+        }
+
+        let escaped = script.path
+            .replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "\"", with: "\\\"")
+        let source = "do shell script \"/bin/sh \\\"\(escaped)\\\"\" with administrator privileges"
+
+        var details: NSDictionary?
+        NSAppleScript(source: source)?.executeAndReturnError(&details)
+
+        if let details, details.count > 0 {
+            error = "Uninstall failed: \(details[NSAppleScript.errorMessage] ?? "unknown error")"
+            return
+        }
+
+        NSApp.terminate(nil)
     }
 
     func quit() {

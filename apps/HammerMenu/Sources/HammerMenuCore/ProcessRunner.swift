@@ -81,7 +81,8 @@ public enum ProcessRunner {
         arguments: [String],
         timeout: TimeInterval? = 15,
         handle: ProcessHandle? = nil,
-        environment: [String: String]? = nil
+        environment: [String: String]? = nil,
+        allowNonZero: Bool = false
     ) async -> Result<ProcessOutput, ProcessRunnerError> {
         await Task.detached(priority: .userInitiated) {
             runBlocking(
@@ -89,7 +90,8 @@ public enum ProcessRunner {
                 arguments: arguments,
                 timeout: timeout,
                 handle: handle,
-                environment: environment
+                environment: environment,
+                allowNonZero: allowNonZero
             )
         }.value
     }
@@ -99,7 +101,8 @@ public enum ProcessRunner {
         arguments: [String],
         timeout: TimeInterval?,
         handle: ProcessHandle?,
-        environment: [String: String]?
+        environment: [String: String]?,
+        allowNonZero: Bool
     ) -> Result<ProcessOutput, ProcessRunnerError> {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: executable)
@@ -186,7 +189,7 @@ public enum ProcessRunner {
             duration: duration
         )
 
-        if process.terminationStatus != 0 {
+        if process.terminationStatus != 0 && !allowNonZero {
             let detail = result.stderr.isEmpty ? result.stdout : result.stderr
             return .failure(.nonZero(result.exitCode, detail))
         }

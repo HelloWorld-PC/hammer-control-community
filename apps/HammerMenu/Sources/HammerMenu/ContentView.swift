@@ -7,11 +7,13 @@ struct ContentView: View {
     @State private var tab: Tab = .overview
     @State private var route: Route = .main
     @State private var showRunConfirmation = false
+    @State private var selectedUpdate: PendingUpdate?
 
     enum Tab: String, CaseIterable, Hashable, Identifiable {
         case overview
         case updates
         case activity
+        case apps
 
         var id: String { rawValue }
 
@@ -20,6 +22,7 @@ struct ContentView: View {
             case .overview: return "Overview"
             case .updates: return "Updates"
             case .activity: return "Activity"
+            case .apps: return "Apps"
             }
         }
     }
@@ -28,6 +31,8 @@ struct ContentView: View {
         case main
         case settings
         case about
+        case health
+        case help
     }
 
     var body: some View {
@@ -40,9 +45,18 @@ struct ContentView: View {
                 DividerLine()
 
                 if route == .settings {
-                    SettingsView(model: model) { route = .main }
+                    SettingsView(
+                        model: model,
+                        onClose: { route = .main },
+                        onOpenHealth: { route = .health },
+                        onOpenHelp: { route = .help }
+                    )
                 } else if route == .about {
                     AboutView { route = .main }
+                } else if route == .health {
+                    HealthView(model: model) { route = .main }
+                } else if route == .help {
+                    HelpView(model: model) { route = .main }
                 } else if model.needsSetup {
                     SetupView(model: model) { route = .settings }
                 } else {
@@ -76,6 +90,9 @@ struct ContentView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("This runs patch-engine with your current policy. Some installs may require a restart.")
+        }
+        .sheet(item: $selectedUpdate) { update in
+            AppDetailView(model: model, update: update)
         }
     }
 
@@ -175,6 +192,18 @@ struct ContentView: View {
         }
 
         Button {
+            route = .health
+        } label: {
+            Label("Run diagnostics", systemImage: "stethoscope")
+        }
+
+        Button {
+            route = .help
+        } label: {
+            Label("Help", systemImage: "questionmark.circle")
+        }
+
+        Button {
             model.open(Brand.releases)
         } label: {
             Label("Check for app updates", systemImage: "arrow.triangle.2.circlepath")
@@ -239,12 +268,17 @@ struct ContentView: View {
             OverviewView(
                 model: model,
                 onShowUpdates: { tab = .updates },
+                onShowApps: { tab = .apps },
                 onOpenSettings: { route = .settings }
             )
         case .updates:
-            UpdatesView(model: model)
+            UpdatesView(model: model) { update in
+                selectedUpdate = update
+            }
         case .activity:
             ActivityView(model: model)
+        case .apps:
+            AppsView(model: model)
         }
     }
 

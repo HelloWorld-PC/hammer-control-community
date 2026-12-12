@@ -3,10 +3,14 @@
 //! The control plane URL and ingest token come from the root-owned managed
 //! profile. Environment variables are a development fallback only.
 
-use std::time::Duration;
+use patch_engine_core::Result;
 
-use patch_engine_core::{clock, FleetReport, ReportContext, Result, State};
+#[cfg(target_os = "macos")]
+use patch_engine_core::{clock, FleetReport, ReportContext, State};
+#[cfg(target_os = "macos")]
 use patch_engine_protocol::StatusReport;
+#[cfg(target_os = "macos")]
+use std::time::Duration;
 
 #[cfg(target_os = "macos")]
 use crate::profile::Profile;

@@ -1,10 +1,46 @@
 import AppKit
+import HammerMenuCore
 import SwiftUI
 
 enum Brand {
     static let name = "Hammer Control"
     static let shortName = "Hammer"
-    static let tagline = "Mac app patching and fleet assurance"
+    static var displayName: String {
+        #if ENTERPRISE
+            return "Hammer Control Enterprise"
+        #else
+            return "Hammer Control"
+        #endif
+    }
+
+    static var editionName: String {
+        #if ENTERPRISE
+            return "Enterprise"
+        #else
+            return "Community"
+        #endif
+    }
+
+    static var edition: Edition {
+        #if ENTERPRISE
+            return .enterprise
+        #else
+            return .community
+        #endif
+    }
+
+    static var tagline: String {
+        #if ENTERPRISE
+            return "Fleet patching, exposure and evidence"
+        #else
+            return "Local Mac patching. Open source."
+        #endif
+    }
+
+    static var versionLabel: String {
+        "\(version) (\(editionName.lowercased()))"
+    }
+
     static let company = "HelloWorld PC"
     static let copyright = "© 2026 HelloWorld PC"
 
@@ -116,7 +152,7 @@ struct BrandLockup: View {
             BrandMark(size: size)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text(Brand.name)
+                Text(Brand.displayName)
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.primary)
 

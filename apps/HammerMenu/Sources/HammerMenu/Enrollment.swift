@@ -1,0 +1,79 @@
+import Foundation
+import HammerMenuCore
+
+/// The environment a self-serve Mac is bound to.
+struct Enrollment: Codable, Sendable {
+    struct Organization: Codable, Sendable {
+        let name: String
+        let publicId: String
+
+        enum CodingKeys: String, CodingKey {
+            case name
+            case publicId = "public_id"
+        }
+    }
+
+    struct Environment: Codable, Sendable {
+        let name: String
+        let publicId: String
+        let kind: String
+
+        enum CodingKeys: String, CodingKey {
+            case name
+            case publicId = "public_id"
+            case kind
+        }
+    }
+
+    let organization: Organization
+    let environment: Environment
+    let controlPlaneURL: String
+    let dashboardURL: String
+    let ingestToken: String
+    let catalogURL: String?
+    let reportIntervalHours: Int
+    let enrolledAt: String
+
+    enum CodingKeys: String, CodingKey {
+        case organization
+        case environment
+        case controlPlaneURL = "control_plane_url"
+        case dashboardURL = "dashboard_url"
+        case ingestToken = "ingest_token"
+        case catalogURL = "catalog_url"
+        case reportIntervalHours = "report_interval_hours"
+        case enrolledAt = "enrolled_at"
+    }
+}
+
+enum EnrollmentStore {
+    static var path: URL {
+        Config.supportDirectory.appendingPathComponent("enrollment.json")
+    }
+
+    static func load() -> Enrollment? {
+        guard let data = try? Data(contentsOf: path) else {
+            return nil
+        }
+
+        return try? JSONDecoder().decode(Enrollment.self, from: data)
+    }
+
+    static func save(_ enrollment: Enrollment) throws {
+        let data = try JSONEncoder().encode(enrollment)
+
+        try FileManager.default.createDirectory(
+            at: Config.supportDirectory,
+            withIntermediateDirectories: true
+        )
+        try data.write(to: path, options: [.atomic])
+        try FileManager.default.setAttributes(
+            [.posixPermissions: 0o600],
+            ofItemAtPath: path.path
+        )
+    }
+
+    static func clear() {
+        try? FileManager.default.removeItem(at: path)
+    }
+}

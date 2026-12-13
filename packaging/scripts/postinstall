@@ -19,8 +19,12 @@ case "$console_user" in
     *)
         console_uid=$(id -u "$console_user" 2>/dev/null || true)
         if [ -n "$console_uid" ]; then
+            app="/Applications/Hammer Control.app"
+            if [ -d "/Applications/Hammer Control Enterprise.app" ]; then
+                app="/Applications/Hammer Control Enterprise.app"
+            fi
             launchctl asuser "$console_uid" \
-                sudo -u "$console_user" open "/Applications/Hammer Control.app" \
+                sudo -u "$console_user" open "$app" \
                 >/dev/null 2>&1 || true
         fi
         ;;

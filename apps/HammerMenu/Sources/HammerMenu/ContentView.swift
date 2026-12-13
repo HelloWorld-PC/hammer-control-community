@@ -4,6 +4,7 @@ import SwiftUI
 struct ContentView: View {
     @ObservedObject var model: StatusModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.openWindow) private var openWindow
 
     @State private var tab: Tab = .overview
     @State private var route: Route = .main
@@ -57,7 +58,9 @@ struct ContentView: View {
                     } else if route == .about {
                         AboutView(
                             onClose: { route = .main },
-                            onOpenChangelog: { route = .changelog }
+                            onOpenChangelog: { route = .changelog },
+                            edition: model.edition,
+                            licenseState: model.licenseState
                         )
                     } else if route == .changelog {
                         ChangelogView { route = .about }
@@ -110,9 +113,18 @@ struct ContentView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            BrandLockup(subtitle: subtitle, size: 26)
+            VStack(alignment: .leading, spacing: 2) {
+                BrandLockup(subtitle: subtitle, size: 26)
+                EditionPill(edition: model.edition, compact: true)
+            }
 
             Spacer(minLength: 8)
+
+            #if ENTERPRISE
+                IconButton(systemName: "macwindow", help: "Open the main window") {
+                    openWindow(id: "enterprise")
+                }
+            #endif
 
             if model.loading {
                 ProgressView()
@@ -183,11 +195,15 @@ struct ContentView: View {
         .disabled(model.loading)
         .keyboardShortcut("r", modifiers: .command)
 
-        Button {
-            model.openHammerControl()
-        } label: {
-            Label("Open dashboard", systemImage: "safari")
-        }
+        #if ENTERPRISE
+            if model.capabilities.controlPlane {
+                Button {
+                    model.openHammerControl()
+                } label: {
+                    Label("Open dashboard", systemImage: "safari")
+                }
+            }
+        #endif
 
         Divider()
 
@@ -215,20 +231,22 @@ struct ContentView: View {
             Label("Help", systemImage: "questionmark.circle")
         }
 
-        Button {
-            model.open(Brand.releases)
-        } label: {
-            Label("Check for app updates", systemImage: "arrow.triangle.2.circlepath")
-        }
-
-        if let release = model.availableRelease, release.isNewer, release.pkgURL != nil {
+        if model.capabilities.selfUpdate {
             Button {
-                model.installUpdate()
+                model.open(Brand.releases)
             } label: {
-                Label("Update and restart", systemImage: "arrow.down.circle")
+                Label("Check for app updates", systemImage: "arrow.triangle.2.circlepath")
             }
-            .help("Install Hammer Control \(release.version) and relaunch.")
-            .disabled(model.installingUpdate)
+
+            if let release = model.availableRelease, release.isNewer, release.pkgURL != nil {
+                Button {
+                    model.installUpdate()
+                } label: {
+                    Label("Update and restart", systemImage: "arrow.down.circle")
+                }
+                .help("Install Hammer Control \(release.version) and relaunch.")
+                .disabled(model.installingUpdate)
+            }
         }
 
         Divider()
@@ -243,7 +261,7 @@ struct ContentView: View {
         Button {
             route = .about
         } label: {
-            Label("About \(Brand.name)", systemImage: "info.circle")
+            Label("About \(Brand.displayName)", systemImage: "info.circle")
         }
 
         Button {
@@ -257,7 +275,7 @@ struct ContentView: View {
         Button {
             model.quit()
         } label: {
-            Label("Quit \(Brand.name)", systemImage: "power")
+            Label("Quit \(Brand.displayName)", systemImage: "power")
         }
         .keyboardShortcut("q", modifiers: .command)
     }
@@ -395,13 +413,17 @@ struct ContentView: View {
 
                     deferMenu
 
-                    Button {
-                        model.openHammerControl()
-                    } label: {
-                        Label("Dashboard", systemImage: "safari")
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.regular)
+                    #if ENTERPRISE
+                        if model.capabilities.controlPlane {
+                            Button {
+                                model.openHammerControl()
+                            } label: {
+                                Label("Dashboard", systemImage: "safari")
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.regular)
+                        }
+                    #endif
 
                     Button {
                         model.openLogs()
@@ -492,7 +514,7 @@ struct ContentView: View {
                     .monospacedDigit()
             }
             .buttonStyle(.plain)
-            .help("About \(Brand.name)")
+            .help("About \(Brand.displayName)")
         }
         .padding(.horizontal, Layout.horizontal)
         .padding(.vertical, 7)

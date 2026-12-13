@@ -17,9 +17,11 @@ struct ChangelogView: View {
                 Text("Changelog")
                     .font(.system(size: 13, weight: .semibold))
 
+                EditionPill(edition: Brand.edition, compact: true)
+
                 Spacer()
 
-                Text("v\(Brand.version)")
+                Text("v\(Brand.versionLabel)")
                     .font(.system(size: 10, design: .monospaced))
                     .foregroundStyle(.tertiary)
             }
@@ -42,20 +44,26 @@ struct ChangelogView: View {
             DividerLine()
 
             HStack {
-                Text("Version \(Brand.version) (\(Brand.build))")
+                Text("Version \(Brand.versionLabel) (\(Brand.build))")
                     .font(.system(size: 9))
                     .foregroundStyle(.tertiary)
                     .monospacedDigit()
 
                 Spacer()
 
-                Button {
-                    NSWorkspace.shared.open(Brand.releases)
-                } label: {
-                    Label("Open releases", systemImage: "arrow.up.right")
+                if Brand.edition == .community {
+                    Button {
+                        NSWorkspace.shared.open(Brand.releases)
+                    } label: {
+                        Label("Open releases", systemImage: "arrow.up.right")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                } else {
+                    Text("Enterprise releases are delivered by your administrator.")
+                        .font(.system(size: 9))
+                        .foregroundStyle(.tertiary)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
             }
             .padding(.horizontal, Layout.horizontal)
             .padding(.vertical, 9)

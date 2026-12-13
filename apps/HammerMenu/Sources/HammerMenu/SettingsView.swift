@@ -39,8 +39,21 @@ struct SettingsView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if showsLicenseBanner {
+                        LicenseBanner(
+                            state: model.licenseState,
+                            onOpenSupport: { model.open(Brand.support) }
+                        )
+                    }
+
                     engineSection
-                    controlPlaneSection
+
+                    #if ENTERPRISE
+                        if model.capabilities.controlPlane {
+                            controlPlaneSection
+                        }
+                    #endif
+
                     startupSection
                     updatesSection
                     diagnosticsSection
@@ -156,6 +169,16 @@ struct SettingsView: View {
         }
     }
 
+    private var showsLicenseBanner: Bool {
+        switch model.licenseState {
+        case .missing, .invalid:
+            return true
+        default:
+            return false
+        }
+    }
+
+    #if ENTERPRISE
     private var controlPlaneSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Control plane")
@@ -192,6 +215,8 @@ struct SettingsView: View {
             }
         }
     }
+
+    #endif
 
     private var startupSection: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -268,31 +293,35 @@ struct SettingsView: View {
 
                     DividerLine()
 
-                    Toggle(
-                        "Check for updates automatically",
-                        isOn: Binding(
-                            get: { model.autoCheckUpdates },
-                            set: { model.setAutoCheckUpdates($0) }
+                    if model.capabilities.selfUpdate {
+                        Toggle(
+                            "Check for updates automatically",
+                            isOn: Binding(
+                                get: { model.autoCheckUpdates },
+                                set: { model.setAutoCheckUpdates($0) }
+                            )
                         )
-                    )
-                    .font(.system(size: 11))
+                        .font(.system(size: 11))
+                    }
 
                     HStack(spacing: 8) {
-                        Button {
-                            Task {
-                                await model.checkForUpdates()
+                        if model.capabilities.selfUpdate {
+                            Button {
+                                Task {
+                                    await model.checkForUpdates()
+                                }
+                            } label: {
+                                if model.checkingForUpdates {
+                                    ProgressView()
+                                        .controlSize(.small)
+                                } else {
+                                    Text("Check for updates")
+                                }
                             }
-                        } label: {
-                            if model.checkingForUpdates {
-                                ProgressView()
-                                    .controlSize(.small)
-                            } else {
-                                Text("Check for updates")
-                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                            .disabled(model.checkingForUpdates)
                         }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                        .disabled(model.checkingForUpdates)
 
                         Button("What's new") {
                             notesVersion = Brand.version
@@ -306,13 +335,22 @@ struct SettingsView: View {
                         Spacer()
                     }
 
+                    if !model.capabilities.selfUpdate {
+                        Text("Updates are managed by your administrator.")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                    }
+
                     if let message = model.updateCheckMessage {
                         Text(message)
                             .font(.system(size: 10))
                             .foregroundStyle(.secondary)
                     }
 
-                    if let release = model.availableRelease, release.isNewer {
+                    if model.capabilities.selfUpdate,
+                       let release = model.availableRelease,
+                       release.isNewer
+                    {
                         HStack(spacing: 8) {
                             if release.pkgURL != nil {
                                 Button {
@@ -363,9 +401,13 @@ struct SettingsView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
-                    Text("Automatic checks contact GitHub at most once a day. Manual checks always run.")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.tertiary)
+                    Text(
+                        model.capabilities.selfUpdate
+                            ? "Automatic checks contact GitHub at most once a day. Manual checks always run."
+                            : "Your administrator controls Hammer Control updates."
+                    )
+                    .font(.system(size: 10))
+                    .foregroundStyle(.tertiary)
                 }
             }
         }

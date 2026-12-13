@@ -5,6 +5,11 @@
 set -eu
 
 pkill -f "/Applications/Hammer Control.app/Contents/MacOS/HammerMenu" 2>/dev/null || true
+pkill -f "/Applications/Hammer Control Enterprise.app/Contents/MacOS/HammerMenu" 2>/dev/null || true
+
+# Only one edition may hold the shared engine, helper and LaunchAgents. Remove
+# both app bundles before the payload installs the selected edition.
+rm -rf "/Applications/Hammer Control.app" "/Applications/Hammer Control Enterprise.app" 2>/dev/null || true
 
 # Give AppKit a moment to terminate before the bundle is replaced.
 sleep 1

@@ -2,7 +2,11 @@
 # Build one Hammer Control installer for macOS.
 #
 # Usage:
-#   packaging/build-hammer-control-pkg.sh <version>
+#   packaging/build-hammer-control-pkg.sh <version> [community|enterprise]
+#
+# The community build is the public open-source app. The enterprise build adds
+# the control plane views and requires a signed enterprise license at runtime.
+# Set FLAVOR instead of the second argument if you prefer.
 #
 # Optional:
 #   PATCH_ENGINE_BIN    path to the signed patch-engine binary
@@ -17,12 +21,35 @@
 # LaunchAgent and the private swiftDialog copy in one pass.
 set -eu
 
-VERSION="${1:?usage: build-hammer-control-pkg.sh <version>}"
+VERSION="${1:?usage: build-hammer-control-pkg.sh <version> [community|enterprise]}"
+FLAVOR="${2:-${FLAVOR:-community}}"
+
+case "$FLAVOR" in
+    community)
+        FLAVOR_TITLE="Community"
+        PKG_ID="com.helloworldpc.hammer-control.community"
+        APP_NAME="Hammer Control"
+        BUNDLE_ID="com.helloworldpc.hammer-control.community"
+        SWIFT_FLAGS=""
+        ;;
+    enterprise)
+        FLAVOR_TITLE="Enterprise"
+        PKG_ID="com.helloworldpc.hammer-control.enterprise"
+        APP_NAME="Hammer Control Enterprise"
+        BUNDLE_ID="com.helloworldpc.hammer-control.enterprise"
+        SWIFT_FLAGS="-Xswiftc -DENTERPRISE"
+        ;;
+    *)
+        echo "unknown flavour: $FLAVOR (use community or enterprise)" >&2
+        exit 1
+        ;;
+esac
+
 ROOT_DIR=$(cd "$(dirname "$0")/.." && pwd)
 PACKAGE="$ROOT_DIR/apps/HammerMenu"
 BUILD="$ROOT_DIR/build"
-APP="$BUILD/Hammer Control.app"
-PKG="$BUILD/HammerControl-$VERSION.pkg"
+APP="$BUILD/$APP_NAME.app"
+PKG="$BUILD/HammerControl-$FLAVOR_TITLE-$VERSION.pkg"
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 
@@ -54,12 +81,14 @@ fi
 cd "$PACKAGE"
 
 if [ "${UNIVERSAL:-0}" = "1" ]; then
-    swift build -c release --arch arm64 --arch x86_64
-    APP_BIN="$PACKAGE/.build/out/Products/Release/HammerMenu"
+    swift build -c release --arch arm64 --arch x86_64 $SWIFT_FLAGS
+    bin_path=$(swift build -c release --arch arm64 --arch x86_64 $SWIFT_FLAGS --show-bin-path)
 else
-    swift build -c release
-    APP_BIN="$PACKAGE/.build/release/HammerMenu"
+    swift build -c release $SWIFT_FLAGS
+    bin_path=$(swift build -c release $SWIFT_FLAGS --show-bin-path)
 fi
+
+APP_BIN="$bin_path/HammerMenu"
 
 if [ ! -x "$APP_BIN" ]; then
     echo "missing app binary: $APP_BIN" >&2
@@ -80,6 +109,11 @@ cp "$NOTES" "$APP/Contents/Resources/RELEASE_NOTES.md"
 cp "$ROOT_DIR/packaging/uninstall.sh" "$APP/Contents/Resources/uninstall.sh"
 chmod +x "$APP/Contents/Resources/uninstall.sh"
 
+LSUI_VALUE="true"
+if [ "$FLAVOR" = "enterprise" ]; then
+    LSUI_VALUE="false"
+fi
+
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -87,18 +121,19 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <dict>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleExecutable</key><string>HammerMenu</string>
-    <key>CFBundleIdentifier</key><string>com.helloworldpc.hammer-control</string>
+    <key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleName</key><string>Hammer Control</string>
-    <key>CFBundleDisplayName</key><string>Hammer Control</string>
+    <key>CFBundleName</key><string>$APP_NAME</string>
+    <key>CFBundleDisplayName</key><string>$APP_NAME</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHumanReadableCopyright</key><string>© 2026 HelloWorld PC</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>$VERSION</string>
+    <key>HammerControlEdition</key><string>$FLAVOR</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
-    <key>LSUIElement</key><true/>
+    <key>LSUIElement</key><$LSUI_VALUE/>
     <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>
@@ -120,7 +155,7 @@ mkdir -p \
     "$STAGE/Library/LaunchAgents" \
     "$STAGE/Library/Application Support/Hammer Control"
 
-ditto "$APP" "$STAGE/Applications/Hammer Control.app"
+ditto "$APP" "$STAGE/Applications/$APP_NAME.app"
 install -m 755 "$ENGINE_BIN" "$STAGE/usr/local/bin/patch-engine"
 install -m 755 "$HELPER_BIN" "$STAGE/usr/local/libexec/patch-engine-helper"
 cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.helper.plist" \
@@ -155,12 +190,12 @@ pkgbuild \
     --root "$STAGE" \
     --scripts "$ROOT_DIR/packaging/scripts" \
     --ownership recommended \
-    --identifier com.helloworldpc.hammer-control \
+    --identifier "$PKG_ID" \
     --version "$VERSION" \
     "$PKG"
 
 if [ -n "${INSTALLER_IDENTITY:-}" ]; then
-    SIGNED="$BUILD/HammerControl-$VERSION-signed.pkg"
+    SIGNED="$BUILD/HammerControl-$FLAVOR_TITLE-$VERSION-signed.pkg"
     productsign --sign "$INSTALLER_IDENTITY" "$PKG" "$SIGNED"
     mv "$SIGNED" "$PKG"
 fi
@@ -170,5 +205,5 @@ if [ -n "${NOTARY_PROFILE:-}" ] && [ -n "${INSTALLER_IDENTITY:-}" ]; then
     xcrun stapler staple "$PKG"
 fi
 
-echo "Built $APP"
+echo "Built $APP ($FLAVOR)"
 echo "Built $PKG"

@@ -13,6 +13,14 @@ struct HammerMenuApp: App {
             MenuBarLabel(model: model)
         }
         .menuBarExtraStyle(.window)
+
+        #if ENTERPRISE
+            Window("Hammer Control Enterprise", id: "enterprise") {
+                EnterpriseWindowView(model: model)
+            }
+            .defaultSize(width: 1080, height: 720)
+            .windowResizability(.contentMinSize)
+        #endif
     }
 }
 
@@ -44,12 +52,16 @@ struct MenuBarLabel: View {
             }
         }
         .animation(reduceMotion ? nil : Motion.badge, value: pending)
-        .help(model.isUpToDate ? "\(Brand.name) is up to date" : Brand.name)
+        .help(model.isUpToDate ? "\(Brand.displayName) is up to date" : Brand.displayName)
     }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.setActivationPolicy(.accessory)
+        #if ENTERPRISE
+            NSApp.setActivationPolicy(.regular)
+        #else
+            NSApp.setActivationPolicy(.accessory)
+        #endif
     }
 }

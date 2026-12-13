@@ -10,6 +10,8 @@ pub struct LoadedCatalog {
     pub digest: String,
     pub generated_at: Option<String>,
     /// Detached signature over the canonical manifest, when the source was signed.
+    /// Only the macOS helper install path reads it.
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     pub signature: Option<String>,
 }
 

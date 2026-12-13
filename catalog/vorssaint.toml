@@ -1,0 +1,16 @@
+# Generated from Installomator label "vorssaint" and Homebrew cask "vorssaint".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "vorssaint"
+name = "Vorssaint"
+bundle_id = "com.vorssaint.utils"
+install_path = "/Applications/Vorssaint.app"
+installer_type = "dmg"
+expected_team_id = "3D485NHW29"
+
+[download_url]
+universal = "https://github.com/vorssaint/vorssaint-utils/releases/download/v3.4.6/Vorssaint-3.4.6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vorssaint.json"
+json_pointer = "/version"

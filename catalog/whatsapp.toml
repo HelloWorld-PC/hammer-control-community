@@ -1,0 +1,16 @@
+# Generated from Installomator label "whatsapp" and Homebrew cask "whatsapp".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "whatsapp"
+name = "WhatsApp"
+bundle_id = "net.whatsapp.WhatsApp"
+install_path = "/Applications/WhatsApp.app"
+installer_type = "zip"
+expected_team_id = "57T9237FN3"
+
+[download_url]
+universal = "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/whatsapp.json"
+json_pointer = "/version"

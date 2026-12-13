@@ -1,0 +1,17 @@
+# Generated from Installomator label "godot" and Homebrew cask "godot".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "godot"
+name = "Godot"
+bundle_id = "org.godotengine.godot"
+install_path = "/Applications/Godot.app"
+installer_type = "zip"
+expected_team_id = "6K46PWY5DM"
+
+[download_url]
+arm64 = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip"
+x86_64 = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.x86_64.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/godot.json"
+json_pointer = "/version"

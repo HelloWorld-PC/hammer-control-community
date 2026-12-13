@@ -1,0 +1,16 @@
+# Generated from Installomator label "obs" and Homebrew cask "obs".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "obs"
+name = "OBS"
+bundle_id = "com.obsproject.obs-studio"
+install_path = "/Applications/OBS.app"
+installer_type = "dmg"
+expected_team_id = "2MMRE5MTB8"
+
+[download_url]
+universal = "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/obs.json"
+json_pointer = "/version"

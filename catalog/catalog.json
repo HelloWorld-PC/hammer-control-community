@@ -84,6 +84,25 @@
         ]
       },
       {
+        "id": "antigravity",
+        "name": "Antigravity",
+        "bundle_id": "com.google.antigravity",
+        "install_path": "/Applications/Antigravity.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/antigravity.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-arm/Antigravity.dmg",
+          "x86_64": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-x64/Antigravity.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "blocking_processes": []
+      },
+      {
         "id": "anydesk",
         "name": "AnyDesk",
         "bundle_id": "com.philandro.anydesk",
@@ -201,6 +220,23 @@
         "blocking_processes": []
       },
       {
+        "id": "bitwarden",
+        "name": "Bitwarden",
+        "bundle_id": "com.bitwarden.desktop",
+        "install_path": "/Applications/Bitwarden.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bitwarden.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "LTZ2PFU5D6",
+        "blocking_processes": []
+      },
+      {
         "id": "blender",
         "name": "Blender",
         "bundle_id": "org.blenderfoundation.blender",
@@ -274,6 +310,23 @@
         "blocking_processes": [
           "Bruno"
         ]
+      },
+      {
+        "id": "calibre",
+        "name": "calibre",
+        "bundle_id": "net.kovidgoyal.calibre",
+        "install_path": "/Applications/calibre.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/calibre.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "NTY7FVCEKP",
+        "blocking_processes": []
       },
       {
         "id": "chatgpt",
@@ -648,6 +701,24 @@
         "blocking_processes": []
       },
       {
+        "id": "godot",
+        "name": "Godot",
+        "bundle_id": "org.godotengine.godot",
+        "install_path": "/Applications/Godot.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/godot.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip",
+          "x86_64": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.x86_64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6K46PWY5DM",
+        "blocking_processes": []
+      },
+      {
         "id": "google-drive",
         "name": "Google Drive",
         "bundle_id": "com.google.drivefs",
@@ -748,6 +819,75 @@
         "blocking_processes": [
           "Grok Bot"
         ]
+      },
+      {
+        "id": "hammerspoon",
+        "name": "Hammerspoon",
+        "bundle_id": "org.hammerspoon.Hammerspoon",
+        "install_path": "/Applications/Hammerspoon.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hammerspoon.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VQCYSNZB89",
+        "blocking_processes": []
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "bundle_id": "com.jordanbaird.Ice",
+        "install_path": "/Applications/Ice.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/jordanbaird-ice.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "K2ATHQPJDP",
+        "blocking_processes": []
+      },
+      {
+        "id": "iina",
+        "name": "IINA",
+        "bundle_id": "com.colliderli.iina",
+        "install_path": "/Applications/IINA.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/iina.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.iina.io/IINA.v1.5.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "67CQ77V27R",
+        "blocking_processes": []
+      },
+      {
+        "id": "inkscape",
+        "name": "Inkscape",
+        "bundle_id": "org.inkscape.Inkscape",
+        "install_path": "/Applications/Inkscape.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/inkscape.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg",
+          "x86_64": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "SW3D6BB6A6",
+        "blocking_processes": []
       },
       {
         "id": "intellij-idea",
@@ -896,6 +1036,41 @@
         ]
       },
       {
+        "id": "linearmouse",
+        "name": "LinearMouse",
+        "bundle_id": "com.lujjjh.LinearMouse",
+        "install_path": "/Applications/LinearMouse.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/linearmouse.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "C5686NKYJ7",
+        "blocking_processes": []
+      },
+      {
+        "id": "lm-studio",
+        "name": "LM Studio",
+        "bundle_id": "ai.elementlabs.lmstudio",
+        "install_path": "/Applications/LM Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/lm-studio.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://installers.lmstudio.ai/darwin/arm64/0.4.31-1/LM-Studio-0.4.31-1-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "D65G88RHWN",
+        "blocking_processes": []
+      },
+      {
         "id": "maccy",
         "name": "Maccy",
         "bundle_id": "org.p0deje.Maccy",
@@ -971,6 +1146,24 @@
         "blocking_processes": []
       },
       {
+        "id": "notion",
+        "name": "Notion",
+        "bundle_id": "notion.id",
+        "install_path": "/Applications/Notion.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/notion.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://desktop-release.notion-static.com/Notion-7.46.1-arm64.dmg",
+          "x86_64": "https://desktop-release.notion-static.com/Notion-7.46.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "LBQJ96FQ8D",
+        "blocking_processes": []
+      },
+      {
         "id": "nudge",
         "name": "Nudge",
         "bundle_id": "com.github.macadmins.Nudge",
@@ -987,6 +1180,23 @@
         "blocking_processes": [
           "Nudge"
         ]
+      },
+      {
+        "id": "obs",
+        "name": "OBS",
+        "bundle_id": "com.obsproject.obs-studio",
+        "install_path": "/Applications/OBS.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/obs.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2MMRE5MTB8",
+        "blocking_processes": []
       },
       {
         "id": "obsidian",
@@ -1370,6 +1580,24 @@
         ]
       },
       {
+        "id": "telegram",
+        "name": "Telegram",
+        "bundle_id": "ru.keepcoder.Telegram",
+        "install_path": "/Applications/Telegram.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/telegram.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6N38VWS5BX",
+        "blocking_processes": []
+      },
+      {
         "id": "typora",
         "name": "Typora",
         "bundle_id": "abnerworks.Typora",
@@ -1443,6 +1671,23 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "75GAHG3SZQ",
+        "blocking_processes": []
+      },
+      {
+        "id": "vorssaint",
+        "name": "Vorssaint",
+        "bundle_id": "com.vorssaint.utils",
+        "install_path": "/Applications/Vorssaint.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/vorssaint.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/vorssaint/vorssaint-utils/releases/download/v3.4.6/Vorssaint-3.4.6.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3D485NHW29",
         "blocking_processes": []
       },
       {
@@ -1526,6 +1771,23 @@
           "webstorm",
           "WebStorm"
         ]
+      },
+      {
+        "id": "whatsapp",
+        "name": "WhatsApp",
+        "bundle_id": "net.whatsapp.WhatsApp",
+        "install_path": "/Applications/WhatsApp.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/whatsapp.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "57T9237FN3",
+        "blocking_processes": []
       },
       {
         "id": "windows-app",
@@ -1624,6 +1886,6 @@
       }
     ]
   },
-  "signature": "59fa4bafc1476c9567b48254874ea0a9497021973b852b1618edfb09b5dc3234546c52d029417a2d9772ace215c9633706dd6870e06f94a81bf7c3d62d017301",
-  "generated_at": "2026-12-13T17:54:40.669768Z"
+  "signature": "ca69e1521779a8423050041ea79126a44ff882a540f375983b663b8851e3a418f39747aa46818da114de84545b5aefc83621228cca2bf2c5ef94775fd37ff406",
+  "generated_at": "2026-12-13T17:54:47.165256Z"
 }

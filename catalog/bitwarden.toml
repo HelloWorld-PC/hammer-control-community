@@ -1,0 +1,16 @@
+# Generated from Installomator label "bitwarden" and Homebrew cask "bitwarden".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "bitwarden"
+name = "Bitwarden"
+bundle_id = "com.bitwarden.desktop"
+install_path = "/Applications/Bitwarden.app"
+installer_type = "dmg"
+expected_team_id = "LTZ2PFU5D6"
+
+[download_url]
+universal = "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bitwarden.json"
+json_pointer = "/version"

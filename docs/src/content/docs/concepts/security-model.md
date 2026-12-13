@@ -37,6 +37,20 @@ The committed key and manifest are the development trust root. CI verifies the c
 
 `patch-engine-helper` embeds the same key. It verifies the signed catalog attached to each install request, so a request cannot supply its own Team ID or install path.
 
+## Post-quantum signatures
+
+TLS is hybrid post-quantum (`X25519MLKEM768`). Signatures are migrating to
+ML-DSA-65:
+
+- the catalog can carry an `ml_dsa_65` signature over the canonical manifest
+- the helper requires it when the build embeds `PATCH_ENGINE_PQ_PUBKEY`
+- the update manifest publishes `.sig.mldsa` and the app verifies it through the
+  engine
+- the license and evidence packs still use Ed25519 until the control plane has a
+  Rust ML-DSA signer
+
+See [Post-quantum signatures](/patch-engine/guides/post-quantum/).
+
 ## Update manifest signing
 
 `HammerControl-latest.json` is signed with a dedicated Ed25519 key, separate from the catalog key. The release publishes `HammerControl-latest.json.sig`. The app verifies the signature over the exact manifest bytes before reading the version, URL or checksum. It then verifies the SHA-256, the exact signing team, notarization and the version inside the package.

@@ -46,6 +46,31 @@ patch-engine pq verify \
 
 Signatures are 3309 bytes and public keys are 1952 bytes for ML-DSA-65.
 
+## Current status
+
+Implemented in Rust:
+
+- ML-DSA-65 primitives and the `patch-engine pq` commands
+- the catalog carries an optional `ml_dsa_65` signature next to Ed25519
+- the engine and helper require the ML-DSA signature when
+  `PATCH_ENGINE_PQ_PUBKEY` is embedded
+- the release signs the update manifest with both Ed25519 and ML-DSA
+- the app verifies the update manifest ML-DSA signature through the engine
+
+Release configuration:
+
+- `PATCH_ENGINE_PQ_PUBKEY` is a build variable with the hex public key
+- `PATCH_ENGINE_PQ_KEY` is the release secret with the hex private seed
+- the catalog signing scripts add `ml_dsa_65` when the key is present
+
+Remaining:
+
+- enterprise license signatures need an ML-DSA signer inside the control
+  plane. PHP has no FIPS 204 support, so this needs a small Rust signer with the
+  private key kept in the server secret store.
+- evidence pack signatures have the same PHP constraint.
+- rotate the PQ key with an overlap release before relying on it alone.
+
 ## Migration order
 
 1. Publish a second signature next to each artifact. Keep Ed25519 for old

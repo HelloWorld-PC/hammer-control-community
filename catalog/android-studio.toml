@@ -17,6 +17,8 @@ category = "developer_tool"
 tags = ["developer-tools", "ide", "android"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/android-studio.png"
+logo_sha256 = "bea9b64b6bc8afb9e06a23b6b46e422750648e6f34e6819ebf8afb6be60cb3a1"
 [download_url]
 arm64 = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac_arm.dmg"
 x86_64 = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac.dmg"

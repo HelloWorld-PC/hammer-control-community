@@ -16,6 +16,8 @@ category = "developer_tool"
 tags = ["developer-tools", "ai", "llm"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ollama.png"
+logo_sha256 = "89de9f756c4750ee8fe86911ca52df8d0fb38896b6ef7a3b7fbccf9a360a6fb7"
 [download_url]
 universal = "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip"
 

@@ -16,6 +16,8 @@ category = "developer_tool"
 tags = ["developer-tools", "ai", "ide"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/antigravity.png"
+logo_sha256 = "e5e77fd448a04fdd43c05c7bd0eaf16d8baeef341a1569a7a4c9082ea692d78d"
 [download_url]
 arm64 = "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-arm/Antigravity.dmg"
 x86_64 = "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-x64/Antigravity.dmg"

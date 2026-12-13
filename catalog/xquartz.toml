@@ -18,6 +18,8 @@ channel = "stable"
 pkg_receipt_id = "org.xquartz.X11"
 requires_restart = true
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xquartz.png"
+logo_sha256 = "acf3ddf34c6e4ec21629f00495cf5d5305434d1cc46a7ccb4db81636dd78fecf"
 [download_url]
 universal = "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg"
 

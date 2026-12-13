@@ -18,6 +18,8 @@ tags = ["developer-tools", "terminal"]
 channel = "stable"
 relaunch_apps = ["Ghostty"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ghostty.png"
+logo_sha256 = "bdf3e767cacce4bb793a25674064548ba2657ad7fa690829826a167a6aa4c7cb"
 [download_url]
 universal = "https://release.files.ghostty.org/1.4.0/Ghostty.dmg"
 

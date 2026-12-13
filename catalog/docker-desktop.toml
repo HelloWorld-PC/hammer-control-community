@@ -19,6 +19,8 @@ tags = ["developer-tools", "containers", "virtualization"]
 channel = "stable"
 relaunch_apps = ["Docker"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/docker-desktop.png"
+logo_sha256 = "a22004a77645be58b4bbcfa987604b9edf061a2fc4159548c52867383250db58"
 [download_url]
 arm64 = "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg"
 x86_64 = "https://desktop.docker.com/mac/main/amd64/247973/Docker.dmg"

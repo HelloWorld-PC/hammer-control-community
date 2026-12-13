@@ -207,6 +207,17 @@ class GateTests(unittest.TestCase):
         result = gate.verify(before, after, url_checker=lambda _url: None)
         self.assert_refused(result, "field_changed")
 
+    def test_logo_change_is_refused(self) -> None:
+        before = catalog(app())
+        after = catalog(
+            app(
+                logo_url="https://example.test/logo.png",
+                logo_sha256="a" * 64,
+            )
+        )
+        result = gate.verify(before, after, url_checker=lambda _url: None)
+        self.assert_refused(result, "field_changed")
+
     def test_self_updating_change_is_refused(self) -> None:
         before = catalog(app())
         after = catalog(app(self_updating=True))

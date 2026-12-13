@@ -54,6 +54,8 @@ FORBIDDEN_FIELDS = (
     "homepage_url",
     "support_url",
     "release_notes_url",
+    "logo_url",
+    "logo_sha256",
     "category",
     "tags",
     "channel",

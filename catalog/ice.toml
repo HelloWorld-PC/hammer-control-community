@@ -16,6 +16,8 @@ category = "utility"
 tags = ["utility", "menu-bar"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ice.png"
+logo_sha256 = "1ddfc82bdaa89e803b52973ce9e7619bbf3bf8d0e611423d1a5a02a2cddfa593"
 [download_url]
 universal = "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip"
 

@@ -16,6 +16,8 @@ homepage_url = "https://adoptium.net/"
 category = "developer_tool"
 tags = ["developer-tools", "runtime", "jdk"]
 channel = "lts"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/java-25.png"
+logo_sha256 = "207c6dbd6db0998ff0eb084b754f39cf85c70c2a67732ea1ba02d751f4afd769"
 [download_url]
 arm64 = "https://api.adoptium.net/v3/installer/latest/25/ga/mac/aarch64/jdk/hotspot/normal/eclipse"
 x86_64 = "https://api.adoptium.net/v3/installer/latest/25/ga/mac/x64/jdk/hotspot/normal/eclipse"

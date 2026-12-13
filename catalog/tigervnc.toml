@@ -14,6 +14,8 @@ homepage_url = "https://tigervnc.org/"
 category = "remote_access"
 tags = ["remote-access", "vnc", "remote-desktop"]
 channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tigervnc.png"
+logo_sha256 = "3323732adf7cb445b856f23234199f29112b2218c03bbc53602e98c5f0bb99a9"
 [download_url]
 universal = "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg"
 

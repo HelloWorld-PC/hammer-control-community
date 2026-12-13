@@ -15,6 +15,8 @@ release_notes_url = "https://github.com/audacity/audacity/releases"
 category = "productivity"
 tags = ["productivity", "audio", "media"]
 channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/audacity.png"
+logo_sha256 = "9cf497cce948d482b2b2c49c7cc501eb85b1acb34d6ad09a244877d08e7d0e79"
 [download_url]
 arm64 = "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg"
 

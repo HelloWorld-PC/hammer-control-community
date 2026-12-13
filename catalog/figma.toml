@@ -16,6 +16,8 @@ tags = ["productivity", "design"]
 channel = "stable"
 relaunch_apps = ["Figma"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/figma.png"
+logo_sha256 = "18bb7ebbef786f4b20cc2cbb420d1447a01938e5217e66b47fe6acd64ba75e82"
 [download_url]
 arm64 = "https://desktop.figma.com/mac-arm/Figma-126.12.8.zip"
 

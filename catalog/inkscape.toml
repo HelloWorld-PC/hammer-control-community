@@ -15,6 +15,8 @@ homepage_url = "https://inkscape.org/"
 category = "productivity"
 tags = ["productivity", "vector", "media"]
 channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/inkscape.png"
+logo_sha256 = "35731b41e494ee9e12cf7be3ea33b96444be9e9f5eae677ba502ee28783d9807"
 [download_url]
 arm64 = "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg"
 x86_64 = "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_x86_64.dmg"

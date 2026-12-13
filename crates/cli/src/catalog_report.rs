@@ -36,6 +36,15 @@ struct ExportApp {
     download_url: Option<String>,
     min_os: Option<String>,
     blocking_processes: Vec<String>,
+    vendor: Option<String>,
+    homepage_url: Option<String>,
+    support_url: Option<String>,
+    release_notes_url: Option<String>,
+    category: Option<String>,
+    tags: Vec<String>,
+    logo_url: Option<String>,
+    logo_sha256: Option<String>,
+    self_updating: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -204,6 +213,9 @@ fn diff_data(
             ),
             ("managed_by", &previous.managed_by, &app.managed_by),
             ("min_os", &previous.min_os, &app.min_os),
+            ("logo_url", &previous.logo_url, &app.logo_url),
+            ("vendor", &previous.vendor, &app.vendor),
+            ("category", &previous.category, &app.category),
         ] {
             if from_value != to_value {
                 fields.insert(
@@ -270,6 +282,15 @@ fn apps(manifest: &Manifest) -> Vec<ExportApp> {
                 download_url,
                 min_os: app.min_os.clone(),
                 blocking_processes: app.blocking_processes.clone(),
+                vendor: app.vendor.clone(),
+                homepage_url: app.homepage_url.clone(),
+                support_url: app.support_url.clone(),
+                release_notes_url: app.release_notes_url.clone(),
+                category: app.category.clone(),
+                tags: app.tags.clone(),
+                logo_url: app.logo_url.clone(),
+                logo_sha256: app.logo_sha256.clone(),
+                self_updating: app.self_updating,
             }
         })
         .collect();
@@ -598,6 +619,29 @@ mod tests {
         assert_eq!(data.apps.len(), 1);
         assert_eq!(data.apps[0].version.as_deref(), Some("1.0.0"));
         assert_eq!(data.apps[0].team_id.as_deref(), Some("TEAM-A"));
+    }
+
+    #[test]
+    fn export_carries_logo_and_presentation_metadata() {
+        let mut manifest = manifest("slack", "TEAM-A", "1.0.0");
+        let app = manifest.apps.first_mut().unwrap();
+        app.vendor = Some("Salesforce".into());
+        app.category = Some("communication".into());
+        app.tags = vec!["communication".into(), "chat".into()];
+        app.logo_url = Some("https://example.com/slack.png".into());
+        app.logo_sha256 = Some("a".repeat(64));
+        app.self_updating = true;
+
+        let data = export_data(&manifest, "sha256:abcd", None);
+        let exported = &data.apps[0];
+        assert_eq!(exported.vendor.as_deref(), Some("Salesforce"));
+        assert_eq!(exported.category.as_deref(), Some("communication"));
+        assert_eq!(exported.tags, ["communication", "chat"]);
+        assert_eq!(
+            exported.logo_url.as_deref(),
+            Some("https://example.com/slack.png")
+        );
+        assert!(exported.self_updating);
     }
 
     #[test]

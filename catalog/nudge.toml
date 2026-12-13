@@ -15,6 +15,8 @@ category = "security_agent"
 tags = ["security", "compliance"]
 channel = "stable"
 pkg_receipt_id = "com.github.macadmins.Nudge"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nudge.png"
+logo_sha256 = "fae0c1fdb5a1164bb04098b160408eb532fe5937287b26c3c1e0243d6f9d8f31"
 [download_url]
 universal = "https://github.com/macadmins/nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg"
 

@@ -16,6 +16,8 @@ tags = ["browser", "chromium"]
 channel = "stable"
 relaunch_apps = ["Microsoft Edge"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-edge.png"
+logo_sha256 = "f6a59d9219563254285f5a4c4f93444bf1ad5f51451d2f1f6f0fe12db9ffca68"
 [download_url]
 universal = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg"
 

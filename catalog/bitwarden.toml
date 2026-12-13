@@ -17,6 +17,8 @@ tags = ["security", "password-manager"]
 channel = "stable"
 relaunch_apps = ["Bitwarden"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bitwarden.png"
+logo_sha256 = "6e1e7c0f142c860528be48b855255081f3fee37c5bdfc2d4d959d8a34000732b"
 [download_url]
 universal = "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg"
 

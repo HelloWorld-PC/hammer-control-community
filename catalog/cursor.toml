@@ -19,6 +19,8 @@ tags = ["developer-tools", "ai", "editor"]
 channel = "stable"
 relaunch_apps = ["Cursor"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cursor.png"
+logo_sha256 = "1c9773f7a68e674d25d861a6c4ee161f91be7600ffeb61fb24e8bb423fa230b5"
 [download_url]
 universal = "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg"
 

@@ -16,6 +16,8 @@ category = "developer_tool"
 tags = ["developer-tools", "toolchain"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jetbrains-toolbox.png"
+logo_sha256 = "dc3d22f54876184e4a3e855d65f776c57db4d7c444f18980781da0b91d8d2100"
 [download_url]
 arm64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg"
 x86_64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010.dmg"

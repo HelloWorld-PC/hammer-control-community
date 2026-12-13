@@ -12,6 +12,8 @@ homepage_url = "https://nodejs.org/"
 category = "developer_tool"
 tags = ["developer-tools", "runtime", "javascript"]
 channel = "lts"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/node-lts.png"
+logo_sha256 = "e38e12b09d6a5233a54b43f522b51fc5fa98f0c39d6b15607465d53f4c45c1f2"
 [download_url]
 universal = "https://nodejs.org/dist/v26.15.0/node-v26.15.0.pkg"
 

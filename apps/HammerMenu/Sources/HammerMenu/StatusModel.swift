@@ -516,11 +516,13 @@ final class StatusModel: ObservableObject {
                 let license: EnterpriseLicense
             }
 
-            guard let payload = try? JSONDecoder().decode(Response.self, from: data) else {
+            guard let payload = try? JSONDecoder().decode(Response.self, from: data),
+                  let verified = try? LicenseVerifier.verify(payload.license)
+            else {
                 return
             }
 
-            try? Self.writeLicense(payload.license)
+            try? Self.writeLicense(verified)
             UserDefaults.standard.set(false, forKey: licenseRevokedKey)
             refreshEdition()
         case 401, 403:

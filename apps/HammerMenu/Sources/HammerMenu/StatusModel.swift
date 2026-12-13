@@ -37,6 +37,7 @@ final class StatusModel: ObservableObject {
     private let notificationsKey = "HammerMenu.notificationsEnabled"
     private let autoCheckKey = "HammerMenu.autoCheckUpdates"
     private let lastUpdateCheckKey = "HammerMenu.lastUpdateCheck"
+    private let licenseRevokedKey = "HammerMenu.licenseRevoked"
     private let lastEnrollmentReportKey = "HammerMenu.lastEnrollmentReport"
     private let isPreview: Bool
     private var runHandle: ProcessHandle?
@@ -141,6 +142,7 @@ final class StatusModel: ObservableObject {
         }
 
         refreshEdition()
+        Task { await self.checkLicenseStatus() }
         loading = true
         defer { loading = false }
 
@@ -465,10 +467,68 @@ final class StatusModel: ObservableObject {
     }
 
     func refreshEdition() {
+        if EditionResolver.compiledEdition == .enterprise,
+           UserDefaults.standard.bool(forKey: licenseRevokedKey)
+        {
+            edition = .enterprise
+            capabilities = .locked
+            licenseState = .invalid("This organization has been deleted or revoked.")
+            return
+        }
+
         let resolved = EditionResolver.resolve()
         edition = resolved.edition
         capabilities = resolved.capabilities
         licenseState = resolved.state
+    }
+
+    /// An enrolled Mac checks that the organization still exists and renews the
+    /// signed license while it is online. Only an explicit 401 or 403 revokes;
+    /// a network failure keeps the current license until it expires.
+    func checkLicenseStatus() async {
+        guard EditionResolver.compiledEdition == .enterprise,
+              !isPreview,
+              let enrollment,
+              let url = URL(
+                string: enrollment.controlPlaneURL.trimmingCharacters(
+                    in: CharacterSet(charactersIn: "/")
+                ) + "/v1/license"
+              )
+        else {
+            return
+        }
+
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(enrollment.ingestToken)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.timeoutInterval = 15
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              let http = response as? HTTPURLResponse
+        else {
+            return
+        }
+
+        switch http.statusCode {
+        case 200:
+            struct Response: Decodable {
+                let license: EnterpriseLicense
+            }
+
+            guard let payload = try? JSONDecoder().decode(Response.self, from: data) else {
+                return
+            }
+
+            try? Self.writeLicense(payload.license)
+            UserDefaults.standard.set(false, forKey: licenseRevokedKey)
+            refreshEdition()
+        case 401, 403:
+            UserDefaults.standard.set(true, forKey: licenseRevokedKey)
+            refreshEdition()
+        default:
+            break
+        }
     }
 
     func refreshLaunchAtLogin() {

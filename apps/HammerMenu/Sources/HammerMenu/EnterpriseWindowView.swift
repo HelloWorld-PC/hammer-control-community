@@ -1,0 +1,230 @@
+#if ENTERPRISE
+import HammerMenuCore
+import SwiftUI
+
+/// The Enterprise shell. Community stays a compact menu bar panel; Enterprise
+/// opens a real window with navigation, a license header and the full app views.
+struct EnterpriseWindowView: View {
+    @ObservedObject var model: StatusModel
+    @State private var section: Section = .overview
+
+    enum Section: String, CaseIterable, Identifiable {
+        case overview
+        case updates
+        case activity
+        case apps
+        case settings
+        case changelog
+        case about
+
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .overview: return "Overview"
+            case .updates: return "Updates"
+            case .activity: return "Activity"
+            case .apps: return "Apps"
+            case .settings: return "Settings"
+            case .changelog: return "Changelog"
+            case .about: return "About"
+            }
+        }
+
+        var icon: String {
+            switch self {
+            case .overview: return "gauge"
+            case .updates: return "arrow.down.circle"
+            case .activity: return "clock.arrow.circlepath"
+            case .apps: return "square.grid.2x2"
+            case .settings: return "gearshape"
+            case .changelog: return "list.bullet.rectangle"
+            case .about: return "info.circle"
+            }
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            PanelBackground()
+
+            HStack(spacing: 0) {
+                sidebar
+                Divider()
+                detail
+            }
+        }
+        .frame(minWidth: 960, minHeight: 640)
+        .onAppear {
+            model.refresh()
+            model.startAutoRefresh()
+        }
+    }
+
+    private var sidebar: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 9) {
+                    BrandMark(size: 30)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(Brand.displayName)
+                            .font(.system(size: 13, weight: .semibold))
+                            .lineLimit(1)
+
+                        EditionPill(edition: model.edition, compact: true)
+                    }
+                }
+
+                licenseLine
+
+                if let status = model.status {
+                    Text(status.isUpToDate ? "Everything is current" : "\(status.pendingCount) updates ready")
+                        .font(.system(size: 9))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .padding(14)
+
+            DividerLine()
+
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(Section.allCases) { item in
+                    Button {
+                        section = item
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: item.icon)
+                                .font(.system(size: 12))
+                                .frame(width: 18)
+
+                            Text(item.title)
+                                .font(
+                                    .system(
+                                        size: 12,
+                                        weight: section == item ? .semibold : .regular
+                                    )
+                                )
+
+                            Spacer()
+
+                            if item == .updates,
+                               let count = model.status?.pendingCount,
+                               count > 0
+                            {
+                                Text("\(count)")
+                                    .font(.system(size: 9, weight: .semibold))
+                                    .monospacedDigit()
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 5)
+                                    .padding(.vertical, 1)
+                                    .background(Brand.forge, in: Capsule())
+                            }
+                        }
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 7)
+                        .background(
+                            section == item ? Color.primary.opacity(0.08) : Color.clear,
+                            in: RoundedRectangle(cornerRadius: 7)
+                        )
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(section == item ? .primary : .secondary)
+                }
+            }
+            .padding(.horizontal, 8)
+            .padding(.top, 8)
+
+            Spacer()
+
+            DividerLine()
+
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Version \(Brand.versionLabel)")
+                    .font(.system(size: 9))
+                    .monospacedDigit()
+                    .foregroundStyle(.tertiary)
+
+                if case .licensed(let license) = model.licenseState {
+                    Text("Expires \(license.expiresAt)")
+                        .font(.system(size: 9))
+                        .foregroundStyle(.tertiary)
+                }
+
+                Button {
+                    model.openHammerControl()
+                } label: {
+                    Label("Open dashboard", systemImage: "safari")
+                        .font(.system(size: 10, weight: .medium))
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Brand.forge)
+            }
+            .padding(14)
+        }
+        .frame(width: 232)
+    }
+
+    @ViewBuilder
+    private var licenseLine: some View {
+        switch model.licenseState {
+        case .licensed(let license):
+            Text("Licensed to \(license.organization)")
+                .font(.system(size: 9))
+                .foregroundStyle(.tertiary)
+                .lineLimit(1)
+        case .missing:
+            Text("License required")
+                .font(.system(size: 9))
+                .foregroundStyle(.orange)
+        case .invalid:
+            Text("License invalid")
+                .font(.system(size: 9))
+                .foregroundStyle(.red)
+        case .community:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private var detail: some View {
+        switch section {
+        case .overview:
+            OverviewView(
+                model: model,
+                onShowUpdates: { section = .updates },
+                onShowApps: { section = .apps },
+                onOpenSettings: { section = .settings }
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        case .updates:
+            UpdatesView(model: model) { _ in }
+                .frame(maxWidth: .infinity)
+        case .activity:
+            ActivityView(model: model)
+                .frame(maxWidth: .infinity)
+        case .apps:
+            AppsView(model: model)
+                .frame(maxWidth: .infinity)
+        case .settings:
+            SettingsView(
+                model: model,
+                onClose: { section = .overview },
+                onOpenHealth: { section = .overview },
+                onOpenHelp: { section = .about }
+            )
+        case .changelog:
+            ChangelogView { section = .about }
+        case .about:
+            AboutView(
+                onClose: { section = .overview },
+                onOpenChangelog: { section = .changelog },
+                edition: model.edition,
+                licenseState: model.licenseState
+            )
+        }
+    }
+}
+
+#endif

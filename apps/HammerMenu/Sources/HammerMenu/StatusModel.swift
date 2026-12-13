@@ -292,6 +292,11 @@ final class StatusModel: ObservableObject {
             return
         }
 
+        guard capabilities.selfUpdate else {
+            updateCheckMessage = "Updates are managed by your administrator."
+            return
+        }
+
         checkingForUpdates = true
         updateCheckMessage = nil
 
@@ -315,7 +320,7 @@ final class StatusModel: ObservableObject {
     }
 
     func autoCheckIfDue() async {
-        guard !isPreview, autoCheckUpdates, Brand.version != "dev" else {
+        guard !isPreview, autoCheckUpdates, Brand.version != "dev", capabilities.selfUpdate else {
             return
         }
 
@@ -340,7 +345,8 @@ final class StatusModel: ObservableObject {
     }
 
     func installUpdate() {
-        guard let release = availableRelease,
+        guard capabilities.selfUpdate,
+              let release = availableRelease,
               release.isNewer,
               release.pkgURL != nil,
               !installingUpdate

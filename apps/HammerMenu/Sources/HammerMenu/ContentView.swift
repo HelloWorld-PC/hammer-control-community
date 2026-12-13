@@ -31,6 +31,7 @@ struct ContentView: View {
         case main
         case settings
         case about
+        case changelog
         case health
         case help
     }
@@ -52,7 +53,12 @@ struct ContentView: View {
                         onOpenHelp: { route = .help }
                     )
                 } else if route == .about {
-                    AboutView { route = .main }
+                    AboutView(
+                        onClose: { route = .main },
+                        onOpenChangelog: { route = .changelog }
+                    )
+                } else if route == .changelog {
+                    ChangelogView { route = .about }
                 } else if route == .health {
                     HealthView(model: model) { route = .main }
                 } else if route == .help {
@@ -233,6 +239,12 @@ struct ContentView: View {
             Label("About \(Brand.name)", systemImage: "info.circle")
         }
 
+        Button {
+            route = .changelog
+        } label: {
+            Label("Changelog", systemImage: "list.bullet.rectangle")
+        }
+
         Divider()
 
         Button {
@@ -244,13 +256,39 @@ struct ContentView: View {
     }
 
     private var tabBar: some View {
-        Picker("Section", selection: $tab) {
+        HStack(spacing: 2) {
             ForEach(Tab.allCases) { item in
-                Text(item.title).tag(item)
+                Button {
+                    tab = item
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(item.title)
+                            .font(.system(size: 10, weight: tab == item ? .semibold : .medium))
+
+                        if item == .updates, let count = model.status?.pendingCount, count > 0 {
+                            Text("\(count)")
+                                .font(.system(size: 9, weight: .semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 1)
+                                .background(Brand.forge, in: Capsule())
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 5)
+                    .background(
+                        tab == item ? Color.primary.opacity(0.10) : Color.clear,
+                        in: RoundedRectangle(cornerRadius: 7)
+                    )
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(tab == item ? .primary : .secondary)
             }
         }
-        .pickerStyle(.segmented)
-        .labelsHidden()
+        .padding(2)
+        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 9))
         .padding(.horizontal, Layout.horizontal)
         .padding(.top, 8)
         .padding(.bottom, 6)
@@ -435,10 +473,16 @@ struct ContentView: View {
 
             Spacer()
 
-            Text("v\(Brand.version)")
-                .font(.system(size: 9))
-                .foregroundStyle(.tertiary)
-                .monospacedDigit()
+            Button {
+                route = .about
+            } label: {
+                Text("v\(Brand.version)")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.tertiary)
+                    .monospacedDigit()
+            }
+            .buttonStyle(.plain)
+            .help("About \(Brand.name)")
         }
         .padding(.horizontal, Layout.horizontal)
         .padding(.vertical, 7)

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct AboutView: View {
     let onClose: () -> Void
+    let onOpenChangelog: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
@@ -36,10 +37,21 @@ struct AboutView: View {
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
 
-                        Text("Version \(Brand.version) (\(Brand.build))")
-                            .font(.system(size: 10))
+                        Button {
+                            onOpenChangelog()
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text("Version \(Brand.version) (\(Brand.build))")
+                                    .font(.system(size: 10))
+                                    .monospacedDigit()
+
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 8, weight: .semibold))
+                            }
                             .foregroundStyle(.tertiary)
-                            .monospacedDigit()
+                        }
+                        .buttonStyle(.plain)
+                        .help("View the changelog")
                     }
 
                     Text("The local menu for the open patch engine. Status, updates and diagnostics stay on this Mac; only the Dashboard action opens the control plane.")
@@ -50,7 +62,8 @@ struct AboutView: View {
                         .frame(maxWidth: 320)
 
                     VStack(spacing: 7) {
-                        link("Choose your path", Brand.profiles)
+                        button("Changelog", action: onOpenChangelog)
+                        link("Choose your persona", Brand.personas)
                         link("Engine documentation", Brand.docs)
                         link("Control plane documentation", Brand.controlPlaneDocs)
                         link("Install guide", Brand.installGuide)
@@ -88,6 +101,25 @@ struct AboutView: View {
         .accessibilityHidden(true)
     }
 
+    private func button(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title)
+                    .font(.system(size: 11))
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 8))
+        }
+        .buttonStyle(.plain)
+    }
+
     private func link(_ title: String, _ url: URL) -> some View {
         Button {
             NSWorkspace.shared.open(url)
@@ -111,5 +143,5 @@ struct AboutView: View {
 }
 
 #Preview("About") {
-    AboutView(onClose: {})
+    AboutView(onClose: {}, onOpenChangelog: {})
 }

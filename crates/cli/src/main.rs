@@ -6,6 +6,7 @@ mod doctor_cmd;
 mod install_cmd;
 mod logging;
 mod os;
+mod pq_cmd;
 #[cfg(target_os = "macos")]
 mod profile;
 mod report_cmd;
@@ -120,6 +121,11 @@ enum Command {
     },
     /// Report the local status to the configured Hammer Control organization
     Report,
+    /// Post-quantum signing: keys, sign, verify
+    Pq {
+        #[command(subcommand)]
+        command: pq_cmd::PqCommand,
+    },
     /// Catalog maintenance: keys, build, verify
     Catalog {
         #[command(subcommand)]
@@ -210,6 +216,7 @@ async fn run(cli: Cli) -> Result<()> {
                 Err("status is macOS-only".into())
             }
         }
+        Command::Pq { command } => pq_cmd::run(command),
         Command::Catalog { command } => {
             catalog_cmd::run(command, cli.catalog.as_deref(), catalog_key).await
         }

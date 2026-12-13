@@ -54,6 +54,7 @@ export default defineConfig({
             { label: 'Connect to your organization', slug: 'guides/organization' },
             { label: 'No-root mode', slug: 'guides/no-root' },
             { label: 'Catalog signing', slug: 'guides/signing' },
+            { label: 'Post-quantum signatures', slug: 'guides/post-quantum' },
             { label: 'Private catalog', slug: 'guides/private-catalog' },
             { label: 'Catalog coverage', slug: 'guides/coverage' },
             { label: 'Installomator discovery', slug: 'guides/installomator' },

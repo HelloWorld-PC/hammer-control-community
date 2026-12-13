@@ -346,7 +346,7 @@ final class StatusModel: ObservableObject {
         Task {
             do {
                 let pkg = try await UpdateInstaller.prepare(release)
-                updateInstallMessage = "Verified. Installer opened; follow the prompts."
+                updateInstallMessage = "Verified. Installer opened. Hammer Control restarts when the install finishes."
                 NSWorkspace.shared.open(pkg)
             } catch {
                 updateInstallMessage = "Update failed: \(error.localizedDescription)"

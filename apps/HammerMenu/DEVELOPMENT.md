@@ -158,7 +158,7 @@ This installs:
 - the helper LaunchDaemon and engine LaunchAgent
 - `/Library/Application Support/Hammer Control/Dialog.app`
 
-The postinstall opens the menu bar app once for the logged-in user.
+The preinstall quits the running menu bar app, and the postinstall opens the new build once for the logged-in user.
 
 To remove everything:
 

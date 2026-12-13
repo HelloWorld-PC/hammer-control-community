@@ -1,0 +1,12 @@
+#!/bin/sh
+# Quit the running menu bar app before an install or upgrade replaces the
+# bundle. The postinstall opens the new build for the logged-in user. If the
+# user cancels the installer, this script never runs and the app stays open.
+set -eu
+
+pkill -f "/Applications/Hammer Control.app/Contents/MacOS/HammerMenu" 2>/dev/null || true
+
+# Give AppKit a moment to terminate before the bundle is replaced.
+sleep 1
+
+exit 0

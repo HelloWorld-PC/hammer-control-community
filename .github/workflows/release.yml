@@ -88,6 +88,7 @@ jobs:
       - name: Build universal binaries
         env:
           PATCH_ENGINE_CATALOG_PUBKEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
+          PATCH_ENGINE_PQ_PUBKEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
           # The helper only gets a Team ID when signing is enabled, so a
           # half-configured release cannot ship a helper that expects one.
           PATCH_ENGINE_TEAM_ID: ${{ vars.PATCH_ENGINE_PKG_SIGNING == 'true' && vars.PATCH_ENGINE_TEAM_ID || '' }}

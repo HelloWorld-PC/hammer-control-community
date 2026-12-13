@@ -13,6 +13,9 @@ pub struct LoadedCatalog {
     /// Only the macOS helper install path reads it.
     #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     pub signature: Option<String>,
+    /// Detached ML-DSA-65 signature over the same bytes, when present.
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+    pub ml_dsa_65: Option<String>,
 }
 
 impl LoadedCatalog {
@@ -78,7 +81,10 @@ pub async fn load(
         source: source.to_string(),
         digest,
         generated_at,
-        signature: signed_manifest.map(|envelope| envelope.signature),
+        signature: signed_manifest
+            .as_ref()
+            .map(|envelope| envelope.signature.clone()),
+        ml_dsa_65: signed_manifest.and_then(|envelope| envelope.ml_dsa_65),
     };
     if let Err(error) = crate::snapshots::record(
         &loaded.manifest,

@@ -158,6 +158,7 @@ pub(crate) async fn install_app(
             artifact_path: download.path.display().to_string(),
             catalog_manifest_hex: catalog.manifest.to_hex()?,
             catalog_signature: signature.to_string(),
+            catalog_ml_dsa_65: catalog.ml_dsa_65.clone(),
         };
         let response = patch_engine_macos::install_via_helper(&request)?;
         if !response.ok {

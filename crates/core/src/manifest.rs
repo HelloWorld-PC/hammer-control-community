@@ -110,6 +110,9 @@ pub struct SignedManifest {
     /// signature covers the canonical manifest bytes, never this field.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generated_at: Option<String>,
+    /// Detached ML-DSA-65 signature over the canonical manifest bytes, hex encoded.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ml_dsa_65: Option<String>,
 }
 
 /// Shorten a `sha256:<hex>` digest to `sha256:<first 12 hex>`.
@@ -149,6 +152,45 @@ impl SignedManifest {
         self.manifest.validate()
     }
 
+    /// Verify the ML-DSA-65 signature with any of the trusted keys.
+    pub fn verify_pq_any(&self, keys: &[Vec<u8>]) -> Result<()> {
+        if keys.is_empty() {
+            return Err("signed catalog requires an ML-DSA public key".into());
+        }
+
+        let signature = self
+            .ml_dsa_65
+            .as_deref()
+            .ok_or("catalog has no ML-DSA signature")?;
+        let signature = patch_engine_pq::decode_hex(signature)?;
+        let bytes = self.manifest.to_bytes()?;
+
+        if !keys
+            .iter()
+            .any(|key| patch_engine_pq::verify(&bytes, &signature, key).is_ok())
+        {
+            return Err("catalog ML-DSA signature does not match any trusted key".into());
+        }
+
+        Ok(())
+    }
+
+    /// Verify Ed25519, and ML-DSA when a PQ key is configured or required.
+    pub fn verify_dual(
+        &self,
+        ed25519_keys: &[VerifyingKey],
+        pq_keys: &[Vec<u8>],
+        require_pq: bool,
+    ) -> Result<()> {
+        self.verify_any(ed25519_keys)?;
+
+        if require_pq || !pq_keys.is_empty() {
+            self.verify_pq_any(pq_keys)?;
+        }
+
+        Ok(())
+    }
+
     pub fn to_pretty_json(&self) -> Result<String> {
         Ok(serde_json::to_string_pretty(self)?)
     }
@@ -171,7 +213,24 @@ pub fn sign_at(
         manifest: manifest.clone(),
         signature: crate::hex::encode(&signature.to_bytes()),
         generated_at,
+        ml_dsa_65: None,
     })
+}
+
+/// Sign a manifest with Ed25519 and ML-DSA-65.
+pub fn sign_at_dual(
+    manifest: &Manifest,
+    key: &SigningKey,
+    pq_seed: &[u8],
+    generated_at: Option<String>,
+) -> Result<SignedManifest> {
+    let bytes = manifest.to_bytes()?;
+    let mut signed = sign_at(manifest, key, generated_at)?;
+    signed.ml_dsa_65 = Some(patch_engine_pq::encode_hex(&patch_engine_pq::sign(
+        &bytes, pq_seed,
+    )?));
+
+    Ok(signed)
 }
 
 /// Generate a fresh Ed25519 key pair.
@@ -250,6 +309,38 @@ pub fn embedded_public_keys() -> Result<Vec<VerifyingKey>> {
 }
 
 /// Parse a comma, newline or whitespace separated list of public keys.
+/// ML-DSA public keys baked into this build, if any.
+pub fn embedded_pq_public_keys() -> Result<Vec<Vec<u8>>> {
+    match option_env!("PATCH_ENGINE_PQ_PUBKEY") {
+        Some(value) => parse_pq_public_keys(value),
+        None => Ok(Vec::new()),
+    }
+}
+
+/// Parse comma, newline or whitespace separated ML-DSA public keys.
+pub fn parse_pq_public_keys(value: &str) -> Result<Vec<Vec<u8>>> {
+    let mut keys = Vec::new();
+
+    for part in value.split([',', '\n']) {
+        for part in part.split_whitespace() {
+            let key = patch_engine_pq::decode_hex(part)
+                .map_err(|e| format!("PATCH_ENGINE_PQ_PUBKEY: {e}"))?;
+
+            if key.len() != patch_engine_pq::PUBLIC_KEY_LEN {
+                return Err(format!(
+                    "PATCH_ENGINE_PQ_PUBKEY: key must be {} bytes",
+                    patch_engine_pq::PUBLIC_KEY_LEN
+                )
+                .into());
+            }
+
+            keys.push(key);
+        }
+    }
+
+    Ok(keys)
+}
+
 pub fn parse_public_keys(value: &str) -> Result<Vec<VerifyingKey>> {
     let mut keys = Vec::new();
     for part in value.split([',', '\n']) {
@@ -331,7 +422,8 @@ async fn load_catalog_keys_with(
         let body = fetcher.text(source).await?;
         let signed: SignedManifest =
             serde_json::from_str(&body).map_err(|e| format!("{source}: {e}"))?;
-        signed.verify_any(keys)?;
+        let pq_keys = embedded_pq_public_keys()?;
+        signed.verify_dual(keys, &pq_keys, !pq_keys.is_empty())?;
         let manifest = signed.manifest.clone();
         let generated_at = signed.generated_at.clone();
         return Ok((manifest, true, generated_at, Some(signed)));
@@ -355,7 +447,8 @@ async fn load_catalog_keys_with(
             return Err("signed catalog requires a public key".into());
         }
         let signed = read_signed_manifest(path)?;
-        signed.verify_any(keys)?;
+        let pq_keys = embedded_pq_public_keys()?;
+        signed.verify_dual(keys, &pq_keys, !pq_keys.is_empty())?;
         let manifest = signed.manifest.clone();
         let generated_at = signed.generated_at.clone();
         return Ok((manifest, true, generated_at, Some(signed)));
@@ -445,6 +538,39 @@ mod tests {
             min_os: None,
             ..App::default()
         }
+    }
+
+    #[test]
+    fn dual_signs_and_verifies() {
+        let (signing, verifying) = generate_keypair();
+        let (pq_seed, pq_public) = patch_engine_pq::generate_keypair();
+        let manifest = Manifest::from_apps(vec![app("slack")]);
+        let signed = sign_at_dual(&manifest, &signing, &pq_seed, None).unwrap();
+
+        signed.verify_any(&[verifying]).unwrap();
+        signed
+            .verify_pq_any(std::slice::from_ref(&pq_public))
+            .unwrap();
+        signed
+            .verify_dual(&[verifying], &[pq_public], true)
+            .unwrap();
+
+        let mut tampered = signed.clone();
+        tampered.ml_dsa_65 = Some("00".repeat(patch_engine_pq::SIGNATURE_LEN));
+        assert!(tampered
+            .verify_pq_any(&[vec![0; patch_engine_pq::PUBLIC_KEY_LEN]])
+            .is_err());
+
+        let mut missing = signed;
+        missing.ml_dsa_65 = None;
+        assert!(missing
+            .verify_pq_any(&[vec![0; patch_engine_pq::PUBLIC_KEY_LEN]])
+            .is_err());
+    }
+
+    #[test]
+    fn pq_public_keys_must_be_1952_bytes() {
+        assert!(parse_pq_public_keys("00").is_err());
     }
 
     #[test]

@@ -151,9 +151,15 @@ fn install_spec(
         manifest,
         signature: request.catalog_signature.clone(),
         generated_at: None,
+        ml_dsa_65: request.catalog_ml_dsa_65.clone(),
     };
 
     signed.verify_any(keys)?;
+
+    let pq_keys = manifest::embedded_pq_public_keys()?;
+    if !pq_keys.is_empty() {
+        signed.verify_pq_any(&pq_keys)?;
+    }
 
     let entry = signed
         .manifest
@@ -402,6 +408,7 @@ mod tests {
             artifact_path: "/Users/me/Library/Caches/patch-engine/slack.pkg".into(),
             catalog_manifest_hex: manifest.to_hex().unwrap(),
             catalog_signature: signed.signature.clone(),
+            catalog_ml_dsa_65: None,
         };
 
         let spec = install_spec(&request, &[verifying]).unwrap();

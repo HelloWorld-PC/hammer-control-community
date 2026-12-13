@@ -39,6 +39,9 @@ pub struct InstallRequest {
     pub catalog_manifest_hex: String,
     /// Hex Ed25519 signature over the canonical catalog bytes.
     pub catalog_signature: String,
+    /// Optional hex ML-DSA-65 signature over the same bytes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub catalog_ml_dsa_65: Option<String>,
 }
 
 impl InstallRequest {
@@ -155,6 +158,7 @@ mod tests {
             artifact_path: "/Users/me/Library/Caches/patch-engine/slack.pkg".into(),
             catalog_manifest_hex: "7b7d".into(),
             catalog_signature: "00".repeat(64),
+            catalog_ml_dsa_65: None,
         }
     }
 

@@ -259,6 +259,7 @@ jobs:
           NOTARY_PROFILE: patch-engine-notary
           DIALOG_APP: ${{ runner.temp }}/Dialog.app
           UNIVERSAL: "1"
+          FLAVOR: community
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
@@ -271,24 +272,38 @@ jobs:
           if [ ! -s "$notes" ]; then
             cp apps/HammerMenu/Resources/RELEASE_NOTES.md "$notes"
           fi
-          RELEASE_NOTES="$notes" packaging/build-hammer-control-pkg.sh "$version"
-          sha=$(shasum -a 256 "build/HammerControl-${version}.pkg" | awk '{print $1}')
+          if [ "${FLAVOR:-community}" != "community" ]; then
+            echo "Public releases build the community flavour only." >&2
+            exit 1
+          fi
+          RELEASE_NOTES="$notes" FLAVOR=community packaging/build-hammer-control-pkg.sh "$version"
+          pkg="build/HammerControl-Community-${version}.pkg"
+          case "$pkg" in
+            *Enterprise*|*enterprise*) echo "Refusing to publish an enterprise package." >&2; exit 1 ;;
+          esac
+          edition=$(/usr/libexec/PlistBuddy -c 'Print :HammerControlEdition' "build/Hammer Control.app/Contents/Info.plist")
+          if [ "$edition" != "community" ]; then
+            echo "Refusing to publish edition $edition." >&2
+            exit 1
+          fi
+          sha=$(shasum -a 256 "$pkg" | awk '{print $1}')
           jq -n \
             --arg version "$version" \
             --arg min_macos "13.0" \
             --arg channel "stable" \
+            --arg edition "community" \
             --arg pkg_url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/HammerControl.pkg" \
             --arg pkg_sha256 "$sha" \
             --arg release_url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}" \
             --arg published_at "$(date -u +%FT%TZ)" \
             --rawfile notes "$notes" \
-            '{version: $version, min_macos: $min_macos, channel: $channel, pkg_url: $pkg_url, pkg_sha256: $pkg_sha256, release_url: $release_url, published_at: $published_at, notes: $notes}' \
+            '{version: $version, min_macos: $min_macos, channel: $channel, edition: $edition, pkg_url: $pkg_url, pkg_sha256: $pkg_sha256, release_url: $release_url, published_at: $published_at, notes: $notes}' \
             > build/HammerControl-latest.json
       - name: Verify the pkg
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          pkg="build/HammerControl-${version}.pkg"
+          pkg="build/HammerControl-Community-${version}.pkg"
           pkgutil --check-signature "$pkg"
           spctl --assess --type install -vv "$pkg"
           xcrun stapler validate "$pkg"
@@ -298,7 +313,7 @@ jobs:
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          pkg="build/HammerControl-${version}.pkg"
+          pkg="build/HammerControl-Community-${version}.pkg"
           shasum -a 256 "$pkg" > "$pkg.sha256"
           cp "$pkg" build/HammerControl.pkg
           shasum -a 256 build/HammerControl.pkg > build/HammerControl.pkg.sha256

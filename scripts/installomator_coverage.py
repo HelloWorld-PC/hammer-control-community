@@ -1146,6 +1146,7 @@ def merge_homebrew_map(
     records: list[AppRecord],
     catalog: dict[str, CatalogEntry],
     path: Path,
+    overrides: dict[str, Any],
 ) -> bool:
     try:
         mapping = json.loads(path.read_text(encoding="utf-8"))
@@ -1153,10 +1154,12 @@ def merge_homebrew_map(
         mapping = {}
     changed = False
     for record in records:
-        if record.status != "candidate" or not record.cask:
+        if record.status not in ("candidate", "covered") or not record.cask:
             continue
-        app_id = slugify(record.cask)
-        if app_id in catalog or app_id in mapping:
+        if record.cask in set(overrides.get("no_homebrew_refresh") or []):
+            continue
+        app_id = draft_app_id(record, overrides)
+        if app_id not in catalog or app_id in mapping:
             continue
         mapping[app_id] = record.cask
         changed = True
@@ -1289,7 +1292,7 @@ def main(argv: list[str] | None = None) -> int:
             state_document(records, summary, labels, source),
         )
     if args.update_homebrew_map:
-        merge_homebrew_map(records, catalog, args.homebrew_map)
+        merge_homebrew_map(records, catalog, args.homebrew_map, overrides)
 
     if not args.quiet:
         print(

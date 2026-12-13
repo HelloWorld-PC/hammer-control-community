@@ -50,6 +50,7 @@ struct AboutView: View {
                         .frame(maxWidth: 320)
 
                     VStack(spacing: 7) {
+                        link("Choose your path", Brand.profiles)
                         link("Engine documentation", Brand.docs)
                         link("Control plane documentation", Brand.controlPlaneDocs)
                         link("Install guide", Brand.installGuide)

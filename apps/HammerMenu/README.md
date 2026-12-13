@@ -7,6 +7,20 @@ terminal.
 The app ships as **Hammer Control**. The executable and package stay
 `HammerMenu` so existing packaging and login items keep working.
 
+## Which profile?
+
+The same app runs in every profile. The profile changes what it can see:
+
+- **Local Mac**: one Mac, no account, no control plane. The app uses the signed
+  public catalog and keeps status local.
+- **Pilot and Fleet**: a control plane URL and an ingest token in the managed
+  profile. The app shows **Last report**, policy state and updates.
+- **Private deployment**: the control plane runs inside the customer perimeter.
+  The app is the same; the profile points at the private control plane.
+
+See the [profile guide](https://docs.hammercontrol.com/docs/profiles/overview/)
+and the [capability matrix](https://docs.hammercontrol.com/docs/profiles/capabilities/).
+
 ## Install
 
 Download and install one `HammerControl.pkg`. It writes the menu bar app, the

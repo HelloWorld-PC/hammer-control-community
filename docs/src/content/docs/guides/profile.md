@@ -23,7 +23,7 @@ The profile is optional. Missing keys keep their defaults.
 | `catalog_public_key` | string | none | Ed25519 public key for a per-environment catalog |
 | `check_interval_hours` | integer 1–24 | `4` | Managed fleet check interval |
 | `control_plane_url` | string | none | Hammer Control base URL for status reporting |
-| `ingest_token` | string | none | Ingest token scoped to the environment |
+| `ingest_token` | string | none | API token with the `ingest` scope, bound to the environment |
 
 `allowed_apps` and `blocked_apps` match ids or display names, case-insensitively. A blocked app always wins over an allowed one. `catalog_url` is used only when `--catalog` is omitted; an explicitly passed `--catalog` wins.
 

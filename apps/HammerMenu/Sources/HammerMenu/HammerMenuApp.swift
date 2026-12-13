@@ -18,6 +18,7 @@ struct HammerMenuApp: App {
 
 struct MenuBarLabel: View {
     @ObservedObject var model: StatusModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var pending: Int {
         model.status?.pendingCount ?? 0
@@ -42,7 +43,7 @@ struct MenuBarLabel: View {
                     .frame(width: 5, height: 5)
             }
         }
-        .animation(Motion.badge, value: pending)
+        .animation(reduceMotion ? nil : Motion.badge, value: pending)
         .help(model.isUpToDate ? "\(Brand.name) is up to date" : Brand.name)
     }
 }

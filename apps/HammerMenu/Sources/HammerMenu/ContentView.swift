@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var model: StatusModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var tab: Tab = .overview
     @State private var route: Route = .main
@@ -82,7 +83,7 @@ struct ContentView: View {
             }
         }
         .frame(width: Layout.width)
-        .animation(Motion.route, value: route)
+        .animation(reduceMotion ? nil : Motion.route, value: route)
         .onAppear {
             model.refresh()
             model.startAutoRefresh()
@@ -298,8 +299,8 @@ struct ContentView: View {
         .padding(.horizontal, Layout.horizontal)
         .padding(.top, 8)
         .padding(.bottom, 6)
-        .animation(Motion.snappy, value: tab)
-        .animation(Motion.badge, value: model.status?.pendingCount)
+        .animation(reduceMotion ? nil : Motion.snappy, value: tab)
+        .animation(reduceMotion ? nil : Motion.badge, value: model.status?.pendingCount)
     }
 
     @ViewBuilder

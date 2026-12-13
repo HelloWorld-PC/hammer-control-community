@@ -243,8 +243,16 @@ async fn run_macos(
             pending.len()
         );
         let apps = apps_for_rows(&manifest.apps, &pending)?;
-        let (installed, failed) =
-            install_apps(&mut state, fetcher, &catalog, &apps, user_mode, &state_path, None).await?;
+        let (installed, failed) = install_apps(
+            &mut state,
+            fetcher,
+            &catalog,
+            &apps,
+            user_mode,
+            &state_path,
+            None,
+        )
+        .await?;
         let outcome = if failed > 0 {
             RunOutcome::Failed
         } else {
@@ -298,8 +306,16 @@ async fn run_macos(
 
     if !running_any {
         println!("no blocking apps are running; installing silently");
-        let (installed, failed) =
-            install_apps(&mut state, fetcher, &catalog, &apps, user_mode, &state_path, None).await?;
+        let (installed, failed) = install_apps(
+            &mut state,
+            fetcher,
+            &catalog,
+            &apps,
+            user_mode,
+            &state_path,
+            None,
+        )
+        .await?;
         if installed > 0 {
             let _ = patch_engine_macos::banner(
                 "Updates installed",
@@ -854,8 +870,10 @@ async fn prompt_and_install(
         error
     })
     .ok();
-    let (installed, failed) =
-        install_apps(state, fetcher, catalog, &selected, user_mode, state_path, progress).await?;
+    let (installed, failed) = install_apps(
+        state, fetcher, catalog, &selected, user_mode, state_path, progress,
+    )
+    .await?;
     println!("{installed} installed, {failed} failed");
     state.save(state_path)?;
     Ok((installed, failed))

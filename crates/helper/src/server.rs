@@ -6,7 +6,9 @@ use std::os::unix::io::AsRawFd;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use patch_engine_core::{manifest, InstalledVersionKey, InstallerType, Manifest, Result, SignedManifest};
+use patch_engine_core::{
+    manifest, InstalledVersionKey, InstallerType, Manifest, Result, SignedManifest,
+};
 use patch_engine_macos::{install_root, InstallOutcome, InstallSpec};
 use patch_engine_protocol::helper::{InstallRequest, InstallResponse};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};

@@ -17,7 +17,7 @@ tags = ["utility", "dictation"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/handy.png"
-logo_sha256 = "2c7cf82db8f2ac96c304544878f1513a3a62564669f12d1b8f5b485f580ce7f3"
+logo_sha256 = "0370db3338d78fcdca8c4baa474adc34ac8abd5502fe5eccc1029ba5d7b2f75d"
 [download_url]
 arm64 = "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg"
 x86_64 = "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg"

@@ -19,7 +19,7 @@ channel = "stable"
 relaunch_apps = ["ChatGPT"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chatgpt.png"
-logo_sha256 = "9b1fcd36d1a23f6782b7f6c002e0ed1ccd829f55bf1931819ecacf7d7e8cb6f6"
+logo_sha256 = "b107dcde334e711f180524a5ec7dc7e8f274ee0a3efba93832f398a39122d5ea"
 [download_url]
 arm64 = "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip"
 x86_64 = "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1209.41427.zip"

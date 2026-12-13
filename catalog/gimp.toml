@@ -16,7 +16,7 @@ category = "productivity"
 tags = ["productivity", "image-editing", "media"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gimp.png"
-logo_sha256 = "91da5c5270b3d0bf3aa3a8e9a3085d943e3eb5e4471eafa3ce5f9db24bc5d5db"
+logo_sha256 = "8118c1aef94a0bd28289ebce04662ad2a0048c70614e64e56fb469cad5ee563a"
 [download_url]
 arm64 = "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg"
 x86_64 = "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-x86_64.dmg"

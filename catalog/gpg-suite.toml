@@ -15,7 +15,7 @@ tags = ["security", "encryption", "pgp"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gpg-suite.png"
-logo_sha256 = "6f4d2a67c02fa71a9b13c2c6dc92bc824e4aa471552a70023b3c1a5acee91554"
+logo_sha256 = "b4317242dc074352b6451274a7b3c5a19be9e2bd4981fc816a0752a0f934f3a6"
 [download_url]
 universal = "https://releases.gpgtools.org/GPG_Suite-2023.3.dmg"
 

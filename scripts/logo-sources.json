@@ -1,0 +1,642 @@
+{
+  "1password": {
+    "kind": "installer",
+    "source": "https://downloads.1password.com/mac/1Password.pkg",
+    "sha256": "95cd3cb2bc9619a4e338515832ad94237ebb689c1736022c3ae90710d37739a4"
+  },
+  "adobe-acrobat-reader": {
+    "kind": "vendor",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/Adobe_Acrobat_Reader_icon_%282020%29.svg",
+    "sha256": "701afdf8edad459c2ead5d00a50f8d958b2690855b0edff4f47bf9d8757b1976"
+  },
+  "alfred": {
+    "kind": "installer",
+    "source": "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg",
+    "sha256": "1d837494cbc8644acf9abaad8a926da226343336a8eeee3f2ca43319a7f8f041"
+  },
+  "alt-tab": {
+    "kind": "installer",
+    "source": "https://github.com/lwouis/alt-tab-macos/releases/download/v11.11.0/AltTab-11.11.0.zip",
+    "sha256": "68566e73f6a47f7d34284c97bbc48bec7d8ce7e871eaf08c3d5c87cfd845fcad"
+  },
+  "android-studio": {
+    "kind": "installer",
+    "source": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac_arm.dmg",
+    "sha256": "b2f6cbcf3c0f319ce255cd9c722d8be7c222a07808fbda374d69d935ddfbce51"
+  },
+  "antigravity": {
+    "kind": "installer",
+    "source": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-arm/Antigravity.dmg",
+    "sha256": "9f8b3994afd515b5a21f2444ec2151295bad7195acf4316ee15bc90503abb6fb"
+  },
+  "anydesk": {
+    "kind": "installer",
+    "source": "https://download.anydesk.com/anydesk.dmg",
+    "sha256": "add4da35153292f15bab14a08bcbe365de3332f984267231201ad06e5551e3ae"
+  },
+  "appcleaner": {
+    "kind": "installer",
+    "source": "https://www.freemacsoft.net/downloads/AppCleaner_3.7.zip",
+    "sha256": "23b2ce5ee05af5f1f667c239eb984387a8a3c545a0dc52db1940e390809198cc"
+  },
+  "arc": {
+    "kind": "installer",
+    "source": "https://releases.arc.net/release/Arc-1.177.0-92859.zip",
+    "sha256": "58fb9ba4ed3289e1653ed9c0312d62156afb4470386046a60c462c0e8b47543e"
+  },
+  "audacity": {
+    "kind": "installer",
+    "source": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg",
+    "sha256": "8d88f676e9fdd85e39abcab054d8e92933e01ce0fd4c10317394c07646fe2e44"
+  },
+  "aws-cli": {
+    "kind": "vendor",
+    "source": "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
+    "sha256": "ba6c717570b3fb056ebe00c0616b59f0e19735b203fc33ae4e8434e4f3b53134"
+  },
+  "betterdisplay": {
+    "kind": "installer",
+    "source": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg",
+    "sha256": "abe9dfbd4c847a1b6ff9166da1c54cf1bad1666ce84eb317ab4382ba9e77a55f"
+  },
+  "bitwarden": {
+    "kind": "installer",
+    "source": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg",
+    "sha256": "33eecbcb704bbca35c0d4db865abdf5f1d72b33a587f0ac54fa76137a62f9ea8"
+  },
+  "blender": {
+    "kind": "installer",
+    "source": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg",
+    "sha256": "f35a5829c354ff630a596407652390a9d2ec31d6657a65190884237a8a61e5ee"
+  },
+  "brave": {
+    "kind": "installer",
+    "source": "https://referrals.brave.com/latest/Brave-Browser.dmg",
+    "sha256": "12a123de64d753495afd6d26362a703188b6cecec1f9c03e95f84f895c2f13bf"
+  },
+  "browserosaurus": {
+    "kind": "installer",
+    "source": "https://github.com/will-stone/browserosaurus/releases/download/v20.12.0/Browserosaurus-darwin-arm64-20.12.0.zip",
+    "sha256": "23be356bddd2abeede36de3e618e8d706532763b56b1457e091e6b4ff61e1aa3"
+  },
+  "bruno": {
+    "kind": "installer",
+    "source": "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_arm64_mac.dmg",
+    "sha256": "43eef2af53e481f3492310cc9402af8988ba30333cdca27eb63eef55c8a99d0e"
+  },
+  "caffeine": {
+    "kind": "installer",
+    "source": "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg",
+    "sha256": "da33372dd31b97b22ae2ab780db0aa4e2b14ad9e44d803e9435b79b50c401f25"
+  },
+  "calibre": {
+    "kind": "installer",
+    "source": "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg",
+    "sha256": "1c61b8e159dd08e1c4b724fd3b2ed54869a596bb04581f4d9fa1539b95663970"
+  },
+  "chatgpt": {
+    "kind": "installer",
+    "source": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
+    "sha256": "b107dcde334e711f180524a5ec7dc7e8f274ee0a3efba93832f398a39122d5ea"
+  },
+  "chrome": {
+    "kind": "installer",
+    "source": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
+    "sha256": "7d076322d5eda8a19e40bd552aa0a050ad027c835145765350b927f10db93a7c"
+  },
+  "citrix-workspace": {
+    "kind": "installer",
+    "source": "https://downloadplugins.citrix.com/ReceiverUpdates/Prod/Receiver/Mac/CitrixWorkspaceAppUniversal26.11.0.27.pkg",
+    "sha256": "d37562ac245ba3b10c7d71398156aa7debf933d832a0da231ea9be6d0fbf5556"
+  },
+  "claude": {
+    "kind": "installer",
+    "source": "https://downloads.claude.ai/releases/darwin/universal/19.9903.1/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip",
+    "sha256": "ef2f2681f5fef0d71d0711cd61427429a0e0fd4ebbdbc3e10b2be2e59a701f83"
+  },
+  "cleanshot-x": {
+    "kind": "installer",
+    "source": "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg",
+    "sha256": "8a8fe2c87f532a5e1a808e7f68dd238e9855897eb08450bb32fdc5e6accf1a91"
+  },
+  "coconutbattery": {
+    "kind": "installer",
+    "source": "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip",
+    "sha256": "532a3116d7e8b342cbe6553daaa86f1485300e0e273b11b6acb280127df96041"
+  },
+  "cursor": {
+    "kind": "installer",
+    "source": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg",
+    "sha256": "6b7079aa75f64143f6fd7fd1bf116c10eba26795be55e2865c7b0ee0e5ad652e"
+  },
+  "cyberduck": {
+    "kind": "installer",
+    "source": "https://update.cyberduck.io/Cyberduck-9.6.0.46406.zip",
+    "sha256": "37cd14d658490ae9c5094387669e8eaaa67b7715a63d13904cc3c94c8fb35415"
+  },
+  "db-browser-for-sqlite": {
+    "kind": "installer",
+    "source": "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1.dmg",
+    "sha256": "3c703993eecb8fde0006f67df85f1df6ffb5039ead5cfb83450bd5156949ae4c"
+  },
+  "dbeaver": {
+    "kind": "installer",
+    "source": "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg",
+    "sha256": "158629048a8a2d1c5e2315aa708a53a31bd4b214dc698102746fe02bb0ee4c46"
+  },
+  "dbvisualizer": {
+    "kind": "installer",
+    "source": "https://www.dbvis.com/product_download/dbvis-26.3.1/media/dbvis_macos-aarch64_26_3_1.dmg",
+    "sha256": "866a9660d8adaf554330e5434f64699283390d8e3239f9a994b5a0f06b15e6ef"
+  },
+  "discord": {
+    "kind": "installer",
+    "source": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg",
+    "sha256": "2ec6d9473a798f3385ec4ba1be9d2355c806f5187fb435edfa834ab288f809ba"
+  },
+  "displaylink": {
+    "kind": "installer",
+    "source": "https://www.synaptics.com/sites/default/files/exe_files/2026-12/DisplayLink%20Manager%20Graphics%20Connectivity18-EXE.pkg",
+    "sha256": "5e9cb8d25f8c37fdf3c088467b9e4bfda700239fa12114d8ab8907611e8745f6"
+  },
+  "docker-desktop": {
+    "kind": "installer",
+    "source": "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg",
+    "sha256": "0042c780b89fcde278d75e79cbc1920b593f4d6f3e2d74ac6e19607c2ab97af8"
+  },
+  "draw.io": {
+    "kind": "installer",
+    "source": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-universal-32.8.0.dmg",
+    "sha256": "490ef5f7f0f534de7df6daaca9188229f122871b589df3a6bec33c25f1df78e6"
+  },
+  "duo-desktop": {
+    "kind": "installer",
+    "source": "https://dl.duosecurity.com/DuoDesktop-7.24.0.0.pkg",
+    "sha256": "5d40f764f7b2f991b0180303644be2f4bf4d9ee4d426ccb5ea3745c38809dc04"
+  },
+  "eclipse": {
+    "kind": "installer",
+    "source": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-java-2026-12-R-macosx-cocoa-aarch64.dmg&r=1",
+    "sha256": "9cb8b582486234e565ab3fce174cbe9244a948f5cdc2d4b97825863693aa3de5"
+  },
+  "figma": {
+    "kind": "installer",
+    "source": "https://desktop.figma.com/mac-arm/Figma-126.12.8.zip",
+    "sha256": "225238f0d36f8b99168c8d26141e7fabaa6336a7211f9b78b52a47c78aee8e2c"
+  },
+  "firefox": {
+    "kind": "installer",
+    "source": "https://download.mozilla.org/?product=firefox-pkg-latest-ssl&os=osx&lang=en-US",
+    "sha256": "8988b8811537599458f98ebb8304948125db39328f0fb448190e145afd219e5b"
+  },
+  "ghostty": {
+    "kind": "installer",
+    "source": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
+    "sha256": "6c50e31c8de7cbe2cf51f2a872613f417c857161149e63e32cd1915c6b286d97"
+  },
+  "gimp": {
+    "kind": "installer",
+    "source": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
+    "sha256": "8118c1aef94a0bd28289ebce04662ad2a0048c70614e64e56fb469cad5ee563a"
+  },
+  "godot": {
+    "kind": "installer",
+    "source": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip",
+    "sha256": "bcfd8ed4d76a9100b1e60981acd247ba40f7098d0ca3764ca994398a6cf30228"
+  },
+  "google-drive": {
+    "kind": "installer",
+    "source": "https://dl.google.com/drive-file-stream/GoogleDrive.dmg",
+    "sha256": "75620c6ee9b7cc1946252ce5e02e19c5272d575b1ee02c347f709ca8d9ceb50e"
+  },
+  "google-gemini": {
+    "kind": "installer",
+    "source": "https://dl.google.com/release2/j33ro/release/Gemini.dmg",
+    "sha256": "39524bb72e5b7c61a85c903d95f4581b84d6add62898b04a37cf0bc553b8a5b4"
+  },
+  "gpg-suite": {
+    "kind": "installer",
+    "source": "https://releases.gpgtools.org/GPG_Suite-2023.3.dmg",
+    "sha256": "b4317242dc074352b6451274a7b3c5a19be9e2bd4981fc816a0752a0f934f3a6"
+  },
+  "grammarly-desktop": {
+    "kind": "installer",
+    "source": "https://download-mac.grammarly.com/Grammarly.dmg",
+    "sha256": "8fa5c91249317fb4d1f20708343b4f029004a1205b71c30334ad7b235d714816"
+  },
+  "grok-bot": {
+    "kind": "installer",
+    "source": "https://downloads.cursor.com/sand/stable/darwin-arm64/1.11.2/Grok_Bot_1.11.2.dmg",
+    "sha256": "20defbd08a482404679f54b3fe13022df95e757e42667aa34ffd4db915ccc8a2"
+  },
+  "hammerspoon": {
+    "kind": "installer",
+    "source": "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip",
+    "sha256": "02e381388297a20a7c84e033881e15370fd046117e0c5deb67fea600ff803521"
+  },
+  "handy": {
+    "kind": "installer",
+    "source": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+    "sha256": "0370db3338d78fcdca8c4baa474adc34ac8abd5502fe5eccc1029ba5d7b2f75d"
+  },
+  "hiddenbar": {
+    "kind": "installer",
+    "source": "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip",
+    "sha256": "584c814d2b4dd86dc8a9b29abfd72d62e6d083587f49b4c8c3e4adc1361bedda"
+  },
+  "ice": {
+    "kind": "installer",
+    "source": "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip",
+    "sha256": "0b263dc957c40b67876a06af2105c6f23af73f89766083820da8ceb826b5ce62"
+  },
+  "iina": {
+    "kind": "installer",
+    "source": "https://dl.iina.io/IINA.v1.5.2.dmg",
+    "sha256": "e4ae9c37a527f457ed554b33407203298009eb273a1af355f9a9312333831301"
+  },
+  "inkscape": {
+    "kind": "installer",
+    "source": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg",
+    "sha256": "3d3f2cd9d3e9af45570494009e6f657724458872d9eac2478687ecfd6e55bcec"
+  },
+  "intellij-idea": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/product?code=IIU&latest&distribution=macM1",
+    "sha256": "a7b2928e17df0d21c6d5fcb4794ec388209cb0c11808afb3606c287a592d8c5a"
+  },
+  "iterm2": {
+    "kind": "installer",
+    "source": "https://iterm2.com/downloads/stable/iTerm2-3_7_10.zip",
+    "sha256": "36236e4dc99db0d7388bd83d9810b88a03671b0637b54367172adfbd4709c82e"
+  },
+  "java-21": {
+    "kind": "vendor",
+    "source": "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
+    "sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+  },
+  "java-25": {
+    "kind": "vendor",
+    "source": "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
+    "sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+  },
+  "java-8": {
+    "kind": "vendor",
+    "source": "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
+    "sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+  },
+  "jetbrains-toolbox": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg",
+    "sha256": "f219b6785515a399e52a7c385d47c5dc8a0feac8d2800801bf47aef7711d3e29"
+  },
+  "keepassxc": {
+    "kind": "installer",
+    "source": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
+    "sha256": "49cdd040d9e05e65726bb601d98729eb4374c4e685b11291b10c574777ff89ea"
+  },
+  "keka": {
+    "kind": "installer",
+    "source": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg",
+    "sha256": "681633200dbb2403d1c39716d4b22b2a2d3e43c86c4d45352c730cc0f5683bc1"
+  },
+  "libreoffice": {
+    "kind": "installer",
+    "source": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg",
+    "sha256": "5a65062b1518c0e0e9a04ca363140ae13d87f9ca0ca3c4943a3d20e53e473bd8"
+  },
+  "linearmouse": {
+    "kind": "installer",
+    "source": "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg",
+    "sha256": "b899c08c49ce48f224d2408b8f76f89229dde0fcb4dab53f177d99578f47de5d"
+  },
+  "lm-studio": {
+    "kind": "installer",
+    "source": "https://installers.lmstudio.ai/darwin/arm64/0.4.31-1/LM-Studio-0.4.31-1-arm64.dmg",
+    "sha256": "4499275ea8b923765a200c849c0016493b7f1422a6bd862ce881970de6481645"
+  },
+  "lulu": {
+    "kind": "installer",
+    "source": "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg",
+    "sha256": "40a3a755745c2fb685a39b69459d32edac7e6ae9a4028d6e3c927cfd2006191f"
+  },
+  "maccy": {
+    "kind": "installer",
+    "source": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
+    "sha256": "fb2765a1aade814e0ac1d88ac40eeaa322295df0835f65a834179944970f3467"
+  },
+  "microsoft-edge": {
+    "kind": "installer",
+    "source": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg",
+    "sha256": "472e9421382805721c83095affc1f59d005d70dc09502fcd3025f5cb72ce561f"
+  },
+  "microsoft-teams": {
+    "kind": "installer",
+    "source": "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg",
+    "sha256": "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
+  },
+  "mongodb-compass": {
+    "kind": "installer",
+    "source": "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-arm64.dmg",
+    "sha256": "0cd46785d2f6ef6108bef8289cf861752cfc61b9dc68c7cde1af5fe172326579"
+  },
+  "monitorcontrol": {
+    "kind": "installer",
+    "source": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg",
+    "sha256": "e42cc9f203a7d4f5b1d37fe48501338c19e90be10333bbffffde985d0dbdca0f"
+  },
+  "node-lts": {
+    "kind": "vendor",
+    "source": "https://cdn.simpleicons.org/nodedotjs/5FA04E",
+    "sha256": "e5e61b6558b68c92add2a233591e250cce21e9387877b1c74347b51def936e96"
+  },
+  "notion": {
+    "kind": "installer",
+    "source": "https://desktop-release.notion-static.com/Notion-7.46.1-arm64.dmg",
+    "sha256": "df692ef1b9f9367ecc0e0030771b5935292f43b2111a6e421bdc9fd68270b505"
+  },
+  "nudge": {
+    "kind": "installer",
+    "source": "https://github.com/macadmins/nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg",
+    "sha256": "ce08627a2c0d21a24014de121743a5dfa611b46ec4fc3c2d6f3c515fed758536"
+  },
+  "obs": {
+    "kind": "installer",
+    "source": "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg",
+    "sha256": "788bc5659d1a5d7aa337aaa4068fa911f3c88e97afc3cc3478a519b1076b0cd4"
+  },
+  "obsidian": {
+    "kind": "installer",
+    "source": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
+    "sha256": "344f6b833b3960872d22f77fa9a9cf9d7abc037765c09ec7e48bca88bb73800a"
+  },
+  "ollama": {
+    "kind": "installer",
+    "source": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip",
+    "sha256": "bc88247486cfce315a4c3b291aa1b96eccab4bdc24ea658add9cca6499f728c0"
+  },
+  "onedrive": {
+    "kind": "installer",
+    "source": "https://oneclient.sfx.ms/Mac/Installers/26.228.1122.0003/universal/OneDrive.pkg",
+    "sha256": "a64e545e670f5b6fda72037dfe2b419e3abcd9a5565d2ab307ac740d05d1c37e"
+  },
+  "opencode": {
+    "kind": "installer",
+    "source": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg",
+    "sha256": "c123d8c44fe7753283d80ba134cf4802b040194431e0d4a4ad57b2be8a11924f"
+  },
+  "orbstack": {
+    "kind": "installer",
+    "source": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg",
+    "sha256": "82a6ccde95c08f9b435ca9466fa634b507560069bea2ac8dc9f2e07deb238957"
+  },
+  "pgadmin4": {
+    "kind": "installer",
+    "source": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
+    "sha256": "bab6ea344fb1a765c14884bbb5bfd2d79d0ec20a1372f767d2f7de612f29766b"
+  },
+  "podman-desktop": {
+    "kind": "installer",
+    "source": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
+    "sha256": "141a8091bff92ab29cfce09db2d69c9142231aaaf74e8d0648e9a6347f4540df"
+  },
+  "postman": {
+    "kind": "installer",
+    "source": "https://dl.pstmn.io/download/version/12.40.4/osx_arm64",
+    "sha256": "31982998693702c0f90a831e9ca756a671d6819dd16ff6f7f57d058c0cf9d725"
+  },
+  "privileges": {
+    "kind": "installer",
+    "source": "https://github.com/SAP/macOS-enterprise-privileges/releases/download/2.6.0/Privileges_2.6.0.pkg",
+    "sha256": "38e9271e0c9bea79645a191bd1ee6070bed8a6dbbc31abe298df75636b9cfe73"
+  },
+  "protonvpn": {
+    "kind": "installer",
+    "source": "https://vpn.protondownload.com/download/macos/6.5.2/ProtonVPN_mac_v6.5.2.dmg",
+    "sha256": "33c4541ca322c73878162ae6de2cfba5d8a96a7fa22529d8fe3775cccf484572"
+  },
+  "pycharm": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/python/pycharm-professional-2026.3.1-aarch64.dmg",
+    "sha256": "29cd3eacf31bc60fd474b708ce0c43ebbb4bfb01574a8b8e57e521f854e95704"
+  },
+  "python-3.14": {
+    "kind": "vendor",
+    "source": "https://cdn.simpleicons.org/python/3776AB",
+    "sha256": "bc1fa6d2e64619f13e225191f8abf8036a523c2e5f1fcf9ff1277bf4ce611862"
+  },
+  "python-3.15": {
+    "kind": "vendor",
+    "source": "https://cdn.simpleicons.org/python/3776AB",
+    "sha256": "bc1fa6d2e64619f13e225191f8abf8036a523c2e5f1fcf9ff1277bf4ce611862"
+  },
+  "rancher": {
+    "kind": "installer",
+    "source": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.aarch64.dmg",
+    "sha256": "51095b100a1480a783870d866256f8f34bc3b16bf5136cb1c3df586eb3ad49f8"
+  },
+  "raycast": {
+    "kind": "installer",
+    "source": "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0",
+    "sha256": "ea2a0fac72608bd3197bcf8f2527c897bfbc42d6c4120c62aee07b2f366b72b1"
+  },
+  "rectangle": {
+    "kind": "installer",
+    "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.dmg",
+    "sha256": "a899a27159482cd97f1f8f89a21c3d4367405ff638c1f6e02166d891f6f42900"
+  },
+  "rustdesk": {
+    "kind": "installer",
+    "source": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg",
+    "sha256": "a384e1b2eba1dceb8313f8dc8e077223198bae42bc2b7a50bc8df5e19b96e6d0"
+  },
+  "scenebuilder": {
+    "kind": "installer",
+    "source": "https://download2.gluonhq.com/scenebuilder/27.0.0/install/mac/SceneBuilder-27.0.0-aarch64.dmg",
+    "sha256": "be32a9d907f6ac7fd716ff8c9d7de0730e2154cb82209dc7d580f3394e2067cd"
+  },
+  "sequel-ace": {
+    "kind": "installer",
+    "source": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip",
+    "sha256": "9fb79cf310a88fa6bd30a5de9fa3ef8dff3733f332e0f2e9b9fa8cc5a2516c6d"
+  },
+  "shottr": {
+    "kind": "installer",
+    "source": "https://shottr.cc/dl/Shottr-1.10.0b.dmg",
+    "sha256": "0e7ae96b8d15567d6ea3a6800ee282121493f14f50d053c1b1dc410e45014b2e"
+  },
+  "signal": {
+    "kind": "installer",
+    "source": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.38.0.zip",
+    "sha256": "c799bebaca8dcb8181bff98d936db0d364d56051972b06229a87fc45ac3b55ea"
+  },
+  "slack": {
+    "kind": "installer",
+    "source": "https://slack.com/api/desktop.latestRelease?redirect=1&variant=pkg&arch=universal",
+    "sha256": "0c4943e7503010eae470b869e9af984afbea9607ba2c1f5bb5db849d2277938c"
+  },
+  "sourcetree": {
+    "kind": "installer",
+    "source": "https://product-downloads.atlassian.com/software/sourcetree/ga/Sourcetree_4.2.21_326.zip",
+    "sha256": "f9cabc23f2a277a538932fc4b9898d44d4e6bb51673c2fb0c6c4e5c453f75e86"
+  },
+  "spotify": {
+    "kind": "installer",
+    "source": "https://download.scdn.co/SpotifyARM64.dmg",
+    "sha256": "f1dec68565e33f41b1fd7afde38f68ed590eef34c90b3e1bf6617a01c024fe10"
+  },
+  "stats": {
+    "kind": "installer",
+    "source": "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg",
+    "sha256": "218f5ee9095b19afd1bf08e352226eb3b6d6a4e7c9eef6d25643d07cab6be5aa"
+  },
+  "sublime-text": {
+    "kind": "installer",
+    "source": "https://download.sublimetext.com/sublime_text_build_4215_mac.zip",
+    "sha256": "04fe254def3873fd091ef2fa46f9bcddd1394d1728b892a07965990bdb563f1f"
+  },
+  "swiftdialog": {
+    "kind": "installer",
+    "source": "https://github.com/swiftDialog/swiftDialog/releases/download/v3.1.1/dialog-3.1.1-5000.pkg",
+    "sha256": "de67370ad94a133f7d2ec77f5bd7a5718aeeddade82a0889d9d4e24c3909f039"
+  },
+  "tableau": {
+    "kind": "installer",
+    "source": "https://downloads.tableau.com/esdalt/2026.3.2/TableauDesktop-2026-3-2-arm64.dmg",
+    "sha256": "7f1c4bbf8cf86c052d937f4c764452271be47369b4e257e0dfeac42699dee08a"
+  },
+  "tableplus": {
+    "kind": "installer",
+    "source": "https://files.tableplus.com/macos/862/TablePlus.dmg",
+    "sha256": "13b518bffa6442e7e75a5b8629d77748bca5cea77158ac70791c61d9f02583e6"
+  },
+  "telegram": {
+    "kind": "installer",
+    "source": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip",
+    "sha256": "d68d98deb94c7e8c0c406eb91e2a480f2c7d7d1802f5aa9e0d77aca69082987a"
+  },
+  "thaw": {
+    "kind": "installer",
+    "source": "https://github.com/thaw-app/Thaw/releases/download/3.0.0/Thaw_3.0.0.zip",
+    "sha256": "ca80fe0736ae17bf6d5f485607f5a5383fa66ab2068c18e18b49c2bd95a4cf6b"
+  },
+  "the-unarchiver": {
+    "kind": "installer",
+    "source": "https://dl.devmate.com/com.macpaw.site.theunarchiver/147/1742287964/TheUnarchiver-147.zip",
+    "sha256": "f005e78c727c437dcec3f1fe49e3258006aa843d7714381ac2f021dd6451b875"
+  },
+  "thunderbird": {
+    "kind": "installer",
+    "source": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
+    "sha256": "1b10a6a9e8dabce9a1c82cebc58ef8aa10ed185c77c82d69d1f1b6e89adc63b4"
+  },
+  "tigervnc": {
+    "kind": "installer",
+    "source": "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg",
+    "sha256": "7d4667c6b3377959b00b5023d40bdde6a2ec7a5d36e6fb7236c791664e69bfe2"
+  },
+  "tor-browser": {
+    "kind": "installer",
+    "source": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg",
+    "sha256": "ffa42a76990dc7529dce759b533ab6b4d18e972e260ba4deabdb35119c953e94"
+  },
+  "typora": {
+    "kind": "installer",
+    "source": "https://downloads.typora.io/mac/Typora-1.14.18.dmg",
+    "sha256": "9d7d45e96d1109102a10d1aef34974d208a82b479f076372142081b5610e13e0"
+  },
+  "unity-hub": {
+    "kind": "installer",
+    "source": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg",
+    "sha256": "2997ff49367ca0a20fc0aae27e2797ca43d778e3ae2ed98f6cb6b7f67db9a5be"
+  },
+  "utm": {
+    "kind": "installer",
+    "source": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.dmg",
+    "sha256": "bc299e6de6ad42ad6085730bcee3d058605b95e096fcc5816a85a0f994af7e18"
+  },
+  "virtualbox": {
+    "kind": "installer",
+    "source": "https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22-175245-macOSArm64.dmg",
+    "sha256": "399f49e86cc41072dfba0a479605c832941faa4d1073342e0e294dc437e41047"
+  },
+  "vlc": {
+    "kind": "installer",
+    "source": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
+    "sha256": "a0e4d8cbf0b1d6f2e44190138b99a234338c9d6962f514f98a9b8c1a93329871"
+  },
+  "vorssaint": {
+    "kind": "installer",
+    "source": "https://github.com/vorssaint/vorssaint-utils/releases/download/v3.4.6/Vorssaint-3.4.6.dmg",
+    "sha256": "9adbd42251bd4b4c176580d0e76fb0cd8c173d0d775c36b9f384c9a806dad496"
+  },
+  "vs-code": {
+    "kind": "installer",
+    "source": "https://update.code.visualstudio.com/latest/darwin-arm64/stable",
+    "sha256": "3e0d8669183c65b86c78f3f096bbe36858e1b81d6fe734725483b58688dcdb92"
+  },
+  "vscodium": {
+    "kind": "installer",
+    "source": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip",
+    "sha256": "951b6f5d7f5946c1251c3f96e4d7306b02e6afcbbdb14f0986ceb42ba8e95cfd"
+  },
+  "warp": {
+    "kind": "installer",
+    "source": "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg",
+    "sha256": "3543ca8f42ca08f2df98634782992a01364db5264ed21a816ee55c85a7377c5c"
+  },
+  "webex": {
+    "kind": "installer",
+    "source": "https://binaries.webex.com/webex-macos-apple-silicon/Webex.dmg",
+    "sha256": "76b2adc46e5e8b371eb3795bed7aceb890bda27b5b39a9315a9da4cbdf14a3dc"
+  },
+  "webstorm": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1-aarch64.dmg",
+    "sha256": "5b9890b457e194ca5f74eaaf127df5c0f3bb7cfebfba747da325117953aa9f53"
+  },
+  "wechat": {
+    "kind": "installer",
+    "source": "https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.98_270690.dmg",
+    "sha256": "d4b4e1faf485ed5fd718a9e4dd04691b505e0cfa5c31bdd6818dcd3b520faf4f"
+  },
+  "whatsapp": {
+    "kind": "installer",
+    "source": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true",
+    "sha256": "373e0297fd2c947b5c16d3062ec5e623b0658733f7a794c211f30b1054f73de2"
+  },
+  "windows-app": {
+    "kind": "installer",
+    "source": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Windows_App_11.4.5_installer.pkg",
+    "sha256": "cd3401470d1b857d50c6c6bfeeaff324fc263e2aadcdc0d1cceaf33184c5b29b"
+  },
+  "wireshark": {
+    "kind": "installer",
+    "source": "https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg",
+    "sha256": "5a525e90a145b40e247a8870cc3d3f4d20ff62e08ad6bcfb58f638754e61a871"
+  },
+  "xcodes-app": {
+    "kind": "installer",
+    "source": "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip",
+    "sha256": "3c6005701fe987a9f62864b4134462d02d59862aec584e382bcfef2e5a8478fc"
+  },
+  "xmind": {
+    "kind": "installer",
+    "source": "https://dl3.xmind.net/Xmind-for-macOS-27.01.05089-202611160640.dmg",
+    "sha256": "f98faa9ce77a76f45328ebb5c2e808a3c64dee299562524162d80976aef0fdc8"
+  },
+  "xquartz": {
+    "kind": "installer",
+    "source": "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg",
+    "sha256": "7ec6933b009647e741b8627862759c5c1f0fc960985ca1c6a8f320cce8eb64ea"
+  },
+  "zed": {
+    "kind": "installer",
+    "source": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
+    "sha256": "e5cb34341a7d7a7ecacc434e66afaf3f8c43bbedd1bab168bacc2c418a40e15d"
+  },
+  "zoom": {
+    "kind": "installer",
+    "source": "https://zoom.us/client/latest/ZoomInstallerIT.pkg",
+    "sha256": "97f241831e052e54a78e69c6abc71181219b0a003155068ee546b6d38812201b"
+  }
+}

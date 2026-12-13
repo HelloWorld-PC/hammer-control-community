@@ -2,7 +2,7 @@ id = "microsoft-edge"
 name = "Microsoft Edge"
 bundle_id = "com.microsoft.edgemac"
 install_path = "/Applications/Microsoft Edge.app"
-installer_type = "pkg"
+installer_type = "dmg"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["Microsoft Edge"]
 
@@ -17,7 +17,7 @@ channel = "stable"
 relaunch_apps = ["Microsoft Edge"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-edge.png"
-logo_sha256 = "f6a59d9219563254285f5a4c4f93444bf1ad5f51451d2f1f6f0fe12db9ffca68"
+logo_sha256 = "472e9421382805721c83095affc1f59d005d70dc09502fcd3025f5cb72ce561f"
 [download_url]
 universal = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg"
 

@@ -15,7 +15,7 @@ category = "developer_tool"
 tags = ["developer-tools", "database"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dbvisualizer.png"
-logo_sha256 = "027fbb7182dcfcb518170d9e91dd56429333aa7502c1fa8755a9bd2ba5872162"
+logo_sha256 = "866a9660d8adaf554330e5434f64699283390d8e3239f9a994b5a0f06b15e6ef"
 [download_url]
 arm64 = "https://www.dbvis.com/product_download/dbvis-26.3.1/media/dbvis_macos-aarch64_26_3_1.dmg"
 

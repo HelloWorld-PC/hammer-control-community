@@ -15,7 +15,7 @@ tags = ["utility", "archive"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keka.png"
-logo_sha256 = "c4097197bf83fa087f451cd06e46fa4c42b1a4be68899ece5b552500ba14c60c"
+logo_sha256 = "681633200dbb2403d1c39716d4b22b2a2d3e43c86c4d45352c730cc0f5683bc1"
 [download_url]
 universal = "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg"
 

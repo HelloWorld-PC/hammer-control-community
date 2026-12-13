@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Generate and verify the per-app catalog logo tiles.
 
-The default tiles are original monograms, not vendor artwork. They give every
-catalog entry a stable visual identity without redistributing trademarked app
-icons. To use an official icon, drop a 256x256 PNG at
-``catalog/logos/<id>.png`` and run ``update-hashes``.
+The checked-in tiles are the official app icons extracted from vendor
+installers by ``scripts/fetch_catalog_logos.py``. This script generates an
+original monogram only when no official icon is available, and keeps the
+signed URL/hash fields in sync.
 """
 
 from __future__ import annotations

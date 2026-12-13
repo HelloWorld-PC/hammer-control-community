@@ -16,7 +16,7 @@ tags = ["utility", "mac-admin"]
 channel = "stable"
 pkg_receipt_id = "au.csiro.dialogcli"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swiftdialog.png"
-logo_sha256 = "e97bc34f4d8c6b2922b40426bfb2c5fa69ed61f699c3b57ff28e481f92b5b82b"
+logo_sha256 = "de67370ad94a133f7d2ec77f5bd7a5718aeeddade82a0889d9d4e24c3909f039"
 [download_url]
 universal = "https://github.com/swiftDialog/swiftDialog/releases/download/v3.1.1/dialog-3.1.1-5000.pkg"
 

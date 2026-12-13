@@ -17,7 +17,7 @@ tags = ["utility", "display"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/monitorcontrol.png"
-logo_sha256 = "bdec5535c2791086dee3978b733701b5e99a9721c06d43e2b5baaed75322a8a0"
+logo_sha256 = "e42cc9f203a7d4f5b1d37fe48501338c19e90be10333bbffffde985d0dbdca0f"
 [download_url]
 universal = "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg"
 

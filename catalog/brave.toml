@@ -21,7 +21,7 @@ channel = "stable"
 relaunch_apps = ["Brave Browser"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/brave.png"
-logo_sha256 = "19af99bf7c8f4dfc6138d91f873d1aa0f56d1becd0ea719a121955a09248bae3"
+logo_sha256 = "12a123de64d753495afd6d26362a703188b6cecec1f9c03e95f84f895c2f13bf"
 [download_url]
 universal = "https://referrals.brave.com/latest/Brave-Browser.dmg"
 

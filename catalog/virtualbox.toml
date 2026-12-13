@@ -16,7 +16,7 @@ tags = ["developer-tools", "virtualization"]
 channel = "stable"
 requires_restart = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/virtualbox.png"
-logo_sha256 = "2fdd8d82fa696a94d1f0cce1862f43de0ef294fc10ae47f42a7def3c2cc20e99"
+logo_sha256 = "399f49e86cc41072dfba0a479605c832941faa4d1073342e0e294dc437e41047"
 [download_url]
 arm64 = "https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22-175245-macOSArm64.dmg"
 

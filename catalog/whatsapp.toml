@@ -18,7 +18,7 @@ channel = "stable"
 relaunch_apps = ["WhatsApp"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/whatsapp.png"
-logo_sha256 = "4df6857c6aebcf299ea833d38d7ae6912bba21b181284eb82ce639adc26efb6b"
+logo_sha256 = "373e0297fd2c947b5c16d3062ec5e623b0658733f7a794c211f30b1054f73de2"
 [download_url]
 universal = "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true"
 

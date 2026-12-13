@@ -16,7 +16,7 @@ tags = ["utility", "display"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/betterdisplay.png"
-logo_sha256 = "97c298965ae1a4cfc47d1eb3720bf9d202d450e9b227c17be88c3311cfc6274d"
+logo_sha256 = "abe9dfbd4c847a1b6ff9166da1c54cf1bad1666ce84eb317ab4382ba9e77a55f"
 [download_url]
 universal = "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg"
 

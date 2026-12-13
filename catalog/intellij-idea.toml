@@ -15,7 +15,7 @@ tags = ["developer-tools", "ide", "java"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/intellij-idea.png"
-logo_sha256 = "34c7d40c2dd15ad98dff67951d330aabb4d73f7b5d2ca4d1a79a6ccc2ecf6cab"
+logo_sha256 = "a7b2928e17df0d21c6d5fcb4794ec388209cb0c11808afb3606c287a592d8c5a"
 [download_url]
 arm64 = "https://download.jetbrains.com/product?code=IIU&latest&distribution=macM1"
 x86_64 = "https://download.jetbrains.com/product?code=IIU&latest&distribution=mac"

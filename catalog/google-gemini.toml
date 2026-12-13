@@ -15,7 +15,7 @@ tags = ["productivity", "ai", "assistant"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-gemini.png"
-logo_sha256 = "338c8518c94f77904f42dd153bb7bc149cead6b57de0786e3fea4962d7d54384"
+logo_sha256 = "39524bb72e5b7c61a85c903d95f4581b84d6add62898b04a37cf0bc553b8a5b4"
 [download_url]
 arm64 = "https://dl.google.com/release2/j33ro/release/Gemini.dmg"
 

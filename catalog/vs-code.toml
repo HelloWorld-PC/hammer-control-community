@@ -17,7 +17,7 @@ channel = "stable"
 relaunch_apps = ["Visual Studio Code"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vs-code.png"
-logo_sha256 = "28535f86c20f71d44b8ba9ce188aeae0a558bab40da4fcce78138b7f3505c181"
+logo_sha256 = "3e0d8669183c65b86c78f3f096bbe36858e1b81d6fe734725483b58688dcdb92"
 [download_url]
 arm64 = "https://update.code.visualstudio.com/latest/darwin-arm64/stable"
 x86_64 = "https://update.code.visualstudio.com/latest/darwin-x64/stable"

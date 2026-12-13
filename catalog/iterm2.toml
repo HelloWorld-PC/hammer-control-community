@@ -19,7 +19,7 @@ channel = "stable"
 relaunch_apps = ["iTerm"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/iterm2.png"
-logo_sha256 = "5689d86fd782b1ad09b4b3437591a485e52867d6d0384895bea248228d98ecc0"
+logo_sha256 = "36236e4dc99db0d7388bd83d9810b88a03671b0637b54367172adfbd4709c82e"
 [download_url]
 universal = "https://iterm2.com/downloads/stable/iTerm2-3_7_10.zip"
 

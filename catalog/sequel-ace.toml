@@ -16,7 +16,7 @@ category = "developer_tool"
 tags = ["developer-tools", "database", "mysql"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sequel-ace.png"
-logo_sha256 = "9ec88f775f74d8b0e0670edf699cc2e2962586a0ea1049e802a3f0114a5240fa"
+logo_sha256 = "9fb79cf310a88fa6bd30a5de9fa3ef8dff3733f332e0f2e9b9fa8cc5a2516c6d"
 [download_url]
 universal = "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip"
 

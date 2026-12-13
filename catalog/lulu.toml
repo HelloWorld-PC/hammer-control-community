@@ -15,7 +15,7 @@ category = "security_agent"
 tags = ["security", "firewall"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lulu.png"
-logo_sha256 = "5997c1f8936239dd6e60d39ffdc3141f2d86a83bedb6ba7e850f50c5223971e5"
+logo_sha256 = "40a3a755745c2fb685a39b69459d32edac7e6ae9a4028d6e3c927cfd2006191f"
 [download_url]
 universal = "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg"
 

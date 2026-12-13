@@ -10,8 +10,16 @@ enum UpdateInstaller {
             )
         }
 
-        guard pkgURL.scheme?.lowercased() == "https" else {
-            throw UpdateInstallError(message: "The installer URL must use https.")
+        guard UpdateManifestPolicy.allowedPackageURL(pkgURL.absoluteString) else {
+            throw UpdateInstallError(message: "The installer host is not allowed.")
+        }
+
+        guard UpdateManifestPolicy.validVersion(release.version) else {
+            throw UpdateInstallError(message: "The release version is invalid.")
+        }
+
+        guard UpdateManifestPolicy.validSHA256(expected) else {
+            throw UpdateInstallError(message: "The release checksum is invalid.")
         }
 
         if let minimum = release.minMacOS, !supports(minimum) {
@@ -56,7 +64,7 @@ enum UpdateInstaller {
         case .failure(let error):
             throw UpdateInstallError(message: "The installer signature is not valid. \(error.message)")
         case .success(let output):
-            guard output.stdout.contains("PU4229499S") else {
+            guard UpdateManifestPolicy.teamID(fromPkgutilOutput: output.stdout) == "PU4229499S" else {
                 throw UpdateInstallError(
                     message: "The installer was not signed by the Hammer Control team."
                 )

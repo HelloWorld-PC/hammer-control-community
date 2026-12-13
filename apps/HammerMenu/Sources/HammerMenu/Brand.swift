@@ -12,13 +12,14 @@ enum Brand {
     static let forgeDeep = Color(red: 0.780, green: 0.263, blue: 0.020)
 
     static let website = URL(string: "https://hammercontrol.com")!
-    static let docs = URL(string: "https://helloworld-pc.github.io/patch-engine/")!
-    static let controlPlaneDocs = URL(string: "https://docs.hammercontrol.com")!
+    static let docs = URL(string: "https://hammercontrol.com/docs")!
+    static let engineDocs = URL(string: "https://helloworld-pc.github.io/patch-engine/")!
+    static let apiDocs = URL(string: "https://hammercontrol.com/api-docs")!
     static let personas = URL(
-        string: "https://docs.hammercontrol.com/docs/personas/overview/"
+        string: "https://hammercontrol.com/docs/personas/overview/"
     )!
     static let installGuide = URL(
-        string: "https://helloworld-pc.github.io/patch-engine/getting-started/install/"
+        string: "https://hammercontrol.com/docs/getting-started/mac-app/"
     )!
     static let releases = URL(string: "https://github.com/HelloWorld-PC/patch-engine/releases")!
     static let privacy = URL(string: "https://hammercontrol.com/privacy")!

@@ -18,8 +18,8 @@ The same app runs in every persona. The profile changes what it can see:
 - **Private deployment**: the control plane runs inside the customer perimeter.
   The app is the same; the profile points at the private control plane.
 
-See the [persona guide](https://docs.hammercontrol.com/docs/personas/overview/)
-and the [capability matrix](https://docs.hammercontrol.com/docs/personas/capabilities/).
+See the [persona guide](https://hammercontrol.com/docs/personas/overview/)
+and the [capability matrix](https://hammercontrol.com/docs/personas/capabilities/).
 
 ## Install
 

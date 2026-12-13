@@ -64,8 +64,9 @@ struct AboutView: View {
                     VStack(spacing: 7) {
                         button("Changelog", action: onOpenChangelog)
                         link("Choose your persona", Brand.personas)
-                        link("Engine documentation", Brand.docs)
-                        link("Control plane documentation", Brand.controlPlaneDocs)
+                        link("Documentation", Brand.docs)
+                        link("API reference", Brand.apiDocs)
+                        link("Engine reference", Brand.engineDocs)
                         link("Install guide", Brand.installGuide)
                         link("Source code", Brand.source)
                         link("Privacy", Brand.privacy)

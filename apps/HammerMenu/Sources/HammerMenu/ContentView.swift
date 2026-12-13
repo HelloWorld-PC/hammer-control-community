@@ -57,7 +57,9 @@ struct ContentView: View {
                     } else if route == .about {
                         AboutView(
                             onClose: { route = .main },
-                            onOpenChangelog: { route = .changelog }
+                            onOpenChangelog: { route = .changelog },
+                            edition: model.edition,
+                            licenseState: model.licenseState
                         )
                     } else if route == .changelog {
                         ChangelogView { route = .about }
@@ -183,11 +185,15 @@ struct ContentView: View {
         .disabled(model.loading)
         .keyboardShortcut("r", modifiers: .command)
 
-        Button {
-            model.openHammerControl()
-        } label: {
-            Label("Open dashboard", systemImage: "safari")
-        }
+        #if ENTERPRISE
+            if model.capabilities.controlPlane {
+                Button {
+                    model.openHammerControl()
+                } label: {
+                    Label("Open dashboard", systemImage: "safari")
+                }
+            }
+        #endif
 
         Divider()
 
@@ -395,13 +401,17 @@ struct ContentView: View {
 
                     deferMenu
 
-                    Button {
-                        model.openHammerControl()
-                    } label: {
-                        Label("Dashboard", systemImage: "safari")
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.regular)
+                    #if ENTERPRISE
+                        if model.capabilities.controlPlane {
+                            Button {
+                                model.openHammerControl()
+                            } label: {
+                                Label("Dashboard", systemImage: "safari")
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.regular)
+                        }
+                    #endif
 
                     Button {
                         model.openLogs()

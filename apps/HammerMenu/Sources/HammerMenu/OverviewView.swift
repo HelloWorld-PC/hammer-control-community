@@ -11,6 +11,13 @@ struct OverviewView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+                if showsLicenseBanner {
+                    LicenseBanner(
+                        state: model.licenseState,
+                        onOpenSupport: { model.open(Brand.support) }
+                    )
+                }
+
                 if let status = model.status {
                     hero(status)
                     metrics(status)
@@ -24,7 +31,11 @@ struct OverviewView: View {
                         lastRun(run)
                     }
 
-                    controlPlane(status)
+                    #if ENTERPRISE
+                        if model.capabilities.controlPlane {
+                            controlPlane(status)
+                        }
+                    #endif
 
                     if let lastError = status.lastError, !lastError.isEmpty {
                         engineIssue(lastError)
@@ -317,6 +328,16 @@ struct OverviewView: View {
         }
     }
 
+    private var showsLicenseBanner: Bool {
+        switch model.licenseState {
+        case .missing, .invalid:
+            return true
+        default:
+            return false
+        }
+    }
+
+    #if ENTERPRISE
     private func controlPlane(_ status: StatusReport) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             SectionHeader(title: "Fleet")
@@ -376,6 +397,8 @@ struct OverviewView: View {
             }
         }
     }
+
+    #endif
 
     private func engineIssue(_ message: String) -> some View {
         VStack(alignment: .leading, spacing: 7) {

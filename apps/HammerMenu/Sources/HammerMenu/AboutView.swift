@@ -1,9 +1,12 @@
 import AppKit
+import HammerMenuCore
 import SwiftUI
 
 struct AboutView: View {
     let onClose: () -> Void
     let onOpenChangelog: () -> Void
+    let edition: Edition
+    let licenseState: LicenseState
 
     var body: some View {
         VStack(spacing: 0) {
@@ -52,6 +55,8 @@ struct AboutView: View {
                         }
                         .buttonStyle(.plain)
                         .help("View the changelog")
+
+                        editionBadge
                     }
 
                     Text("The local menu for the open patch engine. Status, updates and diagnostics stay on this Mac; only the Dashboard action opens the control plane.")
@@ -85,6 +90,31 @@ struct AboutView: View {
                 }
                 .padding(.horizontal, Layout.horizontal)
                 .padding(.vertical, 22)
+            }
+        }
+    }
+
+    private var editionBadge: some View {
+        VStack(spacing: 2) {
+            Text(edition == .enterprise ? "Enterprise edition" : "Community edition")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(edition == .enterprise ? Brand.forge : .secondary)
+
+            switch licenseState {
+            case .licensed(let license):
+                Text("Licensed to \(license.organization)")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.tertiary)
+            case .missing:
+                Text("License required")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.orange)
+            case .invalid:
+                Text("License invalid")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.red)
+            case .community:
+                EmptyView()
             }
         }
     }
@@ -144,5 +174,10 @@ struct AboutView: View {
 }
 
 #Preview("About") {
-    AboutView(onClose: {}, onOpenChangelog: {})
+    AboutView(
+        onClose: {},
+        onOpenChangelog: {},
+        edition: .community,
+        licenseState: .community
+    )
 }

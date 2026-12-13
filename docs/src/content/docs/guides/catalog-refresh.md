@@ -88,7 +88,7 @@ everything else without rewriting it. Claude and Grok remain pinned and need
 manual review when their feeds change. The PR reports "verified only" separately
 from "updated", so the catalog does not claim URL automation it does not have.
 
-For the 30 vendor-specific apps the script cannot update, the next step is a
+For the vendor-specific entries the script cannot update, the next step is a
 `download_url_template` with `{version}`, or a per-vendor adapter, rather than a
 larger pile of one-off Python.
 

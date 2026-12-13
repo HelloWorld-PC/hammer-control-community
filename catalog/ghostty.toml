@@ -1,0 +1,16 @@
+# Generated from Installomator label "ghostty" and Homebrew cask "ghostty".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "ghostty"
+name = "Ghostty"
+bundle_id = "com.mitchellh.ghostty"
+install_path = "/Applications/Ghostty.app"
+installer_type = "dmg"
+expected_team_id = "24VZTF6M5V"
+
+[download_url]
+universal = "https://release.files.ghostty.org/1.4.0/Ghostty.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ghostty.json"
+json_pointer = "/version"

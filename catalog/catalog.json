@@ -63,6 +63,27 @@
         ]
       },
       {
+        "id": "android-studio",
+        "name": "Android Studio",
+        "bundle_id": "com.google.android.studio",
+        "install_path": "/Applications/Android Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/android-studio.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac_arm.dmg",
+          "x86_64": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "blocking_processes": [
+          "studio"
+        ]
+      },
+      {
         "id": "anydesk",
         "name": "AnyDesk",
         "bundle_id": "com.philandro.anydesk",
@@ -163,6 +184,40 @@
         "blocking_processes": []
       },
       {
+        "id": "betterdisplay",
+        "name": "BetterDisplay",
+        "bundle_id": "pro.betterdisplay.BetterDisplay",
+        "install_path": "/Applications/BetterDisplay.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/betterdisplay.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "299YSU96J7",
+        "blocking_processes": []
+      },
+      {
+        "id": "blender",
+        "name": "Blender",
+        "bundle_id": "org.blenderfoundation.blender",
+        "install_path": "/Applications/Blender.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/blender.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "68UA947AUU",
+        "blocking_processes": []
+      },
+      {
         "id": "brave",
         "name": "Brave Browser",
         "bundle_id": "com.brave.Browser",
@@ -218,6 +273,26 @@
         "expected_team_id": "W7LPPWA48L",
         "blocking_processes": [
           "Bruno"
+        ]
+      },
+      {
+        "id": "chatgpt",
+        "name": "ChatGPT",
+        "bundle_id": "com.openai.codex",
+        "install_path": "/Applications/ChatGPT.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/chatgpt.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
+          "x86_64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1209.41427.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "2DC432GLL2",
+        "blocking_processes": [
+          "ChatGPT"
         ]
       },
       {
@@ -399,6 +474,23 @@
         ]
       },
       {
+        "id": "discord",
+        "name": "Discord",
+        "bundle_id": "com.hnc.Discord",
+        "install_path": "/Applications/Discord.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/discord.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "53Q6R32WPB",
+        "blocking_processes": []
+      },
+      {
         "id": "displaylink",
         "name": "DisplayLink Manager",
         "bundle_id": "com.displaylink.DisplayLinkUserAgent",
@@ -537,6 +629,23 @@
         "blocking_processes": [
           "firefox"
         ]
+      },
+      {
+        "id": "ghostty",
+        "name": "Ghostty",
+        "bundle_id": "com.mitchellh.ghostty",
+        "install_path": "/Applications/Ghostty.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ghostty.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "24VZTF6M5V",
+        "blocking_processes": []
       },
       {
         "id": "google-drive",
@@ -899,6 +1008,23 @@
         ]
       },
       {
+        "id": "ollama",
+        "name": "Ollama",
+        "bundle_id": "com.electron.ollama",
+        "install_path": "/Applications/Ollama.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ollama-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "3MU9H2V9Y9",
+        "blocking_processes": []
+      },
+      {
         "id": "onedrive",
         "name": "OneDrive",
         "bundle_id": "com.microsoft.OneDrive",
@@ -917,6 +1043,43 @@
         "blocking_processes": [
           "OneDrive"
         ]
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "bundle_id": "ai.opencode.desktop",
+        "install_path": "/Applications/OpenCode.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/opencode-desktop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg",
+          "x86_64": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5NZ4Q7NXJ4",
+        "blocking_processes": []
+      },
+      {
+        "id": "orbstack",
+        "name": "OrbStack",
+        "bundle_id": "dev.kdrag0n.MacVirt",
+        "install_path": "/Applications/OrbStack.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/orbstack.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg",
+          "x86_64": "https://cdn-updates.orbstack.dev/amd64/OrbStack_v2.2.5_21124_amd64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HUAQ24HBR6",
+        "blocking_processes": []
       },
       {
         "id": "postman",
@@ -1022,6 +1185,23 @@
         ]
       },
       {
+        "id": "raycast",
+        "name": "Raycast",
+        "bundle_id": "com.raycast.macos",
+        "install_path": "/Applications/Raycast.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/raycast.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "SY64MV22J9",
+        "blocking_processes": []
+      },
+      {
         "id": "rectangle",
         "name": "Rectangle",
         "bundle_id": "com.knollsoft.Rectangle",
@@ -1095,6 +1275,41 @@
         "blocking_processes": [
           "Sourcetree"
         ]
+      },
+      {
+        "id": "spotify",
+        "name": "Spotify",
+        "bundle_id": "com.spotify.client",
+        "install_path": "/Applications/Spotify.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/spotify.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.scdn.co/SpotifyARM64.dmg",
+          "x86_64": "https://download.scdn.co/Spotify.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2FNC3A47ZF",
+        "blocking_processes": []
+      },
+      {
+        "id": "stats",
+        "name": "Stats",
+        "bundle_id": "eu.exelban.Stats",
+        "install_path": "/Applications/Stats.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/stats.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "RP2S87B72W",
+        "blocking_processes": []
       },
       {
         "id": "sublime-text",
@@ -1213,6 +1428,24 @@
         ]
       },
       {
+        "id": "vlc",
+        "name": "VLC",
+        "bundle_id": "org.videolan.vlc",
+        "install_path": "/Applications/VLC.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/vlc.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
+          "x86_64": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-intel64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "75GAHG3SZQ",
+        "blocking_processes": []
+      },
+      {
         "id": "vs-code",
         "name": "Visual Studio Code",
         "bundle_id": "com.microsoft.VSCode",
@@ -1231,6 +1464,26 @@
         "blocking_processes": [
           "Code",
           "Visual Studio Code"
+        ]
+      },
+      {
+        "id": "warp",
+        "name": "Warp",
+        "bundle_id": "dev.warp.Warp-Stable",
+        "install_path": "/Applications/Warp.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://releases.warp.dev/channel_versions.json",
+          "json_pointer": "/stable/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2BBY89MBSN",
+        "blocking_processes": [
+          "Warp"
         ]
       },
       {
@@ -1333,6 +1586,24 @@
         ]
       },
       {
+        "id": "zed",
+        "name": "Zed",
+        "bundle_id": "dev.zed.Zed",
+        "install_path": "/Applications/Zed.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/zed.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
+          "x86_64": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MQ55VZLNZQ",
+        "blocking_processes": []
+      },
+      {
         "id": "zoom",
         "name": "Zoom",
         "bundle_id": "us.zoom.xos",
@@ -1353,6 +1624,6 @@
       }
     ]
   },
-  "signature": "bfc1652d1c572e007dba12ffa8f15679f288b3442f9cc842cd5679fb0d6e34396956cd3e04f51ca6aa4baebaf530e38aace73dd31a71e9c38ba8e24b0fde0f03",
-  "generated_at": "2026-12-13T06:32:02.371649965Z"
+  "signature": "59fa4bafc1476c9567b48254874ea0a9497021973b852b1618edfb09b5dc3234546c52d029417a2d9772ace215c9633706dd6870e06f94a81bf7c3d62d017301",
+  "generated_at": "2026-12-13T17:54:40.669768Z"
 }

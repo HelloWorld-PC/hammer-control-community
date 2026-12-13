@@ -1,0 +1,17 @@
+# Generated from Installomator label "vlc" and Homebrew cask "vlc".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "vlc"
+name = "VLC"
+bundle_id = "org.videolan.vlc"
+install_path = "/Applications/VLC.app"
+installer_type = "dmg"
+expected_team_id = "75GAHG3SZQ"
+
+[download_url]
+arm64 = "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg"
+x86_64 = "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-intel64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vlc.json"
+json_pointer = "/version"

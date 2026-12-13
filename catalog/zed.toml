@@ -1,0 +1,17 @@
+# Generated from Installomator label "zed" and Homebrew cask "zed".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "zed"
+name = "Zed"
+bundle_id = "dev.zed.Zed"
+install_path = "/Applications/Zed.app"
+installer_type = "dmg"
+expected_team_id = "MQ55VZLNZQ"
+
+[download_url]
+arm64 = "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg"
+x86_64 = "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/zed.json"
+json_pointer = "/version"

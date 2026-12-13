@@ -20,11 +20,13 @@ struct ReleaseInfo: Identifiable, Sendable {
 
 enum UpdateChecker {
     static var manifestURL: URL {
-        if let raw = ProcessInfo.processInfo.environment["HAMMER_UPDATE_MANIFEST_URL"],
-           let url = URL(string: raw)
-        {
-            return url
-        }
+        #if DEBUG
+            if let raw = ProcessInfo.processInfo.environment["HAMMER_UPDATE_MANIFEST_URL"],
+               let url = URL(string: raw)
+            {
+                return url
+            }
+        #endif
 
         return URL(
             string: "https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/HammerControl-latest.json"
@@ -60,6 +62,7 @@ enum UpdateChecker {
             let releaseURL: String?
             let notes: String?
             let publishedAt: String?
+            let edition: String?
 
             enum CodingKeys: String, CodingKey {
                 case version
@@ -70,10 +73,31 @@ enum UpdateChecker {
                 case releaseURL = "release_url"
                 case notes
                 case publishedAt = "published_at"
+                case edition
             }
         }
 
         let payload = try JSONDecoder().decode(Payload.self, from: data)
+
+        guard UpdateManifestPolicy.validVersion(payload.version) else {
+            throw UpdateCheckError(message: "The update manifest has an invalid version.")
+        }
+
+        guard UpdateManifestPolicy.editionMatches(payload.edition, expected: Brand.edition.rawValue) else {
+            throw UpdateCheckError(message: "The update manifest is for another edition.")
+        }
+
+        if let pkg = payload.pkgURL {
+            guard UpdateManifestPolicy.allowedPackageURL(pkg) else {
+                throw UpdateCheckError(message: "The update package host is not allowed.")
+            }
+        }
+
+        if let sha = payload.pkgSHA256 {
+            guard UpdateManifestPolicy.validSHA256(sha) else {
+                throw UpdateCheckError(message: "The update checksum is invalid.")
+            }
+        }
         let releaseURL = URL(string: payload.releaseURL ?? "")
             ?? URL(string: "https://github.com/HelloWorld-PC/patch-engine/releases")!
 

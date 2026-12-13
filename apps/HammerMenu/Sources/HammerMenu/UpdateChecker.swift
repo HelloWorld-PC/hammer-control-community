@@ -53,6 +53,28 @@ enum UpdateChecker {
             throw UpdateCheckError(message: "The update manifest is unavailable.")
         }
 
+        guard data.count <= 1_000_000 else {
+            throw UpdateCheckError(message: "The update manifest is too large.")
+        }
+
+        let signatureURL = manifestURL.appendingPathExtension("sig")
+        var signatureRequest = URLRequest(url: signatureURL)
+        signatureRequest.setValue("text/plain", forHTTPHeaderField: "Accept")
+        signatureRequest.cachePolicy = .reloadIgnoringLocalCacheData
+
+        let (signatureData, signatureResponse) = try await URLSession.shared.data(
+            for: signatureRequest
+        )
+
+        guard let signatureHTTP = signatureResponse as? HTTPURLResponse,
+              signatureHTTP.statusCode == 200,
+              signatureData.count <= 256,
+              let signature = String(data: signatureData, encoding: .utf8),
+              UpdateManifestPolicy.verifyManifest(data, signatureHex: signature)
+        else {
+            throw UpdateCheckError(message: "The update manifest signature is not valid.")
+        }
+
         struct Payload: Decodable {
             let version: String
             let minMacOS: String?

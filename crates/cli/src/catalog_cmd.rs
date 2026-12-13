@@ -32,6 +32,18 @@ pub enum CatalogCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Sign an arbitrary release file, such as the update manifest
+    SignManifest {
+        /// Private key file
+        #[arg(long)]
+        key: PathBuf,
+        /// File to sign
+        #[arg(long)]
+        file: PathBuf,
+        /// Output signature path
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Verify a signed manifest
     Verify {
         /// Signed manifest JSON
@@ -78,6 +90,7 @@ pub async fn run(
         CatalogCommand::Keygen { out } => keygen(&out),
         CatalogCommand::Build { dir, out, key } => build(&dir, &out, key.as_deref()),
         CatalogCommand::Lint { dir, json } => lint(&dir, json),
+        CatalogCommand::SignManifest { key, file, out } => sign_file(&key, &file, &out),
         CatalogCommand::Verify { manifest, key } => verify(&manifest, &key),
         CatalogCommand::Export { format, out } => {
             let source = catalog.unwrap_or("catalog");
@@ -102,6 +115,16 @@ pub async fn run(
             .await
         }
     }
+}
+
+fn sign_file(key: &Path, file: &Path, out: &Path) -> Result<()> {
+    let signing = manifest::read_signing_key(key)?;
+    let bytes = std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))?;
+    let signature = manifest::sign_bytes(&bytes, &signing);
+    std::fs::write(out, format!("{signature}\n"))
+        .map_err(|e| format!("{}: {e}", out.display()))?;
+    println!("wrote {}", out.display());
+    Ok(())
 }
 
 fn keygen(out: &Path) -> Result<()> {

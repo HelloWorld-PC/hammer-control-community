@@ -339,6 +339,24 @@ jobs:
             --rawfile notes "$notes" \
             '{version: $version, min_macos: $min_macos, channel: $channel, edition: $edition, pkg_url: $pkg_url, pkg_sha256: $pkg_sha256, release_url: $release_url, published_at: $published_at, notes: $notes}' \
             > build/HammerControl-latest.json
+      - name: Sign the update manifest
+        env:
+          UPDATE_MANIFEST_KEY: ${{ secrets.HAMMER_UPDATE_MANIFEST_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$UPDATE_MANIFEST_KEY" ]; then
+            echo "::error::HAMMER_UPDATE_MANIFEST_KEY is not set."
+            exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/update-manifest.key"
+          printf '%s' "$UPDATE_MANIFEST_KEY" > "$key"
+          trap 'rm -f "$key"' EXIT
+          ./target/release/patch-engine catalog sign-manifest \
+            --key "$key" \
+            --file build/HammerControl-latest.json \
+            --out build/HammerControl-latest.json.sig
+
       - name: Verify the pkg
         run: |
           set -euo pipefail
@@ -360,7 +378,7 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" \
             "$pkg" "$pkg.sha256" \
             build/HammerControl.pkg build/HammerControl.pkg.sha256 \
-            build/HammerControl-latest.json --clobber
+            build/HammerControl-latest.json build/HammerControl-latest.json.sig --clobber
       - name: Remove the signing keychain
         if: always()
         run: |

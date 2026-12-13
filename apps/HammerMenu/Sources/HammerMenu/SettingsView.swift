@@ -322,7 +322,7 @@ struct SettingsView: View {
                                         ProgressView()
                                             .controlSize(.small)
                                     } else {
-                                        Label("Install \(release.version)", systemImage: "arrow.down.circle.fill")
+                                        Label("Update and restart", systemImage: "arrow.down.circle.fill")
                                     }
                                 }
                                 .buttonStyle(.borderedProminent)
@@ -350,7 +350,7 @@ struct SettingsView: View {
                             Spacer()
                         }
 
-                        Text("The installer is checked against the release SHA-256 and notarized signature before Installer opens.")
+                        Text("The installer is checked against the release SHA-256 and notarized signature before Installer opens. Hammer Control quits and relaunches when the install finishes.")
                             .font(.system(size: 10))
                             .foregroundStyle(.tertiary)
                             .fixedSize(horizontal: false, vertical: true)

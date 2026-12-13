@@ -225,8 +225,9 @@ struct ContentView: View {
             Button {
                 model.installUpdate()
             } label: {
-                Label("Install Hammer Control \(release.version)", systemImage: "arrow.down.circle")
+                Label("Update and restart", systemImage: "arrow.down.circle")
             }
+            .help("Install Hammer Control \(release.version) and relaunch.")
             .disabled(model.installingUpdate)
         }
 

@@ -140,6 +140,7 @@ fn normalize_base(raw: String) -> Result<String> {
 
 /// A managed profile must supply both values. Falling back to the environment
 /// for only one of them would let a local user redirect the profile token.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 fn resolve_target(
     profile_url: Option<String>,
     profile_token: Option<String>,

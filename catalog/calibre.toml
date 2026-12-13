@@ -1,0 +1,16 @@
+# Generated from Installomator label "calibre" and Homebrew cask "calibre".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "calibre"
+name = "calibre"
+bundle_id = "net.kovidgoyal.calibre"
+install_path = "/Applications/calibre.app"
+installer_type = "dmg"
+expected_team_id = "NTY7FVCEKP"
+
+[download_url]
+universal = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/calibre.json"
+json_pointer = "/version"

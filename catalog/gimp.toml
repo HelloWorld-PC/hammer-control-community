@@ -1,0 +1,17 @@
+# Generated from Installomator label "gimp" and Homebrew cask "gimp".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "gimp"
+name = "GIMP"
+bundle_id = "org.gimp.gimp-3.2"
+install_path = "/Applications/GIMP.app"
+installer_type = "dmg"
+expected_team_id = "T25BQ8HSJF"
+
+[download_url]
+arm64 = "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg"
+x86_64 = "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gimp.json"
+json_pointer = "/version"

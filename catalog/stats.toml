@@ -1,0 +1,16 @@
+# Generated from Installomator label "stats" and Homebrew cask "stats".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "stats"
+name = "Stats"
+bundle_id = "eu.exelban.Stats"
+install_path = "/Applications/Stats.app"
+installer_type = "dmg"
+expected_team_id = "RP2S87B72W"
+
+[download_url]
+universal = "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/stats.json"
+json_pointer = "/version"

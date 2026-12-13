@@ -1,0 +1,16 @@
+# Generated from Installomator label "lulu" and Homebrew cask "lulu".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "lulu"
+name = "LuLu"
+bundle_id = "com.objective-see.lulu"
+install_path = "/Applications/LuLu.app"
+installer_type = "dmg"
+expected_team_id = "VBG97UB4TA"
+
+[download_url]
+universal = "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/lulu.json"
+json_pointer = "/version"

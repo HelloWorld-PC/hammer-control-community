@@ -1,0 +1,17 @@
+# Generated from Installomator label "pgadmin4" and Homebrew cask "pgadmin4".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "pgadmin4"
+name = "pgAdmin 4"
+bundle_id = "org.pgadmin.pgadmin4"
+install_path = "/Applications/pgAdmin 4.app"
+installer_type = "dmg"
+expected_team_id = "TCHGL2R7C5"
+
+[download_url]
+arm64 = "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg"
+x86_64 = "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pgadmin4.json"
+json_pointer = "/version"

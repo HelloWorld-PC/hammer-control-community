@@ -1,0 +1,16 @@
+# Generated from Installomator label "sqlitebrowser" and Homebrew cask "db-browser-for-sqlite".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "db-browser-for-sqlite"
+name = "DB Browser for SQLite"
+bundle_id = "net.sourceforge.sqlitebrowser"
+install_path = "/Applications/DB Browser for SQLite.app"
+installer_type = "dmg"
+expected_team_id = "C34AV33YLK"
+
+[download_url]
+universal = "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/db-browser-for-sqlite.json"
+json_pointer = "/version"

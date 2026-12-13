@@ -1,0 +1,17 @@
+# Generated from Installomator label "tableplus" and Homebrew cask "tableplus".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "tableplus"
+name = "TablePlus"
+bundle_id = "com.tinyapp.TablePlus"
+install_path = "/Applications/TablePlus.app"
+installer_type = "dmg"
+expected_team_id = "3X57WP8E8V"
+
+[download_url]
+universal = "https://files.tableplus.com/macos/862/TablePlus.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tableplus.json"
+json_pointer = "/version"
+leading_version = true

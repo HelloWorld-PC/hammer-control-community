@@ -18,6 +18,10 @@ All notable changes to this project are documented here. The format follows
 - The app verifies the installer SHA-256 and signature before opening Installer.
 - Health runs `patch-engine doctor --json`; Help covers deferrals, updates and privacy.
 - Swift core tests cover config parsing, status decoding, doctor decoding, version comparison, formatting and process execution.
+- A weekly Installomator discovery job reads upstream labels and Homebrew cask metadata, measures coverage against the catalog, ranks the gap by cask install popularity and opens a review PR with bounded draft batches. It never executes upstream label code.
+- `scripts/installomator_coverage.py` writes a deterministic `coverage/installomator.json` snapshot, reports covered, ready, missing-metadata and unsupported apps, and verifies draft download URLs before a PR is opened.
+- `scripts/installomator-overrides.json` records aliases, duplicate labels, ignored labels, preferred casks, bundle-ID overrides and update-only apps.
+- Catalog coverage batch 8 (Installomator top 100): Ghostty, OrbStack, Stats, ChatGPT, Blender, Zed, Warp, Android Studio, Raycast, Discord, VLC, Spotify, OpenCode, Ollama, BetterDisplay, WhatsApp, IINA, Antigravity, Notion, LM Studio, Bitwarden, OBS, Telegram, Hammerspoon, Ice, Vorssaint, Godot, calibre, Inkscape, LinearMouse, pgAdmin 4, DB Browser for SQLite, GIMP, Podman Desktop, Signal, RustDesk, VSCodium, Hidden Bar, Alfred, Thaw, MongoDB Compass, MonitorControl, KeePassXC, JetBrains Toolbox, Caffeine, Unity Hub, TablePlus, Shottr, Rancher Desktop, Handy, TigerVNC, Tor Browser, The Unarchiver, Thunderbird, ProtonVPN, WeChat, Sequel Ace, LuLu, Xcodes and XQuartz. Top-100 coverage is now 95/100; the five remaining labels are system-level or CLI tools (macFUSE, MacTeX Basic, MacTeX Full, Miniconda and multipass).
 
 ### Changed
 

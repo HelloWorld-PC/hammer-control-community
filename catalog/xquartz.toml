@@ -1,0 +1,17 @@
+# XQuartz installs into /Applications/Utilities rather than /Applications.
+# The pkg is root-installed, so this entry is not available in user mode.
+id = "xquartz"
+name = "XQuartz"
+bundle_id = "org.xquartz.X11"
+install_path = "/Applications/Utilities/XQuartz.app"
+installer_type = "pkg"
+expected_team_id = "NA574AWV7E"
+blocking_processes = ["X11", "XQuartz"]
+
+[download_url]
+universal = "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/xquartz.json"
+json_pointer = "/version"

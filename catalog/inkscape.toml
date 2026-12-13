@@ -1,0 +1,17 @@
+# Generated from Installomator label "inkscape" and Homebrew cask "inkscape".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "inkscape"
+name = "Inkscape"
+bundle_id = "org.inkscape.Inkscape"
+install_path = "/Applications/Inkscape.app"
+installer_type = "dmg"
+expected_team_id = "SW3D6BB6A6"
+
+[download_url]
+arm64 = "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg"
+x86_64 = "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/inkscape.json"
+json_pointer = "/version"

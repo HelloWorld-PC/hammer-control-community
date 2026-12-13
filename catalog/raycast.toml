@@ -1,0 +1,16 @@
+# Generated from Installomator label "raycast" and Homebrew cask "raycast".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "raycast"
+name = "Raycast"
+bundle_id = "com.raycast.macos"
+install_path = "/Applications/Raycast.app"
+installer_type = "dmg"
+expected_team_id = "SY64MV22J9"
+
+[download_url]
+arm64 = "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/raycast.json"
+json_pointer = "/version"

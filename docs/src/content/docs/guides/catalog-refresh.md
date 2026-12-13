@@ -64,6 +64,10 @@ The public half is `catalog/catalog.pub`, the development key committed to the r
 Rotating the committed key strands clients that embed the old public key. Follow the overlap sequence in [Catalog trust](/patch-engine/concepts/catalog-trust/#rotation), and never replace `catalog/catalog.pub` in a PR that only means to refresh versions.
 :::
 
+## Discovering new apps
+
+The daily job only refreshes entries that already exist. New applications come from the weekly [Installomator discovery](/patch-engine/guides/installomator/) job, which compares upstream labels with `catalog/`, ranks the gap and opens a review PR with a bounded batch of drafts.
+
 ## What is pinned
 
 The refresh script updates only entries with a moving vendor target. Claude and Grok remain pinned and need manual review when their feeds change. Everything else is left alone.

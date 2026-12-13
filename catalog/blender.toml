@@ -1,0 +1,16 @@
+# Generated from Installomator label "blender" and Homebrew cask "blender".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "blender"
+name = "Blender"
+bundle_id = "org.blenderfoundation.blender"
+install_path = "/Applications/Blender.app"
+installer_type = "dmg"
+expected_team_id = "68UA947AUU"
+
+[download_url]
+arm64 = "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/blender.json"
+json_pointer = "/version"

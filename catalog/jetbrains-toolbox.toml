@@ -1,0 +1,18 @@
+# Generated from Installomator label "jetbrainstoolbox" and Homebrew cask "jetbrains-toolbox".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "jetbrains-toolbox"
+name = "JetBrains Toolbox"
+bundle_id = "com.jetbrains.toolbox"
+install_path = "/Applications/JetBrains Toolbox.app"
+installer_type = "dmg"
+expected_team_id = "2ZEFAR8TH3"
+
+[download_url]
+arm64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg"
+x86_64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/jetbrains-toolbox.json"
+json_pointer = "/version"
+leading_version = true

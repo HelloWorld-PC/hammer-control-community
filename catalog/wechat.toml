@@ -1,0 +1,17 @@
+# Generated from Installomator label "wechat" and Homebrew cask "wechat".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "wechat"
+name = "WeChat"
+bundle_id = "com.tencent.xinWeChat"
+install_path = "/Applications/WeChat.app"
+installer_type = "dmg"
+expected_team_id = "5A4RE8SF68"
+
+[download_url]
+universal = "https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.98_270690.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/wechat.json"
+json_pointer = "/version"
+leading_version = true

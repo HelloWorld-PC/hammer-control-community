@@ -1,0 +1,18 @@
+# Warp publishes a channel JSON and a versioned DMG. The Homebrew cask endpoint
+# returned a 404 for the pinned version, so this entry uses the vendor channel.
+id = "warp"
+name = "Warp"
+bundle_id = "dev.warp.Warp-Stable"
+install_path = "/Applications/Warp.app"
+installer_type = "dmg"
+expected_team_id = "2BBY89MBSN"
+blocking_processes = ["Warp"]
+
+[download_url]
+universal = "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://releases.warp.dev/channel_versions.json"
+json_pointer = "/stable/version"
+leading_version = true

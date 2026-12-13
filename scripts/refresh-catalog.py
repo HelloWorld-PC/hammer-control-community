@@ -9,6 +9,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from installomator_coverage import download_urls_for
+
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 USER_AGENT = "patch-engine-catalog-refresh/1.0"
@@ -151,12 +153,17 @@ def refresh_drawio() -> int:
     return update(CATALOG / "draw.io.toml", "download_url", "universal", url)
 
 
-def update_download_url(path: Path, url: str) -> int:
+def update_download_urls(path: Path, cask: dict) -> int:
+    """Update every architecture URL the entry already has."""
+    urls = download_urls_for(cask, None)
+    if not urls:
+        return 0
     text = path.read_text()
-    for key in ("universal", "arm64", "x86_64"):
+    changed = 0
+    for key, url in urls.items():
         if re.search(rf"^\s*{key}\s*=", text, re.M):
-            return update(path, "download_url", key, url)
-    return 0
+            changed += update(path, "download_url", key, url)
+    return changed
 
 
 def refresh_homebrew() -> int:
@@ -172,7 +179,7 @@ def refresh_homebrew() -> int:
             url = url.get("arm64") or url.get("universal") or next(iter(url.values()), None)
         if not isinstance(url, str) or not url:
             continue
-        changed += update_download_url(path, url)
+        changed += update_download_urls(path, data)
         print(f"homebrew {app_id}: {data.get('version')}")
     return changed
 

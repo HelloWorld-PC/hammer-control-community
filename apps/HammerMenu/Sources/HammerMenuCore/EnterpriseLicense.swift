@@ -53,6 +53,8 @@ public struct EnterpriseLicense: Codable, Equatable, Sendable {
 public enum LicenseError: Error, Equatable, LocalizedError {
     case malformed
     case invalidSignature
+    case notYetValid
+    case unsupportedFeature
     case expired
     case invalidPlan
 
@@ -62,6 +64,10 @@ public enum LicenseError: Error, Equatable, LocalizedError {
             return "The enterprise license is not valid JSON or is missing fields."
         case .invalidSignature:
             return "The enterprise license signature does not match."
+        case .notYetValid:
+            return "The enterprise license is not valid yet."
+        case .unsupportedFeature:
+            return "The enterprise license grants no supported features."
         case .expired:
             return "The enterprise license has expired."
         case .invalidPlan:
@@ -109,8 +115,22 @@ public enum LicenseVerifier {
         }
 
         let formatter = ISO8601DateFormatter()
-        guard let expires = formatter.date(from: license.expiresAt), expires > now else {
+
+        guard let issued = formatter.date(from: license.issuedAt) else {
+            throw LicenseError.malformed
+        }
+
+        // A little skew is fine, a future-dated license is not.
+        guard issued <= now.addingTimeInterval(300) else {
+            throw LicenseError.notYetValid
+        }
+
+        guard let expires = formatter.date(from: license.expiresAt), expires > now, expires > issued else {
             throw LicenseError.expired
+        }
+
+        guard Capabilities.from(features: license.features) != nil else {
+            throw LicenseError.unsupportedFeature
         }
 
         return license

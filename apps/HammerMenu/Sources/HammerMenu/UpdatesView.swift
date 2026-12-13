@@ -23,6 +23,7 @@ struct UpdatesView: View {
                             onSelect(update)
                         } label: {
                             row(update)
+                                .hoverHighlight()
                         }
                         .buttonStyle(.plain)
                         .contextMenu {

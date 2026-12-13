@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var model: StatusModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var tab: Tab = .overview
     @State private var route: Route = .main
@@ -45,39 +46,44 @@ struct ContentView: View {
 
                 DividerLine()
 
-                if route == .settings {
-                    SettingsView(
-                        model: model,
-                        onClose: { route = .main },
-                        onOpenHealth: { route = .health },
-                        onOpenHelp: { route = .help }
-                    )
-                } else if route == .about {
-                    AboutView(
-                        onClose: { route = .main },
-                        onOpenChangelog: { route = .changelog }
-                    )
-                } else if route == .changelog {
-                    ChangelogView { route = .about }
-                } else if route == .health {
-                    HealthView(model: model) { route = .main }
-                } else if route == .help {
-                    HelpView(model: model) { route = .main }
-                } else if model.needsSetup {
-                    SetupView(model: model) { route = .settings }
-                } else {
-                    tabBar
-                    errorBanner
-                    content
-                    DividerLine()
-                    actionBar
+                Group {
+                    if route == .settings {
+                        SettingsView(
+                            model: model,
+                            onClose: { route = .main },
+                            onOpenHealth: { route = .health },
+                            onOpenHelp: { route = .help }
+                        )
+                    } else if route == .about {
+                        AboutView(
+                            onClose: { route = .main },
+                            onOpenChangelog: { route = .changelog }
+                        )
+                    } else if route == .changelog {
+                        ChangelogView { route = .about }
+                    } else if route == .health {
+                        HealthView(model: model) { route = .main }
+                    } else if route == .help {
+                        HelpView(model: model) { route = .main }
+                    } else if model.needsSetup {
+                        SetupView(model: model) { route = .settings }
+                    } else {
+                        tabBar
+                        errorBanner
+                        content
+                        DividerLine()
+                        actionBar
+                    }
                 }
+                .id(route)
+                .transition(.opacity)
 
                 DividerLine()
                 footer
             }
         }
         .frame(width: Layout.width)
+        .animation(reduceMotion ? nil : Motion.route, value: route)
         .onAppear {
             model.refresh()
             model.startAutoRefresh()
@@ -273,6 +279,7 @@ struct ContentView: View {
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 1)
                                 .background(Brand.forge, in: Capsule())
+                                .transition(.scale(scale: 0.6).combined(with: .opacity))
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -292,6 +299,8 @@ struct ContentView: View {
         .padding(.horizontal, Layout.horizontal)
         .padding(.top, 8)
         .padding(.bottom, 6)
+        .animation(reduceMotion ? nil : Motion.snappy, value: tab)
+        .animation(reduceMotion ? nil : Motion.badge, value: model.status?.pendingCount)
     }
 
     @ViewBuilder

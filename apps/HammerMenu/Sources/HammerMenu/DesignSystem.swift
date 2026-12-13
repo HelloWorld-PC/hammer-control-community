@@ -1,3 +1,4 @@
+import HammerMenuCore
 import SwiftUI
 
 enum Motion {
@@ -312,5 +313,60 @@ struct DividerLine: View {
         Rectangle()
             .fill(Color.primary.opacity(0.07))
             .frame(height: 1)
+    }
+}
+
+struct LicenseBanner: View {
+    let state: LicenseState
+    let onOpenSupport: () -> Void
+
+    var body: some View {
+        switch state {
+        case .missing:
+            banner(
+                title: "Enterprise license required",
+                message: "This build is for paying customers. Ask your administrator to deploy the enterprise license in the managed profile.",
+                color: .orange
+            )
+        case .invalid(let message):
+            banner(
+                title: "Enterprise license invalid",
+                message: message,
+                color: .red
+            )
+        default:
+            EmptyView()
+        }
+    }
+
+    private func banner(title: String, message: String, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(spacing: 8) {
+                Image(systemName: "lock.shield.fill")
+                    .font(.system(size: 12))
+                    .foregroundStyle(color)
+
+                Text(title)
+                    .font(.system(size: 12, weight: .semibold))
+            }
+
+            Text(message)
+                .font(.system(size: 10))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Button("Contact support") {
+                onOpenSupport()
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+        }
+        .padding(11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(color.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10)
+                .strokeBorder(color.opacity(0.18))
+        )
     }
 }

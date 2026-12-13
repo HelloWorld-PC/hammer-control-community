@@ -39,8 +39,21 @@ struct SettingsView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if showsLicenseBanner {
+                        LicenseBanner(
+                            state: model.licenseState,
+                            onOpenSupport: { model.open(Brand.support) }
+                        )
+                    }
+
                     engineSection
-                    controlPlaneSection
+
+                    #if ENTERPRISE
+                        if model.capabilities.controlPlane {
+                            controlPlaneSection
+                        }
+                    #endif
+
                     startupSection
                     updatesSection
                     diagnosticsSection
@@ -156,6 +169,16 @@ struct SettingsView: View {
         }
     }
 
+    private var showsLicenseBanner: Bool {
+        switch model.licenseState {
+        case .missing, .invalid:
+            return true
+        default:
+            return false
+        }
+    }
+
+    #if ENTERPRISE
     private var controlPlaneSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Control plane")
@@ -192,6 +215,8 @@ struct SettingsView: View {
             }
         }
     }
+
+    #endif
 
     private var startupSection: some View {
         VStack(alignment: .leading, spacing: 8) {

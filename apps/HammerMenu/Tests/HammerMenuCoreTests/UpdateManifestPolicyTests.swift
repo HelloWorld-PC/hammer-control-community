@@ -82,6 +82,17 @@ final class UpdateManifestPolicyTests: XCTestCase {
         )
     }
 
+    func test_the_package_version_comes_from_package_info() {
+        let xml = #"<?xml version="1.0" encoding="utf-8"?><pkg-info overwrite-permissions="true" relocatable="false" identifier="com.helloworldpc.hammer-control" version="0.2.5" format-version="2">"#
+        XCTAssertEqual(UpdateManifestPolicy.packageVersion(fromPackageInfo: xml), "0.2.5")
+        XCTAssertNil(
+            UpdateManifestPolicy.packageVersion(
+                fromPackageInfo: #"<pkg-info version="0.2.5-PU4229499S">"#
+            )
+        )
+        XCTAssertNil(UpdateManifestPolicy.packageVersion(fromPackageInfo: "<pkg-info>"))
+    }
+
     func test_the_edition_must_match_when_present() {
         XCTAssertTrue(UpdateManifestPolicy.editionMatches(nil, expected: "community"))
         XCTAssertTrue(UpdateManifestPolicy.editionMatches("Community", expected: "community"))

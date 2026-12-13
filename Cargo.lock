@@ -977,6 +977,7 @@ dependencies = [
  "ed25519-dalek",
  "getrandom 0.4.4",
  "jiff",
+ "patch-engine-pq",
  "patch-engine-protocol",
  "reqwest",
  "serde",

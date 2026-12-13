@@ -82,6 +82,8 @@ jobs:
         id: promote
         env:
           CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+          PATCH_ENGINE_PQ_KEY: ${{ secrets.PATCH_ENGINE_PQ_KEY }}
+          PATCH_ENGINE_PQ_PUBKEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -101,8 +103,27 @@ jobs:
             out="$RUNNER_TEMP/catalog.json"
             printf '%s' "$CATALOG_SIGNING_KEY" > "$key"
             chmod 600 "$key"
-            cargo run -q -p patch-engine -- catalog build catalog --out "$out" --key "$key"
-            cargo run -q -p patch-engine -- catalog verify "$out" --key catalog/catalog.pub
+            extra=""
+            if [ -n "${PATCH_ENGINE_PQ_KEY:-}" ]; then
+              if [ -z "${PATCH_ENGINE_PQ_PUBKEY:-}" ]; then
+                echo "PATCH_ENGINE_PQ_KEY is set but PATCH_ENGINE_PQ_PUBKEY is not" >&2
+                exit 1
+              fi
+              pq="$RUNNER_TEMP/pq.key"
+              pqpub="$RUNNER_TEMP/pq.pub"
+              printf '%s' "$PATCH_ENGINE_PQ_KEY" > "$pq"
+              printf '%s' "$PATCH_ENGINE_PQ_PUBKEY" > "$pqpub"
+              chmod 600 "$pq"
+              extra="--pq-key $pq"
+              verify_extra="--pq-key $pqpub"
+            else
+              verify_extra=""
+            fi
+            # shellcheck disable=SC2086
+            cargo run -q -p patch-engine -- catalog build catalog --out "$out" --key "$key" $extra
+            # shellcheck disable=SC2086
+            cargo run -q -p patch-engine -- catalog verify "$out" --key catalog/catalog.pub $verify_extra
+            rm -f "${pq:-}" "${pqpub:-}"
             mv "$out" catalog/catalog.json
             rm -f "$key"
             echo "mode=catalog" >> "$GITHUB_OUTPUT"

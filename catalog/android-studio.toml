@@ -8,6 +8,9 @@ installer_type = "dmg"
 expected_team_id = "EQHXZ8M8AV"
 blocking_processes = ["studio"]
 
+sha256_arm64 = "7516e96e286a2b8921f3b8626fd2737cdae74bb046f9118515988b3d071d5d14"
+sha256_x86_64 = "a96517a0ac457f81e1c9959583a19222358eebed5b68b2392f4881abf2c9996e"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac_arm.dmg"
 x86_64 = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac.dmg"

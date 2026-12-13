@@ -8,6 +8,8 @@ installer_type = "pkg"
 expected_team_id = "NA574AWV7E"
 blocking_processes = ["X11", "XQuartz"]
 
+sha256_universal = "025cde5c3541950b7f12ba9cf04861892d500b3b3072a622302bc20764e2fce6"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg"
 

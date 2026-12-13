@@ -8,6 +8,9 @@ installer_type = "zip"
 expected_team_id = "VC39D2VNQ7"
 blocking_processes = ["Electron"]
 
+sha256_arm64 = "ade8f5e0ebf47e5ea9e2478844f150c68e43def192b6f8be05d0329d25ec0917"
+sha256_x86_64 = "6f11e188a16decf417623a94593370ee87fc40445d09c0ff49e30af57a5087f5"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip"
 x86_64 = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-x64-1.143.17232.zip"

@@ -6,6 +6,7 @@ installer_type = "pkg"
 expected_team_id = "43AQ936H96"
 blocking_processes = ["firefox"]
 
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://download.mozilla.org/?product=firefox-pkg-latest-ssl&os=osx&lang=en-US"
 

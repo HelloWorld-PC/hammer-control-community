@@ -6,6 +6,8 @@ installer_type = "dmg"
 expected_team_id = "9HWK5273G4"
 blocking_processes = ["Typora"]
 
+sha256_universal = "734b0186d671b2de087d39c1d72235c1f46022376f54d90999579e2effa963f1"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://downloads.typora.io/mac/Typora-1.14.18.dmg"
 

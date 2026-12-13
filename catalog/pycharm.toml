@@ -6,9 +6,12 @@ installer_type = "dmg"
 expected_team_id = "2ZEFAR8TH3"
 blocking_processes = ["pycharm", "PyCharm"]
 
+sha256_arm64 = "529743d6577e3a5b687f16c1251c17c955796283c1240c60a01b6cbbb4a75925"
+sha256_x86_64 = "0603eb3c360830b81b9e801206799b3da25cbb0f95fadd1b75835252b76c8a1a"
+last_verified_at = "2026-12-13"
 [download_url]
-arm64 = "https://download.jetbrains.com/product?code=PCP&latest&distribution=macM1"
-x86_64 = "https://download.jetbrains.com/product?code=PCP&latest&distribution=mac"
+arm64 = "https://download.jetbrains.com/python/pycharm-professional-2026.3.1-aarch64.dmg"
+x86_64 = "https://download.jetbrains.com/python/pycharm-professional-2026.3.1.dmg"
 
 [version_source]
 type = "redirect_header"

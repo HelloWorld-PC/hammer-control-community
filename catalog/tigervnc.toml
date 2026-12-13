@@ -7,6 +7,8 @@ install_path = "/Applications/TigerVNC.app"
 installer_type = "dmg"
 expected_team_id = "S5LX88A9BW"
 
+sha256_universal = "aa0ef07e4ebe4f068cbf1118273459b5b616177cb6abf15a538af018ebfb5933"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg"
 

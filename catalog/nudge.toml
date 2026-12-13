@@ -6,8 +6,10 @@ installer_type = "pkg"
 expected_team_id = "T4SK8ZXCXG"
 blocking_processes = ["Nudge"]
 
+sha256_universal = "361ef3210b109100dbe4993be0acf7d54090645bb877c02f3b1cf105df3e1c2c"
+last_verified_at = "2026-12-13"
 [download_url]
-universal = "https://github.com/macadmins/Nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg"
+universal = "https://github.com/macadmins/nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg"
 
 [version_source]
 type = "fixed_url"

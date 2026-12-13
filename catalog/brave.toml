@@ -9,6 +9,8 @@ expected_team_id = "KL8N8XSYF4"
 installed_version_key = "bundle"
 blocking_processes = ["Brave Browser"]
 
+published_at = "2026-12-09"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://referrals.brave.com/latest/Brave-Browser.dmg"
 

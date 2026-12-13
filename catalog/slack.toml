@@ -6,6 +6,7 @@ installer_type = "pkg"
 expected_team_id = "BQR82RBBHL"
 blocking_processes = ["Slack"]
 
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://slack.com/api/desktop.latestRelease?redirect=1&variant=pkg&arch=universal"
 

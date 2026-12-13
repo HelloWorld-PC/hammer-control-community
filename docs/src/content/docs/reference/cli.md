@@ -344,9 +344,11 @@ Checks catalog hygiene beyond the schema validation that `catalog build` and
 
 ```console
 $ patch-engine catalog lint catalog
-catalog lint: 68 apps, 75 warnings, 0 errors
-  warning 1password: sha256 is not pinned
+catalog lint: 128 apps, 31 warnings, 0 errors
   warning aws-cli: install_path is outside /Applications
+  warning claude: sha256 is not pinned
+  warning slack: last_verified_at is not set
+  warning zoom: last verified 9 days ago
 ```
 
 It checks:
@@ -355,7 +357,10 @@ It checks:
 - bundle ID shape
 - absolute install paths under `/Applications`
 - `min_os` format
-- sha256 presence
+- digest presence, including the per-architecture `sha256_arm64`,
+  `sha256_x86_64` and `sha256_universal` fields
+- `last_verified_at` presence and seven-day freshness
+- `published_at`, `last_verified_at` and `eol_date` as `YYYY-MM-DD`
 - empty blocking-process names
 - download and version-source URLs
 

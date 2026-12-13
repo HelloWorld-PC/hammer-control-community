@@ -7,6 +7,8 @@ install_mode = "update_only"
 expected_team_id = "T8RA8NE3B7"
 blocking_processes = ["Figma"]
 
+sha256_arm64 = "509a12ff25844f51e0ba11b5bc2fb109b3ba9bced110f8b346f546ae26f9a25a"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://desktop.figma.com/mac-arm/Figma-126.12.8.zip"
 

@@ -6,6 +6,8 @@ installer_type = "dmg"
 expected_team_id = "42B6MDKMW8"
 blocking_processes = ["DBeaver"]
 
+sha256_arm64 = "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg"
 

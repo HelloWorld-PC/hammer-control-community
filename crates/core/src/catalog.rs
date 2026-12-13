@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use crate::Result;
 
 /// One catalog entry.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct App {
     pub id: String,
     pub name: String,
@@ -196,10 +196,7 @@ impl App {
                 .as_deref()
                 .or(self.sha256_universal.as_deref())
                 .or(self.sha256.as_deref()),
-            _ => self
-                .sha256_universal
-                .as_deref()
-                .or(self.sha256.as_deref()),
+            _ => self.sha256_universal.as_deref().or(self.sha256.as_deref()),
         }
     }
 
@@ -418,14 +415,18 @@ fn valid_sha256(value: &str) -> bool {
 }
 
 fn valid_date(value: &str) -> bool {
-    let bytes = value.as_bytes();
-    bytes.len() == 10
-        && bytes[4] == b'-'
-        && bytes[7] == b'-'
-        && bytes
+    let parts: Vec<&str> = value.split('-').collect();
+    if parts.len() != 3
+        || parts
             .iter()
-            .enumerate()
-            .all(|(index, byte)| index == 4 || index == 7 || byte.is_ascii_digit())
+            .any(|part| part.is_empty() || !part.chars().all(|c| c.is_ascii_digit()))
+    {
+        return false;
+    }
+    let year = parts[0].parse::<u32>().unwrap_or(0);
+    let month = parts[1].parse::<u32>().unwrap_or(0);
+    let day = parts[2].parse::<u32>().unwrap_or(0);
+    year >= 1970 && (1..=12).contains(&month) && (1..=31).contains(&day)
 }
 
 /// Where the latest version comes from.
@@ -775,6 +776,86 @@ mod tests {
             "#,
         )
         .unwrap();
+        assert!(app.validate().is_err());
+    }
+
+    #[test]
+    fn parses_per_architecture_hashes_from_toml() {
+        let hash = |byte: char| byte.to_string().repeat(64);
+        let entry = FULL_ENTRY.replace(
+            "min_os = \"15.0\"",
+            "min_os = \"15.0\"\n        sha256_arm64 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n        sha256_x86_64 = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n        sha256_universal = \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"",
+        );
+        let app: App = toml::from_str(&entry).unwrap();
+        assert_eq!(app.sha256_for_arch("aarch64"), Some(hash('a').as_str()));
+        assert_eq!(app.sha256_for_arch("x86_64"), Some(hash('b').as_str()));
+        assert_eq!(app.sha256_for_arch("universal"), Some(hash('c').as_str()));
+    }
+
+    #[test]
+    fn selects_hashes_per_architecture() {
+        let hash = |byte: char| byte.to_string().repeat(64);
+
+        let app = App {
+            sha256: Some(hash('a')),
+            sha256_universal: Some(hash('b')),
+            sha256_arm64: Some(hash('c')),
+            sha256_x86_64: Some(hash('d')),
+            ..App::default()
+        };
+
+        assert_eq!(app.sha256_for_arch("arm64"), Some(hash('c').as_str()));
+        assert_eq!(app.sha256_for_arch("aarch64"), Some(hash('c').as_str()));
+        assert_eq!(app.sha256_for_arch("x86_64"), Some(hash('d').as_str()));
+        assert_eq!(app.sha256_for_arch("x64"), Some(hash('d').as_str()));
+        assert_eq!(app.sha256_for_arch("universal"), Some(hash('b').as_str()));
+        assert!(app.has_pinned_digest());
+    }
+
+    #[test]
+    fn falls_back_from_universal_and_legacy_hashes() {
+        let hash = |byte: char| byte.to_string().repeat(64);
+
+        let legacy = App {
+            sha256: Some(hash('a')),
+            ..App::default()
+        };
+        assert_eq!(legacy.sha256_for_arch("arm64"), Some(hash('a').as_str()));
+
+        let universal = App {
+            sha256: Some(hash('a')),
+            sha256_universal: Some(hash('b')),
+            ..App::default()
+        };
+        assert_eq!(universal.sha256_for_arch("arm64"), Some(hash('b').as_str()));
+        assert_eq!(
+            universal.sha256_for_arch("x86_64"),
+            Some(hash('b').as_str())
+        );
+    }
+
+    #[test]
+    fn validates_hashes_and_dates() {
+        let hash = |byte: char| byte.to_string().repeat(64);
+
+        let mut app: App = toml::from_str(FULL_ENTRY).unwrap();
+        app.sha256_arm64 = Some(hash('c'));
+        app.sha256_x86_64 = Some(hash('d'));
+        app.sha256_universal = Some(hash('e'));
+        app.published_at = Some("2026-12-13".into());
+        app.last_verified_at = Some("2026-12-13".into());
+        app.eol_date = Some("2030-01-01".into());
+        app.validate().unwrap();
+
+        app.sha256_arm64 = Some("not-a-hash".into());
+        assert!(app.validate().is_err());
+        app.sha256_arm64 = None;
+
+        app.published_at = Some("2026-13-01".into());
+        assert!(app.validate().is_err());
+        app.published_at = None;
+
+        app.last_verified_at = Some("13-12-2026".into());
         assert!(app.validate().is_err());
     }
 

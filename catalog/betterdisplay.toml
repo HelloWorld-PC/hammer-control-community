@@ -7,6 +7,8 @@ install_path = "/Applications/BetterDisplay.app"
 installer_type = "dmg"
 expected_team_id = "299YSU96J7"
 
+sha256_universal = "856cd8a0f5fa78d270aa9b71960789d58175e7c70df8de9ec5b6d267ee7eb1c9"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg"
 

@@ -5,7 +5,8 @@ name: catalog refresh
 # update. Set the repository variable CATALOG_AUTO_MERGE=false to disable.
 on:
   schedule:
-    - cron: "17 6 * * *"
+    # 00:17 UTC = 02:17 or 03:17 in Europe/Athens, depending on DST.
+    - cron: "17 0 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -39,8 +40,31 @@ jobs:
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           toolchain: stable
-      - name: Refresh Python, Node and Cursor
-        run: python3 scripts/refresh-catalog.py
+      - name: Verify every catalog entry
+        run: |
+          set -o pipefail
+          cargo run -q -p patch-engine -- check \
+            --catalog catalog/catalog.json \
+            --catalog-key catalog/catalog.pub \
+            --json > "$RUNNER_TEMP/catalog-check.json"
+          python3 - <<'PY'
+          import json
+          import os
+          report = json.load(open(os.environ["RUNNER_TEMP"] + "/catalog-check.json"))
+          summary = report["summary"]
+          print(
+              "catalog check: "
+              f"{summary['update']} update, "
+              f"{summary['up_to_date']} up to date, "
+              f"{summary['not_installed']} not installed, "
+              f"{summary['error']} error"
+          )
+          PY
+      - name: Refresh URLs, hashes and freshness
+        run: |
+          python3 scripts/refresh-catalog.py \
+            --check-report "$RUNNER_TEMP/catalog-check.json" \
+            --summary-json "$RUNNER_TEMP/refresh-summary.json"
       - name: Detect catalog changes
         id: diff
         run: |
@@ -129,6 +153,19 @@ jobs:
           GATE_OUTCOME: ${{ steps.gate.outcome }}
           CATALOG_DIFF_SUMMARY: ${{ steps.catalog_diff.outputs.summary }}
         run: |
+          set -euo pipefail
+          refresh_summary=$(python3 - <<'PY'
+          import json
+          import os
+          data = json.load(open(os.environ["RUNNER_TEMP"] + "/refresh-summary.json"))
+          print(
+              f"Updated: {len(data['updated'])} | "
+              f"Verified only: {len(data['verified_only'])} | "
+              f"Failed: {len(data['failed'])} | "
+              f"Stale: {len(data['stale'])}"
+          )
+          PY
+          )
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="catalog-refresh"
@@ -167,13 +204,17 @@ jobs:
             marker="<!-- catalog-gate: refused -->"
             note="The catalog gate refused this refresh. Read the gate output in the workflow log and review before merging."
           fi
-          body="Automated catalog refresh. Python, Node and Cursor are updated from their vendor endpoints; Claude and Grok remain pinned.
+          body="Automated catalog refresh and verification.
+
+          ${refresh_summary}
+
+          Every catalog entry was resolved through \`patch-engine check\`. Python, Node, Cursor, Sublime, draw.io and Homebrew-backed entries were refreshed from their vendor endpoints; the remaining vendor-specific entries were verified only and are not claimed as URL-automated. Homebrew entries also receive per-architecture SHA-256 values when the cask publishes them.
 
           ${note}
 
           ${diff_note}
 
-          The catalog is signed with CATALOG_SIGNING_KEY. The gate refuses new or removed apps, Team ID changes, policy changes, host changes, version regressions and failed live checks.
+          The catalog is signed with CATALOG_SIGNING_KEY. The gate refuses new or removed apps, Team ID changes, metadata changes, policy changes, host changes, version regressions and failed live checks.
 
           ${marker}"
           number=$(gh pr list --head "$branch" --json number --jq '.[0].number')
@@ -184,6 +225,30 @@ jobs:
               --title "chore: refresh catalog entries" \
               --body "$body"
           fi
+      - name: Flag stale catalog entries
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.CATALOG_REFRESH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          stale=$(python3 -c "import json; d=json.load(open('$RUNNER_TEMP/refresh-summary.json')); print('\n'.join(d['stale']))")
+          if [ -z "$stale" ]; then
+            exit 0
+          fi
+          body="### Catalog freshness
+
+          These entries could not be verified in the latest run and are more than 14 days stale:
+
+          $(printf '%s\n' "$stale" | sed 's/^/- `/' | sed 's/$/`/')
+
+          The refresh workflow still opened a PR for the entries that did verify. Investigate the failing version sources before merging."
+          number=$(gh issue list --state open --search 'Catalog freshness in:title' --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body "$body"
+          else
+            gh issue create --title "Catalog freshness report" --body "$body"
+          fi
+
       - name: Enable auto-merge
         if: >-
           steps.diff.outputs.changed == 'true' &&

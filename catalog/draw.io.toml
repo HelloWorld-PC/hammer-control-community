@@ -6,6 +6,8 @@ installer_type = "dmg"
 expected_team_id = "UZEUFB4N53"
 blocking_processes = ["draw.io"]
 
+published_at = "2026-12-03"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-universal-32.8.0.dmg"
 

@@ -7,6 +7,9 @@ install_path = "/Applications/KeePassXC.app"
 installer_type = "dmg"
 expected_team_id = "G2S7P7J672"
 
+sha256_arm64 = "85f0e75e258ef513f0fc7f5bf470cad0943b7d7e8191b2171f9898ad32e62b9c"
+sha256_x86_64 = "28492c5535570020179150b2871b3c54abd032cbb8cdee2f1b3fa7c46cdba43e"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg"
 x86_64 = "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.dmg"

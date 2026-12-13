@@ -7,6 +7,7 @@ install_path = "/Applications/Spotify.app"
 installer_type = "dmg"
 expected_team_id = "2FNC3A47ZF"
 
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://download.scdn.co/SpotifyARM64.dmg"
 x86_64 = "https://download.scdn.co/Spotify.dmg"

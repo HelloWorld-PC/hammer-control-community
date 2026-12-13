@@ -7,6 +7,7 @@ installer_type = "dmg"
 expected_team_id = "EQHXZ8M8AV"
 blocking_processes = ["Gemini"]
 
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://dl.google.com/release2/j33ro/release/Gemini.dmg"
 

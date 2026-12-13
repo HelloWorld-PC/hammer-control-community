@@ -7,6 +7,8 @@ install_mode = "update_only"
 expected_team_id = "4WV38P2X5K"
 blocking_processes = ["Xmind"]
 
+sha256_universal = "c0e0b60650659ef5ebee67b9c76e8c7c94a822d730cb69d075f3af40a32a9382"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://dl3.xmind.net/Xmind-for-macOS-27.01.05089-202611160640.dmg"
 

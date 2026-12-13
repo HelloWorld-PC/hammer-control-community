@@ -7,6 +7,8 @@ install_path = "/Applications/Ice.app"
 installer_type = "zip"
 expected_team_id = "K2ATHQPJDP"
 
+sha256_universal = "d770e81597566dd2d2363feb350f808c7a92e363df95c51e48140eb30e452cc9"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip"
 

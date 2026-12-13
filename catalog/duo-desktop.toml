@@ -7,6 +7,8 @@ install_mode = "update_only"
 expected_team_id = "FNN8Z5JMFP"
 blocking_processes = ["Duo Desktop"]
 
+sha256_universal = "c40aa70ee1df5254a0f92e7319602f9ab62b8b87c208be409422637fe4d9f1fa"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://dl.duosecurity.com/DuoDesktop-7.24.0.0.pkg"
 

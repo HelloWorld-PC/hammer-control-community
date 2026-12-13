@@ -7,6 +7,8 @@ install_path = "/Applications/Thaw.app"
 installer_type = "zip"
 expected_team_id = "456BPWQ6U5"
 
+sha256_universal = "31d4fba5c88406abbb807a01f69115b96b431f823920d0dd1ea6bd54f49f1cf4"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/thaw-app/Thaw/releases/download/3.0.0/Thaw_3.0.0.zip"
 

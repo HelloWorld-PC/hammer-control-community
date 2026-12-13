@@ -7,6 +7,9 @@ install_path = "/Applications/GIMP.app"
 installer_type = "dmg"
 expected_team_id = "T25BQ8HSJF"
 
+sha256_arm64 = "06404a375106b7613ba3a14c7d8d9a7cbe18b9b9e2b2050bb72f3162cbcfc395"
+sha256_x86_64 = "7746487985d7143b190692500b58d5317b6ce916a60f8139a76df5eea1e920db"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg"
 x86_64 = "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-x86_64.dmg"

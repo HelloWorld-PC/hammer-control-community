@@ -7,6 +7,8 @@ install_path = "/Applications/OBS.app"
 installer_type = "dmg"
 expected_team_id = "2MMRE5MTB8"
 
+sha256_universal = "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg"
 

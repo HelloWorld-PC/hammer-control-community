@@ -8,6 +8,7 @@ installer_type = "dmg"
 expected_team_id = "2BBY89MBSN"
 blocking_processes = ["Warp"]
 
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg"
 

@@ -7,6 +7,8 @@ install_path = "/Applications/Thunderbird.app"
 installer_type = "dmg"
 expected_team_id = "43AQ936H96"
 
+sha256_universal = "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg"
 

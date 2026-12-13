@@ -7,6 +7,8 @@ install_path = "/Applications/Telegram.app"
 installer_type = "zip"
 expected_team_id = "6N38VWS5BX"
 
+sha256_universal = "22d3f1f6af7a04841829d4dc6ee3b05731d20d7d6d2bb412c9e58c4ba650e75a"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip"
 

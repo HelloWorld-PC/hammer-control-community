@@ -7,6 +7,8 @@ install_mode = "update_only"
 expected_team_id = "U9TP5KYV49"
 blocking_processes = ["DbVisualizer"]
 
+sha256_arm64 = "5e77755fd1cbd87dc145f8b13fc62b231db94057aacb43ef6e960e27ff086860"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://www.dbvis.com/product_download/dbvis-26.3.1/media/dbvis_macos-aarch64_26_3_1.dmg"
 

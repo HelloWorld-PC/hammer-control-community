@@ -6,9 +6,12 @@ installer_type = "zip"
 expected_team_id = "DCNK4UB866"
 blocking_processes = ["Grok Bot"]
 
+sha256_arm64 = "0c93cd3ab1bf45c87bd7934fb05f5e4794354d95592b321a3266725e78ee9683"
+sha256_x86_64 = "184045130056281bd7fbfebb4569015985699a619f0d54b4e07bd04eb0786d66"
+last_verified_at = "2026-12-13"
 [download_url]
-arm64 = "https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.9.0/Grok_Bot_1.9.0.zip"
-x86_64 = "https://downloads.cursor.com/grokbot/stable/darwin-x64/1.9.0/Grok_Bot_1.9.0_x64.zip"
+arm64 = "https://downloads.cursor.com/sand/stable/darwin-arm64/1.11.2/Grok_Bot_1.11.2.dmg"
+x86_64 = "https://downloads.cursor.com/sand/stable/darwin-x64/1.11.2/Grok_Bot_1.11.2_x64.dmg"
 
 [version_source]
 type = "fixed_url"

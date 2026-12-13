@@ -7,6 +7,8 @@ install_path = "/Applications/LinearMouse.app"
 installer_type = "dmg"
 expected_team_id = "C5686NKYJ7"
 
+sha256_universal = "609276d5db79874034c9469a4eb56ccde6ed6fd01c52404f41fd4b493042789b"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg"
 

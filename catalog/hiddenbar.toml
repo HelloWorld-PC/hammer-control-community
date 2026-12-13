@@ -7,6 +7,8 @@ install_path = "/Applications/Hidden Bar.app"
 installer_type = "zip"
 expected_team_id = "W777S7V8TN"
 
+sha256_universal = "3aeacbeacdcc52b6095da6084d1c7f7c4df2e0c6d09421ff3ebbc0b4717c7d09"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip"
 

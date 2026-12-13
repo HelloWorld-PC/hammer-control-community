@@ -7,6 +7,8 @@ install_path = "/Applications/The Unarchiver.app"
 installer_type = "zip"
 expected_team_id = "S8EX82NJP6"
 
+sha256_universal = "d0d8dd2e028519ece5eeb0f018b3392f67e1c85053472ccbbaee64e87f173a28"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://dl.devmate.com/com.macpaw.site.theunarchiver/147/1742287964/TheUnarchiver-147.zip"
 

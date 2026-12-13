@@ -404,6 +404,7 @@ mod tests {
             sha256: None,
             blocking_processes: Vec::new(),
             min_os: None,
+            ..App::default()
         }
     }
 

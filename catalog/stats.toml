@@ -7,6 +7,8 @@ install_path = "/Applications/Stats.app"
 installer_type = "dmg"
 expected_team_id = "RP2S87B72W"
 
+sha256_universal = "93351889ad1bb2525aa239840c2c53e7f2a2f2381b806e38e87e39b0bb7dce1f"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg"
 

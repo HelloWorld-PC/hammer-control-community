@@ -7,6 +7,8 @@ install_path = "/Applications/Ghostty.app"
 installer_type = "dmg"
 expected_team_id = "24VZTF6M5V"
 
+sha256_universal = "3a02075dbd24318d778426af41dee5507d53ecc4578ede96912ec9ce6d18d3e8"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://release.files.ghostty.org/1.4.0/Ghostty.dmg"
 

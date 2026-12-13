@@ -7,6 +7,8 @@ install_path = "/Applications/Caffeine.app"
 installer_type = "dmg"
 expected_team_id = "YD6LEYT6WZ"
 
+sha256_universal = "1ad34c3299a0c866873c4feb432c3e11186375adb6f43c5f481ae9d46d06d723"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg"
 

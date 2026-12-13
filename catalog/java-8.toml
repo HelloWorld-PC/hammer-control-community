@@ -11,6 +11,7 @@ installed_version_key = "java8"
 blocking_processes = ["java"]
 min_os = "10.13"
 
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://api.adoptium.net/v3/installer/latest/8/ga/mac/x64/jdk/hotspot/normal/eclipse"
 

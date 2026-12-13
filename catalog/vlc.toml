@@ -7,6 +7,9 @@ install_path = "/Applications/VLC.app"
 installer_type = "dmg"
 expected_team_id = "75GAHG3SZQ"
 
+sha256_arm64 = "64a89d93cdd30b0e97131743e246373db82d6826ea882d265d46d74b136da2b7"
+sha256_x86_64 = "1ef6c903e2dc026d4e58ddf7b2a9ed0eb6f8caf80a9a9f46f96490340b962707"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg"
 x86_64 = "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-intel64.dmg"

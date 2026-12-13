@@ -7,6 +7,8 @@ install_path = "/Applications/Tor Browser.app"
 installer_type = "dmg"
 expected_team_id = "MADPSAYN6T"
 
+sha256_universal = "9c545d60f154ee33f84d293edb026af053a1ed4ef74a5d6a3d5f0b7e479c7ca1"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg"
 

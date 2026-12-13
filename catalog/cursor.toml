@@ -9,6 +9,7 @@ installer_type = "dmg"
 expected_team_id = "VDXQ22DGB9"
 blocking_processes = ["Cursor", "Grok Build"]
 
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg"
 

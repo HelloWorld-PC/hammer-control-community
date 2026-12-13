@@ -8,6 +8,7 @@ installer_type = "pkg_in_dmg"
 expected_team_id = "EQHXZ8M8AV"
 blocking_processes = ["Google Docs", "Google Drive", "Google Sheets", "Google Slides"]
 
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://dl.google.com/drive-file-stream/GoogleDrive.dmg"
 

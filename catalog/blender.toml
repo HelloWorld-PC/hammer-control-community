@@ -7,6 +7,8 @@ install_path = "/Applications/Blender.app"
 installer_type = "dmg"
 expected_team_id = "68UA947AUU"
 
+sha256_arm64 = "06033f8b57a87dc29cd93ad0046cb9b8aabfdcc7f03414bf31d652670da7288f"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg"
 

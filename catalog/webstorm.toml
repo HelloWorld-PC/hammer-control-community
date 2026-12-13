@@ -6,9 +6,12 @@ installer_type = "dmg"
 expected_team_id = "2ZEFAR8TH3"
 blocking_processes = ["webstorm", "WebStorm"]
 
+sha256_arm64 = "94343ebd17e301099b3d3e8f6705eb2e482da955629055194c509d12177a817a"
+sha256_x86_64 = "6ef32f8b1c353006b69796340e283d04bea3e842163c742974e9e3a32f9bee26"
+last_verified_at = "2026-12-13"
 [download_url]
-arm64 = "https://download.jetbrains.com/product?code=WS&latest&distribution=macM1"
-x86_64 = "https://download.jetbrains.com/product?code=WS&latest&distribution=mac"
+arm64 = "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1-aarch64.dmg"
+x86_64 = "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1.dmg"
 
 [version_source]
 type = "redirect_header"

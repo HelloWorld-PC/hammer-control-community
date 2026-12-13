@@ -156,7 +156,11 @@ fn all_poc_entries_are_valid_and_signed() {
 
     let expected = [
         ("1password", "2BUA8C4S2C", InstallerType::Pkg),
-        ("adobe-acrobat-reader", "JQ525L2MZD", InstallerType::PkgInDmg),
+        (
+            "adobe-acrobat-reader",
+            "JQ525L2MZD",
+            InstallerType::PkgInDmg,
+        ),
         ("alfred", "XZZXE9SED4", InstallerType::Dmg),
         ("alt-tab", "QXD7GW8FHY", InstallerType::Zip),
         ("android-studio", "EQHXZ8M8AV", InstallerType::Dmg),

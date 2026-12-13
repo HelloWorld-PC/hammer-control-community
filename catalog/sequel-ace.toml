@@ -7,6 +7,8 @@ install_path = "/Applications/Sequel Ace.app"
 installer_type = "zip"
 expected_team_id = "NKQ4HJ66PX"
 
+sha256_universal = "8337d0d45e631bb1850ba33eef596916e5dc99aeb58c623313e4b657482bc2fd"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip"
 

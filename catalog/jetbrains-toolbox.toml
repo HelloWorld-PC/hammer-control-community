@@ -7,6 +7,9 @@ install_path = "/Applications/JetBrains Toolbox.app"
 installer_type = "dmg"
 expected_team_id = "2ZEFAR8TH3"
 
+sha256_arm64 = "03ec5a0ce108040c786aef44e5ec5f51b78dacd1b5153a7846af29bc72a582ab"
+sha256_x86_64 = "31b7902354b520e0a8ea7be368c85e7abb807608f2ee255382d2035c7bdfed72"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg"
 x86_64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010.dmg"

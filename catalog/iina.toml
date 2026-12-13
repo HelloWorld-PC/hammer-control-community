@@ -7,6 +7,8 @@ install_path = "/Applications/IINA.app"
 installer_type = "dmg"
 expected_team_id = "67CQ77V27R"
 
+sha256_universal = "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://dl.iina.io/IINA.v1.5.2.dmg"
 

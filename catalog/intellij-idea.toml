@@ -6,6 +6,7 @@ installer_type = "dmg"
 expected_team_id = "2ZEFAR8TH3"
 blocking_processes = ["idea", "IntelliJ IDEA"]
 
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://download.jetbrains.com/product?code=IIU&latest&distribution=macM1"
 x86_64 = "https://download.jetbrains.com/product?code=IIU&latest&distribution=mac"

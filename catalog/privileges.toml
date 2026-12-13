@@ -7,6 +7,8 @@ install_mode = "update_only"
 expected_team_id = "7R5ZEU67FQ"
 blocking_processes = ["Privileges"]
 
+sha256_universal = "9677eb4c035368bea3fcc26a10fe7e5044920c9fcba750760ae20ec8f2c49009"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/SAP/macOS-enterprise-privileges/releases/download/2.6.0/Privileges_2.6.0.pkg"
 

@@ -6,6 +6,8 @@ installer_type = "zip"
 expected_team_id = "G69SCX94XU"
 blocking_processes = ["Cyberduck"]
 
+sha256_universal = "a9195fb3dc904265dbb1b238d707e3ac4ac8a1ed356b188464e8773aad3a8ca8"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://update.cyberduck.io/Cyberduck-9.6.0.46406.zip"
 

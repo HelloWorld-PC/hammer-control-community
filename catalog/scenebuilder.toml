@@ -7,6 +7,8 @@ install_mode = "update_only"
 expected_team_id = "S7ZR395D8U"
 blocking_processes = ["SceneBuilder"]
 
+sha256_arm64 = "cbd4df518a100bb842f178803f5899e723043ac6a4853beb58ef1dfe09e204a0"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://download2.gluonhq.com/scenebuilder/27.0.0/install/mac/SceneBuilder-27.0.0-aarch64.dmg"
 

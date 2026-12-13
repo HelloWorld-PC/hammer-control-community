@@ -7,6 +7,9 @@ install_path = "/Applications/Notion.app"
 installer_type = "dmg"
 expected_team_id = "LBQJ96FQ8D"
 
+sha256_arm64 = "a0f618442994d7d1f20af779921b4eb2b4d7105f28b8390a5d5ead314a4c5332"
+sha256_x86_64 = "46650254a9c57b356c689960512a1f2ae61a0fd3d0ee806a53a6e284692a9b18"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://desktop-release.notion-static.com/Notion-7.46.1-arm64.dmg"
 x86_64 = "https://desktop-release.notion-static.com/Notion-7.46.1.dmg"

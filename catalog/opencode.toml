@@ -7,6 +7,9 @@ install_path = "/Applications/OpenCode.app"
 installer_type = "dmg"
 expected_team_id = "5NZ4Q7NXJ4"
 
+sha256_arm64 = "a0c5b7981a1b026d828ba0967e16af62df78311c4cb1ce20cd5206ee8972636c"
+sha256_x86_64 = "91c6dd6d422a39ce6c16aa3556edf70cdaf193c9fa8811c53a730cdc779eeffc"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg"
 x86_64 = "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-x64.dmg"

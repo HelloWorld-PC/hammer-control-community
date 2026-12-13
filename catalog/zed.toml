@@ -7,6 +7,9 @@ install_path = "/Applications/Zed.app"
 installer_type = "dmg"
 expected_team_id = "MQ55VZLNZQ"
 
+sha256_arm64 = "93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae"
+sha256_x86_64 = "5cd5b054c87d5610102c1a2c62e509c6314a590feb9a3c4b660dd33c132d3f8a"
+last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg"
 x86_64 = "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.dmg"

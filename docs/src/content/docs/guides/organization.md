@@ -20,7 +20,7 @@ In Hammer Control:
 
 1. Open the organization.
 2. Use the **Test** environment for the first connection.
-3. Create an API token scoped to that environment and the `patch` module.
+3. Create an API token with the `ingest` scope, bound to that environment and optionally the `patch` module.
 4. Copy the token once and store it in the managed profile, not in a user file.
 
 The token needs the `ingest` ability. A module-scoped token can only write to
@@ -100,7 +100,7 @@ still enforced by the engine.
 ## 6. Security checks
 
 - The token is read from the root-owned profile.
-- The token is scoped to one environment and the `patch` module.
+- The token has the `ingest` scope and is bound to one environment and optionally the `patch` module.
 - Revoke the token and confirm the next report fails.
 - `control_plane_url` must be HTTPS. HTTP is accepted only for localhost.
 - `machine_id` is a SHA-256 hash. The optional serial is sent for asset
@@ -117,6 +117,6 @@ still enforced by the engine.
 | Symptom | Check |
 | --- | --- |
 | `control plane returned 401` | Token revoked or wrong environment |
-| `control plane returned 403` | Token scoped to another module |
+| `control plane returned 403` | Token lacks the ingest scope or is scoped to another module |
 | No asset in the web app | Look in the token's environment, then the Test environment |
 | Last report is stale | `launchctl print gui/$(id -u)/com.helloworldpc.patch-engine.report` |

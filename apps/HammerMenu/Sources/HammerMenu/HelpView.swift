@@ -79,6 +79,12 @@ struct HelpView: View {
                         .tint(Brand.forge)
                         .controlSize(.small)
 
+                        Button("Choose your path") {
+                            model.open(Brand.profiles)
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+
                         Button("Documentation") {
                             model.open(Brand.docs)
                         }
@@ -117,6 +123,10 @@ struct HelpView: View {
             disclosure(
                 "Notifications do not appear",
                 "Turn on notifications in Settings, then allow Hammer Control in System Settings, Notifications. A development build launched with swift run cannot deliver notifications."
+            )
+            disclosure(
+                "Which profile am I on?",
+                "Open the Choose your path guide. Local Mac needs no account and no control plane. A managed fleet has a control plane URL and an ingest token in the managed profile. Ask your administrator which profile your Mac uses."
             )
             disclosure(
                 "What data leaves this Mac",

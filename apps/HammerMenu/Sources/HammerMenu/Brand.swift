@@ -14,6 +14,9 @@ enum Brand {
     static let website = URL(string: "https://hammercontrol.com")!
     static let docs = URL(string: "https://helloworld-pc.github.io/patch-engine/")!
     static let controlPlaneDocs = URL(string: "https://docs.hammercontrol.com")!
+    static let profiles = URL(
+        string: "https://docs.hammercontrol.com/docs/profiles/overview/"
+    )!
     static let installGuide = URL(
         string: "https://helloworld-pc.github.io/patch-engine/getting-started/install/"
     )!

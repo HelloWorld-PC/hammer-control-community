@@ -44,6 +44,24 @@
         ]
       },
       {
+        "id": "alfred",
+        "name": "Alfred",
+        "bundle_id": "com.runningwithcrayons.Alfred",
+        "install_path": "/Applications/Alfred 6.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/alfred.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "XZZXE9SED4",
+        "blocking_processes": []
+      },
+      {
         "id": "alt-tab",
         "name": "AltTab",
         "bundle_id": "com.lwouis.alt-tab-macos",
@@ -312,6 +330,23 @@
         ]
       },
       {
+        "id": "caffeine",
+        "name": "Caffeine",
+        "bundle_id": "com.intelliscapesolutions.caffeine",
+        "install_path": "/Applications/Caffeine.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/caffeine.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "YD6LEYT6WZ",
+        "blocking_processes": []
+      },
+      {
         "id": "calibre",
         "name": "calibre",
         "bundle_id": "net.kovidgoyal.calibre",
@@ -486,6 +521,23 @@
         "blocking_processes": [
           "Cyberduck"
         ]
+      },
+      {
+        "id": "db-browser-for-sqlite",
+        "name": "DB Browser for SQLite",
+        "bundle_id": "net.sourceforge.sqlitebrowser",
+        "install_path": "/Applications/DB Browser for SQLite.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/db-browser-for-sqlite.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "C34AV33YLK",
+        "blocking_processes": []
       },
       {
         "id": "dbeaver",
@@ -701,6 +753,24 @@
         "blocking_processes": []
       },
       {
+        "id": "gimp",
+        "name": "GIMP",
+        "bundle_id": "org.gimp.gimp-3.2",
+        "install_path": "/Applications/GIMP.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/gimp.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
+          "x86_64": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "T25BQ8HSJF",
+        "blocking_processes": []
+      },
+      {
         "id": "godot",
         "name": "Godot",
         "bundle_id": "org.godotengine.godot",
@@ -835,6 +905,23 @@
         },
         "installer_type": "zip",
         "expected_team_id": "VQCYSNZB89",
+        "blocking_processes": []
+      },
+      {
+        "id": "hiddenbar",
+        "name": "Hidden Bar",
+        "bundle_id": "com.dwarvesv.minimalbar",
+        "install_path": "/Applications/Hidden Bar.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hiddenbar.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "W777S7V8TN",
         "blocking_processes": []
       },
       {
@@ -997,6 +1084,44 @@
         "min_os": "10.13"
       },
       {
+        "id": "jetbrains-toolbox",
+        "name": "JetBrains Toolbox",
+        "bundle_id": "com.jetbrains.toolbox",
+        "install_path": "/Applications/JetBrains Toolbox.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/jetbrains-toolbox.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg",
+          "x86_64": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2ZEFAR8TH3",
+        "blocking_processes": []
+      },
+      {
+        "id": "keepassxc",
+        "name": "KeePassXC",
+        "bundle_id": "org.keepassxc.keepassxc",
+        "install_path": "/Applications/KeePassXC.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/keepassxc.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
+          "x86_64": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "G2S7P7J672",
+        "blocking_processes": []
+      },
+      {
         "id": "keka",
         "name": "Keka",
         "bundle_id": "com.aone.keka",
@@ -1127,6 +1252,41 @@
           "MSTeams",
           "Microsoft Teams"
         ]
+      },
+      {
+        "id": "mongodb-compass",
+        "name": "MongoDB Compass",
+        "bundle_id": "com.mongodb.compass",
+        "install_path": "/Applications/MongoDB Compass.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mongodb-compass.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-arm64.dmg",
+          "x86_64": "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4XWMY46275",
+        "blocking_processes": []
+      },
+      {
+        "id": "monitorcontrol",
+        "name": "MonitorControl",
+        "bundle_id": "com.github.MonitorControl",
+        "install_path": "/Applications/MonitorControl.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/monitorcontrol.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "299YSU96J7",
+        "blocking_processes": []
       },
       {
         "id": "node-lts",
@@ -1292,6 +1452,42 @@
         "blocking_processes": []
       },
       {
+        "id": "pgadmin4",
+        "name": "pgAdmin 4",
+        "bundle_id": "org.pgadmin.pgadmin4",
+        "install_path": "/Applications/pgAdmin 4.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/pgadmin4.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
+          "x86_64": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "TCHGL2R7C5",
+        "blocking_processes": []
+      },
+      {
+        "id": "podman-desktop",
+        "name": "Podman Desktop",
+        "bundle_id": "io.podmandesktop.PodmanDesktop",
+        "install_path": "/Applications/Podman Desktop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/podman-desktop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
+          "x86_64": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HYSCB8KRL2",
+        "blocking_processes": []
+      },
+      {
         "id": "postman",
         "name": "Postman",
         "bundle_id": "com.postmanlabs.mac",
@@ -1430,6 +1626,24 @@
         ]
       },
       {
+        "id": "rustdesk",
+        "name": "RustDesk",
+        "bundle_id": "com.carriez.rustdesk",
+        "install_path": "/Applications/RustDesk.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rustdesk.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg",
+          "x86_64": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HZF9JMC8YN",
+        "blocking_processes": []
+      },
+      {
         "id": "scenebuilder",
         "name": "SceneBuilder",
         "bundle_id": "com.oracle.javafx.scenebuilder",
@@ -1448,6 +1662,24 @@
         "blocking_processes": [
           "SceneBuilder"
         ]
+      },
+      {
+        "id": "signal",
+        "name": "Signal",
+        "bundle_id": "org.whispersystems.signal-desktop",
+        "install_path": "/Applications/Signal.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/signal.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.38.0.zip",
+          "x86_64": "https://updates.signal.org/desktop/signal-desktop-mac-x64-8.38.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "U68MSDN6DR",
+        "blocking_processes": []
       },
       {
         "id": "slack",
@@ -1598,6 +1830,23 @@
         "blocking_processes": []
       },
       {
+        "id": "thaw",
+        "name": "Thaw",
+        "bundle_id": "com.stonerl.Thaw",
+        "install_path": "/Applications/Thaw.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/thaw.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/thaw-app/Thaw/releases/download/3.0.0/Thaw_3.0.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "456BPWQ6U5",
+        "blocking_processes": []
+      },
+      {
         "id": "typora",
         "name": "Typora",
         "bundle_id": "abnerworks.Typora",
@@ -1709,6 +1958,26 @@
         "blocking_processes": [
           "Code",
           "Visual Studio Code"
+        ]
+      },
+      {
+        "id": "vscodium",
+        "name": "VSCodium",
+        "bundle_id": "com.vscodium",
+        "install_path": "/Applications/VSCodium.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/vscodium.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip",
+          "x86_64": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-x64-1.143.17232.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VC39D2VNQ7",
+        "blocking_processes": [
+          "Electron"
         ]
       },
       {
@@ -1886,6 +2155,6 @@
       }
     ]
   },
-  "signature": "ca69e1521779a8423050041ea79126a44ff882a540f375983b663b8851e3a418f39747aa46818da114de84545b5aefc83621228cca2bf2c5ef94775fd37ff406",
-  "generated_at": "2026-12-13T17:54:47.165256Z"
+  "signature": "8dafdd3bfa55dbb4db68dd881c8afd7bd112c726cbd0a38a57b1f3a50fb1f61b148667a7b8331c35c76cdca95193a15cfc9c3cf3cbdd93247864be83b69cb204",
+  "generated_at": "2026-12-13T17:54:52.689877Z"
 }

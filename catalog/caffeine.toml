@@ -1,0 +1,16 @@
+# Generated from Installomator label "caffeine" and Homebrew cask "caffeine".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "caffeine"
+name = "Caffeine"
+bundle_id = "com.intelliscapesolutions.caffeine"
+install_path = "/Applications/Caffeine.app"
+installer_type = "dmg"
+expected_team_id = "YD6LEYT6WZ"
+
+[download_url]
+universal = "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/caffeine.json"
+json_pointer = "/version"

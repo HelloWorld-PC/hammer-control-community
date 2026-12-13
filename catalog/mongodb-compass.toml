@@ -1,0 +1,17 @@
+# Generated from Installomator label "mongodbcompass" and Homebrew cask "mongodb-compass".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "mongodb-compass"
+name = "MongoDB Compass"
+bundle_id = "com.mongodb.compass"
+install_path = "/Applications/MongoDB Compass.app"
+installer_type = "dmg"
+expected_team_id = "4XWMY46275"
+
+[download_url]
+arm64 = "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-arm64.dmg"
+x86_64 = "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mongodb-compass.json"
+json_pointer = "/version"

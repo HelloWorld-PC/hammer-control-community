@@ -9,6 +9,11 @@
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/Adobe_Acrobat_Reader_icon_%282020%29.svg",
     "sha256": "701afdf8edad459c2ead5d00a50f8d958b2690855b0edff4f47bf9d8757b1976"
   },
+  "aldente": {
+    "kind": "installer",
+    "source": "https://apphousekitchen.com/aldente/AlDente1.40.3.dmg",
+    "sha256": "d8b866e60939920016ec6484175f6cd6a0817eb1eddfaa930a04606e876f58a8"
+  },
   "alfred": {
     "kind": "installer",
     "source": "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg",
@@ -23,6 +28,11 @@
     "kind": "installer",
     "source": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac_arm.dmg",
     "sha256": "b2f6cbcf3c0f319ce255cd9c722d8be7c222a07808fbda374d69d935ddfbce51"
+  },
+  "anki": {
+    "kind": "installer",
+    "source": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg",
+    "sha256": "9009f0fb27ba66fef5edbeaaf5252e3e78d5cbee6d4a3938c2cda169405a0ba7"
   },
   "antigravity": {
     "kind": "installer",
@@ -124,6 +134,11 @@
     "source": "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip",
     "sha256": "532a3116d7e8b342cbe6553daaa86f1485300e0e273b11b6acb280127df96041"
   },
+  "coteditor": {
+    "kind": "installer",
+    "source": "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg",
+    "sha256": "3efea7188e8323249812f216d85d63c06d1f79f03a608968a9fe20cedd9440e7"
+  },
   "cursor": {
     "kind": "installer",
     "source": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg",
@@ -168,6 +183,11 @@
     "kind": "installer",
     "source": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-universal-32.8.0.dmg",
     "sha256": "490ef5f7f0f534de7df6daaca9188229f122871b589df3a6bec33c25f1df78e6"
+  },
+  "dropbox": {
+    "kind": "installer",
+    "source": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20282.4.9012.arm64.dmg",
+    "sha256": "59f005b26f1746e5b5103ec23b4c9e825982ba7cd501f6714f3702e313219c6e"
   },
   "duo-desktop": {
     "kind": "installer",
@@ -234,15 +254,30 @@
     "source": "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip",
     "sha256": "02e381388297a20a7c84e033881e15370fd046117e0c5deb67fea600ff803521"
   },
+  "handbrake-app": {
+    "kind": "installer",
+    "source": "https://handbrake.fr/rotation.php?file=HandBrake-1.11.2.dmg&update=true",
+    "sha256": "424762dbf31e8060898375908745830d597d4237504dcbf5c4697d3fe5b1aeb6"
+  },
   "handy": {
     "kind": "installer",
     "source": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
     "sha256": "0370db3338d78fcdca8c4baa474adc34ac8abd5502fe5eccc1029ba5d7b2f75d"
   },
+  "headlamp": {
+    "kind": "installer",
+    "source": "https://github.com/headlamp-k8s/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-mac-arm64.dmg",
+    "sha256": "5b9b0d0e4efc6e7a2bf889ce3a7cf0561ecdaeeb875689bcfe3a97dcb821d8b9"
+  },
   "hiddenbar": {
     "kind": "installer",
     "source": "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip",
     "sha256": "584c814d2b4dd86dc8a9b29abfd72d62e6d083587f49b4c8c3e4adc1361bedda"
+  },
+  "homebrew-app": {
+    "kind": "installer",
+    "source": "https://github.com/Homebrew/BrewUI/releases/download/v0.7.0/Homebrew-0.7.0.zip",
+    "sha256": "41b59a70625ab1e6e71babb25b36ef9c61f6733d766deae0c58b98ba354ac6cf"
   },
   "ice": {
     "kind": "installer",
@@ -343,6 +378,11 @@
     "kind": "installer",
     "source": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg",
     "sha256": "e42cc9f203a7d4f5b1d37fe48501338c19e90be10333bbffffde985d0dbdca0f"
+  },
+  "mysqlworkbench": {
+    "kind": "installer",
+    "source": "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg",
+    "sha256": "7cd30d67145a11b30e5320d60036127486964f08f29ef565efb53c5b6da8c5d7"
   },
   "node-lts": {
     "kind": "vendor",
@@ -453,6 +493,11 @@
     "kind": "installer",
     "source": "https://download2.gluonhq.com/scenebuilder/27.0.0/install/mac/SceneBuilder-27.0.0-aarch64.dmg",
     "sha256": "be32a9d907f6ac7fd716ff8c9d7de0730e2154cb82209dc7d580f3394e2067cd"
+  },
+  "scroll-reverser": {
+    "kind": "installer",
+    "source": "https://pilotmoon.com/downloads/ScrollReverser-2.1.1.zip",
+    "sha256": "c3a482b1f9a14c6d88dc60bf6346d11be3d989ec1769f2199dc4cff826516887"
   },
   "sequel-ace": {
     "kind": "installer",
@@ -638,5 +683,10 @@
     "kind": "installer",
     "source": "https://zoom.us/client/latest/ZoomInstallerIT.pkg",
     "sha256": "97f241831e052e54a78e69c6abc71181219b0a003155068ee546b6d38812201b"
+  },
+  "zotero": {
+    "kind": "installer",
+    "source": "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg",
+    "sha256": "23268a6a3e63bebbdd0a2b61efa78fa6f75b1ad81052939bfb48efaf46a989fb"
   }
 }

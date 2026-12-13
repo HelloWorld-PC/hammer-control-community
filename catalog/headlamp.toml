@@ -1,0 +1,27 @@
+# Generated from Installomator label "headlamp" and Homebrew cask "headlamp".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "headlamp"
+name = "Headlamp"
+bundle_id = "com.kinvolk.headlamp"
+install_path = "/Applications/Headlamp.app"
+installer_type = "dmg"
+expected_team_id = "5N2JF58U87"
+
+vendor = "Headlamp"
+homepage_url = "https://headlamp.dev/"
+category = "developer_tool"
+tags = ["developer-tools", "kubernetes"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/headlamp.png"
+logo_sha256 = "5b9b0d0e4efc6e7a2bf889ce3a7cf0561ecdaeeb875689bcfe3a97dcb821d8b9"
+last_verified_at = "2026-12-13"
+sha256_arm64 = "20294a2f1e92aa98c2a90aa0717b6b8e730ed55a0300c03db18c2f779ed7b564"
+sha256_x86_64 = "946c72185732295fefe48e52efdb210a029eaa3fc443813bc8cbbb81b05f87ac"
+[download_url]
+arm64 = "https://github.com/headlamp-k8s/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-mac-arm64.dmg"
+x86_64 = "https://github.com/headlamp-k8s/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-mac-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/headlamp.json"
+json_pointer = "/version"

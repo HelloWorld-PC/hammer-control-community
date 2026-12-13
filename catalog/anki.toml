@@ -1,0 +1,25 @@
+# Generated from Installomator label "anki" and Homebrew cask "anki".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "anki"
+name = "Anki"
+bundle_id = "net.ankiweb.anki"
+install_path = "/Applications/Anki.app"
+installer_type = "dmg"
+expected_team_id = "ZL66D3NMZM"
+
+vendor = "Anki"
+homepage_url = "https://apps.ankiweb.net/"
+category = "productivity"
+tags = ["productivity", "flashcards"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/anki.png"
+logo_sha256 = "9009f0fb27ba66fef5edbeaaf5252e3e78d5cbee6d4a3938c2cda169405a0ba7"
+last_verified_at = "2026-12-13"
+sha256_universal = "961b20790f26f1f82bd33fb8250071dd9ed4b718bbf110a45c7163a2996cdda0"
+[download_url]
+universal = "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/anki.json"
+json_pointer = "/version"

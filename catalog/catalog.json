@@ -908,6 +908,24 @@
         "blocking_processes": []
       },
       {
+        "id": "handy",
+        "name": "Handy",
+        "bundle_id": "com.pais.handy",
+        "install_path": "/Applications/Handy.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/handy.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+          "x86_64": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "UWFLB4GC25",
+        "blocking_processes": []
+      },
+      {
         "id": "hiddenbar",
         "name": "Hidden Bar",
         "bundle_id": "com.dwarvesv.minimalbar",
@@ -1193,6 +1211,23 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "D65G88RHWN",
+        "blocking_processes": []
+      },
+      {
+        "id": "lulu",
+        "name": "LuLu",
+        "bundle_id": "com.objective-see.lulu",
+        "install_path": "/Applications/LuLu.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/lulu.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "VBG97UB4TA",
         "blocking_processes": []
       },
       {
@@ -1528,6 +1563,23 @@
         ]
       },
       {
+        "id": "protonvpn",
+        "name": "ProtonVPN",
+        "bundle_id": "ch.protonvpn.mac",
+        "install_path": "/Applications/ProtonVPN.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/protonvpn.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://vpn.protondownload.com/download/macos/6.5.2/ProtonVPN_mac_v6.5.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "J6S6Q257EK",
+        "blocking_processes": []
+      },
+      {
         "id": "pycharm",
         "name": "PyCharm",
         "bundle_id": "com.jetbrains.pycharm",
@@ -1589,6 +1641,24 @@
           "IDLE",
           "Python Launcher"
         ]
+      },
+      {
+        "id": "rancher",
+        "name": "Rancher Desktop",
+        "bundle_id": "io.rancherdesktop.app",
+        "install_path": "/Applications/Rancher Desktop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rancher.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.aarch64.dmg",
+          "x86_64": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2Q6FHJR3H3",
+        "blocking_processes": []
       },
       {
         "id": "raycast",
@@ -1662,6 +1732,42 @@
         "blocking_processes": [
           "SceneBuilder"
         ]
+      },
+      {
+        "id": "sequel-ace",
+        "name": "Sequel Ace",
+        "bundle_id": "com.sequel-ace.sequel-ace",
+        "install_path": "/Applications/Sequel Ace.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/sequel-ace.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "NKQ4HJ66PX",
+        "blocking_processes": []
+      },
+      {
+        "id": "shottr",
+        "name": "Shottr",
+        "bundle_id": "cc.ffitch.shottr",
+        "install_path": "/Applications/Shottr.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/shottr.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://shottr.cc/dl/Shottr-1.10.0b.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2Y683PRQWN",
+        "blocking_processes": []
       },
       {
         "id": "signal",
@@ -1812,6 +1918,24 @@
         ]
       },
       {
+        "id": "tableplus",
+        "name": "TablePlus",
+        "bundle_id": "com.tinyapp.TablePlus",
+        "install_path": "/Applications/TablePlus.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tableplus.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://files.tableplus.com/macos/862/TablePlus.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3X57WP8E8V",
+        "blocking_processes": []
+      },
+      {
         "id": "telegram",
         "name": "Telegram",
         "bundle_id": "ru.keepcoder.Telegram",
@@ -1847,6 +1971,75 @@
         "blocking_processes": []
       },
       {
+        "id": "the-unarchiver",
+        "name": "The Unarchiver",
+        "bundle_id": "cx.c3.theunarchiver",
+        "install_path": "/Applications/The Unarchiver.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/the-unarchiver.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://dl.devmate.com/com.macpaw.site.theunarchiver/147/1742287964/TheUnarchiver-147.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "S8EX82NJP6",
+        "blocking_processes": []
+      },
+      {
+        "id": "thunderbird",
+        "name": "Thunderbird",
+        "bundle_id": "org.mozilla.thunderbird",
+        "install_path": "/Applications/Thunderbird.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/thunderbird.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "43AQ936H96",
+        "blocking_processes": []
+      },
+      {
+        "id": "tigervnc",
+        "name": "TigerVNC",
+        "bundle_id": "com.tigervnc.tigervnc",
+        "install_path": "/Applications/TigerVNC.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tigervnc.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "S5LX88A9BW",
+        "blocking_processes": []
+      },
+      {
+        "id": "tor-browser",
+        "name": "Tor Browser",
+        "bundle_id": "org.torproject.torbrowser",
+        "install_path": "/Applications/Tor Browser.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tor-browser.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MADPSAYN6T",
+        "blocking_processes": []
+      },
+      {
         "id": "typora",
         "name": "Typora",
         "bundle_id": "abnerworks.Typora",
@@ -1864,6 +2057,24 @@
         "blocking_processes": [
           "Typora"
         ]
+      },
+      {
+        "id": "unity-hub",
+        "name": "Unity Hub",
+        "bundle_id": "com.unity3d.unityhub",
+        "install_path": "/Applications/Unity Hub.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/unity-hub.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg",
+          "x86_64": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "9QW8UQUTAA",
+        "blocking_processes": []
       },
       {
         "id": "utm",
@@ -2042,6 +2253,24 @@
         ]
       },
       {
+        "id": "wechat",
+        "name": "WeChat",
+        "bundle_id": "com.tencent.xinWeChat",
+        "install_path": "/Applications/WeChat.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/wechat.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.98_270690.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5A4RE8SF68",
+        "blocking_processes": []
+      },
+      {
         "id": "whatsapp",
         "name": "WhatsApp",
         "bundle_id": "net.whatsapp.WhatsApp",
@@ -2096,6 +2325,24 @@
         "blocking_processes": [
           "Wireshark"
         ]
+      },
+      {
+        "id": "xcodes-app",
+        "name": "Xcodes",
+        "bundle_id": "com.xcodesorg.xcodesapp",
+        "install_path": "/Applications/Xcodes.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/xcodes-app.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "ZU6GR6B2FY",
+        "blocking_processes": []
       },
       {
         "id": "xmind",
@@ -2155,6 +2402,6 @@
       }
     ]
   },
-  "signature": "8dafdd3bfa55dbb4db68dd881c8afd7bd112c726cbd0a38a57b1f3a50fb1f61b148667a7b8331c35c76cdca95193a15cfc9c3cf3cbdd93247864be83b69cb204",
-  "generated_at": "2026-12-13T17:54:52.689877Z"
+  "signature": "c6e4451463018c43471bcd0c093a53e2123e395dd15baae55c82f4c40ee24c2681efc4e26db7e002ac06f2bf5df008f6816ef1febce0900d3c66fb79bc8e9f00",
+  "generated_at": "2026-12-13T17:54:57.646092Z"
 }

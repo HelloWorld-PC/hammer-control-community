@@ -1,0 +1,16 @@
+# Generated from Installomator label "torbrowser" and Homebrew cask "tor-browser".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "tor-browser"
+name = "Tor Browser"
+bundle_id = "org.torproject.torbrowser"
+install_path = "/Applications/Tor Browser.app"
+installer_type = "dmg"
+expected_team_id = "MADPSAYN6T"
+
+[download_url]
+universal = "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tor-browser.json"
+json_pointer = "/version"

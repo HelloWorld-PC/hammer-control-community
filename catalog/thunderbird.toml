@@ -1,0 +1,16 @@
+# Generated from Installomator label "thunderbird" and Homebrew cask "thunderbird".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "thunderbird"
+name = "Thunderbird"
+bundle_id = "org.mozilla.thunderbird"
+install_path = "/Applications/Thunderbird.app"
+installer_type = "dmg"
+expected_team_id = "43AQ936H96"
+
+[download_url]
+universal = "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/thunderbird.json"
+json_pointer = "/version"

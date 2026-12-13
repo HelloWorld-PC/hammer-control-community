@@ -1,0 +1,17 @@
+# Generated from Installomator label "xcodesapp" and Homebrew cask "xcodes-app".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "xcodes-app"
+name = "Xcodes"
+bundle_id = "com.xcodesorg.xcodesapp"
+install_path = "/Applications/Xcodes.app"
+installer_type = "zip"
+expected_team_id = "ZU6GR6B2FY"
+
+[download_url]
+universal = "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/xcodes-app.json"
+json_pointer = "/version"
+leading_version = true

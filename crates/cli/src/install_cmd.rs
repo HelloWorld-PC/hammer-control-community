@@ -10,7 +10,7 @@ use patch_engine_macos::InstallSpec;
 use patch_engine_protocol::helper::InstallRequest;
 
 #[cfg(target_os = "macos")]
-use crate::catalog_load;
+use crate::catalog_load::{self, LoadedCatalog};
 
 /// Result of one app install, shared by `install`, `run` and `plan`.
 #[cfg(target_os = "macos")]
@@ -72,7 +72,7 @@ async fn run_macos(
         return Ok(());
     }
 
-    let summary = install_app(fetcher, app, user_mode).await?;
+    let summary = install_app(fetcher, app, &catalog, user_mode).await?;
     println!("{}", summary.message);
     Ok(())
 }
@@ -82,6 +82,7 @@ async fn run_macos(
 pub(crate) async fn install_app(
     fetcher: &Fetcher,
     app: &App,
+    catalog: &LoadedCatalog,
     user_mode: bool,
 ) -> Result<InstallSummary> {
     let arch = std::env::consts::ARCH;
@@ -141,6 +142,9 @@ pub(crate) async fn install_app(
         // The engine verifies once; the helper re-verifies in its own
         // root-owned staging path before installing.
         patch_engine_macos::verify_artifact(&spec, &download.path)?;
+        let signature = catalog.signature.as_deref().ok_or(
+            "the root helper only installs from a signed catalog; use a signed manifest",
+        )?;
         let request = InstallRequest {
             request_id: request_id(),
             app_id: app.id.clone(),
@@ -151,6 +155,8 @@ pub(crate) async fn install_app(
             installed_version_key: app.installed_version_key.as_str().into(),
             expected_team_id: app.expected_team_id.clone(),
             artifact_path: download.path.display().to_string(),
+            catalog_manifest_hex: catalog.manifest.to_hex()?,
+            catalog_signature: signature.to_string(),
         };
         let response = patch_engine_macos::install_via_helper(&request)?;
         if !response.ok {

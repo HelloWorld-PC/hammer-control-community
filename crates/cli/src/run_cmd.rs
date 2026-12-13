@@ -129,7 +129,7 @@ async fn run_macos(
     retain_apps(&mut manifest, apps)?;
     let config = profile.policy.with_env_overrides();
     state.catalog = Some(catalog.state(now_secs));
-    let fetcher = catalog.fetcher;
+    let fetcher = &catalog.fetcher;
     let mut rows = check_apps(
         &manifest.apps,
         &fetcher,
@@ -244,7 +244,7 @@ async fn run_macos(
         );
         let apps = apps_for_rows(&manifest.apps, &pending)?;
         let (installed, failed) =
-            install_apps(&mut state, &fetcher, &apps, user_mode, &state_path, None).await?;
+            install_apps(&mut state, fetcher, &catalog, &apps, user_mode, &state_path, None).await?;
         let outcome = if failed > 0 {
             RunOutcome::Failed
         } else {
@@ -299,7 +299,7 @@ async fn run_macos(
     if !running_any {
         println!("no blocking apps are running; installing silently");
         let (installed, failed) =
-            install_apps(&mut state, &fetcher, &apps, user_mode, &state_path, None).await?;
+            install_apps(&mut state, fetcher, &catalog, &apps, user_mode, &state_path, None).await?;
         if installed > 0 {
             let _ = patch_engine_macos::banner(
                 "Updates installed",
@@ -377,6 +377,7 @@ async fn run_macos(
         let (done, errors) = prompt_and_install(
             &mut state,
             &fetcher,
+            &catalog,
             &manifest.apps,
             &rows,
             &countdown_ids,
@@ -395,6 +396,7 @@ async fn run_macos(
         let (done, errors) = prompt_and_install(
             &mut state,
             &fetcher,
+            &catalog,
             &manifest.apps,
             &rows,
             &prompt_ids,
@@ -755,6 +757,7 @@ fn defer_detail(choice: DeferChoice) -> &'static str {
 async fn prompt_and_install(
     state: &mut State,
     fetcher: &patch_engine_core::Fetcher,
+    catalog: &crate::catalog_load::LoadedCatalog,
     apps: &[App],
     rows: &[CheckRow],
     ids: &[String],
@@ -852,7 +855,7 @@ async fn prompt_and_install(
     })
     .ok();
     let (installed, failed) =
-        install_apps(state, fetcher, &selected, user_mode, state_path, progress).await?;
+        install_apps(state, fetcher, catalog, &selected, user_mode, state_path, progress).await?;
     println!("{installed} installed, {failed} failed");
     state.save(state_path)?;
     Ok((installed, failed))
@@ -862,6 +865,7 @@ async fn prompt_and_install(
 async fn install_apps(
     state: &mut State,
     fetcher: &patch_engine_core::Fetcher,
+    catalog: &crate::catalog_load::LoadedCatalog,
     apps: &[&App],
     user_mode: bool,
     state_path: &Path,
@@ -916,7 +920,7 @@ async fn install_apps(
             }
         }
 
-        match install_cmd::install_app(fetcher, app, user_mode).await {
+        match install_cmd::install_app(fetcher, app, catalog, user_mode).await {
             Ok(summary) if summary.installed => {
                 let latest = state
                     .apps

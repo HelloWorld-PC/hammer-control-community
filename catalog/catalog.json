@@ -532,6 +532,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "bbedit",
+        "name": "BBEdit",
+        "bundle_id": "com.barebones.bbedit",
+        "install_path": "/Applications/BBEdit.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bbedit.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://s3.amazonaws.com/BBSW-download/BBEdit_16.1.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "W52GZAXT98",
+        "sha256_universal": "add892d8191da3ab134512a3e199c90d82f07f465ec9e982cd2f51f225a2a8a8",
+        "blocking_processes": [],
+        "vendor": "Bare Bones Software",
+        "homepage_url": "https://www.barebones.com/products/bbedit/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bbedit.png",
+        "logo_sha256": "ff9718a639bbadfe724381da7ac75960d86a41044e2e97d877fb31912bfcd16c",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "editor"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "beekeeper-studio",
         "name": "Beekeeper Studio",
         "bundle_id": "io.beekeeperstudio.desktop",
@@ -1318,6 +1348,66 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "daisydisk",
+        "name": "DaisyDisk",
+        "bundle_id": "com.daisydiskapp.DaisyDiskStandAlone",
+        "install_path": "/Applications/DaisyDisk.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/daisydisk.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://daisydiskapp.com/download/DaisyDisk.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "4CBU3JHV97",
+        "blocking_processes": [],
+        "vendor": "Software Ambience",
+        "homepage_url": "https://daisydiskapp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/daisydisk.png",
+        "logo_sha256": "38d2db66678991e828ca46c3d510d333dfb004a2ab8b49f099d0024ca2f2f5d7",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "disk-usage"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "darktable",
+        "name": "darktable",
+        "bundle_id": "org.darktable",
+        "install_path": "/Applications/darktable.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/darktable.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg",
+          "x86_64": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "85Q3K4KQRY",
+        "sha256_arm64": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
+        "blocking_processes": [],
+        "vendor": "darktable",
+        "homepage_url": "https://www.darktable.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/darktable.png",
+        "logo_sha256": "1a61acaf1679cb75708be0ceb549142d4b3bbf6055aae32045cb9a475ee96956",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "photo",
+          "raw"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -2156,6 +2246,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "granola",
+        "name": "Granola",
+        "bundle_id": "com.granola.app",
+        "install_path": "/Applications/Granola.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/granola.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dr2v7l5emb758.cloudfront.net/7.934.1/Granola-7.934.1-mac-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "QZ7DHHLN25",
+        "sha256_universal": "42cef608587cf0040e8f2a7ae76e6af63f502dc69361c05ba8c84649c9585c98",
+        "blocking_processes": [],
+        "vendor": "Granola",
+        "homepage_url": "https://www.granola.ai/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/granola.png",
+        "logo_sha256": "14b7bafb05b9e23a1c7f26e3354276ce6e185cd95405fad4335e07da7498abe3",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "meetings",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "grok-bot",
         "name": "Grok Bot",
         "bundle_id": "com.anysphere.sand",
@@ -2739,6 +2860,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "joplin",
+        "name": "Joplin",
+        "bundle_id": "net.cozic.joplin-desktop",
+        "install_path": "/Applications/Joplin.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/joplin.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
+          "x86_64": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.DMG"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "A9BXAFS6CT",
+        "sha256_arm64": "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e",
+        "sha256_x86_64": "62a567c1101d0dc9db64625987265026f36217ae163e851bfe7b687dca314d02",
+        "blocking_processes": [],
+        "vendor": "Joplin",
+        "homepage_url": "https://joplinapp.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/joplin.png",
+        "logo_sha256": "bba97e8e6e67f972bf9a7d229d4a25e6e6769a1dd2fb0760e1782abf19b26d4b",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "notes",
+          "markdown"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "keepassxc",
         "name": "KeePassXC",
         "bundle_id": "org.keepassxc.keepassxc",
@@ -3224,6 +3377,35 @@
         "relaunch_apps": [
           "Microsoft Teams"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "mole-app",
+        "name": "Mole",
+        "bundle_id": "com.tw93.MoleApp",
+        "install_path": "/Applications/Mole.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mole-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://mole.fit/Mole.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5EH69Y5X38",
+        "blocking_processes": [],
+        "vendor": "Mole",
+        "homepage_url": "https://mole.fit/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mole-app.png",
+        "logo_sha256": "76eaf579c3100ab4ede08be3d75cf2f2e1a849c193ca21e8b7935a169d0844d4",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "cleanup"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -4365,6 +4547,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "secretive",
+        "name": "Secretive",
+        "bundle_id": "com.maxgoedjen.Secretive.Host",
+        "install_path": "/Applications/Secretive.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/secretive.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/maxgoedjen/secretive/releases/download/v4.1.0/Secretive.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "Z72PRUAWF6",
+        "sha256_universal": "7e96bcb63eb9ecf5edb395e650604f007266d2ddb4bb5f05650cc3590c4c9952",
+        "blocking_processes": [],
+        "vendor": "Max Goedjen",
+        "homepage_url": "https://github.com/maxgoedjen/secretive",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/secretive.png",
+        "logo_sha256": "5d5115369a7a564586177421913a2c8b2d9a7c91edca17caffc93fe80c5d6346",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "ssh",
+          "keys"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "sequel-ace",
         "name": "Sequel Ace",
         "bundle_id": "com.sequel-ace.sequel-ace",
@@ -5171,6 +5383,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "unnaturalscrollwheels",
+        "name": "UnnaturalScrollWheels",
+        "bundle_id": "com.theron.UnnaturalScrollWheels",
+        "install_path": "/Applications/UnnaturalScrollWheels.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/unnaturalscrollwheels.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/ther0n/UnnaturalScrollWheels/releases/download/1.4.2/UnnaturalScrollWheels-1.4.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "VH8UL6UKQL",
+        "sha256_universal": "b75c3e5ebb13f94053e593d33f4e1019327d7cb60342214beae65aab7843eb88",
+        "blocking_processes": [],
+        "vendor": "Theron",
+        "homepage_url": "https://github.com/ther0n/UnnaturalScrollWheels",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/unnaturalscrollwheels.png",
+        "logo_sha256": "4c7e19cb4275a04bb09194f498d857cf6d93ff19c4b7fc94509e2331ae48fdd9",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mouse",
+          "scrolling"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "upscayl",
         "name": "Upscayl",
         "bundle_id": "org.upscayl.app",
@@ -5752,6 +5994,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "yubico-authenticator",
+        "name": "Yubico Authenticator",
+        "bundle_id": "com.yubico.yubioath",
+        "install_path": "/Applications/Yubico Authenticator.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/yubico-authenticator.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.0-macos.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "LQA3CS5MM7",
+        "sha256_universal": "551fdf19e17a7848ad45837b90896327c7fd0449d569e781db8627fc06a1540b",
+        "blocking_processes": [],
+        "vendor": "Yubico",
+        "homepage_url": "https://developers.yubico.com/yubioath-flutter/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubico-authenticator.png",
+        "logo_sha256": "e8f04e44b52bd246033c649fca965ebc921e4feb70b18181470837883e16f1bc",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "mfa",
+          "otp"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "zed",
         "name": "Zed",
         "bundle_id": "dev.zed.Zed",
@@ -5787,6 +6059,38 @@
         "relaunch_apps": [
           "Zed"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "zettlr",
+        "name": "Zettlr",
+        "bundle_id": "com.zettlr.app",
+        "install_path": "/Applications/Zettlr.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/zettlr.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.1/Zettlr-4.11.1-arm64.dmg",
+          "x86_64": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.1/Zettlr-4.11.1-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "QS52BN8W68",
+        "sha256_arm64": "279f9f690f676e95a655078f549af779a6e1cf26a5deac0dbd944b9886990b48",
+        "sha256_x86_64": "473de38b4ad90027a9c8b2f69e30cd8d6df3a1428e24d7a451e6e9ffab5f9fc9",
+        "blocking_processes": [],
+        "vendor": "Zettlr",
+        "homepage_url": "https://www.zettlr.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zettlr.png",
+        "logo_sha256": "bac2bc87b0cb47dea0502c3a8191aa99579e322869c7908ef572e3c4a0544e65",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "markdown",
+          "notes"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -5859,6 +6163,6 @@
       }
     ]
   },
-  "signature": "df8e61568b885065e321ccce9f75e3bca270cd02eca668930cb79e1187466a1d4ae8f45ed57d16780714a60b704d3d837088a580be6435ab8b72f05e4e1bdc06",
-  "generated_at": "2026-12-13T23:15:54.590186Z"
+  "signature": "17f18dcf3430f78ba198b04b14e2d64168dc5bf5ee788a825140028e849f2db1a9dee1e84cc74b8b4923c6b41fc729a08564b63626de94519ae3209878807e00",
+  "generated_at": "2026-12-13T23:18:44.493619Z"
 }

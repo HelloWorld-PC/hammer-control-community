@@ -31,6 +31,16 @@ BASE_TAG = {
 }
 
 CURATED = {
+    "daisydisk": {"vendor": "Software Ambience", "category": "utility", "tags": ["utility", "disk-usage"]},
+    "secretive": {"vendor": "Max Goedjen", "category": "security_agent", "tags": ["security", "ssh", "keys"]},
+    "yubico-authenticator": {"vendor": "Yubico", "category": "security_agent", "tags": ["security", "mfa", "otp"]},
+    "zettlr": {"vendor": "Zettlr", "category": "productivity", "tags": ["productivity", "markdown", "notes"]},
+    "bbedit": {"vendor": "Bare Bones Software", "category": "developer_tool", "tags": ["developer-tools", "editor"]},
+    "unnaturalscrollwheels": {"vendor": "Theron", "category": "utility", "tags": ["utility", "mouse", "scrolling"]},
+    "darktable": {"vendor": "darktable", "category": "productivity", "tags": ["productivity", "photo", "raw"]},
+    "granola": {"vendor": "Granola", "category": "productivity", "tags": ["productivity", "meetings", "ai"]},
+    "mole-app": {"vendor": "Mole", "category": "utility", "tags": ["utility", "cleanup"]},
+    "joplin": {"vendor": "Joplin", "category": "productivity", "tags": ["productivity", "notes", "markdown"]},
     "nextcloud": {"vendor": "Nextcloud", "category": "productivity", "tags": ["productivity", "storage", "sync"]},
     "devin-desktop": {"vendor": "Cognition", "category": "developer_tool", "tags": ["developer-tools", "ai"]},
     "onlyoffice": {"vendor": "ONLYOFFICE", "category": "productivity", "tags": ["productivity", "office", "documents"]},

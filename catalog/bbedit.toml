@@ -1,0 +1,26 @@
+# Generated from Installomator label "bbedit" and Homebrew cask "bbedit".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "bbedit"
+name = "BBEdit"
+bundle_id = "com.barebones.bbedit"
+install_path = "/Applications/BBEdit.app"
+installer_type = "dmg"
+expected_team_id = "W52GZAXT98"
+
+vendor = "Bare Bones Software"
+homepage_url = "https://www.barebones.com/products/bbedit/"
+category = "developer_tool"
+tags = ["developer-tools", "editor"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bbedit.png"
+logo_sha256 = "ff9718a639bbadfe724381da7ac75960d86a41044e2e97d877fb31912bfcd16c"
+sha256_universal = "add892d8191da3ab134512a3e199c90d82f07f465ec9e982cd2f51f225a2a8a8"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://s3.amazonaws.com/BBSW-download/BBEdit_16.1.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bbedit.json"
+json_pointer = "/version"

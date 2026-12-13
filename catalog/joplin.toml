@@ -1,0 +1,27 @@
+# Generated from Installomator label "joplin" and Homebrew cask "joplin".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "joplin"
+name = "Joplin"
+bundle_id = "net.cozic.joplin-desktop"
+install_path = "/Applications/Joplin.app"
+installer_type = "dmg"
+expected_team_id = "A9BXAFS6CT"
+
+vendor = "Joplin"
+homepage_url = "https://joplinapp.org/"
+category = "productivity"
+tags = ["productivity", "notes", "markdown"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/joplin.png"
+logo_sha256 = "bba97e8e6e67f972bf9a7d229d4a25e6e6769a1dd2fb0760e1782abf19b26d4b"
+sha256_arm64 = "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e"
+sha256_x86_64 = "62a567c1101d0dc9db64625987265026f36217ae163e851bfe7b687dca314d02"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG"
+x86_64 = "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.DMG"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/joplin.json"
+json_pointer = "/version"

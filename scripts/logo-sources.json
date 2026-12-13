@@ -79,6 +79,11 @@
     "source": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg",
     "sha256": "b15944ee496cfdea9627065c3c8c89a884b4b1e0216bf941bcc6be45cc7fe400"
   },
+  "bbedit": {
+    "kind": "installer",
+    "source": "https://s3.amazonaws.com/BBSW-download/BBEdit_16.1.1.dmg",
+    "sha256": "ff9718a639bbadfe724381da7ac75960d86a41044e2e97d877fb31912bfcd16c"
+  },
   "beekeeper-studio": {
     "kind": "installer",
     "source": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64.dmg",
@@ -198,6 +203,16 @@
     "kind": "installer",
     "source": "https://update.cyberduck.io/Cyberduck-9.6.0.46406.zip",
     "sha256": "37cd14d658490ae9c5094387669e8eaaa67b7715a63d13904cc3c94c8fb35415"
+  },
+  "daisydisk": {
+    "kind": "installer",
+    "source": "https://daisydiskapp.com/download/DaisyDisk.zip",
+    "sha256": "38d2db66678991e828ca46c3d510d333dfb004a2ab8b49f099d0024ca2f2f5d7"
+  },
+  "darktable": {
+    "kind": "installer",
+    "source": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg",
+    "sha256": "1a61acaf1679cb75708be0ceb549142d4b3bbf6055aae32045cb9a475ee96956"
   },
   "datagrip": {
     "kind": "installer",
@@ -324,6 +339,11 @@
     "source": "https://downloads.sourceforge.net/grandperspectiv/grandperspective/3.8.2/GrandPerspective-3_8_2.dmg",
     "sha256": "351e5ea144d98cd40daef8b6cb25d7502cbd7adbbdbcc4abc0e8b8a4e872ce32"
   },
+  "granola": {
+    "kind": "installer",
+    "source": "https://dr2v7l5emb758.cloudfront.net/7.934.1/Granola-7.934.1-mac-universal.dmg",
+    "sha256": "14b7bafb05b9e23a1c7f26e3354276ce6e185cd95405fad4335e07da7498abe3"
+  },
   "grok-bot": {
     "kind": "installer",
     "source": "https://downloads.cursor.com/sand/stable/darwin-arm64/1.11.2/Grok_Bot_1.11.2.dmg",
@@ -414,6 +434,11 @@
     "source": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg",
     "sha256": "f219b6785515a399e52a7c385d47c5dc8a0feac8d2800801bf47aef7711d3e29"
   },
+  "joplin": {
+    "kind": "installer",
+    "source": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
+    "sha256": "bba97e8e6e67f972bf9a7d229d4a25e6e6769a1dd2fb0760e1782abf19b26d4b"
+  },
   "keepassxc": {
     "kind": "installer",
     "source": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
@@ -488,6 +513,11 @@
     "kind": "installer",
     "source": "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg",
     "sha256": "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
+  },
+  "mole-app": {
+    "kind": "installer",
+    "source": "https://mole.fit/Mole.dmg",
+    "sha256": "76eaf579c3100ab4ede08be3d75cf2f2e1a849c193ca21e8b7935a169d0844d4"
   },
   "mongodb-compass": {
     "kind": "installer",
@@ -664,6 +694,11 @@
     "source": "https://pilotmoon.com/downloads/ScrollReverser-2.1.1.zip",
     "sha256": "c3a482b1f9a14c6d88dc60bf6346d11be3d989ec1769f2199dc4cff826516887"
   },
+  "secretive": {
+    "kind": "installer",
+    "source": "https://github.com/maxgoedjen/secretive/releases/download/v4.1.0/Secretive.zip",
+    "sha256": "5d5115369a7a564586177421913a2c8b2d9a7c91edca17caffc93fe80c5d6346"
+  },
   "sequel-ace": {
     "kind": "installer",
     "source": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip",
@@ -789,6 +824,11 @@
     "source": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg",
     "sha256": "2997ff49367ca0a20fc0aae27e2797ca43d778e3ae2ed98f6cb6b7f67db9a5be"
   },
+  "unnaturalscrollwheels": {
+    "kind": "installer",
+    "source": "https://github.com/ther0n/UnnaturalScrollWheels/releases/download/1.4.2/UnnaturalScrollWheels-1.4.2.dmg",
+    "sha256": "4c7e19cb4275a04bb09194f498d857cf6d93ff19c4b7fc94509e2331ae48fdd9"
+  },
   "upscayl": {
     "kind": "installer",
     "source": "https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-mac.dmg",
@@ -874,10 +914,20 @@
     "source": "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg",
     "sha256": "7ec6933b009647e741b8627862759c5c1f0fc960985ca1c6a8f320cce8eb64ea"
   },
+  "yubico-authenticator": {
+    "kind": "installer",
+    "source": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.0-macos.dmg",
+    "sha256": "e8f04e44b52bd246033c649fca965ebc921e4feb70b18181470837883e16f1bc"
+  },
   "zed": {
     "kind": "installer",
     "source": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
     "sha256": "e5cb34341a7d7a7ecacc434e66afaf3f8c43bbedd1bab168bacc2c418a40e15d"
+  },
+  "zettlr": {
+    "kind": "installer",
+    "source": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.1/Zettlr-4.11.1-arm64.dmg",
+    "sha256": "bac2bc87b0cb47dea0502c3a8191aa99579e322869c7908ef572e3c4a0544e65"
   },
   "zoom": {
     "kind": "installer",

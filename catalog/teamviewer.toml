@@ -1,0 +1,26 @@
+# Generated from Installomator label "teamviewer" and Homebrew cask "teamviewer".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "teamviewer"
+name = "TeamViewer"
+bundle_id = "com.teamviewer.TeamViewer"
+install_path = "/Applications/TeamViewer.app"
+installer_type = "pkg"
+expected_team_id = "H7UGFBUGV6"
+
+vendor = "TeamViewer"
+homepage_url = "https://www.teamviewer.com/"
+category = "remote_access"
+tags = ["remote-access", "remote-desktop"]
+channel = "stable"
+self_updating = true
+sha256_universal = "9b1bc036afa8519b23d3446f03ec8f0103c3a045a02051e749d6dbb7e6537fab"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewer.png"
+logo_sha256 = "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
+[download_url]
+universal = "https://dl.teamviewer.com/download/version_15x/update/15.84.8/TeamViewer.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/teamviewer.json"
+json_pointer = "/version"

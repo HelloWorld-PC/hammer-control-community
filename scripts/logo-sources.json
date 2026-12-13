@@ -69,6 +69,11 @@
     "source": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg",
     "sha256": "abe9dfbd4c847a1b6ff9166da1c54cf1bad1666ce84eb317ab4382ba9e77a55f"
   },
+  "bettertouchtool": {
+    "kind": "installer",
+    "source": "https://folivora.ai/releases/btt6.1232-2026121002.zip",
+    "sha256": "2a1a06a3e4af07870022adf21fd609f3c66781f97e56cf050e099538c7c22d77"
+  },
   "bitwarden": {
     "kind": "installer",
     "source": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg",
@@ -244,6 +249,11 @@
     "source": "https://download-mac.grammarly.com/Grammarly.dmg",
     "sha256": "8fa5c91249317fb4d1f20708343b4f029004a1205b71c30334ad7b235d714816"
   },
+  "grandperspective": {
+    "kind": "installer",
+    "source": "https://downloads.sourceforge.net/grandperspectiv/grandperspective/3.8.2/GrandPerspective-3_8_2.dmg",
+    "sha256": "351e5ea144d98cd40daef8b6cb25d7502cbd7adbbdbcc4abc0e8b8a4e872ce32"
+  },
   "grok-bot": {
     "kind": "installer",
     "source": "https://downloads.cursor.com/sand/stable/darwin-arm64/1.11.2/Grok_Bot_1.11.2.dmg",
@@ -329,10 +339,20 @@
     "source": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
     "sha256": "49cdd040d9e05e65726bb601d98729eb4374c4e685b11291b10c574777ff89ea"
   },
+  "keepingyouawake": {
+    "kind": "installer",
+    "source": "https://github.com/newmarcel/KeepingYouAwake/releases/download/1.6.8/KeepingYouAwake-1.6.8.zip",
+    "sha256": "58bcc2230418121eac36ec775e2b81dd7666d31234c07243d4e3c6ecf3ecd585"
+  },
   "keka": {
     "kind": "installer",
     "source": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg",
     "sha256": "681633200dbb2403d1c39716d4b22b2a2d3e43c86c4d45352c730cc0f5683bc1"
+  },
+  "kiro": {
+    "kind": "installer",
+    "source": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.25/kiro-ide-1.7.25-stable-darwin-arm64.dmg",
+    "sha256": "df24f219314c594dcae8b0412b77b3a6e0b07cecf45f1f3b9360bc1cca558529"
   },
   "libreoffice": {
     "kind": "installer",
@@ -389,6 +409,11 @@
     "source": "https://cdn.simpleicons.org/nodedotjs/5FA04E",
     "sha256": "e5e61b6558b68c92add2a233591e250cce21e9387877b1c74347b51def936e96"
   },
+  "nordvpn": {
+    "kind": "installer",
+    "source": "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg",
+    "sha256": "b8447f1dd6b822dcacfb3bb4620c0b84048f3b9af21b79b601a790762341c5c8"
+  },
   "notion": {
     "kind": "installer",
     "source": "https://desktop-release.notion-static.com/Notion-7.46.1-arm64.dmg",
@@ -424,6 +449,11 @@
     "source": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg",
     "sha256": "c123d8c44fe7753283d80ba134cf4802b040194431e0d4a4ad57b2be8a11924f"
   },
+  "opera": {
+    "kind": "installer",
+    "source": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg",
+    "sha256": "25848d8ab7edc929c1c8977bb603616d91cec46859d185210111970399d3c269"
+  },
   "orbstack": {
     "kind": "installer",
     "source": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg",
@@ -454,6 +484,11 @@
     "source": "https://vpn.protondownload.com/download/macos/6.5.2/ProtonVPN_mac_v6.5.2.dmg",
     "sha256": "33c4541ca322c73878162ae6de2cfba5d8a96a7fa22529d8fe3775cccf484572"
   },
+  "proxyman": {
+    "kind": "installer",
+    "source": "https://download.proxyman.com/260700/Proxyman_26.7.0.dmg",
+    "sha256": "95111931fa133bb7776d30a6e3cadb08dc2cf6caa7c8ee648236ec6a0f9efb51"
+  },
   "pycharm": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/python/pycharm-professional-2026.3.1-aarch64.dmg",
@@ -483,6 +518,11 @@
     "kind": "installer",
     "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.dmg",
     "sha256": "a899a27159482cd97f1f8f89a21c3d4367405ff638c1f6e02166d891f6f42900"
+  },
+  "rstudio": {
+    "kind": "installer",
+    "source": "https://download1.rstudio.org/electron/macos/RStudio-2026.11.0-203.dmg",
+    "sha256": "6e327e6b6ce2f8e020241cfdd2ac167bacfcca48ff2eb7aea33cf4c25e35400a"
   },
   "rustdesk": {
     "kind": "installer",
@@ -554,6 +594,11 @@
     "source": "https://files.tableplus.com/macos/862/TablePlus.dmg",
     "sha256": "13b518bffa6442e7e75a5b8629d77748bca5cea77158ac70791c61d9f02583e6"
   },
+  "teamviewer": {
+    "kind": "installer",
+    "source": "https://dl.teamviewer.com/download/version_15x/update/15.84.8/TeamViewer.pkg",
+    "sha256": "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
+  },
   "telegram": {
     "kind": "installer",
     "source": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip",
@@ -583,6 +628,11 @@
     "kind": "installer",
     "source": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg",
     "sha256": "ffa42a76990dc7529dce759b533ab6b4d18e972e260ba4deabdb35119c953e94"
+  },
+  "tunnelblick": {
+    "kind": "installer",
+    "source": "https://tunnelblick.net/iprelease/Tunnelblick_10.0.3_build_6610.dmg",
+    "sha256": "b6c95e354d87b3418f28bc1e23d3f7b7485e917ddb3316508a9c49a3b32fa678"
   },
   "typora": {
     "kind": "installer",

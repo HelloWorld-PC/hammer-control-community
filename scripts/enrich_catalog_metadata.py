@@ -31,6 +31,16 @@ BASE_TAG = {
 }
 
 CURATED = {
+    "bettertouchtool": {"vendor": "Folivora", "category": "utility", "tags": ["utility", "automation", "input"]},
+    "proxyman": {"vendor": "Proxyman", "category": "developer_tool", "tags": ["developer-tools", "http", "debugging"]},
+    "grandperspective": {"vendor": "GrandPerspective", "category": "utility", "tags": ["utility", "disk-usage"]},
+    "tunnelblick": {"vendor": "Tunnelblick", "category": "security_agent", "tags": ["security", "vpn", "openvpn"]},
+    "kiro": {"vendor": "Amazon Web Services", "category": "developer_tool", "tags": ["developer-tools", "ai", "ide"]},
+    "keepingyouawake": {"vendor": "KeepingYouAwake", "category": "utility", "tags": ["utility", "power-management"]},
+    "rstudio": {"vendor": "Posit", "category": "developer_tool", "tags": ["developer-tools", "r", "statistics"]},
+    "nordvpn": {"vendor": "Nord Security", "category": "security_agent", "tags": ["security", "vpn"]},
+    "teamviewer": {"vendor": "TeamViewer", "category": "remote_access", "tags": ["remote-access", "remote-desktop"]},
+    "opera": {"vendor": "Opera", "category": "browser", "tags": ["browser", "chromium"]},
     "handbrake-app": {"vendor": "HandBrake", "category": "utility", "tags": ["utility", "video", "transcoding"]},
     "coteditor": {"vendor": "CotEditor", "category": "developer_tool", "tags": ["developer-tools", "editor"]},
     "zotero": {"vendor": "Zotero", "category": "productivity", "tags": ["productivity", "reference", "research"]},
@@ -224,6 +234,8 @@ def correct_installer_type(text: str, data: dict) -> str:
     path = urllib.parse.urlsplit(str(url)).path.lower()
     current = str(data.get("installer_type") or "pkg")
     if current == "pkg_in_dmg":
+        if path.endswith(".pkg"):
+            return set_top_level(text, "installer_type", "pkg")
         return text
     if path.endswith(".zip") and current != "zip":
         return set_top_level(text, "installer_type", "zip")

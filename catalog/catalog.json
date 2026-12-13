@@ -470,6 +470,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "bettertouchtool",
+        "name": "BetterTouchTool",
+        "bundle_id": "com.hegenberg.BetterTouchTool",
+        "install_path": "/Applications/BetterTouchTool.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bettertouchtool.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://folivora.ai/releases/btt6.1232-2026121002.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "DAFVSXZ82P",
+        "sha256_universal": "7ed6776db4207bc8d31a13b7a019b41fdf1170b66a5d22c7bc6d8120a43d0c94",
+        "blocking_processes": [],
+        "vendor": "Folivora",
+        "homepage_url": "https://folivora.ai/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bettertouchtool.png",
+        "logo_sha256": "2a1a06a3e4af07870022adf21fd609f3c66781f97e56cf050e099538c7c22d77",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "automation",
+          "input"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "bitwarden",
         "name": "Bitwarden",
         "bundle_id": "com.bitwarden.desktop",
@@ -1660,6 +1692,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "grandperspective",
+        "name": "GrandPerspective",
+        "bundle_id": "net.sourceforge.grandperspectiv",
+        "install_path": "/Applications/GrandPerspective.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/grandperspective.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.sourceforge.net/grandperspectiv/grandperspective/3.8.2/GrandPerspective-3_8_2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3Z75QZGN66",
+        "sha256_universal": "e941bb109266cd91864259cdd0d746bb3a68c713160040b960e6e66f3ea71585",
+        "blocking_processes": [],
+        "vendor": "GrandPerspective",
+        "homepage_url": "https://grandperspectiv.sourceforge.net/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/grandperspective.png",
+        "logo_sha256": "351e5ea144d98cd40daef8b6cb25d7502cbd7adbbdbcc4abc0e8b8a4e872ce32",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "disk-usage"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "grok-bot",
         "name": "Grok Bot",
         "bundle_id": "com.anysphere.sand",
@@ -2219,6 +2280,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "keepingyouawake",
+        "name": "KeepingYouAwake",
+        "bundle_id": "info.marcel-dierkes.KeepingYouAwake",
+        "install_path": "/Applications/KeepingYouAwake.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/keepingyouawake.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/newmarcel/KeepingYouAwake/releases/download/1.6.8/KeepingYouAwake-1.6.8.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "5KESHV9W85",
+        "sha256_universal": "8001a149b4490c008fdac19898bce9902d516c4aa6412a7eb0f9a37443b15c6b",
+        "blocking_processes": [],
+        "vendor": "KeepingYouAwake",
+        "homepage_url": "https://keepingyouawake.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keepingyouawake.png",
+        "logo_sha256": "58bcc2230418121eac36ec775e2b81dd7666d31234c07243d4e3c6ecf3ecd585",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "power-management"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "keka",
         "name": "Keka",
         "bundle_id": "com.aone.keka",
@@ -2245,6 +2336,39 @@
         "tags": [
           "utility",
           "archive"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "kiro",
+        "name": "Kiro",
+        "bundle_id": "dev.kiro.desktop",
+        "install_path": "/Applications/Kiro.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/kiro.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.25/kiro-ide-1.7.25-stable-darwin-arm64.dmg",
+          "x86_64": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/1.7.25/kiro-ide-1.7.25-stable-darwin-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "94KV3E626L",
+        "sha256_arm64": "a52a4edd9fe75b08503577994b9577d7c6ecb67dcba38740bcd23ebe75f48336",
+        "sha256_x86_64": "949e3ca57339af47caa5a74da063cffb63f9cbf17a668bf45461c0e2c8b95c4e",
+        "blocking_processes": [],
+        "vendor": "Amazon Web Services",
+        "homepage_url": "https://kiro.dev/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kiro.png",
+        "logo_sha256": "df24f219314c594dcae8b0412b77b3a6e0b07cecf45f1f3b9360bc1cca558529",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "ide"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -2605,6 +2729,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "nordvpn",
+        "name": "NordVPN",
+        "bundle_id": "com.nordvpn.macos",
+        "install_path": "/Applications/NordVPN.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/nordvpn.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "W5W395V82Y",
+        "sha256_universal": "7d865d64ba1dea8e78f1f4eb385447fde178d2ccdf83c6be03f6e455df7afe27",
+        "blocking_processes": [],
+        "vendor": "Nord Security",
+        "homepage_url": "https://nordvpn.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nordvpn.png",
+        "logo_sha256": "b8447f1dd6b822dcacfb3bb4620c0b84048f3b9af21b79b601a790762341c5c8",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "pkg_receipt_id": "com.nordvpn.macos",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "notion",
         "name": "Notion",
         "bundle_id": "notion.id",
@@ -2846,6 +3001,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "opera",
+        "name": "Opera",
+        "bundle_id": "com.operasoftware.Opera",
+        "install_path": "/Applications/Opera.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/opera.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "A2P9LX4JPN",
+        "sha256_universal": "8ccba3b1cf16e0068272d06e2cba449d06685e92d6431b722618571b7ab2faa3",
+        "blocking_processes": [],
+        "vendor": "Opera",
+        "homepage_url": "https://www.opera.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/opera.png",
+        "logo_sha256": "25848d8ab7edc929c1c8977bb603616d91cec46859d185210111970399d3c269",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "chromium"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "orbstack",
         "name": "OrbStack",
         "bundle_id": "dev.kdrag0n.MacVirt",
@@ -3039,6 +3224,38 @@
         "tags": [
           "security",
           "vpn"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "proxyman",
+        "name": "Proxyman",
+        "bundle_id": "com.proxyman.NSProxy",
+        "install_path": "/Applications/Proxyman.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/proxyman.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://download.proxyman.com/260700/Proxyman_26.7.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3X57WP8E8V",
+        "sha256_universal": "d1b2aa2813db5f204787c37cf563b08ad86bfe670f6993f6659edf341a21154d",
+        "blocking_processes": [],
+        "vendor": "Proxyman",
+        "homepage_url": "https://proxyman.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proxyman.png",
+        "logo_sha256": "95111931fa133bb7776d30a6e3cadb08dc2cf6caa7c8ee648236ec6a0f9efb51",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "http",
+          "debugging"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -3241,6 +3458,37 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "rstudio",
+        "name": "RStudio",
+        "bundle_id": "com.rstudio.desktop",
+        "install_path": "/Applications/RStudio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rstudio.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://download1.rstudio.org/electron/macos/RStudio-2026.11.0-203.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "FYF2F5GFX4",
+        "sha256_universal": "8af768450f9f38586bf48958d348b41ffc4f3d42c9d225cb6d4f2b8e8b986135",
+        "blocking_processes": [],
+        "vendor": "Posit",
+        "homepage_url": "https://posit.co/products/open-source/rstudio/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rstudio.png",
+        "logo_sha256": "6e327e6b6ce2f8e020241cfdd2ac167bacfcca48ff2eb7aea33cf4c25e35400a",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "r",
+          "statistics"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -3701,6 +3949,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "teamviewer",
+        "name": "TeamViewer",
+        "bundle_id": "com.teamviewer.TeamViewer",
+        "install_path": "/Applications/TeamViewer.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/teamviewer.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.teamviewer.com/download/version_15x/update/15.84.8/TeamViewer.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "H7UGFBUGV6",
+        "sha256_universal": "9b1bc036afa8519b23d3446f03ec8f0103c3a045a02051e749d6dbb7e6537fab",
+        "blocking_processes": [],
+        "vendor": "TeamViewer",
+        "homepage_url": "https://www.teamviewer.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewer.png",
+        "logo_sha256": "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "telegram",
         "name": "Telegram",
         "bundle_id": "ru.keepcoder.Telegram",
@@ -3883,6 +4161,38 @@
         "tags": [
           "browser",
           "privacy"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tunnelblick",
+        "name": "Tunnelblick",
+        "bundle_id": "net.tunnelblick.tunnelblick",
+        "install_path": "/Applications/Tunnelblick.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tunnelblick.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://tunnelblick.net/iprelease/Tunnelblick_10.0.3_build_6610.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Z2SG5H3HC8",
+        "sha256_universal": "8bb0f38b44c69a6c0ab4a3959d6091e5d3682af4019e99c4b79233fdc4ea7cdc",
+        "blocking_processes": [],
+        "vendor": "Tunnelblick",
+        "homepage_url": "https://www.tunnelblick.net/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tunnelblick.png",
+        "logo_sha256": "b6c95e354d87b3418f28bc1e23d3f7b7485e917ddb3316508a9c49a3b32fa678",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn",
+          "openvpn"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -4612,6 +4922,6 @@
       }
     ]
   },
-  "signature": "fc8325b6fd834e15e0e9809eb6f163da9da00d2ad74862764075d267386add95055e738d9b3298b273e18539f84217ff2c37bf06d88510df39c2cda617a00a01",
-  "generated_at": "2026-12-13T20:59:20.661531Z"
+  "signature": "3f22caeabce19de9d16d5f7b99d49f48e29cddbc4f1ae44cef9521567d2eeb78ed279df66f5c1ac29ef8c2374618e13d778ae298af3d42629b79827f3d719007",
+  "generated_at": "2026-12-13T21:06:07.707631Z"
 }

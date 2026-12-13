@@ -79,6 +79,19 @@ Do not ship `catalog/catalog.pub` as the release trust root. Use a separate rele
 
 `PATCH_ENGINE_CATALOG_PUBKEY` accepts one or more hex public keys separated by commas or newlines. A manifest is accepted if any trusted key verifies it.
 
+## Sign the update manifest
+
+The app checks `HammerControl-latest.json` before an update. Sign the exact bytes with a dedicated key, not the catalog key:
+
+```sh
+patch-engine catalog sign-manifest \
+  --key release/update.key \
+  --file HammerControl-latest.json \
+  --out HammerControl-latest.json.sig
+```
+
+The release publishes both files. The app embeds the public key and refuses a manifest without a valid signature.
+
 The overlap sequence:
 
 1. Generate key B and store it.

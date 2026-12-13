@@ -60,6 +60,10 @@ The script builds `dist/catalog.json`, verifies it against the release public ke
 
 Publish `dist/catalog.json` at the `catalog_url` your managed profile uses. The daily refresh keeps producing the development catalog; release clients use the release-signed URL.
 
+The helper also embeds this key. It verifies the signed catalog attached to each install request, so the helper does not trust a Team ID or path from the engine request.
+
+The update manifest uses a separate key. See [Sign the update manifest](/patch-engine/guides/signing/#sign-the-update-manifest).
+
 ### Protected CI option
 
 If you can accept the release private key in an audited CI environment, use the `sign release catalog` workflow instead of the offline command:
@@ -73,7 +77,7 @@ The workflow:
 
 - only runs from `workflow_dispatch`; it cannot run from a pull request,
 - requires the protected environment approval,
-- fails if the key or public key is missing — it never falls back to the development key,
+- fails if the key or public key is missing, and never falls back to the development key,
 - verifies the signed manifest against the release public key,
 - uploads `catalog.json` and `catalog.pub` to the release with `--clobber`,
 - writes the SHA-256 to the step summary.

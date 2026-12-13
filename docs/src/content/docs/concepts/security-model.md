@@ -20,8 +20,8 @@ Keeping the root side tiny keeps the code that can harm the machine small and ea
 
 - **`patch-engine` never needs root.** `check` reads the catalog, local `Info.plist` files and the version-source URLs. It writes nothing. A signed manifest is verified before any entry is used.
 - **`install --user-mode`** downloads to `~/Library/Caches/patch-engine/downloads`, verifies the SHA-256 when the catalog pins one, checks the app or installer signature and Team ID with `codesign`, `pkgutil` and `spctl`, and writes only to `~/Applications`. `pkg` apps are verified and reported, not installed. User mode fails closed when `HOME` is unset; it never falls back to `/Applications` or `/tmp`.
-- **`install` without `--user-mode`** downloads and verifies as the user, then asks the helper to install. The helper repeats the signature and Team ID checks in its own root-owned staging path before running the installer.
-- **`patch-engine-helper`** listens on `/var/run/patch-engine/helper.sock`. It checks `getpeereid` and `LOCAL_PEERPID`, refuses root peers, resolves the caller with `proc_pidpath`, and requires the engine's code-signing identifier and (in release builds) Team ID. It copies the artifact into a root-owned staging directory with `O_NOFOLLOW`, re-verifies it, installs it with the root installers, cleans up, and logs every request to `/var/log/patch-engine-helper.log`.
+- **`install` without `--user-mode`** downloads and verifies as the user, then asks the helper to install. The engine sends the signed catalog and the app id. The helper verifies the catalog signature with its own embedded key and derives the install spec from the signed entry. The request cannot choose the Team ID or path.
+- **`patch-engine-helper`** listens on `/var/run/patch-engine/helper.sock`. It checks `getpeereid` and `LOCAL_PEERPID`, refuses root peers, resolves the caller with `proc_pidpath`, and requires the engine's code-signing identifier and (in release builds) Team ID. It copies the artifact into a root-owned staging directory with `O_NOFOLLOW`, verifies it against the signed catalog entry, installs it with the root installers, cleans up, and logs every request to `/var/log/patch-engine-helper.log`. The socket directory must be root-owned and not a symlink. The pre-auth read timeout is 5 seconds and at most 16 connections are handled at once.
 
 ## Catalog signing
 
@@ -30,10 +30,24 @@ The catalog is compiled to JSON and signed with Ed25519. The repo commits the si
 A release build embeds the public key with `PATCH_ENGINE_CATALOG_PUBKEY`. An unsigned or tampered manifest is refused. A directory of TOML files is accepted only in debug builds. A runtime `--catalog-key` is accepted only when the build has no embedded key, so a GitHub release binary cannot be redirected; a `cargo install` build can be given the published key.
 
 :::caution[The committed key is a development key]
-The committed key and manifest are the development trust root. CI verifies the committed catalog for drift; it cannot detect rotation of the committed key. Production releases must embed the release public key from a protected variable or secret, never read `catalog/catalog.pub` as the trust root.
+The committed key and manifest are the development trust root. CI verifies the committed catalog for drift; it cannot detect rotation of the committed key. Production releases must embed the release public key from a protected variable or secret, never read `catalog/catalog.pub` as the trust root. The release workflow refuses to run when `PATCH_ENGINE_CATALOG_PUBKEY` is missing or is the development key.
 :::
 
 `PATCH_ENGINE_CATALOG_PUBKEY` accepts one or more hex public keys separated by commas or newlines. A manifest is accepted if any trusted key verifies it. `scripts/release-build.sh` refuses to build when the value includes the committed development key.
+
+`patch-engine-helper` embeds the same key. It verifies the signed catalog attached to each install request, so a request cannot supply its own Team ID or install path.
+
+## Update manifest signing
+
+`HammerControl-latest.json` is signed with a dedicated Ed25519 key, separate from the catalog key. The release publishes `HammerControl-latest.json.sig`. The app verifies the signature over the exact manifest bytes before reading the version, URL or checksum. It then verifies the SHA-256, the exact signing team, notarization and the version inside the package.
+
+Sign a manifest with the release CLI:
+
+```sh
+patch-engine catalog sign-manifest   --key "$HOME/.config/patch-engine/update.key"   --file HammerControl-latest.json   --out HammerControl-latest.json.sig
+```
+
+The public key is embedded in the app. The private key exists only in the release secret store.
 
 ### Release key storage
 
@@ -83,7 +97,7 @@ The tamper test used a temporary harness signed with the engine identifier. It w
 
 ## Signing and notarization
 
-Nothing in the repo signs or notarizes release binaries today.
+The private enterprise release workflow signs and notarizes the pkg with the Developer ID certificates and notary key. The public release workflow does the same when package signing is enabled. Local development builds remain ad hoc signed.
 
 **Your own Macs.** An ad hoc signature is enough. The engine must carry the identifier the helper expects:
 

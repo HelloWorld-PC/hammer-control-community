@@ -9,6 +9,11 @@ blocking_processes = ["LibreOffice"]
 
 sha256_arm64 = "66524a2350123ab7dfd48c76be86f3e8e371fb2e2acb606cd0e734e9aa455454"
 last_verified_at = "2026-12-13"
+vendor = "The Document Foundation"
+homepage_url = "https://www.libreoffice.org/"
+category = "productivity"
+tags = ["productivity", "office", "documents"]
+channel = "stable"
 [download_url]
 arm64 = "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg"
 

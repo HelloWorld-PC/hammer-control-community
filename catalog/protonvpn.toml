@@ -9,6 +9,13 @@ expected_team_id = "J6S6Q257EK"
 
 sha256_universal = "662ea912764a95f3b100e1c22695a3fc2a2366de10df81762f3c36a5307eefc0"
 last_verified_at = "2026-12-13"
+vendor = "Proton"
+homepage_url = "https://protonvpn.com/"
+support_url = "https://protonvpn.com/support/"
+category = "security_agent"
+tags = ["security", "vpn"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://vpn.protondownload.com/download/macos/6.5.2/ProtonVPN_mac_v6.5.2.dmg"
 

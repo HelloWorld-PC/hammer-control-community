@@ -9,6 +9,15 @@ expected_team_id = "2BBY89MBSN"
 blocking_processes = ["Warp"]
 
 last_verified_at = "2026-12-13"
+vendor = "Warp"
+homepage_url = "https://www.warp.dev/"
+support_url = "https://docs.warp.dev/"
+release_notes_url = "https://docs.warp.dev/getting-started/changelog"
+category = "developer_tool"
+tags = ["developer-tools", "terminal", "ai"]
+channel = "stable"
+relaunch_apps = ["Warp"]
+self_updating = true
 [download_url]
 universal = "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg"
 

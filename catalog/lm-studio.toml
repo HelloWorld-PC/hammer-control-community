@@ -9,6 +9,12 @@ expected_team_id = "D65G88RHWN"
 
 sha256_arm64 = "605a45463eec13c1229b2ec044f4a09f8a9f0b0d4fd250693207ceb9a7c2c3cd"
 last_verified_at = "2026-12-13"
+vendor = "Element Labs"
+homepage_url = "https://lmstudio.ai/"
+category = "developer_tool"
+tags = ["developer-tools", "ai", "llm"]
+channel = "stable"
+self_updating = true
 [download_url]
 arm64 = "https://installers.lmstudio.ai/darwin/arm64/0.4.31-1/LM-Studio-0.4.31-1-arm64.dmg"
 

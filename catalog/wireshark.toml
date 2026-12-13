@@ -10,6 +10,13 @@ blocking_processes = ["Wireshark"]
 sha256_universal = "a4545aa5d53239ffe5ade902ccb016fe178bd7f80bf917e60482b0c23168bb4a"
 published_at = "2026-12-02"
 last_verified_at = "2026-12-13"
+vendor = "Wireshark Foundation"
+homepage_url = "https://www.wireshark.org/"
+support_url = "https://www.wireshark.org/#support"
+category = "developer_tool"
+tags = ["developer-tools", "network"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg"
 

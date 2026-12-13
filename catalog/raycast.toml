@@ -9,6 +9,13 @@ expected_team_id = "SY64MV22J9"
 
 sha256_arm64 = "708fdb9fff408f9d69bb3b5afbd1cf7378b5f79ba99701e864328c5520b4ee48"
 last_verified_at = "2026-12-13"
+vendor = "Raycast"
+homepage_url = "https://raycast.com/"
+support_url = "https://manual.raycast.com/"
+category = "utility"
+tags = ["utility", "launcher"]
+channel = "stable"
+self_updating = true
 [download_url]
 arm64 = "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0"
 

@@ -9,6 +9,13 @@ blocking_processes = ["webstorm", "WebStorm"]
 sha256_arm64 = "94343ebd17e301099b3d3e8f6705eb2e482da955629055194c509d12177a817a"
 sha256_x86_64 = "6ef32f8b1c353006b69796340e283d04bea3e842163c742974e9e3a32f9bee26"
 last_verified_at = "2026-12-13"
+vendor = "JetBrains"
+homepage_url = "https://www.jetbrains.com/webstorm/"
+support_url = "https://www.jetbrains.com/support/"
+category = "developer_tool"
+tags = ["developer-tools", "ide", "javascript"]
+channel = "stable"
+self_updating = true
 [download_url]
 arm64 = "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1-aarch64.dmg"
 x86_64 = "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1.dmg"

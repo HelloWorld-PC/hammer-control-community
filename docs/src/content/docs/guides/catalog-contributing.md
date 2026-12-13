@@ -43,6 +43,12 @@ The engine prefers the architecture-specific hash, then
 `sha256_universal`, then the legacy `sha256`. A single `sha256` remains valid
 for old entries.
 
+The reference catalog fills `vendor`, `homepage_url`, `category`, `tags`,
+`channel` and `self_updating` where the publisher or Homebrew gives a
+high-confidence value. `support_url`, `release_notes_url`, `pkg_receipt_id`,
+`requires_restart` and `relaunch_apps` are filled only where the value is
+reliable. `eol_date` stays empty until a vendor lifecycle date is curated.
+
 ## Verify before opening a PR
 
 ```bash

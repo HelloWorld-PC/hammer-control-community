@@ -8,6 +8,13 @@ blocking_processes = ["Arc"]
 
 sha256_universal = "851ff5bbea02a07a02b9eb3647ee9313d396e0324f036fe2b05d7795ef32d938"
 last_verified_at = "2026-12-13"
+vendor = "The Browser Company"
+homepage_url = "https://arc.net/"
+category = "browser"
+tags = ["browser", "chromium"]
+channel = "stable"
+relaunch_apps = ["Arc"]
+self_updating = true
 [download_url]
 universal = "https://releases.arc.net/release/Arc-1.177.0-92859.zip"
 

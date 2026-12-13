@@ -8,6 +8,12 @@ blocking_processes = ["Sourcetree"]
 
 sha256_universal = "2d369e0266cae6ddc436e6af07d6bc56cbbadbe05153e2529a2046d29d0ba2f4"
 last_verified_at = "2026-12-13"
+vendor = "Atlassian"
+homepage_url = "https://www.sourcetreeapp.com/"
+category = "developer_tool"
+tags = ["developer-tools", "git"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://product-downloads.atlassian.com/software/sourcetree/ga/Sourcetree_4.2.21_326.zip"
 

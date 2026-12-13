@@ -11,6 +11,15 @@ blocking_processes = ["Brave Browser"]
 
 published_at = "2026-12-09"
 last_verified_at = "2026-12-13"
+vendor = "Brave Software"
+homepage_url = "https://brave.com/"
+support_url = "https://support.brave.com/"
+release_notes_url = "https://github.com/brave/brave-browser/releases"
+category = "browser"
+tags = ["browser", "chromium", "privacy"]
+channel = "stable"
+relaunch_apps = ["Brave Browser"]
+self_updating = true
 [download_url]
 universal = "https://referrals.brave.com/latest/Brave-Browser.dmg"
 

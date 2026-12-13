@@ -9,6 +9,14 @@ expected_team_id = "XZZXE9SED4"
 
 sha256_universal = "30f5beb34481b57368efcd5b21a2efb3946d7cfbedf7a03fa4ce5361b100de07"
 last_verified_at = "2026-12-13"
+vendor = "Running with Crayons"
+homepage_url = "https://www.alfredapp.com/"
+support_url = "https://www.alfredapp.com/help/"
+category = "utility"
+tags = ["utility", "launcher"]
+channel = "stable"
+relaunch_apps = ["Alfred"]
+self_updating = true
 [download_url]
 universal = "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg"
 

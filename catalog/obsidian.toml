@@ -8,6 +8,15 @@ blocking_processes = ["Obsidian"]
 
 sha256_universal = "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4"
 last_verified_at = "2026-12-13"
+vendor = "Obsidian"
+homepage_url = "https://obsidian.md/"
+support_url = "https://help.obsidian.md/"
+release_notes_url = "https://obsidian.md/changelog/"
+category = "productivity"
+tags = ["productivity", "notes", "markdown"]
+channel = "stable"
+relaunch_apps = ["Obsidian"]
+self_updating = true
 [download_url]
 universal = "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg"
 

@@ -9,6 +9,13 @@ expected_team_id = "3D485NHW29"
 
 sha256_universal = "38adcdfd768502cf14b926eff73c5be1b8c41b5c008ef9f0ce086204f86169de"
 last_verified_at = "2026-12-13"
+vendor = "Vorssaint"
+homepage_url = "https://github.com/vorssaint/vorssaint-utils"
+release_notes_url = "https://github.com/vorssaint/vorssaint-utils/releases"
+category = "utility"
+tags = ["utility", "system"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://github.com/vorssaint/vorssaint-utils/releases/download/v3.4.6/Vorssaint-3.4.6.dmg"
 

@@ -7,6 +7,15 @@ expected_team_id = "BQR82RBBHL"
 blocking_processes = ["Slack"]
 
 last_verified_at = "2026-12-13"
+vendor = "Salesforce"
+homepage_url = "https://slack.com/"
+support_url = "https://slack.com/help"
+release_notes_url = "https://slack.com/release-notes/mac"
+category = "communication"
+tags = ["communication", "chat"]
+channel = "stable"
+relaunch_apps = ["Slack"]
+self_updating = true
 [download_url]
 universal = "https://slack.com/api/desktop.latestRelease?redirect=1&variant=pkg&arch=universal"
 

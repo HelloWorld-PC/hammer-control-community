@@ -8,6 +8,11 @@ installed_version_key = "python"
 blocking_processes = ["Python", "IDLE", "Python Launcher"]
 
 last_verified_at = "2026-12-13"
+vendor = "Python Software Foundation"
+homepage_url = "https://www.python.org/"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "python"]
+channel = "stable"
 [download_url]
 universal = "https://www.python.org/ftp/python/3.14.11/python-3.14.11-macos11.pkg"
 

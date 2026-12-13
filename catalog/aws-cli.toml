@@ -10,6 +10,11 @@ version_command = ["/usr/local/bin/aws", "--version"]
 blocking_processes = []
 
 last_verified_at = "2026-12-13"
+vendor = "Amazon Web Services"
+homepage_url = "https://aws.amazon.com/cli/"
+category = "developer_tool"
+tags = ["developer-tools", "cli", "cloud"]
+channel = "stable"
 [download_url]
 universal = "https://awscli.amazonaws.com/AWSCLIV2.pkg"
 

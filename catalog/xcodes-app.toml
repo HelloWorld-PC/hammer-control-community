@@ -9,6 +9,13 @@ expected_team_id = "ZU6GR6B2FY"
 
 sha256_universal = "a2d4f182560893ab2b554c09b1fe55e1e88fe6087ac3775717a3996bb8a2fe09"
 last_verified_at = "2026-12-13"
+vendor = "XcodesOrg"
+homepage_url = "https://github.com/XcodesOrg/XcodesApp"
+release_notes_url = "https://github.com/XcodesOrg/XcodesApp/releases"
+category = "developer_tool"
+tags = ["developer-tools", "xcode"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip"
 

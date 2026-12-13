@@ -9,6 +9,14 @@ expected_team_id = "57T9237FN3"
 
 sha256_universal = "727369b9efeb41e4cc2daed74ec54c15219e4b34503692386da5c63557b3118c"
 last_verified_at = "2026-12-13"
+vendor = "Meta"
+homepage_url = "https://www.whatsapp.com/"
+support_url = "https://faq.whatsapp.com/"
+category = "communication"
+tags = ["communication", "chat"]
+channel = "stable"
+relaunch_apps = ["WhatsApp"]
+self_updating = true
 [download_url]
 universal = "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true"
 

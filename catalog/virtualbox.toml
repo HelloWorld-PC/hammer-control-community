@@ -8,6 +8,13 @@ blocking_processes = ["VirtualBox", "VirtualBoxVM", "VBoxHeadless"]
 
 sha256_arm64 = "8a5b76de792340071dd7660d3bdec9d71e2d259a843d286c98b4763469513a2d"
 last_verified_at = "2026-12-13"
+vendor = "Oracle"
+homepage_url = "https://www.virtualbox.org/"
+support_url = "https://www.virtualbox.org/wiki/Community"
+category = "developer_tool"
+tags = ["developer-tools", "virtualization"]
+channel = "stable"
+requires_restart = true
 [download_url]
 arm64 = "https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22-175245-macOSArm64.dmg"
 

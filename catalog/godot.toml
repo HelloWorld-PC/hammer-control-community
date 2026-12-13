@@ -10,6 +10,12 @@ expected_team_id = "6K46PWY5DM"
 sha256_arm64 = "dfeed8673bc0795672fd895cec7ec0b0a7fe11185b1bff75cfe9883af6f1868a"
 sha256_x86_64 = "257f25b6b488a922db01ada7bb417284d77b8655cde27bb7f52a2835db39fdde"
 last_verified_at = "2026-12-13"
+vendor = "Godot Engine"
+homepage_url = "https://godotengine.org/"
+release_notes_url = "https://github.com/godotengine/godot/releases"
+category = "developer_tool"
+tags = ["developer-tools", "game-dev"]
+channel = "stable"
 [download_url]
 arm64 = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip"
 x86_64 = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.x86_64.zip"

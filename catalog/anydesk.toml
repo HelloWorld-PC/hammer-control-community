@@ -8,6 +8,12 @@ expected_team_id = "KHRWM533LU"
 blocking_processes = ["AnyDesk"]
 
 last_verified_at = "2026-12-13"
+vendor = "AnyDesk Software"
+homepage_url = "https://anydesk.com/"
+support_url = "https://support.anydesk.com/"
+category = "remote_access"
+tags = ["remote-access", "remote-desktop"]
+channel = "stable"
 [download_url]
 universal = "https://download.anydesk.com/anydesk.dmg"
 

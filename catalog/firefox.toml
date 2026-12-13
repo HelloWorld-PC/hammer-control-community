@@ -7,6 +7,15 @@ expected_team_id = "43AQ936H96"
 blocking_processes = ["firefox"]
 
 last_verified_at = "2026-12-13"
+vendor = "Mozilla"
+homepage_url = "https://www.mozilla.org/firefox/"
+support_url = "https://support.mozilla.org/products/firefox"
+release_notes_url = "https://www.mozilla.org/firefox/releases/"
+category = "browser"
+tags = ["browser", "privacy"]
+channel = "stable"
+relaunch_apps = ["Firefox"]
+self_updating = true
 [download_url]
 universal = "https://download.mozilla.org/?product=firefox-pkg-latest-ssl&os=osx&lang=en-US"
 

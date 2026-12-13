@@ -9,6 +9,13 @@ expected_team_id = "K2ATHQPJDP"
 
 sha256_universal = "d770e81597566dd2d2363feb350f808c7a92e363df95c51e48140eb30e452cc9"
 last_verified_at = "2026-12-13"
+vendor = "Jordan Baird"
+homepage_url = "https://icemenubar.app/"
+release_notes_url = "https://github.com/jordanbaird/Ice/releases"
+category = "utility"
+tags = ["utility", "menu-bar"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip"
 

@@ -8,6 +8,12 @@ expected_team_id = "EQHXZ8M8AV"
 blocking_processes = ["Gemini"]
 
 last_verified_at = "2026-12-13"
+vendor = "Google"
+homepage_url = "https://gemini.google/"
+category = "productivity"
+tags = ["productivity", "ai", "assistant"]
+channel = "stable"
+self_updating = true
 [download_url]
 arm64 = "https://dl.google.com/release2/j33ro/release/Gemini.dmg"
 

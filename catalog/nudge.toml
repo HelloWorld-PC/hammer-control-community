@@ -8,6 +8,13 @@ blocking_processes = ["Nudge"]
 
 sha256_universal = "361ef3210b109100dbe4993be0acf7d54090645bb877c02f3b1cf105df3e1c2c"
 last_verified_at = "2026-12-13"
+vendor = "Mac Admins"
+homepage_url = "https://github.com/macadmins/nudge"
+release_notes_url = "https://github.com/macadmins/Nudge/releases"
+category = "security_agent"
+tags = ["security", "compliance"]
+channel = "stable"
+pkg_receipt_id = "com.github.macadmins.Nudge"
 [download_url]
 universal = "https://github.com/macadmins/nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg"
 

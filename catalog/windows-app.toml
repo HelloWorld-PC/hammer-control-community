@@ -9,6 +9,12 @@ blocking_processes = ["Windows App"]
 
 sha256_universal = "bc7ed3e01cc207c095fdaac8adf328d4d92f47c43ba980a9d5850ddab44688ba"
 last_verified_at = "2026-12-13"
+vendor = "Microsoft"
+homepage_url = "https://learn.microsoft.com/windows-app/"
+category = "remote_access"
+tags = ["remote-access", "remote-desktop"]
+channel = "stable"
+pkg_receipt_id = "com.microsoft.rdc.macos"
 [download_url]
 universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Windows_App_11.4.5_installer.pkg"
 

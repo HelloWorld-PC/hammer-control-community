@@ -9,6 +9,12 @@ expected_team_id = "3X57WP8E8V"
 
 sha256_universal = "42d045053c9cbf0e07cde39449557f3c1a72b1482bf0ba714ecac60863dcf8cf"
 last_verified_at = "2026-12-13"
+vendor = "TablePlus"
+homepage_url = "https://tableplus.com/"
+category = "developer_tool"
+tags = ["developer-tools", "database"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://files.tableplus.com/macos/862/TablePlus.dmg"
 

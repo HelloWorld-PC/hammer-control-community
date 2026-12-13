@@ -10,6 +10,13 @@ expected_team_id = "2Q6FHJR3H3"
 sha256_arm64 = "17b93863838fc3860d4adb0fa58a76a283011c3ea8743205b306e23f5282c671"
 sha256_x86_64 = "859c6384ac33e8c1ddc0f37eb8e0ed26cdd977d6ac0a58b9235e7a2a4c33080b"
 last_verified_at = "2026-12-13"
+vendor = "SUSE"
+homepage_url = "https://rancherdesktop.io/"
+release_notes_url = "https://github.com/rancher-sandbox/rancher-desktop/releases"
+category = "developer_tool"
+tags = ["developer-tools", "containers", "kubernetes"]
+channel = "stable"
+self_updating = true
 [download_url]
 arm64 = "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.aarch64.dmg"
 x86_64 = "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.x86_64.dmg"

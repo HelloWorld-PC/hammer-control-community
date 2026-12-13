@@ -9,6 +9,12 @@ blocking_processes = ["coconutBattery"]
 
 sha256_universal = "557c39958f225076380d84df2a164985733ae0f6733be78ab3f9ae3cdfd7f831"
 last_verified_at = "2026-12-13"
+vendor = "Coconut Flavour"
+homepage_url = "https://www.coconut-flavour.com/coconutbattery/"
+category = "utility"
+tags = ["utility", "battery"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip"
 

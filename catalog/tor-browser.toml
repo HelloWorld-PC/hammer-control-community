@@ -9,6 +9,13 @@ expected_team_id = "MADPSAYN6T"
 
 sha256_universal = "9c545d60f154ee33f84d293edb026af053a1ed4ef74a5d6a3d5f0b7e479c7ca1"
 last_verified_at = "2026-12-13"
+vendor = "Tor Project"
+homepage_url = "https://www.torproject.org/"
+support_url = "https://support.torproject.org/"
+category = "browser"
+tags = ["browser", "privacy"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg"
 

@@ -9,6 +9,15 @@ expected_team_id = "24VZTF6M5V"
 
 sha256_universal = "3a02075dbd24318d778426af41dee5507d53ecc4578ede96912ec9ce6d18d3e8"
 last_verified_at = "2026-12-13"
+vendor = "Ghostty"
+homepage_url = "https://ghostty.org/"
+support_url = "https://ghostty.org/docs"
+release_notes_url = "https://ghostty.org/docs/install/release-notes"
+category = "developer_tool"
+tags = ["developer-tools", "terminal"]
+channel = "stable"
+relaunch_apps = ["Ghostty"]
+self_updating = true
 [download_url]
 universal = "https://release.files.ghostty.org/1.4.0/Ghostty.dmg"
 

@@ -9,6 +9,13 @@ expected_team_id = "3MU9H2V9Y9"
 
 sha256_universal = "5e6a73767627f0acf6df31e3b53382507d334ef070b7ddce8a21ab1c8508f14f"
 last_verified_at = "2026-12-13"
+vendor = "Ollama"
+homepage_url = "https://ollama.com/"
+release_notes_url = "https://github.com/ollama/ollama/releases"
+category = "developer_tool"
+tags = ["developer-tools", "ai", "llm"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip"
 

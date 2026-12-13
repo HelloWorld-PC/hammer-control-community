@@ -9,6 +9,13 @@ blocking_processes = ["Citrix Workspace"]
 
 sha256_universal = "6c3183955b8b8d2030fce4c61f3051239c026cfd68b170f7320552bd72397076"
 last_verified_at = "2026-12-13"
+vendor = "Citrix"
+homepage_url = "https://www.citrix.com/products/citrix-workspace/"
+support_url = "https://support.citrix.com/"
+category = "remote_access"
+tags = ["remote-access", "remote-desktop"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://downloadplugins.citrix.com/ReceiverUpdates/Prod/Receiver/Mac/CitrixWorkspaceAppUniversal26.11.0.27.pkg"
 

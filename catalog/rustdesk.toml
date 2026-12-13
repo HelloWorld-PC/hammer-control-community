@@ -10,6 +10,11 @@ expected_team_id = "HZF9JMC8YN"
 sha256_arm64 = "9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a"
 sha256_x86_64 = "394f9951c073bc5c6e26a99fe91da84f97287fb4ba933f626bd1afeb90a0120c"
 last_verified_at = "2026-12-13"
+vendor = "RustDesk"
+homepage_url = "https://rustdesk.com/"
+category = "remote_access"
+tags = ["remote-access", "remote-desktop"]
+channel = "stable"
 [download_url]
 arm64 = "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg"
 x86_64 = "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.dmg"

@@ -9,6 +9,12 @@ blocking_processes = ["Duo Desktop"]
 
 sha256_universal = "c40aa70ee1df5254a0f92e7319602f9ab62b8b87c208be409422637fe4d9f1fa"
 last_verified_at = "2026-12-13"
+vendor = "Duo Security"
+homepage_url = "https://duo.com/docs/duo-desktop"
+category = "security_agent"
+tags = ["security", "mfa"]
+channel = "stable"
+pkg_receipt_id = "com.duosecurity.duo-device-health"
 [download_url]
 universal = "https://dl.duosecurity.com/DuoDesktop-7.24.0.0.pkg"
 

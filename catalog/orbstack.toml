@@ -10,6 +10,12 @@ expected_team_id = "HUAQ24HBR6"
 sha256_arm64 = "f2b887d26a21e0a12147eb005297782794b26f461f77c6b9cdfb57f576ad5e6d"
 sha256_x86_64 = "48f66df42357ba0294ea9c625dda84ac72e10f0d23710d5afcf079bcb6ae865b"
 last_verified_at = "2026-12-13"
+vendor = "OrbStack"
+homepage_url = "https://orbstack.dev/"
+category = "developer_tool"
+tags = ["developer-tools", "containers", "virtualization"]
+channel = "stable"
+self_updating = true
 [download_url]
 arm64 = "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg"
 x86_64 = "https://cdn-updates.orbstack.dev/amd64/OrbStack_v2.2.5_21124_amd64.dmg"

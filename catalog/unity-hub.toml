@@ -10,6 +10,13 @@ expected_team_id = "9QW8UQUTAA"
 sha256_arm64 = "3b14576660cc4ce6c3bdaf36666026353f63ec30b75f971a819af8a0bcf80fec"
 sha256_x86_64 = "3b44a0f31403e7d608b267b5cd5b16efed970a08a89cf99ae185a110df381efe"
 last_verified_at = "2026-12-13"
+vendor = "Unity Technologies"
+homepage_url = "https://docs.unity.com/en-us/hub"
+support_url = "https://support.unity.com/"
+category = "developer_tool"
+tags = ["developer-tools", "game-dev"]
+channel = "stable"
+self_updating = true
 [download_url]
 arm64 = "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg"
 x86_64 = "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-x64.dmg"

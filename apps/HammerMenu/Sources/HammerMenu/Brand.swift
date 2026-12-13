@@ -152,7 +152,7 @@ struct BrandLockup: View {
             BrandMark(size: size)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text(Brand.name)
+                Text(Brand.displayName)
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.primary)
 

@@ -261,7 +261,7 @@ struct ContentView: View {
         Button {
             route = .about
         } label: {
-            Label("About \(Brand.name)", systemImage: "info.circle")
+            Label("About \(Brand.displayName)", systemImage: "info.circle")
         }
 
         Button {
@@ -275,7 +275,7 @@ struct ContentView: View {
         Button {
             model.quit()
         } label: {
-            Label("Quit \(Brand.name)", systemImage: "power")
+            Label("Quit \(Brand.displayName)", systemImage: "power")
         }
         .keyboardShortcut("q", modifiers: .command)
     }
@@ -514,7 +514,7 @@ struct ContentView: View {
                     .monospacedDigit()
             }
             .buttonStyle(.plain)
-            .help("About \(Brand.name)")
+            .help("About \(Brand.displayName)")
         }
         .padding(.horizontal, Layout.horizontal)
         .padding(.vertical, 7)

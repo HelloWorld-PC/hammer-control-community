@@ -31,10 +31,12 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Pin the review policy to the default branch
+        env:
+          BASE_REF: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
-          git fetch origin "${{ github.event.repository.default_branch }}"
-          git show "origin/${{ github.event.repository.default_branch }}:.github/opencode-policy.md" > "$RUNNER_TEMP/opencode-policy.md"
+          git fetch origin "$BASE_REF"
+          git show "origin/$BASE_REF:.github/opencode-policy.md" > "$RUNNER_TEMP/opencode-policy.md"
       - uses: fakiolinho/opencode-workflows/review@7350b9d8c23acec7d6069f16fbc40d87c1b24a19 # v0.2.0
         with:
           openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
@@ -55,11 +57,13 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Pin the gate script and policy to the default branch
+        env:
+          BASE_REF: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
-          git fetch origin "${{ github.event.repository.default_branch }}"
-          git show "origin/${{ github.event.repository.default_branch }}:scripts/opencode-gate.sh" > "$RUNNER_TEMP/opencode-gate.sh"
-          git show "origin/${{ github.event.repository.default_branch }}:.github/opencode-policy.md" > "$RUNNER_TEMP/opencode-policy.md"
+          git fetch origin "$BASE_REF"
+          git show "origin/$BASE_REF:scripts/opencode-gate.sh" > "$RUNNER_TEMP/opencode-gate.sh"
+          git show "origin/$BASE_REF:.github/opencode-policy.md" > "$RUNNER_TEMP/opencode-policy.md"
       - name: Configure push credentials
         env:
           GH_TOKEN: ${{ github.token }}

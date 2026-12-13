@@ -134,6 +134,11 @@
     "source": "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg",
     "sha256": "1c61b8e159dd08e1c4b724fd3b2ed54869a596bb04581f4d9fa1539b95663970"
   },
+  "capcut": {
+    "kind": "installer",
+    "source": "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/packages/CapCut_9_9_0_4841_capcutpc_0_creatortool_nosandbox.dmg",
+    "sha256": "feca77ec8a4bfca0948e97773e88874faa68b66b655d8bc241eb8cf1614cbdcf"
+  },
   "chatgpt": {
     "kind": "installer",
     "source": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
@@ -179,6 +184,11 @@
     "source": "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg",
     "sha256": "3efea7188e8323249812f216d85d63c06d1f79f03a608968a9fe20cedd9440e7"
   },
+  "cryptomator": {
+    "kind": "installer",
+    "source": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-arm64.dmg",
+    "sha256": "7db1c51ca55774df29b661b35c195ff56b51daf748ff6b8a19deeedf921871f2"
+  },
   "cursor": {
     "kind": "installer",
     "source": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg",
@@ -208,6 +218,11 @@
     "kind": "installer",
     "source": "https://www.dbvis.com/product_download/dbvis-26.3.1/media/dbvis_macos-aarch64_26_3_1.dmg",
     "sha256": "866a9660d8adaf554330e5434f64699283390d8e3239f9a994b5a0f06b15e6ef"
+  },
+  "devin-desktop": {
+    "kind": "installer",
+    "source": "https://windsurf-stable.codeiumdata.com/darwin-arm64-dmg/stable/a165b2eb0a68542b92a3c89cc68b4700e819a409/Devin-darwin-arm64-3.14.30833.dmg",
+    "sha256": "a9cf529f7257cd07c59c440ebe0fad5354996377adb0107a411d4135db8f70b4"
   },
   "discord": {
     "kind": "installer",
@@ -243,6 +258,11 @@
     "kind": "installer",
     "source": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-java-2026-12-R-macosx-cocoa-aarch64.dmg&r=1",
     "sha256": "9cb8b582486234e565ab3fce174cbe9244a948f5cdc2d4b97825863693aa3de5"
+  },
+  "epic-games": {
+    "kind": "installer",
+    "source": "https://epicgames-download1.akamaized.net/Builds/UnrealEngineLauncher/Installers/Mac/EpicInstaller-20.3.3.dmg",
+    "sha256": "1baa802648dd4f3e86bab2f0a44dbca40092bba0d1e8ede669a65759fea28da0"
   },
   "espanso": {
     "kind": "installer",
@@ -414,6 +434,11 @@
     "source": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.25/kiro-ide-1.7.25-stable-darwin-arm64.dmg",
     "sha256": "df24f219314c594dcae8b0412b77b3a6e0b07cecf45f1f3b9360bc1cca558529"
   },
+  "krita": {
+    "kind": "installer",
+    "source": "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-signed.dmg",
+    "sha256": "bc40293d13297d4da678ecdc4aea089b9c1be967057108958195546eb1106224"
+  },
   "lens": {
     "kind": "installer",
     "source": "https://api.k8slens.dev/binaries/Lens-2026.11.261430-latest-arm64.dmg",
@@ -479,6 +504,11 @@
     "source": "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg",
     "sha256": "7cd30d67145a11b30e5320d60036127486964f08f29ef565efb53c5b6da8c5d7"
   },
+  "nextcloud": {
+    "kind": "installer",
+    "source": "https://github.com/nextcloud-releases/desktop/releases/download/v35.0.5/Nextcloud-35.0.5.pkg",
+    "sha256": "3299c3cc2425acacbf5bd418147a677882c1426ab7f25e032a8adbec56129ddc"
+  },
   "node-lts": {
     "kind": "vendor",
     "source": "https://cdn.simpleicons.org/nodedotjs/5FA04E",
@@ -519,6 +549,11 @@
     "source": "https://oneclient.sfx.ms/Mac/Installers/26.228.1122.0003/universal/OneDrive.pkg",
     "sha256": "a64e545e670f5b6fda72037dfe2b419e3abcd9a5565d2ab307ac740d05d1c37e"
   },
+  "onlyoffice": {
+    "kind": "installer",
+    "source": "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/ONLYOFFICE-arm.dmg",
+    "sha256": "05bd07242f2f63031c10e49b39e57565f2a3b1a878e27e53ca83948928a5bf7a"
+  },
   "opencode": {
     "kind": "installer",
     "source": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg",
@@ -533,6 +568,11 @@
     "kind": "installer",
     "source": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg",
     "sha256": "82a6ccde95c08f9b435ca9466fa634b507560069bea2ac8dc9f2e07deb238957"
+  },
+  "orion": {
+    "kind": "installer",
+    "source": "https://cdn.kagi.com/updates/26_0/153.zip",
+    "sha256": "9a676481523017bf772b3195131d47e3daa2fba5d072b5e124fbbd0529dadfaf"
   },
   "pgadmin4": {
     "kind": "installer",
@@ -553,6 +593,11 @@
     "kind": "installer",
     "source": "https://github.com/SAP/macOS-enterprise-privileges/releases/download/2.6.0/Privileges_2.6.0.pkg",
     "sha256": "38e9271e0c9bea79645a191bd1ee6070bed8a6dbbc31abe298df75636b9cfe73"
+  },
+  "proton-pass": {
+    "kind": "installer",
+    "source": "https://proton.me/download/pass/macos/ProtonPass_1.45.0.dmg",
+    "sha256": "c5bdb1a62daad1115fc30e32acb9898ccad86c672ba879129de24fbf6ab11a4a"
   },
   "protonvpn": {
     "kind": "installer",
@@ -658,6 +703,11 @@
     "kind": "installer",
     "source": "https://download.sublimetext.com/sublime_text_build_4215_mac.zip",
     "sha256": "04fe254def3873fd091ef2fa46f9bcddd1394d1728b892a07965990bdb563f1f"
+  },
+  "superwhisper": {
+    "kind": "installer",
+    "source": "https://builds.superwhisper.com/v3.2.2/superwhisper.zip",
+    "sha256": "14a1d00035c59afc9c8d1a1110006f642f5f572e5025fb438e96f74d89a7859e"
   },
   "swiftdialog": {
     "kind": "installer",

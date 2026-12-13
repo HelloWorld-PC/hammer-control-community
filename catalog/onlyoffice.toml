@@ -1,0 +1,28 @@
+# Generated from Installomator label "onlyofficedesktop" and Homebrew cask "onlyoffice".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "onlyoffice"
+name = "ONLYOFFICE"
+bundle_id = "asc.onlyoffice.ONLYOFFICE"
+install_path = "/Applications/ONLYOFFICE.app"
+installer_type = "dmg"
+expected_team_id = "2WH24U26GJ"
+
+vendor = "ONLYOFFICE"
+homepage_url = "https://www.onlyoffice.com/"
+category = "productivity"
+tags = ["productivity", "office", "documents"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onlyoffice.png"
+logo_sha256 = "05bd07242f2f63031c10e49b39e57565f2a3b1a878e27e53ca83948928a5bf7a"
+sha256_arm64 = "9095cc8c46f1206237d690c7e146fada0d72dbf7f40c035cd5fd218b680c2deb"
+sha256_x86_64 = "769f514a1030aad3af0d654dff22b93ea11689afa3a59b98579a3ea19e3fa7a4"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/ONLYOFFICE-arm.dmg"
+x86_64 = "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/ONLYOFFICE-x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/onlyoffice.json"
+json_pointer = "/version"

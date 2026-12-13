@@ -31,6 +31,16 @@ BASE_TAG = {
 }
 
 CURATED = {
+    "nextcloud": {"vendor": "Nextcloud", "category": "productivity", "tags": ["productivity", "storage", "sync"]},
+    "devin-desktop": {"vendor": "Cognition", "category": "developer_tool", "tags": ["developer-tools", "ai"]},
+    "onlyoffice": {"vendor": "ONLYOFFICE", "category": "productivity", "tags": ["productivity", "office", "documents"]},
+    "capcut": {"vendor": "ByteDance", "category": "utility", "tags": ["utility", "video", "editing"]},
+    "cryptomator": {"vendor": "Skymatic", "category": "security_agent", "tags": ["security", "encryption", "cloud"]},
+    "krita": {"vendor": "Krita Foundation", "category": "productivity", "tags": ["productivity", "image-editing", "art"]},
+    "superwhisper": {"vendor": "Superwhisper", "category": "productivity", "tags": ["productivity", "dictation", "ai"]},
+    "epic-games": {"vendor": "Epic Games", "category": "utility", "tags": ["utility", "game-store"]},
+    "proton-pass": {"vendor": "Proton", "category": "security_agent", "tags": ["security", "password-manager"]},
+    "orion": {"vendor": "Kagi", "category": "browser", "tags": ["browser", "webkit"]},
     "itsycal": {"vendor": "Mowglii", "category": "productivity", "tags": ["productivity", "calendar"]},
     "linear": {"vendor": "Linear", "category": "productivity", "tags": ["productivity", "issue-tracking"]},
     "tabby": {"vendor": "Eugeny", "category": "developer_tool", "tags": ["developer-tools", "terminal", "ssh"]},

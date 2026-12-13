@@ -19,20 +19,26 @@ struct HammerMenuApp: App {
 struct MenuBarLabel: View {
     @ObservedObject var model: StatusModel
 
+    private var pending: Int {
+        model.status?.pendingCount ?? 0
+    }
+
     var body: some View {
-        ZStack(alignment: .topTrailing) {
+        HStack(spacing: 4) {
             Image(nsImage: Brand.menuBarImage)
 
-            if model.running || (model.status?.pendingCount ?? 0) > 0 {
+            if pending > 0 {
+                Text("\(pending)")
+                    .font(.system(size: 10, weight: .semibold))
+                    .monospacedDigit()
+            } else if model.running {
                 Circle()
                     .fill(Brand.forge)
                     .frame(width: 5, height: 5)
-                    .offset(x: 2, y: -1)
             } else if model.error != nil {
                 Circle()
                     .fill(Color.red)
                     .frame(width: 5, height: 5)
-                    .offset(x: 2, y: -1)
             }
         }
         .help(model.isUpToDate ? "\(Brand.name) is up to date" : Brand.name)

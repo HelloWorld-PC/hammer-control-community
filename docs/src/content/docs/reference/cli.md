@@ -346,7 +346,7 @@ Checks catalog hygiene beyond the schema validation that `catalog build` and
 $ patch-engine catalog lint catalog
 catalog lint: 128 apps, 31 warnings, 0 errors
   warning aws-cli: install_path is outside /Applications
-  warning claude: sha256 is not pinned
+  warning claude: no pinned digest for any architecture
   warning slack: last_verified_at is not set
   warning zoom: last verified 9 days ago
 ```

@@ -252,7 +252,7 @@ fn lint_apps_at(apps: &[catalog::App], now: jiff::Timestamp) -> Vec<LintIssue> {
         }
 
         if !app.has_pinned_digest() && app.managed_by.is_none() {
-            issue("warning", "sha256 is not pinned".into());
+            issue("warning", "no pinned digest for any architecture".into());
         }
 
         for (field, value) in [
@@ -564,7 +564,7 @@ mod tests {
             .any(|issue| issue.level == "warning" && issue.message.contains("http")));
         assert!(issues
             .iter()
-            .any(|issue| issue.level == "warning" && issue.message.contains("sha256")));
+            .any(|issue| issue.level == "warning" && issue.message.contains("pinned digest")));
         assert!(issues
             .iter()
             .any(|issue| issue.level == "warning" && issue.message.contains("blocking_processes")));

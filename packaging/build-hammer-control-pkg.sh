@@ -28,11 +28,15 @@ case "$FLAVOR" in
     community)
         FLAVOR_TITLE="Community"
         PKG_ID="com.helloworldpc.hammer-control.community"
+        APP_NAME="Hammer Control"
+        BUNDLE_ID="com.helloworldpc.hammer-control.community"
         SWIFT_FLAGS=""
         ;;
     enterprise)
         FLAVOR_TITLE="Enterprise"
         PKG_ID="com.helloworldpc.hammer-control.enterprise"
+        APP_NAME="Hammer Control Enterprise"
+        BUNDLE_ID="com.helloworldpc.hammer-control.enterprise"
         SWIFT_FLAGS="-Xswiftc -DENTERPRISE"
         ;;
     *)
@@ -44,7 +48,7 @@ esac
 ROOT_DIR=$(cd "$(dirname "$0")/.." && pwd)
 PACKAGE="$ROOT_DIR/apps/HammerMenu"
 BUILD="$ROOT_DIR/build"
-APP="$BUILD/Hammer Control.app"
+APP="$BUILD/$APP_NAME.app"
 PKG="$BUILD/HammerControl-$FLAVOR_TITLE-$VERSION.pkg"
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
@@ -78,11 +82,13 @@ cd "$PACKAGE"
 
 if [ "${UNIVERSAL:-0}" = "1" ]; then
     swift build -c release --arch arm64 --arch x86_64 $SWIFT_FLAGS
-    APP_BIN="$PACKAGE/.build/out/Products/Release/HammerMenu"
+    bin_path=$(swift build -c release --arch arm64 --arch x86_64 $SWIFT_FLAGS --show-bin-path)
 else
     swift build -c release $SWIFT_FLAGS
-    APP_BIN="$PACKAGE/.build/release/HammerMenu"
+    bin_path=$(swift build -c release $SWIFT_FLAGS --show-bin-path)
 fi
+
+APP_BIN="$bin_path/HammerMenu"
 
 if [ ! -x "$APP_BIN" ]; then
     echo "missing app binary: $APP_BIN" >&2
@@ -103,6 +109,11 @@ cp "$NOTES" "$APP/Contents/Resources/RELEASE_NOTES.md"
 cp "$ROOT_DIR/packaging/uninstall.sh" "$APP/Contents/Resources/uninstall.sh"
 chmod +x "$APP/Contents/Resources/uninstall.sh"
 
+LSUI_VALUE="true"
+if [ "$FLAVOR" = "enterprise" ]; then
+    LSUI_VALUE="false"
+fi
+
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -110,10 +121,10 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <dict>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleExecutable</key><string>HammerMenu</string>
-    <key>CFBundleIdentifier</key><string>com.helloworldpc.hammer-control</string>
+    <key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleName</key><string>Hammer Control</string>
-    <key>CFBundleDisplayName</key><string>Hammer Control</string>
+    <key>CFBundleName</key><string>$APP_NAME</string>
+    <key>CFBundleDisplayName</key><string>$APP_NAME</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHumanReadableCopyright</key><string>© 2026 HelloWorld PC</string>
@@ -122,7 +133,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleVersion</key><string>$VERSION</string>
     <key>HammerControlEdition</key><string>$FLAVOR</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
-    <key>LSUIElement</key><true/>
+    <key>LSUIElement</key><$LSUI_VALUE/>
     <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>
@@ -144,7 +155,7 @@ mkdir -p \
     "$STAGE/Library/LaunchAgents" \
     "$STAGE/Library/Application Support/Hammer Control"
 
-ditto "$APP" "$STAGE/Applications/Hammer Control.app"
+ditto "$APP" "$STAGE/Applications/$APP_NAME.app"
 install -m 755 "$ENGINE_BIN" "$STAGE/usr/local/bin/patch-engine"
 install -m 755 "$HELPER_BIN" "$STAGE/usr/local/libexec/patch-engine-helper"
 cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.helper.plist" \

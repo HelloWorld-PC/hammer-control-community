@@ -4,6 +4,7 @@ import SwiftUI
 struct ContentView: View {
     @ObservedObject var model: StatusModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.openWindow) private var openWindow
 
     @State private var tab: Tab = .overview
     @State private var route: Route = .main
@@ -112,9 +113,18 @@ struct ContentView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            BrandLockup(subtitle: subtitle, size: 26)
+            VStack(alignment: .leading, spacing: 2) {
+                BrandLockup(subtitle: subtitle, size: 26)
+                EditionPill(edition: model.edition, compact: true)
+            }
 
             Spacer(minLength: 8)
+
+            #if ENTERPRISE
+                IconButton(systemName: "macwindow", help: "Open the main window") {
+                    openWindow(id: "enterprise")
+                }
+            #endif
 
             if model.loading {
                 ProgressView()
@@ -221,20 +231,22 @@ struct ContentView: View {
             Label("Help", systemImage: "questionmark.circle")
         }
 
-        Button {
-            model.open(Brand.releases)
-        } label: {
-            Label("Check for app updates", systemImage: "arrow.triangle.2.circlepath")
-        }
-
-        if let release = model.availableRelease, release.isNewer, release.pkgURL != nil {
+        if model.capabilities.selfUpdate {
             Button {
-                model.installUpdate()
+                model.open(Brand.releases)
             } label: {
-                Label("Update and restart", systemImage: "arrow.down.circle")
+                Label("Check for app updates", systemImage: "arrow.triangle.2.circlepath")
             }
-            .help("Install Hammer Control \(release.version) and relaunch.")
-            .disabled(model.installingUpdate)
+
+            if let release = model.availableRelease, release.isNewer, release.pkgURL != nil {
+                Button {
+                    model.installUpdate()
+                } label: {
+                    Label("Update and restart", systemImage: "arrow.down.circle")
+                }
+                .help("Install Hammer Control \(release.version) and relaunch.")
+                .disabled(model.installingUpdate)
+            }
         }
 
         Divider()

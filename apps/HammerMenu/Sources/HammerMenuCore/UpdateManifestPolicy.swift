@@ -58,6 +58,26 @@ public enum UpdateManifestPolicy {
         return key.isValidSignature(signature, for: data)
     }
 
+    /// Read the version attribute from an expanded package's PackageInfo.
+    public static func packageVersion(fromPackageInfo xml: String) -> String? {
+        let pattern = "pkg-info[^>]*\\sversion=\"([^\"]+)\""
+
+        guard let expression = try? NSRegularExpression(pattern: pattern),
+              let match = expression.firstMatch(
+                in: xml,
+                range: NSRange(xml.startIndex..<xml.endIndex, in: xml)
+              ),
+              match.numberOfRanges == 2,
+              let range = Range(match.range(at: 1), in: xml)
+        else {
+            return nil
+        }
+
+        let version = String(xml[range])
+
+        return validVersion(version) ? version : nil
+    }
+
     public static func editionMatches(_ edition: String?, expected: String) -> Bool {
         guard let edition, !edition.isEmpty else {
             return true

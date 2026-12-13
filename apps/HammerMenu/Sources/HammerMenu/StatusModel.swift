@@ -26,6 +26,9 @@ final class StatusModel: ObservableObject {
     @Published var installingUpdate = false
     @Published var updateInstallMessage: String?
     @Published var autoCheckUpdates = true
+    @Published var edition: Edition = .community
+    @Published var capabilities: Capabilities = .community
+    @Published var licenseState: LicenseState = .community
 
     private let notificationsKey = "HammerMenu.notificationsEnabled"
     private let autoCheckKey = "HammerMenu.autoCheckUpdates"
@@ -42,8 +45,13 @@ final class StatusModel: ObservableObject {
         notificationsEnabled = UserDefaults.standard.bool(forKey: notificationsKey)
         autoCheckUpdates = UserDefaults.standard.object(forKey: autoCheckKey) as? Bool ?? true
         refreshLaunchAtLogin()
+        refreshEdition()
 
         if demo {
+            if edition == .enterprise {
+                capabilities = .enterprise
+                licenseState = .licensed(.preview)
+            }
             status = PreviewData.status
             doctorReport = PreviewData.doctor
             engineAvailable = true
@@ -121,6 +129,7 @@ final class StatusModel: ObservableObject {
             return
         }
 
+        refreshEdition()
         loading = true
         defer { loading = false }
 
@@ -436,6 +445,13 @@ final class StatusModel: ObservableObject {
         self.enginePath = path
         engineAvailable = Config.isExecutable(path)
         _ = await saveSettings(enginePath: path, hammerURL: Config.hammerURL?.absoluteString ?? "")
+    }
+
+    func refreshEdition() {
+        let resolved = EditionResolver.resolve()
+        edition = resolved.edition
+        capabilities = resolved.capabilities
+        licenseState = resolved.state
     }
 
     func refreshLaunchAtLogin() {

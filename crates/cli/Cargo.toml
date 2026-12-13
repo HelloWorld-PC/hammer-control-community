@@ -12,6 +12,7 @@ homepage.workspace = true
 [dependencies]
 patch-engine-core.workspace = true
 patch-engine-protocol.workspace = true
+patch-engine-pq = { path = "../pq", version = "0.2.5" }
 clap.workspace = true
 jiff.workspace = true
 tokio.workspace = true

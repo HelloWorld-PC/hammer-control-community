@@ -44,7 +44,12 @@ final class StatusModel: ObservableObject {
     private var previousPendingCount = 0
 
     init(autoRefresh: Bool = true, isPreview: Bool = false) {
-        let demo = isPreview || ProcessInfo.processInfo.arguments.contains("--demo")
+        #if DEBUG
+            let demoArgument = ProcessInfo.processInfo.arguments.contains("--demo")
+        #else
+            let demoArgument = false
+        #endif
+        let demo = isPreview || demoArgument
 
         self.isPreview = demo
         notificationsEnabled = UserDefaults.standard.bool(forKey: notificationsKey)
@@ -589,7 +594,7 @@ final class StatusModel: ObservableObject {
     }
 
     func reportEnrollment() async {
-        guard let enrollment else {
+        guard capabilities.fleetReporting, case .licensed = licenseState, let enrollment else {
             return
         }
 
@@ -619,7 +624,7 @@ final class StatusModel: ObservableObject {
     }
 
     func reportIfDue() async {
-        guard let enrollment else {
+        guard capabilities.fleetReporting, case .licensed = licenseState, let enrollment else {
             return
         }
 
@@ -637,10 +642,7 @@ final class StatusModel: ObservableObject {
     private static func writeLicense(_ license: EnterpriseLicense) throws {
         let url = URL(fileURLWithPath: LicenseStore.localPath)
 
-        try FileManager.default.createDirectory(
-            at: url.deletingLastPathComponent(),
-            withIntermediateDirectories: true
-        )
+        try Config.ensureSupportDirectory()
 
         let data = try JSONEncoder().encode(license)
         try data.write(to: url, options: [.atomic])

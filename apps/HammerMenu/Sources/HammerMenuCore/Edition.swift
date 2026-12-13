@@ -37,6 +37,37 @@ public struct Capabilities: Equatable, Sendable {
         selfUpdate: false
     )
 
+    public static let locked = Capabilities(
+        controlPlane: false,
+        fleetReporting: false,
+        evidence: false,
+        integrations: false,
+        identity: false,
+        audit: false,
+        enterpriseModules: false,
+        selfUpdate: false
+    )
+
+    public static func from(features: [String]) -> Capabilities? {
+        let unique = Set(features)
+        let known = Set(enterpriseFeatureKeys)
+
+        guard !unique.isEmpty, unique.count == features.count, unique.isSubset(of: known) else {
+            return nil
+        }
+
+        return Capabilities(
+            controlPlane: unique.contains("control_plane"),
+            fleetReporting: unique.contains("fleet_reporting"),
+            evidence: unique.contains("evidence"),
+            integrations: unique.contains("integrations"),
+            identity: unique.contains("identity"),
+            audit: unique.contains("audit"),
+            enterpriseModules: unique.contains("enterprise_modules"),
+            selfUpdate: false
+        )
+    }
+
     public static let enterpriseFeatureKeys = [
         "control_plane",
         "fleet_reporting",
@@ -74,14 +105,18 @@ public enum EditionResolver {
         }
 
         guard let license = LicenseStore.load() else {
-            return (.enterprise, .community, .missing)
+            return (.enterprise, .locked, .missing)
         }
 
         do {
             let verified = try LicenseVerifier.verify(license, now: now)
-            return (.enterprise, .enterprise, .licensed(verified))
+            guard let capabilities = Capabilities.from(features: verified.features) else {
+                return (.enterprise, .locked, .invalid("The license grants no usable features."))
+            }
+
+            return (.enterprise, capabilities, .licensed(verified))
         } catch {
-            return (.enterprise, .community, .invalid(error.localizedDescription))
+            return (.enterprise, .locked, .invalid(error.localizedDescription))
         }
     }
 }

@@ -9,13 +9,15 @@ final class EnterpriseLicenseTests: XCTestCase {
         key: Curve25519.Signing.PrivateKey,
         organization: String = "Acme",
         plan: String = "enterprise",
+        features: [String] = Capabilities.enterpriseFeatureKeys,
+        issuedAt: String = "2026-01-01T00:00:00Z",
         expiresAt: String = "2099-01-01T00:00:00Z"
     ) throws -> EnterpriseLicense {
         let unsigned = EnterpriseLicense(
             organization: organization,
             plan: plan,
-            features: Capabilities.enterpriseFeatureKeys,
-            issuedAt: "2026-01-01T00:00:00Z",
+            features: features,
+            issuedAt: issuedAt,
             expiresAt: expiresAt,
             signature: ""
         )
@@ -40,6 +42,49 @@ final class EnterpriseLicenseTests: XCTestCase {
         XCTAssertNoThrow(
             try LicenseVerifier.verify(license, publicKeyBase64: publicKey)
         )
+    }
+
+    func testAFutureDatedLicenseIsRejected() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let license = try signed(key: key, issuedAt: "2099-01-01T00:00:00Z")
+        let publicKey = key.publicKey.rawRepresentation.base64EncodedString()
+
+        XCTAssertThrowsError(
+            try LicenseVerifier.verify(license, publicKeyBase64: publicKey)
+        ) { error in
+            XCTAssertEqual(error as? LicenseError, .notYetValid)
+        }
+    }
+
+    func testAnUnsupportedFeatureIsRejected() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let license = try signed(key: key, features: ["root_everything"])
+        let publicKey = key.publicKey.rawRepresentation.base64EncodedString()
+
+        XCTAssertThrowsError(
+            try LicenseVerifier.verify(license, publicKeyBase64: publicKey)
+        ) { error in
+            XCTAssertEqual(error as? LicenseError, .unsupportedFeature)
+        }
+    }
+
+    func testAFleetLicenseDoesNotGrantEnterpriseModules() throws {
+        let capabilities = Capabilities.from(features: [
+            "control_plane",
+            "fleet_reporting",
+            "evidence",
+        ])
+
+        XCTAssertEqual(capabilities?.fleetReporting, true)
+        XCTAssertEqual(capabilities?.evidence, true)
+        XCTAssertEqual(capabilities?.enterpriseModules, false)
+        XCTAssertEqual(capabilities?.selfUpdate, false)
+    }
+
+    func testUnknownAndDuplicateFeaturesAreRejected() {
+        XCTAssertNil(Capabilities.from(features: []))
+        XCTAssertNil(Capabilities.from(features: ["control_plane", "control_plane"]))
+        XCTAssertNil(Capabilities.from(features: ["control_plane", "unknown"]))
     }
 
     func testAnInvalidSignatureIsRejected() throws {

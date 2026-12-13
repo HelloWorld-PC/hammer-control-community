@@ -62,10 +62,7 @@ enum EnrollmentStore {
     static func save(_ enrollment: Enrollment) throws {
         let data = try JSONEncoder().encode(enrollment)
 
-        try FileManager.default.createDirectory(
-            at: Config.supportDirectory,
-            withIntermediateDirectories: true
-        )
+        try Config.ensureSupportDirectory()
         try data.write(to: path, options: [.atomic])
         try FileManager.default.setAttributes(
             [.posixPermissions: 0o600],

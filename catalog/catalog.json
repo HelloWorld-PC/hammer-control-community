@@ -2364,6 +2364,26 @@
         ]
       },
       {
+        "id": "xquartz",
+        "name": "XQuartz",
+        "bundle_id": "org.xquartz.X11",
+        "install_path": "/Applications/Utilities/XQuartz.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/xquartz.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "NA574AWV7E",
+        "blocking_processes": [
+          "X11",
+          "XQuartz"
+        ]
+      },
+      {
         "id": "zed",
         "name": "Zed",
         "bundle_id": "dev.zed.Zed",
@@ -2402,6 +2422,6 @@
       }
     ]
   },
-  "signature": "c6e4451463018c43471bcd0c093a53e2123e395dd15baae55c82f4c40ee24c2681efc4e26db7e002ac06f2bf5df008f6816ef1febce0900d3c66fb79bc8e9f00",
-  "generated_at": "2026-12-13T17:54:57.646092Z"
+  "signature": "bfe8b273841b98ccf7e70e35002ed9d64b9d472268f3a2cfd9373bbf9715136db99e6116d3ceb39ccaf3740c6a3a1ce4c9414e402af3c74b7d0695544983e30c",
+  "generated_at": "2026-12-13T17:55:46.237354Z"
 }

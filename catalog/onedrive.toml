@@ -7,6 +7,16 @@ install_mode = "update_only"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["OneDrive"]
 
+sha256_universal = "34705b81345f91616e5a5feeacc0d5b2bd4e8c5fdd9068f8f4872edc3e276461"
+last_verified_at = "2026-12-13"
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage"
+support_url = "https://support.microsoft.com/onedrive"
+category = "productivity"
+tags = ["productivity", "storage", "cloud"]
+channel = "stable"
+pkg_receipt_id = "com.microsoft.OneDrive"
+self_updating = true
 [download_url]
 universal = "https://oneclient.sfx.ms/Mac/Installers/26.228.1122.0003/universal/OneDrive.pkg"
 

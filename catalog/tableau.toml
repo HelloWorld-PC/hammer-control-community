@@ -7,6 +7,14 @@ install_mode = "update_only"
 expected_team_id = "QJ4XPRK37C"
 blocking_processes = ["Tableau Desktop"]
 
+sha256_arm64 = "843b6952786cd6cb95134e596f6a40cd63c3db532ccac142ca000a80e1b9dbb9"
+last_verified_at = "2026-12-13"
+vendor = "Salesforce"
+homepage_url = "https://www.tableau.com/products/desktop"
+support_url = "https://www.tableau.com/support"
+category = "productivity"
+tags = ["productivity", "analytics", "bi"]
+channel = "stable"
 [download_url]
 arm64 = "https://downloads.tableau.com/esdalt/2026.3.2/TableauDesktop-2026-3-2-arm64.dmg"
 

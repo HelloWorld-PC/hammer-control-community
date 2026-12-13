@@ -6,8 +6,16 @@ installer_type = "dmg"
 expected_team_id = "4FG648TM2A"
 blocking_processes = ["Keka"]
 
+sha256_universal = "25a4daf0492b7e3bca043c8a7ba1ae97507dd8dbf872811daf74b01f16a12125"
+last_verified_at = "2026-12-13"
+vendor = "aone"
+homepage_url = "https://www.keka.io/"
+category = "utility"
+tags = ["utility", "archive"]
+channel = "stable"
+self_updating = true
 [download_url]
-universal = "https://d.keka.io/"
+universal = "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -1,21 +1,44 @@
 #!/usr/bin/env python3
-"""Refresh the catalog entries whose vendors publish moving targets."""
+"""Refresh the catalog entries whose vendors publish moving targets.
+
+The daily job also verifies every entry through ``patch-engine check`` and
+records a freshness stamp. Only entries that changed, or whose stamp is older
+than a week, are rewritten, so a quiet night does not produce a 128-file PR.
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import re
 import sys
+import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+
+from installomator_coverage import download_urls_for, parse_toml
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 USER_AGENT = "patch-engine-catalog-refresh/1.0"
+STAMP_AFTER_DAYS = 7
+STALE_AFTER_DAYS = 14
+
+
+def request_headers(url: str) -> dict[str, str]:
+    headers = {"User-Agent": USER_AGENT}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and urllib.parse.urlsplit(url).hostname == "api.github.com":
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
 
 
 def fetch(url: str) -> str:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    request = urllib.request.Request(url, headers=request_headers(url))
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read().decode("utf-8")
 
@@ -24,10 +47,13 @@ def fetch_json(url: str):
     return json.loads(fetch(url))
 
 
+def escaped(value: str) -> str:
+    return value.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def set_value(text: str, section: str, key: str, value: str) -> str:
     lines = text.splitlines()
     current = None
-    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
     pattern = re.compile(rf'^(\s*{re.escape(key)}\s*=\s*").*("\s*)$')
 
     for index, line in enumerate(lines):
@@ -39,10 +65,34 @@ def set_value(text: str, section: str, key: str, value: str) -> str:
             continue
         match = pattern.match(line)
         if match:
-            lines[index] = f"{match.group(1)}{escaped}{match.group(2)}"
+            lines[index] = f"{match.group(1)}{escaped(value)}{match.group(2)}"
             return "\n".join(lines) + "\n"
 
     raise SystemExit(f"could not find [{section}] {key} in catalog entry")
+
+
+def set_top_level(text: str, key: str, value: str) -> str:
+    """Set a top-level key, inserting it before the first table if needed."""
+    lines = text.splitlines()
+    pattern = re.compile(rf'^(\s*{re.escape(key)}\s*=\s*").*("\s*)$')
+    first_section = None
+
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            first_section = index
+            break
+        match = pattern.match(line)
+        if match:
+            lines[index] = f"{match.group(1)}{escaped(value)}{match.group(2)}"
+            return "\n".join(lines) + "\n"
+
+    new_line = f'{key} = "{escaped(value)}"'
+    if first_section is None:
+        lines.append(new_line)
+    else:
+        lines.insert(first_section, new_line)
+    return "\n".join(lines) + "\n"
 
 
 def update(path: Path, section: str, key: str, value: str) -> bool:
@@ -54,13 +104,101 @@ def update(path: Path, section: str, key: str, value: str) -> bool:
     return True
 
 
+def update_top_level(path: Path, key: str, value: str) -> bool:
+    text = path.read_text()
+    updated = set_top_level(text, key, value)
+    if updated == text:
+        return False
+    path.write_text(updated)
+    return True
+
+
 def exists(url: str) -> bool:
-    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    request = urllib.request.Request(
+        url, method="HEAD", headers=request_headers(url)
+    )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             return response.status == 200
     except Exception:
         return False
+
+
+def load_check_report(path: Path | None) -> dict[str, dict]:
+    if path is None:
+        return {}
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as error:
+        raise SystemExit(f"could not read check report {path}: {error}")
+    return {
+        str(row.get("app_id")): row
+        for row in data.get("apps", [])
+        if row.get("app_id")
+    }
+
+
+def parse_day(value: str) -> date:
+    return datetime.strptime(value, "%Y-%m-%d").date()
+
+
+def age_days(value: str | None, today: date) -> int | None:
+    if not value:
+        return None
+    try:
+        return (today - parse_day(value)).days
+    except ValueError:
+        return None
+
+
+def valid_sha256(value: object) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(character in "0123456789abcdefABCDEF" for character in value)
+    )
+
+
+def hash_value(value: object) -> str | None:
+    if valid_sha256(value):
+        return str(value)
+    if isinstance(value, dict):
+        for key in ("arm64", "universal", "x86_64"):
+            candidate = value.get(key)
+            if valid_sha256(candidate):
+                return str(candidate)
+        for candidate in value.values():
+            if valid_sha256(candidate):
+                return str(candidate)
+    return None
+
+
+def cask_hash_for(cask: dict, url: str) -> str | None:
+    if cask.get("url") == url:
+        digest = hash_value(cask.get("sha256"))
+        if digest:
+            return digest
+    for variation in (cask.get("variations") or {}).values():
+        if not isinstance(variation, dict) or variation.get("url") != url:
+            continue
+        digest = hash_value(variation.get("sha256"))
+        if digest:
+            return digest
+    return None
+
+
+def update_hashes(path: Path, cask: dict) -> int:
+    data = parse_toml(path.read_text())
+    urls = data.get("download_url") or {}
+    changed = 0
+    for architecture in ("arm64", "x86_64", "universal"):
+        url = urls.get(architecture)
+        if not url:
+            continue
+        digest = cask_hash_for(cask, str(url))
+        if digest:
+            changed += update_top_level(path, f"sha256_{architecture}", digest)
+    return changed
 
 
 def refresh_python() -> int:
@@ -148,46 +286,206 @@ def refresh_drawio() -> int:
     if not exists(url):
         raise SystemExit(f"draw.io release has no universal dmg: {url}")
     print(f"draw.io: {version}")
-    return update(CATALOG / "draw.io.toml", "download_url", "universal", url)
+    changed = update(CATALOG / "draw.io.toml", "download_url", "universal", url)
+    published = str(data.get("published_at") or "")[:10]
+    if published:
+        changed += update_top_level(CATALOG / "draw.io.toml", "published_at", published)
+    return changed
 
 
-def update_download_url(path: Path, url: str) -> int:
+def update_download_urls(path: Path, cask: dict) -> int:
+    """Update every architecture URL the entry already has."""
+    urls = download_urls_for(cask, None)
+    if not urls:
+        return 0
     text = path.read_text()
-    for key in ("universal", "arm64", "x86_64"):
+    changed = 0
+    for key, url in urls.items():
         if re.search(rf"^\s*{key}\s*=", text, re.M):
-            return update(path, "download_url", key, url)
-    return 0
+            changed += update(path, "download_url", key, url)
+    return changed
 
 
-def refresh_homebrew() -> int:
+def refresh_homebrew(failed: set[str]) -> int:
     mapping = json.loads((ROOT / "scripts" / "homebrew-casks.json").read_text())
     changed = 0
     for app_id, token in sorted(mapping.items()):
         path = CATALOG / f"{app_id}.toml"
         if not path.exists():
             continue
-        data = fetch_json(f"https://formulae.brew.sh/api/cask/{token}.json")
+        try:
+            data = fetch_json(f"https://formulae.brew.sh/api/cask/{token}.json")
+        except Exception as error:  # noqa: BLE001 - report and keep going
+            failed.add(app_id)
+            print(f"failed homebrew {app_id}: {error}")
+            continue
         url = data.get("url")
         if isinstance(url, dict):
             url = url.get("arm64") or url.get("universal") or next(iter(url.values()), None)
         if not isinstance(url, str) or not url:
             continue
-        changed += update_download_url(path, url)
+        try:
+            changed += update_download_urls(path, data)
+            changed += update_hashes(path, data)
+        except Exception as error:  # noqa: BLE001 - report and keep going
+            failed.add(app_id)
+            print(f"failed homebrew {app_id}: {error}")
+            continue
         print(f"homebrew {app_id}: {data.get('version')}")
     return changed
 
 
-def main() -> int:
-    changed = (
-        refresh_python()
-        + refresh_node()
-        + refresh_cursor()
-        + refresh_sublime()
-        + refresh_drawio()
-        + refresh_homebrew()
+def sparkle_published_at(url: str) -> str | None:
+    root = ET.fromstring(fetch(url))
+    dates = []
+    for value in root.iter("pubDate"):
+        text = (value.text or "").strip()
+        if not text:
+            continue
+        try:
+            dates.append(parsedate_to_datetime(text).date())
+        except (TypeError, ValueError):
+            continue
+    return max(dates).isoformat() if dates else None
+
+
+def refresh_published_dates() -> int:
+    """Fill published_at from Sparkle feeds; failures do not fail the app."""
+    changed = 0
+    for path in sorted(CATALOG.glob("*.toml")):
+        data = parse_toml(path.read_text())
+        source = data.get("version_source") or {}
+        if source.get("type") != "sparkle_feed":
+            continue
+        url = source.get("url")
+        if not isinstance(url, str) or not url:
+            continue
+        try:
+            published = sparkle_published_at(url)
+        except Exception as error:  # noqa: BLE001 - the check report is authoritative
+            print(f"no sparkle date for {path.stem}: {error}")
+            continue
+        if published:
+            changed += update_top_level(path, "published_at", published)
+    return changed
+
+
+def stamp_entries(
+    check_rows: dict[str, dict],
+    content_changed: set[str],
+    today: date,
+    failed: set[str],
+) -> set[str]:
+    """Stamp successful entries when they changed or the stamp is due."""
+    if not check_rows:
+        print("no check report; freshness stamps were not updated")
+        return set()
+
+    stamped: set[str] = set()
+    for path in sorted(CATALOG.glob("*.toml")):
+        data = parse_toml(path.read_text())
+        app_id = str(data.get("id") or path.stem)
+        if app_id in failed:
+            continue
+        row = check_rows.get(app_id)
+        if row is None:
+            continue
+        if row.get("status") == "error":
+            failed.add(app_id)
+            continue
+        existing = data.get("last_verified_at")
+        days = age_days(existing, today)
+        if app_id in content_changed or days is None or days > STAMP_AFTER_DAYS:
+            if update_top_level(path, "last_verified_at", today.isoformat()):
+                stamped.add(app_id)
+    return stamped
+
+
+def stale_entries(today: date) -> set[str]:
+    stale: set[str] = set()
+    for path in sorted(CATALOG.glob("*.toml")):
+        data = parse_toml(path.read_text())
+        app_id = str(data.get("id") or path.stem)
+        days = age_days(data.get("last_verified_at"), today)
+        if days is None or days > STALE_AFTER_DAYS:
+            stale.add(app_id)
+    return stale
+
+
+def main(argv: list[str] | None = None) -> int:
+    global CATALOG
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog", type=Path, default=CATALOG)
+    parser.add_argument("--check-report", type=Path)
+    parser.add_argument("--summary-json", type=Path)
+    parser.add_argument(
+        "--today",
+        help="YYYY-MM-DD used for freshness stamps (default: UTC today)",
     )
+    args = parser.parse_args(argv)
+
+    CATALOG = args.catalog
+    today = parse_day(args.today) if args.today else datetime.now(timezone.utc).date()
+
+    before = {
+        path: path.read_text()
+        for path in CATALOG.glob("*.toml")
+    }
+    failed: set[str] = set()
+
+    refreshers = [
+        ("python", refresh_python, {"python-3.14", "python-3.15"}),
+        ("node", refresh_node, {"node-lts"}),
+        ("cursor", refresh_cursor, {"cursor"}),
+        ("sublime", refresh_sublime, {"sublime-text"}),
+        ("draw.io", refresh_drawio, {"draw.io"}),
+    ]
+    for name, refresher, app_ids in refreshers:
+        try:
+            refresher()
+        except Exception as error:  # noqa: BLE001 - keep the rest of the catalog moving
+            failed.update(app_ids)
+            print(f"failed {name}: {error}")
+
+    try:
+        refresh_homebrew(failed)
+    except Exception as error:  # noqa: BLE001 - report and keep going
+        print(f"failed homebrew map: {error}")
+
+    refresh_published_dates()
+
+    content_changed = {
+        path.stem
+        for path, text in before.items()
+        if path.exists() and path.read_text() != text
+    }
+    check_rows = load_check_report(args.check_report)
+    stamped = stamp_entries(check_rows, content_changed, today, failed)
+    stale = stale_entries(today)
+
+    summary = {
+        "today": today.isoformat(),
+        "updated": sorted(content_changed),
+        "verified_only": sorted(stamped - content_changed),
+        "failed": sorted(failed),
+        "stale": sorted(stale),
+    }
+    print(
+        "catalog refresh: "
+        f"{len(summary['updated'])} updated, "
+        f"{len(summary['verified_only'])} verified only, "
+        f"{len(summary['failed'])} failed, "
+        f"{len(summary['stale'])} stale"
+    )
+    if summary["failed"]:
+        print("failed apps: " + ", ".join(summary["failed"]))
+    if summary["stale"]:
+        print("stale apps: " + ", ".join(summary["stale"]))
+    if args.summary_json:
+        args.summary_json.write_text(json.dumps(summary, indent=2) + "\n")
+
     print("claude/grok: pinned vendor feeds stay manual")
-    if changed:
+    if content_changed or stamped:
         print("catalog entries changed; re-sign before merging")
     else:
         print("catalog is current")

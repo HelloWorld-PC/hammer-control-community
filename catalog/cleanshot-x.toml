@@ -7,6 +7,14 @@ install_mode = "update_only"
 expected_team_id = "AFJU4P8ZV4"
 blocking_processes = ["CleanShot X"]
 
+sha256_universal = "81f85cd85f4deccc1edf2f9172a85b31f9c62e69811887139cf84cbdb41544ad"
+last_verified_at = "2026-12-13"
+vendor = "MakeTheWeb"
+homepage_url = "https://cleanshot.com/"
+category = "utility"
+tags = ["utility", "screenshot"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg"
 

@@ -6,6 +6,14 @@ installer_type = "dmg"
 expected_team_id = "XSYZ3E4B7D"
 blocking_processes = ["Rectangle"]
 
+sha256_universal = "4dec773a2f550d64147d88e07d987ce8119bdff045f1c6993a9a5eeb9f68496c"
+last_verified_at = "2026-12-13"
+vendor = "Ryan Hanson"
+homepage_url = "https://rectangleapp.com/"
+category = "utility"
+tags = ["utility", "window-management"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.dmg"
 

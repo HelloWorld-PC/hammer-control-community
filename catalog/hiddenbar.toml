@@ -1,0 +1,24 @@
+# Generated from Installomator label "hiddenbar" and Homebrew cask "hiddenbar".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "hiddenbar"
+name = "Hidden Bar"
+bundle_id = "com.dwarvesv.minimalbar"
+install_path = "/Applications/Hidden Bar.app"
+installer_type = "zip"
+expected_team_id = "W777S7V8TN"
+
+sha256_universal = "3aeacbeacdcc52b6095da6084d1c7f7c4df2e0c6d09421ff3ebbc0b4717c7d09"
+last_verified_at = "2026-12-13"
+vendor = "Console Labs"
+homepage_url = "https://github.com/consolelabs/hidden/"
+release_notes_url = "https://github.com/consolelabs/hidden/releases"
+category = "utility"
+tags = ["utility", "menu-bar"]
+channel = "stable"
+[download_url]
+universal = "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/hiddenbar.json"
+json_pointer = "/version"

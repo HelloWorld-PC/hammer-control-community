@@ -6,6 +6,14 @@ installer_type = "pkg_in_dmg"
 expected_team_id = "PKV8ZPD836"
 blocking_processes = ["GPG Keychain"]
 
+sha256_universal = "57468a4adc55d954ead4fe1f88b07eac1b70ada40fcbc810765fd521ef21eef1"
+last_verified_at = "2026-12-13"
+vendor = "GPGTools"
+homepage_url = "https://gpgtools.org/"
+category = "security_agent"
+tags = ["security", "encryption", "pgp"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://releases.gpgtools.org/GPG_Suite-2023.3.dmg"
 

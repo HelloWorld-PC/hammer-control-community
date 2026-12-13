@@ -6,6 +6,15 @@ installer_type = "dmg"
 expected_team_id = "W8F64X92K3"
 blocking_processes = ["Grammarly Desktop", "Grammarly"]
 
+published_at = "2026-12-09"
+last_verified_at = "2026-12-13"
+vendor = "Grammarly"
+homepage_url = "https://www.grammarly.com/desktop"
+support_url = "https://support.grammarly.com/"
+category = "productivity"
+tags = ["productivity", "writing"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://download-mac.grammarly.com/Grammarly.dmg"
 

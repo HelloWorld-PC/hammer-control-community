@@ -9,20 +9,29 @@ The `catalog refresh` workflow checks them daily and opens or updates a PR. Rout
 
 ## Schedule
 
-- **Cron:** every day at `06:17 UTC`.
+- **Cron:** every day at `00:17 UTC` (02:17 or 03:17 in Europe/Athens, depending on DST).
 - **Manual:** `gh workflow run catalog-refresh.yml`.
 
 ## What it does
 
 1. Checks out the repo with a token that can push and open PRs.
-2. Runs `scripts/refresh-catalog.py`, which updates the Python, Node and Cursor entries from their vendor endpoints.
-3. Detects whether `catalog/` changed.
-4. Signs the refreshed catalog with `CATALOG_SIGNING_KEY` and verifies it against `catalog/catalog.pub`.
-5. Runs a live `check` against the signed manifest and fails on any error row.
-6. Runs `scripts/verify_catalog_refresh.py`, which compares the refreshed catalog with the pre-refresh commit.
-7. Force-pushes the `catalog-refresh` branch and opens or updates the PR.
-8. If the gate passed, `CATALOG_AUTO_MERGE` is `true` and `CATALOG_REFRESH_TOKEN` is set, enables auto-merge. GitHub merges when every required check is green.
-9. Without a PAT, dispatches `ci.yml` on the branch as a fallback, because a `GITHUB_TOKEN` push does not trigger `pull_request` workflows.
+2. Runs `patch-engine check --json` over every signed catalog entry. The report is passed to the refresh script and is the source of truth for "verified".
+3. Runs `scripts/refresh-catalog.py`, which:
+   - updates Python, Node, Cursor, Sublime, draw.io and Homebrew-backed URLs,
+   - writes per-architecture `sha256_*` values from the Homebrew cask API,
+   - records `published_at` from draw.io and Sparkle appcasts,
+   - stamps `last_verified_at` on entries that changed or are more than seven days old.
+4. Detects whether `catalog/` changed.
+5. Signs the refreshed catalog with `CATALOG_SIGNING_KEY` and verifies it against `catalog/catalog.pub`.
+6. Runs a live `check` against the signed manifest and fails on any error row.
+7. Runs `scripts/verify_catalog_refresh.py`, which compares the refreshed catalog with the pre-refresh commit.
+8. Force-pushes the `catalog-refresh` branch and opens or updates the PR.
+9. If the gate passed, `CATALOG_AUTO_MERGE` is `true` and `CATALOG_REFRESH_TOKEN` is set, enables auto-merge. GitHub merges when every required check is green.
+10. Without a PAT, dispatches `ci.yml` on the branch as a fallback, because a `GITHUB_TOKEN` push does not trigger `pull_request` workflows.
+
+The script prints a summary — updated, verified only, failed and stale. An entry
+that cannot be verified keeps its old `last_verified_at`; after 14 days it is
+listed in a rolling **Catalog freshness report** issue.
 
 ## Auto-merge and the verification gate
 
@@ -30,17 +39,21 @@ A routine refresh merges itself; anything else waits for a human. The gate allow
 
 - `download_url` values,
 - `version_source.url` when the source type is unchanged,
-- `sha256`,
+- `sha256`, `sha256_arm64`, `sha256_x86_64` and `sha256_universal`,
+- `published_at` and `last_verified_at`,
 - a version that moves forward.
 
 It refuses:
 
 - an app added or removed,
-- `expected_team_id`, `bundle_id`, `install_path`, `installer_type`, `install_mode`, `managed_by`, `installed_version_key`, `min_os` or `blocking_processes` changed,
+- `expected_team_id`, `bundle_id`, `install_path`, `installer_type`, `install_mode`, `managed_by`, `installed_version_key`, `min_os`, `blocking_processes`, `vendor`, `homepage_url`, `support_url`, `release_notes_url`, `category`, `tags`, `channel`, `self_updating`, `pkg_receipt_id`, `requires_restart`, `relaunch_apps` or `eol_date` changed,
 - a `version_source.type` change or a different set of download URL keys,
 - a version regression,
 - a URL host change, a non-HTTPS URL or a live check that does not return a file,
 - a missing signature.
+
+Metadata is deliberately review-only. The nightly job updates freshness,
+digests and URLs; it does not silently rewrite policy or identity.
 
 Auto-merge needs three things:
 
@@ -64,9 +77,21 @@ The public half is `catalog/catalog.pub`, the development key committed to the r
 Rotating the committed key strands clients that embed the old public key. Follow the overlap sequence in [Catalog trust](/patch-engine/concepts/catalog-trust/#rotation), and never replace `catalog/catalog.pub` in a PR that only means to refresh versions.
 :::
 
-## What is pinned
+## Discovering new apps
 
-The refresh script updates only entries with a moving vendor target. Claude and Grok remain pinned and need manual review when their feeds change. Everything else is left alone.
+The daily job only refreshes entries that already exist. New applications come from the weekly [Installomator discovery](/patch-engine/guides/installomator/) job, which compares upstream labels with `catalog/`, ranks the gap and opens a review PR with a bounded batch of drafts.
+
+## What is automated
+
+The refresh script updates entries with a moving vendor target and verifies
+everything else without rewriting it. Claude and Grok remain pinned and need
+manual review when their feeds change. The PR reports "verified only" separately
+from "updated", so the catalog does not claim URL automation it does not have.
+
+For the vendor-specific entries the script cannot update, the next step is a
+per-vendor adapter for the largest vendors. A `download_url_template` with
+`{version}` can follow for simple version-in-URL cases, rather than a larger
+pile of one-off Python.
 
 ## Inspecting the diff
 

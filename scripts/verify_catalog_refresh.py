@@ -28,7 +28,14 @@ USER_AGENT = "patch-engine-catalog-gate/1"
 VERSION_RE = re.compile(r"(\d+\.\d+(?:\.\d+)*)")
 
 # Fields that may change during a routine refresh.
-ALLOWED_FIELDS = ("sha256",)
+ALLOWED_FIELDS = (
+    "sha256",
+    "sha256_arm64",
+    "sha256_x86_64",
+    "sha256_universal",
+    "published_at",
+    "last_verified_at",
+)
 
 # Any change to these needs a human: they change what gets installed or where.
 FORBIDDEN_FIELDS = (
@@ -43,6 +50,18 @@ FORBIDDEN_FIELDS = (
     "min_os",
     "blocking_processes",
     "expected_team_id",
+    "vendor",
+    "homepage_url",
+    "support_url",
+    "release_notes_url",
+    "category",
+    "tags",
+    "channel",
+    "self_updating",
+    "pkg_receipt_id",
+    "requires_restart",
+    "relaunch_apps",
+    "eol_date",
 )
 
 

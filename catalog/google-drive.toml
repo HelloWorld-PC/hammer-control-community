@@ -8,6 +8,14 @@ installer_type = "pkg_in_dmg"
 expected_team_id = "EQHXZ8M8AV"
 blocking_processes = ["Google Docs", "Google Drive", "Google Sheets", "Google Slides"]
 
+last_verified_at = "2026-12-13"
+vendor = "Google"
+homepage_url = "https://www.google.com/drive/"
+support_url = "https://support.google.com/drive"
+category = "productivity"
+tags = ["productivity", "storage", "cloud"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://dl.google.com/drive-file-stream/GoogleDrive.dmg"
 

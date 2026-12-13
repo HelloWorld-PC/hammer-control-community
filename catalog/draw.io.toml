@@ -6,6 +6,16 @@ installer_type = "dmg"
 expected_team_id = "UZEUFB4N53"
 blocking_processes = ["draw.io"]
 
+published_at = "2026-12-03"
+last_verified_at = "2026-12-13"
+vendor = "JGraph"
+homepage_url = "https://www.drawio.com/"
+release_notes_url = "https://github.com/jgraph/drawio-desktop/releases"
+category = "productivity"
+tags = ["productivity", "diagrams"]
+channel = "stable"
+relaunch_apps = ["draw.io"]
+self_updating = true
 [download_url]
 universal = "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-universal-32.8.0.dmg"
 

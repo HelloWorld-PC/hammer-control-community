@@ -1,0 +1,24 @@
+# Generated from Installomator label "betterdisplay" and Homebrew cask "betterdisplay".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "betterdisplay"
+name = "BetterDisplay"
+bundle_id = "pro.betterdisplay.BetterDisplay"
+install_path = "/Applications/BetterDisplay.app"
+installer_type = "dmg"
+expected_team_id = "299YSU96J7"
+
+sha256_universal = "856cd8a0f5fa78d270aa9b71960789d58175e7c70df8de9ec5b6d267ee7eb1c9"
+last_verified_at = "2026-12-13"
+vendor = "BetterDisplay"
+homepage_url = "https://betterdisplay.pro/"
+category = "utility"
+tags = ["utility", "display"]
+channel = "stable"
+self_updating = true
+[download_url]
+universal = "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/betterdisplay.json"
+json_pointer = "/version"

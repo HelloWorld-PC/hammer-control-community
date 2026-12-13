@@ -1,0 +1,28 @@
+# Generated from Installomator label "signal" and Homebrew cask "signal".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "signal"
+name = "Signal"
+bundle_id = "org.whispersystems.signal-desktop"
+install_path = "/Applications/Signal.app"
+installer_type = "zip"
+expected_team_id = "U68MSDN6DR"
+
+sha256_arm64 = "694929420245d91055318a9a49f863ffa7c13414b196ef2a3c587c148a5c5736"
+sha256_x86_64 = "d305625a9fff3dc89a7e84142d7e7383e2e6917cc565809b98c1fc4e775844f9"
+last_verified_at = "2026-12-13"
+vendor = "Signal Foundation"
+homepage_url = "https://signal.org/"
+support_url = "https://support.signal.org/"
+category = "communication"
+tags = ["communication", "chat", "privacy"]
+channel = "stable"
+relaunch_apps = ["Signal"]
+self_updating = true
+[download_url]
+arm64 = "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.38.0.zip"
+x86_64 = "https://updates.signal.org/desktop/signal-desktop-mac-x64-8.38.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/signal.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+# Generated from Installomator label "iina" and Homebrew cask "iina".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "iina"
+name = "IINA"
+bundle_id = "com.colliderli.iina"
+install_path = "/Applications/IINA.app"
+installer_type = "dmg"
+expected_team_id = "67CQ77V27R"
+
+sha256_universal = "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17"
+last_verified_at = "2026-12-13"
+vendor = "IINA"
+homepage_url = "https://iina.io/"
+category = "utility"
+tags = ["utility", "video", "media"]
+channel = "stable"
+self_updating = true
+[download_url]
+universal = "https://dl.iina.io/IINA.v1.5.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/iina.json"
+json_pointer = "/version"

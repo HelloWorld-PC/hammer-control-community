@@ -237,6 +237,7 @@ mod tests {
             sha256: None,
             blocking_processes: Vec::new(),
             min_os: None,
+            ..App::default()
         }
     }
 
@@ -370,6 +371,7 @@ mod min_os_tests {
             sha256: None,
             blocking_processes: Vec::new(),
             min_os: Some(min_os.into()),
+            ..App::default()
         }
     }
 

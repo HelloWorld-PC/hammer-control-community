@@ -1,0 +1,26 @@
+# Generated from Installomator label "spotify" and Homebrew cask "spotify".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "spotify"
+name = "Spotify"
+bundle_id = "com.spotify.client"
+install_path = "/Applications/Spotify.app"
+installer_type = "dmg"
+expected_team_id = "2FNC3A47ZF"
+
+last_verified_at = "2026-12-13"
+vendor = "Spotify"
+homepage_url = "https://www.spotify.com/"
+support_url = "https://support.spotify.com/"
+category = "utility"
+tags = ["utility", "audio", "media"]
+channel = "stable"
+relaunch_apps = ["Spotify"]
+self_updating = true
+[download_url]
+arm64 = "https://download.scdn.co/SpotifyARM64.dmg"
+x86_64 = "https://download.scdn.co/Spotify.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/spotify.json"
+json_pointer = "/version"

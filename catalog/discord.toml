@@ -1,0 +1,26 @@
+# Generated from Installomator label "discord" and Homebrew cask "discord".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "discord"
+name = "Discord"
+bundle_id = "com.hnc.Discord"
+install_path = "/Applications/Discord.app"
+installer_type = "dmg"
+expected_team_id = "53Q6R32WPB"
+
+sha256_universal = "f1461087c93470f38c805d0c3c8af0398ab3f0320924d77b479ed3977239d706"
+last_verified_at = "2026-12-13"
+vendor = "Discord"
+homepage_url = "https://discord.com/"
+support_url = "https://support.discord.com/"
+category = "communication"
+tags = ["communication", "chat", "voice"]
+channel = "stable"
+relaunch_apps = ["Discord"]
+self_updating = true
+[download_url]
+universal = "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/discord.json"
+json_pointer = "/version"

@@ -6,6 +6,16 @@ installer_type = "zip"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["Code", "Visual Studio Code"]
 
+last_verified_at = "2026-12-13"
+vendor = "Microsoft"
+homepage_url = "https://code.visualstudio.com/"
+support_url = "https://code.visualstudio.com/docs"
+release_notes_url = "https://code.visualstudio.com/updates"
+category = "developer_tool"
+tags = ["developer-tools", "editor", "ide"]
+channel = "stable"
+relaunch_apps = ["Visual Studio Code"]
+self_updating = true
 [download_url]
 arm64 = "https://update.code.visualstudio.com/latest/darwin-arm64/stable"
 x86_64 = "https://update.code.visualstudio.com/latest/darwin-x64/stable"

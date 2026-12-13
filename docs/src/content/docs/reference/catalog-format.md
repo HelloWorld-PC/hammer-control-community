@@ -39,9 +39,26 @@ json_pointer = "/version"
 | `managed_by` | no | `mdm`, `app_store` or `softwareupdate`; the engine never installs or updates it |
 | `expected_team_id` | yes, unless `managed_by` | Apple Team ID the app must be signed with |
 | `installed_version_key` | no | `short` (default), `bundle`, `node`, `python` or `java`; see [Installed version](#installed-version) |
-| `sha256` | no | Expected SHA-256 of the downloaded file, 64 hex characters |
+| `sha256` | no | Legacy single SHA-256 of the downloaded file, 64 hex characters |
+| `sha256_arm64` | no | SHA-256 for the arm64 artifact |
+| `sha256_x86_64` | no | SHA-256 for the x86_64 artifact |
+| `sha256_universal` | no | SHA-256 for the universal artifact |
 | `blocking_processes` | no | Process names that must be quit before installing |
 | `min_os` | no | Minimum macOS version, for example `15.0` |
+| `vendor` | no | Human-readable publisher, independent of the signing team |
+| `homepage_url` | no | Product page |
+| `support_url` | no | Vendor support page |
+| `release_notes_url` | no | Release notes or changelog |
+| `category` | no | One of `browser`, `developer_tool`, `security_agent`, `remote_access`, `communication`, `productivity` or `utility` |
+| `tags` | no | Free-form labels used by the control plane |
+| `channel` | no | Release line such as `stable`, `beta`, `esr` or `lts` |
+| `self_updating` | no | The vendor ships its own updater; the engine reports rather than fights it |
+| `pkg_receipt_id` | no | Package receipt identifier for install detection |
+| `requires_restart` | no | The app or pkg needs a restart before it is fully active |
+| `relaunch_apps` | no | Apps to reopen after an update that closed them |
+| `published_at` | no | Vendor release date, `YYYY-MM-DD` |
+| `last_verified_at` | no | Last date the catalog job confirmed the entry, `YYYY-MM-DD` |
+| `eol_date` | no | End-of-support date, `YYYY-MM-DD` |
 | `download_url` | yes, unless `managed_by` | At least one of `arm64`, `x86_64`, `universal` |
 | `version_source` | yes, unless `managed_by` | Where the latest version comes from |
 
@@ -101,6 +118,29 @@ managed_by = "app_store"
 | `status --json` | Lists it under `managed_apps`, not `pending_updates` |
 
 The engine will never install App Store/VPP apps, Safari extensions, system extensions or licensed software that needs MDM approval. An unknown `managed_by` value fails `catalog build` rather than silently becoming unmanaged.
+
+## Integrity and maintenance
+
+Per-architecture hashes fix a real bug: one `sha256` was being checked against
+whichever architecture the engine downloaded. The engine selects the digest in
+this order:
+
+1. `sha256_arm64` or `sha256_x86_64` for the chosen URL,
+2. `sha256_universal`,
+3. the legacy `sha256`.
+
+`sha256` keeps working for old entries and old agents. A new entry should use
+the per-architecture fields when the vendor publishes separate artifacts.
+
+The fields are additive. The catalog has no `deny_unknown_fields`, so an old
+agent deserializes a new entry, ignores the new fields and still verifies the
+legacy hash if one is present.
+
+`published_at`, `last_verified_at` and `eol_date` are calendar dates in
+`YYYY-MM-DD` form. `last_verified_at` is written by the nightly refresh after
+`patch-engine check` resolves the entry successfully. It is not a claim that the
+URL was downloaded, only that the version source and catalog metadata were
+resolved that day.
 
 ## Download URLs
 

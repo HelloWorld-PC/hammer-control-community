@@ -6,8 +6,18 @@ installer_type = "pkg"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["Microsoft Edge"]
 
+sha256_universal = "d4ef1b3b42b9fc2a25e9868b32887b09c7fc3c09d6f25b771ce7ea12f342b43a"
+last_verified_at = "2026-12-13"
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/edge"
+support_url = "https://support.microsoft.com/microsoft-edge"
+category = "browser"
+tags = ["browser", "chromium"]
+channel = "stable"
+relaunch_apps = ["Microsoft Edge"]
+self_updating = true
 [download_url]
-universal = "https://go.microsoft.com/fwlink/?linkid=2093504"
+universal = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg"
 
 [version_source]
 type = "redirect_header"

@@ -177,5 +177,41 @@ class GateTests(unittest.TestCase):
         self.assertEqual(payload["violations"][0]["code"], "team_id_changed")
 
 
+    def test_per_arch_hash_and_freshness_changes_are_allowed(self) -> None:
+        before = catalog(app())
+        after = catalog(
+            app(
+                sha256_arm64="a" * 64,
+                sha256_x86_64="b" * 64,
+                sha256_universal="c" * 64,
+                published_at="2026-12-01",
+                last_verified_at="2026-12-13",
+            )
+        )
+        result = gate.verify(before, after, url_checker=lambda _url: None)
+        self.assert_ok(result)
+        self.assertEqual(
+            result.changes["cursor"],
+            [
+                "last_verified_at",
+                "published_at",
+                "sha256_arm64",
+                "sha256_universal",
+                "sha256_x86_64",
+            ],
+        )
+
+    def test_metadata_change_is_refused(self) -> None:
+        before = catalog(app())
+        after = catalog(app(category="developer_tool"))
+        result = gate.verify(before, after, url_checker=lambda _url: None)
+        self.assert_refused(result, "field_changed")
+
+    def test_self_updating_change_is_refused(self) -> None:
+        before = catalog(app())
+        after = catalog(app(self_updating=True))
+        result = gate.verify(before, after, url_checker=lambda _url: None)
+        self.assert_refused(result, "field_changed")
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,25 @@
+# Generated from Installomator label "shottr" and Homebrew cask "shottr".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "shottr"
+name = "Shottr"
+bundle_id = "cc.ffitch.shottr"
+install_path = "/Applications/Shottr.app"
+installer_type = "dmg"
+expected_team_id = "2Y683PRQWN"
+
+sha256_universal = "2294be936928096f328fae2f82583c765cf5352c28b6942eabaed1cbf61369b4"
+last_verified_at = "2026-12-13"
+vendor = "Shottr"
+homepage_url = "https://shottr.cc/"
+category = "utility"
+tags = ["utility", "screenshot"]
+channel = "stable"
+self_updating = true
+[download_url]
+universal = "https://shottr.cc/dl/Shottr-1.10.0b.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/shottr.json"
+json_pointer = "/version"
+leading_version = true

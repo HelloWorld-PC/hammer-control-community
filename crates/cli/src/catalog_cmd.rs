@@ -202,6 +202,10 @@ fn lint(dir: &Path, json_output: bool) -> Result<()> {
 }
 
 fn lint_apps(apps: &[catalog::App]) -> Vec<LintIssue> {
+    lint_apps_at(apps, jiff::Timestamp::now())
+}
+
+fn lint_apps_at(apps: &[catalog::App], now: jiff::Timestamp) -> Vec<LintIssue> {
     let mut issues = Vec::new();
 
     for app in apps {
@@ -247,8 +251,44 @@ fn lint_apps(apps: &[catalog::App]) -> Vec<LintIssue> {
             }
         }
 
-        if app.sha256.is_none() && app.managed_by.is_none() {
-            issue("warning", "sha256 is not pinned".into());
+        if !app.has_pinned_digest() && app.managed_by.is_none() {
+            issue("warning", "no pinned digest for any architecture".into());
+        }
+
+        for (field, value) in [
+            ("sha256", app.sha256.as_deref()),
+            ("sha256_arm64", app.sha256_arm64.as_deref()),
+            ("sha256_x86_64", app.sha256_x86_64.as_deref()),
+            ("sha256_universal", app.sha256_universal.as_deref()),
+        ] {
+            if let Some(value) = value {
+                if !valid_hash(value) {
+                    issue("error", format!("{field} must be 64 hex characters"));
+                }
+            }
+        }
+
+        for (field, value) in [
+            ("published_at", app.published_at.as_deref()),
+            ("last_verified_at", app.last_verified_at.as_deref()),
+            ("eol_date", app.eol_date.as_deref()),
+        ] {
+            if let Some(value) = value {
+                if !valid_date(value) {
+                    issue("error", format!("{field} must look like YYYY-MM-DD"));
+                }
+            }
+        }
+
+        match &app.last_verified_at {
+            None => issue("warning", "last_verified_at is not set".into()),
+            Some(value) => {
+                if let Some(days) = days_since(value, now) {
+                    if days > 7 {
+                        issue("warning", format!("last verified {days} days ago"));
+                    }
+                }
+            }
         }
 
         if app
@@ -288,6 +328,35 @@ fn lint_apps(apps: &[catalog::App]) -> Vec<LintIssue> {
     }
 
     issues
+}
+
+fn days_since(value: &str, now: jiff::Timestamp) -> Option<i64> {
+    let timestamp = format!("{value}T00:00:00Z")
+        .parse::<jiff::Timestamp>()
+        .ok()?;
+    Some((now.as_second() - timestamp.as_second()) / 86_400)
+}
+
+fn valid_hash(value: &str) -> bool {
+    value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
+}
+
+fn valid_date(value: &str) -> bool {
+    if value.len() != 10 || &value[4..5] != "-" || &value[7..8] != "-" {
+        return false;
+    }
+    let parts: Vec<&str> = value.split('-').collect();
+    if parts.len() != 3
+        || parts
+            .iter()
+            .any(|part| part.is_empty() || !part.chars().all(|c| c.is_ascii_digit()))
+    {
+        return false;
+    }
+    let year = parts[0].parse::<u32>().unwrap_or(0);
+    let month = parts[1].parse::<u32>().unwrap_or(0);
+    let day = parts[2].parse::<u32>().unwrap_or(0);
+    year >= 1970 && (1..=12).contains(&month) && (1..=31).contains(&day)
 }
 
 fn check_url(issue: &mut impl FnMut(&'static str, String), field: &str, url: &str) {
@@ -383,6 +452,7 @@ mod tests {
             installer_type = "pkg"
             expected_team_id = "BQR82RBBHL"
             sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            last_verified_at = "2026-12-13"
             blocking_processes = ["Slack"]
             min_os = "13.0"
 
@@ -395,7 +465,69 @@ mod tests {
             json_pointer = "/version"
             "#)];
 
-        assert!(lint_apps(&apps).is_empty());
+        let now = "2026-12-13T12:00:00Z".parse::<jiff::Timestamp>().unwrap();
+        assert!(lint_apps_at(&apps, now).is_empty());
+    }
+
+    #[test]
+    fn missing_and_stale_verification_stamps_warn() {
+        let base = r#"
+            id = "slack"
+            name = "Slack"
+            bundle_id = "com.tinyspeck.slackmacgap"
+            install_path = "/Applications/Slack.app"
+            installer_type = "pkg"
+            expected_team_id = "BQR82RBBHL"
+            sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            last_verified_at = "VALUE"
+
+            [download_url]
+            universal = "https://downloads.example.test/slack.pkg"
+
+            [version_source]
+            type = "vendor_json"
+            url = "https://downloads.example.test/version.json"
+            json_pointer = "/version"
+            "#;
+        let now = "2026-12-13T12:00:00Z".parse::<jiff::Timestamp>().unwrap();
+
+        let missing = app(&base.replace(r#"last_verified_at = "VALUE""#, ""));
+        assert!(lint_apps_at(&[missing], now)
+            .iter()
+            .any(|issue| issue.message.contains("last_verified_at is not set")));
+
+        let stale = app(&base.replace("VALUE", "2026-11-01"));
+        assert!(lint_apps_at(&[stale], now)
+            .iter()
+            .any(|issue| issue.message.contains("last verified")));
+    }
+
+    #[test]
+    fn invalid_hashes_and_dates_are_errors() {
+        let apps = vec![app(r#"
+            id = "broken"
+            name = "Broken"
+            bundle_id = "com.example.broken"
+            install_path = "/Applications/Broken.app"
+            installer_type = "dmg"
+            expected_team_id = "BQR82RBBHL"
+            sha256 = "not-a-hash"
+            last_verified_at = "13-12-2026"
+
+            [download_url]
+            universal = "https://downloads.example.test/broken.dmg"
+
+            [version_source]
+            type = "fixed_url"
+            url = "https://downloads.example.test/broken-1.2.3.dmg"
+            "#)];
+        let issues = lint_apps_at(&apps, "2026-12-13T12:00:00Z".parse().unwrap());
+        assert!(issues
+            .iter()
+            .any(|issue| issue.level == "error" && issue.message.contains("sha256")));
+        assert!(issues
+            .iter()
+            .any(|issue| issue.level == "error" && issue.message.contains("last_verified_at")));
     }
 
     #[test]
@@ -432,7 +564,7 @@ mod tests {
             .any(|issue| issue.level == "warning" && issue.message.contains("http")));
         assert!(issues
             .iter()
-            .any(|issue| issue.level == "warning" && issue.message.contains("sha256")));
+            .any(|issue| issue.level == "warning" && issue.message.contains("pinned digest")));
         assert!(issues
             .iter()
             .any(|issue| issue.level == "warning" && issue.message.contains("blocking_processes")));

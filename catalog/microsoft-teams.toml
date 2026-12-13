@@ -6,6 +6,17 @@ installer_type = "pkg"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["MSTeams", "Microsoft Teams"]
 
+sha256_universal = "523c173942f1375df8c28fe9721711313cb56456257a180253a80bf27748be83"
+last_verified_at = "2026-12-13"
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/microsoft-teams/group-chat-software"
+support_url = "https://support.microsoft.com/teams"
+category = "communication"
+tags = ["communication", "chat", "video"]
+channel = "stable"
+pkg_receipt_id = "com.microsoft.teams2"
+relaunch_apps = ["Microsoft Teams"]
+self_updating = true
 [download_url]
 universal = "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg"
 

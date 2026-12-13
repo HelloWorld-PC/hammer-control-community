@@ -1,0 +1,23 @@
+# Generated from Installomator label "tigervnc" and Homebrew cask "tigervnc".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "tigervnc"
+name = "TigerVNC"
+bundle_id = "com.tigervnc.tigervnc"
+install_path = "/Applications/TigerVNC.app"
+installer_type = "dmg"
+expected_team_id = "S5LX88A9BW"
+
+sha256_universal = "aa0ef07e4ebe4f068cbf1118273459b5b616177cb6abf15a538af018ebfb5933"
+last_verified_at = "2026-12-13"
+vendor = "TigerVNC"
+homepage_url = "https://tigervnc.org/"
+category = "remote_access"
+tags = ["remote-access", "vnc", "remote-desktop"]
+channel = "stable"
+[download_url]
+universal = "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tigervnc.json"
+json_pointer = "/version"

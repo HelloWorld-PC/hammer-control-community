@@ -1,0 +1,26 @@
+# Generated from Installomator label "podmandesktop" and Homebrew cask "podman-desktop".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "podman-desktop"
+name = "Podman Desktop"
+bundle_id = "io.podmandesktop.PodmanDesktop"
+install_path = "/Applications/Podman Desktop.app"
+installer_type = "dmg"
+expected_team_id = "HYSCB8KRL2"
+
+sha256_arm64 = "ac35c0adf00c526852a6a5dfe4838eaad5b3413262452dbb31b6dededa5cf596"
+sha256_x86_64 = "4f5f4bfd55d187de364b6b5691d3069fa3de62e230bf1dc9d618388fef8e9e47"
+last_verified_at = "2026-12-13"
+vendor = "Red Hat"
+homepage_url = "https://podman-desktop.io/"
+category = "developer_tool"
+tags = ["developer-tools", "containers", "virtualization"]
+channel = "stable"
+self_updating = true
+[download_url]
+arm64 = "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg"
+x86_64 = "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/podman-desktop.json"
+json_pointer = "/version"

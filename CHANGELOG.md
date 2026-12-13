@@ -18,6 +18,16 @@ All notable changes to this project are documented here. The format follows
 - The app verifies the installer SHA-256 and signature before opening Installer.
 - Health runs `patch-engine doctor --json`; Help covers deferrals, updates and privacy.
 - Swift core tests cover config parsing, status decoding, doctor decoding, version comparison, formatting and process execution.
+- A weekly Installomator discovery job reads upstream labels and Homebrew cask metadata, measures coverage against the catalog, ranks the gap by cask install popularity and opens a review PR with bounded draft batches. It never executes upstream label code.
+- `scripts/installomator_coverage.py` writes a deterministic `coverage/installomator.json` snapshot, reports covered, ready, missing-metadata and unsupported apps, and verifies draft download URLs before a PR is opened.
+- `scripts/installomator-overrides.json` records aliases, duplicate labels, ignored labels, preferred casks, bundle-ID overrides and update-only apps.
+- Catalog entries can carry optional publisher, category, tag, channel, self-updating, pkg-receipt, restart, relaunch, EOL, published-date and verification-date metadata. The fields are additive, so old agents ignore them.
+- Per-architecture `sha256_arm64`, `sha256_x86_64` and `sha256_universal` fields fix integrity checks for apps that publish separate artifacts. The installer prefers the architecture-specific hash, then the universal hash, then the legacy `sha256`.
+- The 128-app reference catalog now records vendor, homepage, support and release-note URLs, category, tags, release channel, self-updating, package receipt, restart and relaunch metadata where the publisher or Homebrew provides a high-confidence value. `eol_date` is intentionally left empty until a vendor lifecycle date is curated.
+- The nightly catalog job now verifies every entry with `patch-engine check --json` before refreshing URLs. It records `last_verified_at` only when an entry changed or the stamp is more than seven days old, captures `published_at` from draw.io and Sparkle feeds, and writes per-architecture hashes from Homebrew cask metadata.
+- `catalog lint` warns on a missing pinned digest, a missing or older-than-seven-day `last_verified_at`, and invalid hash or date values.
+- The refresh workflow now runs at `00:17 UTC`, reports updated, verified-only, failed and stale counts in the PR, and opens a rolling catalog freshness issue after 14 stale days.
+- Catalog coverage batch 8 (Installomator top 100): Ghostty, OrbStack, Stats, ChatGPT, Blender, Zed, Warp, Android Studio, Raycast, Discord, VLC, Spotify, OpenCode, Ollama, BetterDisplay, WhatsApp, IINA, Antigravity, Notion, LM Studio, Bitwarden, OBS, Telegram, Hammerspoon, Ice, Vorssaint, Godot, calibre, Inkscape, LinearMouse, pgAdmin 4, DB Browser for SQLite, GIMP, Podman Desktop, Signal, RustDesk, VSCodium, Hidden Bar, Alfred, Thaw, MongoDB Compass, MonitorControl, KeePassXC, JetBrains Toolbox, Caffeine, Unity Hub, TablePlus, Shottr, Rancher Desktop, Handy, TigerVNC, Tor Browser, The Unarchiver, Thunderbird, ProtonVPN, WeChat, Sequel Ace, LuLu, Xcodes and XQuartz. Top-100 coverage is now 95/100; the five remaining labels are system-level or CLI tools (macFUSE, MacTeX Basic, MacTeX Full, Miniconda and multipass).
 
 ### Changed
 

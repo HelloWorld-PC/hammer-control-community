@@ -1,0 +1,25 @@
+# Generated from Installomator label "inkscape" and Homebrew cask "inkscape".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "inkscape"
+name = "Inkscape"
+bundle_id = "org.inkscape.Inkscape"
+install_path = "/Applications/Inkscape.app"
+installer_type = "dmg"
+expected_team_id = "SW3D6BB6A6"
+
+sha256_arm64 = "eacca94ab01e59467cdd5452a2867c3734450f9a4cfb3346956cc9b07f34f3f1"
+sha256_x86_64 = "17ff9f49b60115237cad9b60605950e26b11b04600e726a4513224aa373aee11"
+last_verified_at = "2026-12-13"
+vendor = "Inkscape"
+homepage_url = "https://inkscape.org/"
+category = "productivity"
+tags = ["productivity", "vector", "media"]
+channel = "stable"
+[download_url]
+arm64 = "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg"
+x86_64 = "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/inkscape.json"
+json_pointer = "/version"

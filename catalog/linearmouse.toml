@@ -1,0 +1,24 @@
+# Generated from Installomator label "linearmouse" and Homebrew cask "linearmouse".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "linearmouse"
+name = "LinearMouse"
+bundle_id = "com.lujjjh.LinearMouse"
+install_path = "/Applications/LinearMouse.app"
+installer_type = "dmg"
+expected_team_id = "C5686NKYJ7"
+
+sha256_universal = "609276d5db79874034c9469a4eb56ccde6ed6fd01c52404f41fd4b493042789b"
+last_verified_at = "2026-12-13"
+vendor = "LinearMouse"
+homepage_url = "https://linearmouse.org/"
+category = "utility"
+tags = ["utility", "mouse"]
+channel = "stable"
+self_updating = true
+[download_url]
+universal = "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/linearmouse.json"
+json_pointer = "/version"

@@ -6,6 +6,12 @@ installer_type = "pkg"
 expected_team_id = "HX7739G8FX"
 installed_version_key = "node"
 
+last_verified_at = "2026-12-13"
+vendor = "OpenJS Foundation"
+homepage_url = "https://nodejs.org/"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "javascript"]
+channel = "lts"
 [download_url]
 universal = "https://nodejs.org/dist/v26.15.0/node-v26.15.0.pkg"
 

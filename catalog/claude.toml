@@ -6,8 +6,17 @@ installer_type = "zip"
 expected_team_id = "Q6L2SF6YDW"
 blocking_processes = ["Claude", "Claude Helper"]
 
+sha256_universal = "169aa653f368f3f78ca702d4d77f421a368f614d5b2c6caaeecfa2651c66f46e"
+last_verified_at = "2026-12-13"
+vendor = "Anthropic"
+homepage_url = "https://claude.com/download"
+category = "productivity"
+tags = ["productivity", "ai", "assistant"]
+channel = "stable"
+relaunch_apps = ["Claude"]
+self_updating = true
 [download_url]
-universal = "https://downloads.claude.ai/releases/darwin/universal/18.57950.0/Claude-c454c0e7492ac348b5559823b4551e6815654124.zip"
+universal = "https://downloads.claude.ai/releases/darwin/universal/19.9903.1/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip"
 
 [version_source]
 type = "fixed_url"

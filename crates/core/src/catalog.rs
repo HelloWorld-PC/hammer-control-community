@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use crate::Result;
 
 /// One catalog entry.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct App {
     pub id: String,
     pub name: String,
@@ -37,10 +37,59 @@ pub struct App {
     pub version_command: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sha256: Option<String>,
+    /// SHA-256 for the arm64 artifact when it differs from `sha256`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256_arm64: Option<String>,
+    /// SHA-256 for the x86_64 artifact when it differs from `sha256`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256_x86_64: Option<String>,
+    /// SHA-256 for the universal artifact when it differs from `sha256`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256_universal: Option<String>,
     #[serde(default)]
     pub blocking_processes: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub min_os: Option<String>,
+    /// Human-readable publisher, independent of the signing team.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub vendor: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub homepage_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub support_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release_notes_url: Option<String>,
+    /// One of browser, developer_tool, security_agent, remote_access,
+    /// communication, productivity or utility.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<String>,
+    /// Release line such as stable, beta, esr or lts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub channel: Option<String>,
+    /// The vendor ships its own updater, so the engine should report rather
+    /// than fight it.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub self_updating: bool,
+    /// Package receipt identifier for install detection and uninstall.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pkg_receipt_id: Option<String>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub requires_restart: bool,
+    /// Apps to reopen after an update that closed them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub relaunch_apps: Vec<String>,
+    /// Vendor release date for the version this entry was verified against,
+    /// in YYYY-MM-DD form.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub published_at: Option<String>,
+    /// Last date the catalog job confirmed this entry, in YYYY-MM-DD form.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_verified_at: Option<String>,
+    /// End of support date, in YYYY-MM-DD form.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub eol_date: Option<String>,
 }
 
 impl App {
@@ -70,9 +119,27 @@ impl App {
         if self.managed_by.is_none() && self.download_url.is_empty() {
             return Err(format!("{}: at least one download_url is required", self.id).into());
         }
-        if let Some(sha256) = &self.sha256 {
-            if sha256.len() != 64 || !sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
-                return Err(format!("{}: sha256 must be 64 hex characters", self.id).into());
+        for (field, value) in [
+            ("sha256", self.sha256.as_deref()),
+            ("sha256_arm64", self.sha256_arm64.as_deref()),
+            ("sha256_x86_64", self.sha256_x86_64.as_deref()),
+            ("sha256_universal", self.sha256_universal.as_deref()),
+        ] {
+            if let Some(value) = value {
+                if !valid_sha256(value) {
+                    return Err(format!("{}: {field} must be 64 hex characters", self.id).into());
+                }
+            }
+        }
+        for (field, value) in [
+            ("published_at", self.published_at.as_deref()),
+            ("last_verified_at", self.last_verified_at.as_deref()),
+            ("eol_date", self.eol_date.as_deref()),
+        ] {
+            if let Some(value) = value {
+                if !valid_date(value) {
+                    return Err(format!("{}: {field} must look like YYYY-MM-DD", self.id).into());
+                }
             }
         }
         if self.installed_version_key == InstalledVersionKey::Command
@@ -110,6 +177,35 @@ impl App {
             return Err(format!("{}: version_source is required", self.id).into());
         }
         Ok(())
+    }
+
+    /// The digest that matches the artifact for this architecture.
+    ///
+    /// An architecture-specific hash wins over the universal hash, which wins
+    /// over the legacy single `sha256`. Entries that predate per-architecture
+    /// hashes keep working.
+    pub fn sha256_for_arch(&self, arch: &str) -> Option<&str> {
+        match arch {
+            "arm64" | "aarch64" => self
+                .sha256_arm64
+                .as_deref()
+                .or(self.sha256_universal.as_deref())
+                .or(self.sha256.as_deref()),
+            "x86_64" | "x64" => self
+                .sha256_x86_64
+                .as_deref()
+                .or(self.sha256_universal.as_deref())
+                .or(self.sha256.as_deref()),
+            _ => self.sha256_universal.as_deref().or(self.sha256.as_deref()),
+        }
+    }
+
+    /// Whether the entry pins a digest for at least one artifact.
+    pub fn has_pinned_digest(&self) -> bool {
+        self.sha256.is_some()
+            || self.sha256_arm64.is_some()
+            || self.sha256_x86_64.is_some()
+            || self.sha256_universal.is_some()
     }
 
     /// Where the app lives, optionally under the user's home in no-root mode.
@@ -312,6 +408,25 @@ fn is_install_mode_default(value: &InstallMode) -> bool {
 
 fn is_false(value: &bool) -> bool {
     !*value
+}
+
+fn valid_sha256(value: &str) -> bool {
+    value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
+}
+
+fn valid_date(value: &str) -> bool {
+    let parts: Vec<&str> = value.split('-').collect();
+    if parts.len() != 3
+        || parts
+            .iter()
+            .any(|part| part.is_empty() || !part.chars().all(|c| c.is_ascii_digit()))
+    {
+        return false;
+    }
+    let year = parts[0].parse::<u32>().unwrap_or(0);
+    let month = parts[1].parse::<u32>().unwrap_or(0);
+    let day = parts[2].parse::<u32>().unwrap_or(0);
+    year >= 1970 && (1..=12).contains(&month) && (1..=31).contains(&day)
 }
 
 /// Where the latest version comes from.
@@ -661,6 +776,86 @@ mod tests {
             "#,
         )
         .unwrap();
+        assert!(app.validate().is_err());
+    }
+
+    #[test]
+    fn parses_per_architecture_hashes_from_toml() {
+        let hash = |byte: char| byte.to_string().repeat(64);
+        let entry = FULL_ENTRY.replace(
+            "min_os = \"15.0\"",
+            "min_os = \"15.0\"\n        sha256_arm64 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n        sha256_x86_64 = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n        sha256_universal = \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"",
+        );
+        let app: App = toml::from_str(&entry).unwrap();
+        assert_eq!(app.sha256_for_arch("aarch64"), Some(hash('a').as_str()));
+        assert_eq!(app.sha256_for_arch("x86_64"), Some(hash('b').as_str()));
+        assert_eq!(app.sha256_for_arch("universal"), Some(hash('c').as_str()));
+    }
+
+    #[test]
+    fn selects_hashes_per_architecture() {
+        let hash = |byte: char| byte.to_string().repeat(64);
+
+        let app = App {
+            sha256: Some(hash('a')),
+            sha256_universal: Some(hash('b')),
+            sha256_arm64: Some(hash('c')),
+            sha256_x86_64: Some(hash('d')),
+            ..App::default()
+        };
+
+        assert_eq!(app.sha256_for_arch("arm64"), Some(hash('c').as_str()));
+        assert_eq!(app.sha256_for_arch("aarch64"), Some(hash('c').as_str()));
+        assert_eq!(app.sha256_for_arch("x86_64"), Some(hash('d').as_str()));
+        assert_eq!(app.sha256_for_arch("x64"), Some(hash('d').as_str()));
+        assert_eq!(app.sha256_for_arch("universal"), Some(hash('b').as_str()));
+        assert!(app.has_pinned_digest());
+    }
+
+    #[test]
+    fn falls_back_from_universal_and_legacy_hashes() {
+        let hash = |byte: char| byte.to_string().repeat(64);
+
+        let legacy = App {
+            sha256: Some(hash('a')),
+            ..App::default()
+        };
+        assert_eq!(legacy.sha256_for_arch("arm64"), Some(hash('a').as_str()));
+
+        let universal = App {
+            sha256: Some(hash('a')),
+            sha256_universal: Some(hash('b')),
+            ..App::default()
+        };
+        assert_eq!(universal.sha256_for_arch("arm64"), Some(hash('b').as_str()));
+        assert_eq!(
+            universal.sha256_for_arch("x86_64"),
+            Some(hash('b').as_str())
+        );
+    }
+
+    #[test]
+    fn validates_hashes_and_dates() {
+        let hash = |byte: char| byte.to_string().repeat(64);
+
+        let mut app: App = toml::from_str(FULL_ENTRY).unwrap();
+        app.sha256_arm64 = Some(hash('c'));
+        app.sha256_x86_64 = Some(hash('d'));
+        app.sha256_universal = Some(hash('e'));
+        app.published_at = Some("2026-12-13".into());
+        app.last_verified_at = Some("2026-12-13".into());
+        app.eol_date = Some("2030-01-01".into());
+        app.validate().unwrap();
+
+        app.sha256_arm64 = Some("not-a-hash".into());
+        assert!(app.validate().is_err());
+        app.sha256_arm64 = None;
+
+        app.published_at = Some("2026-13-01".into());
+        assert!(app.validate().is_err());
+        app.published_at = None;
+
+        app.last_verified_at = Some("13-12-2026".into());
         assert!(app.validate().is_err());
     }
 

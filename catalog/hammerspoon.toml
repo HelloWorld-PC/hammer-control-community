@@ -1,0 +1,25 @@
+# Generated from Installomator label "hammerspoon" and Homebrew cask "hammerspoon".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "hammerspoon"
+name = "Hammerspoon"
+bundle_id = "org.hammerspoon.Hammerspoon"
+install_path = "/Applications/Hammerspoon.app"
+installer_type = "zip"
+expected_team_id = "VQCYSNZB89"
+
+sha256_universal = "11bb1c90faf5427f37c7bd4fe7eab9774ae43e1d5cb020c5b3088dac32849efa"
+last_verified_at = "2026-12-13"
+vendor = "Hammerspoon"
+homepage_url = "https://www.hammerspoon.org/"
+release_notes_url = "https://github.com/Hammerspoon/hammerspoon/releases"
+category = "utility"
+tags = ["utility", "automation"]
+channel = "stable"
+self_updating = true
+[download_url]
+universal = "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/hammerspoon.json"
+json_pointer = "/version"

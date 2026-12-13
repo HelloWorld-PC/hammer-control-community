@@ -6,6 +6,14 @@ installer_type = "zip"
 expected_team_id = "MN3X4648SC"
 blocking_processes = ["Maccy"]
 
+sha256_universal = "e684e1ce0c60d7cffd3a2b182dc37bd7e88c29967a64a431a2c71be65b1d27e0"
+last_verified_at = "2026-12-13"
+vendor = "p0deje"
+homepage_url = "https://maccy.app/"
+category = "utility"
+tags = ["utility", "clipboard"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip"
 

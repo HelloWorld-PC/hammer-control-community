@@ -6,6 +6,15 @@ installer_type = "zip"
 expected_team_id = "QXD7GW8FHY"
 blocking_processes = ["AltTab"]
 
+sha256_universal = "deebb047acfdddba0a7c2e4e395a2436ef7025ef1ef32bee0307103099844b0d"
+last_verified_at = "2026-12-13"
+vendor = "AltTab"
+homepage_url = "https://alt-tab.app/"
+release_notes_url = "https://github.com/lwouis/alt-tab-macos/releases"
+category = "utility"
+tags = ["utility", "window-management"]
+channel = "stable"
+self_updating = true
 [download_url]
 universal = "https://github.com/lwouis/alt-tab-macos/releases/download/v11.11.0/AltTab-11.11.0.zip"
 

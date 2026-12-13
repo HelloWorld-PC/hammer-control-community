@@ -21,7 +21,22 @@
           "1Password",
           "1Password Extension Helper",
           "1PasswordNativeMessageHost"
-        ]
+        ],
+        "vendor": "AgileBits",
+        "homepage_url": "https://1password.com/",
+        "support_url": "https://support.1password.com/",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "password-manager"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "pkg_receipt_id": "com.1password.1password",
+        "relaunch_apps": [
+          "1Password"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "adobe-acrobat-reader",
@@ -38,10 +53,55 @@
         },
         "installer_type": "pkg_in_dmg",
         "expected_team_id": "JQ525L2MZD",
+        "sha256_universal": "54cc3df604d716e369342237c2132d2f230d6dae675607bf52268c87af090bc3",
         "blocking_processes": [
           "AdobeReader",
           "Adobe Acrobat Reader"
-        ]
+        ],
+        "vendor": "Adobe",
+        "homepage_url": "https://www.adobe.com/acrobat/pdf-reader.html",
+        "support_url": "https://helpx.adobe.com/acrobat.html",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "pdf"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "alfred",
+        "name": "Alfred",
+        "bundle_id": "com.runningwithcrayons.Alfred",
+        "install_path": "/Applications/Alfred 6.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/alfred.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "XZZXE9SED4",
+        "sha256_universal": "30f5beb34481b57368efcd5b21a2efb3946d7cfbedf7a03fa4ce5361b100de07",
+        "blocking_processes": [],
+        "vendor": "Running with Crayons",
+        "homepage_url": "https://www.alfredapp.com/",
+        "support_url": "https://www.alfredapp.com/help/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "launcher"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Alfred"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "alt-tab",
@@ -58,9 +118,87 @@
         },
         "installer_type": "zip",
         "expected_team_id": "QXD7GW8FHY",
+        "sha256_universal": "deebb047acfdddba0a7c2e4e395a2436ef7025ef1ef32bee0307103099844b0d",
         "blocking_processes": [
           "AltTab"
-        ]
+        ],
+        "vendor": "AltTab",
+        "homepage_url": "https://alt-tab.app/",
+        "release_notes_url": "https://github.com/lwouis/alt-tab-macos/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "window-management"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "android-studio",
+        "name": "Android Studio",
+        "bundle_id": "com.google.android.studio",
+        "install_path": "/Applications/Android Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/android-studio.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac_arm.dmg",
+          "x86_64": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "sha256_arm64": "7516e96e286a2b8921f3b8626fd2737cdae74bb046f9118515988b3d071d5d14",
+        "sha256_x86_64": "a96517a0ac457f81e1c9959583a19222358eebed5b68b2392f4881abf2c9996e",
+        "blocking_processes": [
+          "studio"
+        ],
+        "vendor": "Google",
+        "homepage_url": "https://developer.android.com/studio/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ide",
+          "android"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "antigravity",
+        "name": "Antigravity",
+        "bundle_id": "com.google.antigravity",
+        "install_path": "/Applications/Antigravity.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/antigravity.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-arm/Antigravity.dmg",
+          "x86_64": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-x64/Antigravity.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "sha256_arm64": "fa67452f2dabef71aebafa351896f9c75f60f736d37ae6d580cf0b4872ba0af9",
+        "sha256_x86_64": "fcff0506b1f782783a87f17b4cd8914b3a3b1e0cb89fd0e826f94a284684c9fa",
+        "blocking_processes": [],
+        "vendor": "Google",
+        "homepage_url": "https://antigravity.google/product/antigravity-2",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "ide"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "anydesk",
@@ -80,7 +218,17 @@
         "expected_team_id": "KHRWM533LU",
         "blocking_processes": [
           "AnyDesk"
-        ]
+        ],
+        "vendor": "AnyDesk Software",
+        "homepage_url": "https://anydesk.com/",
+        "support_url": "https://support.anydesk.com/",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "appcleaner",
@@ -92,13 +240,25 @@
           "url": "https://github.com/freemacsoft/appcleaner/releases/download/3.7/AppCleaner_3.7.zip"
         },
         "download_url": {
-          "universal": "https://github.com/freemacsoft/appcleaner/releases/download/3.7/AppCleaner_3.7.zip"
+          "universal": "https://www.freemacsoft.net/downloads/AppCleaner_3.7.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "X85ZX835W9",
+        "sha256_universal": "3d7fa6146fb57da955dca408587fc658ac14aeb86eda7907763ae66397c9e65e",
         "blocking_processes": [
           "AppCleaner"
-        ]
+        ],
+        "vendor": "FreeMacSoft",
+        "homepage_url": "https://freemacsoft.net/appcleaner/",
+        "release_notes_url": "https://github.com/freemacsoft/AppCleaner/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "uninstaller"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "arc",
@@ -111,13 +271,27 @@
           "header": "location"
         },
         "download_url": {
-          "universal": "https://releases.arc.net/release/Arc-latest.dmg"
+          "universal": "https://releases.arc.net/release/Arc-1.177.0-92859.zip"
         },
         "installer_type": "dmg",
         "expected_team_id": "S6N382Y83G",
+        "sha256_universal": "851ff5bbea02a07a02b9eb3647ee9313d396e0324f036fe2b05d7795ef32d938",
         "blocking_processes": [
           "Arc"
-        ]
+        ],
+        "vendor": "The Browser Company",
+        "homepage_url": "https://arc.net/",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "chromium"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Arc"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "audacity",
@@ -135,9 +309,21 @@
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "6EPAF2X3PR",
+        "sha256_arm64": "fd462da6204cbf9758b44c7ce1c29d5fe5cab4f31ba308d33c125f1b170401c3",
         "blocking_processes": [
           "Audacity"
-        ]
+        ],
+        "vendor": "Audacity Team",
+        "homepage_url": "https://www.audacityteam.org/",
+        "release_notes_url": "https://github.com/audacity/audacity/releases",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "audio",
+          "media"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "aws-cli",
@@ -160,7 +346,105 @@
           "/usr/local/bin/aws",
           "--version"
         ],
-        "blocking_processes": []
+        "blocking_processes": [],
+        "vendor": "Amazon Web Services",
+        "homepage_url": "https://aws.amazon.com/cli/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "cli",
+          "cloud"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "betterdisplay",
+        "name": "BetterDisplay",
+        "bundle_id": "pro.betterdisplay.BetterDisplay",
+        "install_path": "/Applications/BetterDisplay.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/betterdisplay.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "299YSU96J7",
+        "sha256_universal": "856cd8a0f5fa78d270aa9b71960789d58175e7c70df8de9ec5b6d267ee7eb1c9",
+        "blocking_processes": [],
+        "vendor": "BetterDisplay",
+        "homepage_url": "https://betterdisplay.pro/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "display"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "bitwarden",
+        "name": "Bitwarden",
+        "bundle_id": "com.bitwarden.desktop",
+        "install_path": "/Applications/Bitwarden.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bitwarden.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "LTZ2PFU5D6",
+        "sha256_universal": "102234b4408734c88aa42a2e9b7eb32f90ea02c3384b1a449a5c34872218b731",
+        "blocking_processes": [],
+        "vendor": "Bitwarden",
+        "homepage_url": "https://bitwarden.com/",
+        "support_url": "https://bitwarden.com/help/",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "password-manager"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Bitwarden"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "blender",
+        "name": "Blender",
+        "bundle_id": "org.blenderfoundation.blender",
+        "install_path": "/Applications/Blender.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/blender.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "68UA947AUU",
+        "sha256_arm64": "06033f8b57a87dc29cd93ad0046cb9b8aabfdcc7f03414bf31d652670da7288f",
+        "blocking_processes": [],
+        "vendor": "Blender Foundation",
+        "homepage_url": "https://www.blender.org/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "3d",
+          "media"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "brave",
@@ -180,7 +464,24 @@
         "installed_version_key": "bundle",
         "blocking_processes": [
           "Brave Browser"
-        ]
+        ],
+        "vendor": "Brave Software",
+        "homepage_url": "https://brave.com/",
+        "support_url": "https://support.brave.com/",
+        "release_notes_url": "https://github.com/brave/brave-browser/releases",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "chromium",
+          "privacy"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Brave Browser"
+        ],
+        "published_at": "2026-12-09",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "browserosaurus",
@@ -197,9 +498,21 @@
         },
         "installer_type": "zip",
         "expected_team_id": "Z89KPMLTFR",
+        "sha256_arm64": "f90072dd87c8f8966d5c038a1f4c6a9f1c3d61fe088e8ac6499b7e400e994566",
         "blocking_processes": [
           "Browserosaurus"
-        ]
+        ],
+        "vendor": "Browserosaurus",
+        "homepage_url": "https://github.com/will-stone/browserosaurus",
+        "release_notes_url": "https://github.com/will-stone/browserosaurus/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "window-management"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "bruno",
@@ -216,9 +529,111 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "W7LPPWA48L",
+        "sha256_arm64": "b9e7a4d8a371578116c67c20ae2892e840324d58be5a0407b2623701dd40f2a3",
         "blocking_processes": [
           "Bruno"
-        ]
+        ],
+        "vendor": "Bruno",
+        "homepage_url": "https://www.usebruno.com/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "api",
+          "http"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "caffeine",
+        "name": "Caffeine",
+        "bundle_id": "com.intelliscapesolutions.caffeine",
+        "install_path": "/Applications/Caffeine.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/caffeine.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "YD6LEYT6WZ",
+        "sha256_universal": "1ad34c3299a0c866873c4feb432c3e11186375adb6f43c5f481ae9d46d06d723",
+        "blocking_processes": [],
+        "vendor": "IntelliScape Solutions",
+        "homepage_url": "https://intelliscapesolutions.com/apps/caffeine",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "power-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "calibre",
+        "name": "calibre",
+        "bundle_id": "net.kovidgoyal.calibre",
+        "install_path": "/Applications/calibre.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/calibre.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "NTY7FVCEKP",
+        "sha256_universal": "f8537b8c34f9694eecead09343683ba6f0cebee029926d376ea18c510f998faf",
+        "blocking_processes": [],
+        "vendor": "Kovid Goyal",
+        "homepage_url": "https://calibre-ebook.com/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "ebooks"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "chatgpt",
+        "name": "ChatGPT",
+        "bundle_id": "com.openai.codex",
+        "install_path": "/Applications/ChatGPT.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/chatgpt.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
+          "x86_64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1209.41427.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "2DC432GLL2",
+        "sha256_arm64": "59bd34ec425dd37eec7e8f586c1c9bae3fc45bd97579d5da3043c1c6a77ba411",
+        "sha256_x86_64": "2149979d53046889eb717de7e1195c4388f5b9c11ee2ae791e7d37314cdb2203",
+        "blocking_processes": [
+          "ChatGPT"
+        ],
+        "vendor": "OpenAI",
+        "homepage_url": "https://chatgpt.com/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "ai",
+          "assistant"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "ChatGPT"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "chrome",
@@ -237,7 +652,22 @@
         "expected_team_id": "EQHXZ8M8AV",
         "blocking_processes": [
           "Google Chrome"
-        ]
+        ],
+        "vendor": "Google",
+        "homepage_url": "https://www.google.com/chrome/",
+        "support_url": "https://support.google.com/chrome",
+        "release_notes_url": "https://chromereleases.googleblog.com/",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "chromium"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Google Chrome"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "citrix-workspace",
@@ -255,9 +685,21 @@
         "installer_type": "pkg",
         "install_mode": "update_only",
         "expected_team_id": "S272Y5R93J",
+        "sha256_universal": "6c3183955b8b8d2030fce4c61f3051239c026cfd68b170f7320552bd72397076",
         "blocking_processes": [
           "Citrix Workspace"
-        ]
+        ],
+        "vendor": "Citrix",
+        "homepage_url": "https://www.citrix.com/products/citrix-workspace/",
+        "support_url": "https://support.citrix.com/",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "claude",
@@ -269,14 +711,29 @@
           "url": "https://downloads.claude.ai/releases/darwin/universal/18.57950.0/Claude-c454c0e7492ac348b5559823b4551e6815654124.zip"
         },
         "download_url": {
-          "universal": "https://downloads.claude.ai/releases/darwin/universal/18.57950.0/Claude-c454c0e7492ac348b5559823b4551e6815654124.zip"
+          "universal": "https://downloads.claude.ai/releases/darwin/universal/19.9903.1/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "Q6L2SF6YDW",
+        "sha256_universal": "169aa653f368f3f78ca702d4d77f421a368f614d5b2c6caaeecfa2651c66f46e",
         "blocking_processes": [
           "Claude",
           "Claude Helper"
-        ]
+        ],
+        "vendor": "Anthropic",
+        "homepage_url": "https://claude.com/download",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "ai",
+          "assistant"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Claude"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "cleanshot-x",
@@ -294,9 +751,20 @@
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "AFJU4P8ZV4",
+        "sha256_universal": "81f85cd85f4deccc1edf2f9172a85b31f9c62e69811887139cf84cbdb41544ad",
         "blocking_processes": [
           "CleanShot X"
-        ]
+        ],
+        "vendor": "MakeTheWeb",
+        "homepage_url": "https://cleanshot.com/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "screenshot"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "coconutbattery",
@@ -315,9 +783,20 @@
         "installer_type": "zip",
         "install_mode": "update_only",
         "expected_team_id": "R5SC3K86L5",
+        "sha256_universal": "557c39958f225076380d84df2a164985733ae0f6733be78ab3f9ae3cdfd7f831",
         "blocking_processes": [
           "coconutBattery"
-        ]
+        ],
+        "vendor": "Coconut Flavour",
+        "homepage_url": "https://www.coconut-flavour.com/coconutbattery/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "battery"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "cursor",
@@ -337,7 +816,23 @@
         "blocking_processes": [
           "Cursor",
           "Grok Build"
-        ]
+        ],
+        "vendor": "Anysphere",
+        "homepage_url": "https://cursor.com/",
+        "support_url": "https://docs.cursor.com/",
+        "release_notes_url": "https://www.cursor.com/changelog",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "editor"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Cursor"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "cyberduck",
@@ -355,9 +850,50 @@
         },
         "installer_type": "zip",
         "expected_team_id": "G69SCX94XU",
+        "sha256_universal": "a9195fb3dc904265dbb1b238d707e3ac4ac8a1ed356b188464e8773aad3a8ca8",
         "blocking_processes": [
           "Cyberduck"
-        ]
+        ],
+        "vendor": "iterate GmbH",
+        "homepage_url": "https://cyberduck.io/",
+        "release_notes_url": "https://cyberduck.io/changelog/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "file-transfer",
+          "sftp"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "db-browser-for-sqlite",
+        "name": "DB Browser for SQLite",
+        "bundle_id": "net.sourceforge.sqlitebrowser",
+        "install_path": "/Applications/DB Browser for SQLite.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/db-browser-for-sqlite.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "C34AV33YLK",
+        "sha256_universal": "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e",
+        "blocking_processes": [],
+        "vendor": "SQLiteBrowser",
+        "homepage_url": "https://sqlitebrowser.org/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "sqlite"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "dbeaver",
@@ -374,9 +910,20 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "42B6MDKMW8",
+        "sha256_arm64": "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda",
         "blocking_processes": [
           "DBeaver"
-        ]
+        ],
+        "vendor": "DBeaver",
+        "homepage_url": "https://dbeaver.io/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "dbvisualizer",
@@ -394,9 +941,52 @@
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "U9TP5KYV49",
+        "sha256_arm64": "5e77755fd1cbd87dc145f8b13fc62b231db94057aacb43ef6e960e27ff086860",
         "blocking_processes": [
           "DbVisualizer"
-        ]
+        ],
+        "vendor": "DbVis Software",
+        "homepage_url": "https://www.dbvis.com/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "discord",
+        "name": "Discord",
+        "bundle_id": "com.hnc.Discord",
+        "install_path": "/Applications/Discord.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/discord.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "53Q6R32WPB",
+        "sha256_universal": "f1461087c93470f38c805d0c3c8af0398ab3f0320924d77b479ed3977239d706",
+        "blocking_processes": [],
+        "vendor": "Discord",
+        "homepage_url": "https://discord.com/",
+        "support_url": "https://support.discord.com/",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat",
+          "voice"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Discord"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "displaylink",
@@ -415,9 +1005,21 @@
         "installer_type": "pkg",
         "install_mode": "update_only",
         "expected_team_id": "73YQY62QM3",
+        "sha256_universal": "e03be516a4046a735acf7d378276b155bd565259db83cbcfcf7352a8d686060a",
         "blocking_processes": [
           "DisplayLink Manager"
-        ]
+        ],
+        "vendor": "Synaptics",
+        "homepage_url": "https://www.synaptics.com/products/displaylink-graphics",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "display",
+          "driver"
+        ],
+        "channel": "stable",
+        "requires_restart": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "docker-desktop",
@@ -429,16 +1031,34 @@
           "url": "https://desktop.docker.com/mac/main/arm64/appcast.xml"
         },
         "download_url": {
-          "arm64": "https://desktop.docker.com/mac/main/arm64/Docker.dmg",
-          "x86_64": "https://desktop.docker.com/mac/main/amd64/Docker.dmg"
+          "arm64": "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg",
+          "x86_64": "https://desktop.docker.com/mac/main/amd64/247973/Docker.dmg"
         },
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "9BNSXJN65R",
+        "sha256_arm64": "c9a34fff8702323ded38d525421d4f3e95530413f7ce540f975d1713193f4567",
+        "sha256_x86_64": "8d1ae815ade25846b8d886bd5925b1552543cb74866a54062c29dee0588e8a65",
         "blocking_processes": [
           "Docker Desktop",
           "Docker"
-        ]
+        ],
+        "vendor": "Docker",
+        "homepage_url": "https://www.docker.com/products/docker-desktop",
+        "support_url": "https://docs.docker.com/desktop/",
+        "release_notes_url": "https://docs.docker.com/desktop/release-notes/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "containers",
+          "virtualization"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Docker"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "draw.io",
@@ -457,7 +1077,22 @@
         "expected_team_id": "UZEUFB4N53",
         "blocking_processes": [
           "draw.io"
-        ]
+        ],
+        "vendor": "JGraph",
+        "homepage_url": "https://www.drawio.com/",
+        "release_notes_url": "https://github.com/jgraph/drawio-desktop/releases",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "diagrams"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "draw.io"
+        ],
+        "published_at": "2026-12-03",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "duo-desktop",
@@ -475,9 +1110,20 @@
         "installer_type": "pkg",
         "install_mode": "update_only",
         "expected_team_id": "FNN8Z5JMFP",
+        "sha256_universal": "c40aa70ee1df5254a0f92e7319602f9ab62b8b87c208be409422637fe4d9f1fa",
         "blocking_processes": [
           "Duo Desktop"
-        ]
+        ],
+        "vendor": "Duo Security",
+        "homepage_url": "https://duo.com/docs/duo-desktop",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "mfa"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "com.duosecurity.duo-device-health",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "eclipse",
@@ -495,9 +1141,20 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "JCDTMS22B4",
+        "sha256_arm64": "e797246289b8a4941389dec5f29f25fb56de1462e76c24e73cd694407ccfe158",
         "blocking_processes": [
           "Eclipse"
-        ]
+        ],
+        "vendor": "Eclipse Foundation",
+        "homepage_url": "https://eclipse.org/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ide",
+          "java"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "figma",
@@ -515,9 +1172,23 @@
         "installer_type": "zip",
         "install_mode": "update_only",
         "expected_team_id": "T8RA8NE3B7",
+        "sha256_arm64": "509a12ff25844f51e0ba11b5bc2fb109b3ba9bced110f8b346f546ae26f9a25a",
         "blocking_processes": [
           "Figma"
-        ]
+        ],
+        "vendor": "Figma",
+        "homepage_url": "https://www.figma.com/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "design"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Figma"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "firefox",
@@ -536,7 +1207,115 @@
         "expected_team_id": "43AQ936H96",
         "blocking_processes": [
           "firefox"
-        ]
+        ],
+        "vendor": "Mozilla",
+        "homepage_url": "https://www.mozilla.org/firefox/",
+        "support_url": "https://support.mozilla.org/products/firefox",
+        "release_notes_url": "https://www.mozilla.org/firefox/releases/",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "privacy"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Firefox"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "ghostty",
+        "name": "Ghostty",
+        "bundle_id": "com.mitchellh.ghostty",
+        "install_path": "/Applications/Ghostty.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ghostty.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "24VZTF6M5V",
+        "sha256_universal": "3a02075dbd24318d778426af41dee5507d53ecc4578ede96912ec9ce6d18d3e8",
+        "blocking_processes": [],
+        "vendor": "Ghostty",
+        "homepage_url": "https://ghostty.org/",
+        "support_url": "https://ghostty.org/docs",
+        "release_notes_url": "https://ghostty.org/docs/install/release-notes",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "terminal"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Ghostty"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "gimp",
+        "name": "GIMP",
+        "bundle_id": "org.gimp.gimp-3.2",
+        "install_path": "/Applications/GIMP.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/gimp.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
+          "x86_64": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "T25BQ8HSJF",
+        "sha256_arm64": "06404a375106b7613ba3a14c7d8d9a7cbe18b9b9e2b2050bb72f3162cbcfc395",
+        "sha256_x86_64": "7746487985d7143b190692500b58d5317b6ce916a60f8139a76df5eea1e920db",
+        "blocking_processes": [],
+        "vendor": "GIMP",
+        "homepage_url": "https://www.gimp.org/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "image-editing",
+          "media"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "godot",
+        "name": "Godot",
+        "bundle_id": "org.godotengine.godot",
+        "install_path": "/Applications/Godot.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/godot.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip",
+          "x86_64": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.x86_64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6K46PWY5DM",
+        "sha256_arm64": "dfeed8673bc0795672fd895cec7ec0b0a7fe11185b1bff75cfe9883af6f1868a",
+        "sha256_x86_64": "257f25b6b488a922db01ada7bb417284d77b8655cde27bb7f52a2835db39fdde",
+        "blocking_processes": [],
+        "vendor": "Godot Engine",
+        "homepage_url": "https://godotengine.org/",
+        "release_notes_url": "https://github.com/godotengine/godot/releases",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "game-dev"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "google-drive",
@@ -560,7 +1339,19 @@
           "Google Drive",
           "Google Sheets",
           "Google Slides"
-        ]
+        ],
+        "vendor": "Google",
+        "homepage_url": "https://www.google.com/drive/",
+        "support_url": "https://support.google.com/drive",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "storage",
+          "cloud"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "google-gemini",
@@ -581,7 +1372,18 @@
         "expected_team_id": "EQHXZ8M8AV",
         "blocking_processes": [
           "Gemini"
-        ]
+        ],
+        "vendor": "Google",
+        "homepage_url": "https://gemini.google/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "ai",
+          "assistant"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "gpg-suite",
@@ -598,9 +1400,21 @@
         },
         "installer_type": "pkg_in_dmg",
         "expected_team_id": "PKV8ZPD836",
+        "sha256_universal": "57468a4adc55d954ead4fe1f88b07eac1b70ada40fcbc810765fd521ef21eef1",
         "blocking_processes": [
           "GPG Keychain"
-        ]
+        ],
+        "vendor": "GPGTools",
+        "homepage_url": "https://gpgtools.org/",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "encryption",
+          "pgp"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "grammarly-desktop",
@@ -619,7 +1433,19 @@
         "blocking_processes": [
           "Grammarly Desktop",
           "Grammarly"
-        ]
+        ],
+        "vendor": "Grammarly",
+        "homepage_url": "https://www.grammarly.com/desktop",
+        "support_url": "https://support.grammarly.com/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "writing"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "published_at": "2026-12-09",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "grok-bot",
@@ -631,14 +1457,202 @@
           "url": "https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.9.0/Grok_Bot_1.9.0.zip"
         },
         "download_url": {
-          "arm64": "https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.9.0/Grok_Bot_1.9.0.zip",
-          "x86_64": "https://downloads.cursor.com/grokbot/stable/darwin-x64/1.9.0/Grok_Bot_1.9.0_x64.zip"
+          "arm64": "https://downloads.cursor.com/sand/stable/darwin-arm64/1.11.2/Grok_Bot_1.11.2.dmg",
+          "x86_64": "https://downloads.cursor.com/sand/stable/darwin-x64/1.11.2/Grok_Bot_1.11.2_x64.dmg"
         },
         "installer_type": "zip",
         "expected_team_id": "DCNK4UB866",
+        "sha256_arm64": "0c93cd3ab1bf45c87bd7934fb05f5e4794354d95592b321a3266725e78ee9683",
+        "sha256_x86_64": "184045130056281bd7fbfebb4569015985699a619f0d54b4e07bd04eb0786d66",
         "blocking_processes": [
           "Grok Bot"
-        ]
+        ],
+        "vendor": "xAI",
+        "homepage_url": "https://x.ai/bot",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "ai",
+          "assistant"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "hammerspoon",
+        "name": "Hammerspoon",
+        "bundle_id": "org.hammerspoon.Hammerspoon",
+        "install_path": "/Applications/Hammerspoon.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hammerspoon.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VQCYSNZB89",
+        "sha256_universal": "11bb1c90faf5427f37c7bd4fe7eab9774ae43e1d5cb020c5b3088dac32849efa",
+        "blocking_processes": [],
+        "vendor": "Hammerspoon",
+        "homepage_url": "https://www.hammerspoon.org/",
+        "release_notes_url": "https://github.com/Hammerspoon/hammerspoon/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "automation"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "handy",
+        "name": "Handy",
+        "bundle_id": "com.pais.handy",
+        "install_path": "/Applications/Handy.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/handy.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+          "x86_64": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "UWFLB4GC25",
+        "sha256_arm64": "b3309a06ff4ed8b9347761051207827a430181038ba9d2f6f589b09032a25a83",
+        "sha256_x86_64": "db423c517001da10947bfebd3ed67e67c5ebc2a23a4f6b90f9081a3eadbb33c6",
+        "blocking_processes": [],
+        "vendor": "Handy",
+        "homepage_url": "https://handy.computer/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "dictation"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "hiddenbar",
+        "name": "Hidden Bar",
+        "bundle_id": "com.dwarvesv.minimalbar",
+        "install_path": "/Applications/Hidden Bar.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hiddenbar.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "W777S7V8TN",
+        "sha256_universal": "3aeacbeacdcc52b6095da6084d1c7f7c4df2e0c6d09421ff3ebbc0b4717c7d09",
+        "blocking_processes": [],
+        "vendor": "Console Labs",
+        "homepage_url": "https://github.com/consolelabs/hidden/",
+        "release_notes_url": "https://github.com/consolelabs/hidden/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "menu-bar"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "bundle_id": "com.jordanbaird.Ice",
+        "install_path": "/Applications/Ice.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/jordanbaird-ice.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "K2ATHQPJDP",
+        "sha256_universal": "d770e81597566dd2d2363feb350f808c7a92e363df95c51e48140eb30e452cc9",
+        "blocking_processes": [],
+        "vendor": "Jordan Baird",
+        "homepage_url": "https://icemenubar.app/",
+        "release_notes_url": "https://github.com/jordanbaird/Ice/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "menu-bar"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "iina",
+        "name": "IINA",
+        "bundle_id": "com.colliderli.iina",
+        "install_path": "/Applications/IINA.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/iina.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.iina.io/IINA.v1.5.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "67CQ77V27R",
+        "sha256_universal": "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17",
+        "blocking_processes": [],
+        "vendor": "IINA",
+        "homepage_url": "https://iina.io/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "video",
+          "media"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "inkscape",
+        "name": "Inkscape",
+        "bundle_id": "org.inkscape.Inkscape",
+        "install_path": "/Applications/Inkscape.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/inkscape.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg",
+          "x86_64": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "SW3D6BB6A6",
+        "sha256_arm64": "eacca94ab01e59467cdd5452a2867c3734450f9a4cfb3346956cc9b07f34f3f1",
+        "sha256_x86_64": "17ff9f49b60115237cad9b60605950e26b11b04600e726a4513224aa373aee11",
+        "blocking_processes": [],
+        "vendor": "Inkscape",
+        "homepage_url": "https://inkscape.org/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "vector",
+          "media"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "intellij-idea",
@@ -659,7 +1673,19 @@
         "blocking_processes": [
           "idea",
           "IntelliJ IDEA"
-        ]
+        ],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/idea/",
+        "support_url": "https://www.jetbrains.com/support/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ide",
+          "java"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "iterm2",
@@ -671,14 +1697,31 @@
           "url": "https://iterm2.com/appcasts/final_modern.xml"
         },
         "download_url": {
-          "universal": "https://iterm2.com/downloads/stable/latest"
+          "universal": "https://iterm2.com/downloads/stable/iTerm2-3_7_10.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "H7V7XYVQ7D",
+        "sha256_universal": "c8ae3e6712316bc23f94504bcbef99ee05c77b67badc695a4a5870d9539bbe08",
         "blocking_processes": [
           "iTerm",
           "iTerm2"
-        ]
+        ],
+        "vendor": "iTerm2",
+        "homepage_url": "https://iterm2.com/",
+        "support_url": "https://iterm2.com/documentation.html",
+        "release_notes_url": "https://iterm2.com/downloads.html",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "terminal"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "iTerm"
+        ],
+        "published_at": "2026-12-11",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "java-21",
@@ -700,7 +1743,17 @@
         "blocking_processes": [
           "java"
         ],
-        "min_os": "11.0"
+        "min_os": "11.0",
+        "vendor": "Eclipse Adoptium",
+        "homepage_url": "https://adoptium.net/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "java-25",
@@ -722,7 +1775,17 @@
         "blocking_processes": [
           "java"
         ],
-        "min_os": "11.0"
+        "min_os": "11.0",
+        "vendor": "Eclipse Adoptium",
+        "homepage_url": "https://adoptium.net/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "java-8",
@@ -745,7 +1808,83 @@
         "blocking_processes": [
           "java"
         ],
-        "min_os": "10.13"
+        "min_os": "10.13",
+        "vendor": "Eclipse Adoptium",
+        "homepage_url": "https://adoptium.net/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "jetbrains-toolbox",
+        "name": "JetBrains Toolbox",
+        "bundle_id": "com.jetbrains.toolbox",
+        "install_path": "/Applications/JetBrains Toolbox.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/jetbrains-toolbox.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg",
+          "x86_64": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "03ec5a0ce108040c786aef44e5ec5f51b78dacd1b5153a7846af29bc72a582ab",
+        "sha256_x86_64": "31b7902354b520e0a8ea7be368c85e7abb807608f2ee255382d2035c7bdfed72",
+        "blocking_processes": [],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/toolbox-app/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "toolchain"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "keepassxc",
+        "name": "KeePassXC",
+        "bundle_id": "org.keepassxc.keepassxc",
+        "install_path": "/Applications/KeePassXC.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/keepassxc.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
+          "x86_64": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "G2S7P7J672",
+        "sha256_arm64": "85f0e75e258ef513f0fc7f5bf470cad0943b7d7e8191b2171f9898ad32e62b9c",
+        "sha256_x86_64": "28492c5535570020179150b2871b3c54abd032cbb8cdee2f1b3fa7c46cdba43e",
+        "blocking_processes": [],
+        "vendor": "KeePassXC",
+        "homepage_url": "https://keepassxc.org/",
+        "support_url": "https://keepassxc.org/docs/",
+        "release_notes_url": "https://github.com/keepassxreboot/keepassxc/releases",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "password-manager"
+        ],
+        "channel": "stable",
+        "relaunch_apps": [
+          "KeePassXC"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "keka",
@@ -758,13 +1897,24 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://d.keka.io/"
+          "universal": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "4FG648TM2A",
+        "sha256_universal": "25a4daf0492b7e3bca043c8a7ba1ae97507dd8dbf872811daf74b01f16a12125",
         "blocking_processes": [
           "Keka"
-        ]
+        ],
+        "vendor": "aone",
+        "homepage_url": "https://www.keka.io/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "archive"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "libreoffice",
@@ -782,9 +1932,105 @@
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "7P5S3ZLCN7",
+        "sha256_arm64": "66524a2350123ab7dfd48c76be86f3e8e371fb2e2acb606cd0e734e9aa455454",
         "blocking_processes": [
           "LibreOffice"
-        ]
+        ],
+        "vendor": "The Document Foundation",
+        "homepage_url": "https://www.libreoffice.org/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "office",
+          "documents"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "linearmouse",
+        "name": "LinearMouse",
+        "bundle_id": "com.lujjjh.LinearMouse",
+        "install_path": "/Applications/LinearMouse.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/linearmouse.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "C5686NKYJ7",
+        "sha256_universal": "609276d5db79874034c9469a4eb56ccde6ed6fd01c52404f41fd4b493042789b",
+        "blocking_processes": [],
+        "vendor": "LinearMouse",
+        "homepage_url": "https://linearmouse.org/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mouse"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "lm-studio",
+        "name": "LM Studio",
+        "bundle_id": "ai.elementlabs.lmstudio",
+        "install_path": "/Applications/LM Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/lm-studio.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://installers.lmstudio.ai/darwin/arm64/0.4.31-1/LM-Studio-0.4.31-1-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "D65G88RHWN",
+        "sha256_arm64": "605a45463eec13c1229b2ec044f4a09f8a9f0b0d4fd250693207ceb9a7c2c3cd",
+        "blocking_processes": [],
+        "vendor": "Element Labs",
+        "homepage_url": "https://lmstudio.ai/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "llm"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "lulu",
+        "name": "LuLu",
+        "bundle_id": "com.objective-see.lulu",
+        "install_path": "/Applications/LuLu.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/lulu.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "VBG97UB4TA",
+        "sha256_universal": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+        "blocking_processes": [],
+        "vendor": "Objective-See",
+        "homepage_url": "https://objective-see.org/products/lulu.html",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "firewall"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "maccy",
@@ -801,9 +2047,20 @@
         },
         "installer_type": "zip",
         "expected_team_id": "MN3X4648SC",
+        "sha256_universal": "e684e1ce0c60d7cffd3a2b182dc37bd7e88c29967a64a431a2c71be65b1d27e0",
         "blocking_processes": [
           "Maccy"
-        ]
+        ],
+        "vendor": "p0deje",
+        "homepage_url": "https://maccy.app/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "clipboard"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "microsoft-edge",
@@ -816,13 +2073,28 @@
           "header": "location"
         },
         "download_url": {
-          "universal": "https://go.microsoft.com/fwlink/?linkid=2093504"
+          "universal": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg"
         },
         "installer_type": "pkg",
         "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "d4ef1b3b42b9fc2a25e9868b32887b09c7fc3c09d6f25b771ce7ea12f342b43a",
         "blocking_processes": [
           "Microsoft Edge"
-        ]
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://www.microsoft.com/edge",
+        "support_url": "https://support.microsoft.com/microsoft-edge",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "chromium"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Microsoft Edge"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "microsoft-teams",
@@ -839,10 +2111,87 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "523c173942f1375df8c28fe9721711313cb56456257a180253a80bf27748be83",
         "blocking_processes": [
           "MSTeams",
           "Microsoft Teams"
-        ]
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://www.microsoft.com/microsoft-teams/group-chat-software",
+        "support_url": "https://support.microsoft.com/teams",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat",
+          "video"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "pkg_receipt_id": "com.microsoft.teams2",
+        "relaunch_apps": [
+          "Microsoft Teams"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "mongodb-compass",
+        "name": "MongoDB Compass",
+        "bundle_id": "com.mongodb.compass",
+        "install_path": "/Applications/MongoDB Compass.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mongodb-compass.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-arm64.dmg",
+          "x86_64": "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4XWMY46275",
+        "sha256_arm64": "c270ec7d8f8bc960fa750469d5d6dccf2cf08ac4161b07604741b653a0c97819",
+        "sha256_x86_64": "b766ed9a3d5f5d7e86bc5eb5e67cdb93d24c6cc9671a4594e1b6b5e6014fa5c6",
+        "blocking_processes": [],
+        "vendor": "MongoDB",
+        "homepage_url": "https://www.mongodb.com/products/compass",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "mongodb"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "monitorcontrol",
+        "name": "MonitorControl",
+        "bundle_id": "com.github.MonitorControl",
+        "install_path": "/Applications/MonitorControl.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/monitorcontrol.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "299YSU96J7",
+        "sha256_universal": "e058da598b92f6ca674f4398c0b6fa49b3b5567ccfddccf6c6a5b23c5c625612",
+        "blocking_processes": [],
+        "vendor": "MonitorControl",
+        "homepage_url": "https://github.com/MonitorControl/MonitorControl",
+        "release_notes_url": "https://github.com/MonitorControl/MonitorControl/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "display"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "node-lts",
@@ -859,7 +2208,52 @@
         "installer_type": "pkg",
         "expected_team_id": "HX7739G8FX",
         "installed_version_key": "node",
-        "blocking_processes": []
+        "blocking_processes": [],
+        "vendor": "OpenJS Foundation",
+        "homepage_url": "https://nodejs.org/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "javascript"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "notion",
+        "name": "Notion",
+        "bundle_id": "notion.id",
+        "install_path": "/Applications/Notion.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/notion.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://desktop-release.notion-static.com/Notion-7.46.1-arm64.dmg",
+          "x86_64": "https://desktop-release.notion-static.com/Notion-7.46.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "LBQJ96FQ8D",
+        "sha256_arm64": "a0f618442994d7d1f20af779921b4eb2b4d7105f28b8390a5d5ead314a4c5332",
+        "sha256_x86_64": "46650254a9c57b356c689960512a1f2ae61a0fd3d0ee806a53a6e284692a9b18",
+        "blocking_processes": [],
+        "vendor": "Notion Labs",
+        "homepage_url": "https://www.notion.com/",
+        "support_url": "https://www.notion.com/help",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "notes",
+          "workspace"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Notion"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "nudge",
@@ -871,13 +2265,55 @@
           "url": "https://github.com/macadmins/Nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg"
         },
         "download_url": {
-          "universal": "https://github.com/macadmins/Nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg"
+          "universal": "https://github.com/macadmins/nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg"
         },
         "installer_type": "pkg",
         "expected_team_id": "T4SK8ZXCXG",
+        "sha256_universal": "361ef3210b109100dbe4993be0acf7d54090645bb877c02f3b1cf105df3e1c2c",
         "blocking_processes": [
           "Nudge"
-        ]
+        ],
+        "vendor": "Mac Admins",
+        "homepage_url": "https://github.com/macadmins/nudge",
+        "release_notes_url": "https://github.com/macadmins/Nudge/releases",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "compliance"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "com.github.macadmins.Nudge",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "obs",
+        "name": "OBS",
+        "bundle_id": "com.obsproject.obs-studio",
+        "install_path": "/Applications/OBS.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/obs.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2MMRE5MTB8",
+        "sha256_universal": "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8",
+        "blocking_processes": [],
+        "vendor": "OBS Project",
+        "homepage_url": "https://obsproject.com/",
+        "release_notes_url": "https://github.com/obsproject/obs-studio/releases",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "video",
+          "streaming"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "obsidian",
@@ -894,9 +2330,56 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "6JSW4SJWN9",
+        "sha256_universal": "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4",
         "blocking_processes": [
           "Obsidian"
-        ]
+        ],
+        "vendor": "Obsidian",
+        "homepage_url": "https://obsidian.md/",
+        "support_url": "https://help.obsidian.md/",
+        "release_notes_url": "https://obsidian.md/changelog/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "notes",
+          "markdown"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Obsidian"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "ollama",
+        "name": "Ollama",
+        "bundle_id": "com.electron.ollama",
+        "install_path": "/Applications/Ollama.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ollama-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "3MU9H2V9Y9",
+        "sha256_universal": "5e6a73767627f0acf6df31e3b53382507d334ef070b7ddce8a21ab1c8508f14f",
+        "blocking_processes": [],
+        "vendor": "Ollama",
+        "homepage_url": "https://ollama.com/",
+        "release_notes_url": "https://github.com/ollama/ollama/releases",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "llm"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "onedrive",
@@ -914,9 +2397,148 @@
         "installer_type": "pkg",
         "install_mode": "update_only",
         "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "34705b81345f91616e5a5feeacc0d5b2bd4e8c5fdd9068f8f4872edc3e276461",
         "blocking_processes": [
           "OneDrive"
-        ]
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage",
+        "support_url": "https://support.microsoft.com/onedrive",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "storage",
+          "cloud"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "pkg_receipt_id": "com.microsoft.OneDrive",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "bundle_id": "ai.opencode.desktop",
+        "install_path": "/Applications/OpenCode.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/opencode-desktop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg",
+          "x86_64": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5NZ4Q7NXJ4",
+        "sha256_arm64": "a0c5b7981a1b026d828ba0967e16af62df78311c4cb1ce20cd5206ee8972636c",
+        "sha256_x86_64": "91c6dd6d422a39ce6c16aa3556edf70cdaf193c9fa8811c53a730cdc779eeffc",
+        "blocking_processes": [],
+        "vendor": "OpenCode",
+        "homepage_url": "https://opencode.ai/",
+        "release_notes_url": "https://github.com/sst/opencode/releases",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "editor"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "orbstack",
+        "name": "OrbStack",
+        "bundle_id": "dev.kdrag0n.MacVirt",
+        "install_path": "/Applications/OrbStack.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/orbstack.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg",
+          "x86_64": "https://cdn-updates.orbstack.dev/amd64/OrbStack_v2.2.5_21124_amd64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HUAQ24HBR6",
+        "sha256_arm64": "f2b887d26a21e0a12147eb005297782794b26f461f77c6b9cdfb57f576ad5e6d",
+        "sha256_x86_64": "48f66df42357ba0294ea9c625dda84ac72e10f0d23710d5afcf079bcb6ae865b",
+        "blocking_processes": [],
+        "vendor": "OrbStack",
+        "homepage_url": "https://orbstack.dev/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "containers",
+          "virtualization"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "pgadmin4",
+        "name": "pgAdmin 4",
+        "bundle_id": "org.pgadmin.pgadmin4",
+        "install_path": "/Applications/pgAdmin 4.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/pgadmin4.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
+          "x86_64": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "TCHGL2R7C5",
+        "sha256_arm64": "746d4a3b216769baf435b83b8bdc7986a22aa61a7c014aceecd8194f07aef1aa",
+        "sha256_x86_64": "5ad1bbfa180b7217c679d13991fb0747504cc79d5439d4136f4c2bd20a78917e",
+        "blocking_processes": [],
+        "vendor": "pgAdmin Development Team",
+        "homepage_url": "https://www.pgadmin.org/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "postgres"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "podman-desktop",
+        "name": "Podman Desktop",
+        "bundle_id": "io.podmandesktop.PodmanDesktop",
+        "install_path": "/Applications/Podman Desktop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/podman-desktop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
+          "x86_64": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HYSCB8KRL2",
+        "sha256_arm64": "ac35c0adf00c526852a6a5dfe4838eaad5b3413262452dbb31b6dededa5cf596",
+        "sha256_x86_64": "4f5f4bfd55d187de364b6b5691d3069fa3de62e230bf1dc9d618388fef8e9e47",
+        "blocking_processes": [],
+        "vendor": "Red Hat",
+        "homepage_url": "https://podman-desktop.io/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "containers",
+          "virtualization"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "postman",
@@ -929,14 +2551,28 @@
           "json_pointer": "/changelog/0/name"
         },
         "download_url": {
-          "arm64": "https://dl.pstmn.io/download/latest/osx_arm64",
-          "x86_64": "https://dl.pstmn.io/download/latest/osx"
+          "arm64": "https://dl.pstmn.io/download/version/12.40.4/osx_arm64",
+          "x86_64": "https://dl.pstmn.io/download/version/12.40.4/osx64"
         },
         "installer_type": "zip",
         "expected_team_id": "H7H8Q7M5CK",
+        "sha256_arm64": "f099ac32f0803709a3f1929a19d788778446bc499b8910edbf3a8d81fb1bd305",
+        "sha256_x86_64": "4869fbce02d2a8b8e37de1f4ed93b3e3dfa40ebff5eeed6912f6466e53dbd602",
         "blocking_processes": [
           "Postman"
-        ]
+        ],
+        "vendor": "Postman",
+        "homepage_url": "https://www.postman.com/",
+        "support_url": "https://support.postman.com/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "api",
+          "http"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "privileges",
@@ -954,9 +2590,49 @@
         "installer_type": "pkg",
         "install_mode": "update_only",
         "expected_team_id": "7R5ZEU67FQ",
+        "sha256_universal": "9677eb4c035368bea3fcc26a10fe7e5044920c9fcba750760ae20ec8f2c49009",
         "blocking_processes": [
           "Privileges"
-        ]
+        ],
+        "vendor": "SAP",
+        "homepage_url": "https://github.com/SAP/macOS-enterprise-privileges",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "admin"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "corp.sap.privileges.pkg",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "protonvpn",
+        "name": "ProtonVPN",
+        "bundle_id": "ch.protonvpn.mac",
+        "install_path": "/Applications/ProtonVPN.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/protonvpn.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://vpn.protondownload.com/download/macos/6.5.2/ProtonVPN_mac_v6.5.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "J6S6Q257EK",
+        "sha256_universal": "662ea912764a95f3b100e1c22695a3fc2a2366de10df81762f3c36a5307eefc0",
+        "blocking_processes": [],
+        "vendor": "Proton",
+        "homepage_url": "https://protonvpn.com/",
+        "support_url": "https://protonvpn.com/support/",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "pycharm",
@@ -969,15 +2645,29 @@
           "header": "location"
         },
         "download_url": {
-          "arm64": "https://download.jetbrains.com/product?code=PCP&latest&distribution=macM1",
-          "x86_64": "https://download.jetbrains.com/product?code=PCP&latest&distribution=mac"
+          "arm64": "https://download.jetbrains.com/python/pycharm-professional-2026.3.1-aarch64.dmg",
+          "x86_64": "https://download.jetbrains.com/python/pycharm-professional-2026.3.1.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "529743d6577e3a5b687f16c1251c17c955796283c1240c60a01b6cbbb4a75925",
+        "sha256_x86_64": "0603eb3c360830b81b9e801206799b3da25cbb0f95fadd1b75835252b76c8a1a",
         "blocking_processes": [
           "pycharm",
           "PyCharm"
-        ]
+        ],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/pycharm/",
+        "support_url": "https://www.jetbrains.com/support/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ide",
+          "python"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "python-3.14",
@@ -998,7 +2688,17 @@
           "Python",
           "IDLE",
           "Python Launcher"
-        ]
+        ],
+        "vendor": "Python Software Foundation",
+        "homepage_url": "https://www.python.org/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "python"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "python-3.15",
@@ -1019,7 +2719,78 @@
           "Python",
           "IDLE",
           "Python Launcher"
-        ]
+        ],
+        "vendor": "Python Software Foundation",
+        "homepage_url": "https://www.python.org/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "python"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "rancher",
+        "name": "Rancher Desktop",
+        "bundle_id": "io.rancherdesktop.app",
+        "install_path": "/Applications/Rancher Desktop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rancher.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.aarch64.dmg",
+          "x86_64": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2Q6FHJR3H3",
+        "sha256_arm64": "17b93863838fc3860d4adb0fa58a76a283011c3ea8743205b306e23f5282c671",
+        "sha256_x86_64": "859c6384ac33e8c1ddc0f37eb8e0ed26cdd977d6ac0a58b9235e7a2a4c33080b",
+        "blocking_processes": [],
+        "vendor": "SUSE",
+        "homepage_url": "https://rancherdesktop.io/",
+        "release_notes_url": "https://github.com/rancher-sandbox/rancher-desktop/releases",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "containers",
+          "kubernetes"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "raycast",
+        "name": "Raycast",
+        "bundle_id": "com.raycast.macos",
+        "install_path": "/Applications/Raycast.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/raycast.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "SY64MV22J9",
+        "sha256_arm64": "708fdb9fff408f9d69bb3b5afbd1cf7378b5f79ba99701e864328c5520b4ee48",
+        "blocking_processes": [],
+        "vendor": "Raycast",
+        "homepage_url": "https://raycast.com/",
+        "support_url": "https://manual.raycast.com/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "launcher"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "rectangle",
@@ -1035,9 +2806,49 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "XSYZ3E4B7D",
+        "sha256_universal": "4dec773a2f550d64147d88e07d987ce8119bdff045f1c6993a9a5eeb9f68496c",
         "blocking_processes": [
           "Rectangle"
-        ]
+        ],
+        "vendor": "Ryan Hanson",
+        "homepage_url": "https://rectangleapp.com/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "window-management"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "rustdesk",
+        "name": "RustDesk",
+        "bundle_id": "com.carriez.rustdesk",
+        "install_path": "/Applications/RustDesk.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rustdesk.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg",
+          "x86_64": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HZF9JMC8YN",
+        "sha256_arm64": "9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a",
+        "sha256_x86_64": "394f9951c073bc5c6e26a99fe91da84f97287fb4ba933f626bd1afeb90a0120c",
+        "blocking_processes": [],
+        "vendor": "RustDesk",
+        "homepage_url": "https://rustdesk.com/",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "scenebuilder",
@@ -1055,9 +2866,113 @@
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "S7ZR395D8U",
+        "sha256_arm64": "cbd4df518a100bb842f178803f5899e723043ac6a4853beb58ef1dfe09e204a0",
         "blocking_processes": [
           "SceneBuilder"
-        ]
+        ],
+        "vendor": "Gluon",
+        "homepage_url": "https://gluonhq.com/products/scene-builder/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "javafx"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "sequel-ace",
+        "name": "Sequel Ace",
+        "bundle_id": "com.sequel-ace.sequel-ace",
+        "install_path": "/Applications/Sequel Ace.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/sequel-ace.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "NKQ4HJ66PX",
+        "sha256_universal": "8337d0d45e631bb1850ba33eef596916e5dc99aeb58c623313e4b657482bc2fd",
+        "blocking_processes": [],
+        "vendor": "Sequel Ace",
+        "homepage_url": "https://github.com/Sequel-Ace/Sequel-Ace",
+        "release_notes_url": "https://github.com/Sequel-Ace/Sequel-Ace/releases",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "mysql"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "shottr",
+        "name": "Shottr",
+        "bundle_id": "cc.ffitch.shottr",
+        "install_path": "/Applications/Shottr.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/shottr.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://shottr.cc/dl/Shottr-1.10.0b.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2Y683PRQWN",
+        "sha256_universal": "2294be936928096f328fae2f82583c765cf5352c28b6942eabaed1cbf61369b4",
+        "blocking_processes": [],
+        "vendor": "Shottr",
+        "homepage_url": "https://shottr.cc/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "screenshot"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "signal",
+        "name": "Signal",
+        "bundle_id": "org.whispersystems.signal-desktop",
+        "install_path": "/Applications/Signal.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/signal.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.38.0.zip",
+          "x86_64": "https://updates.signal.org/desktop/signal-desktop-mac-x64-8.38.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "U68MSDN6DR",
+        "sha256_arm64": "694929420245d91055318a9a49f863ffa7c13414b196ef2a3c587c148a5c5736",
+        "sha256_x86_64": "d305625a9fff3dc89a7e84142d7e7383e2e6917cc565809b98c1fc4e775844f9",
+        "blocking_processes": [],
+        "vendor": "Signal Foundation",
+        "homepage_url": "https://signal.org/",
+        "support_url": "https://support.signal.org/",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat",
+          "privacy"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Signal"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "slack",
@@ -1076,7 +2991,22 @@
         "expected_team_id": "BQR82RBBHL",
         "blocking_processes": [
           "Slack"
-        ]
+        ],
+        "vendor": "Salesforce",
+        "homepage_url": "https://slack.com/",
+        "support_url": "https://slack.com/help",
+        "release_notes_url": "https://slack.com/release-notes/mac",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Slack"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "sourcetree",
@@ -1092,9 +3022,83 @@
         },
         "installer_type": "zip",
         "expected_team_id": "UPXU4CQZ5P",
+        "sha256_universal": "2d369e0266cae6ddc436e6af07d6bc56cbbadbe05153e2529a2046d29d0ba2f4",
         "blocking_processes": [
           "Sourcetree"
-        ]
+        ],
+        "vendor": "Atlassian",
+        "homepage_url": "https://www.sourcetreeapp.com/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "spotify",
+        "name": "Spotify",
+        "bundle_id": "com.spotify.client",
+        "install_path": "/Applications/Spotify.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/spotify.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.scdn.co/SpotifyARM64.dmg",
+          "x86_64": "https://download.scdn.co/Spotify.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2FNC3A47ZF",
+        "blocking_processes": [],
+        "vendor": "Spotify",
+        "homepage_url": "https://www.spotify.com/",
+        "support_url": "https://support.spotify.com/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "media"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Spotify"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "stats",
+        "name": "Stats",
+        "bundle_id": "eu.exelban.Stats",
+        "install_path": "/Applications/Stats.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/stats.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "RP2S87B72W",
+        "sha256_universal": "93351889ad1bb2525aa239840c2c53e7f2a2f2381b806e38e87e39b0bb7dce1f",
+        "blocking_processes": [],
+        "vendor": "Stats",
+        "homepage_url": "https://github.com/exelban/stats",
+        "release_notes_url": "https://github.com/exelban/stats/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "system-monitor",
+          "menu-bar"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "sublime-text",
@@ -1112,9 +3116,20 @@
         "installer_type": "zip",
         "expected_team_id": "Z6D26JE4Y4",
         "installed_version_key": "bundle",
+        "sha256_universal": "a0263f36660f13981bb25b05e968681429ce5f67134876cd9032ffa82e1904d5",
         "blocking_processes": [
           "Sublime Text"
-        ]
+        ],
+        "vendor": "Sublime HQ",
+        "homepage_url": "https://www.sublimetext.com/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "editor"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "swiftdialog",
@@ -1130,9 +3145,21 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "PWA5E9TQ59",
+        "sha256_universal": "58a77a5e963099c04e545c27f5b3abd8c2dbfdb6394101f31477a78242726c93",
         "blocking_processes": [
           "Dialog"
-        ]
+        ],
+        "vendor": "swiftDialog",
+        "homepage_url": "https://swiftdialog.app/",
+        "release_notes_url": "https://github.com/swiftDialog/swiftDialog/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mac-admin"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "au.csiro.dialogcli",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "tableau",
@@ -1150,9 +3177,226 @@
         "installer_type": "pkg_in_dmg",
         "install_mode": "update_only",
         "expected_team_id": "QJ4XPRK37C",
+        "sha256_arm64": "843b6952786cd6cb95134e596f6a40cd63c3db532ccac142ca000a80e1b9dbb9",
         "blocking_processes": [
           "Tableau Desktop"
-        ]
+        ],
+        "vendor": "Salesforce",
+        "homepage_url": "https://www.tableau.com/products/desktop",
+        "support_url": "https://www.tableau.com/support",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "analytics",
+          "bi"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tableplus",
+        "name": "TablePlus",
+        "bundle_id": "com.tinyapp.TablePlus",
+        "install_path": "/Applications/TablePlus.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tableplus.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://files.tableplus.com/macos/862/TablePlus.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3X57WP8E8V",
+        "sha256_universal": "42d045053c9cbf0e07cde39449557f3c1a72b1482bf0ba714ecac60863dcf8cf",
+        "blocking_processes": [],
+        "vendor": "TablePlus",
+        "homepage_url": "https://tableplus.com/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "telegram",
+        "name": "Telegram",
+        "bundle_id": "ru.keepcoder.Telegram",
+        "install_path": "/Applications/Telegram.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/telegram.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6N38VWS5BX",
+        "sha256_universal": "22d3f1f6af7a04841829d4dc6ee3b05731d20d7d6d2bb412c9e58c4ba650e75a",
+        "blocking_processes": [],
+        "vendor": "Telegram",
+        "homepage_url": "https://macos.telegram.org/",
+        "support_url": "https://telegram.org/faq",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Telegram"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "thaw",
+        "name": "Thaw",
+        "bundle_id": "com.stonerl.Thaw",
+        "install_path": "/Applications/Thaw.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/thaw.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/thaw-app/Thaw/releases/download/3.0.0/Thaw_3.0.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "456BPWQ6U5",
+        "sha256_universal": "31d4fba5c88406abbb807a01f69115b96b431f823920d0dd1ea6bd54f49f1cf4",
+        "blocking_processes": [],
+        "vendor": "Thaw",
+        "homepage_url": "https://github.com/thaw-app/Thaw/",
+        "release_notes_url": "https://github.com/thaw-app/Thaw/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "menu-bar"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "the-unarchiver",
+        "name": "The Unarchiver",
+        "bundle_id": "cx.c3.theunarchiver",
+        "install_path": "/Applications/The Unarchiver.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/the-unarchiver.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://dl.devmate.com/com.macpaw.site.theunarchiver/147/1742287964/TheUnarchiver-147.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "S8EX82NJP6",
+        "sha256_universal": "d0d8dd2e028519ece5eeb0f018b3392f67e1c85053472ccbbaee64e87f173a28",
+        "blocking_processes": [],
+        "vendor": "MacPaw",
+        "homepage_url": "https://theunarchiver.com/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "archive"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "thunderbird",
+        "name": "Thunderbird",
+        "bundle_id": "org.mozilla.thunderbird",
+        "install_path": "/Applications/Thunderbird.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/thunderbird.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "43AQ936H96",
+        "sha256_universal": "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832",
+        "blocking_processes": [],
+        "vendor": "MZLA Technologies",
+        "homepage_url": "https://www.thunderbird.net/en-US/",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "email"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tigervnc",
+        "name": "TigerVNC",
+        "bundle_id": "com.tigervnc.tigervnc",
+        "install_path": "/Applications/TigerVNC.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tigervnc.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "S5LX88A9BW",
+        "sha256_universal": "aa0ef07e4ebe4f068cbf1118273459b5b616177cb6abf15a538af018ebfb5933",
+        "blocking_processes": [],
+        "vendor": "TigerVNC",
+        "homepage_url": "https://tigervnc.org/",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "vnc",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tor-browser",
+        "name": "Tor Browser",
+        "bundle_id": "org.torproject.torbrowser",
+        "install_path": "/Applications/Tor Browser.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tor-browser.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MADPSAYN6T",
+        "sha256_universal": "9c545d60f154ee33f84d293edb026af053a1ed4ef74a5d6a3d5f0b7e479c7ca1",
+        "blocking_processes": [],
+        "vendor": "Tor Project",
+        "homepage_url": "https://www.torproject.org/",
+        "support_url": "https://support.torproject.org/",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "privacy"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "typora",
@@ -1169,9 +3413,52 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "9HWK5273G4",
+        "sha256_universal": "734b0186d671b2de087d39c1d72235c1f46022376f54d90999579e2effa963f1",
         "blocking_processes": [
           "Typora"
-        ]
+        ],
+        "vendor": "Typora",
+        "homepage_url": "https://typora.io/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "markdown",
+          "notes"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "unity-hub",
+        "name": "Unity Hub",
+        "bundle_id": "com.unity3d.unityhub",
+        "install_path": "/Applications/Unity Hub.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/unity-hub.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg",
+          "x86_64": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "9QW8UQUTAA",
+        "sha256_arm64": "3b14576660cc4ce6c3bdaf36666026353f63ec30b75f971a819af8a0bcf80fec",
+        "sha256_x86_64": "3b44a0f31403e7d608b267b5cd5b16efed970a08a89cf99ae185a110df381efe",
+        "blocking_processes": [],
+        "vendor": "Unity Technologies",
+        "homepage_url": "https://docs.unity.com/en-us/hub",
+        "support_url": "https://support.unity.com/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "game-dev"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "utm",
@@ -1188,9 +3475,19 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "WDNLXAD4W8",
+        "sha256_universal": "1a76ddcf61ab424a5ae1d1b68a16a9b2e84b748716afce905ee77740d8e86127",
         "blocking_processes": [
           "UTM"
-        ]
+        ],
+        "vendor": "UTM",
+        "homepage_url": "https://mac.getutm.app/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "virtualization"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "virtualbox",
@@ -1206,11 +3503,84 @@
         },
         "installer_type": "pkg_in_dmg",
         "expected_team_id": "VB5E2TV963",
+        "sha256_arm64": "8a5b76de792340071dd7660d3bdec9d71e2d259a843d286c98b4763469513a2d",
         "blocking_processes": [
           "VirtualBox",
           "VirtualBoxVM",
           "VBoxHeadless"
-        ]
+        ],
+        "vendor": "Oracle",
+        "homepage_url": "https://www.virtualbox.org/",
+        "support_url": "https://www.virtualbox.org/wiki/Community",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "virtualization"
+        ],
+        "channel": "stable",
+        "requires_restart": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "vlc",
+        "name": "VLC",
+        "bundle_id": "org.videolan.vlc",
+        "install_path": "/Applications/VLC.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/vlc.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
+          "x86_64": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-intel64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "75GAHG3SZQ",
+        "sha256_arm64": "64a89d93cdd30b0e97131743e246373db82d6826ea882d265d46d74b136da2b7",
+        "sha256_x86_64": "1ef6c903e2dc026d4e58ddf7b2a9ed0eb6f8caf80a9a9f46f96490340b962707",
+        "blocking_processes": [],
+        "vendor": "VideoLAN",
+        "homepage_url": "https://www.videolan.org/vlc/",
+        "support_url": "https://www.videolan.org/support/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "video",
+          "media"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "vorssaint",
+        "name": "Vorssaint",
+        "bundle_id": "com.vorssaint.utils",
+        "install_path": "/Applications/Vorssaint.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/vorssaint.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/vorssaint/vorssaint-utils/releases/download/v3.4.6/Vorssaint-3.4.6.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3D485NHW29",
+        "sha256_universal": "38adcdfd768502cf14b926eff73c5be1b8c41b5c008ef9f0ce086204f86169de",
+        "blocking_processes": [],
+        "vendor": "Vorssaint",
+        "homepage_url": "https://github.com/vorssaint/vorssaint-utils",
+        "release_notes_url": "https://github.com/vorssaint/vorssaint-utils/releases",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "system"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "vs-code",
@@ -1231,7 +3601,93 @@
         "blocking_processes": [
           "Code",
           "Visual Studio Code"
-        ]
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://code.visualstudio.com/",
+        "support_url": "https://code.visualstudio.com/docs",
+        "release_notes_url": "https://code.visualstudio.com/updates",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "editor",
+          "ide"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Visual Studio Code"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "vscodium",
+        "name": "VSCodium",
+        "bundle_id": "com.vscodium",
+        "install_path": "/Applications/VSCodium.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/vscodium.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip",
+          "x86_64": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-x64-1.143.17232.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VC39D2VNQ7",
+        "sha256_arm64": "ade8f5e0ebf47e5ea9e2478844f150c68e43def192b6f8be05d0329d25ec0917",
+        "sha256_x86_64": "6f11e188a16decf417623a94593370ee87fc40445d09c0ff49e30af57a5087f5",
+        "blocking_processes": [
+          "Electron"
+        ],
+        "vendor": "VSCodium",
+        "homepage_url": "https://github.com/VSCodium/vscodium",
+        "release_notes_url": "https://github.com/VSCodium/vscodium/releases",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "editor",
+          "ide"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "warp",
+        "name": "Warp",
+        "bundle_id": "dev.warp.Warp-Stable",
+        "install_path": "/Applications/Warp.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://releases.warp.dev/channel_versions.json",
+          "json_pointer": "/stable/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2BBY89MBSN",
+        "blocking_processes": [
+          "Warp"
+        ],
+        "vendor": "Warp",
+        "homepage_url": "https://www.warp.dev/",
+        "support_url": "https://docs.warp.dev/",
+        "release_notes_url": "https://docs.warp.dev/getting-started/changelog",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "terminal",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Warp"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "webex",
@@ -1251,7 +3707,22 @@
         "expected_team_id": "DE8Y96K9QP",
         "blocking_processes": [
           "Webex"
-        ]
+        ],
+        "vendor": "Cisco",
+        "homepage_url": "https://www.webex.com/",
+        "support_url": "https://help.webex.com/",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat",
+          "video"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Webex"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "webstorm",
@@ -1264,15 +3735,93 @@
           "header": "location"
         },
         "download_url": {
-          "arm64": "https://download.jetbrains.com/product?code=WS&latest&distribution=macM1",
-          "x86_64": "https://download.jetbrains.com/product?code=WS&latest&distribution=mac"
+          "arm64": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1-aarch64.dmg",
+          "x86_64": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "94343ebd17e301099b3d3e8f6705eb2e482da955629055194c509d12177a817a",
+        "sha256_x86_64": "6ef32f8b1c353006b69796340e283d04bea3e842163c742974e9e3a32f9bee26",
         "blocking_processes": [
           "webstorm",
           "WebStorm"
-        ]
+        ],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/webstorm/",
+        "support_url": "https://www.jetbrains.com/support/",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ide",
+          "javascript"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "wechat",
+        "name": "WeChat",
+        "bundle_id": "com.tencent.xinWeChat",
+        "install_path": "/Applications/WeChat.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/wechat.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.98_270690.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5A4RE8SF68",
+        "sha256_universal": "fff298c92a460bb3cdc2a2695f04b1aeab7228167f51f47a3333c226252de92a",
+        "blocking_processes": [],
+        "vendor": "Tencent",
+        "homepage_url": "https://www.wechat.com/en/",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "WeChat"
+        ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "whatsapp",
+        "name": "WhatsApp",
+        "bundle_id": "net.whatsapp.WhatsApp",
+        "install_path": "/Applications/WhatsApp.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/whatsapp.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "57T9237FN3",
+        "sha256_universal": "727369b9efeb41e4cc2daed74ec54c15219e4b34503692386da5c63557b3118c",
+        "blocking_processes": [],
+        "vendor": "Meta",
+        "homepage_url": "https://www.whatsapp.com/",
+        "support_url": "https://faq.whatsapp.com/",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "WhatsApp"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "windows-app",
@@ -1290,9 +3839,20 @@
         "installer_type": "pkg",
         "install_mode": "update_only",
         "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "bc7ed3e01cc207c095fdaac8adf328d4d92f47c43ba980a9d5850ddab44688ba",
         "blocking_processes": [
           "Windows App"
-        ]
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://learn.microsoft.com/windows-app/",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "com.microsoft.rdc.macos",
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "wireshark",
@@ -1309,9 +3869,52 @@
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "7Z6EMTD2C6",
+        "sha256_universal": "a4545aa5d53239ffe5ade902ccb016fe178bd7f80bf917e60482b0c23168bb4a",
         "blocking_processes": [
           "Wireshark"
-        ]
+        ],
+        "vendor": "Wireshark Foundation",
+        "homepage_url": "https://www.wireshark.org/",
+        "support_url": "https://www.wireshark.org/#support",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "network"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "published_at": "2026-12-02",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "xcodes-app",
+        "name": "Xcodes",
+        "bundle_id": "com.xcodesorg.xcodesapp",
+        "install_path": "/Applications/Xcodes.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/xcodes-app.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "ZU6GR6B2FY",
+        "sha256_universal": "a2d4f182560893ab2b554c09b1fe55e1e88fe6087ac3775717a3996bb8a2fe09",
+        "blocking_processes": [],
+        "vendor": "XcodesOrg",
+        "homepage_url": "https://github.com/XcodesOrg/XcodesApp",
+        "release_notes_url": "https://github.com/XcodesOrg/XcodesApp/releases",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "xcode"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "xmind",
@@ -1328,9 +3931,88 @@
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "4WV38P2X5K",
+        "sha256_universal": "c0e0b60650659ef5ebee67b9c76e8c7c94a822d730cb69d075f3af40a32a9382",
         "blocking_processes": [
           "Xmind"
-        ]
+        ],
+        "vendor": "Xmind",
+        "homepage_url": "https://www.xmind.net/",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "mind-map"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "xquartz",
+        "name": "XQuartz",
+        "bundle_id": "org.xquartz.X11",
+        "install_path": "/Applications/Utilities/XQuartz.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/xquartz.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "NA574AWV7E",
+        "sha256_universal": "025cde5c3541950b7f12ba9cf04861892d500b3b3072a622302bc20764e2fce6",
+        "blocking_processes": [
+          "X11",
+          "XQuartz"
+        ],
+        "vendor": "XQuartz",
+        "homepage_url": "https://www.xquartz.org/",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "x11"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "pkg_receipt_id": "org.xquartz.X11",
+        "requires_restart": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "zed",
+        "name": "Zed",
+        "bundle_id": "dev.zed.Zed",
+        "install_path": "/Applications/Zed.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/zed.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
+          "x86_64": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MQ55VZLNZQ",
+        "sha256_arm64": "93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae",
+        "sha256_x86_64": "5cd5b054c87d5610102c1a2c62e509c6314a590feb9a3c4b660dd33c132d3f8a",
+        "blocking_processes": [],
+        "vendor": "Zed Industries",
+        "homepage_url": "https://zed.dev/",
+        "support_url": "https://zed.dev/docs",
+        "release_notes_url": "https://zed.dev/releases",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "editor",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "relaunch_apps": [
+          "Zed"
+        ],
+        "last_verified_at": "2026-12-13"
       },
       {
         "id": "zoom",
@@ -1349,10 +4031,26 @@
         "expected_team_id": "BJ4HAAB9B3",
         "blocking_processes": [
           "zoom.us"
-        ]
+        ],
+        "vendor": "Zoom Communications",
+        "homepage_url": "https://www.zoom.us/",
+        "support_url": "https://support.zoom.us/",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "video",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "pkg_receipt_id": "us.zoom.pkg.videomeeting",
+        "relaunch_apps": [
+          "Zoom"
+        ],
+        "last_verified_at": "2026-12-13"
       }
     ]
   },
-  "signature": "bfc1652d1c572e007dba12ffa8f15679f288b3442f9cc842cd5679fb0d6e34396956cd3e04f51ca6aa4baebaf530e38aace73dd31a71e9c38ba8e24b0fde0f03",
-  "generated_at": "2026-12-13T06:32:02.371649965Z"
+  "signature": "2b175fa74b571d41aa56c9c815398da643ef6a47fa3a04c7c11d838a9a244c1ef6d79edb8a0a39e44e999e9c3ab8ee0477cbdf6ed375f01ba2258bb50ee8af0b",
+  "generated_at": "2026-12-13T18:33:23.907729Z"
 }

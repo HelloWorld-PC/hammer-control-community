@@ -6,6 +6,13 @@ installer_type = "dmg"
 expected_team_id = "JCDTMS22B4"
 blocking_processes = ["Eclipse"]
 
+sha256_arm64 = "e797246289b8a4941389dec5f29f25fb56de1462e76c24e73cd694407ccfe158"
+last_verified_at = "2026-12-13"
+vendor = "Eclipse Foundation"
+homepage_url = "https://eclipse.org/"
+category = "developer_tool"
+tags = ["developer-tools", "ide", "java"]
+channel = "stable"
 [download_url]
 arm64 = "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-java-2026-12-R-macosx-cocoa-aarch64.dmg&r=1"
 

@@ -10,6 +10,12 @@ installed_version_key = "java"
 blocking_processes = ["java"]
 min_os = "11.0"
 
+last_verified_at = "2026-12-13"
+vendor = "Eclipse Adoptium"
+homepage_url = "https://adoptium.net/"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
 [download_url]
 arm64 = "https://api.adoptium.net/v3/installer/latest/25/ga/mac/aarch64/jdk/hotspot/normal/eclipse"
 x86_64 = "https://api.adoptium.net/v3/installer/latest/25/ga/mac/x64/jdk/hotspot/normal/eclipse"

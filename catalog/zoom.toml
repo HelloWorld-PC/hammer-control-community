@@ -6,6 +6,16 @@ installer_type = "pkg"
 expected_team_id = "BJ4HAAB9B3"
 blocking_processes = ["zoom.us"]
 
+last_verified_at = "2026-12-13"
+vendor = "Zoom Communications"
+homepage_url = "https://www.zoom.us/"
+support_url = "https://support.zoom.us/"
+category = "communication"
+tags = ["communication", "video", "chat"]
+channel = "stable"
+pkg_receipt_id = "us.zoom.pkg.videomeeting"
+relaunch_apps = ["Zoom"]
+self_updating = true
 [download_url]
 universal = "https://zoom.us/client/latest/ZoomInstallerIT.pkg"
 

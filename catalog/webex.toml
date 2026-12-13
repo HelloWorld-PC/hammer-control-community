@@ -6,6 +6,15 @@ installer_type = "dmg"
 expected_team_id = "DE8Y96K9QP"
 blocking_processes = ["Webex"]
 
+last_verified_at = "2026-12-13"
+vendor = "Cisco"
+homepage_url = "https://www.webex.com/"
+support_url = "https://help.webex.com/"
+category = "communication"
+tags = ["communication", "chat", "video"]
+channel = "stable"
+relaunch_apps = ["Webex"]
+self_updating = true
 [download_url]
 arm64 = "https://binaries.webex.com/webex-macos-apple-silicon/Webex.dmg"
 x86_64 = "https://binaries.webex.com/webex-macos-intel/Webex.dmg"

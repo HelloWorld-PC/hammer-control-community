@@ -1,0 +1,25 @@
+# Generated from Installomator label "sequelace" and Homebrew cask "sequel-ace".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "sequel-ace"
+name = "Sequel Ace"
+bundle_id = "com.sequel-ace.sequel-ace"
+install_path = "/Applications/Sequel Ace.app"
+installer_type = "zip"
+expected_team_id = "NKQ4HJ66PX"
+
+sha256_universal = "8337d0d45e631bb1850ba33eef596916e5dc99aeb58c623313e4b657482bc2fd"
+last_verified_at = "2026-12-13"
+vendor = "Sequel Ace"
+homepage_url = "https://github.com/Sequel-Ace/Sequel-Ace"
+release_notes_url = "https://github.com/Sequel-Ace/Sequel-Ace/releases"
+category = "developer_tool"
+tags = ["developer-tools", "database", "mysql"]
+channel = "stable"
+[download_url]
+universal = "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sequel-ace.json"
+json_pointer = "/version"
+leading_version = true

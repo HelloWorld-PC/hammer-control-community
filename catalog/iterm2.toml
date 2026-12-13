@@ -6,8 +6,20 @@ installer_type = "zip"
 expected_team_id = "H7V7XYVQ7D"
 blocking_processes = ["iTerm", "iTerm2"]
 
+sha256_universal = "c8ae3e6712316bc23f94504bcbef99ee05c77b67badc695a4a5870d9539bbe08"
+published_at = "2026-12-11"
+last_verified_at = "2026-12-13"
+vendor = "iTerm2"
+homepage_url = "https://iterm2.com/"
+support_url = "https://iterm2.com/documentation.html"
+release_notes_url = "https://iterm2.com/downloads.html"
+category = "developer_tool"
+tags = ["developer-tools", "terminal"]
+channel = "stable"
+relaunch_apps = ["iTerm"]
+self_updating = true
 [download_url]
-universal = "https://iterm2.com/downloads/stable/latest"
+universal = "https://iterm2.com/downloads/stable/iTerm2-3_7_10.zip"
 
 [version_source]
 type = "sparkle_feed"

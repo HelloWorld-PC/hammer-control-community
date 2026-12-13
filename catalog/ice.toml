@@ -1,0 +1,25 @@
+# Generated from Installomator label "ice" and Homebrew cask "jordanbaird-ice".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "ice"
+name = "Ice"
+bundle_id = "com.jordanbaird.Ice"
+install_path = "/Applications/Ice.app"
+installer_type = "zip"
+expected_team_id = "K2ATHQPJDP"
+
+sha256_universal = "d770e81597566dd2d2363feb350f808c7a92e363df95c51e48140eb30e452cc9"
+last_verified_at = "2026-12-13"
+vendor = "Jordan Baird"
+homepage_url = "https://icemenubar.app/"
+release_notes_url = "https://github.com/jordanbaird/Ice/releases"
+category = "utility"
+tags = ["utility", "menu-bar"]
+channel = "stable"
+self_updating = true
+[download_url]
+universal = "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/jordanbaird-ice.json"
+json_pointer = "/version"

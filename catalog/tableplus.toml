@@ -1,0 +1,25 @@
+# Generated from Installomator label "tableplus" and Homebrew cask "tableplus".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "tableplus"
+name = "TablePlus"
+bundle_id = "com.tinyapp.TablePlus"
+install_path = "/Applications/TablePlus.app"
+installer_type = "dmg"
+expected_team_id = "3X57WP8E8V"
+
+sha256_universal = "42d045053c9cbf0e07cde39449557f3c1a72b1482bf0ba714ecac60863dcf8cf"
+last_verified_at = "2026-12-13"
+vendor = "TablePlus"
+homepage_url = "https://tableplus.com/"
+category = "developer_tool"
+tags = ["developer-tools", "database"]
+channel = "stable"
+self_updating = true
+[download_url]
+universal = "https://files.tableplus.com/macos/862/TablePlus.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tableplus.json"
+json_pointer = "/version"
+leading_version = true

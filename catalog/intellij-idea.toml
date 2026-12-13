@@ -6,6 +6,14 @@ installer_type = "dmg"
 expected_team_id = "2ZEFAR8TH3"
 blocking_processes = ["idea", "IntelliJ IDEA"]
 
+last_verified_at = "2026-12-13"
+vendor = "JetBrains"
+homepage_url = "https://www.jetbrains.com/idea/"
+support_url = "https://www.jetbrains.com/support/"
+category = "developer_tool"
+tags = ["developer-tools", "ide", "java"]
+channel = "stable"
+self_updating = true
 [download_url]
 arm64 = "https://download.jetbrains.com/product?code=IIU&latest&distribution=macM1"
 x86_64 = "https://download.jetbrains.com/product?code=IIU&latest&distribution=mac"

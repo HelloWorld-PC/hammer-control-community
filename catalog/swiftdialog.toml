@@ -6,6 +6,15 @@ installer_type = "pkg"
 expected_team_id = "PWA5E9TQ59"
 blocking_processes = ["Dialog"]
 
+sha256_universal = "58a77a5e963099c04e545c27f5b3abd8c2dbfdb6394101f31477a78242726c93"
+last_verified_at = "2026-12-13"
+vendor = "swiftDialog"
+homepage_url = "https://swiftdialog.app/"
+release_notes_url = "https://github.com/swiftDialog/swiftDialog/releases"
+category = "utility"
+tags = ["utility", "mac-admin"]
+channel = "stable"
+pkg_receipt_id = "au.csiro.dialogcli"
 [download_url]
 universal = "https://github.com/swiftDialog/swiftDialog/releases/download/v3.1.1/dialog-3.1.1-5000.pkg"
 

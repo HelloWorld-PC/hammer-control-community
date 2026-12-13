@@ -1,0 +1,209 @@
+name: installomator coverage
+
+# Weekly discovery job. It reads Installomator's public labels and Homebrew's
+# public cask metadata, records what we cover, and opens a review PR with a
+# bounded batch of new catalog entries. New apps are never auto-merged: the
+# catalog gate and a human review remain the approval step.
+
+on:
+  schedule:
+    - cron: "41 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      drafts:
+        description: "Maximum number of new catalog drafts to generate"
+        required: false
+        default: "20"
+        type: string
+      max_rank:
+        description: "Only draft apps at or above this popularity rank"
+        required: false
+        default: "500"
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: installomator-coverage
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      DRAFTS: ${{ inputs.drafts || '20' }}
+      MAX_RANK: ${{ inputs.max_rank || '500' }}
+      HAS_REFRESH_TOKEN: ${{ secrets.CATALOG_REFRESH_TOKEN != '' }}
+      HAS_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          token: ${{ secrets.CATALOG_REFRESH_TOKEN || secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Configure push credentials
+        env:
+          GH_TOKEN: ${{ secrets.CATALOG_REFRESH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Remember the previous snapshot
+        run: |
+          if [ -f coverage/installomator.json ]; then
+            cp coverage/installomator.json "$RUNNER_TEMP/previous-coverage.json"
+          fi
+
+      - name: Discover Installomator apps
+        run: |
+          set -euo pipefail
+          args=(
+            --state coverage/installomator.json
+            --report "$RUNNER_TEMP/coverage.md"
+            --json-out "$RUNNER_TEMP/coverage.json"
+            --drafts "$RUNNER_TEMP/drafts"
+            --draft-limit "$DRAFTS"
+            --max-rank "$MAX_RANK"
+            --verify-urls
+            --update-homebrew-map
+          )
+          if [ -f "$RUNNER_TEMP/previous-coverage.json" ]; then
+            args+=(--previous-state "$RUNNER_TEMP/previous-coverage.json")
+          fi
+          python3 scripts/installomator_coverage.py "${args[@]}"
+
+      - name: Promote drafts into the catalog
+        id: promote
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          drafts=("$RUNNER_TEMP"/drafts/*.toml)
+          if [ ${#drafts[@]} -eq 0 ]; then
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+            echo "No complete drafts were generated."
+            exit 0
+          fi
+          if [ -n "$CATALOG_SIGNING_KEY" ]; then
+            cp "${drafts[@]}" catalog/
+            cargo run -q -p patch-engine -- catalog lint catalog
+            key="$RUNNER_TEMP/catalog.key"
+            out="$RUNNER_TEMP/catalog.json"
+            printf '%s' "$CATALOG_SIGNING_KEY" > "$key"
+            chmod 600 "$key"
+            cargo run -q -p patch-engine -- catalog build catalog --out "$out" --key "$key"
+            cargo run -q -p patch-engine -- catalog verify "$out" --key catalog/catalog.pub
+            mv "$out" catalog/catalog.json
+            rm -f "$key"
+            echo "mode=catalog" >> "$GITHUB_OUTPUT"
+          else
+            mkdir -p catalog-drafts
+            cp "${drafts[@]}" catalog-drafts/
+            echo "mode=drafts" >> "$GITHUB_OUTPUT"
+            echo "::warning::CATALOG_SIGNING_KEY is not set; drafts were written to catalog-drafts/ for manual promotion."
+          fi
+          printf '%s\n' "${drafts[@]}" | sed "s#${RUNNER_TEMP}/drafts/##" > "$RUNNER_TEMP/draft-names.txt"
+
+      - name: Detect changes
+        id: diff
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- coverage scripts/homebrew-casks.json catalog catalog-drafts; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the coverage report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: installomator-coverage
+          path: |
+            ${{ runner.temp }}/coverage.md
+            ${{ runner.temp }}/coverage.json
+          if-no-files-found: warn
+
+      - name: Summarize
+        run: cat "$RUNNER_TEMP/coverage.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the coverage PR
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.CATALOG_REFRESH_TOKEN || secrets.GITHUB_TOKEN }}
+          PROMOTE_MODE: ${{ steps.promote.outputs.mode }}
+        run: |
+          set -euo pipefail
+          branch="installomator-coverage"
+          git checkout -B "$branch"
+          git add coverage scripts/homebrew-casks.json catalog
+          if [ -d catalog-drafts ]; then
+            git add catalog-drafts
+          fi
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -m "chore: update Installomator coverage"
+          git push --force origin "$branch"
+
+          note="Drafts were generated for review."
+          if [ "$PROMOTE_MODE" = "catalog" ]; then
+            note="New entries were added to catalog/ and the manifest was signed for review. The catalog gate refuses new apps without human approval."
+          elif [ "$PROMOTE_MODE" = "drafts" ]; then
+            note="CATALOG_SIGNING_KEY is not configured, so drafts were written to catalog-drafts/ and are not part of the signed catalog yet."
+          fi
+
+          {
+            echo "<!-- installomator-coverage -->"
+            echo
+            echo "$note"
+            echo
+            cat "$RUNNER_TEMP/coverage.md"
+            echo
+            echo "### Drafts in this batch"
+            echo
+            if [ -s "$RUNNER_TEMP/draft-names.txt" ]; then
+              sed 's/^/- `/' "$RUNNER_TEMP/draft-names.txt" | sed 's/$/`/'
+            else
+              echo "_None._"
+            fi
+          } > "$RUNNER_TEMP/pr-body.md"
+
+          number=$(gh pr list --head "$branch" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "chore: grow Installomator coverage" \
+              --body-file "$RUNNER_TEMP/pr-body.md"
+          fi
+
+      - name: Open or update the coverage issue
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.CATALOG_REFRESH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          {
+            echo "<!-- installomator-coverage-issue -->"
+            echo
+            echo "The weekly Installomator discovery job found a gap. Review the coverage PR and the report below."
+            echo
+            cat "$RUNNER_TEMP/coverage.md"
+          } > "$RUNNER_TEMP/issue-body.md"
+
+          number=$(gh issue list --state open --search 'Installomator coverage in:title' --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/issue-body.md"
+          else
+            gh issue create \
+              --title "Installomator coverage report" \
+              --body-file "$RUNNER_TEMP/issue-body.md"
+          fi

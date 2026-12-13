@@ -75,7 +75,7 @@ struct ContentView: View {
                     }
                 }
                 .id(route)
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .transition(.opacity)
 
                 DividerLine()
                 footer

@@ -31,6 +31,16 @@ BASE_TAG = {
 }
 
 CURATED = {
+    "comfy": {"vendor": "Comfy", "category": "developer_tool", "tags": ["developer-tools", "ai", "image-generation"]},
+    "insomnia": {"vendor": "Kong", "category": "developer_tool", "tags": ["developer-tools", "api", "http"]},
+    "redis-insight": {"vendor": "Redis", "category": "developer_tool", "tags": ["developer-tools", "database", "redis"]},
+    "bambu-studio": {"vendor": "Bambu Lab", "category": "utility", "tags": ["utility", "3d-printing"]},
+    "termius": {"vendor": "Termius", "category": "developer_tool", "tags": ["developer-tools", "ssh", "terminal"]},
+    "upscayl": {"vendor": "Upscayl", "category": "utility", "tags": ["utility", "image", "ai"]},
+    "block-goose": {"vendor": "Block", "category": "developer_tool", "tags": ["developer-tools", "ai", "cli"]},
+    "macs-fan-control": {"vendor": "CrystalIDEA", "category": "utility", "tags": ["utility", "fan-control"]},
+    "another-redis-desktop-manager": {"vendor": "qii404", "category": "developer_tool", "tags": ["developer-tools", "database", "redis"]},
+    "datagrip": {"vendor": "JetBrains", "category": "developer_tool", "tags": ["developer-tools", "ide", "database"]},
     "bettertouchtool": {"vendor": "Folivora", "category": "utility", "tags": ["utility", "automation", "input"]},
     "proxyman": {"vendor": "Proxyman", "category": "developer_tool", "tags": ["developer-tools", "http", "debugging"]},
     "grandperspective": {"vendor": "GrandPerspective", "category": "utility", "tags": ["utility", "disk-usage"]},

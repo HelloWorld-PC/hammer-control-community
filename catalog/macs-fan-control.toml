@@ -1,0 +1,26 @@
+# Generated from Installomator label "macsfancontrol" and Homebrew cask "macs-fan-control".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "macs-fan-control"
+name = "Macs Fan Control"
+bundle_id = "com.crystalidea.macsfancontrol"
+install_path = "/Applications/Macs Fan Control.app"
+installer_type = "zip"
+expected_team_id = "ACC5R6RH47"
+
+vendor = "CrystalIDEA"
+homepage_url = "https://crystalidea.com/macs-fan-control"
+category = "utility"
+tags = ["utility", "fan-control"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macs-fan-control.png"
+logo_sha256 = "696bc499abfdb951d5dae8bb8190a66e7214b49d6b3b5f57b47e05214d7dc0bf"
+sha256_universal = "b8ae0349408cfb1036861467dcfa2897b2357d7b69ae7558b725101ac0b87f8c"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/crystalidea/macs-fan-control/releases/download/v1.5.23/macsfancontrol.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/macs-fan-control.json"
+json_pointer = "/version"

@@ -15,11 +15,14 @@ import argparse
 import hashlib
 import json
 import os
+import plistlib
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from catalog_logos import set_top_level
 
 from installomator_coverage import parse_toml
 
@@ -150,6 +153,18 @@ def preferred_names(data: dict) -> list[str]:
     return names
 
 
+def bundle_id_from_app(app: Path) -> str | None:
+    plist = app / "Contents/Info.plist"
+    if not plist.exists():
+        return None
+    try:
+        with plist.open("rb") as handle:
+            value = plistlib.load(handle).get("CFBundleIdentifier")
+        return str(value) if value else None
+    except Exception:  # noqa: BLE001 - a malformed plist is reported as no id
+        return None
+
+
 def render_app_icon(app: Path, output: Path, work: Path) -> None:
     raw = work / "app-icon-1024.png"
     run(["swift", str(APPICON), str(app), str(raw)])
@@ -211,7 +226,7 @@ def expand_pkg(pkg: Path, destination: Path) -> None:
     run(["pkgutil", "--expand-full", str(pkg), str(destination)])
 
 
-def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) -> None:
+def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) -> Path:
     installer = str(data.get("installer_type") or "pkg")
     if installer == "dmg":
         mount = work / "mount"
@@ -222,9 +237,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
             if not app:
                 raise RuntimeError("no .app in dmg")
             render_app_icon(app, output, work)
+            return app
         finally:
             detach_dmg(mount)
-        return
 
     if installer == "zip":
         extracted = work / "zip"
@@ -234,7 +249,7 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
         if not app:
             raise RuntimeError("no .app in zip")
         render_app_icon(app, output, work)
-        return
+        return app
 
     if installer == "pkg":
         expanded = work / "pkg"
@@ -243,7 +258,7 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
         if not app:
             raise RuntimeError("no .app in pkg")
         render_app_icon(app, output, work)
-        return
+        return app
 
     if installer == "pkg_in_dmg":
         mount = work / "mount"
@@ -259,9 +274,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
             if not app:
                 raise RuntimeError("no .app in pkg_in_dmg")
             render_app_icon(app, output, work)
+            return app
         finally:
             detach_dmg(mount)
-        return
 
     raise RuntimeError(f"unsupported installer type {installer}")
 
@@ -289,7 +304,12 @@ def fetch_one(path: Path, data: dict, force: bool) -> dict:
         artifact = work / f"{app_id}-artifact"
         try:
             download(str(url), artifact)
-            extract_from_artifact(data, artifact, target, work)
+            app = extract_from_artifact(data, artifact, target, work)
+            actual = bundle_id_from_app(app)
+            if actual and actual != data.get("bundle_id"):
+                text = set_top_level(path.read_text(), "bundle_id", actual)
+                path.write_text(text)
+                print(f"  bundle id {data.get('bundle_id')} -> {actual}", flush=True)
             return {"id": app_id, "kind": "installer", "source": str(url)}
         except Exception:
             vendor = VENDOR_LOGOS.get(app_id)

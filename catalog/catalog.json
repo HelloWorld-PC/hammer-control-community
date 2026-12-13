@@ -238,6 +238,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "another-redis-desktop-manager",
+        "name": "Another Redis Desktop Manager",
+        "bundle_id": "me.qii404.another-redis-desktop-manager",
+        "install_path": "/Applications/Another Redis Desktop Manager.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/another-redis-desktop-manager.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg",
+          "x86_64": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "68JN8DV835",
+        "sha256_arm64": "8300c994b183f300d922afed2b223d14af04240b627bd40672239968d0186a50",
+        "sha256_x86_64": "ebec845bd1f19a9aad78705b351a51b27d7df9d76f612e94cbe112af945e2b5d",
+        "blocking_processes": [],
+        "vendor": "qii404",
+        "homepage_url": "https://github.com/qishibo/AnotherRedisDesktopManager/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/another-redis-desktop-manager.png",
+        "logo_sha256": "93c21bacffb9b7f2fabb6555706c362c8038fbfcfd97a2b31d7ebae3a1c809fc",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "redis"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "antigravity",
         "name": "Antigravity",
         "bundle_id": "com.google.antigravity",
@@ -440,6 +472,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "bambu-studio",
+        "name": "BambuStudio",
+        "bundle_id": "com.bambulab.bambu-studio",
+        "install_path": "/Applications/BambuStudio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bambu-studio.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "T3UBR9Y3B2",
+        "sha256_universal": "bcd8bbec4b95e673badb156de56fe6a9d86987425a7cf7d89807771373a20213",
+        "blocking_processes": [],
+        "vendor": "Bambu Lab",
+        "homepage_url": "https://bambulab.com/en/download/studio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bambu-studio.png",
+        "logo_sha256": "b15944ee496cfdea9627065c3c8c89a884b4b1e0216bf941bcc6be45cc7fe400",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "3d-printing"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "betterdisplay",
         "name": "BetterDisplay",
         "bundle_id": "pro.betterdisplay.BetterDisplay",
@@ -561,6 +623,36 @@
           "productivity",
           "3d",
           "media"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "block-goose",
+        "name": "Goose",
+        "bundle_id": "com.electron.goose",
+        "install_path": "/Applications/Goose.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/block-goose.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/block/goose/releases/download/v1.63.0/Goose.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "5N2JF58U87",
+        "sha256_universal": "bf00a2ef2b4be2e4285c9babea885fc94344dd2c761fdaeef65ffb1b59e10cd5",
+        "blocking_processes": [],
+        "vendor": "Block",
+        "homepage_url": "https://block.github.io/goose/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/block-goose.png",
+        "logo_sha256": "0a6142f33a8ace66578c1e493d73b4208ce37dd56abd656da93c8018cb7c2a4d",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "cli"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -940,6 +1032,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "comfy",
+        "name": "Comfy Desktop",
+        "bundle_id": "com.todesktop.241012ess7yxs0e",
+        "install_path": "/Applications/Comfy Desktop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/comfy.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.todesktop.com/241012ess7yxs0e/Comfy%20Desktop%201.2.5%20-%20Build%202612089j3jd34zh-arm64-mac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6FXBT88W8J",
+        "sha256_arm64": "cf71766e330726093951013d32e5d8c5466e0b3587b9999cd36ad6b0f250c0ba",
+        "blocking_processes": [],
+        "vendor": "Comfy",
+        "homepage_url": "https://comfy.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/comfy.png",
+        "logo_sha256": "d97ae182d97e3730f18443b762d245b4f87756fc6df838184867d1c084d17303",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "image-generation"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "coteditor",
         "name": "CotEditor",
         "bundle_id": "com.coteditor.CotEditor",
@@ -1037,6 +1161,40 @@
           "utility",
           "file-transfer",
           "sftp"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "datagrip",
+        "name": "DataGrip",
+        "bundle_id": "com.jetbrains.datagrip",
+        "install_path": "/Applications/DataGrip.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/datagrip.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1-aarch64.dmg",
+          "x86_64": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "7daf495068c745d423df5f55da69ed8b19734d7ea9b6b32e4b4b51b8e785fc53",
+        "sha256_x86_64": "082f2558f831ec18af5f9eb7d9c0eb9aca04312402df5dc84fe14207e423e95d",
+        "blocking_processes": [],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/datagrip/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/datagrip.png",
+        "logo_sha256": "85282a579bf8d92c98e8489ce5f74785f4ae0bdc3f5eb821815d98d5ad173956",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ide",
+          "database"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -2034,6 +2192,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "insomnia",
+        "name": "Insomnia",
+        "bundle_id": "com.insomnia.app",
+        "install_path": "/Applications/Insomnia.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/insomnia.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/Insomnia.Core-13.5.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "FX44YY62GV",
+        "sha256_universal": "bf10dc8e0bd59636938b9122fc957632f74e5a8843b6f511101c9083c3a73337",
+        "blocking_processes": [],
+        "vendor": "Kong",
+        "homepage_url": "https://insomnia.rest/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/insomnia.png",
+        "logo_sha256": "944b895dfb81c461534b74633113e80cdd31f7ee6e0ec7560b0b99f873fd40bc",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "api",
+          "http"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "intellij-idea",
         "name": "IntelliJ IDEA",
         "bundle_id": "com.jetbrains.intellij",
@@ -2525,6 +2714,36 @@
         "tags": [
           "utility",
           "clipboard"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "macs-fan-control",
+        "name": "Macs Fan Control",
+        "bundle_id": "com.crystalidea.macsfancontrol",
+        "install_path": "/Applications/Macs Fan Control.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/macs-fan-control.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/crystalidea/macs-fan-control/releases/download/v1.5.23/macsfancontrol.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "ACC5R6RH47",
+        "sha256_universal": "b8ae0349408cfb1036861467dcfa2897b2357d7b69ae7558b725101ac0b87f8c",
+        "blocking_processes": [],
+        "vendor": "CrystalIDEA",
+        "homepage_url": "https://crystalidea.com/macs-fan-control",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macs-fan-control.png",
+        "logo_sha256": "696bc499abfdb951d5dae8bb8190a66e7214b49d6b3b5f57b47e05214d7dc0bf",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "fan-control"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -3461,6 +3680,39 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "redis-insight",
+        "name": "Redis Insight",
+        "bundle_id": "org.RedisLabs.RedisInsight-V",
+        "install_path": "/Applications/Redis Insight.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/redis-insight.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.10.2/Redis-Insight-mac-arm64.dmg",
+          "x86_64": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.10.2/Redis-Insight-mac-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "UUK47G4BAZ",
+        "sha256_arm64": "0fd7a18c8c6ba4fe0985b0d30c21fd7b55facb41499dff1e7cf3d58a9cf5b743",
+        "sha256_x86_64": "771162bfbebe76b80eb324324dbcfa06ffe7f0c8c7a08ab9ea7d637f11bb94c1",
+        "blocking_processes": [],
+        "vendor": "Redis",
+        "homepage_url": "https://redis.io/insight/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/redis-insight.png",
+        "logo_sha256": "3ad1fe3eada083dd2faa50278483fcfa3f8fdce816714346ae989f8016248e03",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "redis"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "rstudio",
         "name": "RStudio",
         "bundle_id": "com.rstudio.desktop",
@@ -4014,6 +4266,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "termius",
+        "name": "Termius",
+        "bundle_id": "com.termius-dmg.mac",
+        "install_path": "/Applications/Termius.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/termius.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://autoupdate.termius.com/mac-arm64/Termius.dmg",
+          "x86_64": "https://autoupdate.termius.com/mac/Termius.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "6KN952WR85",
+        "blocking_processes": [],
+        "vendor": "Termius",
+        "homepage_url": "https://www.termius.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/termius.png",
+        "logo_sha256": "8bf472da17b0b772ad9c4e76e90fcb1686db5f64b86a8d2cf040b6f820076dfa",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ssh",
+          "terminal"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "thaw",
         "name": "Thaw",
         "bundle_id": "com.stonerl.Thaw",
@@ -4259,6 +4542,37 @@
         "tags": [
           "developer-tools",
           "game-dev"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "upscayl",
+        "name": "Upscayl",
+        "bundle_id": "org.upscayl.app",
+        "install_path": "/Applications/Upscayl.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/upscayl.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "W2T4W74X87",
+        "sha256_universal": "0e53c9ee8c1800cb3e2ce0f574e4e1a35a51945e19ff2b93f33928bbd7fd4c5a",
+        "blocking_processes": [],
+        "vendor": "Upscayl",
+        "homepage_url": "https://upscayl.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/upscayl.png",
+        "logo_sha256": "c09460e5e76b5d2e0b773f76b22ffb294a114a75d67aa8f714db79fa8eb1e7e3",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "image",
+          "ai"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -4922,6 +5236,6 @@
       }
     ]
   },
-  "signature": "3f22caeabce19de9d16d5f7b99d49f48e29cddbc4f1ae44cef9521567d2eeb78ed279df66f5c1ac29ef8c2374618e13d778ae298af3d42629b79827f3d719007",
-  "generated_at": "2026-12-13T21:06:07.707631Z"
+  "signature": "e2ace9ce9da2ffbaa8475add0f80bac1e9a0a0a5df24dca8f1f932b62dc489e8e3a797177901e056a1bc4dd4cb030fa62c0b2e62147ea00def67d5eaf4eb990b",
+  "generated_at": "2026-12-13T23:02:48.203281Z"
 }

@@ -41,6 +41,8 @@ jobs:
         with:
           toolchain: stable
       - name: Verify every catalog entry
+        env:
+          PATCH_ENGINE_CHECK_DEADLINE_SECS: "900"
         run: |
           set -o pipefail
           cargo run -q -p patch-engine -- check \

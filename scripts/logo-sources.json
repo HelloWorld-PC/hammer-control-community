@@ -34,6 +34,11 @@
     "source": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg",
     "sha256": "9009f0fb27ba66fef5edbeaaf5252e3e78d5cbee6d4a3938c2cda169405a0ba7"
   },
+  "another-redis-desktop-manager": {
+    "kind": "installer",
+    "source": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg",
+    "sha256": "93c21bacffb9b7f2fabb6555706c362c8038fbfcfd97a2b31d7ebae3a1c809fc"
+  },
   "antigravity": {
     "kind": "installer",
     "source": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-arm/Antigravity.dmg",
@@ -64,6 +69,11 @@
     "source": "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
     "sha256": "ba6c717570b3fb056ebe00c0616b59f0e19735b203fc33ae4e8434e4f3b53134"
   },
+  "bambu-studio": {
+    "kind": "installer",
+    "source": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg",
+    "sha256": "b15944ee496cfdea9627065c3c8c89a884b4b1e0216bf941bcc6be45cc7fe400"
+  },
   "betterdisplay": {
     "kind": "installer",
     "source": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg",
@@ -83,6 +93,11 @@
     "kind": "installer",
     "source": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg",
     "sha256": "f35a5829c354ff630a596407652390a9d2ec31d6657a65190884237a8a61e5ee"
+  },
+  "block-goose": {
+    "kind": "installer",
+    "source": "https://github.com/block/goose/releases/download/v1.63.0/Goose.zip",
+    "sha256": "0a6142f33a8ace66578c1e493d73b4208ce37dd56abd656da93c8018cb7c2a4d"
   },
   "brave": {
     "kind": "installer",
@@ -139,6 +154,11 @@
     "source": "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip",
     "sha256": "532a3116d7e8b342cbe6553daaa86f1485300e0e273b11b6acb280127df96041"
   },
+  "comfy": {
+    "kind": "installer",
+    "source": "https://download.todesktop.com/241012ess7yxs0e/Comfy%20Desktop%201.2.5%20-%20Build%202612089j3jd34zh-arm64-mac.zip",
+    "sha256": "d97ae182d97e3730f18443b762d245b4f87756fc6df838184867d1c084d17303"
+  },
   "coteditor": {
     "kind": "installer",
     "source": "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg",
@@ -153,6 +173,11 @@
     "kind": "installer",
     "source": "https://update.cyberduck.io/Cyberduck-9.6.0.46406.zip",
     "sha256": "37cd14d658490ae9c5094387669e8eaaa67b7715a63d13904cc3c94c8fb35415"
+  },
+  "datagrip": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1-aarch64.dmg",
+    "sha256": "85282a579bf8d92c98e8489ce5f74785f4ae0bdc3f5eb821815d98d5ad173956"
   },
   "db-browser-for-sqlite": {
     "kind": "installer",
@@ -304,6 +329,11 @@
     "source": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg",
     "sha256": "3d3f2cd9d3e9af45570494009e6f657724458872d9eac2478687ecfd6e55bcec"
   },
+  "insomnia": {
+    "kind": "installer",
+    "source": "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/Insomnia.Core-13.5.0.dmg",
+    "sha256": "944b895dfb81c461534b74633113e80cdd31f7ee6e0ec7560b0b99f873fd40bc"
+  },
   "intellij-idea": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/product?code=IIU&latest&distribution=macM1",
@@ -378,6 +408,11 @@
     "kind": "installer",
     "source": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
     "sha256": "fb2765a1aade814e0ac1d88ac40eeaa322295df0835f65a834179944970f3467"
+  },
+  "macs-fan-control": {
+    "kind": "installer",
+    "source": "https://github.com/crystalidea/macs-fan-control/releases/download/v1.5.23/macsfancontrol.zip",
+    "sha256": "696bc499abfdb951d5dae8bb8190a66e7214b49d6b3b5f57b47e05214d7dc0bf"
   },
   "microsoft-edge": {
     "kind": "installer",
@@ -519,6 +554,11 @@
     "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.dmg",
     "sha256": "a899a27159482cd97f1f8f89a21c3d4367405ff638c1f6e02166d891f6f42900"
   },
+  "redis-insight": {
+    "kind": "installer",
+    "source": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.10.2/Redis-Insight-mac-arm64.dmg",
+    "sha256": "3ad1fe3eada083dd2faa50278483fcfa3f8fdce816714346ae989f8016248e03"
+  },
   "rstudio": {
     "kind": "installer",
     "source": "https://download1.rstudio.org/electron/macos/RStudio-2026.11.0-203.dmg",
@@ -604,6 +644,11 @@
     "source": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip",
     "sha256": "d68d98deb94c7e8c0c406eb91e2a480f2c7d7d1802f5aa9e0d77aca69082987a"
   },
+  "termius": {
+    "kind": "installer",
+    "source": "https://autoupdate.termius.com/mac-arm64/Termius.dmg",
+    "sha256": "8bf472da17b0b772ad9c4e76e90fcb1686db5f64b86a8d2cf040b6f820076dfa"
+  },
   "thaw": {
     "kind": "installer",
     "source": "https://github.com/thaw-app/Thaw/releases/download/3.0.0/Thaw_3.0.0.zip",
@@ -643,6 +688,11 @@
     "kind": "installer",
     "source": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg",
     "sha256": "2997ff49367ca0a20fc0aae27e2797ca43d778e3ae2ed98f6cb6b7f67db9a5be"
+  },
+  "upscayl": {
+    "kind": "installer",
+    "source": "https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-mac.dmg",
+    "sha256": "c09460e5e76b5d2e0b773f76b22ffb294a114a75d67aa8f714db79fa8eb1e7e3"
   },
   "utm": {
     "kind": "installer",

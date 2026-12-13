@@ -8,6 +8,7 @@ struct EnterpriseOnboardingView: View {
     @ObservedObject var model: StatusModel
     let onComplete: () -> Void
     let onOpenSettings: () -> Void
+    @State private var code = ""
 
     var body: some View {
         ZStack {
@@ -61,6 +62,21 @@ struct EnterpriseOnboardingView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
+            if let enrollment = model.enrollment {
+                Label(
+                    "\(enrollment.organization.name) · \(enrollment.environment.name)",
+                    systemImage: "checkmark.circle.fill"
+                )
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(.green)
+            } else if isLicensed {
+                Label("Configured by your administrator", systemImage: "checkmark.seal.fill")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(Brand.forge)
+            } else {
+                connectCard
+            }
+
             licenseCard
 
             Text("Updates are managed by your administrator. This app does not check the public update feed.")
@@ -71,9 +87,54 @@ struct EnterpriseOnboardingView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    private var connectCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Connect this Mac")
+                .font(.system(size: 13, weight: .semibold))
+
+            Text("Open Hammer Control, go to Connect a Mac, generate a code, and paste it here.")
+                .font(.system(size: 10))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 8) {
+                TextField("enr_...", text: $code)
+                    .textFieldStyle(.roundedBorder)
+                    .font(.system(size: 11, design: .monospaced))
+
+                Button {
+                    Task {
+                        await model.claimEnrollment(code: code)
+                    }
+                } label: {
+                    if model.enrolling {
+                        ProgressView()
+                            .controlSize(.small)
+                    } else {
+                        Text("Connect")
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Brand.forge)
+                .disabled(
+                    model.enrolling ||
+                        code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                )
+            }
+
+            if let error = model.enrollmentError {
+                Text(error)
+                    .font(.system(size: 10))
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(12)
+        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 11))
+    }
+
     @ViewBuilder
-    private var licenseCard: some View {
-        if case .licensed(let license) = model.licenseState {
+    private var licenseCard: some View {        if case .licensed(let license) = model.licenseState {
             VStack(alignment: .leading, spacing: 7) {
                 HStack(spacing: 6) {
                     Image(systemName: "checkmark.seal.fill")
@@ -232,6 +293,7 @@ struct EnterpriseOnboardingView: View {
             }
             .buttonStyle(.borderedProminent)
             .tint(Brand.forge)
+            .disabled(model.enrollment == nil && !isLicensed)
 
             Button("Open dashboard") {
                 model.openHammerControl()

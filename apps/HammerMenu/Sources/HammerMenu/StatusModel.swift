@@ -29,10 +29,14 @@ final class StatusModel: ObservableObject {
     @Published var edition: Edition = .community
     @Published var capabilities: Capabilities = .community
     @Published var licenseState: LicenseState = .community
+    @Published var enrollment: Enrollment?
+    @Published var enrolling = false
+    @Published var enrollmentError: String?
 
     private let notificationsKey = "HammerMenu.notificationsEnabled"
     private let autoCheckKey = "HammerMenu.autoCheckUpdates"
     private let lastUpdateCheckKey = "HammerMenu.lastUpdateCheck"
+    private let lastEnrollmentReportKey = "HammerMenu.lastEnrollmentReport"
     private let isPreview: Bool
     private var runHandle: ProcessHandle?
     private var refreshTask: Task<Void, Never>?
@@ -46,6 +50,7 @@ final class StatusModel: ObservableObject {
         autoCheckUpdates = UserDefaults.standard.object(forKey: autoCheckKey) as? Bool ?? true
         refreshLaunchAtLogin()
         refreshEdition()
+        enrollment = EnrollmentStore.load()
 
         if demo {
             if edition == .enterprise {
@@ -139,7 +144,7 @@ final class StatusModel: ObservableObject {
 
         let result = await ProcessRunner.run(
             executable: path,
-            arguments: ["status", "--json"],
+            arguments: statusArguments,
             timeout: 12
         )
 
@@ -498,6 +503,164 @@ final class StatusModel: ObservableObject {
         UserDefaults.standard.set(enabled, forKey: notificationsKey)
     }
 
+    private var statusArguments: [String] {
+        var arguments = ["status", "--json"]
+
+        if let catalog = enrollment?.catalogURL, !catalog.isEmpty {
+            arguments += ["--catalog", catalog]
+        }
+
+        return arguments
+    }
+
+    func claimEnrollment(code: String) async {
+        let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard !isPreview, !enrolling, !trimmed.isEmpty else {
+            return
+        }
+
+        enrolling = true
+        enrollmentError = nil
+
+        defer { enrolling = false }
+
+        let endpoint = ProcessInfo.processInfo.environment["HAMMER_ENROLLMENT_URL"]
+            ?? "https://api.hammercontrol.com/v1/enroll/claim"
+
+        guard let url = URL(string: endpoint) else {
+            enrollmentError = "The enrollment endpoint is invalid."
+            return
+        }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.timeoutInterval = 20
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.httpBody = try? JSONEncoder().encode(["code": trimmed])
+
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+                throw EnrollmentClaimError(
+                    message: Self.claimError(from: data) ?? "The code was not accepted."
+                )
+            }
+
+            let claim = try JSONDecoder().decode(EnrollmentClaimResponse.self, from: data)
+
+            try Self.writeLicense(claim.license)
+
+            let enrollment = Enrollment(
+                organization: claim.organization,
+                environment: claim.environment,
+                controlPlaneURL: claim.controlPlaneURL,
+                dashboardURL: claim.dashboardURL ?? "https://app.hammercontrol.com",
+                ingestToken: claim.ingestToken,
+                catalogURL: claim.catalogURL,
+                reportIntervalHours: claim.reportIntervalHours,
+                enrolledAt: ISO8601DateFormatter().string(from: Date())
+            )
+
+            try EnrollmentStore.save(enrollment)
+            self.enrollment = enrollment
+
+            try Config.update([
+                "PATCH_ENGINE_BIN": Config.patchEngineBinary,
+                "HAMMER_URL": enrollment.dashboardURL,
+            ])
+
+            refreshEdition()
+            await reportEnrollment()
+            await refreshNow()
+        } catch {
+            enrollmentError = error.localizedDescription
+        }
+    }
+
+    func reportEnrollment() async {
+        guard let enrollment else {
+            return
+        }
+
+        var environment = Config.dialogEnvironment
+        environment["HAMMER_URL"] = enrollment.controlPlaneURL
+        environment["HAMMER_INGEST_TOKEN"] = enrollment.ingestToken
+
+        if let catalog = enrollment.catalogURL, !catalog.isEmpty {
+            environment["PATCH_ENGINE_CATALOG_URL"] = catalog
+        }
+
+        var arguments = ["report"]
+
+        if let catalog = enrollment.catalogURL, !catalog.isEmpty {
+            arguments += ["--catalog", catalog]
+        }
+
+        _ = await ProcessRunner.run(
+            executable: Config.patchEngineBinary,
+            arguments: arguments,
+            timeout: 60,
+            environment: environment,
+            allowNonZero: true
+        )
+
+        UserDefaults.standard.set(Date(), forKey: lastEnrollmentReportKey)
+    }
+
+    func reportIfDue() async {
+        guard let enrollment else {
+            return
+        }
+
+        let interval = TimeInterval(max(1, enrollment.reportIntervalHours) * 3_600)
+
+        if let last = UserDefaults.standard.object(forKey: lastEnrollmentReportKey) as? Date,
+           Date().timeIntervalSince(last) < interval
+        {
+            return
+        }
+
+        await reportEnrollment()
+    }
+
+    private static func writeLicense(_ license: EnterpriseLicense) throws {
+        let url = URL(fileURLWithPath: LicenseStore.localPath)
+
+        try FileManager.default.createDirectory(
+            at: url.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+
+        let data = try JSONEncoder().encode(license)
+        try data.write(to: url, options: [.atomic])
+        try FileManager.default.setAttributes(
+            [.posixPermissions: 0o600],
+            ofItemAtPath: url.path
+        )
+    }
+
+    private static func claimError(from data: Data) -> String? {
+        guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return nil
+        }
+
+        if let message = object["message"] as? String, !message.isEmpty {
+            return message
+        }
+
+        if let errors = object["errors"] as? [String: Any],
+           let values = errors["code"] as? [String],
+           let first = values.first
+        {
+            return first
+        }
+
+        return nil
+    }
+
     func startAutoRefresh() {
         guard !isPreview, refreshTask == nil else {
             return
@@ -512,6 +675,7 @@ final class StatusModel: ObservableObject {
                 }
 
                 await self.refreshNow()
+                await self.reportIfDue()
             }
         }
     }
@@ -618,5 +782,35 @@ final class StatusModel: ObservableObject {
         default:
             return failure.message
         }
+    }
+}
+
+private struct EnrollmentClaimResponse: Decodable {
+    let organization: Enrollment.Organization
+    let environment: Enrollment.Environment
+    let controlPlaneURL: String
+    let dashboardURL: String?
+    let ingestToken: String
+    let catalogURL: String?
+    let license: EnterpriseLicense
+    let reportIntervalHours: Int
+
+    enum CodingKeys: String, CodingKey {
+        case organization
+        case environment
+        case controlPlaneURL = "control_plane_url"
+        case dashboardURL = "dashboard_url"
+        case ingestToken = "ingest_token"
+        case catalogURL = "catalog_url"
+        case license
+        case reportIntervalHours = "report_interval_hours"
+    }
+}
+
+private struct EnrollmentClaimError: LocalizedError {
+    let message: String
+
+    var errorDescription: String? {
+        message
     }
 }

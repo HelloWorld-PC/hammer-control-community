@@ -40,6 +40,17 @@ impl Manifest {
         Ok(serde_json::to_vec(self)?)
     }
 
+    /// Hex encoding of the canonical bytes, safe to send over the helper socket.
+    pub fn to_hex(&self) -> Result<String> {
+        Ok(crate::hex::encode(&self.to_bytes()?))
+    }
+
+    /// Parse canonical bytes previously produced by [`Self::to_hex`].
+    pub fn from_hex(text: &str) -> Result<Self> {
+        let bytes = crate::hex::decode(text)?;
+        serde_json::from_slice(&bytes).map_err(|e| format!("catalog manifest: {e}").into())
+    }
+
     /// SHA-256 of the canonical manifest bytes, prefixed with `sha256:`.
     ///
     /// Canonicalisation comes from `to_bytes`, so whitespace or key order in
@@ -269,7 +280,7 @@ pub async fn load_catalog_keys(
     keys: &[VerifyingKey],
     fetcher: &Fetcher,
 ) -> Result<(Manifest, bool)> {
-    let (manifest, signed, _) =
+    let (manifest, signed, _, _) =
         load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await?;
     Ok((manifest, signed))
 }
@@ -280,6 +291,18 @@ pub async fn load_catalog_keys_meta(
     keys: &[VerifyingKey],
     fetcher: &Fetcher,
 ) -> Result<(Manifest, bool, Option<String>)> {
+    let (manifest, signed, generated_at, _) =
+        load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await?;
+    Ok((manifest, signed, generated_at))
+}
+
+/// Load a catalog and keep the signed envelope so a privileged helper can
+/// verify the same signature before installing.
+pub async fn load_catalog_keys_detail(
+    source: &str,
+    keys: &[VerifyingKey],
+    fetcher: &Fetcher,
+) -> Result<(Manifest, bool, Option<String>, Option<SignedManifest>)> {
     load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await
 }
 
@@ -290,7 +313,7 @@ async fn load_catalog_with(
     allow_unsigned_dirs: bool,
 ) -> Result<(Manifest, bool)> {
     let keys: Vec<VerifyingKey> = key.into_iter().copied().collect();
-    let (manifest, signed, _) =
+    let (manifest, signed, _, _) =
         load_catalog_keys_with(source, &keys, fetcher, allow_unsigned_dirs).await?;
     Ok((manifest, signed))
 }
@@ -300,7 +323,7 @@ async fn load_catalog_keys_with(
     keys: &[VerifyingKey],
     fetcher: &Fetcher,
     allow_unsigned_dirs: bool,
-) -> Result<(Manifest, bool, Option<String>)> {
+) -> Result<(Manifest, bool, Option<String>, Option<SignedManifest>)> {
     if source.starts_with("http://") || source.starts_with("https://") {
         if keys.is_empty() {
             return Err("signed catalog requires a public key".into());
@@ -309,7 +332,9 @@ async fn load_catalog_keys_with(
         let signed: SignedManifest =
             serde_json::from_str(&body).map_err(|e| format!("{source}: {e}"))?;
         signed.verify_any(keys)?;
-        return Ok((signed.manifest, true, signed.generated_at));
+        let manifest = signed.manifest.clone();
+        let generated_at = signed.generated_at.clone();
+        return Ok((manifest, true, generated_at, Some(signed)));
     }
 
     let path = Path::new(source);
@@ -323,7 +348,7 @@ async fn load_catalog_keys_with(
         let apps = catalog::load_dir(path)?;
         let manifest = Manifest::from_apps(apps);
         manifest.validate()?;
-        return Ok((manifest, false, None));
+        return Ok((manifest, false, None, None));
     }
     if path.is_file() {
         if keys.is_empty() {
@@ -331,7 +356,9 @@ async fn load_catalog_keys_with(
         }
         let signed = read_signed_manifest(path)?;
         signed.verify_any(keys)?;
-        return Ok((signed.manifest, true, signed.generated_at));
+        let manifest = signed.manifest.clone();
+        let generated_at = signed.generated_at.clone();
+        return Ok((manifest, true, generated_at, Some(signed)));
     }
 
     Err(format!("catalog not found: {source}").into())

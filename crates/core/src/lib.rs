@@ -19,6 +19,7 @@ pub use catalog::{
 };
 pub use check::{CheckRow, CheckStatus};
 pub use download::Download;
+pub use ed25519_dalek::VerifyingKey;
 pub use manifest::{Manifest, SignedManifest};
 pub use policy::{DeferChoice, PolicyConfig, PolicyOverride};
 pub use reporting::{

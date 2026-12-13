@@ -9,6 +9,10 @@ pub struct LoadedCatalog {
     pub source: String,
     pub digest: String,
     pub generated_at: Option<String>,
+    /// Detached signature over the canonical manifest, when the source was signed.
+    /// Only the macOS helper install path reads it.
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+    pub signature: Option<String>,
 }
 
 impl LoadedCatalog {
@@ -62,8 +66,8 @@ pub async fn load(
         );
     }
 
-    let (manifest, signed, generated_at) =
-        manifest::load_catalog_keys_meta(source, &keys, &fetcher).await?;
+    let (manifest, signed, generated_at, signed_manifest) =
+        manifest::load_catalog_keys_detail(source, &keys, &fetcher).await?;
     if !signed {
         tracing::warn!("unsigned catalog directory; release builds only accept a signed manifest");
     }
@@ -74,6 +78,7 @@ pub async fn load(
         source: source.to_string(),
         digest,
         generated_at,
+        signature: signed_manifest.map(|envelope| envelope.signature),
     };
     if let Err(error) = crate::snapshots::record(
         &loaded.manifest,

@@ -6,7 +6,9 @@ use std::os::unix::io::AsRawFd;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use patch_engine_core::{InstalledVersionKey, InstallerType, Result};
+use patch_engine_core::{
+    manifest, InstalledVersionKey, InstallerType, Manifest, Result, SignedManifest,
+};
 use patch_engine_macos::{install_root, InstallOutcome, InstallSpec};
 use patch_engine_protocol::helper::{InstallRequest, InstallResponse};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
@@ -18,7 +20,7 @@ use crate::peer;
 const DEFAULT_SOCKET: &str = "/var/run/patch-engine/helper.sock";
 const DEFAULT_STAGING: &str = "/var/run/patch-engine/staging";
 const DEFAULT_LOG: &str = "/var/log/patch-engine-helper.log";
-const MAX_REQUEST: u64 = 64 * 1024;
+const MAX_REQUEST: u64 = 2 * 1024 * 1024;
 const READ_TIMEOUT: Duration = Duration::from_secs(30);
 
 pub async fn run() -> Result<()> {
@@ -111,35 +113,76 @@ async fn handle_connection(stream: UnixStream, staging: &Path, cache: &Path) -> 
     Ok(())
 }
 
+fn install_spec(
+    request: &InstallRequest,
+    keys: &[patch_engine_core::VerifyingKey],
+) -> Result<InstallSpec> {
+    // The request is not the trust anchor. Verify the signed catalog and take
+    // the install spec from the catalog entry, not from the caller.
+    let manifest = Manifest::from_hex(&request.catalog_manifest_hex)?;
+    let signed = SignedManifest {
+        manifest,
+        signature: request.catalog_signature.clone(),
+        generated_at: None,
+    };
+
+    signed.verify_any(keys)?;
+
+    let entry = signed
+        .manifest
+        .apps
+        .iter()
+        .find(|app| app.id == request.app_id)
+        .ok_or_else(|| format!("app {:?} is not in the signed catalog", request.app_id))?;
+
+    if entry.bundle_id != request.bundle_id
+        || entry.install_path != request.install_path
+        || entry.expected_team_id != request.expected_team_id
+        || entry.installer_type.as_str() != request.installer_type
+        || entry.installed_version_key.as_str() != request.installed_version_key
+        || entry.name != request.app_name
+    {
+        return Err("the request does not match the signed catalog entry".into());
+    }
+
+    let installed_version_key = InstalledVersionKey::parse(entry.installed_version_key.as_str())
+        .ok_or_else(|| {
+            format!(
+                "unsupported installed_version_key {:?}",
+                entry.installed_version_key.as_str()
+            )
+        })?;
+
+    Ok(InstallSpec {
+        app_id: entry.id.clone(),
+        app_name: entry.name.clone(),
+        bundle_id: entry.bundle_id.clone(),
+        install_path: entry.install_path.clone(),
+        expected_team_id: entry.expected_team_id.clone(),
+        installer_type: entry.installer_type,
+        installed_version_key,
+    })
+}
+
 fn process_request(
     request: &InstallRequest,
     staging: &Path,
     cache: &Path,
 ) -> Result<(String, Option<String>)> {
-    let installer_type = parse_installer_type(&request.installer_type)?;
-    let installed_version_key = InstalledVersionKey::parse(&request.installed_version_key)
-        .ok_or_else(|| {
-            format!(
-                "unsupported installed_version_key {:?}",
-                request.installed_version_key
-            )
-        })?;
-    let spec = InstallSpec {
-        app_id: request.app_id.clone(),
-        app_name: request.app_name.clone(),
-        bundle_id: request.bundle_id.clone(),
-        install_path: request.install_path.clone(),
-        expected_team_id: request.expected_team_id.clone(),
-        installer_type,
-        installed_version_key,
-    };
+    let keys = manifest::embedded_public_keys()?;
+
+    if keys.is_empty() {
+        return Err("the helper was built without a catalog public key".into());
+    }
+
+    let spec = install_spec(request, &keys)?;
     spec.validate()?;
 
     let request_dir = staging.join(&request.request_id);
     let _ = std::fs::remove_dir_all(&request_dir);
     std::fs::create_dir_all(&request_dir).map_err(|e| format!("{}: {e}", request_dir.display()))?;
     set_mode(&request_dir, 0o700)?;
-    let staged = request_dir.join(staged_name(installer_type));
+    let staged = request_dir.join(staged_name(spec.installer_type));
 
     let result = (|| -> Result<(String, Option<String>)> {
         copy_nofollow(Path::new(&request.artifact_path), &staged)?;
@@ -169,16 +212,6 @@ fn staged_name(installer_type: InstallerType) -> &'static str {
         InstallerType::Pkg => "artifact.pkg",
         InstallerType::Dmg | InstallerType::PkgInDmg => "artifact.dmg",
         InstallerType::Zip => "artifact.zip",
-    }
-}
-
-fn parse_installer_type(value: &str) -> Result<InstallerType> {
-    match value {
-        "dmg" => Ok(InstallerType::Dmg),
-        "pkg" => Ok(InstallerType::Pkg),
-        "zip" => Ok(InstallerType::Zip),
-        "pkg_in_dmg" => Ok(InstallerType::PkgInDmg),
-        other => Err(format!("unsupported installer_type {other:?}").into()),
     }
 }
 
@@ -307,22 +340,63 @@ mod tests {
     }
 
     #[test]
+    fn install_spec_comes_from_the_signed_catalog() {
+        use patch_engine_core::manifest::{generate_keypair, sign};
+
+        let app = patch_engine_core::App {
+            id: "slack".into(),
+            name: "Slack".into(),
+            bundle_id: "com.tinyspeck.slackmacgap".into(),
+            install_path: "/Applications/Slack.app".into(),
+            installer_type: InstallerType::Pkg,
+            expected_team_id: "BQR82RBBHL".into(),
+            download_url: patch_engine_core::DownloadUrls {
+                universal: Some("https://example.com/Slack-1.2.3.pkg".into()),
+                ..Default::default()
+            },
+            version_source: Some(patch_engine_core::VersionSource::FixedUrl {
+                url: "https://example.com/Slack-1.2.3.pkg".into(),
+            }),
+            ..Default::default()
+        };
+        let manifest = Manifest::from_apps(vec![app.clone()]);
+        let (signing, verifying) = generate_keypair();
+        let signed = sign(&manifest, &signing).unwrap();
+
+        let request = InstallRequest {
+            request_id: "42-1".into(),
+            app_id: app.id.clone(),
+            app_name: app.name.clone(),
+            bundle_id: app.bundle_id.clone(),
+            install_path: app.install_path.clone(),
+            installer_type: app.installer_type.as_str().into(),
+            installed_version_key: app.installed_version_key.as_str().into(),
+            expected_team_id: app.expected_team_id.clone(),
+            artifact_path: "/Users/me/Library/Caches/patch-engine/slack.pkg".into(),
+            catalog_manifest_hex: manifest.to_hex().unwrap(),
+            catalog_signature: signed.signature.clone(),
+        };
+
+        let spec = install_spec(&request, &[verifying]).unwrap();
+        assert_eq!(spec.app_id, "slack");
+        assert_eq!(spec.install_path, "/Applications/Slack.app");
+
+        // A different path in the request cannot change the signed entry.
+        let mut tampered = request.clone();
+        tampered.install_path = "/usr/local/Slack.app".into();
+        assert!(install_spec(&tampered, &[verifying]).is_err());
+
+        // A bad signature is rejected before any comparison.
+        let mut unsigned = request;
+        unsigned.catalog_signature = "00".repeat(64);
+        assert!(install_spec(&unsigned, &[verifying]).is_err());
+    }
+
+    #[test]
     fn staging_name_preserves_the_installer_extension() {
         assert_eq!(staged_name(InstallerType::Pkg), "artifact.pkg");
         assert_eq!(staged_name(InstallerType::Dmg), "artifact.dmg");
         assert_eq!(staged_name(InstallerType::PkgInDmg), "artifact.dmg");
         assert_eq!(staged_name(InstallerType::Zip), "artifact.zip");
-    }
-
-    #[test]
-    fn parses_installer_types() {
-        assert_eq!(parse_installer_type("dmg").unwrap(), InstallerType::Dmg);
-        assert_eq!(parse_installer_type("pkg").unwrap(), InstallerType::Pkg);
-        assert_eq!(parse_installer_type("zip").unwrap(), InstallerType::Zip);
-        assert_eq!(
-            parse_installer_type("pkg_in_dmg").unwrap(),
-            InstallerType::PkgInDmg
-        );
-        assert!(parse_installer_type("tar").is_err());
     }
 }

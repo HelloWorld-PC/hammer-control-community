@@ -7,6 +7,8 @@ import SwiftUI
 struct EnterpriseWindowView: View {
     @ObservedObject var model: StatusModel
     @State private var section: Section = .overview
+    @AppStorage("HammerControl.enterprise.onboardingComplete")
+    private var onboardingComplete = false
 
     enum Section: String, CaseIterable, Identifiable {
         case overview
@@ -45,13 +47,26 @@ struct EnterpriseWindowView: View {
     }
 
     var body: some View {
-        ZStack {
-            PanelBackground()
+        Group {
+            if onboardingComplete {
+                ZStack {
+                    PanelBackground()
 
-            HStack(spacing: 0) {
-                sidebar
-                Divider()
-                detail
+                    HStack(spacing: 0) {
+                        sidebar
+                        Divider()
+                        detail
+                    }
+                }
+            } else {
+                EnterpriseOnboardingView(
+                    model: model,
+                    onComplete: { onboardingComplete = true },
+                    onOpenSettings: {
+                        onboardingComplete = true
+                        section = .settings
+                    }
+                )
             }
         }
         .frame(minWidth: 960, minHeight: 640)
@@ -160,6 +175,15 @@ struct EnterpriseWindowView: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(Brand.forge)
+
+                Button {
+                    onboardingComplete = false
+                } label: {
+                    Label("Setup check", systemImage: "checklist")
+                        .font(.system(size: 10, weight: .medium))
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
             }
             .padding(14)
         }

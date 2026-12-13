@@ -132,7 +132,7 @@ async fn run_macos(
     let fetcher = &catalog.fetcher;
     let mut rows = check_apps(
         &manifest.apps,
-        &fetcher,
+        fetcher,
         |app| patch_engine_macos::installed_version(app, user_mode),
         crate::os::version().as_deref(),
     )
@@ -392,7 +392,7 @@ async fn run_macos(
     if !countdown_ids.is_empty() {
         let (done, errors) = prompt_and_install(
             &mut state,
-            &fetcher,
+            fetcher,
             &catalog,
             &manifest.apps,
             &rows,
@@ -411,7 +411,7 @@ async fn run_macos(
     if !prompt_ids.is_empty() {
         let (done, errors) = prompt_and_install(
             &mut state,
-            &fetcher,
+            fetcher,
             &catalog,
             &manifest.apps,
             &rows,

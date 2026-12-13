@@ -215,16 +215,6 @@ fn staged_name(installer_type: InstallerType) -> &'static str {
     }
 }
 
-fn parse_installer_type(value: &str) -> Result<InstallerType> {
-    match value {
-        "dmg" => Ok(InstallerType::Dmg),
-        "pkg" => Ok(InstallerType::Pkg),
-        "zip" => Ok(InstallerType::Zip),
-        "pkg_in_dmg" => Ok(InstallerType::PkgInDmg),
-        other => Err(format!("unsupported installer_type {other:?}").into()),
-    }
-}
-
 fn copy_nofollow(source: &Path, dest: &Path) -> Result<()> {
     let mut source_file = std::fs::OpenOptions::new()
         .read(true)
@@ -408,17 +398,5 @@ mod tests {
         assert_eq!(staged_name(InstallerType::Dmg), "artifact.dmg");
         assert_eq!(staged_name(InstallerType::PkgInDmg), "artifact.dmg");
         assert_eq!(staged_name(InstallerType::Zip), "artifact.zip");
-    }
-
-    #[test]
-    fn parses_installer_types() {
-        assert_eq!(parse_installer_type("dmg").unwrap(), InstallerType::Dmg);
-        assert_eq!(parse_installer_type("pkg").unwrap(), InstallerType::Pkg);
-        assert_eq!(parse_installer_type("zip").unwrap(), InstallerType::Zip);
-        assert_eq!(
-            parse_installer_type("pkg_in_dmg").unwrap(),
-            InstallerType::PkgInDmg
-        );
-        assert!(parse_installer_type("tar").is_err());
     }
 }

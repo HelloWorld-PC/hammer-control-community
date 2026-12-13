@@ -16,7 +16,7 @@ tags = ["developer-tools", "ai", "llm"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lm-studio.png"
-logo_sha256 = "8692a42b5900884a3a583972453e227e4bd4c41d2ebed04705d899fb24eb7c1d"
+logo_sha256 = "4499275ea8b923765a200c849c0016493b7f1422a6bd862ce881970de6481645"
 [download_url]
 arm64 = "https://installers.lmstudio.ai/darwin/arm64/0.4.31-1/LM-Studio-0.4.31-1-arm64.dmg"
 

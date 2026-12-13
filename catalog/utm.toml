@@ -14,7 +14,7 @@ category = "developer_tool"
 tags = ["developer-tools", "virtualization"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/utm.png"
-logo_sha256 = "ad52fea318e01b56f93e2b8167557c8ec030c018cd2dc4994e68c91399dc49bb"
+logo_sha256 = "bc299e6de6ad42ad6085730bcee3d058605b95e096fcc5816a85a0f994af7e18"
 [download_url]
 universal = "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.dmg"
 

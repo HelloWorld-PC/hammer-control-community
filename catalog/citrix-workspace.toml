@@ -17,7 +17,7 @@ tags = ["remote-access", "remote-desktop"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/citrix-workspace.png"
-logo_sha256 = "0b53d59e17ffe06e19a0fac9b52d58b423e98060f6dd62884562060d89c85ba1"
+logo_sha256 = "d37562ac245ba3b10c7d71398156aa7debf933d832a0da231ea9be6d0fbf5556"
 [download_url]
 universal = "https://downloadplugins.citrix.com/ReceiverUpdates/Prod/Receiver/Mac/CitrixWorkspaceAppUniversal26.11.0.27.pkg"
 

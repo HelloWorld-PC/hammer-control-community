@@ -16,7 +16,7 @@ tags = ["utility", "screenshot"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/shottr.png"
-logo_sha256 = "9872086d2244fce555eef716e26f4c1d93ab3e82fa82bfe64c76ce1fdb7eefe6"
+logo_sha256 = "0e7ae96b8d15567d6ea3a6800ee282121493f14f50d053c1b1dc410e45014b2e"
 [download_url]
 universal = "https://shottr.cc/dl/Shottr-1.10.0b.dmg"
 

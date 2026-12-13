@@ -16,7 +16,7 @@ category = "developer_tool"
 tags = ["developer-tools", "database", "postgres"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pgadmin4.png"
-logo_sha256 = "c1fa01da1411a4cfc1e7eec95cf848ea92c0c918a2007b20ec4aa3423905bee7"
+logo_sha256 = "bab6ea344fb1a765c14884bbb5bfd2d79d0ec20a1372f767d2f7de612f29766b"
 [download_url]
 arm64 = "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg"
 x86_64 = "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-x64.dmg"

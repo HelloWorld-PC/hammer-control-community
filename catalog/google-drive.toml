@@ -17,7 +17,7 @@ tags = ["productivity", "storage", "cloud"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-drive.png"
-logo_sha256 = "b824f90323a2b44e4b03b1f5d1fead8284ba7ed26eec85b01a5869b03026b2cd"
+logo_sha256 = "75620c6ee9b7cc1946252ce5e02e19c5272d575b1ee02c347f709ca8d9ceb50e"
 [download_url]
 universal = "https://dl.google.com/drive-file-stream/GoogleDrive.dmg"
 

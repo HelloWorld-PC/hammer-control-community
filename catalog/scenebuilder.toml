@@ -15,7 +15,7 @@ category = "developer_tool"
 tags = ["developer-tools", "javafx"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scenebuilder.png"
-logo_sha256 = "b0ee841c4511eb7f3225e6f5daf6e2fd8e91699c36d3650535a78746682074d2"
+logo_sha256 = "be32a9d907f6ac7fd716ff8c9d7de0730e2154cb82209dc7d580f3394e2067cd"
 [download_url]
 arm64 = "https://download2.gluonhq.com/scenebuilder/27.0.0/install/mac/SceneBuilder-27.0.0-aarch64.dmg"
 

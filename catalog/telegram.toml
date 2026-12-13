@@ -18,7 +18,7 @@ channel = "stable"
 relaunch_apps = ["Telegram"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/telegram.png"
-logo_sha256 = "e641087ead2ad5dc8c2a337d09cb12dc6bc9219bd81e0d1810588e0734ff9a33"
+logo_sha256 = "d68d98deb94c7e8c0c406eb91e2a480f2c7d7d1802f5aa9e0d77aca69082987a"
 [download_url]
 universal = "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip"
 

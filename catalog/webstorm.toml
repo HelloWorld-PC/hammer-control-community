@@ -17,7 +17,7 @@ tags = ["developer-tools", "ide", "javascript"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/webstorm.png"
-logo_sha256 = "17b74240844931d5e6f2d88aac70e3a8d735947305e2af81fe0fb6b6cc9abf0b"
+logo_sha256 = "5b9890b457e194ca5f74eaaf127df5c0f3bb7cfebfba747da325117953aa9f53"
 [download_url]
 arm64 = "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1-aarch64.dmg"
 x86_64 = "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1.dmg"

@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""Fetch official app icons from vendor installers.
+
+This is the quality path behind ``catalog/logos``. It downloads one installer,
+extracts the real ``.app`` bundle, renders its icon with Launch Services, and
+deletes the installer. Runtime tools without an app bundle use an official
+vendor logo instead.
+
+Run locally on macOS; the committed PNGs are what CI consumes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from installomator_coverage import parse_toml
+
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG = ROOT / "catalog"
+LOGOS = CATALOG / "logos"
+SOURCES = ROOT / "scripts" / "logo-sources.json"
+APPICON = ROOT / "scripts" / "appicon.swift"
+NORMALIZE = ROOT / "scripts" / "normalize_logo.swift"
+WORK = Path.home() / "Library/Caches/patch-engine/logo-work"
+
+VENDOR_LOGOS = {
+    "adobe-acrobat-reader": (
+        "https://upload.wikimedia.org/wikipedia/commons/6/60/Adobe_Acrobat_Reader_icon_%282020%29.svg",
+        "svg",
+    ),
+    "java-8": (
+        "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
+        "svg",
+    ),
+    "java-21": (
+        "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
+        "svg",
+    ),
+    "java-25": (
+        "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
+        "svg",
+    ),
+    "node-lts": ("https://cdn.simpleicons.org/nodedotjs/5FA04E", "svg"),
+    "aws-cli": (
+        "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
+        "svg",
+    ),
+    "python-3.14": ("https://cdn.simpleicons.org/python/3776AB", "svg"),
+    "python-3.15": ("https://cdn.simpleicons.org/python/3776AB", "svg"),
+}
+
+# Apps whose installers contain no useful app bundle. These use the vendor logo
+# directly; they are tools, not application bundles.
+VENDOR_ONLY = {
+    "adobe-acrobat-reader",
+    "aws-cli",
+    "java-8",
+    "java-21",
+    "java-25",
+    "node-lts",
+    "python-3.14",
+    "python-3.15",
+}
+
+SKIP_NAMES = (
+    "helper",
+    "uninstall",
+    "uninstaller",
+    "updater",
+    "reporter",
+    "crash",
+    "agent",
+    "daemon",
+    "uninstall",
+    "service",
+)
+
+
+def run(command: list[str], **kwargs) -> subprocess.CompletedProcess:
+    return subprocess.run(command, check=True, capture_output=True, **kwargs)
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def download(url: str, destination: Path) -> None:
+    run(
+        [
+            "curl",
+            "-fL",
+            "--retry",
+            "2",
+            "--connect-timeout",
+            "20",
+            "--max-time",
+            "1800",
+            "-o",
+            str(destination),
+            url,
+        ]
+    )
+
+
+def find_app(root: Path, preferred: list[str]) -> Path | None:
+    apps: list[Path] = []
+    for current, dirs, _files in os.walk(root):
+        keep: list[str] = []
+        for directory in dirs:
+            path = Path(current) / directory
+            if directory.endswith(".app"):
+                apps.append(path)
+                continue
+            if directory in ("Payload", "Applications") or True:
+                keep.append(directory)
+        dirs[:] = keep
+
+    def usable(path: Path) -> bool:
+        lowered = path.name.lower()
+        return not any(token in lowered for token in SKIP_NAMES)
+
+    apps = [app for app in apps if usable(app)]
+    for wanted in preferred:
+        wanted = wanted.lower()
+        for app in apps:
+            if app.name.lower() == wanted:
+                return app
+    for app in apps:
+        if "helper" not in app.name.lower():
+            return app
+    return apps[0] if apps else None
+
+
+def preferred_names(data: dict) -> list[str]:
+    names = []
+    install_path = str(data.get("install_path") or "")
+    if install_path.endswith(".app"):
+        names.append(Path(install_path).name)
+    name = str(data.get("name") or "")
+    if name:
+        names.append(f"{name}.app")
+    return names
+
+
+def render_app_icon(app: Path, output: Path, work: Path) -> None:
+    raw = work / "app-icon-1024.png"
+    run(["swift", str(APPICON), str(app), str(raw)])
+    run(["sips", "-z", "256", "256", str(raw), "--out", str(output)])
+
+
+def render_vendor_logo(url: str, kind: str, output: Path, work: Path) -> None:
+    source = work / f"vendor.{kind}"
+    download(url, source)
+    if kind == "svg":
+        png = work / "vendor.png"
+        run(
+            [
+                "rsvg-convert",
+                "-w",
+                "1024",
+                "-h",
+                "1024",
+                "-o",
+                str(png),
+                str(source),
+            ]
+        )
+        source = png
+    normalized = work / "vendor-normalized.png"
+    run(["swift", str(NORMALIZE), str(source), str(normalized)])
+    run(["sips", "-z", "256", "256", str(normalized), "--out", str(output)])
+
+
+def attach_dmg(dmg: Path, mount: Path) -> None:
+    # Some vendor DMGs carry a licence agreement. hdiutil reads the answer
+    # from stdin, so feed an affirmative response for each prompt.
+    subprocess.run(
+        [
+            "hdiutil",
+            "attach",
+            "-nobrowse",
+            "-readonly",
+            "-noverify",
+            "-mountpoint",
+            str(mount),
+            str(dmg),
+        ],
+        input=b"y\n" * 20,
+        check=True,
+        capture_output=True,
+    )
+
+
+def detach_dmg(mount: Path) -> None:
+    subprocess.run(
+        ["hdiutil", "detach", str(mount), "-force"],
+        check=False,
+        capture_output=True,
+    )
+
+
+def expand_pkg(pkg: Path, destination: Path) -> None:
+    run(["pkgutil", "--expand-full", str(pkg), str(destination)])
+
+
+def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) -> None:
+    installer = str(data.get("installer_type") or "pkg")
+    if installer == "dmg":
+        mount = work / "mount"
+        mount.mkdir()
+        attach_dmg(artifact, mount)
+        try:
+            app = find_app(mount, preferred_names(data))
+            if not app:
+                raise RuntimeError("no .app in dmg")
+            render_app_icon(app, output, work)
+        finally:
+            detach_dmg(mount)
+        return
+
+    if installer == "zip":
+        extracted = work / "zip"
+        extracted.mkdir()
+        run(["ditto", "-x", "-k", str(artifact), str(extracted)])
+        app = find_app(extracted, preferred_names(data))
+        if not app:
+            raise RuntimeError("no .app in zip")
+        render_app_icon(app, output, work)
+        return
+
+    if installer == "pkg":
+        expanded = work / "pkg"
+        expand_pkg(artifact, expanded)
+        app = find_app(expanded, preferred_names(data))
+        if not app:
+            raise RuntimeError("no .app in pkg")
+        render_app_icon(app, output, work)
+        return
+
+    if installer == "pkg_in_dmg":
+        mount = work / "mount"
+        mount.mkdir()
+        attach_dmg(artifact, mount)
+        try:
+            packages = sorted(mount.rglob("*.pkg"))
+            if not packages:
+                raise RuntimeError("no .pkg in dmg")
+            expanded = work / "pkg"
+            expand_pkg(packages[0], expanded)
+            app = find_app(expanded, preferred_names(data))
+            if not app:
+                raise RuntimeError("no .app in pkg_in_dmg")
+            render_app_icon(app, output, work)
+        finally:
+            detach_dmg(mount)
+        return
+
+    raise RuntimeError(f"unsupported installer type {installer}")
+
+
+def fetch_one(path: Path, data: dict, force: bool) -> dict:
+    app_id = str(data["id"])
+    target = LOGOS / f"{app_id}.png"
+    if target.exists() and not force:
+        return {"id": app_id, "kind": "existing", "source": None}
+
+    urls = data.get("download_url") or {}
+    url = urls.get("universal") or urls.get("arm64") or urls.get("x86_64")
+
+    if app_id in VENDOR_ONLY:
+        vendor_url, kind = VENDOR_LOGOS[app_id]
+        with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+            render_vendor_logo(vendor_url, kind, target, Path(tmp))
+        return {"id": app_id, "kind": "vendor", "source": vendor_url}
+
+    if not url:
+        raise RuntimeError("no download URL")
+
+    with tempfile.TemporaryDirectory(dir=WORK) as tmp_name:
+        work = Path(tmp_name)
+        artifact = work / f"{app_id}-artifact"
+        try:
+            download(str(url), artifact)
+            extract_from_artifact(data, artifact, target, work)
+            return {"id": app_id, "kind": "installer", "source": str(url)}
+        except Exception:
+            vendor = VENDOR_LOGOS.get(app_id)
+            if not vendor:
+                raise
+            vendor_url, kind = vendor
+            render_vendor_logo(vendor_url, kind, target, work)
+            return {"id": app_id, "kind": "vendor", "source": vendor_url}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", help="comma-separated catalog ids")
+    parser.add_argument("--skip", help="comma-separated catalog ids")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--report", type=Path, default=SOURCES)
+    args = parser.parse_args(argv)
+
+    LOGOS.mkdir(parents=True, exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+
+    only = set(filter(None, (args.only or "").split(",")))
+    skip = set(filter(None, (args.skip or "").split(",")))
+    entries = [(path, parse_toml(path.read_text())) for path in sorted(CATALOG.glob("*.toml"))]
+    entries = [(path, data) for path, data in entries if not only or data["id"] in only]
+    entries = [(path, data) for path, data in entries if data["id"] not in skip]
+
+    results = []
+    failures = []
+    for index, (path, data) in enumerate(entries, 1):
+        app_id = data["id"]
+        print(f"[{index}/{len(entries)}] {app_id}", flush=True)
+        try:
+            result = fetch_one(path, data, args.force)
+            if result["kind"] != "existing":
+                result["sha256"] = sha256(LOGOS / f"{app_id}.png")
+            results.append(result)
+        except Exception as error:  # noqa: BLE001 - report and continue
+            failures.append({"id": app_id, "error": str(error)[:300]})
+            print(f"  failed: {error}", file=sys.stderr)
+
+    existing = {}
+    if args.report.exists():
+        try:
+            existing = json.loads(args.report.read_text())
+        except json.JSONDecodeError:
+            existing = {}
+    for result in results:
+        if result["kind"] != "existing":
+            existing[result["id"]] = {
+                "kind": result["kind"],
+                "source": result["source"],
+                "sha256": result["sha256"],
+            }
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(dict(sorted(existing.items())), indent=2) + "\n")
+
+    print(f"fetched {len(results) - sum(1 for r in results if r['kind'] == 'existing')} logo(s)")
+    if failures:
+        print(f"failed {len(failures)} app(s):", file=sys.stderr)
+        for failure in failures:
+            print(f"- {failure['id']}: {failure['error']}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

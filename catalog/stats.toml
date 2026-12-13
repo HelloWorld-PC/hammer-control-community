@@ -17,7 +17,7 @@ tags = ["utility", "system-monitor", "menu-bar"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/stats.png"
-logo_sha256 = "caaa4a55273c98f45d1b8dc6411cf376af7a746f06330125f972d5d62fccbff0"
+logo_sha256 = "218f5ee9095b19afd1bf08e352226eb3b6d6a4e7c9eef6d25643d07cab6be5aa"
 [download_url]
 universal = "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg"
 

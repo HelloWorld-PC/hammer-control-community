@@ -124,6 +124,10 @@ The engine will never install App Store/VPP apps, Safari extensions, system exte
 ## Logos
 
 The reference catalog ships one 256x256 PNG per id under `catalog/logos/`.
+The tiles are the real app icons extracted from the vendor installers; runtime
+tools without an app bundle use the vendor's official logo. A generated
+monogram is only a fallback when no official icon is reachable.
+
 Entries pin both the location and the bytes:
 
 ```toml

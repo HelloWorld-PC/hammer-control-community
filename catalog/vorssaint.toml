@@ -17,7 +17,7 @@ tags = ["utility", "system"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vorssaint.png"
-logo_sha256 = "b3f888734ec75748f16e84f1efdacecb6d4316b553b149c08476f31a47be47a5"
+logo_sha256 = "9adbd42251bd4b4c176580d0e76fb0cd8c173d0d775c36b9f384c9a806dad496"
 [download_url]
 universal = "https://github.com/vorssaint/vorssaint-utils/releases/download/v3.4.6/Vorssaint-3.4.6.dmg"
 

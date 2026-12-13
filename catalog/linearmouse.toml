@@ -16,7 +16,7 @@ tags = ["utility", "mouse"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/linearmouse.png"
-logo_sha256 = "1c5f6010b4c490c8f00e35f8188c01455504410728a4cfa1dae38644d3cd4481"
+logo_sha256 = "b899c08c49ce48f224d2408b8f76f89229dde0fcb4dab53f177d99578f47de5d"
 [download_url]
 universal = "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg"
 

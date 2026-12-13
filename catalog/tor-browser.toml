@@ -17,7 +17,7 @@ tags = ["browser", "privacy"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tor-browser.png"
-logo_sha256 = "7b87a172087d933ac81cf52682386537b9cadc78e2ed06bfca195063248b1439"
+logo_sha256 = "ffa42a76990dc7529dce759b533ab6b4d18e972e260ba4deabdb35119c953e94"
 [download_url]
 universal = "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg"
 

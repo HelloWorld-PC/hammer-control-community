@@ -16,7 +16,7 @@ tags = ["utility", "screenshot"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cleanshot-x.png"
-logo_sha256 = "a31b7ce7b55cb96c9527449c5cde41f478e9fbe978c713ac93b333b81ae2a57b"
+logo_sha256 = "8a8fe2c87f532a5e1a808e7f68dd238e9855897eb08450bb32fdc5e6accf1a91"
 [download_url]
 universal = "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg"
 

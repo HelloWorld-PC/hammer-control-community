@@ -16,7 +16,7 @@ tags = ["utility", "video", "media"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/iina.png"
-logo_sha256 = "12fdcad60e4472197030f140ad1d1e52af91c1045947496f7b20ed96fec55cc0"
+logo_sha256 = "e4ae9c37a527f457ed554b33407203298009eb273a1af355f9a9312333831301"
 [download_url]
 universal = "https://dl.iina.io/IINA.v1.5.2.dmg"
 

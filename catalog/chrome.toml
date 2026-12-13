@@ -17,7 +17,7 @@ channel = "stable"
 relaunch_apps = ["Google Chrome"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chrome.png"
-logo_sha256 = "c5806ce1ade8c6f734eb57faabe1640895d0488b9e1a4204e2fde9a41517bd93"
+logo_sha256 = "7d076322d5eda8a19e40bd552aa0a050ad027c835145765350b927f10db93a7c"
 [download_url]
 universal = "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg"
 

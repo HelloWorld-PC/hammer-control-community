@@ -14,7 +14,7 @@ category = "developer_tool"
 tags = ["developer-tools", "ide", "java"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eclipse.png"
-logo_sha256 = "d689b689a14f45662b6f6392d4590ec585fb8641664fa21a76cb91b029a4adfa"
+logo_sha256 = "9cb8b582486234e565ab3fce174cbe9244a948f5cdc2d4b97825863693aa3de5"
 [download_url]
 arm64 = "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-java-2026-12-R-macosx-cocoa-aarch64.dmg&r=1"
 

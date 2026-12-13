@@ -16,7 +16,7 @@ tags = ["remote-access", "remote-desktop"]
 channel = "stable"
 pkg_receipt_id = "com.microsoft.rdc.macos"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/windows-app.png"
-logo_sha256 = "fe3d2235bdd8372b47a46d007eb76442aaefea7c1fce464db76d5489d3690b2c"
+logo_sha256 = "cd3401470d1b857d50c6c6bfeeaff324fc263e2aadcdc0d1cceaf33184c5b29b"
 [download_url]
 universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Windows_App_11.4.5_installer.pkg"
 

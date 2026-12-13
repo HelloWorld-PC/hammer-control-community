@@ -16,7 +16,7 @@ tags = ["utility", "display", "driver"]
 channel = "stable"
 requires_restart = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/displaylink.png"
-logo_sha256 = "f2829616adcadfb25fd78c2ccdf0dce2da73a79fe886a3aa60d969a62fa923a1"
+logo_sha256 = "5e9cb8d25f8c37fdf3c088467b9e4bfda700239fa12114d8ab8907611e8745f6"
 [download_url]
 universal = "https://www.synaptics.com/sites/default/files/exe_files/2026-12/DisplayLink%20Manager%20Graphics%20Connectivity18-EXE.pkg"
 

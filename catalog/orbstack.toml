@@ -17,7 +17,7 @@ tags = ["developer-tools", "containers", "virtualization"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/orbstack.png"
-logo_sha256 = "b5e9367ae6aab222ffe058e3582c7021beae82f40a3ab8d6187bac95645e27f5"
+logo_sha256 = "82a6ccde95c08f9b435ca9466fa634b507560069bea2ac8dc9f2e07deb238957"
 [download_url]
 arm64 = "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg"
 x86_64 = "https://cdn-updates.orbstack.dev/amd64/OrbStack_v2.2.5_21124_amd64.dmg"

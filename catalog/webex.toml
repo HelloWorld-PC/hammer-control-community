@@ -16,7 +16,7 @@ channel = "stable"
 relaunch_apps = ["Webex"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/webex.png"
-logo_sha256 = "cef43de7ae2167f7563a5837df80b181379571f34784d1ed2eb4b14a09a82035"
+logo_sha256 = "76b2adc46e5e8b371eb3795bed7aceb890bda27b5b39a9315a9da4cbdf14a3dc"
 [download_url]
 arm64 = "https://binaries.webex.com/webex-macos-apple-silicon/Webex.dmg"
 x86_64 = "https://binaries.webex.com/webex-macos-intel/Webex.dmg"

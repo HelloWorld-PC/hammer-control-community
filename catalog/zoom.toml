@@ -17,7 +17,7 @@ pkg_receipt_id = "us.zoom.pkg.videomeeting"
 relaunch_apps = ["Zoom"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoom.png"
-logo_sha256 = "99c8edf9f339077338573cbdc0f947f90574039e464f4e1583ef4f3a39f6a948"
+logo_sha256 = "97f241831e052e54a78e69c6abc71181219b0a003155068ee546b6d38812201b"
 [download_url]
 universal = "https://zoom.us/client/latest/ZoomInstallerIT.pkg"
 

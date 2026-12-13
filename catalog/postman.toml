@@ -17,7 +17,7 @@ tags = ["developer-tools", "api", "http"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/postman.png"
-logo_sha256 = "0d3844859f0ab131fd1ae8505c6f153629dc9e6cfd52503c5c35b2136f980a3d"
+logo_sha256 = "31982998693702c0f90a831e9ca756a671d6819dd16ff6f7f57d058c0cf9d725"
 [download_url]
 arm64 = "https://dl.pstmn.io/download/version/12.40.4/osx_arm64"
 x86_64 = "https://dl.pstmn.io/download/version/12.40.4/osx64"

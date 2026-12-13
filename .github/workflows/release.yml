@@ -8,8 +8,31 @@ permissions:
   contents: read
 
 jobs:
+  preflight:
+    name: Release key preflight
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Refuse the development catalog key
+        env:
+          KEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is not set. Refusing to release."
+            exit 1
+          fi
+          if [ "$KEY" = "$(cat catalog/catalog.pub)" ]; then
+            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is the development key. Refusing to release."
+            exit 1
+          fi
+
   publish:
     name: Publish to crates.io
+    needs: preflight
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -34,7 +57,10 @@ jobs:
   macos:
     name: macOS universal binaries
     needs: publish
+    environment: release
     runs-on: macos-latest
+    outputs:
+      archive_sha: ${{ steps.checksum.outputs.sha }}
     permissions:
       contents: write # create the release
       id-token: write # attest and sign
@@ -52,20 +78,23 @@ jobs:
           KEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
         run: |
           if [ -z "$KEY" ]; then
-            echo "::warning::PATCH_ENGINE_CATALOG_PUBKEY is not set; this release embeds the development catalog key. See the release key ceremony."
+            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is not set. Refusing to embed the development catalog key."
+            exit 1
+          fi
+          if [ "$KEY" = "$(cat catalog/catalog.pub)" ]; then
+            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is the development key. Use the protected release key."
+            exit 1
           fi
       - name: Build universal binaries
         env:
-          # Use the protected release key when the repository variable is set;
-          # otherwise fall back to the committed catalog key so the release can
-          # load the signed catalog.
           PATCH_ENGINE_CATALOG_PUBKEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
           # The helper only gets a Team ID when signing is enabled, so a
           # half-configured release cannot ship a helper that expects one.
           PATCH_ENGINE_TEAM_ID: ${{ vars.PATCH_ENGINE_PKG_SIGNING == 'true' && vars.PATCH_ENGINE_TEAM_ID || '' }}
         run: |
           if [ -z "${PATCH_ENGINE_CATALOG_PUBKEY:-}" ]; then
-            PATCH_ENGINE_CATALOG_PUBKEY=$(cat catalog/catalog.pub)
+            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is not set."
+            exit 1
           fi
           export PATCH_ENGINE_CATALOG_PUBKEY
           if [ -z "${PATCH_ENGINE_TEAM_ID:-}" ]; then
@@ -123,9 +152,11 @@ jobs:
           mv crates/cli/patch-engine-sbom.json sbom.cdx.json
           rm -f crates/*/patch-engine-sbom.json
       - name: Checksums
+        id: checksum
         run: |
-          shasum -a 256 "patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz" \
-            > "patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz.sha256"
+          archive="patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz"
+          shasum -a 256 "$archive" > "$archive.sha256"
+          echo "sha=$(shasum -a 256 "$archive" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
       - name: Attest build provenance
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -179,21 +210,30 @@ jobs:
     name: Signed and notarized pkg
     needs: macos
     if: vars.PATCH_ENGINE_PKG_SIGNING == 'true'
+    environment: release
     runs-on: macos-latest
     permissions:
       contents: write
+      attestations: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Download the universal archive
+      - name: Download and verify the universal archive
         env:
           GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.macos.outputs.archive_sha }}
         run: |
           set -euo pipefail
-          mkdir -p target/release
           archive="patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz"
           gh release download "$GITHUB_REF_NAME" --pattern "$archive" --dir "$RUNNER_TEMP"
+          actual=$(shasum -a 256 "$RUNNER_TEMP/$archive" | awk '{print $1}')
+          if [ -z "$EXPECTED_SHA" ] || [ "$actual" != "$EXPECTED_SHA" ]; then
+            echo "::error::Downloaded archive does not match the built archive."
+            exit 1
+          fi
+          gh attestation verify "$RUNNER_TEMP/$archive" --repo "$GITHUB_REPOSITORY"
+          mkdir -p target/release
           tar xzf "$RUNNER_TEMP/$archive" -C target/release
           chmod +x target/release/patch-engine target/release/patch-engine-helper
       - name: Import the Developer ID Installer certificate

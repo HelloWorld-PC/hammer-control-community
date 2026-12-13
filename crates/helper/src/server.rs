@@ -1,9 +1,11 @@
 //! Helper socket server: peer auth, staged copy, root install.
 
 use std::io::Write;
+use std::os::unix::fs::MetadataExt;
 use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::os::unix::io::AsRawFd;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use patch_engine_core::{
@@ -13,6 +15,7 @@ use patch_engine_macos::{install_root, InstallOutcome, InstallSpec};
 use patch_engine_protocol::helper::{InstallRequest, InstallResponse};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{UnixListener, UnixStream};
+use tokio::sync::Semaphore;
 use tokio::time::timeout;
 
 use crate::peer;
@@ -21,7 +24,7 @@ const DEFAULT_SOCKET: &str = "/var/run/patch-engine/helper.sock";
 const DEFAULT_STAGING: &str = "/var/run/patch-engine/staging";
 const DEFAULT_LOG: &str = "/var/log/patch-engine-helper.log";
 const MAX_REQUEST: u64 = 2 * 1024 * 1024;
-const READ_TIMEOUT: Duration = Duration::from_secs(30);
+const READ_TIMEOUT: Duration = Duration::from_secs(5);
 
 pub async fn run() -> Result<()> {
     if unsafe { libc::geteuid() } != 0 {
@@ -35,6 +38,15 @@ pub async fn run() -> Result<()> {
     let staging = staging_dir();
     if let Some(parent) = socket.parent() {
         std::fs::create_dir_all(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
+        let meta =
+            std::fs::symlink_metadata(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
+        if !meta.is_dir() || meta.uid() != 0 {
+            return Err(format!(
+                "{} must be a root-owned directory, not a symlink",
+                parent.display()
+            )
+            .into());
+        }
         set_mode(parent, 0o755)?;
     }
     std::fs::create_dir_all(&staging).map_err(|e| format!("{}: {e}", staging.display()))?;
@@ -48,14 +60,29 @@ pub async fn run() -> Result<()> {
     set_mode(&socket, 0o666)?;
     log(&format!("listening on {}", socket.display()));
 
+    // Bound the number of concurrent unauthenticated connections. Each one
+    // spawns a root codesign check, so an unbounded accept loop is a local DoS.
+    let limiter = Arc::new(Semaphore::new(16));
+
     loop {
+        let permit = limiter
+            .clone()
+            .acquire_owned()
+            .await
+            .map_err(|e| format!("connection limiter: {e}"))?;
         let (stream, _) = listener
             .accept()
             .await
             .map_err(|e| format!("accept: {e}"))?;
-        if let Err(error) = handle_connection(stream, &staging, &cache).await {
-            log(&format!("request rejected: {error}"));
-        }
+        let staging = staging.clone();
+        let cache = cache.clone();
+
+        tokio::spawn(async move {
+            let _permit = permit;
+            if let Err(error) = handle_connection(stream, &staging, &cache).await {
+                log(&format!("request rejected: {error}"));
+            }
+        });
     }
 }
 

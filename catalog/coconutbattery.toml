@@ -8,7 +8,7 @@ expected_team_id = "R5SC3K86L5"
 blocking_processes = ["coconutBattery"]
 
 [download_url]
-universal = "https://www.coconut-flavour.com/downloads/coconutBattery_442_277.zip"
+universal = "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip"
 
 [version_source]
 type = "vendor_json"

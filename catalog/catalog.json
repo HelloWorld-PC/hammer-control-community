@@ -310,7 +310,7 @@
           "leading_version": true
         },
         "download_url": {
-          "universal": "https://www.coconut-flavour.com/downloads/coconutBattery_442_277.zip"
+          "universal": "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip"
         },
         "installer_type": "zip",
         "install_mode": "update_only",
@@ -330,7 +330,7 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://downloads.cursor.com/production/c46d33c724e6701d300a14fedf90b9b3af416377/darwin/universal/GrokBuild-darwin-universal.dmg"
+          "universal": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "VDXQ22DGB9",
@@ -410,7 +410,7 @@
           "leading_version": true
         },
         "download_url": {
-          "universal": "https://www.synaptics.com/sites/default/files/exe_files/2026-11/DisplayLink%20Manager%20Graphics%20Connectivity17.1-EXE.pkg"
+          "universal": "https://www.synaptics.com/sites/default/files/exe_files/2026-12/DisplayLink%20Manager%20Graphics%20Connectivity18-EXE.pkg"
         },
         "installer_type": "pkg",
         "install_mode": "update_only",
@@ -1353,6 +1353,6 @@
       }
     ]
   },
-  "signature": "f3884c0fc236405b85d6b0ee84045412743939e42a4fbdf34395b3e93cdf49cac85fa6b61d80f376cf77d231f7ce591c862670c7bb05950b832ccf71cfee9b02",
-  "generated_at": "2026-12-12T01:20:40.581538Z"
+  "signature": "bfc1652d1c572e007dba12ffa8f15679f288b3442f9cc842cd5679fb0d6e34396956cd3e04f51ca6aa4baebaf530e38aace73dd31a71e9c38ba8e24b0fde0f03",
+  "generated_at": "2026-12-13T06:32:02.371649965Z"
 }

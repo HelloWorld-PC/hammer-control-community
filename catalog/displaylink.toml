@@ -8,7 +8,7 @@ expected_team_id = "73YQY62QM3"
 blocking_processes = ["DisplayLink Manager"]
 
 [download_url]
-universal = "https://www.synaptics.com/sites/default/files/exe_files/2026-11/DisplayLink%20Manager%20Graphics%20Connectivity17.1-EXE.pkg"
+universal = "https://www.synaptics.com/sites/default/files/exe_files/2026-12/DisplayLink%20Manager%20Graphics%20Connectivity18-EXE.pkg"
 
 [version_source]
 type = "vendor_json"

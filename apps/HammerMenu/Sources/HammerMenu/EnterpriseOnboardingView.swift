@@ -97,6 +97,11 @@ struct EnterpriseOnboardingView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
+            Text("Codes expire after 60 seconds. Generate a new one if it expires.")
+                .font(.system(size: 9))
+                .foregroundStyle(.tertiary)
+                .fixedSize(horizontal: false, vertical: true)
+
             HStack(spacing: 8) {
                 TextField("enr_...", text: $code)
                     .textFieldStyle(.roundedBorder)

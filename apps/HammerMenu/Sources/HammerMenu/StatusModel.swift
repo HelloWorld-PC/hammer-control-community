@@ -1,4 +1,5 @@
 import AppKit
+import Darwin
 import Foundation
 import HammerMenuCore
 import ServiceManagement
@@ -538,7 +539,14 @@ final class StatusModel: ObservableObject {
         request.timeoutInterval = 20
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.httpBody = try? JSONEncoder().encode(["code": trimmed])
+        let hostname = Host.current().localizedName ?? ProcessInfo.processInfo.hostName
+        var body: [String: String] = ["code": trimmed, "hostname": hostname]
+
+        if let model = Self.hardwareModel() {
+            body["model"] = model
+        }
+
+        request.httpBody = try? JSONEncoder().encode(body)
 
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
@@ -640,6 +648,22 @@ final class StatusModel: ObservableObject {
             [.posixPermissions: 0o600],
             ofItemAtPath: url.path
         )
+    }
+
+    private static func hardwareModel() -> String? {
+        var size = 0
+
+        guard sysctlbyname("hw.model", nil, &size, nil, 0) == 0, size > 0 else {
+            return nil
+        }
+
+        var buffer = [CChar](repeating: 0, count: size)
+
+        guard sysctlbyname("hw.model", &buffer, &size, nil, 0) == 0 else {
+            return nil
+        }
+
+        return String(cString: buffer)
     }
 
     private static func claimError(from data: Data) -> String? {

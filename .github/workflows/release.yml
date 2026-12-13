@@ -20,6 +20,7 @@ jobs:
       - name: Refuse the development catalog key
         env:
           KEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
+          PQ_KEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
         run: |
           if [ -z "$KEY" ]; then
             echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is not set. Refusing to release."
@@ -27,6 +28,10 @@ jobs:
           fi
           if [ "$KEY" = "$(cat catalog/catalog.pub)" ]; then
             echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is the development key. Refusing to release."
+            exit 1
+          fi
+          if [ -n "$PQ_KEY" ] && [ ${#PQ_KEY} -ne 3904 ]; then
+            echo "::error::PATCH_ENGINE_PQ_PUBKEY must be 1952 bytes of hex."
             exit 1
           fi
 

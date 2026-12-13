@@ -52,9 +52,9 @@ Implemented in Rust:
 
 - ML-DSA-65 primitives and the `patch-engine pq` commands
 - the catalog carries an optional `ml_dsa_65` signature next to Ed25519
-- the engine and helper verify the ML-DSA signature whenever it is present
-  and a PQ key is embedded. Enforcement waits until fleet catalogs can carry an
-  organization PQ key.
+- the engine and helper require the ML-DSA signature when
+  `PATCH_ENGINE_PQ_PUBKEY` is embedded. Lab builds do not carry an Ed25519-only
+  fallback once the PQ key is present.
 - the release signs the update manifest with both Ed25519 and ML-DSA
 - the app verifies the update manifest ML-DSA signature through the engine
 

@@ -157,7 +157,7 @@ fn install_spec(
     signed.verify_any(keys)?;
 
     let pq_keys = manifest::embedded_pq_public_keys()?;
-    if request.catalog_ml_dsa_65.is_some() {
+    if !pq_keys.is_empty() {
         signed.verify_pq_any(&pq_keys)?;
     }
 

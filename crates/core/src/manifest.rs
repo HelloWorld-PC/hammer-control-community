@@ -184,11 +184,7 @@ impl SignedManifest {
     ) -> Result<()> {
         self.verify_any(ed25519_keys)?;
 
-        if require_pq {
-            self.verify_pq_any(pq_keys)?;
-        } else if self.ml_dsa_65.is_some() {
-            // Verify the PQ signature whenever it is present. Enforcement waits
-            // until fleet catalogs can carry an organization PQ key.
+        if require_pq || !pq_keys.is_empty() {
             self.verify_pq_any(pq_keys)?;
         }
 
@@ -427,7 +423,7 @@ async fn load_catalog_keys_with(
         let signed: SignedManifest =
             serde_json::from_str(&body).map_err(|e| format!("{source}: {e}"))?;
         let pq_keys = embedded_pq_public_keys()?;
-        signed.verify_dual(keys, &pq_keys, false)?;
+        signed.verify_dual(keys, &pq_keys, !pq_keys.is_empty())?;
         let manifest = signed.manifest.clone();
         let generated_at = signed.generated_at.clone();
         return Ok((manifest, true, generated_at, Some(signed)));
@@ -452,7 +448,7 @@ async fn load_catalog_keys_with(
         }
         let signed = read_signed_manifest(path)?;
         let pq_keys = embedded_pq_public_keys()?;
-        signed.verify_dual(keys, &pq_keys, false)?;
+        signed.verify_dual(keys, &pq_keys, !pq_keys.is_empty())?;
         let manifest = signed.manifest.clone();
         let generated_at = signed.generated_at.clone();
         return Ok((manifest, true, generated_at, Some(signed)));

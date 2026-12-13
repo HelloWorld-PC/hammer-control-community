@@ -26,9 +26,9 @@ pub enum PqCommand {
     },
     /// Verify a file and signature with ML-DSA-65
     Verify {
-        /// Public key file
+        /// Public key file; defaults to the key embedded at build time
         #[arg(long)]
-        key: PathBuf,
+        key: Option<PathBuf>,
         /// File that was signed
         #[arg(long)]
         file: PathBuf,
@@ -46,7 +46,7 @@ pub fn run(command: PqCommand) -> Result<()> {
             key,
             file,
             signature,
-        } => verify(&key, &file, &signature),
+        } => verify(key.as_deref(), &file, &signature),
     }
 }
 
@@ -82,12 +82,26 @@ fn sign(key: &Path, file: &Path, out: &Path) -> Result<()> {
     Ok(())
 }
 
-fn verify(key: &Path, file: &Path, signature: &Path) -> Result<()> {
-    let public = read_hex(key)?;
+fn verify(key: Option<&Path>, file: &Path, signature: &Path) -> Result<()> {
+    let keys = match key {
+        Some(path) => vec![read_hex(path)?],
+        None => patch_engine_core::manifest::embedded_pq_public_keys()?,
+    };
+
+    if keys.is_empty() {
+        return Err("no ML-DSA public key: pass --key or build with PATCH_ENGINE_PQ_PUBKEY".into());
+    }
+
     let bytes = std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))?;
     let signature = read_hex(signature)?;
 
-    patch_engine_pq::verify(&bytes, &signature, &public)?;
+    if !keys
+        .iter()
+        .any(|public| patch_engine_pq::verify(&bytes, &signature, public).is_ok())
+    {
+        return Err("signature does not match any trusted ML-DSA key".into());
+    }
+
     println!("signature ok");
     Ok(())
 }

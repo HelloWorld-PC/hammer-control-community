@@ -20,6 +20,7 @@ jobs:
       - name: Refuse the development catalog key
         env:
           KEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
+          PQ_KEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
         run: |
           if [ -z "$KEY" ]; then
             echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is not set. Refusing to release."
@@ -27,6 +28,10 @@ jobs:
           fi
           if [ "$KEY" = "$(cat catalog/catalog.pub)" ]; then
             echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is the development key. Refusing to release."
+            exit 1
+          fi
+          if [ -n "$PQ_KEY" ] && [ ${#PQ_KEY} -ne 3904 ]; then
+            echo "::error::PATCH_ENGINE_PQ_PUBKEY must be 1952 bytes of hex."
             exit 1
           fi
 
@@ -88,6 +93,7 @@ jobs:
       - name: Build universal binaries
         env:
           PATCH_ENGINE_CATALOG_PUBKEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
+          PATCH_ENGINE_PQ_PUBKEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
           # The helper only gets a Team ID when signing is enabled, so a
           # half-configured release cannot ship a helper that expects one.
           PATCH_ENGINE_TEAM_ID: ${{ vars.PATCH_ENGINE_PKG_SIGNING == 'true' && vars.PATCH_ENGINE_TEAM_ID || '' }}
@@ -342,6 +348,7 @@ jobs:
       - name: Sign the update manifest
         env:
           UPDATE_MANIFEST_KEY: ${{ secrets.HAMMER_UPDATE_MANIFEST_KEY }}
+          PQ_KEY: ${{ secrets.PATCH_ENGINE_PQ_KEY }}
         run: |
           set -euo pipefail
           if [ -z "$UPDATE_MANIFEST_KEY" ]; then
@@ -356,6 +363,18 @@ jobs:
             --key "$key" \
             --file build/HammerControl-latest.json \
             --out build/HammerControl-latest.json.sig
+
+          if [ -n "${PQ_KEY:-}" ]; then
+            pq="$RUNNER_TEMP/update-manifest-pq.key"
+            printf '%s' "$PQ_KEY" > "$pq"
+            ./target/release/patch-engine pq sign \
+              --key "$pq" \
+              --file build/HammerControl-latest.json \
+              --out build/HammerControl-latest.json.sig.mldsa
+            rm -f "$pq"
+          else
+            echo "::warning::PATCH_ENGINE_PQ_KEY is not set; the update manifest has no ML-DSA signature."
+          fi
 
       - name: Verify the pkg
         run: |
@@ -378,7 +397,8 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" \
             "$pkg" "$pkg.sha256" \
             build/HammerControl.pkg build/HammerControl.pkg.sha256 \
-            build/HammerControl-latest.json build/HammerControl-latest.json.sig --clobber
+            build/HammerControl-latest.json build/HammerControl-latest.json.sig \
+            build/HammerControl-latest.json.sig.mldsa --clobber
       - name: Remove the signing keychain
         if: always()
         run: |

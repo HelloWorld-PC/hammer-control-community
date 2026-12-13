@@ -22,8 +22,20 @@ if [ ! -f "$PUB" ]; then
 fi
 
 mkdir -p "$(dirname "$OUT")"
-cargo run -q -p patch-engine -- catalog build catalog --out "$OUT" --key "$KEY"
-cargo run -q -p patch-engine -- catalog verify "$OUT" --key "$PUB"
+extra=""
+verify_extra=""
+if [ -n "${PQ_KEY:-}" ]; then
+  if [ -z "${PQ_PUB:-}" ]; then
+    echo "PQ_KEY is set but PQ_PUB is not" >&2
+    exit 1
+  fi
+  extra="--pq-key $PQ_KEY"
+  verify_extra="--pq-key $PQ_PUB"
+fi
+# shellcheck disable=SC2086
+cargo run -q -p patch-engine -- catalog build catalog --out "$OUT" --key "$KEY" $extra
+# shellcheck disable=SC2086
+cargo run -q -p patch-engine -- catalog verify "$OUT" --key "$PUB" $verify_extra
 
 echo
 echo "signed release catalog: $OUT"

@@ -49,6 +49,8 @@ json_pointer = "/version"
 | `homepage_url` | no | Product page |
 | `support_url` | no | Vendor support page |
 | `release_notes_url` | no | Release notes or changelog |
+| `logo_url` | no | HTTPS URL for the app's catalog logo |
+| `logo_sha256` | no | SHA-256 of the logo bytes, 64 hex characters |
 | `category` | no | One of `browser`, `developer_tool`, `security_agent`, `remote_access`, `communication`, `productivity` or `utility` |
 | `tags` | no | Free-form labels used by the control plane |
 | `channel` | no | Release line such as `stable`, `beta`, `esr` or `lts` |
@@ -118,6 +120,28 @@ managed_by = "app_store"
 | `status --json` | Lists it under `managed_apps`, not `pending_updates` |
 
 The engine will never install App Store/VPP apps, Safari extensions, system extensions or licensed software that needs MDM approval. An unknown `managed_by` value fails `catalog build` rather than silently becoming unmanaged.
+
+## Logos
+
+The reference catalog ships one 256x256 PNG per id under `catalog/logos/`.
+Entries pin both the location and the bytes:
+
+```toml
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/slack.png"
+logo_sha256 = "…64 hex…"
+```
+
+`logo_url` is covered by the catalog signature, so a client knows the URL came
+from the catalog publisher. The signature does not protect the remote bytes;
+`logo_sha256` does. A client should verify the hash after download and fall back
+to the installed app icon or a neutral placeholder on mismatch.
+
+For installed apps, prefer `NSWorkspace.shared.icon(forFile:)`. The catalog logo
+is for browse views, apps that are not installed, and UIs that cannot ask
+Launch Services.
+
+Logo fields are presentation metadata. The refresh gate treats `logo_url` and
+`logo_sha256` as review-only, and the nightly URL refresh never changes them.
 
 ## Integrity and maintenance
 

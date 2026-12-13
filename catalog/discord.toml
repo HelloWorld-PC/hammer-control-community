@@ -17,6 +17,8 @@ tags = ["communication", "chat", "voice"]
 channel = "stable"
 relaunch_apps = ["Discord"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/discord.png"
+logo_sha256 = "d5f42934ae3937345495847611d751244f0bc55a4f5a8f3a53a5c92bb7038c76"
 [download_url]
 universal = "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg"
 

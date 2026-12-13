@@ -359,6 +359,7 @@ It checks:
 - `min_os` format
 - digest presence, including the per-architecture `sha256_arm64`,
   `sha256_x86_64` and `sha256_universal` fields
+- `logo_url` presence and `logo_sha256` for pinned logo bytes
 - `last_verified_at` presence and seven-day freshness
 - `published_at`, `last_verified_at` and `eol_date` as `YYYY-MM-DD`
 - empty blocking-process names

@@ -16,6 +16,8 @@ category = "security_agent"
 tags = ["security", "vpn"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/protonvpn.png"
+logo_sha256 = "128f3c658d2c3bd1d1ecaa36211d3e3b8c5076bee969bbc296c8818e3e012ed8"
 [download_url]
 universal = "https://vpn.protondownload.com/download/macos/6.5.2/ProtonVPN_mac_v6.5.2.dmg"
 

@@ -16,6 +16,8 @@ category = "utility"
 tags = ["utility", "automation"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hammerspoon.png"
+logo_sha256 = "41fd12195125e7405aab1d8e11a59c20000325e6030dc324facc46d4a67d87f3"
 [download_url]
 universal = "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip"
 

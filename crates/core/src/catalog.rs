@@ -59,6 +59,12 @@ pub struct App {
     pub support_url: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub release_notes_url: Option<String>,
+    /// HTTPS URL for the app's catalog logo.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logo_url: Option<String>,
+    /// SHA-256 of the logo bytes, 64 hex characters.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logo_sha256: Option<String>,
     /// One of browser, developer_tool, security_agent, remote_access,
     /// communication, productivity or utility.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -124,6 +130,7 @@ impl App {
             ("sha256_arm64", self.sha256_arm64.as_deref()),
             ("sha256_x86_64", self.sha256_x86_64.as_deref()),
             ("sha256_universal", self.sha256_universal.as_deref()),
+            ("logo_sha256", self.logo_sha256.as_deref()),
         ] {
             if let Some(value) = value {
                 if !valid_sha256(value) {
@@ -140,6 +147,14 @@ impl App {
                 if !valid_date(value) {
                     return Err(format!("{}: {field} must look like YYYY-MM-DD", self.id).into());
                 }
+            }
+        }
+        if let Some(logo_url) = &self.logo_url {
+            if !logo_url.starts_with("https://")
+                || logo_url.trim() != logo_url
+                || logo_url.chars().any(char::is_whitespace)
+            {
+                return Err(format!("{}: logo_url must be an https URL", self.id).into());
             }
         }
         if self.installed_version_key == InstalledVersionKey::Command
@@ -790,6 +805,44 @@ mod tests {
         assert_eq!(app.sha256_for_arch("aarch64"), Some(hash('a').as_str()));
         assert_eq!(app.sha256_for_arch("x86_64"), Some(hash('b').as_str()));
         assert_eq!(app.sha256_for_arch("universal"), Some(hash('c').as_str()));
+    }
+
+    #[test]
+    fn parses_logo_fields() {
+        let entry = FULL_ENTRY.replace(
+            "min_os = \"15.0\"",
+            "min_os = \"15.0\"\n        logo_url = \"https://example.com/logo.png\"\n        logo_sha256 = \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"",
+        );
+        let app: App = toml::from_str(&entry).unwrap();
+        app.validate().unwrap();
+        assert_eq!(
+            app.logo_url.as_deref(),
+            Some("https://example.com/logo.png")
+        );
+        assert_eq!(
+            app.logo_sha256.as_deref(),
+            Some("cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc")
+        );
+    }
+
+    #[test]
+    fn rejects_an_insecure_logo_url() {
+        let entry = FULL_ENTRY.replace(
+            "min_os = \"15.0\"",
+            "min_os = \"15.0\"\n        logo_url = \"http://example.com/logo.png\"",
+        );
+        let app: App = toml::from_str(&entry).unwrap();
+        assert!(app.validate().is_err());
+    }
+
+    #[test]
+    fn rejects_an_invalid_logo_hash() {
+        let entry = FULL_ENTRY.replace(
+            "min_os = \"15.0\"",
+            "min_os = \"15.0\"\n        logo_sha256 = \"not-a-hash\"",
+        );
+        let app: App = toml::from_str(&entry).unwrap();
+        assert!(app.validate().is_err());
     }
 
     #[test]

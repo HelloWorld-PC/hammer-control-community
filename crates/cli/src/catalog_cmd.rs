@@ -280,6 +280,12 @@ fn lint_apps_at(apps: &[catalog::App], now: jiff::Timestamp) -> Vec<LintIssue> {
             }
         }
 
+        match (&app.logo_url, &app.logo_sha256) {
+            (None, _) => issue("warning", "logo_url is not set".into()),
+            (Some(_), None) => issue("warning", "logo_sha256 is not set".into()),
+            _ => {}
+        }
+
         match &app.last_verified_at {
             None => issue("warning", "last_verified_at is not set".into()),
             Some(value) => {
@@ -453,6 +459,8 @@ mod tests {
             expected_team_id = "BQR82RBBHL"
             sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
             last_verified_at = "2026-12-13"
+            logo_url = "https://example.test/slack.png"
+            logo_sha256 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
             blocking_processes = ["Slack"]
             min_os = "13.0"
 
@@ -528,6 +536,52 @@ mod tests {
         assert!(issues
             .iter()
             .any(|issue| issue.level == "error" && issue.message.contains("last_verified_at")));
+    }
+
+    #[test]
+    fn logo_metadata_warns_when_missing_or_unpinned() {
+        let missing = app(r#"
+            id = "missing-logo"
+            name = "Missing Logo"
+            bundle_id = "com.example.missing-logo"
+            install_path = "/Applications/Missing Logo.app"
+            installer_type = "dmg"
+            expected_team_id = "BQR82RBBHL"
+            sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            last_verified_at = "2026-12-13"
+
+            [download_url]
+            universal = "https://downloads.example.test/app.dmg"
+
+            [version_source]
+            type = "fixed_url"
+            url = "https://downloads.example.test/app-1.2.3.dmg"
+            "#);
+        let unpinned = app(r#"
+            id = "unpinned-logo"
+            name = "Unpinned Logo"
+            bundle_id = "com.example.unpinned-logo"
+            install_path = "/Applications/Unpinned Logo.app"
+            installer_type = "dmg"
+            expected_team_id = "BQR82RBBHL"
+            sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            last_verified_at = "2026-12-13"
+            logo_url = "https://example.test/logo.png"
+
+            [download_url]
+            universal = "https://downloads.example.test/app.dmg"
+
+            [version_source]
+            type = "fixed_url"
+            url = "https://downloads.example.test/app-1.2.3.dmg"
+            "#);
+        let now = "2026-12-13T12:00:00Z".parse::<jiff::Timestamp>().unwrap();
+        assert!(lint_apps_at(&[missing], now)
+            .iter()
+            .any(|issue| issue.message.contains("logo_url is not set")));
+        assert!(lint_apps_at(&[unpinned], now)
+            .iter()
+            .any(|issue| issue.message.contains("logo_sha256 is not set")));
     }
 
     #[test]

@@ -18,6 +18,8 @@ tags = ["communication", "chat", "privacy"]
 channel = "stable"
 relaunch_apps = ["Signal"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/signal.png"
+logo_sha256 = "43edad0d3831463f70f4d30f80c2a23dee5749f7c80db748f1b43fa02c7aee3e"
 [download_url]
 arm64 = "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.38.0.zip"
 x86_64 = "https://updates.signal.org/desktop/signal-desktop-mac-x64-8.38.0.zip"

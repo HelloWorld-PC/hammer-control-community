@@ -13,6 +13,8 @@ homepage_url = "https://mac.getutm.app/"
 category = "developer_tool"
 tags = ["developer-tools", "virtualization"]
 channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/utm.png"
+logo_sha256 = "ad52fea318e01b56f93e2b8167557c8ec030c018cd2dc4994e68c91399dc49bb"
 [download_url]
 universal = "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.dmg"
 

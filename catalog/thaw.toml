@@ -16,6 +16,8 @@ category = "utility"
 tags = ["utility", "menu-bar"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thaw.png"
+logo_sha256 = "0aac1574d6d22efca4d3294f1daaaf55582753ae80890a94f19cd5c727a61302"
 [download_url]
 universal = "https://github.com/thaw-app/Thaw/releases/download/3.0.0/Thaw_3.0.0.zip"
 

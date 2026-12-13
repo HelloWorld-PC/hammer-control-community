@@ -13,6 +13,8 @@ homepage_url = "https://www.python.org/"
 category = "developer_tool"
 tags = ["developer-tools", "runtime", "python"]
 channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/python-3.15.png"
+logo_sha256 = "356dae8ac6be133af819b7f597d55abfa6a1d3dc2f45d116c323fdc62e27003c"
 [download_url]
 universal = "https://www.python.org/ftp/python/3.15.3/python-3.15.3-macos11.pkg"
 

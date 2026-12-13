@@ -18,6 +18,8 @@ tags = ["developer-tools", "terminal", "ai"]
 channel = "stable"
 relaunch_apps = ["Warp"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/warp.png"
+logo_sha256 = "299e08c395ba6dd1c1dfb5f0c1c59b20649f1b81ea77ed3b568cbb6bfab1a743"
 [download_url]
 universal = "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg"
 

@@ -18,6 +18,8 @@ category = "developer_tool"
 tags = ["developer-tools", "editor", "ide"]
 channel = "stable"
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vscodium.png"
+logo_sha256 = "62a6e38a4e00e428909d4c858b6b08c05396e864fe93155d22ebcccb212a9bd9"
 [download_url]
 arm64 = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip"
 x86_64 = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-x64-1.143.17232.zip"

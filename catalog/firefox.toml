@@ -16,6 +16,8 @@ tags = ["browser", "privacy"]
 channel = "stable"
 relaunch_apps = ["Firefox"]
 self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firefox.png"
+logo_sha256 = "77d1234cff502484ac412e1f8d782913349d687f975c2f86395c67d0291795b1"
 [download_url]
 universal = "https://download.mozilla.org/?product=firefox-pkg-latest-ssl&os=osx&lang=en-US"
 

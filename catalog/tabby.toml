@@ -1,0 +1,28 @@
+# Generated from Installomator label "tabby" and Homebrew cask "tabby".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "tabby"
+name = "Tabby"
+bundle_id = "org.tabby"
+install_path = "/Applications/Tabby.app"
+installer_type = "zip"
+expected_team_id = "V4JSMC46SY"
+
+vendor = "Eugeny"
+homepage_url = "https://eugeny.github.io/tabby/"
+category = "developer_tool"
+tags = ["developer-tools", "terminal", "ssh"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tabby.png"
+logo_sha256 = "c1a86dd6c64f1e7451493071f888f67acefc4f42ce54485109bd4a0388b07be0"
+sha256_arm64 = "c877d8962f63a67baf40f3400b2d57a195f97d7b3547d7e804adae0e7df6754c"
+sha256_x86_64 = "93935cc99fed5ff76a4cceaef15fdd15802aa7f49e9227f9c883df6eeebee9b4"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-macos-arm64.zip"
+x86_64 = "https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-macos-x86_64.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tabby.json"
+json_pointer = "/version"

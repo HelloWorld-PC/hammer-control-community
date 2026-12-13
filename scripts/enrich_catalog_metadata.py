@@ -31,6 +31,16 @@ BASE_TAG = {
 }
 
 CURATED = {
+    "itsycal": {"vendor": "Mowglii", "category": "productivity", "tags": ["productivity", "calendar"]},
+    "linear": {"vendor": "Linear", "category": "productivity", "tags": ["productivity", "issue-tracking"]},
+    "tabby": {"vendor": "Eugeny", "category": "developer_tool", "tags": ["developer-tools", "terminal", "ssh"]},
+    "beekeeper-studio": {"vendor": "Beekeeper Studio", "category": "developer_tool", "tags": ["developer-tools", "database"]},
+    "fork": {"vendor": "Dan Pristupov", "category": "developer_tool", "tags": ["developer-tools", "git"]},
+    "clipy": {"vendor": "Clipy", "category": "utility", "tags": ["utility", "clipboard"]},
+    "thebrowsercompany-dia": {"vendor": "The Browser Company", "category": "browser", "tags": ["browser", "ai"]},
+    "android-file-transfer": {"vendor": "Google", "category": "utility", "tags": ["utility", "android", "file-transfer"]},
+    "lens": {"vendor": "Mirantis", "category": "developer_tool", "tags": ["developer-tools", "kubernetes"]},
+    "espanso": {"vendor": "Espanso", "category": "utility", "tags": ["utility", "text-expansion", "automation"]},
     "comfy": {"vendor": "Comfy", "category": "developer_tool", "tags": ["developer-tools", "ai", "image-generation"]},
     "insomnia": {"vendor": "Kong", "category": "developer_tool", "tags": ["developer-tools", "api", "http"]},
     "redis-insight": {"vendor": "Redis", "category": "developer_tool", "tags": ["developer-tools", "database", "redis"]},

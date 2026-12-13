@@ -173,6 +173,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "android-file-transfer",
+        "name": "Android File Transfer",
+        "bundle_id": "com.google.android.mtpviewer",
+        "install_path": "/Applications/Android File Transfer.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/android-file-transfer.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.google.com/dl/androidjumper/mtp/5071136/androidfiletransfer.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "sha256_universal": "b9249399a351e8146358ff1ddb546c68a63134b780be795ae64e0a4c2258bc61",
+        "blocking_processes": [],
+        "vendor": "Google",
+        "homepage_url": "https://www.android.com/filetransfer/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/android-file-transfer.png",
+        "logo_sha256": "bbb5f0115202fe25a5a775b38413b5765a46c14b59386f301f555d0a2a3cfc43",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "android",
+          "file-transfer"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "android-studio",
         "name": "Android Studio",
         "bundle_id": "com.google.android.studio",
@@ -499,6 +529,38 @@
           "3d-printing"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "beekeeper-studio",
+        "name": "Beekeeper Studio",
+        "bundle_id": "io.beekeeperstudio.desktop",
+        "install_path": "/Applications/Beekeeper Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/beekeeper-studio.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64.dmg",
+          "x86_64": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7KK583U8H2",
+        "sha256_arm64": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",
+        "sha256_x86_64": "07d652ad3be0a0e7afdb4a35901e82eef1068d3f7b4c0bda728eceeab52713f4",
+        "blocking_processes": [],
+        "vendor": "Beekeeper Studio",
+        "homepage_url": "https://www.beekeeperstudio.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/beekeeper-studio.png",
+        "logo_sha256": "a45bd2ca75745c6e584856afb93bc4d3709c86dc3597356b8595940b18182dce",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -992,6 +1054,36 @@
         "tags": [
           "utility",
           "screenshot"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "clipy",
+        "name": "Clipy",
+        "bundle_id": "com.clipy-app.Clipy",
+        "install_path": "/Applications/Clipy.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/clipy.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "BBCHAJ584H",
+        "sha256_universal": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+        "blocking_processes": [],
+        "vendor": "Clipy",
+        "homepage_url": "https://clipy-app.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clipy.png",
+        "logo_sha256": "df00f6effb699330a8ad7c1e88d1fd46acadb662a7f302c7715e910bc83c340f",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "clipboard"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -1541,6 +1633,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "espanso",
+        "name": "Espanso",
+        "bundle_id": "com.federicoterzi.espanso",
+        "install_path": "/Applications/Espanso.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/espanso.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/espanso/espanso/releases/download/v2.4.1/Espanso-Mac-Universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "6424323YUH",
+        "sha256_universal": "e6aee2d9446d7625e57dafc6613add21fc7c9f709ba42f08b5ada844c6f7110a",
+        "blocking_processes": [],
+        "vendor": "Espanso",
+        "homepage_url": "https://espanso.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/espanso.png",
+        "logo_sha256": "8b655e4f35502e204abe69e057770fbb381eba2b5b4a6ca500ef2646b3a9f9e2",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "text-expansion",
+          "automation"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "figma",
         "name": "Figma",
         "bundle_id": "com.figma.Desktop",
@@ -1610,6 +1732,36 @@
         "relaunch_apps": [
           "Firefox"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "fork",
+        "name": "Fork",
+        "bundle_id": "com.DanPristupov.Fork",
+        "install_path": "/Applications/Fork.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/fork.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Q6M7LEEA66",
+        "sha256_universal": "7eb22a27a11f017d5b3ffac4650ac1eb47162bf851ff43e4425e913303222571",
+        "blocking_processes": [],
+        "vendor": "Dan Pristupov",
+        "homepage_url": "https://fork.dev/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fork.png",
+        "logo_sha256": "582d3106f023c62ca634ee28adb83bd4f5900d16cde6d2055809c60b1b767eeb",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -2296,6 +2448,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "itsycal",
+        "name": "Itsycal",
+        "bundle_id": "com.mowglii.ItsycalApp",
+        "install_path": "/Applications/Itsycal.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/itsycal.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://itsycal.s3.amazonaws.com/Itsycal-0.29.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "HFT3T55WND",
+        "sha256_universal": "612f2300340a48b6ea959982a754b5596aa78138485717b1a94bec6df7b9d8b0",
+        "blocking_processes": [],
+        "vendor": "Mowglii",
+        "homepage_url": "https://www.mowglii.com/itsycal/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/itsycal.png",
+        "logo_sha256": "beedf486aca43ecee8ff8c1eaaf5a2f9a715b15cd762c35dd1a59fcf51321fdc",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "calendar"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "java-21",
         "name": "Java 21 (Temurin)",
         "bundle_id": "net.java.openjdk.jdk",
@@ -2564,6 +2746,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "lens",
+        "name": "Lens",
+        "bundle_id": "com.electron.kontena-lens",
+        "install_path": "/Applications/Lens.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/lens.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://api.k8slens.dev/binaries/Lens-2026.11.261430-latest-arm64.dmg",
+          "x86_64": "https://api.k8slens.dev/binaries/Lens-2026.11.261430-latest.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "JJ22T2W355",
+        "sha256_arm64": "a7074c8338e977bc4bd08c5196845e143f0fbf2c507723602d5016439607ed5d",
+        "sha256_x86_64": "61ad4c6ef191b5794252c3ee1a248d4867859482ccca51be4a2746541d772875",
+        "blocking_processes": [],
+        "vendor": "Mirantis",
+        "homepage_url": "https://lenshq.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lens.png",
+        "logo_sha256": "8fe1a5ed0636b775d1623f91e948e09415f0aa4b6c56bd3eb8bffbaa72854ede",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "kubernetes"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "libreoffice",
         "name": "LibreOffice",
         "bundle_id": "org.libreoffice.script",
@@ -2594,6 +2808,39 @@
           "documents"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "linear",
+        "name": "Linear",
+        "bundle_id": "com.linear",
+        "install_path": "/Applications/Linear.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/linear.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://releases.linear.app/Linear-1.32.9-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7VZ2S3V9RV",
+        "sha256_universal": "e68d7a425f298d69112a10f6ad64bea79b917befc0a365799065bd26aea20351",
+        "blocking_processes": [
+          "Linear",
+          "Linear Helper"
+        ],
+        "vendor": "Linear",
+        "homepage_url": "https://linear.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/linear.png",
+        "logo_sha256": "4e088781a49d55c61cb39c1ac387fc356c0d283243adc8b8cccc0aaa81682eee",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "issue-tracking"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -4136,6 +4383,39 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "tabby",
+        "name": "Tabby",
+        "bundle_id": "org.tabby",
+        "install_path": "/Applications/Tabby.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tabby.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-macos-arm64.zip",
+          "x86_64": "https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-macos-x86_64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "V4JSMC46SY",
+        "sha256_arm64": "c877d8962f63a67baf40f3400b2d57a195f97d7b3547d7e804adae0e7df6754c",
+        "sha256_x86_64": "93935cc99fed5ff76a4cceaef15fdd15802aa7f49e9227f9c883df6eeebee9b4",
+        "blocking_processes": [],
+        "vendor": "Eugeny",
+        "homepage_url": "https://eugeny.github.io/tabby/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tabby.png",
+        "logo_sha256": "c1a86dd6c64f1e7451493071f888f67acefc4f42ce54485109bd4a0388b07be0",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "terminal",
+          "ssh"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "tableau",
         "name": "Tableau Desktop",
         "bundle_id": "com.tableausoftware.Desktop.app",
@@ -4353,6 +4633,37 @@
         "tags": [
           "utility",
           "archive"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "thebrowsercompany-dia",
+        "name": "Dia",
+        "bundle_id": "company.thebrowser.dia",
+        "install_path": "/Applications/Dia.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/thebrowsercompany-dia.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://releases.diabrowser.com/release/Dia-1.61.0-93049.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "S6N382Y83G",
+        "sha256_universal": "540942432d33fb4702b8eea47a9b2f2ae455c9e52be1d932e00cd2fbec12a93c",
+        "blocking_processes": [],
+        "vendor": "The Browser Company",
+        "homepage_url": "https://www.diabrowser.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thebrowsercompany-dia.png",
+        "logo_sha256": "7ca91cf0917fefbf986bba0f130211eeb1784142dd7b01527cdd9d5bfaae088f",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "ai"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -5236,6 +5547,6 @@
       }
     ]
   },
-  "signature": "e2ace9ce9da2ffbaa8475add0f80bac1e9a0a0a5df24dca8f1f932b62dc489e8e3a797177901e056a1bc4dd4cb030fa62c0b2e62147ea00def67d5eaf4eb990b",
-  "generated_at": "2026-12-13T23:02:48.203281Z"
+  "signature": "0dbbbbaf37a75fa9b94eae5b6ff3cc5921cdf890dfee27e422ff751350d1272b49bea39a55c17c06b927a43af3d0201db2c7ec916155b325057df39ede9c1c02",
+  "generated_at": "2026-12-13T23:07:31.252215Z"
 }

@@ -1,3 +1,4 @@
+import CryptoKit
 import XCTest
 @testable import HammerMenuCore
 
@@ -47,6 +48,36 @@ final class UpdateManifestPolicyTests: XCTestCase {
         XCTAssertNil(
             UpdateManifestPolicy.teamID(
                 fromPkgutilOutput: "Package \"HammerControl-0.3.0-PU4229499S.pkg\":"
+            )
+        )
+    }
+
+    func test_the_manifest_signature_is_verified() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let data = Data("{\"version\":\"0.3.0\"}".utf8)
+        let signature = try key.signature(for: data)
+        let hex = signature.map { String(format: "%02x", $0) }.joined()
+        let publicKey = key.publicKey.rawRepresentation.base64EncodedString()
+
+        XCTAssertTrue(
+            UpdateManifestPolicy.verifyManifest(
+                data,
+                signatureHex: hex,
+                publicKeyBase64: publicKey
+            )
+        )
+        XCTAssertFalse(
+            UpdateManifestPolicy.verifyManifest(
+                Data("{\"version\":\"9.9.9\"}".utf8),
+                signatureHex: hex,
+                publicKeyBase64: publicKey
+            )
+        )
+        XCTAssertFalse(
+            UpdateManifestPolicy.verifyManifest(
+                data,
+                signatureHex: "zz",
+                publicKeyBase64: publicKey
             )
         )
     }

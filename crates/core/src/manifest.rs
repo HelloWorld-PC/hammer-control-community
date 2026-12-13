@@ -164,6 +164,18 @@ pub fn sign_at(
 }
 
 /// Generate a fresh Ed25519 key pair.
+/// Sign arbitrary bytes, such as the update manifest, with a release key.
+pub fn sign_bytes(bytes: &[u8], key: &SigningKey) -> String {
+    crate::hex::encode(&key.sign(bytes).to_bytes())
+}
+
+/// Verify arbitrary bytes against a hex Ed25519 signature.
+pub fn verify_bytes(bytes: &[u8], signature: &str, key: &VerifyingKey) -> Result<()> {
+    let signature = decode_signature(signature)?;
+    key.verify(bytes, &signature)
+        .map_err(|_| "signature does not match".into())
+}
+
 pub fn generate_keypair() -> (SigningKey, VerifyingKey) {
     let mut seed = [0u8; 32];
     getrandom::fill(&mut seed).expect("operating system randomness");
@@ -406,6 +418,16 @@ mod tests {
             min_os: None,
             ..App::default()
         }
+    }
+
+    #[test]
+    fn signs_and_verifies_arbitrary_bytes() {
+        let (signing, verifying) = generate_keypair();
+        let bytes = b"update manifest";
+        let signature = sign_bytes(bytes, &signing);
+
+        verify_bytes(bytes, &signature, &verifying).unwrap();
+        assert!(verify_bytes(b"other", &signature, &verifying).is_err());
     }
 
     #[test]

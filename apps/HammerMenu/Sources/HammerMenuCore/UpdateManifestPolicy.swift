@@ -1,7 +1,12 @@
+import CryptoKit
 import Foundation
 
 /// Validation for the update manifest and the package metadata it carries.
 public enum UpdateManifestPolicy {
+    /// Public half of the dedicated update-manifest signing key. The private
+    /// half lives in the release secret store, never in this repository.
+    public static let updateManifestPublicKeyBase64 = "UpLwfoY41g4DJZHc03Rk/Ho2DzIlfGWTYktganMUSEg="
+
     public static let allowedPackageHosts = [
         "github.com",
         "objects.githubusercontent.com",
@@ -35,12 +40,52 @@ public enum UpdateManifestPolicy {
         return allowedPackageHosts.contains(host)
     }
 
+    public static func verifyManifest(
+        _ data: Data,
+        signatureHex: String,
+        publicKeyBase64: String = updateManifestPublicKeyBase64
+    ) -> Bool {
+        let trimmed = signatureHex.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard trimmed.count == 128,
+              let signature = hexData(trimmed),
+              let keyData = Data(base64Encoded: publicKeyBase64),
+              let key = try? Curve25519.Signing.PublicKey(rawRepresentation: keyData)
+        else {
+            return false
+        }
+
+        return key.isValidSignature(signature, for: data)
+    }
+
     public static func editionMatches(_ edition: String?, expected: String) -> Bool {
         guard let edition, !edition.isEmpty else {
             return true
         }
 
         return edition.lowercased() == expected.lowercased()
+    }
+
+    private static func hexData(_ text: String) -> Data? {
+        guard text.count.isMultiple(of: 2) else {
+            return nil
+        }
+
+        var data = Data(capacity: text.count / 2)
+        var index = text.startIndex
+
+        while index < text.endIndex {
+            guard let next = text.index(index, offsetBy: 2, limitedBy: text.endIndex),
+                  let byte = UInt8(text[index..<next], radix: 16)
+            else {
+                return nil
+            }
+
+            data.append(byte)
+            index = next
+        }
+
+        return data
     }
 
     public static func teamID(fromPkgutilOutput output: String) -> String? {

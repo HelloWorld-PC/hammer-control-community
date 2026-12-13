@@ -31,6 +31,7 @@ struct MenuBarLabel: View {
                 Text("\(pending)")
                     .font(.system(size: 10, weight: .semibold))
                     .monospacedDigit()
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
             } else if model.running {
                 Circle()
                     .fill(Brand.forge)
@@ -41,6 +42,7 @@ struct MenuBarLabel: View {
                     .frame(width: 5, height: 5)
             }
         }
+        .animation(Motion.badge, value: pending)
         .help(model.isUpToDate ? "\(Brand.name) is up to date" : Brand.name)
     }
 }

@@ -1,5 +1,12 @@
 import SwiftUI
 
+enum Motion {
+    static let snappy = Animation.spring(response: 0.32, dampingFraction: 0.82)
+    static let gentle = Animation.easeInOut(duration: 0.22)
+    static let badge = Animation.spring(response: 0.28, dampingFraction: 0.58)
+    static let route = Animation.easeInOut(duration: 0.18)
+}
+
 enum Layout {
     static let width: CGFloat = 430
     static let horizontal: CGFloat = 16
@@ -72,6 +79,50 @@ struct Card<Content: View>: View {
                 RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
                     .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.10 : 0.07))
             )
+            .cardHover()
+    }
+}
+
+struct CardHover: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var hovering = false
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(hovering && !reduceMotion ? 1.006 : 1)
+            .shadow(
+                color: .black.opacity(hovering && !reduceMotion ? 0.10 : 0),
+                radius: 10,
+                y: 3
+            )
+            .animation(Motion.gentle, value: hovering)
+            .onHover { hovering = $0 }
+    }
+}
+
+struct HoverHighlight: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var hovering = false
+    var radius: CGFloat = 8
+
+    func body(content: Content) -> some View {
+        content
+            .background(
+                hovering ? Color.primary.opacity(0.045) : Color.clear,
+                in: RoundedRectangle(cornerRadius: radius, style: .continuous)
+            )
+            .animation(reduceMotion ? nil : Motion.gentle, value: hovering)
+            .onHover { hovering = $0 }
+    }
+}
+
+extension View {
+    func cardHover() -> some View {
+        modifier(CardHover())
+    }
+
+    func hoverHighlight(radius: CGFloat = 8) -> some View {
+        modifier(HoverHighlight(radius: radius))
     }
 }
 

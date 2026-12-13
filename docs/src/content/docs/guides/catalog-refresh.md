@@ -89,8 +89,9 @@ manual review when their feeds change. The PR reports "verified only" separately
 from "updated", so the catalog does not claim URL automation it does not have.
 
 For the vendor-specific entries the script cannot update, the next step is a
-`download_url_template` with `{version}`, or a per-vendor adapter, rather than a
-larger pile of one-off Python.
+per-vendor adapter for the largest vendors. A `download_url_template` with
+`{version}` can follow for simple version-in-URL cases, rather than a larger
+pile of one-off Python.
 
 ## Inspecting the diff
 

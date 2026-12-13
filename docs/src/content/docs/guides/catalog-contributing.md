@@ -71,8 +71,8 @@ The `catalog refresh` workflow runs at `00:17 UTC` every day. It first runs
 
 The remaining vendor-specific entries are **verified only**. They are not
 URL-automated by this script. The job reports them separately instead of
-claiming full automation. The next step for those apps is a
-`download_url_template` or a per-vendor adapter.
+claiming full automation. The next step for those apps is a per-vendor adapter for the largest
+vendors; a `download_url_template` can follow for simple version-in-URL cases.
 
 The refreshed catalog is signed, diffed, gated and opened as a PR. The gate
 allows URL, version, digest and freshness-date changes. Metadata, policy, Team

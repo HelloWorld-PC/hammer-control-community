@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   review:
-    if: github.event.comment.body && (contains(github.event.comment.body, 'oc review') || contains(github.event.comment.body, 'oc run')) && (github.event_name == 'pull_request_review_comment' || github.event.issue.pull_request)
+    if: github.event.comment.body && (contains(github.event.comment.body, 'oc review') || contains(github.event.comment.body, 'oc run')) && (github.event_name == 'pull_request_review_comment' || github.event.issue.pull_request) && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -29,13 +29,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Pin the review policy to the default branch
+        run: |
+          set -euo pipefail
+          git fetch origin "${{ github.event.repository.default_branch }}"
+          git show "origin/${{ github.event.repository.default_branch }}:.github/opencode-policy.md" > "$RUNNER_TEMP/opencode-policy.md"
       - uses: fakiolinho/opencode-workflows/review@7350b9d8c23acec7d6069f16fbc40d87c1b24a19 # v0.2.0
         with:
           openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
-          policy-file: .github/opencode-policy.md
+          policy-file: ${{ runner.temp }}/opencode-policy.md
 
   fix:
-    if: github.event.comment.body && contains(github.event.comment.body, 'oc fix') && (github.event_name == 'pull_request_review_comment' || github.event.issue.pull_request)
+    if: github.event.comment.body && contains(github.event.comment.body, 'oc fix') && (github.event_name == 'pull_request_review_comment' || github.event.issue.pull_request) && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -48,6 +54,12 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Pin the gate script and policy to the default branch
+        run: |
+          set -euo pipefail
+          git fetch origin "${{ github.event.repository.default_branch }}"
+          git show "origin/${{ github.event.repository.default_branch }}:scripts/opencode-gate.sh" > "$RUNNER_TEMP/opencode-gate.sh"
+          git show "origin/${{ github.event.repository.default_branch }}:.github/opencode-policy.md" > "$RUNNER_TEMP/opencode-policy.md"
       - name: Configure push credentials
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,6 +72,6 @@ jobs:
       - uses: fakiolinho/opencode-workflows/fix@7350b9d8c23acec7d6069f16fbc40d87c1b24a19 # v0.2.0
         with:
           openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
-          gate-script: scripts/opencode-gate.sh
+          gate-script: ${{ runner.temp }}/opencode-gate.sh
           setup-command: cargo fetch --locked
-          policy-file: .github/opencode-policy.md
+          policy-file: ${{ runner.temp }}/opencode-policy.md

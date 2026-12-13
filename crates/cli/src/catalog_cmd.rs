@@ -247,8 +247,19 @@ fn lint_apps(apps: &[catalog::App]) -> Vec<LintIssue> {
             }
         }
 
-        if app.sha256.is_none() && app.managed_by.is_none() {
+        if !app.has_pinned_digest() && app.managed_by.is_none() {
             issue("warning", "sha256 is not pinned".into());
+        }
+
+        match &app.last_verified_at {
+            None => issue("warning", "last_verified_at is not set".into()),
+            Some(value) => {
+                if let Some(days) = days_since(value) {
+                    if days > 7 {
+                        issue("warning", format!("last verified {days} days ago"));
+                    }
+                }
+            }
         }
 
         if app
@@ -288,6 +299,13 @@ fn lint_apps(apps: &[catalog::App]) -> Vec<LintIssue> {
     }
 
     issues
+}
+
+fn days_since(value: &str) -> Option<i64> {
+    let timestamp = format!("{value}T00:00:00Z")
+        .parse::<jiff::Timestamp>()
+        .ok()?;
+    Some((jiff::Timestamp::now().as_second() - timestamp.as_second()) / 86_400)
 }
 
 fn check_url(issue: &mut impl FnMut(&'static str, String), field: &str, url: &str) {

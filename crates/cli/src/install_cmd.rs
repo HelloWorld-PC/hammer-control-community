@@ -97,7 +97,7 @@ pub(crate) async fn install_app(
     println!("downloading {url}");
     let download = fetcher.download(url, &artifact).await?;
 
-    if let Some(expected) = &app.sha256 {
+    if let Some(expected) = app.sha256_for_arch(arch) {
         download.verify_sha256(expected)?;
         println!("sha256 ok: {}", download.sha256);
     } else {

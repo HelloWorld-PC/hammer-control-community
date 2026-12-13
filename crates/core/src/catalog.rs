@@ -37,10 +37,59 @@ pub struct App {
     pub version_command: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sha256: Option<String>,
+    /// SHA-256 for the arm64 artifact when it differs from `sha256`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256_arm64: Option<String>,
+    /// SHA-256 for the x86_64 artifact when it differs from `sha256`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256_x86_64: Option<String>,
+    /// SHA-256 for the universal artifact when it differs from `sha256`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256_universal: Option<String>,
     #[serde(default)]
     pub blocking_processes: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub min_os: Option<String>,
+    /// Human-readable publisher, independent of the signing team.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub vendor: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub homepage_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub support_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release_notes_url: Option<String>,
+    /// One of browser, developer_tool, security_agent, remote_access,
+    /// communication, productivity or utility.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<String>,
+    /// Release line such as stable, beta, esr or lts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub channel: Option<String>,
+    /// The vendor ships its own updater, so the engine should report rather
+    /// than fight it.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub self_updating: bool,
+    /// Package receipt identifier for install detection and uninstall.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pkg_receipt_id: Option<String>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub requires_restart: bool,
+    /// Apps to reopen after an update that closed them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub relaunch_apps: Vec<String>,
+    /// Vendor release date for the version this entry was verified against,
+    /// in YYYY-MM-DD form.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub published_at: Option<String>,
+    /// Last date the catalog job confirmed this entry, in YYYY-MM-DD form.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_verified_at: Option<String>,
+    /// End of support date, in YYYY-MM-DD form.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub eol_date: Option<String>,
 }
 
 impl App {
@@ -70,9 +119,27 @@ impl App {
         if self.managed_by.is_none() && self.download_url.is_empty() {
             return Err(format!("{}: at least one download_url is required", self.id).into());
         }
-        if let Some(sha256) = &self.sha256 {
-            if sha256.len() != 64 || !sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
-                return Err(format!("{}: sha256 must be 64 hex characters", self.id).into());
+        for (field, value) in [
+            ("sha256", self.sha256.as_deref()),
+            ("sha256_arm64", self.sha256_arm64.as_deref()),
+            ("sha256_x86_64", self.sha256_x86_64.as_deref()),
+            ("sha256_universal", self.sha256_universal.as_deref()),
+        ] {
+            if let Some(value) = value {
+                if !valid_sha256(value) {
+                    return Err(format!("{}: {field} must be 64 hex characters", self.id).into());
+                }
+            }
+        }
+        for (field, value) in [
+            ("published_at", self.published_at.as_deref()),
+            ("last_verified_at", self.last_verified_at.as_deref()),
+            ("eol_date", self.eol_date.as_deref()),
+        ] {
+            if let Some(value) = value {
+                if !valid_date(value) {
+                    return Err(format!("{}: {field} must look like YYYY-MM-DD", self.id).into());
+                }
             }
         }
         if self.installed_version_key == InstalledVersionKey::Command
@@ -110,6 +177,38 @@ impl App {
             return Err(format!("{}: version_source is required", self.id).into());
         }
         Ok(())
+    }
+
+    /// The digest that matches the artifact for this architecture.
+    ///
+    /// An architecture-specific hash wins over the universal hash, which wins
+    /// over the legacy single `sha256`. Entries that predate per-architecture
+    /// hashes keep working.
+    pub fn sha256_for_arch(&self, arch: &str) -> Option<&str> {
+        match arch {
+            "arm64" | "aarch64" => self
+                .sha256_arm64
+                .as_deref()
+                .or(self.sha256_universal.as_deref())
+                .or(self.sha256.as_deref()),
+            "x86_64" | "x64" => self
+                .sha256_x86_64
+                .as_deref()
+                .or(self.sha256_universal.as_deref())
+                .or(self.sha256.as_deref()),
+            _ => self
+                .sha256_universal
+                .as_deref()
+                .or(self.sha256.as_deref()),
+        }
+    }
+
+    /// Whether the entry pins a digest for at least one artifact.
+    pub fn has_pinned_digest(&self) -> bool {
+        self.sha256.is_some()
+            || self.sha256_arm64.is_some()
+            || self.sha256_x86_64.is_some()
+            || self.sha256_universal.is_some()
     }
 
     /// Where the app lives, optionally under the user's home in no-root mode.
@@ -312,6 +411,21 @@ fn is_install_mode_default(value: &InstallMode) -> bool {
 
 fn is_false(value: &bool) -> bool {
     !*value
+}
+
+fn valid_sha256(value: &str) -> bool {
+    value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
+}
+
+fn valid_date(value: &str) -> bool {
+    let bytes = value.as_bytes();
+    bytes.len() == 10
+        && bytes[4] == b'-'
+        && bytes[7] == b'-'
+        && bytes
+            .iter()
+            .enumerate()
+            .all(|(index, byte)| index == 4 || index == 7 || byte.is_ascii_digit())
 }
 
 /// Where the latest version comes from.

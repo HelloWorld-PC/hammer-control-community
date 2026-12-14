@@ -185,9 +185,28 @@ struct EnterpriseWindowView: View {
             DividerLine()
 
             VStack(alignment: .leading, spacing: 5) {
-                Text("Version \(Brand.versionLabel)")
+                HStack(spacing: 6) {
+                    Text("v\(Brand.versionLabel)")
+                        .font(.system(size: 9))
+                        .monospacedDigit()
+                        .foregroundStyle(.tertiary)
+
+                    Spacer()
+
+                    Button {
+                        model.downloadLatestEnterprise()
+                    } label: {
+                        Image(systemName: "arrow.triangle.2.circlepath")
+                            .font(.system(size: 10, weight: .medium))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Brand.forge)
+                    .help("Download the latest Enterprise package")
+                    .disabled(model.enterpriseDownloadURL == nil)
+                }
+
+                Text("Update from your control plane")
                     .font(.system(size: 9))
-                    .monospacedDigit()
                     .foregroundStyle(.tertiary)
 
                 if case .licensed(let license) = model.licenseState {

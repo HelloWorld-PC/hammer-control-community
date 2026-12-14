@@ -1,0 +1,24 @@
+id = "herdr"
+name = "Herdr"
+bundle_id = "dev.herdr.app"
+install_path = "/Applications/Herdr.app"
+installer_type = "dmg"
+expected_team_id = "2W9652Q7QR"
+
+vendor = "Herdr"
+homepage_url = "https://herdr.dev/"
+category = "utility"
+tags = ["utility", "window-management"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/herdr.png"
+logo_sha256 = "34c317225a6c882f4d5346dfcd10f8affb09e4ba2457de45d97437a006e7c005"
+sha256_universal = "17e78cceb526a57f7f29292fe08fd6479d716ae81e46cd4022c59cafd4045c41"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://releases.herdr.dev/app/0.1.21/Herdr.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/herdr-app.json"
+json_pointer = "/version"

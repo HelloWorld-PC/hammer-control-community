@@ -154,9 +154,7 @@ cargo login <token>
 scripts/publish-crates.sh
 ```
 
-After the five crates exist, set the repository variable
-`HAMMER_CONTROL_CRATES_PUBLISH=true`. Then run the **Publish crates** workflow
-for future versions; it uses crates.io trusted publishing. Tag releases do not
-publish to crates.io. The old `patch-engine-*` crates can be yanked with
+Run the **Publish crates** workflow manually for each new version; it uses
+crates.io trusted publishing. Tag releases do not publish to crates.io. The old `patch-engine-*` crates can be yanked with
 `cargo yank --version <version> <crate>` once no install depends on them.
 

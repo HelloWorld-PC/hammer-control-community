@@ -154,6 +154,11 @@
     "source": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
     "sha256": "b107dcde334e711f180524a5ec7dc7e8f274ee0a3efba93832f398a39122d5ea"
   },
+  "chatgpt-classic": {
+    "kind": "installer",
+    "source": "https://persistent.oaistatic.com/classic/public/ChatGPT_Classic.dmg",
+    "sha256": "41adf614f4c591e15b12299157bd246ac6a52daf41bcd29c0bfba1f558632b1c"
+  },
   "chrome": {
     "kind": "installer",
     "source": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
@@ -334,6 +339,11 @@
     "source": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip",
     "sha256": "bcfd8ed4d76a9100b1e60981acd247ba40f7098d0ca3764ca994398a6cf30228"
   },
+  "goland": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/go/goland-2026.3.1-aarch64.dmg",
+    "sha256": "08cdec0fa908210f156da8bc98af68b199a63ecf0ad1a4f665471df57142f334"
+  },
   "google-drive": {
     "kind": "installer",
     "source": "https://dl.google.com/drive-file-stream/GoogleDrive.dmg",
@@ -399,6 +409,11 @@
     "source": "https://github.com/Homebrew/BrewUI/releases/download/v0.7.0/Homebrew-0.7.0.zip",
     "sha256": "41b59a70625ab1e6e71babb25b36ef9c61f6733d766deae0c58b98ba354ac6cf"
   },
+  "hot": {
+    "kind": "installer",
+    "source": "https://github.com/macmade/Hot/releases/download/1.9.4/Hot.zip",
+    "sha256": "bace804ba101de405416735321d1858c3169f16e0ba0df35b7d676a78fc727f2"
+  },
   "ice": {
     "kind": "installer",
     "source": "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip",
@@ -408,6 +423,11 @@
     "kind": "installer",
     "source": "https://dl.iina.io/IINA.v1.5.2.dmg",
     "sha256": "e4ae9c37a527f457ed554b33407203298009eb273a1af355f9a9312333831301"
+  },
+  "imazing": {
+    "kind": "installer",
+    "source": "https://downloads.imazing.com/mac/iMazing/3.7.0.25729/iMazing_3.7.0.25729.dmg",
+    "sha256": "b8247dee97ff3ba6fed194c4578fc613cc9475d0d5f0a3fb9990b688f8a64150"
   },
   "inkscape": {
     "kind": "installer",
@@ -584,6 +604,16 @@
     "source": "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg",
     "sha256": "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
   },
+  "mist": {
+    "kind": "installer",
+    "source": "https://github.com/ninxsoft/Mist/releases/download/v0.40/Mist.0.40.pkg",
+    "sha256": "c6b42d7767ef9a78677414b4151b0a02ef093251335f18b700a6b54d6d4e4e39"
+  },
+  "mockoon": {
+    "kind": "installer",
+    "source": "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon.setup.9.11.0.arm64.dmg",
+    "sha256": "9c80bb59c7b081b525996778835dad5746f15376aec6c31a37103690c2cc945b"
+  },
   "mole-app": {
     "kind": "installer",
     "source": "https://mole.fit/Mole.dmg",
@@ -689,6 +719,16 @@
     "source": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
     "sha256": "bab6ea344fb1a765c14884bbb5bfd2d79d0ec20a1372f767d2f7de612f29766b"
   },
+  "pika": {
+    "kind": "installer",
+    "source": "https://github.com/superhighfives/pika/releases/download/2.1.1/Pika-2.1.1.dmg",
+    "sha256": "1faaf3910f8f227b16abdfa35eb60216c6a0015c6b0133d2ff1c8c31d3a50282"
+  },
+  "plex-media-server": {
+    "kind": "installer",
+    "source": "https://downloads.plex.tv/plex-media-server-new/1.43.6.11212-fa660d0cd/macos/PlexMediaServer-1.43.6.11212-fa660d0cd-universal.zip",
+    "sha256": "4be7143a53c251279d9c96f6d8e0d0ff52419827230d267815f49dc23b8e618e"
+  },
   "podman-desktop": {
     "kind": "installer",
     "source": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
@@ -734,6 +774,11 @@
     "source": "https://download.proxyman.com/260700/Proxyman_26.7.0.dmg",
     "sha256": "95111931fa133bb7776d30a6e3cadb08dc2cf6caa7c8ee648236ec6a0f9efb51"
   },
+  "prusaslicer": {
+    "kind": "installer",
+    "source": "https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.8/PrusaSlicer-2.9.8.dmg",
+    "sha256": "a6e6f49c8939921facba4b9405317c6b1dca0b36cceeb0e604b3483b1687eb11"
+  },
   "pycharm": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/python/pycharm-professional-2026.3.1-aarch64.dmg",
@@ -748,6 +793,11 @@
     "kind": "vendor",
     "source": "https://cdn.simpleicons.org/python/3776AB",
     "sha256": "bc1fa6d2e64619f13e225191f8abf8036a523c2e5f1fcf9ff1277bf4ce611862"
+  },
+  "radix": {
+    "kind": "installer",
+    "source": "https://github.com/colinvkim/Radix/releases/download/v1.9.0/Radix.zip",
+    "sha256": "d8fabaceb359e390818c88fa3fe14003f18f62657a76e49f67081d73c3788ec5"
   },
   "rancher": {
     "kind": "installer",

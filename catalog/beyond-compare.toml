@@ -1,0 +1,25 @@
+id = "beyond-compare"
+name = "Beyond Compare"
+bundle_id = "com.ScooterSoftware.BeyondCompare"
+install_path = "/Applications/Beyond Compare.app"
+installer_type = "zip"
+install_mode = "update_only"
+expected_team_id = "BS29TEJF86"
+
+vendor = "Scooter Software"
+homepage_url = "https://www.scootersoftware.com/"
+category = "developer_tool"
+tags = ["developer-tools", "diff"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/beyond-compare.png"
+logo_sha256 = "08eafabcd9d182d5f6c58a4f23f975afd3589f6a75cdbfbb790545a6f9df2bbf"
+sha256_universal = "231c673a77907cb2f480327d1ddc686b32433e0061b077ccc78d9c8ac8813d28"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.scootersoftware.com/files/BCompareOSX-5.2.8.33052.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/beyond-compare.json"
+json_pointer = "/version"

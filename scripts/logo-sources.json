@@ -219,6 +219,11 @@
     "source": "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
     "sha256": "ba6c717570b3fb056ebe00c0616b59f0e19735b203fc33ae4e8434e4f3b53134"
   },
+  "aws-vpn-client": {
+    "kind": "installer",
+    "source": "https://d3c4iklh14o4hj.cloudfront.net/OSX_ARM64/6.3.3/AWS_VPN_Client_ARM64.pkg",
+    "sha256": "e2df893f29a885db3f94d402227e24e748c2b80ba33289d7353f2a61b729469c"
+  },
   "azure-data-studio": {
     "kind": "installer",
     "source": "https://download.microsoft.com/download/6b2bfeac-9c1b-4182-9a2f-ce86ff8cc371/azuredatastudio-macos-arm64-1.52.0.zip",
@@ -288,6 +293,11 @@
     "kind": "installer",
     "source": "https://macitbetter.com/dl/BetterZip-6.2.zip",
     "sha256": "1eb8863c0b4f1f133fd973761f4381c63a62c5bfe5bdb9006708f9a93daf1454"
+  },
+  "beyond-compare": {
+    "kind": "installer",
+    "source": "https://www.scootersoftware.com/files/BCompareOSX-5.2.8.33052.zip",
+    "sha256": "08eafabcd9d182d5f6c58a4f23f975afd3589f6a75cdbfbb790545a6f9df2bbf"
   },
   "bezel": {
     "kind": "installer",
@@ -703,6 +713,11 @@
     "kind": "installer",
     "source": "https://epicgames-download1.akamaized.net/Builds/UnrealEngineLauncher/Installers/Mac/EpicInstaller-20.3.3.dmg",
     "sha256": "1baa802648dd4f3e86bab2f0a44dbca40092bba0d1e8ede669a65759fea28da0"
+  },
+  "eqmac": {
+    "kind": "installer",
+    "source": "https://github.com/bitgapp/eqMac/releases/download/v1.9.2/eqMac.dmg",
+    "sha256": "aab6916bb9a1833be96b5cea206e694712b9b2f679bcaf88c8edd7e5abb5b65e"
   },
   "espanso": {
     "kind": "installer",
@@ -1604,6 +1619,11 @@
     "source": "https://github.com/phcode-dev/phoenix-desktop/releases/download/prod-app-v5.5.11/Phoenix.Code_5.5.11_aarch64.dmg",
     "sha256": "aa0c50de334c09237b297abf01009161fcfadaa0078f5779607d27aa311bd623"
   },
+  "photocraft": {
+    "kind": "installer",
+    "source": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-macos-universal.dmg",
+    "sha256": "c566634451ba4a32df2a3d7f2553989340ab118731918864262e355964ee10f2"
+  },
   "phpstorm": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/webide/PhpStorm-2026.3.1-aarch64.dmg",
@@ -1623,6 +1643,11 @@
     "kind": "installer",
     "source": "https://sveinbjorn.org/files/software/platypus/platypus5.5.0.zip",
     "sha256": "baf89222ac2e07c52af827e2757480a598f6b67df8f2d6376e0271a2297376c1"
+  },
+  "plex": {
+    "kind": "installer",
+    "source": "https://downloads.plex.tv/plex-desktop/1.115.0.426-4e960a1d/macos/Plex-1.115.0.426-4e960a1d-universal.zip",
+    "sha256": "c96be7545be62d1be24b9b90239e4b8b88ab15f8e300dfbce59046b8cc67606d"
   },
   "plex-media-server": {
     "kind": "installer",
@@ -1788,6 +1813,11 @@
     "kind": "installer",
     "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.dmg",
     "sha256": "a899a27159482cd97f1f8f89a21c3d4367405ff638c1f6e02166d891f6f42900"
+  },
+  "rectangle-pro": {
+    "kind": "installer",
+    "source": "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%203.106.dmg",
+    "sha256": "623e789d70e48283813aedfc5bd82a7a2177397447b0e77ce0a7e2936ce10d9f"
   },
   "redis-insight": {
     "kind": "installer",
@@ -2104,6 +2134,11 @@
     "source": "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg",
     "sha256": "7d4667c6b3377959b00b5023d40bdde6a2ec7a5d36e6fb7236c791664e69bfe2"
   },
+  "tinycast": {
+    "kind": "installer",
+    "source": "https://github.com/abue-ammar/tinycast/releases/download/v0.19.1/Tinycast-0.19.1.dmg",
+    "sha256": "0ba6642cad52ed35e19def9a38944119976503fa9ec8f7e0406c14a0c17fe72a"
+  },
   "todoist": {
     "kind": "installer",
     "source": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg",
@@ -2218,6 +2253,11 @@
     "kind": "installer",
     "source": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_FUSE-T_1.26.31.dmg",
     "sha256": "7bb72a2fa8ca75bfa8086af434f507b3f609524c2a6dfa3debdf8fabe425886f"
+  },
+  "vesktop": {
+    "kind": "installer",
+    "source": "https://github.com/Vencord/Vesktop/releases/download/v1.7.2/Vesktop-1.7.2-universal.dmg",
+    "sha256": "73f88973208337b8d3d9706ac05d91fb4b09a25fefc15666b32ad5ae80fef5f1"
   },
   "viber": {
     "kind": "installer",
@@ -2343,6 +2383,11 @@
     "kind": "installer",
     "source": "https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg",
     "sha256": "5a525e90a145b40e247a8870cc3d3f4d20ff62e08ad6bcfb58f638754e61a871"
+  },
+  "wps-office-cn": {
+    "kind": "installer",
+    "source": "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30313/WPS_Office_12.1.30313(30313)_arm64.dmg",
+    "sha256": "9fcf45640ddbf86b1cc114e335ecac36a0cbffce521138a2ee054da6a4b672b6"
   },
   "xattred": {
     "kind": "installer",

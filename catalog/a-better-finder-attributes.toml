@@ -1,0 +1,26 @@
+# Generated from Installomator label "abetterfinderattributes7" and Homebrew cask "a-better-finder-attributes".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "a-better-finder-attributes"
+name = "A Better Finder Attributes 7"
+bundle_id = "net.publicspace.abfa7"
+install_path = "/Applications/A Better Finder Attributes 7.app"
+installer_type = "zip"
+expected_team_id = "7Y9KW4ND8W"
+
+vendor = "Publicspace"
+homepage_url = "https://www.publicspace.net/ABetterFinderAttributes/"
+category = "utility"
+tags = ["utility", "files"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/a-better-finder-attributes.png"
+logo_sha256 = "21d833e4787ea26a495e71b6e03be38bb6401ccbd30d24d204c92586119ecebe"
+sha256_universal = "dd7a10ea907a95eef90bca127e62cdf9fc984026cf3c561e2605599a2ecd2ac0"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.publicspace.net/download/signedABFA7.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/a-better-finder-attributes.json"
+json_pointer = "/version"

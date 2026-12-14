@@ -952,13 +952,12 @@ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 
 [[package]]
 name = "patch-engine"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "clap",
  "jiff",
  "patch-engine-core",
  "patch-engine-macos",
- "patch-engine-pq",
  "patch-engine-protocol",
  "plist",
  "reqwest",
@@ -973,12 +972,12 @@ dependencies = [
 
 [[package]]
 name = "patch-engine-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "ed25519-dalek",
  "getrandom 0.4.4",
  "jiff",
- "patch-engine-pq",
+ "ml-dsa",
  "patch-engine-protocol",
  "reqwest",
  "serde",
@@ -990,7 +989,7 @@ dependencies = [
 
 [[package]]
 name = "patch-engine-helper"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "libc",
  "patch-engine-core",
@@ -1002,7 +1001,7 @@ dependencies = [
 
 [[package]]
 name = "patch-engine-macos"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "patch-engine-core",
  "patch-engine-protocol",
@@ -1011,17 +1010,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "patch-engine-pq"
-version = "0.3.0"
-dependencies = [
- "ml-dsa",
- "serde",
- "thiserror",
-]
-
-[[package]]
 name = "patch-engine-protocol"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "serde",
  "serde_json",

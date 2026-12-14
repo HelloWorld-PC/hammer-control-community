@@ -162,12 +162,12 @@ impl SignedManifest {
             .ml_dsa_65
             .as_deref()
             .ok_or("catalog has no ML-DSA signature")?;
-        let signature = patch_engine_pq::decode_hex(signature)?;
+        let signature = crate::pq::decode_hex(signature)?;
         let bytes = self.manifest.to_bytes()?;
 
         if !keys
             .iter()
-            .any(|key| patch_engine_pq::verify(&bytes, &signature, key).is_ok())
+            .any(|key| crate::pq::verify(&bytes, &signature, key).is_ok())
         {
             return Err("catalog ML-DSA signature does not match any trusted key".into());
         }
@@ -226,9 +226,7 @@ pub fn sign_at_dual(
 ) -> Result<SignedManifest> {
     let bytes = manifest.to_bytes()?;
     let mut signed = sign_at(manifest, key, generated_at)?;
-    signed.ml_dsa_65 = Some(patch_engine_pq::encode_hex(&patch_engine_pq::sign(
-        &bytes, pq_seed,
-    )?));
+    signed.ml_dsa_65 = Some(crate::pq::encode_hex(&crate::pq::sign(&bytes, pq_seed)?));
 
     Ok(signed)
 }
@@ -323,13 +321,13 @@ pub fn parse_pq_public_keys(value: &str) -> Result<Vec<Vec<u8>>> {
 
     for part in value.split([',', '\n']) {
         for part in part.split_whitespace() {
-            let key = patch_engine_pq::decode_hex(part)
-                .map_err(|e| format!("PATCH_ENGINE_PQ_PUBKEY: {e}"))?;
+            let key =
+                crate::pq::decode_hex(part).map_err(|e| format!("PATCH_ENGINE_PQ_PUBKEY: {e}"))?;
 
-            if key.len() != patch_engine_pq::PUBLIC_KEY_LEN {
+            if key.len() != crate::pq::PUBLIC_KEY_LEN {
                 return Err(format!(
                     "PATCH_ENGINE_PQ_PUBKEY: key must be {} bytes",
-                    patch_engine_pq::PUBLIC_KEY_LEN
+                    crate::pq::PUBLIC_KEY_LEN
                 )
                 .into());
             }
@@ -543,7 +541,7 @@ mod tests {
     #[test]
     fn dual_signs_and_verifies() {
         let (signing, verifying) = generate_keypair();
-        let (pq_seed, pq_public) = patch_engine_pq::generate_keypair();
+        let (pq_seed, pq_public) = crate::pq::generate_keypair();
         let manifest = Manifest::from_apps(vec![app("slack")]);
         let signed = sign_at_dual(&manifest, &signing, &pq_seed, None).unwrap();
 
@@ -556,15 +554,15 @@ mod tests {
             .unwrap();
 
         let mut tampered = signed.clone();
-        tampered.ml_dsa_65 = Some("00".repeat(patch_engine_pq::SIGNATURE_LEN));
+        tampered.ml_dsa_65 = Some("00".repeat(crate::pq::SIGNATURE_LEN));
         assert!(tampered
-            .verify_pq_any(&[vec![0; patch_engine_pq::PUBLIC_KEY_LEN]])
+            .verify_pq_any(&[vec![0; crate::pq::PUBLIC_KEY_LEN]])
             .is_err());
 
         let mut missing = signed;
         missing.ml_dsa_65 = None;
         assert!(missing
-            .verify_pq_any(&[vec![0; patch_engine_pq::PUBLIC_KEY_LEN]])
+            .verify_pq_any(&[vec![0; crate::pq::PUBLIC_KEY_LEN]])
             .is_err());
     }
 

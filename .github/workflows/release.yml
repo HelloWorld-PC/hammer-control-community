@@ -55,7 +55,7 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
-          for crate in patch-engine-protocol patch-engine-pq patch-engine-core patch-engine-macos patch-engine-helper patch-engine; do
+          for crate in patch-engine-protocol patch-engine-core patch-engine-macos patch-engine-helper patch-engine; do
             cargo publish --locked -p "$crate"
           done
 

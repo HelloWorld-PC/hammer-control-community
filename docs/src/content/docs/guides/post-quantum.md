@@ -91,7 +91,7 @@ Artifacts migrate in this order:
 ## Verify the toolchain
 
 ```sh
-cargo test -p patch-engine-pq
+cargo test -p patch-engine-core pq
 ```
 
 The tests cover key generation, a valid signature, a tampered message, and bad

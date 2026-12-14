@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-14
+## [0.3.1] - 2026-12-14
 
 ### Added
 
@@ -31,6 +31,10 @@ All notable changes to this project are documented here. The format follows
 - `catalog lint` warns on a missing pinned digest, a missing or older-than-seven-day `last_verified_at`, and invalid hash or date values.
 - The refresh workflow now runs at `00:17 UTC`, reports updated, verified-only, failed and stale counts in the PR, and opens a rolling catalog freshness issue after 14 stale days.
 - Catalog coverage batch 8 (Installomator top 100): Ghostty, OrbStack, Stats, ChatGPT, Blender, Zed, Warp, Android Studio, Raycast, Discord, VLC, Spotify, OpenCode, Ollama, BetterDisplay, WhatsApp, IINA, Antigravity, Notion, LM Studio, Bitwarden, OBS, Telegram, Hammerspoon, Ice, Vorssaint, Godot, calibre, Inkscape, LinearMouse, pgAdmin 4, DB Browser for SQLite, GIMP, Podman Desktop, Signal, RustDesk, VSCodium, Hidden Bar, Alfred, Thaw, MongoDB Compass, MonitorControl, KeePassXC, JetBrains Toolbox, Caffeine, Unity Hub, TablePlus, Shottr, Rancher Desktop, Handy, TigerVNC, Tor Browser, The Unarchiver, Thunderbird, ProtonVPN, WeChat, Sequel Ace, LuLu, Xcodes and XQuartz. Top-100 coverage is now 95/100; the five remaining labels are system-level or CLI tools (macFUSE, MacTeX Basic, MacTeX Full, Miniconda and multipass).
+
+### Fixed
+
+- The PQ primitives ship inside `patch-engine-core` instead of a new crate, so the release does not need a manual first publish.
 
 ### Security
 

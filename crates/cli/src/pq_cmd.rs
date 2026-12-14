@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
+use patch_engine_core::pq::{decode_hex, encode_hex};
 use patch_engine_core::Result;
-use patch_engine_pq::{decode_hex, encode_hex};
 
 #[derive(Subcommand)]
 pub enum PqCommand {
@@ -60,7 +60,7 @@ fn keygen(out: &Path) -> Result<()> {
 
     std::fs::create_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;
 
-    let (seed, public) = patch_engine_pq::generate_keypair();
+    let (seed, public) = patch_engine_core::pq::generate_keypair();
 
     write_private(&key_path, &format!("{}\n", encode_hex(&seed)))?;
     std::fs::write(&pub_path, format!("{}\n", encode_hex(&public)))
@@ -74,7 +74,7 @@ fn keygen(out: &Path) -> Result<()> {
 fn sign(key: &Path, file: &Path, out: &Path) -> Result<()> {
     let seed = read_hex(key)?;
     let bytes = std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))?;
-    let signature = patch_engine_pq::sign(&bytes, &seed)?;
+    let signature = patch_engine_core::pq::sign(&bytes, &seed)?;
 
     std::fs::write(out, format!("{}\n", encode_hex(&signature)))
         .map_err(|e| format!("{}: {e}", out.display()))?;
@@ -97,7 +97,7 @@ fn verify(key: Option<&Path>, file: &Path, signature: &Path) -> Result<()> {
 
     if !keys
         .iter()
-        .any(|public| patch_engine_pq::verify(&bytes, &signature, public).is_ok())
+        .any(|public| patch_engine_core::pq::verify(&bytes, &signature, public).is_ok())
     {
         return Err("signature does not match any trusted ML-DSA key".into());
     }

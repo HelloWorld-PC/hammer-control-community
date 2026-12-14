@@ -143,9 +143,9 @@ fn sign_file(key: &Path, file: &Path, out: &Path) -> Result<()> {
 
 fn read_pq_seed(path: &Path) -> Result<Vec<u8>> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let seed = patch_engine_pq::decode_hex(&text)?;
+    let seed = patch_engine_core::pq::decode_hex(&text)?;
 
-    if seed.len() != patch_engine_pq::SEED_LEN {
+    if seed.len() != patch_engine_core::pq::SEED_LEN {
         return Err(format!("{}: seed must be 32 bytes", path.display()).into());
     }
 
@@ -154,9 +154,9 @@ fn read_pq_seed(path: &Path) -> Result<Vec<u8>> {
 
 fn read_pq_public(path: &Path) -> Result<Vec<u8>> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let public = patch_engine_pq::decode_hex(&text)?;
+    let public = patch_engine_core::pq::decode_hex(&text)?;
 
-    if public.len() != patch_engine_pq::PUBLIC_KEY_LEN {
+    if public.len() != patch_engine_core::pq::PUBLIC_KEY_LEN {
         return Err(format!("{}: public key must be 1952 bytes", path.display()).into());
     }
 

@@ -58,7 +58,12 @@ scripts/release-catalog-sign.sh \
 
 The script builds `dist/catalog.json`, verifies it against the release public key and prints its SHA-256. The committed `catalog/catalog.json` stays the development catalog; the release copy is separate.
 
-Publish `dist/catalog.json` at the `catalog_url` your managed profile uses. The daily refresh keeps producing the development catalog; release clients use the release-signed URL.
+The protected signing workflow publishes two artifacts:
+
+- `catalog.json`, signed with ML-DSA-65, for Mac agents
+- `catalog-control-plane.json`, signed with Ed25519, for the control plane
+
+The control plane reads app metadata with the release Ed25519 key. Mac agents require ML-DSA. Publish `catalog.json` at the `catalog_url` used by the managed profile, and `catalog-control-plane.json` at the control plane's catalog URL. The daily refresh keeps producing the development catalog.
 
 The helper also embeds this key. It verifies the signed catalog attached to each install request, so the helper does not trust a Team ID or path from the engine request.
 

@@ -62,27 +62,31 @@ jobs:
           printf '%s' "$KEY" > "$key"
           printf '%s' "$PUBKEY" > "$pub"
           chmod 600 "$key" "$pub"
-          if [ -n "${PQ_KEY_CONTENT:-}" ]; then
-            if [ -z "${PQ_PUB_CONTENT:-}" ]; then
-              echo "PATCH_ENGINE_PQ_KEY is set but PATCH_ENGINE_PQ_PUBKEY is not" >&2
-              exit 1
-            fi
-            pq="$RUNNER_TEMP/pq.key"
-            pqpub="$RUNNER_TEMP/pq.pub"
-            printf '%s' "$PQ_KEY_CONTENT" > "$pq"
-            printf '%s' "$PQ_PUB_CONTENT" > "$pqpub"
-            chmod 600 "$pq" "$pqpub"
-            export PQ_KEY="$pq" PQ_PUB="$pqpub"
+          if [ -z "${PQ_KEY_CONTENT:-}" ] || [ -z "${PQ_PUB_CONTENT:-}" ]; then
+            echo "PATCH_ENGINE_PQ_KEY and PATCH_ENGINE_PQ_PUBKEY are required" >&2
+            exit 1
           fi
-          scripts/release-catalog-sign.sh "$key" "$pub" dist/catalog.json
+          pq="$RUNNER_TEMP/pq.key"
+          pqpub="$RUNNER_TEMP/pq.pub"
+          printf '%s' "$PQ_KEY_CONTENT" > "$pq"
+          printf '%s' "$PQ_PUB_CONTENT" > "$pqpub"
+          chmod 600 "$pq" "$pqpub"
+
+          # Mac agents get the ML-DSA catalog only.
+          cargo run -q -p patch-engine -- catalog build catalog --out dist/catalog.json --pq-key "$pq"
+          cargo run -q -p patch-engine -- catalog verify dist/catalog.json --pq-key "$pqpub"
+
+          # The control plane reads app metadata with its release Ed25519 key.
+          cargo run -q -p patch-engine -- catalog build catalog --out dist/catalog-control-plane.json --key "$key"
+          cargo run -q -p patch-engine -- catalog verify dist/catalog-control-plane.json --key "$pub"
       - name: Upload the signed catalog to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          gh release upload "$TAG" dist/catalog.json "$RUNNER_TEMP/catalog.pub" --clobber \
-            --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" dist/catalog.json dist/catalog-control-plane.json \
+            "$RUNNER_TEMP/catalog.pub" --clobber --repo "$GITHUB_REPOSITORY"
           rm -f "$RUNNER_TEMP/catalog.pub"
       - name: Summary
         env:
@@ -90,8 +94,9 @@ jobs:
         run: |
           set -euo pipefail
           sha=$(shasum -a 256 dist/catalog.json | awk '{print $1}')
+          cp_sha=$(shasum -a 256 dist/catalog-control-plane.json | awk '{print $1}')
           {
-            echo "### Release catalog signed"
+            echo "### Release catalogs signed"
             echo
             echo "- Tag: \`$TAG\`"
             echo "- SHA-256: \`$sha\`"

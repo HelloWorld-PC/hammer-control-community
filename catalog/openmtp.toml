@@ -1,0 +1,26 @@
+id = "openmtp"
+name = "OpenMTP"
+bundle_id = "io.ganeshrvel.openmtp"
+install_path = "/Applications/OpenMTP.app"
+installer_type = "zip"
+expected_team_id = "6UR4H85SA2"
+
+vendor = "OpenMTP"
+homepage_url = "https://openmtp.ganeshrvel.com/"
+category = "utility"
+tags = ["utility", "android", "file-transfer"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openmtp.png"
+logo_sha256 = "db042d30d8cd7f4e1558c32fff0a708c1697729d67205910ac8e2327f6dd4ee8"
+sha256_arm64 = "71c8ea9a7efa0a39bf443e56f79a88c2b2068d90d614761dc27584816d1f64ee"
+sha256_x86_64 = "5740f93ff40ffc2c052c7f98b98150d88f1f3848a0d55a87a474e0843b80b407"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://github.com/ganeshrvel/openmtp/releases/download/v3.3.0/openmtp-3.3.0-mac-arm64.zip"
+x86_64 = "https://github.com/ganeshrvel/openmtp/releases/download/v3.3.0/openmtp-3.3.0-mac-x64.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/openmtp.json"
+json_pointer = "/version"

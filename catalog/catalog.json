@@ -1257,6 +1257,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "balenaetcher",
+        "name": "balenaEtcher",
+        "bundle_id": "io.balena.etcher",
+        "install_path": "/Applications/Etcher.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/etcher.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-arm64.dmg",
+          "x86_64": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "66H43P8FRG",
+        "sha256_arm64": "93e01f2fc970e8f6d6fd3a5eded7c3e3bf102a31514476868a9dd72113691ebf",
+        "sha256_x86_64": "f3b5c747450109a90482262349600f92196f9961f8f1554ca0112e8697caf043",
+        "blocking_processes": [],
+        "vendor": "Balena",
+        "homepage_url": "https://balena.io/etcher",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/balenaetcher.png",
+        "logo_sha256": "3c00a42ebda752b38a72254df0ca641acf66a0c6ec4f71abf742d930321a277d",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "usb",
+          "imaging"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "bambu-studio",
         "name": "BambuStudio",
         "bundle_id": "com.bambulab.bambu-studio",
@@ -2153,6 +2185,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "cc-switch",
+        "name": "CC Switch",
+        "bundle_id": "com.ccswitch.desktop",
+        "install_path": "/Applications/CC Switch.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/cc-switch.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/farion1231/cc-switch/releases/download/v4.0.53/CC-Switch-v4.0.53-macOS.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "R8UR22V2F9",
+        "sha256_universal": "3021e5b151516fc1e43d8b5f86e50d5ac20a6a483140ebd68cf3a3b91f352d08",
+        "blocking_processes": [],
+        "vendor": "CC Switch",
+        "homepage_url": "https://github.com/farion1231/cc-switch",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cc-switch.png",
+        "logo_sha256": "d9713f347f307297e6ca2d0ba36d482d1b7aee59ac24402a7ae85b4b280f3d3b",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "claude-code"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "chatgpt",
         "name": "ChatGPT",
         "bundle_id": "com.openai.codex",
@@ -2545,6 +2607,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "cmux",
+        "name": "cmux",
+        "bundle_id": "com.cmuxterm.app",
+        "install_path": "/Applications/cmux.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/cmux.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/manaflow-ai/cmux/releases/download/v0.65.2.2/cmux-macos.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7WLXT3NR37",
+        "sha256_universal": "18e8848e19d4e08ff0aefb30f180fdb3eafb3f32f0b361394351a58e505d397f",
+        "blocking_processes": [],
+        "vendor": "manaflow",
+        "homepage_url": "https://www.cmux.dev/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cmux.png",
+        "logo_sha256": "f84d9aef1d28ce821f7bd26ae01bd6ca473eb876184e3ab6ea0fe4e0dece7634",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "terminal",
+          "ai"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "coconutbattery",
         "name": "coconutBattery",
         "bundle_id": "com.coconut-flavour.coconutBattery",
@@ -2603,6 +2695,38 @@
         "tags": [
           "developer-tools",
           "editor"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "bundle_id": "com.openai.codex",
+        "install_path": "/Applications/Codex.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/codex-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://persistent.oaistatic.com/codex-app-prod/Codex-darwin-arm64-26.623.141536.zip",
+          "x86_64": "https://persistent.oaistatic.com/codex-app-prod/Codex-darwin-x64-26.623.141536.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "2DC432GLL2",
+        "sha256_arm64": "d948dc36b8358f5a2924b033fbf08398eea7860dc9e97cb5ab9b354490283a0a",
+        "sha256_x86_64": "5a8eb9bca0c021b994e56c93ef3502bdbc105975bcb83f99aef40f2ae56d48cc",
+        "blocking_processes": [],
+        "vendor": "OpenAI",
+        "homepage_url": "https://openai.com/codex",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/codex.png",
+        "logo_sha256": "6de1db7dc06003ae0fc9e7ab45a5eb28114fad2271d2e3b80318eedaec239ca7",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "coding"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -2733,7 +2857,7 @@
       },
       {
         "id": "cursor",
-        "name": "Cursor",
+        "name": "Grok Build",
         "bundle_id": "com.todesktop.230313mzl4w4u92",
         "install_path": "/Applications/Cursor.app",
         "version_source": {
@@ -3274,6 +3398,35 @@
         ],
         "channel": "stable",
         "requires_restart": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "dockdoor",
+        "name": "DockDoor",
+        "bundle_id": "com.ethanbills.DockDoor",
+        "install_path": "/Applications/DockDoor.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/dockdoor.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/ejbills/DockDoor/releases/download/1.42.5/DockDoor.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2Q775S63Q3",
+        "sha256_universal": "dced8f338319ab22e49101b00d44cbac79c33ab96c16abc2414abcf1c0825021",
+        "blocking_processes": [],
+        "vendor": "DockDoor",
+        "homepage_url": "https://dockdoor.net/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockdoor.png",
+        "logo_sha256": "ec64a9596447377833a27e7dd8c61e8ff5802a81f61a03b2191713b7cbbc2ddf",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "window-management"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -4097,6 +4250,37 @@
           "developer-tools",
           "ai",
           "xcode"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "github-desktop",
+        "name": "GitHub Desktop",
+        "bundle_id": "com.github.GitHubClient",
+        "install_path": "/Applications/GitHub Desktop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/github.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://desktop.githubusercontent.com/releases/4.0.0-0f104a18/GitHubDesktop-arm64.zip",
+          "x86_64": "https://desktop.githubusercontent.com/releases/4.0.0-0f104a18/GitHubDesktop-x64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VEKTX9H2N7",
+        "sha256_arm64": "75bb26d344a6a480e02a7d8336bb59bfc8464d89fc9999515215b06186dcd3fc",
+        "sha256_x86_64": "b5341498fe6da0ecaed274bd8d4aae8e344893b9777e7f91dbc45e810458d31e",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://desktop.github.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/github-desktop.png",
+        "logo_sha256": "26807cdb206923713311250639811bb06fb9ac0c2afda689065c51b0bccad966",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -5888,6 +6072,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "kitty",
+        "name": "kitty",
+        "bundle_id": "net.kovidgoyal.kitty",
+        "install_path": "/Applications/kitty.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/kitty.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "NTY7FVCEKP",
+        "sha256_universal": "7a1c492103d7e5ff825351bdda1833bdf6f95d33da9e1ae22e52f61cc5ec013e",
+        "blocking_processes": [],
+        "vendor": "Kovid Goyal",
+        "homepage_url": "https://github.com/kovidgoyal/kitty",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kitty.png",
+        "logo_sha256": "b732f68f405f996aca14453b4575b24f83771501424f1f2d16840494b03ce733",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "terminal"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "knime",
         "name": "KNIME ${appNewVersion}",
         "bundle_id": "org.knime.product",
@@ -6071,6 +6284,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "librewolf",
+        "name": "LibreWolf",
+        "bundle_id": "net.librewolf.librewolf",
+        "install_path": "/Applications/LibreWolf.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/librewolf.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://dl.librewolf.net/librewolf/162.0-1/librewolf-162.0-1-macos-arm64-package.dmg",
+          "x86_64": "https://dl.librewolf.net/librewolf/162.0-1/librewolf-162.0-1-macos-x86_64-package.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2S5C46ZFKS",
+        "sha256_arm64": "ef29717a34cfa665be44808394ff486c56cfe8a9e14c06aeb4a7bf182e499afa",
+        "sha256_x86_64": "dfa5fb725fd9a32ee0b2e5525a4717318a0c479ef1bf00cea3e99106b0e0b9fd",
+        "blocking_processes": [],
+        "vendor": "LibreWolf",
+        "homepage_url": "https://librewolf.net/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/librewolf.png",
+        "logo_sha256": "554798e6ff59cf39e0cb5da6c90d27133cf95337afdbd9c354501e4d67003324",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "privacy"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "lightburn",
         "name": "LightBurn",
         "bundle_id": "com.LightBurnSoftware.LightBurn",
@@ -6191,6 +6436,35 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "localsend",
+        "name": "LocalSend",
+        "bundle_id": "org.localsend.localsendApp",
+        "install_path": "/Applications/LocalSend.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/localsend.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3W7H4PYMCV",
+        "sha256_universal": "92e70bef9a521623de8e2575fe2f2092e72e72fa7c5482b8b4db3ce6a6649b8c",
+        "blocking_processes": [],
+        "vendor": "LocalSend",
+        "homepage_url": "https://localsend.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/localsend.png",
+        "logo_sha256": "a59e2f96e13ef27de61f04e1f3db419ad27fb8df7d4e925f6d695b8b55e3d370",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "file-transfer"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7702,6 +7976,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "openclaw",
+        "name": "OpenClaw",
+        "bundle_id": "ai.openclaw.mac",
+        "install_path": "/Applications/OpenClaw.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/openclaw.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/openclaw/openclaw/releases/download/v2026.12.10/OpenClaw-2026.12.10.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "FWJYW4S8P8",
+        "sha256_universal": "63c56bcea378794cd90fe6d435cd3cf9cad6e55094eebb43e4a95c50fc2659f1",
+        "blocking_processes": [],
+        "vendor": "OpenClaw",
+        "homepage_url": "https://openclaw.ai/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openclaw.png",
+        "logo_sha256": "c17a108ccfb5a9bdd223fcac6f8f3af0e16a09e44a74e00328d792770e424678",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "opencode",
         "name": "OpenCode",
         "bundle_id": "ai.opencode.desktop",
@@ -7733,6 +8036,38 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "openmtp",
+        "name": "OpenMTP",
+        "bundle_id": "io.ganeshrvel.openmtp",
+        "install_path": "/Applications/OpenMTP.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/openmtp.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/ganeshrvel/openmtp/releases/download/v3.3.0/openmtp-3.3.0-mac-arm64.zip",
+          "x86_64": "https://github.com/ganeshrvel/openmtp/releases/download/v3.3.0/openmtp-3.3.0-mac-x64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6UR4H85SA2",
+        "sha256_arm64": "71c8ea9a7efa0a39bf443e56f79a88c2b2068d90d614761dc27584816d1f64ee",
+        "sha256_x86_64": "5740f93ff40ffc2c052c7f98b98150d88f1f3848a0d55a87a474e0843b80b407",
+        "blocking_processes": [],
+        "vendor": "OpenMTP",
+        "homepage_url": "https://openmtp.ganeshrvel.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openmtp.png",
+        "logo_sha256": "db042d30d8cd7f4e1558c32fff0a708c1697729d67205910ac8e2327f6dd4ee8",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "android",
+          "file-transfer"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -8853,6 +9188,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "qlmarkdown",
+        "name": "QLMarkdown",
+        "bundle_id": "org.sbarex.QLMarkdown",
+        "install_path": "/Applications/QLMarkdown.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/qlmarkdown.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/sbarex/QLMarkdown/releases/download/1.5.7/QLMarkdown.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "D5VMCLD3ZK",
+        "sha256_universal": "96cc95553ee63557f7ec58f41a568ff1fe5bca95b6bcd3883709fa8337c685d4",
+        "blocking_processes": [],
+        "vendor": "sbarex",
+        "homepage_url": "https://github.com/sbarex/QLMarkdown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qlmarkdown.png",
+        "logo_sha256": "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "quicklook",
+          "markdown"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -10097,6 +10462,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "swiftbar",
+        "name": "SwiftBar",
+        "bundle_id": "com.ameba.SwiftBar",
+        "install_path": "/Applications/SwiftBar.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/swiftbar.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/swiftbar/SwiftBar/releases/download/v2.1.1/SwiftBar.v2.1.1.b597.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "X93LWC49WV",
+        "sha256_universal": "fcdec490782d6587046304044951c63de49ac422fc63892a6fab2dd7bc70c0cd",
+        "blocking_processes": [],
+        "vendor": "SwiftBar",
+        "homepage_url": "https://swiftbar.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swiftbar.png",
+        "logo_sha256": "5e47ff2253eff566fbad8ca15a3fc03f80a132ce3b880eb6f1ed0a79693c2798",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "menu-bar"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "swiftdialog",
         "name": "swiftDialog",
         "bundle_id": "com.swiftdialog",
@@ -10159,6 +10554,38 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "t3-code",
+        "name": "T3 Code",
+        "bundle_id": "com.t3tools.t3code",
+        "install_path": "/Applications/T3 Code (Beta).app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/t3-code.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.dmg",
+          "x86_64": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "ARK85ZXQ4Z",
+        "sha256_arm64": "d4225bddd776ae8bb5fa1bde427b5289a15313f2bda5cba86378a24942c3a9e6",
+        "sha256_x86_64": "b57c5daeef1161302fd9de5c6b1c44ad06640fa2154c51073429292456728480",
+        "blocking_processes": [],
+        "vendor": "T3",
+        "homepage_url": "https://t3.codes/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/t3-code.png",
+        "logo_sha256": "ae630372c1230f953cd874e0d163c39efecc2517a791c46a1ba6004298ef7ee2",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "editor"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -10257,6 +10684,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tailscale",
+        "name": "Tailscale",
+        "bundle_id": "io.tailscale.ipn.macsys",
+        "install_path": "/Applications/Tailscale.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tailscale-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "W5364U7YZB",
+        "sha256_universal": "69f0bc28f15215b8b48b8406683c690980624ef04e7dd665c150d2cd8bd7d5ba",
+        "blocking_processes": [],
+        "vendor": "Tailscale",
+        "homepage_url": "https://tailscale.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tailscale.png",
+        "logo_sha256": "e32f66c29c6beb6bb841dc889678fc75979bc304315dce533e64a2ef69c49591",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn",
+          "mesh"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -11799,6 +12256,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "wezterm",
+        "name": "WezTerm",
+        "bundle_id": "com.github.wez.wezterm",
+        "install_path": "/Applications/WezTerm.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/wezterm.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-macos-20240203-110809-5046fc22.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "P4A6FU9KZ3",
+        "sha256_universal": "e77388cad55f2e9da95a220a89206a6c58f865874a629b7c3ea3c162f5692224",
+        "blocking_processes": [],
+        "vendor": "Wez",
+        "homepage_url": "https://wezterm.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wezterm.png",
+        "logo_sha256": "a350b1af80519a22e506cb1425f87c0e8abf709e9c4892cd440bdc7082c464a6",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "terminal"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "whatsapp",
         "name": "WhatsApp",
         "bundle_id": "net.whatsapp.WhatsApp",
@@ -12211,6 +12698,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "zen-browser",
+        "name": "Zen Browser",
+        "bundle_id": "app.zen-browser.zen",
+        "install_path": "/Applications/Zen.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/zen.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/zen-browser/desktop/releases/download/1.26b/zen.macos-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "9V5K9TP787",
+        "sha256_universal": "dabc7ceb98ad232485b9924512d90db8d83612dcdbbcc3395ae5431dda50b98f",
+        "blocking_processes": [],
+        "vendor": "Zen",
+        "homepage_url": "https://zen-browser.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zen-browser.png",
+        "logo_sha256": "53e10a33a30daafde788358087e63fd6bac8829788a3f15a975d87399a5c0ba1",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "firefox"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "zettlr",
         "name": "Zettlr",
         "bundle_id": "com.zettlr.app",
@@ -12344,6 +12860,6 @@
       }
     ]
   },
-  "signature": "331d39406dea47712881918f2742e16c5e4bb28d4f51bb2d4ba4d14743260caa85b0c4521fd58b954189b0797161da93cc9d676f8191ce8b7259c07cd7231806",
-  "generated_at": "2026-12-14T09:06:25.244012Z"
+  "signature": "b2e884d9e887925e433777471a891b2dbf85bc1b569c04c0a4a65d66416212189d1f7776efb44ef98db564bc99e4083abc4fc931bbc2a5a648beba1c07d00207",
+  "generated_at": "2026-12-14T09:14:50.869324Z"
 }

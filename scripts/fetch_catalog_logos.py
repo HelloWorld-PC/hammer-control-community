@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
@@ -163,6 +164,16 @@ def bundle_id_from_app(app: Path) -> str | None:
         return None
 
 
+def team_id_from_app(app: Path) -> str | None:
+    result = subprocess.run(
+        ["codesign", "-d", "--verbose=4", str(app)],
+        capture_output=True,
+        text=True,
+    )
+    match = re.search(r"TeamIdentifier=([A-Z0-9]+)", result.stderr)
+    return match.group(1) if match else None
+
+
 def render_app_icon(app: Path, output: Path, work: Path) -> None:
     raw = work / "app-icon-1024.png"
     run(["swift", str(APPICON), str(app), str(raw)])
@@ -224,7 +235,7 @@ def expand_pkg(pkg: Path, destination: Path) -> None:
     run(["pkgutil", "--expand-full", str(pkg), str(destination)])
 
 
-def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) -> tuple[Path, str | None]:
+def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) -> tuple[Path, str | None, str | None]:
     installer = str(data.get("installer_type") or "pkg")
     if installer == "dmg":
         mount = work / "mount"
@@ -235,8 +246,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
             if not app:
                 raise RuntimeError("no .app in dmg")
             actual = bundle_id_from_app(app)
+            actual_team = team_id_from_app(app)
             render_app_icon(app, output, work)
-            return app, actual
+            return app, actual, actual_team
         finally:
             detach_dmg(mount)
 
@@ -248,8 +260,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
         if not app:
             raise RuntimeError("no .app in zip")
         actual = bundle_id_from_app(app)
+        actual_team = team_id_from_app(app)
         render_app_icon(app, output, work)
-        return app, actual
+        return app, actual, actual_team
 
     if installer == "pkg":
         expanded = work / "pkg"
@@ -258,8 +271,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
         if not app:
             raise RuntimeError("no .app in pkg")
         actual = bundle_id_from_app(app)
+        actual_team = team_id_from_app(app)
         render_app_icon(app, output, work)
-        return app, actual
+        return app, actual, actual_team
 
     if installer == "pkg_in_dmg":
         mount = work / "mount"
@@ -275,8 +289,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
             if not app:
                 raise RuntimeError("no .app in pkg_in_dmg")
             actual = bundle_id_from_app(app)
+            actual_team = team_id_from_app(app)
             render_app_icon(app, output, work)
-            return app, actual
+            return app, actual, actual_team
         finally:
             detach_dmg(mount)
 
@@ -306,11 +321,15 @@ def fetch_one(path: Path, data: dict, force: bool) -> dict:
         artifact = work / f"{app_id}-artifact"
         try:
             download(str(url), artifact)
-            app, actual = extract_from_artifact(data, artifact, target, work)
+            app, actual, actual_team = extract_from_artifact(data, artifact, target, work)
             if actual and actual != data.get("bundle_id"):
                 text = set_top_level(path.read_text(), "bundle_id", actual)
                 path.write_text(text)
                 print(f"  bundle id {data.get('bundle_id')} -> {actual}", flush=True)
+            if actual_team and data.get("expected_team_id") in ("", "TBD0000000"):
+                text = set_top_level(path.read_text(), "expected_team_id", actual_team)
+                path.write_text(text)
+                print(f"  team id -> {actual_team}", flush=True)
             return {"id": app_id, "kind": "installer", "source": str(url)}
         except Exception:
             vendor = VENDOR_LOGOS.get(app_id)

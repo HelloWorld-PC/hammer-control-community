@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use hammer_control_core::catalog::{load_dir, InstallerType};
-use hammer_control_core::manifest::{read_signed_manifest, read_verifying_key, Manifest};
+use hammer_control_core::manifest::{read_signed_manifest, Manifest};
 use hammer_control_core::App;
 
 fn catalog_dir() -> PathBuf {

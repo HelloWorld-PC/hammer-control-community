@@ -5,6 +5,7 @@ pub mod check;
 pub mod clock;
 pub mod deferral;
 pub mod download;
+pub mod edition;
 mod hex;
 pub mod manifest;
 pub mod policy;

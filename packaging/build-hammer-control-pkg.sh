@@ -203,6 +203,8 @@ cat > "$STAGE/Library/LaunchDaemons/$BASE_ID.helper.plist" <<PLIST
     <string>$HELPER_LOG</string>
     <key>HAMMER_CONTROL_CATALOG_KEY_FILE</key>
     <string>$SUPPORT_DIR/catalog.pq.pub</string>
+    <key>HAMMER_CONTROL_EDITION</key>
+    <string>$FLAVOR</string>
   </dict>
   <key>RunAtLoad</key>
   <true/>
@@ -232,6 +234,8 @@ cat > "$STAGE/Library/LaunchAgents/$BASE_ID.agent.plist" <<PLIST
     <string>$LOG_FOLDER</string>
     <key>HAMMER_CONTROL_HELPER_SOCKET</key>
     <string>$HELPER_SOCKET</string>
+    <key>HAMMER_CONTROL_EDITION</key>
+    <string>$FLAVOR</string>
   </dict>
   <key>RunAtLoad</key>
   <true/>
@@ -265,6 +269,8 @@ cat > "$STAGE/Library/LaunchAgents/$BASE_ID.report.plist" <<PLIST
     <string>$LOG_FOLDER</string>
     <key>HAMMER_CONTROL_HELPER_SOCKET</key>
     <string>$HELPER_SOCKET</string>
+    <key>HAMMER_CONTROL_EDITION</key>
+    <string>$FLAVOR</string>
   </dict>
   <key>RunAtLoad</key>
   <true/>

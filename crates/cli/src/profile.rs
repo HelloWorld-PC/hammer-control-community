@@ -6,8 +6,10 @@ use std::path::PathBuf;
 use hammer_control_core::check::{CheckRow, CheckStatus};
 use hammer_control_core::{App, PolicyConfig, PolicyOverride, Result};
 
-/// Managed profile domain.
-pub const DOMAIN: &str = "com.helloworldpc.hammer-control.enterprise";
+/// Managed profile domain for the running edition.
+pub fn domain() -> String {
+    hammer_control_core::edition::domain()
+}
 
 /// Default fleet check interval when the profile does not set one.
 pub const DEFAULT_CHECK_INTERVAL_HOURS: u32 = 4;
@@ -55,7 +57,8 @@ impl Default for Profile {
 impl Profile {
     /// Read the managed profile, or return defaults when it is absent.
     pub fn load() -> Result<Self> {
-        let path = PathBuf::from("/Library/Managed Preferences").join(format!("{DOMAIN}.plist"));
+        let path =
+            PathBuf::from("/Library/Managed Preferences").join(format!("{}.plist", domain()));
         if !path.exists() {
             return Ok(Self::default());
         }

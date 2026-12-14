@@ -157,8 +157,7 @@ pub(crate) async fn install_app(
             expected_team_id: app.expected_team_id.clone(),
             artifact_path: download.path.display().to_string(),
             catalog_manifest_hex: catalog.manifest.to_hex()?,
-            catalog_signature: catalog.signature.clone(),
-            catalog_ml_dsa_65: catalog.ml_dsa_65.clone(),
+            catalog_ml_dsa_65: catalog.ml_dsa_65.clone().unwrap_or_default(),
         };
         let response = hammer_control_macos::install_via_helper(&request)?;
         if !response.ok {

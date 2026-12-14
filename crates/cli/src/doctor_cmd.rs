@@ -460,7 +460,7 @@ fn state_check() -> Check {
 #[cfg(target_os = "macos")]
 fn profile_check() -> Check {
     let path = PathBuf::from("/Library/Managed Preferences")
-        .join(format!("{}.plist", crate::profile::DOMAIN));
+        .join(format!("{}.plist", crate::profile::domain()));
     if !path.exists() {
         return Check::ok("profile", "not installed; defaults apply");
     }

@@ -140,26 +140,18 @@ async fn handle_connection(stream: UnixStream, staging: &Path, cache: &Path) -> 
     Ok(())
 }
 
-fn install_spec(
-    request: &InstallRequest,
-    keys: &[hammer_control_core::VerifyingKey],
-    pq_keys: &[Vec<u8>],
-) -> Result<InstallSpec> {
+fn install_spec(request: &InstallRequest, pq_keys: &[Vec<u8>]) -> Result<InstallSpec> {
     // The request is not the trust anchor. Verify the signed catalog and take
     // the install spec from the catalog entry, not from the caller.
     let manifest = Manifest::from_hex(&request.catalog_manifest_hex)?;
     let signed = SignedManifest {
         manifest,
-        signature: request.catalog_signature.clone(),
+        signature: None,
         generated_at: None,
-        ml_dsa_65: request.catalog_ml_dsa_65.clone(),
+        ml_dsa_65: Some(request.catalog_ml_dsa_65.clone()),
     };
 
-    if pq_keys.is_empty() {
-        signed.verify_any(keys)?;
-    } else {
-        signed.verify_pq_any(pq_keys)?;
-    }
+    signed.verify_pq_any(pq_keys)?;
 
     let entry = signed
         .manifest
@@ -202,8 +194,6 @@ fn process_request(
     staging: &Path,
     cache: &Path,
 ) -> Result<(String, Option<String>)> {
-    let keys = manifest::embedded_public_keys()?;
-
     // The managed profile is root-owned, so its ML-DSA key is trusted for the
     // per-environment catalog exactly like the embedded release key.
     let mut pq_keys = manifest::embedded_pq_public_keys()?;
@@ -214,11 +204,11 @@ fn process_request(
         }
     }
 
-    if keys.is_empty() && pq_keys.is_empty() {
+    if pq_keys.is_empty() {
         return Err("the helper was built without a catalog public key".into());
     }
 
-    let spec = install_spec(request, &keys, &pq_keys)?;
+    let spec = install_spec(request, &pq_keys)?;
     spec.validate()?;
 
     let request_dir = staging.join(&request.request_id);
@@ -384,7 +374,7 @@ mod tests {
 
     #[test]
     fn install_spec_comes_from_the_signed_catalog() {
-        use hammer_control_core::manifest::{generate_keypair, sign};
+        use hammer_control_core::manifest::sign_pq;
 
         let app = hammer_control_core::App {
             id: "slack".into(),
@@ -403,8 +393,8 @@ mod tests {
             ..Default::default()
         };
         let manifest = Manifest::from_apps(vec![app.clone()]);
-        let (signing, verifying) = generate_keypair();
-        let signed = sign(&manifest, &signing).unwrap();
+        let (seed, public) = hammer_control_core::pq::generate_keypair();
+        let signed = sign_pq(&manifest, &seed, None).unwrap();
 
         let request = InstallRequest {
             request_id: "42-1".into(),
@@ -417,23 +407,22 @@ mod tests {
             expected_team_id: app.expected_team_id.clone(),
             artifact_path: "/Users/me/Library/Caches/hammer-control/slack.pkg".into(),
             catalog_manifest_hex: manifest.to_hex().unwrap(),
-            catalog_signature: signed.signature.clone(),
-            catalog_ml_dsa_65: None,
+            catalog_ml_dsa_65: signed.ml_dsa_65.clone().unwrap(),
         };
 
-        let spec = install_spec(&request, &[verifying], &[]).unwrap();
+        let spec = install_spec(&request, std::slice::from_ref(&public)).unwrap();
         assert_eq!(spec.app_id, "slack");
         assert_eq!(spec.install_path, "/Applications/Slack.app");
 
         // A different path in the request cannot change the signed entry.
         let mut tampered = request.clone();
         tampered.install_path = "/usr/local/Slack.app".into();
-        assert!(install_spec(&tampered, &[verifying], &[]).is_err());
+        assert!(install_spec(&tampered, std::slice::from_ref(&public)).is_err());
 
         // A bad signature is rejected before any comparison.
         let mut unsigned = request;
-        unsigned.catalog_signature = Some("00".repeat(64));
-        assert!(install_spec(&unsigned, &[verifying], &[]).is_err());
+        unsigned.catalog_ml_dsa_65 = "00".repeat(3309);
+        assert!(install_spec(&unsigned, std::slice::from_ref(&public)).is_err());
     }
 
     #[test]

@@ -1237,11 +1237,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg"
+          "universal": "https://github.com/waydabber/BetterDisplay/releases/download/v5.4.1/BetterDisplay-v5.4.1.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "299YSU96J7",
-        "sha256_universal": "856cd8a0f5fa78d270aa9b71960789d58175e7c70df8de9ec5b6d267ee7eb1c9",
+        "sha256_universal": "1fc9a4b5d6622e93e3cecfffb37d7389c44e05d4c55a4872d62051b1db1c4030",
         "blocking_processes": [],
         "vendor": "BetterDisplay",
         "homepage_url": "https://betterdisplay.pro/",
@@ -1254,7 +1254,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-14"
       },
       {
         "id": "bettershot",
@@ -11647,6 +11647,6 @@
       }
     ]
   },
-  "signature": "7db0c0d20cbfef4d0ea544be51e2b97f52af963a331e2fba60f362bb346f7819f2a5f67f55a67483bd3a01367a143c70ebecb89345280d039b5ebde7d5306500",
-  "generated_at": "2026-12-14T02:04:44.741104Z"
+  "signature": "1589022a9b017694992db551b8c4f372705eb4bf24fc19009f4a2705e08b38c07ed56af46f4cfe2aaae76e6ad3f94d25c980401ba7f4422ac79e498fa900e70b",
+  "generated_at": "2026-12-14T06:37:16.221001Z"
 }

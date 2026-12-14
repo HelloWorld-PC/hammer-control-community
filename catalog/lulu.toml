@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "lulu"
 name = "LuLu"
-bundle_id = "com.objective-see.lulu"
+bundle_id = "com.objective-see.lulu.app"
 install_path = "/Applications/LuLu.app"
 installer_type = "dmg"
 expected_team_id = "VBG97UB4TA"

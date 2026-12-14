@@ -1,0 +1,26 @@
+# Generated from Installomator label "transmit5" and Homebrew cask "transmit".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "transmit"
+name = "Transmit"
+bundle_id = "com.panic.Transmit"
+install_path = "/Applications/Transmit.app"
+installer_type = "zip"
+expected_team_id = "VE8FC488U5"
+
+vendor = "Panic"
+homepage_url = "https://panic.com/transmit/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/transmit.png"
+logo_sha256 = "d4ac01094d48450d1ca973ff07bd560a702cb0daa1b6f2dc1b663593cad1b494"
+sha256_universal = "af7b01ff0346e428426fbd91ea6c3830c4e10243258e39e9fe52fd8eeb5d9dda"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download-cdn.panic.com/transmit/Transmit%205.11.7.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/transmit.json"
+json_pointer = "/version"

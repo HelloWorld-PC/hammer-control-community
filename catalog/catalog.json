@@ -173,6 +173,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "altserver",
+        "name": "AltServer",
+        "bundle_id": "com.rileytestut.AltServer",
+        "install_path": "/Applications/AltServer.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/altserver.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.altstore.io/file/altstore/altserver/1_8_6.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6XVY5G3U44",
+        "sha256_universal": "eafecbb73073a0178c5069b5a59e193a2891b311b08e50acbd3358792dd87927",
+        "blocking_processes": [],
+        "vendor": "Altstore",
+        "homepage_url": "https://altstore.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/altserver.png",
+        "logo_sha256": "876205a6927c555ed2346b29caaac51368e10cf96c42714f5bff4f141bbd8b3f",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "android-file-transfer",
         "name": "Android File Transfer",
         "bundle_id": "com.google.android.mtpviewer",
@@ -945,6 +974,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "cameracontroller",
+        "name": "CameraController",
+        "bundle_id": "com.itaysoft.CameraController",
+        "install_path": "/Applications/CameraController.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/cameracontroller.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Itaybre/CameraController/releases/download/v1.4.0/CameraController.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "PY9WJ3M9MW",
+        "sha256_universal": "8a46dcb20a8d8898d4c47540f636e990ca3e3401c0ff062043efe5cc33d39dda",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/Itaybre/CameraController/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cameracontroller.png",
+        "logo_sha256": "0ac17ba6fff0e898752a08582836d9dedd1632eb1bf9d6dd723f5a94e910b929",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "canva",
         "name": "Canva",
         "bundle_id": "com.canva.CanvaDesktop",
@@ -1207,6 +1265,38 @@
         "tags": [
           "utility",
           "screenshot"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "clion",
+        "name": "CLion",
+        "bundle_id": "com.jetbrains.CLion",
+        "install_path": "/Applications/CLion.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/clion.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.jetbrains.com/cpp/CLion-2026.3.1-aarch64.dmg",
+          "x86_64": "https://download.jetbrains.com/cpp/CLion-2026.3.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "a693fb353911c37600dc3ade09982647b9092214c0be34540fd9cf357f1249a8",
+        "sha256_x86_64": "63e6c7f9e4454691d601771cdd4be17ffe780e74e06ee7c24b0f3940a1da72ca",
+        "blocking_processes": [],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/clion/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clion.png",
+        "logo_sha256": "d76286082d614c186bce4094cc8919e2edd50e796731e867f05c7ea6735ae35e",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -1689,6 +1779,35 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "deskpad",
+        "name": "DeskPad",
+        "bundle_id": "com.stengo.DeskPad",
+        "install_path": "/Applications/DeskPad.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/deskpad.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Stengo/DeskPad/releases/download/v1.3.2/DeskPad.app.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "TYPC962S4N",
+        "sha256_universal": "b7aae212364193177a6feb2fed6a7942ae9a705d6d491c15e479c58585b85ae0",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/Stengo/DeskPad",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deskpad.png",
+        "logo_sha256": "7566db6e627390c2e47008a02759533f1909c00dd782438bbfb4c9060662a445",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "virtualization"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -4131,6 +4250,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "modern-csv",
+        "name": "Modern CSV",
+        "bundle_id": "net.galliumdigital.Modern-CSV",
+        "install_path": "/Applications/Modern CSV.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/modern-csv.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.moderncsv.com/release/ModernCSV-Mac-v3.0.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HV2WS8735K",
+        "sha256_universal": "e278883ef90574b7054ea6c35b210e8ca03fd3648699469f189d5e4307ced58f",
+        "blocking_processes": [],
+        "vendor": "Moderncsv",
+        "homepage_url": "https://www.moderncsv.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/modern-csv.png",
+        "logo_sha256": "021bcb04210ef7da958fffc0fec89d2d746bee038307646ca06d51c111ee1b31",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "mole-app",
         "name": "Mole",
         "bundle_id": "com.tw93.MoleApp",
@@ -4840,6 +4987,39 @@
           "postgres"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "phpstorm",
+        "name": "PHPStorm",
+        "bundle_id": "com.jetbrains.PhpStorm",
+        "install_path": "/Applications/PhpStorm.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/phpstorm.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.jetbrains.com/webide/PhpStorm-2026.3.1-aarch64.dmg",
+          "x86_64": "https://download.jetbrains.com/webide/PhpStorm-2026.3.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "f3a57b6fc83ee85a5c8a4b81282f0b7ff530fd9b7275ecd7a583b5060e37cc4f",
+        "sha256_x86_64": "e038f9fd4c9943d746d9e5d4c11be6ceef6c0b724c91ecf91ae54eabd9aeb92c",
+        "blocking_processes": [],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/phpstorm/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/phpstorm.png",
+        "logo_sha256": "603004e80a23e0358cf009f88080b607c7a5ccebbe79d5e205582e6b8c465865",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -5565,6 +5745,36 @@
         "category": "developer_tool",
         "tags": [
           "developer-tools"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "royal-tsx",
+        "name": "Royal TSX",
+        "bundle_id": "com.lemonmojo.RoyalTSX.App",
+        "install_path": "/Applications/Royal TSX.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/royal-tsx.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://royaltsx-v6.royalapps.com/updates/royaltsx_6.4.5.1000.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "VXP8K9EDP6",
+        "sha256_universal": "aea06877ff32bba0c9627b162e3bb44473551936708e6a931b95a1ece4127454",
+        "blocking_processes": [],
+        "vendor": "Royalapps",
+        "homepage_url": "https://www.royalapps.com/ts/mac/features",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/royal-tsx.png",
+        "logo_sha256": "b42dffd12b56a5ff6c15bc222a61a1b9beb4fff8017244ed4eff6b64d4939ec4",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -6402,6 +6612,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "thonny",
+        "name": "Thonny",
+        "bundle_id": "org.thonny.Thonny",
+        "install_path": "/Applications/Thonny.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/thonny.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/thonny/thonny/releases/download/v5.0.1/thonny-5.0.1-arm64.pkg",
+          "x86_64": "https://github.com/thonny/thonny/releases/download/v5.0.1/thonny-5.0.1-x64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "2SA9D4CVU8",
+        "sha256_arm64": "d82bcac04b9e010695fbc7a7d176188a5aa731bdcff163f4d3d7a32c6beefe50",
+        "sha256_x86_64": "1bb31ae9fe48c712980e57b0353a051c6e2615ba2cebc164179db134588ac033",
+        "blocking_processes": [],
+        "vendor": "Thonny",
+        "homepage_url": "https://thonny.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thonny.png",
+        "logo_sha256": "760e6127f488e1d89d00f486f1f8efaad34df583599d1a0993311fb3d537f2f2",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "org.thonny.Thonny.component",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "thunderbird",
         "name": "Thunderbird",
         "bundle_id": "org.mozilla.thunderbird",
@@ -6487,6 +6728,35 @@
         "tags": [
           "browser",
           "privacy"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "transmit",
+        "name": "Transmit",
+        "bundle_id": "com.panic.Transmit",
+        "install_path": "/Applications/Transmit.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/transmit.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download-cdn.panic.com/transmit/Transmit%205.11.7.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VE8FC488U5",
+        "sha256_universal": "af7b01ff0346e428426fbd91ea6c3830c4e10243258e39e9fe52fd8eeb5d9dda",
+        "blocking_processes": [],
+        "vendor": "Panic",
+        "homepage_url": "https://panic.com/transmit/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/transmit.png",
+        "logo_sha256": "d4ac01094d48450d1ca973ff07bd560a702cb0daa1b6f2dc1b663593cad1b494",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -7104,6 +7374,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "xbar",
+        "name": "xbar",
+        "bundle_id": "com.xbarapp.app",
+        "install_path": "/Applications/xbar.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/xbar.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/matryer/xbar/releases/download/v2.1.7-beta/xbar.v2.1.7-beta.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "N3H5B92L5N",
+        "sha256_universal": "0a7ea7c40e4d4e2ecce0dae3c9c3773d459ddf5af86744f70c44b9f9901bc73f",
+        "blocking_processes": [],
+        "vendor": "Xbarapp",
+        "homepage_url": "https://xbarapp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xbar.png",
+        "logo_sha256": "0e995d422ca7d932f1e53426b5bd921db144e39141a296579419637abadb6027",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "xcodes-app",
         "name": "Xcodes",
         "bundle_id": "com.xcodesorg.xcodesapp",
@@ -7371,6 +7670,6 @@
       }
     ]
   },
-  "signature": "15a7b7bca12975a95cba358e69bffcba88df2376b03fdb59390a318370721d375a8ec57e4b0792966032cd6765bbea108a1826ca09e05287ea5e806c22ec9e0b",
-  "generated_at": "2026-12-14T00:28:16.172047Z"
+  "signature": "3c1c7e1979c2b4e7364824661d86efec386568b53e49635cc4de4e1d5ab8a400829719d237e17ce6fbd780a341788f15eaeac2bc65d838d8e8386c18cdcf140c",
+  "generated_at": "2026-12-14T00:35:30.367225Z"
 }

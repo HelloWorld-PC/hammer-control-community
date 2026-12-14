@@ -61,9 +61,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func buildMenu() {
         let menu = NSMenu()
 
+        #if ENTERPRISE
+            let openAction = #selector(openHammerControl)
+        #else
+            let openAction = #selector(openPopover)
+        #endif
+
         let open = NSMenuItem(
             title: "Open \(Brand.displayName)",
-            action: #selector(openPopover),
+            action: openAction,
             keyEquivalent: ""
         )
         let settings = NSMenuItem(
@@ -76,16 +82,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             action: #selector(checkStatusNow),
             keyEquivalent: ""
         )
-        let updates = NSMenuItem(
-            title: "Check for Updates…",
-            action: #selector(checkForUpdates),
-            keyEquivalent: ""
-        )
-
         #if ENTERPRISE
             let downloadUpdate = NSMenuItem(
                 title: "Download latest version…",
                 action: #selector(downloadLatestEnterprise),
+                keyEquivalent: ""
+            )
+        #else
+            let updates = NSMenuItem(
+                title: "Check for Updates…",
+                action: #selector(checkForUpdates),
                 keyEquivalent: ""
             )
         #endif
@@ -99,10 +105,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(settings)
         menu.addItem(.separator())
         menu.addItem(status)
-        menu.addItem(updates)
 
         #if ENTERPRISE
             menu.addItem(downloadUpdate)
+        #else
+            menu.addItem(updates)
         #endif
 
         #if !ENTERPRISE
@@ -152,8 +159,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        togglePopover(sender)
+        #if ENTERPRISE
+            openEnterpriseWindow()
+        #else
+            togglePopover(sender)
+        #endif
     }
+
+    #if ENTERPRISE
+        @objc private func openHammerControl() {
+            openEnterpriseWindow()
+        }
+
+        private func openEnterpriseWindow() {
+            NSApp.activate(ignoringOtherApps: true)
+
+            if let window = NSApp.windows.first(where: { $0.title == "Hammer Control" }) {
+                window.makeKeyAndOrderFront(nil)
+            }
+        }
+    #endif
 
     private func togglePopover(_ sender: NSStatusBarButton) {
         if popover.isShown {
@@ -183,7 +208,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openSettings() {
         model.openSettingsOnNextShow = true
-        showPopover()
+
+        #if ENTERPRISE
+            openEnterpriseWindow()
+        #else
+            showPopover()
+        #endif
     }
 
     #if ENTERPRISE
@@ -194,7 +224,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func checkStatusNow() {
         model.showOverviewOnNextShow = true
-        showPopover()
+
+        #if ENTERPRISE
+            openEnterpriseWindow()
+        #else
+            showPopover()
+        #endif
+
         model.refresh()
     }
 

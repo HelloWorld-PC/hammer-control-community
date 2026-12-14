@@ -370,7 +370,7 @@ It checks:
 ## `catalog verify`
 
 ```console
-$ hammer-control catalog verify catalog.json --pq-key keys/catalog.pub
+$ hammer-control catalog verify catalog.json --pq-key keys/pq.pub
 ok: 15 apps, schema version 1
 digest: sha256:c627828c8cff9c4cfd1b696522c7b8ee1f4156f0a81319d43bb2a0938b660c99
 short digest: sha256:c627828c8cff

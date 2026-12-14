@@ -33,7 +33,7 @@ Without `--pq-key`, the output is an unsigned manifest for inspection. Release b
 ## Verify
 
 ```sh
-hammer-control catalog verify catalog.json --pq-key keys/catalog.pub
+hammer-control catalog verify catalog.json --pq-key keys/pq.pub
 ```
 
 ```text

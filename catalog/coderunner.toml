@@ -12,7 +12,7 @@ category = "developer_tool"
 tags = ["developer-tools", "editor"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/coderunner.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/coderunner.png"
 logo_sha256 = "2c74671e1eb776da3f7dfb3c426babeec548e70c4e9915a342910de21f3b1e88"
 sha256_universal = "2a4ff87a8811dc6d67979495d1d2a7380a5f7cd477ce2856ad594629e2ae5be4"
 last_verified_at = "2026-12-13"

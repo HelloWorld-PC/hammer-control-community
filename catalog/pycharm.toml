@@ -16,7 +16,7 @@ category = "developer_tool"
 tags = ["developer-tools", "ide", "python"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/pycharm.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pycharm.png"
 logo_sha256 = "29cd3eacf31bc60fd474b708ce0c43ebbb4bfb01574a8b8e57e521f854e95704"
 [download_url]
 arm64 = "https://download.jetbrains.com/python/pycharm-professional-2026.3.1-aarch64.dmg"

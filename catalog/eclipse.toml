@@ -13,7 +13,7 @@ homepage_url = "https://eclipse.org/"
 category = "developer_tool"
 tags = ["developer-tools", "ide", "java"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/eclipse.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eclipse.png"
 logo_sha256 = "9cb8b582486234e565ab3fce174cbe9244a948f5cdc2d4b97825863693aa3de5"
 [download_url]
 arm64 = "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-java-2026-12-R-macosx-cocoa-aarch64.dmg&r=1"

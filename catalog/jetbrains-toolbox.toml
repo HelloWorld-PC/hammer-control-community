@@ -16,7 +16,7 @@ category = "developer_tool"
 tags = ["developer-tools", "toolchain"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/jetbrains-toolbox.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jetbrains-toolbox.png"
 logo_sha256 = "f219b6785515a399e52a7c385d47c5dc8a0feac8d2800801bf47aef7711d3e29"
 [download_url]
 arm64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg"

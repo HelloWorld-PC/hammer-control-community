@@ -15,7 +15,7 @@ category = "security_agent"
 tags = ["security", "mfa"]
 channel = "stable"
 pkg_receipt_id = "com.duosecurity.duo-device-health"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/duo-desktop.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/duo-desktop.png"
 logo_sha256 = "5d40f764f7b2f991b0180303644be2f4bf4d9ee4d426ccb5ea3745c38809dc04"
 [download_url]
 universal = "https://dl.duosecurity.com/DuoDesktop-7.24.0.0.pkg"

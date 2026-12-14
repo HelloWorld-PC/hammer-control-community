@@ -14,7 +14,7 @@ homepage_url = "https://www.xmind.net/"
 category = "productivity"
 tags = ["productivity", "mind-map"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/xmind.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xmind.png"
 logo_sha256 = "f98faa9ce77a76f45328ebb5c2e808a3c64dee299562524162d80976aef0fdc8"
 [download_url]
 universal = "https://dl3.xmind.net/Xmind-for-macOS-27.01.05089-202611160640.dmg"

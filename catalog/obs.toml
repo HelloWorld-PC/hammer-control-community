@@ -16,7 +16,7 @@ tags = ["productivity", "video", "streaming"]
 channel = "stable"
 self_updating = true
 release_notes_url = "https://github.com/obsproject/obs-studio/releases"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/obs.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/obs.png"
 logo_sha256 = "788bc5659d1a5d7aa337aaa4068fa911f3c88e97afc3cc3478a519b1076b0cd4"
 [download_url]
 universal = "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg"

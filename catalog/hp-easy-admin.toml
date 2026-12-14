@@ -12,7 +12,7 @@ homepage_url = "https://support.hp.com/"
 category = "utility"
 tags = ["utility"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/hp-easy-admin.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hp-easy-admin.png"
 logo_sha256 = "904bcf6ff4e1b706b1c41a49bb4549b97e3816c9727c9aebb76c832b1eb4d107"
 last_verified_at = "2026-12-13"
 [download_url]

@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 sha256_universal = "8ccba3b1cf16e0068272d06e2cba449d06685e92d6431b722618571b7ab2faa3"
 last_verified_at = "2026-12-13"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/opera.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/opera.png"
 logo_sha256 = "25848d8ab7edc929c1c8977bb603616d91cec46859d185210111970399d3c269"
 [download_url]
 universal = "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg"

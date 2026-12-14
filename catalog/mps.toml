@@ -12,7 +12,7 @@ category = "developer_tool"
 tags = ["developer-tools", "ide", "dsl"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/mps.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mps.png"
 logo_sha256 = "370c0afe8423bc6e2a593506b251a17ffdb68abb4fffb797ac3c06c180a96d02"
 sha256_arm64 = "f4252c4d278c9c8e8eea0c0f57fbe42b8d6de559ac2aaa301c0c7d6ad53fa160"
 last_verified_at = "2026-12-13"

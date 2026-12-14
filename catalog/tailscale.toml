@@ -11,7 +11,7 @@ category = "security_agent"
 tags = ["security", "vpn", "mesh"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/tailscale.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tailscale.png"
 logo_sha256 = "e32f66c29c6beb6bb841dc889678fc75979bc304315dce533e64a2ef69c49591"
 sha256_universal = "69f0bc28f15215b8b48b8406683c690980624ef04e7dd665c150d2cd8bd7d5ba"
 last_verified_at = "2026-12-13"

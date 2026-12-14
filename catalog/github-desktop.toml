@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "git"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/github-desktop.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/github-desktop.png"
 logo_sha256 = "26807cdb206923713311250639811bb06fb9ac0c2afda689065c51b0bccad966"
 sha256_arm64 = "75bb26d344a6a480e02a7d8336bb59bfc8464d89fc9999515215b06186dcd3fc"
 sha256_x86_64 = "b5341498fe6da0ecaed274bd8d4aae8e344893b9777e7f91dbc45e810458d31e"

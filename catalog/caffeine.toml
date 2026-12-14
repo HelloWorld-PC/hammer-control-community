@@ -14,7 +14,7 @@ homepage_url = "https://intelliscapesolutions.com/apps/caffeine"
 category = "utility"
 tags = ["utility", "power-management"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/caffeine.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/caffeine.png"
 logo_sha256 = "da33372dd31b97b22ae2ab780db0aa4e2b14ad9e44d803e9435b79b50c401f25"
 [download_url]
 universal = "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg"

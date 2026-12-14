@@ -14,7 +14,7 @@ homepage_url = "https://objective-see.org/products/lulu.html"
 category = "security_agent"
 tags = ["security", "firewall"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/lulu.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lulu.png"
 logo_sha256 = "40a3a755745c2fb685a39b69459d32edac7e6ae9a4028d6e3c927cfd2006191f"
 [download_url]
 universal = "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg"

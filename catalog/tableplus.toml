@@ -15,7 +15,7 @@ category = "developer_tool"
 tags = ["developer-tools", "database"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/tableplus.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tableplus.png"
 logo_sha256 = "13b518bffa6442e7e75a5b8629d77748bca5cea77158ac70791c61d9f02583e6"
 [download_url]
 universal = "https://files.tableplus.com/macos/862/TablePlus.dmg"

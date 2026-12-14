@@ -16,7 +16,7 @@ tags = ["productivity", "diagrams"]
 channel = "stable"
 relaunch_apps = ["draw.io"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/draw.io.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/draw.io.png"
 logo_sha256 = "490ef5f7f0f534de7df6daaca9188229f122871b589df3a6bec33c25f1df78e6"
 [download_url]
 universal = "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-universal-32.8.0.dmg"

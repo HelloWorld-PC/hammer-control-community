@@ -12,7 +12,7 @@ category = "developer_tool"
 tags = ["developer-tools", "electronics", "ide"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/arduino-ide.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/arduino-ide.png"
 logo_sha256 = "67bd28a96d1229c7a50b4b335b0dff9798ae906c7d596547cfa38b0e34454d5b"
 sha256_arm64 = "bd70d36e125943855c27308c97702d69a7017041741a6f123734300424390bf7"
 sha256_x86_64 = "30bfa077dd94cbcb6a87acd8064458530acb3fec70cbc53448645539e638c0b5"

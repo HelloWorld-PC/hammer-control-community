@@ -19,7 +19,7 @@ tags = ["developer-tools", "editor", "ai"]
 channel = "stable"
 relaunch_apps = ["Zed"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/zed.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zed.png"
 logo_sha256 = "e5cb34341a7d7a7ecacc434e66afaf3f8c43bbedd1bab168bacc2c418a40e15d"
 [download_url]
 arm64 = "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg"

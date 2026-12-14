@@ -15,7 +15,7 @@ category = "utility"
 tags = ["utility", "uninstaller"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/appcleaner.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/appcleaner.png"
 logo_sha256 = "23b2ce5ee05af5f1f667c239eb984387a8a3c545a0dc52db1940e390809198cc"
 [download_url]
 universal = "https://www.freemacsoft.net/downloads/AppCleaner_3.7.zip"

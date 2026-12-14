@@ -17,7 +17,7 @@ tags = ["utility", "launcher"]
 channel = "stable"
 relaunch_apps = ["Alfred"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/alfred.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/alfred.png"
 logo_sha256 = "1d837494cbc8644acf9abaad8a926da226343336a8eeee3f2ca43319a7f8f041"
 [download_url]
 universal = "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg"

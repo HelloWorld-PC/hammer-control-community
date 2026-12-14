@@ -15,7 +15,7 @@ category = "productivity"
 tags = ["productivity", "writing"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/grammarly-desktop.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/grammarly-desktop.png"
 logo_sha256 = "8fa5c91249317fb4d1f20708343b4f029004a1205b71c30334ad7b235d714816"
 [download_url]
 universal = "https://download-mac.grammarly.com/Grammarly.dmg"

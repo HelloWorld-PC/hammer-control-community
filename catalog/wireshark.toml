@@ -17,7 +17,7 @@ category = "developer_tool"
 tags = ["developer-tools", "network"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/wireshark.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wireshark.png"
 logo_sha256 = "5a525e90a145b40e247a8870cc3d3f4d20ff62e08ad6bcfb58f638754e61a871"
 [download_url]
 universal = "https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg"

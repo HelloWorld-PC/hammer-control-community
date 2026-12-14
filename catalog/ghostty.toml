@@ -18,7 +18,7 @@ tags = ["developer-tools", "terminal"]
 channel = "stable"
 relaunch_apps = ["Ghostty"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/ghostty.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ghostty.png"
 logo_sha256 = "6c50e31c8de7cbe2cf51f2a872613f417c857161149e63e32cd1915c6b286d97"
 [download_url]
 universal = "https://release.files.ghostty.org/1.4.0/Ghostty.dmg"

@@ -16,7 +16,7 @@ release_notes_url = "https://github.com/godotengine/godot/releases"
 category = "developer_tool"
 tags = ["developer-tools", "game-dev"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/godot.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/godot.png"
 logo_sha256 = "bcfd8ed4d76a9100b1e60981acd247ba40f7098d0ca3764ca994398a6cf30228"
 [download_url]
 arm64 = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip"

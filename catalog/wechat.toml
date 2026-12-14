@@ -16,7 +16,7 @@ tags = ["communication", "chat"]
 channel = "stable"
 relaunch_apps = ["WeChat"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/wechat.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wechat.png"
 logo_sha256 = "d4b4e1faf485ed5fd718a9e4dd04691b505e0cfa5c31bdd6818dcd3b520faf4f"
 [download_url]
 universal = "https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.98_270690.dmg"

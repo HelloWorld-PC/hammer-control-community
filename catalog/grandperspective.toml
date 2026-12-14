@@ -14,7 +14,7 @@ tags = ["utility", "disk-usage"]
 channel = "stable"
 sha256_universal = "e941bb109266cd91864259cdd0d746bb3a68c713160040b960e6e66f3ea71585"
 last_verified_at = "2026-12-13"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/grandperspective.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/grandperspective.png"
 logo_sha256 = "351e5ea144d98cd40daef8b6cb25d7502cbd7adbbdbcc4abc0e8b8a4e872ce32"
 [download_url]
 universal = "https://downloads.sourceforge.net/grandperspectiv/grandperspective/3.8.2/GrandPerspective-3_8_2.dmg"

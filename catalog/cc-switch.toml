@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "ai", "claude-code"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/cc-switch.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cc-switch.png"
 logo_sha256 = "d9713f347f307297e6ca2d0ba36d482d1b7aee59ac24402a7ae85b4b280f3d3b"
 sha256_universal = "3021e5b151516fc1e43d8b5f86e50d5ac20a6a483140ebd68cf3a3b91f352d08"
 last_verified_at = "2026-12-13"

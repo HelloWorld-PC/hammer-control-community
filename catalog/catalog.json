@@ -3480,6 +3480,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "deepseek-harness",
+        "name": "DeepSeek Harness",
+        "bundle_id": "com.deepseek.dsh",
+        "install_path": "/Applications/DeepSeek Harness.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/deepseek-harness.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.1-mac-arm64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "NAN929V4UM",
+        "sha256_arm64": "e60cc97c9bf6499ac630c98e50a96b4440e9fa6096dbf36e4198a34376d2cd43",
+        "blocking_processes": [],
+        "vendor": "DeepSeek",
+        "homepage_url": "https://www.deepseek.com/harness/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deepseek-harness.png",
+        "logo_sha256": "be05f75a694f370d3da4449b83aa5eb90da0061c164686edfe5357e0c4c9e3a1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "agent"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "deskpad",
         "name": "DeskPad",
         "bundle_id": "com.stengo.DeskPad",
@@ -3739,6 +3769,36 @@
           "utility",
           "video",
           "download"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "draw-things",
+        "name": "Draw Things",
+        "bundle_id": "com.liuliu.draw-things",
+        "install_path": "/Applications/Draw Things.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/draw-things.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://static.drawthings.ai/DrawThings-26.1123.0-5b18d539.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6HP3U6Z7P6",
+        "sha256_universal": "5b18d53906bf29c7c6c98949e57c23f91af35a2e503def92b37620968e7a7ea0",
+        "blocking_processes": [],
+        "vendor": "Draw Things",
+        "homepage_url": "https://drawthings.ai/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/draw-things.png",
+        "logo_sha256": "752fde4ffe9bdf826a5bcee2cd92842fa9d803de102fb3c6be043935fd792f3a",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "ai",
+          "image-generation"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -4229,6 +4289,37 @@
         "tags": [
           "security",
           "vpn"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "feishu",
+        "name": "Feishu",
+        "bundle_id": "com.electron.lark",
+        "install_path": "/Applications/Feishu.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/feishu.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/3fd8c7d1/Feishu-darwin_arm64-8.10.10-signed.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "XY6NLV7YTS",
+        "sha256_arm64": "b44a58423d007d30dc6f39cb6b7794e6abbae6c206fa163728beb470b611092b",
+        "blocking_processes": [],
+        "vendor": "ByteDance",
+        "homepage_url": "https://www.feishu.cn/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/feishu.png",
+        "logo_sha256": "76e986849134816496bd8f37e35b401ef74ebca39aabb54ac93d779bcb6fc406",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat",
+          "collaboration"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -6983,6 +7074,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "loop",
+        "name": "Loop",
+        "bundle_id": "com.MrKai77.Loop",
+        "install_path": "/Applications/Loop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/loop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/MrKai77/Loop/releases/download/1.4.2/Loop.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "5F967GYF84",
+        "sha256_universal": "514e97faab3843cdfb8b1859b91333704639a1a2ce580e4f684d75efe007d386",
+        "blocking_processes": [],
+        "vendor": "MrKai77",
+        "homepage_url": "https://github.com/MrKai77/Loop",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/loop.png",
+        "logo_sha256": "88fdc659997a6addf281e780fb1f8c16cf820a7a4621b85abcb402a240dd1a6f",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "window-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "loopback",
         "name": "Loopback",
         "bundle_id": "com.rogueamoeba.Loopback",
@@ -8097,6 +8217,38 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "neovide",
+        "name": "Neovide",
+        "bundle_id": "com.neovide.neovide",
+        "install_path": "/Applications/Neovide.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/neovide-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/neovide/neovide/releases/download/0.17.7/Neovide-aarch64-apple-darwin.dmg",
+          "x86_64": "https://github.com/neovide/neovide/releases/download/0.17.7/Neovide-x86_64-apple-darwin.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "X8CNW77992",
+        "sha256_arm64": "58c48de2d87d2ee396ee119d11b14e29259d9395cd609128613ce3fc2191be84",
+        "sha256_x86_64": "10a2b79461e3f28fa8deffbfa11c9eb5a001c7843921f516156eb6364945f0a4",
+        "blocking_processes": [],
+        "vendor": "Neovide",
+        "homepage_url": "https://github.com/neovide/neovide",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/neovide.png",
+        "logo_sha256": "c9df51191bed2c4e3a0d690cacccdf610d093cb0bfd2e4ccc59c82aff24a8791",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "editor",
+          "neovim"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -11549,6 +11701,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "syntax-highlight",
+        "name": "Syntax Highlight",
+        "bundle_id": "org.sbarex.SourceCodeSyntaxHighlight",
+        "install_path": "/Applications/Syntax Highlight.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/syntax-highlight.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases/download/2.1.32/Syntax.Highlight.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "D5VMCLD3ZK",
+        "sha256_universal": "ceba72f94b089ecfcf92691824608011e8db717265422ce7bbc623911e684a47",
+        "blocking_processes": [],
+        "vendor": "sbarex",
+        "homepage_url": "https://github.com/sbarex/SourceCodeSyntaxHighlight",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/syntax-highlight.png",
+        "logo_sha256": "2201403d43117511c70a7116cc89ce521b7fc89ec3a851603e6da56072845a0b",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "quicklook",
+          "syntax"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "t3-code",
         "name": "T3 Code",
         "bundle_id": "com.t3tools.t3code",
@@ -11676,6 +11858,37 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tablepro",
+        "name": "TablePro",
+        "bundle_id": "com.TablePro",
+        "install_path": "/Applications/TablePro.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tablepro.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-arm64.dmg",
+          "x86_64": "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "D7HJ5TFYCU",
+        "sha256_arm64": "b8d6079922e3ece6f57b1e8b78f8444101665be36635f6a3e5b137a8ad5ba29f",
+        "sha256_x86_64": "db996875f8ec58a7b6f81cfa3e4e9210954ae8f17de0c8f872bbfadc62c029ea",
+        "blocking_processes": [],
+        "vendor": "TablePro",
+        "homepage_url": "https://tablepro.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tablepro.png",
+        "logo_sha256": "54d2cec4b00d333092c5af5083079541a8852c575d79fc06d5fdba11f862febf",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -12104,6 +12317,37 @@
           "remote-access",
           "vnc",
           "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "todoist",
+        "name": "Todoist",
+        "bundle_id": "com.todoist.mac.Todoist",
+        "install_path": "/Applications/Todoist.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/todoist-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg",
+          "x86_64": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-x64-latest.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "S3DD273774",
+        "sha256_arm64": "6a12f8b1b09c94423c1fd8decf95fa46292114e9bbb1f9846b50c906116b4bd8",
+        "sha256_x86_64": "1b27f66ce60e457352a8f2ea695960effc02429a661bb9264d12aaebdb037fa8",
+        "blocking_processes": [],
+        "vendor": "Doist",
+        "homepage_url": "https://todoist.com/home",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/todoist.png",
+        "logo_sha256": "02e7c45e52f0b61bf1ddfee0b25461b120ccb4ebda358bea23c9b206417c35c6",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "tasks"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -13772,6 +14016,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "zap",
+        "name": "ZAP",
+        "bundle_id": "org.zaproxy.zap.ZAP",
+        "install_path": "/Applications/ZAP.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/zap.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_aarch64.dmg",
+          "x86_64": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Z68SAQG5BR",
+        "sha256_arm64": "0a5828978d422b50b3c7b6a1c605a149d7c72b7019b4a1390a68ab8757f387b8",
+        "sha256_x86_64": "c46cee2800a1889f955acc6fb699a94ebed7e1ab2ec064510487d316162226c0",
+        "blocking_processes": [],
+        "vendor": "ZAP",
+        "homepage_url": "https://www.zaproxy.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zap.png",
+        "logo_sha256": "558c6a00397e06eacb3ef1a22bea0894c762fb3f6b94168fc2b347745c0853c9",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "web",
+          "proxy"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "zed",
         "name": "Zed",
         "bundle_id": "dev.zed.Zed",
@@ -13972,6 +14248,6 @@
       }
     ]
   },
-  "signature": "7e339aa594a404b4fb0476dcd86010b6c6936029b43d826d337e48010cec27cb0cea4f35de577980ef374a58d427c3257ca13649762a844a0a662edfa640e601",
-  "generated_at": "2026-12-14T12:57:29.833578Z"
+  "signature": "8d3799682f6ba4b0c673e860ab87b28dafda0e27fba7918e5f91237f1678a57279fdeed78daf1a30d87a655495e8f4c8cf12a1cdce9e2056abb72a703e71df0d",
+  "generated_at": "2026-12-14T13:12:51.781683Z"
 }

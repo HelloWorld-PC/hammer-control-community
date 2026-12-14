@@ -1,0 +1,24 @@
+id = "syntax-highlight"
+name = "Syntax Highlight"
+bundle_id = "org.sbarex.SourceCodeSyntaxHighlight"
+install_path = "/Applications/Syntax Highlight.app"
+installer_type = "zip"
+expected_team_id = "D5VMCLD3ZK"
+
+vendor = "sbarex"
+homepage_url = "https://github.com/sbarex/SourceCodeSyntaxHighlight"
+category = "utility"
+tags = ["utility", "quicklook", "syntax"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/syntax-highlight.png"
+logo_sha256 = "2201403d43117511c70a7116cc89ce521b7fc89ec3a851603e6da56072845a0b"
+sha256_universal = "ceba72f94b089ecfcf92691824608011e8db717265422ce7bbc623911e684a47"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases/download/2.1.32/Syntax.Highlight.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/syntax-highlight.json"
+json_pointer = "/version"

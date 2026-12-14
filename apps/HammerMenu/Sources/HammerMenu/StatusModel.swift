@@ -773,13 +773,37 @@ final class StatusModel: ObservableObject {
             guard granted else {
                 notificationsEnabled = false
                 UserDefaults.standard.set(false, forKey: notificationsKey)
-                error = "Notifications are disabled in System Settings."
+                error = "Notifications are off. Enable Hammer Control in System Settings."
+                showToast(
+                    title: "Notifications are off",
+                    detail: "Enable Hammer Control in System Settings.",
+                    kind: .info,
+                    duration: 5
+                )
+                openNotificationSettings()
                 return
             }
         }
 
         notificationsEnabled = enabled
         UserDefaults.standard.set(enabled, forKey: notificationsKey)
+    }
+
+    /// Open the notification pane for this app. The id variant selects the app
+    /// where macOS supports it; the plain pane is the fallback.
+    func openNotificationSettings() {
+        let bundleID = Bundle.main.bundleIdentifier ?? ""
+        let candidates = [
+            "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=\(bundleID)",
+            "x-apple.systempreferences:com.apple.Notifications-Settings.extension",
+            "x-apple.systempreferences:com.apple.preference.notifications",
+        ]
+
+        for candidate in candidates {
+            if let url = URL(string: candidate), NSWorkspace.shared.open(url) {
+                return
+            }
+        }
     }
 
     /// Environment passed to the engine, including the claim's catalog key on

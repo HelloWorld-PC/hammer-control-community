@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "gimp"
 name = "GIMP"
-bundle_id = "org.gimp.gimp-3.2"
+bundle_id = "org.gimp.gimp"
 install_path = "/Applications/GIMP.app"
 installer_type = "dmg"
 expected_team_id = "T25BQ8HSJF"

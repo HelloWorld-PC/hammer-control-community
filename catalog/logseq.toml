@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "logseq"
 name = "Logseq"
-bundle_id = "com.electron.logseq"
+bundle_id = "com.logseq.logseq"
 install_path = "/Applications/Logseq.app"
 installer_type = "dmg"
 expected_team_id = "K378MFWK59"

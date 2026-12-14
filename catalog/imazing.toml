@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "imazing"
 name = "iMazing"
-bundle_id = "com.DigiDNA.iMazing3.7.0.25729Mac"
+bundle_id = "com.DigiDNA.iMazing3Mac"
 install_path = "/Applications/iMazing.app"
 installer_type = "dmg"
 expected_team_id = "J5PR93692Y"

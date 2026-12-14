@@ -2,10 +2,10 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "onionshare"
 name = "OnionShare"
-bundle_id = "org.onionshare.onionshare"
+bundle_id = "OnionShare"
 install_path = "/Applications/OnionShare.app"
 installer_type = "dmg"
-expected_team_id = "N9B95FDWH4"
+expected_team_id = "G762K6CH36"
 
 vendor = "Onionshare"
 homepage_url = "https://onionshare.org/"

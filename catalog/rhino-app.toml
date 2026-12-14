@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "rhino-app"
 name = "Rhino 8"
-bundle_id = "com.mcneel.rhinoceros"
+bundle_id = "com.mcneel.rhinoceros.8"
 install_path = "/Applications/Rhino 8.app"
 installer_type = "dmg"
 expected_team_id = "D6XDM4N99E"

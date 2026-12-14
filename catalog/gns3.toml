@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "gns3"
 name = "GNS3"
-bundle_id = "net.gns3"
+bundle_id = "com.gns3.gns3"
 install_path = "/Applications/GNS3.app"
 installer_type = "dmg"
 expected_team_id = "5C3VHX9RG5"

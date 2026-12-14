@@ -1,8 +1,8 @@
 # Generated from Installomator label "shotcut" and Homebrew cask "shotcut".
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "shotcut"
-name = "shotcut"
-bundle_id = "com.meltytech.Shotcut"
+name = "Shotcut"
+bundle_id = "com.Meltytech.Shotcut"
 install_path = "/Applications/Shotcut.app"
 installer_type = "dmg"
 expected_team_id = "Y6RX44QG2G"

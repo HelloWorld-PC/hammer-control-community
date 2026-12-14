@@ -1,6 +1,6 @@
 id = "tableau"
 name = "Tableau Desktop"
-bundle_id = "com.tableausoftware.Desktop.app"
+bundle_id = "com.tableausoftware.tableaudesktop"
 install_path = "/Applications/Tableau Desktop.app"
 installer_type = "pkg_in_dmg"
 install_mode = "update_only"

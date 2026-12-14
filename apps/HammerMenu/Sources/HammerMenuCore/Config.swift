@@ -96,10 +96,7 @@ public enum Config {
         return FileManager.default.isExecutableFile(atPath: expanded)
     }
 
-    public static func update(_ updates: [String: String]) throws {
-        let existing = (try? String(contentsOf: reportConfigURL, encoding: .utf8)) ?? ""
-        let text = updatedLines(existing: existing, updates: updates)
-
+    public static func ensureSupportDirectory() throws {
         try FileManager.default.createDirectory(
             at: supportDirectory,
             withIntermediateDirectories: true
@@ -108,6 +105,13 @@ public enum Config {
             [.posixPermissions: 0o700],
             ofItemAtPath: supportDirectory.path
         )
+    }
+
+    public static func update(_ updates: [String: String]) throws {
+        let existing = (try? String(contentsOf: reportConfigURL, encoding: .utf8)) ?? ""
+        let text = updatedLines(existing: existing, updates: updates)
+
+        try ensureSupportDirectory()
         try text.write(to: reportConfigURL, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes(
             [.posixPermissions: 0o600],

@@ -23,6 +23,9 @@ pub enum CatalogCommand {
         /// Sign with this private key
         #[arg(long)]
         key: Option<PathBuf>,
+        /// Also sign with this ML-DSA-65 private key
+        #[arg(long)]
+        pq_key: Option<PathBuf>,
     },
     /// Lint TOML entries for catalog hygiene
     Lint {
@@ -32,13 +35,28 @@ pub enum CatalogCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Sign an arbitrary release file, such as the update manifest
+    SignManifest {
+        /// Private key file
+        #[arg(long)]
+        key: PathBuf,
+        /// File to sign
+        #[arg(long)]
+        file: PathBuf,
+        /// Output signature path
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Verify a signed manifest
     Verify {
         /// Signed manifest JSON
         manifest: PathBuf,
-        /// Public key file
+        /// Public key file for an Ed25519-signed manifest
         #[arg(long)]
-        key: PathBuf,
+        key: Option<PathBuf>,
+        /// Also verify this ML-DSA-65 public key
+        #[arg(long)]
+        pq_key: Option<PathBuf>,
     },
     /// Export the current catalog as Markdown or JSON
     Export {
@@ -76,9 +94,19 @@ pub async fn run(
 ) -> Result<()> {
     match command {
         CatalogCommand::Keygen { out } => keygen(&out),
-        CatalogCommand::Build { dir, out, key } => build(&dir, &out, key.as_deref()),
+        CatalogCommand::Build {
+            dir,
+            out,
+            key,
+            pq_key,
+        } => build(&dir, &out, key.as_deref(), pq_key.as_deref()),
         CatalogCommand::Lint { dir, json } => lint(&dir, json),
-        CatalogCommand::Verify { manifest, key } => verify(&manifest, &key),
+        CatalogCommand::SignManifest { key, file, out } => sign_file(&key, &file, &out),
+        CatalogCommand::Verify {
+            manifest,
+            key,
+            pq_key,
+        } => verify(&manifest, key.as_deref(), pq_key.as_deref()),
         CatalogCommand::Export { format, out } => {
             let source = catalog.unwrap_or("catalog");
             catalog_report::export(source, catalog_key, format, out.as_deref()).await
@@ -102,6 +130,37 @@ pub async fn run(
             .await
         }
     }
+}
+
+fn sign_file(key: &Path, file: &Path, out: &Path) -> Result<()> {
+    let signing = manifest::read_signing_key(key)?;
+    let bytes = std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))?;
+    let signature = manifest::sign_bytes(&bytes, &signing);
+    std::fs::write(out, format!("{signature}\n")).map_err(|e| format!("{}: {e}", out.display()))?;
+    println!("wrote {}", out.display());
+    Ok(())
+}
+
+fn read_pq_seed(path: &Path) -> Result<Vec<u8>> {
+    let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let seed = patch_engine_core::pq::decode_hex(&text)?;
+
+    if seed.len() != patch_engine_core::pq::SEED_LEN {
+        return Err(format!("{}: seed must be 32 bytes", path.display()).into());
+    }
+
+    Ok(seed)
+}
+
+fn read_pq_public(path: &Path) -> Result<Vec<u8>> {
+    let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let public = patch_engine_core::pq::decode_hex(&text)?;
+
+    if public.len() != patch_engine_core::pq::PUBLIC_KEY_LEN {
+        return Err(format!("{}: public key must be 1952 bytes", path.display()).into());
+    }
+
+    Ok(public)
 }
 
 fn keygen(out: &Path) -> Result<()> {
@@ -129,17 +188,31 @@ fn keygen(out: &Path) -> Result<()> {
     Ok(())
 }
 
-fn build(dir: &Path, out: &Path, key: Option<&Path>) -> Result<()> {
+fn build(dir: &Path, out: &Path, key: Option<&Path>, pq_key: Option<&Path>) -> Result<()> {
     let apps = catalog::load_dir(dir)?;
     let manifest = manifest::Manifest::from_apps(apps);
 
-    let (json, signed) = if let Some(key_path) = key {
-        let signing = manifest::read_signing_key(key_path)?;
-        let generated_at = jiff::Timestamp::now().to_string();
-        let signed = manifest::sign_at(&manifest, &signing, Some(generated_at))?;
-        (signed.to_pretty_json()?, true)
-    } else {
-        (manifest.to_pretty_json()?, false)
+    let (json, signed) = match (key, pq_key) {
+        (Some(key_path), Some(pq_path)) => {
+            let signing = manifest::read_signing_key(key_path)?;
+            let pq_seed = read_pq_seed(pq_path)?;
+            let generated_at = jiff::Timestamp::now().to_string();
+            let signed = manifest::sign_at_dual(&manifest, &signing, &pq_seed, Some(generated_at))?;
+            (signed.to_pretty_json()?, true)
+        }
+        (Some(key_path), None) => {
+            let signing = manifest::read_signing_key(key_path)?;
+            let generated_at = jiff::Timestamp::now().to_string();
+            let signed = manifest::sign_at(&manifest, &signing, Some(generated_at))?;
+            (signed.to_pretty_json()?, true)
+        }
+        (None, Some(pq_path)) => {
+            let pq_seed = read_pq_seed(pq_path)?;
+            let generated_at = jiff::Timestamp::now().to_string();
+            let signed = manifest::sign_pq(&manifest, &pq_seed, Some(generated_at))?;
+            (signed.to_pretty_json()?, true)
+        }
+        (None, None) => (manifest.to_pretty_json()?, false),
     };
 
     if let Some(parent) = out.parent().filter(|parent| !parent.as_os_str().is_empty()) {
@@ -394,10 +467,22 @@ fn valid_min_os(value: &str) -> bool {
         })
 }
 
-fn verify(path: &Path, key_path: &Path) -> Result<()> {
+fn verify(path: &Path, key_path: Option<&Path>, pq_key: Option<&Path>) -> Result<()> {
     let signed = manifest::read_signed_manifest(path)?;
-    let key = manifest::read_verifying_key(key_path)?;
-    signed.verify(&key)?;
+
+    if let Some(key_path) = key_path {
+        let key = manifest::read_verifying_key(key_path)?;
+        signed.verify(&key)?;
+    }
+
+    if let Some(pq_path) = pq_key {
+        let public = read_pq_public(pq_path)?;
+        signed.verify_pq_any(&[public])?;
+    }
+
+    if key_path.is_none() && pq_key.is_none() {
+        return Err("pass --key, --pq-key or both".into());
+    }
     println!(
         "ok: {} apps, schema version {}",
         signed.manifest.apps.len(),

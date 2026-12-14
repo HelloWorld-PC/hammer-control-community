@@ -8,22 +8,33 @@
 # development trust root is not replaced.
 set -eu
 
-KEY=${1:?usage: release-catalog-sign.sh <private-key> <public-key> [output]}
-PUB=${2:?usage: release-catalog-sign.sh <private-key> <public-key> [output]}
+KEY=${1:-}
+PUB=${2:-}
 OUT=${3:-dist/catalog.json}
 
-if [ ! -f "$KEY" ]; then
-  echo "missing private key: $KEY" >&2
-  exit 1
-fi
-if [ ! -f "$PUB" ]; then
-  echo "missing public key: $PUB" >&2
-  exit 1
-fi
-
 mkdir -p "$(dirname "$OUT")"
-cargo run -q -p patch-engine -- catalog build catalog --out "$OUT" --key "$KEY"
-cargo run -q -p patch-engine -- catalog verify "$OUT" --key "$PUB"
+
+if [ -n "${PQ_KEY:-}" ]; then
+  if [ -z "${PQ_PUB:-}" ]; then
+    echo "PQ_KEY is set but PQ_PUB is not" >&2
+    exit 1
+  fi
+
+  cargo run -q -p patch-engine -- catalog build catalog --out "$OUT" --pq-key "$PQ_KEY"
+  cargo run -q -p patch-engine -- catalog verify "$OUT" --pq-key "$PQ_PUB"
+else
+  if [ -z "$KEY" ] || [ ! -f "$KEY" ]; then
+    echo "missing private key, or set PQ_KEY" >&2
+    exit 1
+  fi
+  if [ -z "$PUB" ] || [ ! -f "$PUB" ]; then
+    echo "missing public key, or set PQ_KEY" >&2
+    exit 1
+  fi
+
+  cargo run -q -p patch-engine -- catalog build catalog --out "$OUT" --key "$KEY"
+  cargo run -q -p patch-engine -- catalog verify "$OUT" --key "$PUB"
+fi
 
 echo
 echo "signed release catalog: $OUT"

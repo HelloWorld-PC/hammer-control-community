@@ -20,11 +20,13 @@ struct ReleaseInfo: Identifiable, Sendable {
 
 enum UpdateChecker {
     static var manifestURL: URL {
-        if let raw = ProcessInfo.processInfo.environment["HAMMER_UPDATE_MANIFEST_URL"],
-           let url = URL(string: raw)
-        {
-            return url
-        }
+        #if DEBUG
+            if let raw = ProcessInfo.processInfo.environment["HAMMER_UPDATE_MANIFEST_URL"],
+               let url = URL(string: raw)
+            {
+                return url
+            }
+        #endif
 
         return URL(
             string: "https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/HammerControl-latest.json"
@@ -51,6 +53,12 @@ enum UpdateChecker {
             throw UpdateCheckError(message: "The update manifest is unavailable.")
         }
 
+        guard data.count <= 1_000_000 else {
+            throw UpdateCheckError(message: "The update manifest is too large.")
+        }
+
+        try await verifyPostQuantumManifest(data)
+
         struct Payload: Decodable {
             let version: String
             let minMacOS: String?
@@ -60,6 +68,7 @@ enum UpdateChecker {
             let releaseURL: String?
             let notes: String?
             let publishedAt: String?
+            let edition: String?
 
             enum CodingKeys: String, CodingKey {
                 case version
@@ -70,10 +79,31 @@ enum UpdateChecker {
                 case releaseURL = "release_url"
                 case notes
                 case publishedAt = "published_at"
+                case edition
             }
         }
 
         let payload = try JSONDecoder().decode(Payload.self, from: data)
+
+        guard UpdateManifestPolicy.validVersion(payload.version) else {
+            throw UpdateCheckError(message: "The update manifest has an invalid version.")
+        }
+
+        guard UpdateManifestPolicy.editionMatches(payload.edition, expected: Brand.edition.rawValue) else {
+            throw UpdateCheckError(message: "The update manifest is for another edition.")
+        }
+
+        if let pkg = payload.pkgURL {
+            guard UpdateManifestPolicy.allowedPackageURL(pkg) else {
+                throw UpdateCheckError(message: "The update package host is not allowed.")
+            }
+        }
+
+        if let sha = payload.pkgSHA256 {
+            guard UpdateManifestPolicy.validSHA256(sha) else {
+                throw UpdateCheckError(message: "The update checksum is invalid.")
+            }
+        }
         let releaseURL = URL(string: payload.releaseURL ?? "")
             ?? URL(string: "https://github.com/HelloWorld-PC/patch-engine/releases")!
 
@@ -87,6 +117,62 @@ enum UpdateChecker {
             notes: payload.notes ?? "Release notes are available on the release page.",
             publishedAt: payload.publishedAt
         )
+    }
+
+    /// Verify the ML-DSA signature with the engine binary. The engine embeds the
+    /// release PQ public key; CryptoKit does not expose ML-DSA on macOS.
+    private static func verifyPostQuantumManifest(_ data: Data) async throws {
+        let signatureURL = manifestURL.appendingPathExtension("sig.mldsa")
+        var request = URLRequest(url: signatureURL)
+        request.setValue("text/plain", forHTTPHeaderField: "Accept")
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+
+        let (signatureData, response) = try await URLSession.shared.data(for: request)
+
+        guard let http = response as? HTTPURLResponse,
+              http.statusCode == 200,
+              signatureData.count <= 8192,
+              let signature = String(data: signatureData, encoding: .utf8)
+        else {
+            throw UpdateCheckError(message: "The post-quantum manifest signature is unavailable.")
+        }
+
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("hammer-pq-\(UUID().uuidString)", isDirectory: true)
+
+        defer {
+            try? FileManager.default.removeItem(at: directory)
+        }
+
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        } catch {
+            throw UpdateCheckError(message: "The post-quantum check could not be prepared.")
+        }
+
+        let manifestPath = directory.appendingPathComponent("manifest.json")
+        let signaturePath = directory.appendingPathComponent("manifest.sig")
+
+        do {
+            try data.write(to: manifestPath)
+            try signature.write(to: signaturePath, atomically: true, encoding: .utf8)
+        } catch {
+            throw UpdateCheckError(message: "The post-quantum check could not be prepared.")
+        }
+
+        let result = await ProcessRunner.run(
+            executable: Config.patchEngineBinary,
+            arguments: [
+                "pq", "verify",
+                "--file", manifestPath.path,
+                "--signature", signaturePath.path,
+            ],
+            timeout: 20
+        )
+
+        if case .failure(let error) = result {
+            throw UpdateCheckError(message: "The post-quantum manifest signature is not valid. \(error.message)")
+        }
     }
 
     private static func githubRelease() async throws -> ReleaseInfo {

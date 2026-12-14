@@ -34,6 +34,15 @@ pub struct InstallRequest {
     pub installed_version_key: String,
     pub expected_team_id: String,
     pub artifact_path: String,
+    /// Canonical signed catalog bytes, hex encoded. The helper verifies the
+    /// signature and derives the install spec from this, not from the caller.
+    pub catalog_manifest_hex: String,
+    /// Hex Ed25519 signature over the canonical catalog bytes, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub catalog_signature: Option<String>,
+    /// Optional hex ML-DSA-65 signature over the same bytes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub catalog_ml_dsa_65: Option<String>,
 }
 
 impl InstallRequest {
@@ -79,6 +88,18 @@ impl InstallRequest {
                 "unsupported installed_version_key {:?}",
                 self.installed_version_key
             ));
+        }
+        if self.catalog_manifest_hex.trim().is_empty() {
+            return Err("catalog_manifest_hex is empty".into());
+        }
+        if self.catalog_signature.is_none() && self.catalog_ml_dsa_65.is_none() {
+            return Err("the request needs a catalog signature".into());
+        }
+
+        if let Some(signature) = &self.catalog_signature {
+            if signature.len() != 128 || !signature.chars().all(|c| c.is_ascii_hexdigit()) {
+                return Err("catalog_signature must be 128 hex characters".into());
+            }
         }
         Ok(())
     }
@@ -137,6 +158,9 @@ mod tests {
             installed_version_key: "short".into(),
             expected_team_id: "BQR82RBBHL".into(),
             artifact_path: "/Users/me/Library/Caches/patch-engine/slack.pkg".into(),
+            catalog_manifest_hex: "7b7d".into(),
+            catalog_signature: Some("00".repeat(64)),
+            catalog_ml_dsa_65: None,
         }
     }
 

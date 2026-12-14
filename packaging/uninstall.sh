@@ -112,9 +112,11 @@ remove_dir "/Library/Application Support/Hammer Control"
 if [ -n "$console_home" ]; then
   if [ "$KEEP_STATE" -ne 1 ]; then
     remove_dir "$console_home/Library/Application Support/patch-engine"
+    remove_dir "$console_home/Library/Application Support/hammer-control"
   fi
   if [ "$KEEP_LOGS" -ne 1 ]; then
     remove_dir "$console_home/Library/Logs/patch-engine"
+    remove_dir "$console_home/Library/Logs/hammer-control"
   fi
 fi
 

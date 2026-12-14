@@ -10,8 +10,16 @@ enum UpdateInstaller {
             )
         }
 
-        guard pkgURL.scheme?.lowercased() == "https" else {
-            throw UpdateInstallError(message: "The installer URL must use https.")
+        guard UpdateManifestPolicy.allowedPackageURL(pkgURL.absoluteString) else {
+            throw UpdateInstallError(message: "The installer host is not allowed.")
+        }
+
+        guard UpdateManifestPolicy.validVersion(release.version) else {
+            throw UpdateInstallError(message: "The release version is invalid.")
+        }
+
+        guard UpdateManifestPolicy.validSHA256(expected) else {
+            throw UpdateInstallError(message: "The release checksum is invalid.")
         }
 
         if let minimum = release.minMacOS, !supports(minimum) {
@@ -56,7 +64,7 @@ enum UpdateInstaller {
         case .failure(let error):
             throw UpdateInstallError(message: "The installer signature is not valid. \(error.message)")
         case .success(let output):
-            guard output.stdout.contains("PU4229499S") else {
+            guard UpdateManifestPolicy.teamID(fromPkgutilOutput: output.stdout) == "PU4229499S" else {
                 throw UpdateInstallError(
                     message: "The installer was not signed by the Hammer Control team."
                 )
@@ -73,7 +81,56 @@ enum UpdateInstaller {
             throw UpdateInstallError(message: "macOS did not accept the installer. \(error.message)")
         }
 
+        guard let packageVersion = await packageVersion(at: destination) else {
+            throw UpdateInstallError(message: "The installer version could not be verified.")
+        }
+
+        guard packageVersion == release.version else {
+            throw UpdateInstallError(
+                message: "The installer version does not match the update manifest."
+            )
+        }
+
         return destination
+    }
+
+    /// Expand the signed package and read its own version. This stops a signed
+    /// manifest from pointing at an older package with a newer version label.
+    private static func packageVersion(at url: URL) async -> String? {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("hammer-update-\(UUID().uuidString)", isDirectory: true)
+        let expanded = directory.appendingPathComponent("expanded", isDirectory: true)
+
+        defer {
+            try? FileManager.default.removeItem(at: directory)
+        }
+
+        do {
+            try FileManager.default.createDirectory(
+                at: expanded,
+                withIntermediateDirectories: true
+            )
+        } catch {
+            return nil
+        }
+
+        let result = await ProcessRunner.run(
+            executable: "/usr/sbin/pkgutil",
+            arguments: ["--expand", url.path, expanded.path],
+            timeout: 120
+        )
+
+        guard case .success = result else {
+            return nil
+        }
+
+        let info = expanded.appendingPathComponent("PackageInfo")
+
+        guard let xml = try? String(contentsOf: info, encoding: .utf8) else {
+            return nil
+        }
+
+        return UpdateManifestPolicy.packageVersion(fromPackageInfo: xml)
     }
 
     private static func supports(_ minimum: String) -> Bool {

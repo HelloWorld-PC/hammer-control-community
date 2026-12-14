@@ -17,9 +17,12 @@ const MAX_RESPONSE: u64 = 64 * 1024;
 pub fn install_via_helper(request: &InstallRequest) -> Result<InstallResponse> {
     request.validate()?;
 
+    #[cfg(debug_assertions)]
     let socket = std::env::var_os("PATCH_ENGINE_HELPER_SOCKET")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(SOCKET_PATH));
+    #[cfg(not(debug_assertions))]
+    let socket = PathBuf::from(SOCKET_PATH);
     let mut stream =
         UnixStream::connect(&socket).map_err(|e| format!("{}: {e}", socket.display()))?;
     stream

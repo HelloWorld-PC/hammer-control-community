@@ -46,19 +46,12 @@ async fn run_macos(dry_run: bool) -> Result<()> {
         schedule.status(),
     );
 
-    let Some(base) = profile
-        .control_plane_url
-        .clone()
-        .or_else(|| std::env::var("HAMMER_URL").ok())
-    else {
-        println!("fleet reporting is not configured");
-        return Ok(());
-    };
-    let Some(token) = profile
-        .ingest_token
-        .clone()
-        .or_else(|| std::env::var("HAMMER_INGEST_TOKEN").ok())
-        .filter(|token| !token.trim().is_empty())
+    let Some((base, token)) = resolve_target(
+        profile.control_plane_url.clone(),
+        profile.ingest_token.clone(),
+        std::env::var("HAMMER_URL").ok(),
+        std::env::var("HAMMER_INGEST_TOKEN").ok(),
+    )?
     else {
         println!("fleet reporting is not configured");
         return Ok(());
@@ -145,6 +138,24 @@ fn normalize_base(raw: String) -> Result<String> {
     Ok(trimmed)
 }
 
+/// A managed profile must supply both values. Falling back to the environment
+/// for only one of them would let a local user redirect the profile token.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn resolve_target(
+    profile_url: Option<String>,
+    profile_token: Option<String>,
+    env_url: Option<String>,
+    env_token: Option<String>,
+) -> crate::Result<Option<(String, String)>> {
+    let clean = |value: Option<String>| value.filter(|text| !text.trim().is_empty());
+
+    match (clean(profile_url), clean(profile_token)) {
+        (Some(url), Some(token)) => Ok(Some((url, token))),
+        (None, None) => Ok(clean(env_url).zip(clean(env_token))),
+        _ => Err("the managed profile must set both control_plane_url and ingest_token".into()),
+    }
+}
+
 #[cfg(all(test, target_os = "macos"))]
 mod tests {
     use super::*;
@@ -174,6 +185,42 @@ mod tests {
         assert_eq!(envelope["asset"]["machine_id"], "sha256:test");
         assert_eq!(envelope["asset"]["serial"], "C02TEST");
         assert!(envelope["report_id"].as_str().is_some());
+    }
+
+    #[test]
+    fn managed_profile_requires_both_values() {
+        assert!(resolve_target(
+            Some("https://cp".into()),
+            None,
+            Some("https://env".into()),
+            Some("t".into())
+        )
+        .is_err());
+        assert!(resolve_target(
+            None,
+            Some("t".into()),
+            Some("https://env".into()),
+            Some("t".into())
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn environment_is_only_used_without_a_profile() {
+        let target = resolve_target(None, None, Some("https://env".into()), Some("t".into()))
+            .unwrap()
+            .unwrap();
+        assert_eq!(target, ("https://env".into(), "t".into()));
+
+        let target = resolve_target(
+            Some("https://cp".into()),
+            Some("profile-token".into()),
+            Some("https://env".into()),
+            Some("env-token".into()),
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(target, ("https://cp".into(), "profile-token".into()));
     }
 
     #[test]

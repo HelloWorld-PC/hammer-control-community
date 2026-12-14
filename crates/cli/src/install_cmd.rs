@@ -10,7 +10,7 @@ use patch_engine_macos::InstallSpec;
 use patch_engine_protocol::helper::InstallRequest;
 
 #[cfg(target_os = "macos")]
-use crate::catalog_load;
+use crate::catalog_load::{self, LoadedCatalog};
 
 /// Result of one app install, shared by `install`, `run` and `plan`.
 #[cfg(target_os = "macos")]
@@ -72,7 +72,7 @@ async fn run_macos(
         return Ok(());
     }
 
-    let summary = install_app(fetcher, app, user_mode).await?;
+    let summary = install_app(fetcher, app, &catalog, user_mode).await?;
     println!("{}", summary.message);
     Ok(())
 }
@@ -82,6 +82,7 @@ async fn run_macos(
 pub(crate) async fn install_app(
     fetcher: &Fetcher,
     app: &App,
+    catalog: &LoadedCatalog,
     user_mode: bool,
 ) -> Result<InstallSummary> {
     let arch = std::env::consts::ARCH;
@@ -151,6 +152,9 @@ pub(crate) async fn install_app(
             installed_version_key: app.installed_version_key.as_str().into(),
             expected_team_id: app.expected_team_id.clone(),
             artifact_path: download.path.display().to_string(),
+            catalog_manifest_hex: catalog.manifest.to_hex()?,
+            catalog_signature: catalog.signature.clone(),
+            catalog_ml_dsa_65: catalog.ml_dsa_65.clone(),
         };
         let response = patch_engine_macos::install_via_helper(&request)?;
         if !response.ok {

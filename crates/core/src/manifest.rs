@@ -40,6 +40,17 @@ impl Manifest {
         Ok(serde_json::to_vec(self)?)
     }
 
+    /// Hex encoding of the canonical bytes, safe to send over the helper socket.
+    pub fn to_hex(&self) -> Result<String> {
+        Ok(crate::hex::encode(&self.to_bytes()?))
+    }
+
+    /// Parse canonical bytes previously produced by [`Self::to_hex`].
+    pub fn from_hex(text: &str) -> Result<Self> {
+        let bytes = crate::hex::decode(text)?;
+        serde_json::from_slice(&bytes).map_err(|e| format!("catalog manifest: {e}").into())
+    }
+
     /// SHA-256 of the canonical manifest bytes, prefixed with `sha256:`.
     ///
     /// Canonicalisation comes from `to_bytes`, so whitespace or key order in
@@ -94,11 +105,15 @@ impl Manifest {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SignedManifest {
     pub manifest: Manifest,
-    pub signature: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub signature: Option<String>,
     /// When `catalog build` produced this envelope. Informational only: the
     /// signature covers the canonical manifest bytes, never this field.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generated_at: Option<String>,
+    /// Detached ML-DSA-65 signature over the canonical manifest bytes, hex encoded.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ml_dsa_65: Option<String>,
 }
 
 /// Shorten a `sha256:<hex>` digest to `sha256:<first 12 hex>`.
@@ -111,7 +126,11 @@ impl SignedManifest {
     /// Verify the signature over the canonical manifest bytes.
     pub fn verify(&self, key: &VerifyingKey) -> Result<()> {
         let bytes = self.manifest.to_bytes()?;
-        let signature = decode_signature(&self.signature)?;
+        let signature = decode_signature(
+            self.signature
+                .as_deref()
+                .ok_or("catalog has no Ed25519 signature")?,
+        )?;
         key.verify(&bytes, &signature)
             .map_err(|_| "catalog signature does not match")?;
         self.manifest.check_schema_version()?;
@@ -127,7 +146,11 @@ impl SignedManifest {
             return Err("signed catalog requires a public key".into());
         }
         let bytes = self.manifest.to_bytes()?;
-        let signature = decode_signature(&self.signature)?;
+        let signature = decode_signature(
+            self.signature
+                .as_deref()
+                .ok_or("catalog has no Ed25519 signature")?,
+        )?;
         if !keys
             .iter()
             .any(|key| key.verify(&bytes, &signature).is_ok())
@@ -136,6 +159,52 @@ impl SignedManifest {
         }
         self.manifest.check_schema_version()?;
         self.manifest.validate()
+    }
+
+    /// Verify the ML-DSA-65 signature with any of the trusted keys.
+    pub fn verify_pq_any(&self, keys: &[Vec<u8>]) -> Result<()> {
+        if keys.is_empty() {
+            return Err("signed catalog requires an ML-DSA public key".into());
+        }
+
+        let signature = self
+            .ml_dsa_65
+            .as_deref()
+            .ok_or("catalog has no ML-DSA signature")?;
+        let signature = crate::pq::decode_hex(signature)?;
+        let bytes = self.manifest.to_bytes()?;
+
+        if !keys
+            .iter()
+            .any(|key| crate::pq::verify(&bytes, &signature, key).is_ok())
+        {
+            return Err("catalog ML-DSA signature does not match any trusted key".into());
+        }
+
+        Ok(())
+    }
+
+    /// Verify Ed25519, and ML-DSA when a PQ key is configured or required.
+    pub fn verify_dual(
+        &self,
+        ed25519_keys: &[VerifyingKey],
+        pq_keys: &[Vec<u8>],
+        require_pq: bool,
+    ) -> Result<()> {
+        if !pq_keys.is_empty() {
+            // A PQ build accepts an ML-DSA-only catalog.
+            self.verify_pq_any(pq_keys)?;
+
+            return Ok(());
+        }
+
+        if require_pq {
+            self.verify_pq_any(pq_keys)?;
+
+            return Ok(());
+        }
+
+        self.verify_any(ed25519_keys)
     }
 
     pub fn to_pretty_json(&self) -> Result<String> {
@@ -158,12 +227,55 @@ pub fn sign_at(
     let signature = key.sign(&bytes);
     Ok(SignedManifest {
         manifest: manifest.clone(),
-        signature: crate::hex::encode(&signature.to_bytes()),
+        signature: Some(crate::hex::encode(&signature.to_bytes())),
         generated_at,
+        ml_dsa_65: None,
     })
 }
 
+/// Sign a manifest with ML-DSA-65 only.
+pub fn sign_pq(
+    manifest: &Manifest,
+    pq_seed: &[u8],
+    generated_at: Option<String>,
+) -> Result<SignedManifest> {
+    let bytes = manifest.to_bytes()?;
+
+    Ok(SignedManifest {
+        manifest: manifest.clone(),
+        signature: None,
+        generated_at,
+        ml_dsa_65: Some(crate::pq::encode_hex(&crate::pq::sign(&bytes, pq_seed)?)),
+    })
+}
+
+/// Sign a manifest with Ed25519 and ML-DSA-65.
+pub fn sign_at_dual(
+    manifest: &Manifest,
+    key: &SigningKey,
+    pq_seed: &[u8],
+    generated_at: Option<String>,
+) -> Result<SignedManifest> {
+    let bytes = manifest.to_bytes()?;
+    let mut signed = sign_at(manifest, key, generated_at)?;
+    signed.ml_dsa_65 = Some(crate::pq::encode_hex(&crate::pq::sign(&bytes, pq_seed)?));
+
+    Ok(signed)
+}
+
 /// Generate a fresh Ed25519 key pair.
+/// Sign arbitrary bytes, such as the update manifest, with a release key.
+pub fn sign_bytes(bytes: &[u8], key: &SigningKey) -> String {
+    crate::hex::encode(&key.sign(bytes).to_bytes())
+}
+
+/// Verify arbitrary bytes against a hex Ed25519 signature.
+pub fn verify_bytes(bytes: &[u8], signature: &str, key: &VerifyingKey) -> Result<()> {
+    let signature = decode_signature(signature)?;
+    key.verify(bytes, &signature)
+        .map_err(|_| "signature does not match".into())
+}
+
 pub fn generate_keypair() -> (SigningKey, VerifyingKey) {
     let mut seed = [0u8; 32];
     getrandom::fill(&mut seed).expect("operating system randomness");
@@ -227,6 +339,38 @@ pub fn embedded_public_keys() -> Result<Vec<VerifyingKey>> {
 }
 
 /// Parse a comma, newline or whitespace separated list of public keys.
+/// ML-DSA public keys baked into this build, if any.
+pub fn embedded_pq_public_keys() -> Result<Vec<Vec<u8>>> {
+    match option_env!("PATCH_ENGINE_PQ_PUBKEY") {
+        Some(value) => parse_pq_public_keys(value),
+        None => Ok(Vec::new()),
+    }
+}
+
+/// Parse comma, newline or whitespace separated ML-DSA public keys.
+pub fn parse_pq_public_keys(value: &str) -> Result<Vec<Vec<u8>>> {
+    let mut keys = Vec::new();
+
+    for part in value.split([',', '\n']) {
+        for part in part.split_whitespace() {
+            let key =
+                crate::pq::decode_hex(part).map_err(|e| format!("PATCH_ENGINE_PQ_PUBKEY: {e}"))?;
+
+            if key.len() != crate::pq::PUBLIC_KEY_LEN {
+                return Err(format!(
+                    "PATCH_ENGINE_PQ_PUBKEY: key must be {} bytes",
+                    crate::pq::PUBLIC_KEY_LEN
+                )
+                .into());
+            }
+
+            keys.push(key);
+        }
+    }
+
+    Ok(keys)
+}
+
 pub fn parse_public_keys(value: &str) -> Result<Vec<VerifyingKey>> {
     let mut keys = Vec::new();
     for part in value.split([',', '\n']) {
@@ -257,7 +401,7 @@ pub async fn load_catalog_keys(
     keys: &[VerifyingKey],
     fetcher: &Fetcher,
 ) -> Result<(Manifest, bool)> {
-    let (manifest, signed, _) =
+    let (manifest, signed, _, _) =
         load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await?;
     Ok((manifest, signed))
 }
@@ -268,6 +412,18 @@ pub async fn load_catalog_keys_meta(
     keys: &[VerifyingKey],
     fetcher: &Fetcher,
 ) -> Result<(Manifest, bool, Option<String>)> {
+    let (manifest, signed, generated_at, _) =
+        load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await?;
+    Ok((manifest, signed, generated_at))
+}
+
+/// Load a catalog and keep the signed envelope so a privileged helper can
+/// verify the same signature before installing.
+pub async fn load_catalog_keys_detail(
+    source: &str,
+    keys: &[VerifyingKey],
+    fetcher: &Fetcher,
+) -> Result<(Manifest, bool, Option<String>, Option<SignedManifest>)> {
     load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await
 }
 
@@ -278,7 +434,7 @@ async fn load_catalog_with(
     allow_unsigned_dirs: bool,
 ) -> Result<(Manifest, bool)> {
     let keys: Vec<VerifyingKey> = key.into_iter().copied().collect();
-    let (manifest, signed, _) =
+    let (manifest, signed, _, _) =
         load_catalog_keys_with(source, &keys, fetcher, allow_unsigned_dirs).await?;
     Ok((manifest, signed))
 }
@@ -288,7 +444,7 @@ async fn load_catalog_keys_with(
     keys: &[VerifyingKey],
     fetcher: &Fetcher,
     allow_unsigned_dirs: bool,
-) -> Result<(Manifest, bool, Option<String>)> {
+) -> Result<(Manifest, bool, Option<String>, Option<SignedManifest>)> {
     if source.starts_with("http://") || source.starts_with("https://") {
         if keys.is_empty() {
             return Err("signed catalog requires a public key".into());
@@ -296,8 +452,11 @@ async fn load_catalog_keys_with(
         let body = fetcher.text(source).await?;
         let signed: SignedManifest =
             serde_json::from_str(&body).map_err(|e| format!("{source}: {e}"))?;
-        signed.verify_any(keys)?;
-        return Ok((signed.manifest, true, signed.generated_at));
+        let pq_keys = embedded_pq_public_keys()?;
+        signed.verify_dual(keys, &pq_keys, !pq_keys.is_empty())?;
+        let manifest = signed.manifest.clone();
+        let generated_at = signed.generated_at.clone();
+        return Ok((manifest, true, generated_at, Some(signed)));
     }
 
     let path = Path::new(source);
@@ -311,15 +470,18 @@ async fn load_catalog_keys_with(
         let apps = catalog::load_dir(path)?;
         let manifest = Manifest::from_apps(apps);
         manifest.validate()?;
-        return Ok((manifest, false, None));
+        return Ok((manifest, false, None, None));
     }
     if path.is_file() {
         if keys.is_empty() {
             return Err("signed catalog requires a public key".into());
         }
         let signed = read_signed_manifest(path)?;
-        signed.verify_any(keys)?;
-        return Ok((signed.manifest, true, signed.generated_at));
+        let pq_keys = embedded_pq_public_keys()?;
+        signed.verify_dual(keys, &pq_keys, !pq_keys.is_empty())?;
+        let manifest = signed.manifest.clone();
+        let generated_at = signed.generated_at.clone();
+        return Ok((manifest, true, generated_at, Some(signed)));
     }
 
     Err(format!("catalog not found: {source}").into())
@@ -409,12 +571,55 @@ mod tests {
     }
 
     #[test]
+    fn dual_signs_and_verifies() {
+        let (signing, verifying) = generate_keypair();
+        let (pq_seed, pq_public) = crate::pq::generate_keypair();
+        let manifest = Manifest::from_apps(vec![app("slack")]);
+        let signed = sign_at_dual(&manifest, &signing, &pq_seed, None).unwrap();
+
+        signed.verify_any(&[verifying]).unwrap();
+        signed
+            .verify_pq_any(std::slice::from_ref(&pq_public))
+            .unwrap();
+        signed
+            .verify_dual(&[verifying], &[pq_public], true)
+            .unwrap();
+
+        let mut tampered = signed.clone();
+        tampered.ml_dsa_65 = Some("00".repeat(crate::pq::SIGNATURE_LEN));
+        assert!(tampered
+            .verify_pq_any(&[vec![0; crate::pq::PUBLIC_KEY_LEN]])
+            .is_err());
+
+        let mut missing = signed;
+        missing.ml_dsa_65 = None;
+        assert!(missing
+            .verify_pq_any(&[vec![0; crate::pq::PUBLIC_KEY_LEN]])
+            .is_err());
+    }
+
+    #[test]
+    fn pq_public_keys_must_be_1952_bytes() {
+        assert!(parse_pq_public_keys("00").is_err());
+    }
+
+    #[test]
+    fn signs_and_verifies_arbitrary_bytes() {
+        let (signing, verifying) = generate_keypair();
+        let bytes = b"update manifest";
+        let signature = sign_bytes(bytes, &signing);
+
+        verify_bytes(bytes, &signature, &verifying).unwrap();
+        assert!(verify_bytes(b"other", &signature, &verifying).is_err());
+    }
+
+    #[test]
     fn signs_and_verifies() {
         let manifest = Manifest::from_apps(vec![app("slack")]);
         let (signing, verifying) = generate_keypair();
         let signed = sign(&manifest, &signing).unwrap();
         signed.verify(&verifying).unwrap();
-        assert_eq!(signed.signature.len(), 128);
+        assert_eq!(signed.signature.as_ref().unwrap().len(), 128);
     }
 
     #[test]
@@ -599,8 +804,8 @@ mod tests {
         let verifying = signing.verifying_key();
         let signed = sign(&manifest, &signing).unwrap();
         assert_eq!(
-            signed.signature,
-            "0714f7a8c9540db5e5940e555b5822de05c5d9d374238386fc0a29af475079301c9afb230e728ffcbe2c79e81c8e7be8a05d892e5050c5d86b67f851809e7407"
+            signed.signature.as_deref(),
+            Some("0714f7a8c9540db5e5940e555b5822de05c5d9d374238386fc0a29af475079301c9afb230e728ffcbe2c79e81c8e7be8a05d892e5050c5d86b67f851809e7407")
         );
         signed.verify(&verifying).unwrap();
     }

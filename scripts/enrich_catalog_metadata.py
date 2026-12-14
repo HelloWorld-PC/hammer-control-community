@@ -31,6 +31,16 @@ BASE_TAG = {
 }
 
 CURATED = {
+    "a-better-finder-attributes": {"vendor": "Publicspace", "category": "utility", "tags": ["utility", "files"]},
+    "acorn": {"vendor": "Flying Meat", "category": "productivity", "tags": ["productivity", "image-editing"]},
+    "airflow": {"vendor": "BitCave", "category": "utility", "tags": ["utility", "media", "streaming"]},
+    "airstats": {"vendor": "AppRise", "category": "utility", "tags": ["utility", "menu-bar"]},
+    "amazon-chime": {"vendor": "Amazon", "category": "communication", "tags": ["communication", "chat", "video"]},
+    "betterzip": {"vendor": "MacItBetter", "category": "utility", "tags": ["utility", "archive"]},
+    "bezel": {"vendor": "Nonstrict", "category": "utility", "tags": ["utility", "screenshots"]},
+    "bibdesk": {"vendor": "BibDesk", "category": "productivity", "tags": ["productivity", "reference", "bibtex"]},
+    "busycal": {"vendor": "BusyMac", "category": "productivity", "tags": ["productivity", "calendar"]},
+    "busycontacts": {"vendor": "BusyMac", "category": "productivity", "tags": ["productivity", "contacts"]},
     "daisydisk": {"vendor": "Software Ambience", "category": "utility", "tags": ["utility", "disk-usage"]},
     "secretive": {"vendor": "Max Goedjen", "category": "security_agent", "tags": ["security", "ssh", "keys"]},
     "yubico-authenticator": {"vendor": "Yubico", "category": "security_agent", "tags": ["security", "mfa", "otp"]},

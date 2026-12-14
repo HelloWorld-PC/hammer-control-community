@@ -1,0 +1,18 @@
+# Generated from Installomator label "zotero" and Homebrew cask "zotero".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "zotero"
+name = "Zotero"
+bundle_id = "org.zotero.zotero"
+install_path = "/Applications/Zotero.app"
+installer_type = "dmg"
+expected_team_id = "8LAYR367YV"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zotero.png"
+logo_sha256 = "d3c4f12d5505c271a451d091bce7f7eae5b99e4f7aaab78f9d4abc6165c3b7e1"
+[download_url]
+universal = "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/zotero.json"
+json_pointer = "/version"

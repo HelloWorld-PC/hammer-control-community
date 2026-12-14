@@ -1,0 +1,18 @@
+# Generated from Installomator label "mysqlworkbenchce" and Homebrew cask "mysqlworkbench".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "mysqlworkbench"
+name = "MySQL Workbench"
+bundle_id = "com.oracle.mysqlworkbench"
+install_path = "/Applications/MySQL Workbench.app"
+installer_type = "dmg"
+expected_team_id = "VB5E2TV963"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mysqlworkbench.png"
+logo_sha256 = "4663ae822db3b992ec017e8e8b2f1d13900bce9e66a210d47126231b14a9e0ed"
+[download_url]
+arm64 = "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mysqlworkbench.json"
+json_pointer = "/version"

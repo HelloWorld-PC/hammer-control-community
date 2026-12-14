@@ -1,0 +1,19 @@
+# Generated from Installomator label "proxyman" and Homebrew cask "proxyman".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "proxyman"
+name = "Proxyman"
+bundle_id = "com.proxyman.NSProxy"
+install_path = "/Applications/Proxyman.app"
+installer_type = "dmg"
+expected_team_id = "3X57WP8E8V"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proxyman.png"
+logo_sha256 = "6ced79732e45e7eab60052259ce667dfa2e5caba5c86028f4edc11605506044e"
+[download_url]
+universal = "https://download.proxyman.com/260700/Proxyman_26.7.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/proxyman.json"
+json_pointer = "/version"
+leading_version = true

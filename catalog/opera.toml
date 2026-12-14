@@ -1,0 +1,18 @@
+# Generated from Installomator label "opera" and Homebrew cask "opera".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "opera"
+name = "Opera"
+bundle_id = "com.operasoftware.Opera"
+install_path = "/Applications/Opera.app"
+installer_type = "dmg"
+expected_team_id = "A2P9LX4JPN"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/opera.png"
+logo_sha256 = "f826d91cad17b085ab3e6dd348658026dd88c4bae5a47449474eb1ffcd904704"
+[download_url]
+universal = "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/opera.json"
+json_pointer = "/version"

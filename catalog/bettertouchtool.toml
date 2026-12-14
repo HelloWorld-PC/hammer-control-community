@@ -1,0 +1,19 @@
+# Generated from Installomator label "bettertouchtool" and Homebrew cask "bettertouchtool".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "bettertouchtool"
+name = "BetterTouchTool"
+bundle_id = "com.hegenberg.BetterTouchTool"
+install_path = "/Applications/BetterTouchTool.app"
+installer_type = "zip"
+expected_team_id = "DAFVSXZ82P"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bettertouchtool.png"
+logo_sha256 = "b43d3d163d701aabbe45254559842b66345493ef8e2bb9d60b6d7653a8cf89be"
+[download_url]
+universal = "https://folivora.ai/releases/btt6.1234-2026121401.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bettertouchtool.json"
+json_pointer = "/version"
+leading_version = true

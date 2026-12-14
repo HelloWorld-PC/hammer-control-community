@@ -1,0 +1,18 @@
+# Generated from Installomator label "coteditor" and Homebrew cask "coteditor".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "coteditor"
+name = "CotEditor"
+bundle_id = "com.coteditor.CotEditor"
+install_path = "/Applications/CotEditor.app"
+installer_type = "dmg"
+expected_team_id = "HT3Z3A72WZ"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/coteditor.png"
+logo_sha256 = "ee4b5940d0c787a015613102a51faf3c23c14a41d35292b0ee168b7197e20ad7"
+[download_url]
+universal = "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/coteditor.json"
+json_pointer = "/version"

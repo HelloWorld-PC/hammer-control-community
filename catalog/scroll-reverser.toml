@@ -1,0 +1,18 @@
+# Generated from Installomator label "scrollreverser" and Homebrew cask "scroll-reverser".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "scroll-reverser"
+name = "Scroll Reverser"
+bundle_id = "com.pilotmoon.scroll-reverser"
+install_path = "/Applications/Scroll Reverser.app"
+installer_type = "zip"
+expected_team_id = "6W6K75YWQ9"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scroll-reverser.png"
+logo_sha256 = "e77ea17cd224f2fb1fc429e95bd6ec93fde9cba63b9c04afcdf560ea4f182846"
+[download_url]
+universal = "https://pilotmoon.com/downloads/ScrollReverser-2.1.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/scroll-reverser.json"
+json_pointer = "/version"

@@ -1,0 +1,18 @@
+# Generated from Installomator label "homebrew" and Homebrew cask "homebrew-app".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "homebrew-app"
+name = "Homebrew"
+bundle_id = "sh.brew.app"
+install_path = "/Applications/Homebrew.app"
+installer_type = "zip"
+expected_team_id = "927JGANW46"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/homebrew-app.png"
+logo_sha256 = "b6bf50cc5c8d164259f096f54282b5739698540ea726acb9fbe83775a3143f87"
+[download_url]
+universal = "https://github.com/Homebrew/BrewUI/releases/download/v0.7.0/Homebrew-0.7.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/homebrew-app.json"
+json_pointer = "/version"

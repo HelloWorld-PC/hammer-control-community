@@ -1,0 +1,18 @@
+# Generated from Installomator label "handbrake" and Homebrew cask "handbrake-app".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "handbrake-app"
+name = "HandBrake"
+bundle_id = "fr.handbrake.HandBrake"
+install_path = "/Applications/HandBrake.app"
+installer_type = "dmg"
+expected_team_id = "5X9DE89KYV"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/handbrake-app.png"
+logo_sha256 = "f9f86822dd4aa9355ce0fd047b115f3fb89326a5978ef6b218523c63b43cb1cd"
+[download_url]
+universal = "https://handbrake.fr/rotation.php?file=HandBrake-1.11.2.dmg&update=true"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/handbrake-app.json"
+json_pointer = "/version"

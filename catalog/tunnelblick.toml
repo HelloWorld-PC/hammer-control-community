@@ -1,0 +1,19 @@
+# Generated from Installomator label "tunnelblick" and Homebrew cask "tunnelblick".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "tunnelblick"
+name = "Tunnelblick"
+bundle_id = "net.tunnelblick.tunnelblick"
+install_path = "/Applications/Tunnelblick.app"
+installer_type = "dmg"
+expected_team_id = "Z2SG5H3HC8"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tunnelblick.png"
+logo_sha256 = "cd530e3a73ea44c94cad275a6b5a54e8c9e77b33f27f312f02e4342cde5f9a62"
+[download_url]
+universal = "https://tunnelblick.net/iprelease/Tunnelblick_10.0.3_build_6610.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tunnelblick.json"
+json_pointer = "/version"
+leading_version = true

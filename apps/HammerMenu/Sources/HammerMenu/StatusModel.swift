@@ -153,7 +153,8 @@ final class StatusModel: ObservableObject {
         let result = await ProcessRunner.run(
             executable: path,
             arguments: statusArguments,
-            timeout: 12
+            timeout: 12,
+            environment: engineEnvironment
         )
 
         switch result {
@@ -234,7 +235,7 @@ final class StatusModel: ObservableObject {
                 arguments: arguments,
                 timeout: nil,
                 handle: handle,
-                environment: Config.dialogEnvironment
+                environment: engineEnvironment
             )
 
             running = false
@@ -571,6 +572,18 @@ final class StatusModel: ObservableObject {
         UserDefaults.standard.set(enabled, forKey: notificationsKey)
     }
 
+    /// Environment passed to the engine, including the claim's catalog key on
+    /// a self-serve Mac that has no managed profile.
+    private var engineEnvironment: [String: String] {
+        var environment = Config.dialogEnvironment
+
+        if let key = enrollment?.catalogPQPublicKey, !key.isEmpty {
+            environment["PATCH_ENGINE_CATALOG_PQ_PUBKEY"] = key
+        }
+
+        return environment
+    }
+
     private var statusArguments: [String] {
         var arguments = ["status", "--json"]
 
@@ -635,6 +648,7 @@ final class StatusModel: ObservableObject {
                 dashboardURL: claim.dashboardURL ?? "https://app.hammercontrol.com",
                 ingestToken: claim.ingestToken,
                 catalogURL: claim.catalogURL,
+                catalogPQPublicKey: claim.catalogPQPublicKey,
                 reportIntervalHours: claim.reportIntervalHours,
                 enrolledAt: ISO8601DateFormatter().string(from: Date())
             )
@@ -660,7 +674,7 @@ final class StatusModel: ObservableObject {
             return
         }
 
-        var environment = Config.dialogEnvironment
+        var environment = engineEnvironment
         environment["HAMMER_URL"] = enrollment.controlPlaneURL
         environment["HAMMER_INGEST_TOKEN"] = enrollment.ingestToken
 
@@ -880,6 +894,7 @@ private struct EnrollmentClaimResponse: Decodable {
     let dashboardURL: String?
     let ingestToken: String
     let catalogURL: String?
+    let catalogPQPublicKey: String?
     let license: EnterpriseLicense
     let reportIntervalHours: Int
 
@@ -890,6 +905,7 @@ private struct EnrollmentClaimResponse: Decodable {
         case dashboardURL = "dashboard_url"
         case ingestToken = "ingest_token"
         case catalogURL = "catalog_url"
+        case catalogPQPublicKey = "catalog_pq_public_key"
         case license
         case reportIntervalHours = "report_interval_hours"
     }

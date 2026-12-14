@@ -58,7 +58,13 @@ pub async fn load(
     // MDM. The control plane uses it for the per-environment catalog.
     let mut pq_keys: Vec<Vec<u8>> = Vec::new();
 
-    if let Some(text) = profile_pq_key {
+    let mut sources = vec![profile_pq_key.map(str::to_string)];
+
+    // A self-serve Mac has no managed profile. The app passes the claim's key
+    // in this variable. The root helper never reads it.
+    sources.push(std::env::var("PATCH_ENGINE_CATALOG_PQ_PUBKEY").ok());
+
+    for text in sources.into_iter().flatten() {
         for key in manifest::parse_pq_public_keys(text.trim())? {
             if !pq_keys.iter().any(|existing| existing == &key) {
                 pq_keys.push(key);

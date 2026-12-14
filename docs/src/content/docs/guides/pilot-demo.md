@@ -12,7 +12,7 @@ A repeatable demo for a fleet evaluation. It is read-only until the optional ins
 - Nothing in `/Applications` is touched; installs go to `~/Applications`.
 
 ```sh
-TAG=v0.2.5
+TAG=v0.3.7
 mkdir -p /tmp/pe-demo && cd /tmp/pe-demo
 curl -LO "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}/hammer-control-${TAG}-macos-universal.tar.gz"
 tar xzf "hammer-control-${TAG}-macos-universal.tar.gz"

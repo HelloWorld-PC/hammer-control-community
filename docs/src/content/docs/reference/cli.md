@@ -188,7 +188,7 @@ Prints the last run from `~/Library/Application Support/hammer-control-<edition>
 ```console
 $ hammer-control status --json
 {
-  "engine_version": "0.2.5",
+  "engine_version": "0.3.7",
   "last_run": 1700000000,
   "pending_updates": [
     {
@@ -217,7 +217,7 @@ Checks the first-day pieces and prints a table or JSON. It exits `1` when any ch
 
 ```console
 $ hammer-control doctor
-hammer-control doctor 0.2.5 (aarch64)
+hammer-control doctor 0.3.7 (aarch64)
   ok   platform     macOS 15.3 aarch64
   warn catalog key  no embedded key; pass --catalog-key for a signed manifest
   warn catalog      no catalog configured; pass --catalog or set catalog_url in the profile
@@ -239,7 +239,7 @@ The checks are: platform, embedded or overridden catalog key, catalog load/verif
 
 ```json
 {
-  "engine_version": "0.2.5",
+  "engine_version": "0.3.7",
   "checks": [{ "name": "platform", "status": "ok", "detail": "macOS 15.3 aarch64" }],
   "catalog": {
     "source": "catalog/catalog.json",

@@ -12,7 +12,7 @@ The APNs → enrollment → Default blueprint → profile path was verified on m
 :::
 
 :::note[Free Apple ID vs paid Developer Program]
-APNs and device enrollment need only a **free Apple ID**. The paid Apple Developer Program is needed for Developer ID signing and notarization (`#33`), not for Jamf Now itself. An expired Developer Program does not block the steps on this page.
+APNs and device enrollment need only a **free Apple ID**. The pkg is already Developer ID signed and notarized, so Jamf Now can deliver it without a Developer Program account on your side.
 :::
 
 ## What you need
@@ -20,7 +20,7 @@ APNs and device enrollment need only a **free Apple ID**. The paid Apple Develop
 - A Jamf Now account (the free plan supports up to three devices).
 - A shared organisational Apple ID, for example `mdm@yourcompany.com`. Use the same account for APNs and, later, the Developer Program.
 - A Mac you can enroll.
-- The release binary from [GitHub Releases](https://github.com/HelloWorld-PC/hammer-control-community/releases) for the CLI/profile test. The notarized pkg comes after `#33`.
+- The signed and notarized pkg from [GitHub Releases](https://github.com/HelloWorld-PC/hammer-control-community/releases).
 
 ## 1. Create the shared Apple ID
 
@@ -92,7 +92,7 @@ You can add the policy keys from [Managed profile](/hammer-control/guides/profil
 
 1. Open **Blueprints** and create a new blueprint (or edit the default).
 2. Add **Custom Profile** and upload `/tmp/hammer-control.mobileconfig`.
-3. Add **Custom App** and upload the pkg once the signed/notarized release exists (`#33`). Until then, install the release binary manually for testing; Jamf Now may reject an unsigned pkg.
+3. Add **Custom App** and upload the signed and notarized pkg. Add the Enterprise icon so Jamf Now shows the app instead of the generic package.
 4. Assign the blueprint to the Mac.
 5. Save.
 
@@ -114,8 +114,8 @@ For a manual test without the pkg, use the release binary from the tarball:
 
 ```sh
 cd /tmp
-curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.2.5/hammer-control-v0.2.5-macos-universal.tar.gz
-tar xzf hammer-control-v0.2.5-macos-universal.tar.gz
+curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.3.7/hammer-control-v0.3.7-macos-universal.tar.gz
+tar xzf hammer-control-v0.3.7-macos-universal.tar.gz
 ./hammer-control plan
 ```
 
@@ -149,10 +149,10 @@ The profile was not read; `plan` fell back to the `catalog` directory. Confirm t
 You are using the development catalog or a binary without the release key. Use the release binary and the release-asset `catalog.json`.
 
 **`helper: not running` in `doctor`.**
-Expected until the signed/notarized release. Use `--user-mode` for dmg/zip apps. The public release helper also refuses to start without a build-time Team ID, which `#33` supplies.
+The release pkg is signed and notarized. Use `--user-mode` for dmg/zip apps when you do not want the helper.
 
 **The custom app upload is rejected or Gatekeeper blocks the pkg.**
-The pkg is not Developer ID signed/notarized yet. That is `#33`.
+The pkg is Developer ID signed and notarized, so Jamf Now can upload and deploy it.
 
 ## Next
 

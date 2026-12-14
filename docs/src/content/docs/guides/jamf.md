@@ -16,10 +16,10 @@ Run from the repo root on a Mac:
 
 ```sh
 cargo build --release -p hammer-control -p hammer-control-helper
-UNIVERSAL=1 packaging/build-hammer-control-pkg.sh 0.2.5
+UNIVERSAL=1 packaging/build-hammer-control-pkg.sh 0.3.7
 ```
 
-The script produces one `HammerControl-0.2.5.pkg` with:
+The script produces one `HammerControl-0.3.7.pkg` with:
 
 | Path on the Mac | What |
 | --- | --- |
@@ -54,7 +54,7 @@ The agent writes `~/Library/Application Support/hammer-control/state.json`; `sta
 
 ```json
 {
-  "engine_version": "0.2.5",
+  "engine_version": "0.3.7",
   "last_run": 1700000000,
   "pending_updates": [
     {
@@ -95,7 +95,7 @@ CODESIGN_IDENTITY="Developer ID Application: <Your Org> (<TEAMID>)" \
 INSTALLER_IDENTITY="Developer ID Installer: <Your Org> (<TEAMID>)" \
 NOTARY_PROFILE=<keychain-profile> \
 UNIVERSAL=1 \
-packaging/build-hammer-control-pkg.sh 0.2.5
+packaging/build-hammer-control-pkg.sh 0.3.7
 ```
 
 The script signs the app, engine and helper, calls `productsign`, submits with

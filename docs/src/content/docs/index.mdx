@@ -64,8 +64,8 @@ $ hammer-control run
   <Card title="Deferrals that stick" icon="clock">
     Three deferrals, a five-day deadline and a five-minute countdown. State is atomic, so a failed run never loses a deferral.
   </Card>
-  <Card title="Jamf-native" icon="puzzle">
-    `status --json` feeds Extension Attributes without network calls. A managed profile carries policy, allowed apps and the catalog URL.
+  <Card title="MDM and control plane" icon="puzzle">
+    `status --json` feeds Jamf Extension Attributes without network calls. The Enterprise build also reports status, posture and post-quantum results to the control plane.
   </Card>
   <Card title="No-root mode" icon="laptop">
     `--user-mode` installs dmg and zip apps into `~/Applications` with no helper. Pkg-only apps are reported, never faked.
@@ -77,10 +77,10 @@ $ hammer-control run
 
 ## How it works
 
-One signed catalog describes every app. The engine decides, the helper installs, and the state file tells Jamf what happened.
+One signed catalog describes every app. The engine decides, the helper installs, and the state file tells your MDM or control plane what happened.
 
 <div class="pe-flow">
-  <div class="pe-flow-step">Jamf or login<span>pkg + profile</span></div>
+  <div class="pe-flow-step">MDM or control plane<span>pkg + profile</span></div>
   <div class="pe-flow-arrow">&rarr;</div>
   <div class="pe-flow-step">hammer-control<span>runs as the user</span></div>
   <div class="pe-flow-arrow">&rarr;</div>
@@ -110,8 +110,8 @@ The catalog is the trust root: every entry names the app, its bundle ID, its dow
   <TabItem label="Release binaries">
     ```sh
     # macOS universal: Apple Silicon and Intel
-    curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/hammer-control-v0.2.5-macos-universal.tar.gz
-    tar xzf hammer-control-v0.2.5-macos-universal.tar.gz
+    curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/hammer-control-v0.3.7-macos-universal.tar.gz
+    tar xzf hammer-control-v0.3.7-macos-universal.tar.gz
     ./hammer-control --help
     ```
 
@@ -120,7 +120,7 @@ The catalog is the trust root: every entry names the app, its bundle ID, its dow
   <TabItem label="From source">
     ```sh
     git clone https://github.com/HelloWorld-PC/hammer-control-community
-    cd hammer-control
+    cd hammer-control-community
     cargo build -p hammer-control -p hammer-control-helper
     ./target/debug/hammer-control plan \
       --catalog catalog/catalog.json \
@@ -133,7 +133,7 @@ The catalog is the trust root: every entry names the app, its bundle ID, its dow
 
 ## What it manages
 
-Fifteen apps ship in the reference catalog: **Arc, Brave, Chrome, Claude, Cursor, Firefox, Google Drive, Gemini, Grok Bot, Java 25 (Temurin), Microsoft Edge, Node LTS, Python 3.14, Python 3.15 and Slack**. The catalog covers dmg, zip, pkg and pkg-in-dmg installers, per-architecture URLs and four version sources.
+More than 550 apps ship in the reference catalog, from **Arc, Brave, Chrome, Claude, Cursor, Firefox, Google Drive, Gemini and Slack** to **Java 25 (Temurin), Node LTS and Python 3.14/3.15**. The catalog covers dmg, zip, pkg and pkg-in-dmg installers, per-architecture URLs and four version sources.
 
 Safari is intentionally excluded: it updates with macOS. Mac App Store apps are out of scope.
 

@@ -17,7 +17,7 @@ engine, the root helper and the installer pkg.
 | Fix, documentation or catalog-only change | Patch |
 
 The app, engine, helper and pkg always share the same version. A `HammerControl.pkg`
-built for `0.2.5` contains a `0.2.5` app and a `0.2.5` engine. The build script
+built for `0.3.7` contains a `0.3.7` app and a `0.3.7` engine. The build script
 refuses a mismatch.
 
 Separate schema versions cover data formats:
@@ -33,7 +33,7 @@ Separate schema versions cover data formats:
 `CHANGELOG.md` is the source of release notes. Every release has a section:
 
 ```markdown
-## [0.2.5] - 2026-12-12
+## [0.3.7] - 2026-12-12
 
 ### Added
 - One `HammerControl.pkg` installs the app, engine and helper.
@@ -53,20 +53,22 @@ A tagged release publishes:
 
 | Asset | Purpose |
 | --- | --- |
-| `HammerControl-<version>.pkg` | Versioned installer |
-| `HammerControl.pkg` | Stable download alias |
-| `HammerControl-latest.json` | Update manifest for the app |
+| `HammerControl-Community-<version>.pkg` | Community installer |
+| `HammerControl-Enterprise-<version>.pkg` | Enterprise installer from the control plane |
+| `HammerControl-Enterprise-latest.json` | Enterprise update manifest |
+| `HammerControl-Enterprise-latest.json.sig.mldsa` | ML-DSA-65 signature over the manifest |
 | `hammer-control-<tag>-macos-universal.tar.gz` | Engine archive for advanced users |
+| `catalog.json`, `catalog.pub` | Signed release catalog and public key |
 | `sbom.cdx.json`, `.sigstore`, `.intoto.jsonl` | Supply-chain evidence |
 
 Manifest shape:
 
 ```json
 {
-  "version": "0.2.5",
+  "version": "0.3.7",
   "min_macos": "13.0",
   "channel": "stable",
-  "pkg_url": "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.2.5/HammerControl.pkg",
+  "pkg_url": "https://github.com/HelloWorld-PC/hammer-control-enterprise/releases/download/v0.3.7/HammerControl-Enterprise-0.3.7.pkg",
   "pkg_sha256": "<sha256>",
   "published_at": "2026-12-12T00:00:00Z",
   "notes": "## What's new ..."

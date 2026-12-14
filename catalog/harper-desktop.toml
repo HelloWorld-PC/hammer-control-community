@@ -1,0 +1,25 @@
+# Generated from Installomator label "harper" and Homebrew cask "harper-desktop".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "harper-desktop"
+name = "Harper"
+bundle_id = "com.elijahpotter.harper-desktop"
+install_path = "/Applications/Harper.app"
+installer_type = "dmg"
+expected_team_id = "PZYM8XX95Q"
+
+vendor = "Writewithharper"
+homepage_url = "https://writewithharper.com/"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/harper-desktop.png"
+logo_sha256 = "314ec48399566f568d5038c1c268a8b869e76390d81b5c43391970d766141328"
+sha256_universal = "3edb174cbd45f9b653bf81333545ace74802d0164ae5e0999f00f2e5e0883087"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/Automattic/harper/releases/download/v3.4.0/Harper_3.4.0_universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/harper-desktop.json"
+json_pointer = "/version"

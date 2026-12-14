@@ -1,0 +1,26 @@
+# Generated from Installomator label "airtable" and Homebrew cask "airtable".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "airtable"
+name = "Airtable"
+bundle_id = "com.FormaGrid.Airtable"
+install_path = "/Applications/Airtable.app"
+installer_type = "dmg"
+expected_team_id = "E22RZMX62E"
+
+vendor = "Airtable"
+homepage_url = "https://airtable.com/"
+category = "developer_tool"
+tags = ["developer-tools", "database", "ai"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/airtable.png"
+logo_sha256 = "c10a1bc42317272bc7dadab0681c0610c595b066bbbd6696e461e27e56d5aefb"
+sha256_universal = "5539e9c0dd095ee535a5f5df955854e3ef781ce5c5335aef51108a1fbcfd6271"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://static.airtable.com/download/macos/Airtable-1.7.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/airtable.json"
+json_pointer = "/version"

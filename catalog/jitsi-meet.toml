@@ -1,0 +1,26 @@
+# Generated from Installomator label "jitsimeet" and Homebrew cask "jitsi-meet".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "jitsi-meet"
+name = "Jitsi Meet"
+bundle_id = "org.jitsi.jitsi-meet"
+install_path = "/Applications/Jitsi Meet.app"
+installer_type = "dmg"
+expected_team_id = "FC967L3QRG"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/jitsi/jitsi-meet-electron/"
+category = "developer_tool"
+tags = ["developer-tools", "video"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jitsi-meet.png"
+logo_sha256 = "41a356c3a59536b9c6faa171cac1ffa420597fba41d62edf5fb888a220720f1b"
+sha256_universal = "e60b2a0af35f6e41868ea5d6b84fbc85de6739f894c4d901f71a33a9bd244a25"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/jitsi-meet.json"
+json_pointer = "/version"

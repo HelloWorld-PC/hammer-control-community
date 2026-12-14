@@ -34,6 +34,11 @@
     "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Photo%202%20Affinity%20Store%203782.zip",
     "sha256": "23be322d70bdf6a4288c905f47d9ebfe72199700b5016dfe81ef27a899c42712"
   },
+  "airtable": {
+    "kind": "installer",
+    "source": "https://static.airtable.com/download/macos/Airtable-1.7.4.dmg",
+    "sha256": "c10a1bc42317272bc7dadab0681c0610c595b066bbbd6696e461e27e56d5aefb"
+  },
   "aldente": {
     "kind": "installer",
     "source": "https://apphousekitchen.com/aldente/AlDente1.40.3.dmg",
@@ -564,6 +569,11 @@
     "source": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
     "sha256": "0370db3338d78fcdca8c4baa474adc34ac8abd5502fe5eccc1029ba5d7b2f75d"
   },
+  "harper-desktop": {
+    "kind": "installer",
+    "source": "https://github.com/Automattic/harper/releases/download/v3.4.0/Harper_3.4.0_universal.dmg",
+    "sha256": "314ec48399566f568d5038c1c268a8b869e76390d81b5c43391970d766141328"
+  },
   "hazel": {
     "kind": "installer",
     "source": "https://s3.amazonaws.com/Noodlesoft/Hazel-6.1.2.dmg",
@@ -619,6 +629,11 @@
     "source": "https://downloads.imazing.com/mac/iMazing/3.7.0.25729/iMazing_3.7.0.25729.dmg",
     "sha256": "b8247dee97ff3ba6fed194c4578fc613cc9475d0d5f0a3fb9990b688f8a64150"
   },
+  "imazing-profile-editor": {
+    "kind": "installer",
+    "source": "https://downloads.imazing.com/mac/iMazing-Profile-Editor/2.3.3.414303/iMazing_Profile_Editor_2.3.3.414303.dmg",
+    "sha256": "ff61c8acb6bc92eac03de178dd2a3ad21328ec9f7919c4ae850455276d8565b5"
+  },
   "inkscape": {
     "kind": "installer",
     "source": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg",
@@ -628,6 +643,11 @@
     "kind": "installer",
     "source": "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/Insomnia.Core-13.5.0.dmg",
     "sha256": "944b895dfb81c461534b74633113e80cdd31f7ee6e0ec7560b0b99f873fd40bc"
+  },
+  "instantview": {
+    "kind": "installer",
+    "source": "https://www.siliconmotion.com/downloads/macOS_InstantView_V3.24R0004.dmg",
+    "sha256": "5f417917846ccecebe25536369f46792c25d728c576ce7a037545c128f7e0d8d"
   },
   "intellij-idea": {
     "kind": "installer",
@@ -668,6 +688,11 @@
     "kind": "installer",
     "source": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg",
     "sha256": "f219b6785515a399e52a7c385d47c5dc8a0feac8d2800801bf47aef7711d3e29"
+  },
+  "jitsi-meet": {
+    "kind": "installer",
+    "source": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg",
+    "sha256": "41a356c3a59536b9c6faa171cac1ffa420597fba41d62edf5fb888a220720f1b"
   },
   "joplin": {
     "kind": "installer",
@@ -914,6 +939,11 @@
     "source": "https://cdn.simpleicons.org/nodedotjs/5FA04E",
     "sha256": "e5e61b6558b68c92add2a233591e250cce21e9387877b1c74347b51def936e96"
   },
+  "nordlayer": {
+    "kind": "installer",
+    "source": "https://downloads.nordlayer.com/mac/latest/NordLayer_v3.14.0.pkg",
+    "sha256": "503ec986dafe77169922b9424d6cc8feca4db09dd11e505f8b6267c9701197c9"
+  },
   "nordvpn": {
     "kind": "installer",
     "source": "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg",
@@ -1034,6 +1064,11 @@
     "source": "https://downloads.plex.tv/plex-media-server-new/1.43.6.11212-fa660d0cd/macos/PlexMediaServer-1.43.6.11212-fa660d0cd-universal.zip",
     "sha256": "4be7143a53c251279d9c96f6d8e0d0ff52419827230d267815f49dc23b8e618e"
   },
+  "plistedit-pro": {
+    "kind": "installer",
+    "source": "https://www.fatcatsoftware.com/plisteditpro/downloads/PlistEditPro_1100.zip",
+    "sha256": "37d6a9a99bf2252b6459f49760282967b609f4eb454840cffa5e11232261c361"
+  },
   "podman-desktop": {
     "kind": "installer",
     "source": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
@@ -1058,6 +1093,11 @@
     "kind": "installer",
     "source": "https://dl.pstmn.io/download/version/12.40.4/osx_arm64",
     "sha256": "31982998693702c0f90a831e9ca756a671d6819dd16ff6f7f57d058c0cf9d725"
+  },
+  "praat": {
+    "kind": "installer",
+    "source": "https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_mac.dmg",
+    "sha256": "17d7f638c43a3946ed244705def99cd9fed001e35e3d8d05e414003d2b0af90b"
   },
   "privileges": {
     "kind": "installer",
@@ -1243,6 +1283,11 @@
     "kind": "installer",
     "source": "https://sveinbjorn.org/files/software/sloth/sloth-3.6.zip",
     "sha256": "c265c0ac679075ca5b19a9b6a144cb77b7088076884e24462bbba28fdecbe621"
+  },
+  "smartsvn": {
+    "kind": "installer",
+    "source": "https://download.syntevo.com/smartsvn/smartsvn-14_6_0-macos-arm64.dmg",
+    "sha256": "5c9aa998ca3803bf1e6a6908d76d97071dd3d392f2bb24961f04c3dbe60bafb2"
   },
   "snagit": {
     "kind": "installer",
@@ -1543,6 +1588,11 @@
     "kind": "installer",
     "source": "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg",
     "sha256": "7ec6933b009647e741b8627862759c5c1f0fc960985ca1c6a8f320cce8eb64ea"
+  },
+  "yed": {
+    "kind": "installer",
+    "source": "https://www.yworks.com/resources/yed/demo/yEd-3.25.1_with-JRE21_arm64.dmg",
+    "sha256": "296cb8e24ac9b67a80af941904b6d6ad09a95f5566c7bf9316b8678b4480316a"
   },
   "yubico-authenticator": {
     "kind": "installer",

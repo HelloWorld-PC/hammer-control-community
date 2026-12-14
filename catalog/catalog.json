@@ -230,6 +230,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "airtable",
+        "name": "Airtable",
+        "bundle_id": "com.FormaGrid.Airtable",
+        "install_path": "/Applications/Airtable.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/airtable.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://static.airtable.com/download/macos/Airtable-1.7.4.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "E22RZMX62E",
+        "sha256_universal": "5539e9c0dd095ee535a5f5df955854e3ef781ce5c5335aef51108a1fbcfd6271",
+        "blocking_processes": [],
+        "vendor": "Airtable",
+        "homepage_url": "https://airtable.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/airtable.png",
+        "logo_sha256": "c10a1bc42317272bc7dadab0681c0610c595b066bbbd6696e461e27e56d5aefb",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "aldente",
         "name": "AlDente",
         "bundle_id": "com.apphousekitchen.aldente-pro",
@@ -3615,6 +3646,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "harper-desktop",
+        "name": "Harper",
+        "bundle_id": "com.elijahpotter.harper-desktop",
+        "install_path": "/Applications/Harper.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/harper-desktop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Automattic/harper/releases/download/v3.4.0/Harper_3.4.0_universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "PZYM8XX95Q",
+        "sha256_universal": "3edb174cbd45f9b653bf81333545ace74802d0164ae5e0999f00f2e5e0883087",
+        "blocking_processes": [],
+        "vendor": "Writewithharper",
+        "homepage_url": "https://writewithharper.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/harper-desktop.png",
+        "logo_sha256": "314ec48399566f568d5038c1c268a8b869e76390d81b5c43391970d766141328",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "hazel",
         "name": "Hazel",
         "bundle_id": "com.noodlesoft.Hazel",
@@ -3943,6 +4002,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "imazing-profile-editor",
+        "name": "iMazing Profile Editor",
+        "bundle_id": "com.DigiDNA.iMazingProfileEditorMac",
+        "install_path": "/Applications/iMazing Profile Editor.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/imazing-profile-editor.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://downloads.imazing.com/mac/iMazing-Profile-Editor/2.3.3.414303/iMazing_Profile_Editor_2.3.3.414303.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "J5PR93692Y",
+        "sha256_universal": "ef655971523052c2781c8dc497c5c3aee04fd1e669e916e604d6d32c702bd415",
+        "blocking_processes": [],
+        "vendor": "Imazing",
+        "homepage_url": "https://imazing.com/profile-editor",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/imazing-profile-editor.png",
+        "logo_sha256": "ff61c8acb6bc92eac03de178dd2a3ad21328ec9f7919c4ae850455276d8565b5",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "inkscape",
         "name": "Inkscape",
         "bundle_id": "org.inkscape.Inkscape",
@@ -4000,6 +4089,38 @@
           "developer-tools",
           "api",
           "http"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "instantview",
+        "name": "macOS InstantView",
+        "bundle_id": "com.SMI-Inc.InstantView",
+        "install_path": "/Applications/macOS InstantView.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/instantview.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://www.siliconmotion.com/downloads/macOS_InstantView_V3.24R0004.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "JAGYSS7E9A",
+        "sha256_universal": "968cd5ca428ad5e754425c3134acbf1b230a8ec41a5de47d5d5a1abbbd81c218",
+        "blocking_processes": [
+          "macOS InstantView"
+        ],
+        "vendor": "Siliconmotion",
+        "homepage_url": "https://www.siliconmotion.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/instantview.png",
+        "logo_sha256": "5f417917846ccecebe25536369f46792c25d728c576ce7a037545c128f7e0d8d",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -4273,6 +4394,36 @@
         "tags": [
           "developer-tools",
           "toolchain"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "jitsi-meet",
+        "name": "Jitsi Meet",
+        "bundle_id": "org.jitsi.jitsi-meet",
+        "install_path": "/Applications/Jitsi Meet.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/jitsi-meet.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "FC967L3QRG",
+        "sha256_universal": "e60b2a0af35f6e41868ea5d6b84fbc85de6739f894c4d901f71a33a9bd244a25",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/jitsi/jitsi-meet-electron/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jitsi-meet.png",
+        "logo_sha256": "41a356c3a59536b9c6faa171cac1ffa420597fba41d62edf5fb888a220720f1b",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -5778,6 +5929,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "nordlayer",
+        "name": "NordLayer",
+        "bundle_id": "com.nordvpn.macos.teams",
+        "install_path": "/Applications/NordLayer.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/nordlayer.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.nordlayer.com/mac/latest/NordLayer_v3.14.0.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "W5W395V82Y",
+        "sha256_universal": "61d7d8dfb22f729e35acd64eb3121af925ad050fab344d0d83ca05278d966ecd",
+        "blocking_processes": [],
+        "vendor": "Nordlayer",
+        "homepage_url": "https://nordlayer.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nordlayer.png",
+        "logo_sha256": "503ec986dafe77169922b9424d6cc8feca4db09dd11e505f8b6267c9701197c9",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "pkg_receipt_id": "com.nordvpn.macos.teams",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "nordvpn",
         "name": "NordVPN",
         "bundle_id": "com.nordvpn.macos",
@@ -6543,6 +6724,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "plistedit-pro",
+        "name": "PlistEdit Pro",
+        "bundle_id": "com.fatcatsoftware.pledpro",
+        "install_path": "/Applications/PlistEdit Pro.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/plistedit-pro.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.fatcatsoftware.com/plisteditpro/downloads/PlistEditPro_1100.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "8NQ43ND65V",
+        "sha256_universal": "0ad2f7a4066945b5a67db0667e946748cc4f33858f786554779c54f1a6608c4e",
+        "blocking_processes": [],
+        "vendor": "Fatcatsoftware",
+        "homepage_url": "https://www.fatcatsoftware.com/plisteditpro/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/plistedit-pro.png",
+        "logo_sha256": "37d6a9a99bf2252b6459f49760282967b609f4eb454840cffa5e11232261c361",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "podman-desktop",
         "name": "Podman Desktop",
         "bundle_id": "io.podmandesktop.PodmanDesktop",
@@ -6702,6 +6912,35 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "praat",
+        "name": "Praat",
+        "bundle_id": "org.praat.Praat",
+        "install_path": "/Applications/Praat.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/praat.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "J9C6R9XA5W",
+        "sha256_universal": "5a8eda57682cd16ec38ebd0461bb5e699b30ba2e25fe135ba3847961d8e4fdbb",
+        "blocking_processes": [],
+        "vendor": "Praat",
+        "homepage_url": "https://praat.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/praat.png",
+        "logo_sha256": "17d7f638c43a3946ed244705def99cd9fed001e35e3d8d05e414003d2b0af90b",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7862,6 +8101,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "smartsvn",
+        "name": "SmartSVN",
+        "bundle_id": "com.syntevo.smartsvn",
+        "install_path": "/Applications/SmartSVN.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/smartsvn.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.syntevo.com/smartsvn/smartsvn-14_6_0-macos-arm64.dmg",
+          "x86_64": "https://download.syntevo.com/smartsvn/smartsvn-14_6_0-macos-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "PHMY45PTNW",
+        "sha256_arm64": "66d9cc4f62d4eebf00d1c1162d5e982fe5046f15f6c63f7ee7e3a7ff34a853c8",
+        "sha256_x86_64": "1acdba42ed4283a6c079d5bd9d6d47d71edae2319a7bc43fef990d1a54fb867d",
+        "blocking_processes": [],
+        "vendor": "Smartsvn",
+        "homepage_url": "https://www.smartsvn.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/smartsvn.png",
+        "logo_sha256": "5c9aa998ca3803bf1e6a6908d76d97071dd3d392f2bb24961f04c3dbe60bafb2",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -9778,6 +10047,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "yed",
+        "name": "yEd",
+        "bundle_id": "com.yworks.yEd",
+        "install_path": "/Applications/yEd.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/yed.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://www.yworks.com/resources/yed/demo/yEd-3.25.1_with-JRE21_arm64.dmg",
+          "x86_64": "https://www.yworks.com/resources/yed/demo/yEd-3.25.1_with-JRE21_amd64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "JD89S887M2",
+        "sha256_arm64": "db6870a59f3128b3e9b42afb80723963478378cb6e05e6dd9cd3c8a3d99e903b",
+        "sha256_x86_64": "bfe6d2eeaa52e5333262256c092747191905a7736d0e218dcfcc8dc8fce48d99",
+        "blocking_processes": [],
+        "vendor": "Yworks",
+        "homepage_url": "https://www.yworks.com/products/yed",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yed.png",
+        "logo_sha256": "296cb8e24ac9b67a80af941904b6d6ad09a95f5566c7bf9316b8678b4480316a",
+        "category": "productivity",
+        "tags": [
+          "productivity"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "yubico-authenticator",
         "name": "Yubico Authenticator",
         "bundle_id": "com.yubico.yubioath",
@@ -9979,6 +10278,6 @@
       }
     ]
   },
-  "signature": "0bb08b75534008fe2116404e58dccd303f1733769c86e11dfdf508218e98d27e1e43b5de2623a95b0b399b455589fea8e422d038eba52c97c7f41809524b9203",
-  "generated_at": "2026-12-14T01:24:56.598963Z"
+  "signature": "d1950c22775f829c3517aa47c113fc61ed751298cce613741e8f9197a39dd082bb7a8f01a0995414f981817ff7457d113790ac299f66d38587709d4289ddb20b",
+  "generated_at": "2026-12-14T01:35:51.442977Z"
 }

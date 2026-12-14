@@ -1,0 +1,25 @@
+id = "charles-proxy"
+name = "Charles Proxy"
+bundle_id = "com.xk72.Charles"
+install_path = "/Applications/Charles.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "9A5PCU4FSD"
+
+vendor = "XK72"
+homepage_url = "https://www.charlesproxy.com/"
+category = "developer_tool"
+tags = ["developer-tools", "network", "proxy"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/charles-proxy.png"
+logo_sha256 = "6bf14e0827d50892d7275381e20d84ade440d4123a9db288f8186503a8bf545c"
+sha256_universal = "c6f08d40d39fc865b0d4e4989f89c428f43ba25b0e5404c7943bd981317ff0d2"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/charles.json"
+json_pointer = "/version"

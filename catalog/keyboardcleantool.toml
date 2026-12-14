@@ -1,0 +1,24 @@
+id = "keyboardcleantool"
+name = "KeyboardCleanTool"
+bundle_id = "com.hegenberg.KeyboardCleanTool"
+install_path = "/Applications/KeyboardCleanTool.app"
+installer_type = "zip"
+expected_team_id = "DAFVSXZ82P"
+
+vendor = "Folivora"
+homepage_url = "https://folivora.ai/keyboardcleantool"
+category = "utility"
+tags = ["utility", "keyboard"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keyboardcleantool.png"
+logo_sha256 = "c73ebeeeea66584a0cd45b7bff0dde084e3a041fecd080186c8a31fc98d0410f"
+sha256_universal = "c56cd9fb628f115c810bd8ce96e3917f660fd86587305a91728b1344817546cc"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://folivora.ai/releases/KeyboardCleanTool9.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/keyboardcleantool.json"
+json_pointer = "/version"

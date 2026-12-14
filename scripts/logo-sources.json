@@ -224,6 +224,11 @@
     "source": "https://download.microsoft.com/download/6b2bfeac-9c1b-4182-9a2f-ce86ff8cc371/azuredatastudio-macos-arm64-1.52.0.zip",
     "sha256": "8b98395517ba50c4efd9386947a31fae090267fa797850ced8a2a232f7411abf"
   },
+  "baidu-netdisk": {
+    "kind": "installer",
+    "source": "https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.2/BaiduNetdisk_mac_8.11.2_arm64.dmg",
+    "sha256": "b68569d1d02bdb8e811cad7426df034d65621ee2c062b58d2926e9ef6255e44d"
+  },
   "balenaetcher": {
     "kind": "installer",
     "source": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-arm64.dmg",
@@ -243,6 +248,11 @@
     "kind": "installer",
     "source": "https://basecamp.com/desktop/Basecamp-5.2.5-mac.zip",
     "sha256": "bbe7ec87533aeffec1c41c95729f5cf6cd6891b4353a1aa41a56bb2a5a723e59"
+  },
+  "battery": {
+    "kind": "installer",
+    "source": "https://github.com/actuallymentor/battery/releases/download/v1.4.0/battery-1.4.0-mac-arm64.zip",
+    "sha256": "c361673a93862fb0c230e25a2b014b86b3bdb6307da4e954a5a840dc4e1a4e06"
   },
   "bbedit": {
     "kind": "installer",
@@ -384,10 +394,20 @@
     "source": "https://github.com/farion1231/cc-switch/releases/download/v4.0.53/CC-Switch-v4.0.53-macOS.dmg",
     "sha256": "d9713f347f307297e6ca2d0ba36d482d1b7aee59ac24402a7ae85b4b280f3d3b"
   },
+  "charles-proxy": {
+    "kind": "installer",
+    "source": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg",
+    "sha256": "6bf14e0827d50892d7275381e20d84ade440d4123a9db288f8186503a8bf545c"
+  },
   "chatgpt": {
     "kind": "installer",
     "source": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
     "sha256": "b107dcde334e711f180524a5ec7dc7e8f274ee0a3efba93832f398a39122d5ea"
+  },
+  "chatgpt-atlas": {
+    "kind": "installer",
+    "source": "https://persistent.oaistatic.com/atlas/public/ChatGPT_Atlas_Desktop_public_1.2026.189.1_20260724200710000.dmg",
+    "sha256": "ab75785ee60ab19f47cee4192bcb3c25285a5d07e0bcb84b246802680798a72e"
   },
   "chatgpt-classic": {
     "kind": "installer",
@@ -498,6 +518,11 @@
     "kind": "installer",
     "source": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-arm64.dmg",
     "sha256": "7db1c51ca55774df29b661b35c195ff56b51daf748ff6b8a19deeedf921871f2"
+  },
+  "crystalfetch": {
+    "kind": "installer",
+    "source": "https://github.com/TuringSoftware/CrystalFetch/releases/download/v2.2.0/CrystalFetch.dmg",
+    "sha256": "45785444ed9b2407523b49f9300f977d17b10f342550f09417406384ac709620"
   },
   "cursor": {
     "kind": "installer",
@@ -703,6 +728,11 @@
     "kind": "installer",
     "source": "https://desktop.figma.com/mac-arm/Figma-126.12.8.zip",
     "sha256": "225238f0d36f8b99168c8d26141e7fabaa6336a7211f9b78b52a47c78aee8e2c"
+  },
+  "finicky": {
+    "kind": "installer",
+    "source": "https://github.com/johnste/finicky/releases/download/v4.2.2/Finicky.dmg",
+    "sha256": "e35e6b07cf2c8d07091462a67808c5731233690c91e8ebc7c3684cb5cf02e520"
   },
   "firefox": {
     "kind": "installer",
@@ -1054,6 +1084,11 @@
     "source": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg",
     "sha256": "681633200dbb2403d1c39716d4b22b2a2d3e43c86c4d45352c730cc0f5683bc1"
   },
+  "keyboardcleantool": {
+    "kind": "installer",
+    "source": "https://folivora.ai/releases/KeyboardCleanTool9.zip",
+    "sha256": "c73ebeeeea66584a0cd45b7bff0dde084e3a041fecd080186c8a31fc98d0410f"
+  },
   "keyclu": {
     "kind": "installer",
     "source": "https://github.com/Anze/KeyCluCask/releases/download/v0.33/KeyClu.zip",
@@ -1339,6 +1374,11 @@
     "source": "https://cdn.mullvad.net/app/desktop/releases/2026.6/MullvadVPN-2026.6.pkg",
     "sha256": "54330b6b444302dba5e15d3bda93a49673fe4665641d31d40c27bac6c2692b75"
   },
+  "musescore": {
+    "kind": "installer",
+    "source": "https://github.com/musescore/MuseScore/releases/download/v4.7.8/MuseScore-Studio-4.7.8.261202124.dmg",
+    "sha256": "53b94fe21570d3d1f21ab580391253de30debed7c94e800aaf1e1326eccd32d1"
+  },
   "mysqlworkbench": {
     "kind": "installer",
     "source": "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg",
@@ -1424,6 +1464,11 @@
     "source": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip",
     "sha256": "bc88247486cfce315a4c3b291aa1b96eccab4bdc24ea658add9cca6499f728c0"
   },
+  "omnidisksweeper": {
+    "kind": "installer",
+    "source": "https://downloads.omnigroup.com/software/macOS/11/OmniDiskSweeper-1.16.dmg",
+    "sha256": "9373e5ce437ae633d5904e9d8d84a3904d6eb5d74080baafec10ad86920b5b85"
+  },
   "omnifocus": {
     "kind": "installer",
     "source": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
@@ -1463,6 +1508,11 @@
     "kind": "installer",
     "source": "https://github.com/starmel/OpenSuperWhisper/releases/download/0.1.0/OpenSuperWhisper.dmg",
     "sha256": "8052525ef8f78ab8d3c8eaf311b61fb5f951e2d37a0e88fa45586ef9e266869c"
+  },
+  "openusage": {
+    "kind": "installer",
+    "source": "https://github.com/robinebers/openusage/releases/download/v0.8.2/OpenUsage-0.8.2.dmg",
+    "sha256": "e35eae92dee7b5a32eb2e403a2e655950b73cbbbb8efc44b039fcfeedf0e7e49"
   },
   "opera": {
     "kind": "installer",

@@ -1,0 +1,24 @@
+id = "finicky"
+name = "Finicky"
+bundle_id = "se.johnste.finicky"
+install_path = "/Applications/Finicky.app"
+installer_type = "dmg"
+expected_team_id = "C3XWNKDP3M"
+
+vendor = "John Stein"
+homepage_url = "https://github.com/johnste/finicky"
+category = "utility"
+tags = ["utility", "browser", "automation"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finicky.png"
+logo_sha256 = "e35e6b07cf2c8d07091462a67808c5731233690c91e8ebc7c3684cb5cf02e520"
+sha256_universal = "5f0020782c9075d27411d6083d7be8663891e3146c86eafad118c44acc12208f"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/johnste/finicky/releases/download/v4.2.2/Finicky.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/finicky.json"
+json_pointer = "/version"

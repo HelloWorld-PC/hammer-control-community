@@ -1,0 +1,24 @@
+id = "crystalfetch"
+name = "CrystalFetch"
+bundle_id = "llc.turing.CrystalFetch"
+install_path = "/Applications/CrystalFetch.app"
+installer_type = "dmg"
+expected_team_id = "WDNLXAD4W8"
+
+vendor = "Turing Software"
+homepage_url = "https://github.com/TuringSoftware/CrystalFetch"
+category = "utility"
+tags = ["utility", "virtualization"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/crystalfetch.png"
+logo_sha256 = "45785444ed9b2407523b49f9300f977d17b10f342550f09417406384ac709620"
+sha256_universal = "6e428a419bc5deded21da0c9eafae4507fd5b2fb6e2c8cf8b59f97522f01deee"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/TuringSoftware/CrystalFetch/releases/download/v2.2.0/CrystalFetch.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/crystalfetch.json"
+json_pointer = "/version"

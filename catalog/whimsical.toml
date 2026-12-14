@@ -1,0 +1,30 @@
+# Generated from Installomator label "whimsical" and Homebrew cask "whimsical".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "whimsical"
+name = "Whimsical"
+bundle_id = "com.whimsical.desktop"
+install_path = "/Applications/Whimsical.app"
+installer_type = "zip"
+expected_team_id = "2N6497CB83"
+blocking_processes = ["Whimsical"]
+
+vendor = "Whimsical"
+homepage_url = "https://whimsical.com/"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/whimsical.png"
+logo_sha256 = "78f4158e61cb204aae40b0356994ed4c203b3e1edc363c3d496e80f3edbf1967"
+sha256_arm64 = "af11ab192d253cdd824e2005ef892542623596c3082449f912fd214aa0c0cb03"
+sha256_x86_64 = "2d0af4428254a463a292ee49024fd4de445408770180f32dd6fbaa029dcba95f"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://download.todesktop.com/2402209z4j37b73/Whimsical%202026.15.3%20-%20Build%20261124nrpdpw5mr-arm64-mac.zip"
+x86_64 = "https://download.todesktop.com/2402209z4j37b73/Whimsical%202026.15.3%20-%20Build%20261124nrpdpw5mr-x64-mac.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/whimsical.json"
+json_pointer = "/version"
+leading_version = true

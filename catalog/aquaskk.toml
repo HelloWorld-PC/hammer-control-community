@@ -1,0 +1,26 @@
+# Generated from Installomator label "aquaskk" and Homebrew cask "aquaskk".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "aquaskk"
+name = "aquaskk"
+bundle_id = "jp.sourceforge.inputmethod.aquaskk"
+install_path = "/Applications/aquaskk.app"
+installer_type = "pkg"
+expected_team_id = "FPZK4WRGW7"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/codefirst/aquaskk"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+pkg_receipt_id = "org.codefirst.aquaskk.pkg"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aquaskk.png"
+logo_sha256 = "3aa4cdb587c54256827d39f619ecc7bcdaba18f548bc4132d5b0539cfcce8351"
+sha256_universal = "bf3300ceb8f5fd2433e244de0f43f1962073b5048f1536ef58e617f7c4785abd"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/codefirst/aquaskk/releases/download/4.7.3/AquaSKK-4.7.3.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/aquaskk.json"
+json_pointer = "/version"

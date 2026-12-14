@@ -19,6 +19,11 @@
     "source": "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_suite_12.4.17_universal.dmg",
     "sha256": "953b2f6cefaed32e9d51549d9d0f7733b59bdc0488a04a0903b37f1e3bb94a37"
   },
+  "adium": {
+    "kind": "installer",
+    "source": "https://adiumx.cachefly.net/Adium_1.5.10.4.dmg",
+    "sha256": "0bd9b8f68c520701aa2bccc122c6ac0d3979b79ae923efeecb1d3b8dc80d2b0e"
+  },
   "adobe-acrobat-reader": {
     "kind": "vendor",
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/Adobe_Acrobat_Reader_icon_%282020%29.svg",
@@ -119,6 +124,11 @@
     "source": "https://www.freemacsoft.net/downloads/AppCleaner_3.7.zip",
     "sha256": "23b2ce5ee05af5f1f667c239eb984387a8a3c545a0dc52db1940e390809198cc"
   },
+  "aquaskk": {
+    "kind": "installer",
+    "source": "https://github.com/codefirst/aquaskk/releases/download/4.7.3/AquaSKK-4.7.3.pkg",
+    "sha256": "3aa4cdb587c54256827d39f619ecc7bcdaba18f548bc4132d5b0539cfcce8351"
+  },
   "arc": {
     "kind": "installer",
     "source": "https://releases.arc.net/release/Arc-1.177.0-92859.zip",
@@ -143,6 +153,11 @@
     "kind": "installer",
     "source": "https://cdn.rogueamoeba.com/audiohijack/download/AudioHijack.zip",
     "sha256": "07167152e75d6eac6ebdc6e8fc38a1aa41179bd533bb6b349bd17695f4084b0b"
+  },
+  "autopkgr": {
+    "kind": "installer",
+    "source": "https://github.com/lindegroup/autopkgr/releases/download/v2.0/AutoPkgr-2.0.dmg",
+    "sha256": "ad2153eab4d590b51cbf110101b4de20e1785615489a0e3ef1e1a14e78862ee3"
   },
   "aws-cli": {
     "kind": "vendor",
@@ -679,6 +694,11 @@
     "source": "https://github.com/macmade/Hot/releases/download/1.9.4/Hot.zip",
     "sha256": "bace804ba101de405416735321d1858c3169f16e0ba0df35b7d676a78fc727f2"
   },
+  "hp-easy-admin": {
+    "kind": "installer",
+    "source": "https://ftp.hp.com/pub/softlib/software12/HP_Quick_Start/osx/Applications/HP_Easy_Admin.app.zip",
+    "sha256": "904bcf6ff4e1b706b1c41a49bb4549b97e3816c9727c9aebb76c832b1eb4d107"
+  },
   "hp-easy-start": {
     "kind": "installer",
     "source": "https://ftp.hp.com/pub/softlib/software12/HP_Quick_Start/osx/HP_Easy_Start.app.zip",
@@ -1159,6 +1179,11 @@
     "source": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
     "sha256": "bab6ea344fb1a765c14884bbb5bfd2d79d0ec20a1372f767d2f7de612f29766b"
   },
+  "phoenix-code": {
+    "kind": "installer",
+    "source": "https://github.com/phcode-dev/phoenix-desktop/releases/download/prod-app-v5.5.11/Phoenix.Code_5.5.11_aarch64.dmg",
+    "sha256": "aa0c50de334c09237b297abf01009161fcfadaa0078f5779607d27aa311bd623"
+  },
   "phpstorm": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/webide/PhpStorm-2026.3.1-aarch64.dmg",
@@ -1319,6 +1344,11 @@
     "source": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.10.2/Redis-Insight-mac-arm64.dmg",
     "sha256": "3ad1fe3eada083dd2faa50278483fcfa3f8fdce816714346ae989f8016248e03"
   },
+  "reflector": {
+    "kind": "installer",
+    "source": "https://download.airsquirrels.com/Reflector4/Mac/Reflector-4.1.4.dmg",
+    "sha256": "89c5f258157f2eff875dd0e2d72f7eff1bfe8e92066e48224178ad6af8549ca0"
+  },
   "rhino-app": {
     "kind": "installer",
     "source": "https://files.mcneel.com/rhino/8/mac/releases/rhino_8.38.26343.13002.dmg",
@@ -1358,6 +1388,11 @@
     "kind": "installer",
     "source": "https://github.com/SafeExamBrowser/seb-mac/releases/download/3.7.2/SafeExamBrowser-3.7.2.dmg",
     "sha256": "f6836dee8c2280a177f6a42d2f65af0cccf450a04df686ba672f56ae0fd70af7"
+  },
+  "scapple": {
+    "kind": "installer",
+    "source": "https://scrivener.s3.amazonaws.com/Scapple.dmg",
+    "sha256": "54546330e035a65bb4e13879bca5c798438b0e402c4149a6fb62ab8fa796fd9b"
   },
   "scenebuilder": {
     "kind": "installer",
@@ -1614,6 +1649,16 @@
     "source": "https://binaries.twingate.com/client/macos/2026.279.29231/Twingate.pkg",
     "sha256": "7b534da0b23a9ba74cbae0570d0762bcb0bcd4395c207cb314b2dc40fb2d338b"
   },
+  "typeface": {
+    "kind": "installer",
+    "source": "https://dcdn.typefaceapp.com/Typeface-4.6.0-5413/Typeface-4.6.0-5413.dmg",
+    "sha256": "70bce8e87c7b2ff28520845beab9a87b51c2c7d4b3a045cbc8958f92a51a19a7"
+  },
+  "typinator": {
+    "kind": "installer",
+    "source": "https://storage.ergonis.com/apps/production/typinator/archive/Typinator_103.dmg",
+    "sha256": "a3a6a3e3aca80a80e86a5d0551c382a1e9b6b2fef8ddd5dcc0d4ed3ec0605f08"
+  },
   "typora": {
     "kind": "installer",
     "source": "https://downloads.typora.io/mac/Typora-1.14.18.dmg",
@@ -1733,6 +1778,11 @@
     "kind": "installer",
     "source": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true",
     "sha256": "373e0297fd2c947b5c16d3062ec5e623b0658733f7a794c211f30b1054f73de2"
+  },
+  "whimsical": {
+    "kind": "installer",
+    "source": "https://download.todesktop.com/2402209z4j37b73/Whimsical%202026.15.3%20-%20Build%20261124nrpdpw5mr-arm64-mac.zip",
+    "sha256": "78f4158e61cb204aae40b0356994ed4c203b3e1edc363c3d496e80f3edbf1967"
   },
   "windows-app": {
     "kind": "installer",

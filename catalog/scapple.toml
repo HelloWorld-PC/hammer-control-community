@@ -1,0 +1,25 @@
+# Generated from Installomator label "scapple" and Homebrew cask "scapple".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "scapple"
+name = "Scapple"
+bundle_id = "com.literatureandlatte.scapple"
+install_path = "/Applications/Scapple.app"
+installer_type = "dmg"
+expected_team_id = "W4QTL7X778"
+
+vendor = "Literatureandlatte"
+homepage_url = "https://www.literatureandlatte.com/scapple.php"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scapple.png"
+logo_sha256 = "54546330e035a65bb4e13879bca5c798438b0e402c4149a6fb62ab8fa796fd9b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://scrivener.s3.amazonaws.com/Scapple.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/scapple.json"
+json_pointer = "/version"

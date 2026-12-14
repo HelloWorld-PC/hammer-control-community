@@ -1,0 +1,26 @@
+# Generated from Installomator label "autopkgr" and Homebrew cask "autopkgr".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "autopkgr"
+name = "AutoPkgr"
+bundle_id = "com.lindegroup.AutoPkgr"
+install_path = "/Applications/AutoPkgr.app"
+installer_type = "dmg"
+expected_team_id = "JVY2ZR6SEF"
+
+vendor = "Lindegroup"
+homepage_url = "https://www.lindegroup.com/autopkgr"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/autopkgr.png"
+logo_sha256 = "ad2153eab4d590b51cbf110101b4de20e1785615489a0e3ef1e1a14e78862ee3"
+sha256_universal = "05955ffd7cc7e6e18b099aae1c3e2a373350543366e604bd540958148ce729e7"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/lindegroup/autopkgr/releases/download/v2.0/AutoPkgr-2.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/autopkgr.json"
+json_pointer = "/version"

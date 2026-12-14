@@ -135,6 +135,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "adium",
+        "name": "Adium",
+        "bundle_id": "com.adiumX.adiumX",
+        "install_path": "/Applications/Adium.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/adium.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://adiumx.cachefly.net/Adium_1.5.10.4.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "VQ6ZEL8UD3",
+        "sha256_universal": "31fa3fd32b86dd3381b60e0d5aafbc2a9452036f0fb4963bffbc2a6c64a9458b",
+        "blocking_processes": [],
+        "vendor": "Adium",
+        "homepage_url": "https://www.adium.im/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adium.png",
+        "logo_sha256": "0bd9b8f68c520701aa2bccc122c6ac0d3979b79ae923efeecb1d3b8dc80d2b0e",
+        "category": "communication",
+        "tags": [
+          "communication"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "adobe-acrobat-reader",
         "name": "Adobe Acrobat Reader",
         "bundle_id": "com.adobe.Reader",
@@ -762,6 +791,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "aquaskk",
+        "name": "aquaskk",
+        "bundle_id": "jp.sourceforge.inputmethod.aquaskk",
+        "install_path": "/Applications/aquaskk.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/aquaskk.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/codefirst/aquaskk/releases/download/4.7.3/AquaSKK-4.7.3.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "FPZK4WRGW7",
+        "sha256_universal": "bf3300ceb8f5fd2433e244de0f43f1962073b5048f1536ef58e617f7c4785abd",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/codefirst/aquaskk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aquaskk.png",
+        "logo_sha256": "3aa4cdb587c54256827d39f619ecc7bcdaba18f548bc4132d5b0539cfcce8351",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "org.codefirst.aquaskk.pkg",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "arc",
         "name": "Arc",
         "bundle_id": "company.thebrowser.Browser",
@@ -913,6 +971,35 @@
         "tags": [
           "utility",
           "audio"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "autopkgr",
+        "name": "AutoPkgr",
+        "bundle_id": "com.lindegroup.AutoPkgr",
+        "install_path": "/Applications/AutoPkgr.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/autopkgr.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/lindegroup/autopkgr/releases/download/v2.0/AutoPkgr-2.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "JVY2ZR6SEF",
+        "sha256_universal": "05955ffd7cc7e6e18b099aae1c3e2a373350543366e604bd540958148ce729e7",
+        "blocking_processes": [],
+        "vendor": "Lindegroup",
+        "homepage_url": "https://www.lindegroup.com/autopkgr",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/autopkgr.png",
+        "logo_sha256": "ad2153eab4d590b51cbf110101b4de20e1785615489a0e3ef1e1a14e78862ee3",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -4297,6 +4384,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "hp-easy-admin",
+        "name": "HP Easy Admin",
+        "bundle_id": "com.hp.hp-easy-admin",
+        "install_path": "/Applications/HP Easy Admin.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hp-easy-admin.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://ftp.hp.com/pub/softlib/software12/HP_Quick_Start/osx/Applications/HP_Easy_Admin.app.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6HB5Y2QTA3",
+        "blocking_processes": [],
+        "vendor": "Hp",
+        "homepage_url": "https://support.hp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hp-easy-admin.png",
+        "logo_sha256": "904bcf6ff4e1b706b1c41a49bb4549b97e3816c9727c9aebb76c832b1eb4d107",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "hp-easy-start",
         "name": "HP Easy Start",
         "bundle_id": "com.hp.hp-easy-start",
@@ -7289,6 +7404,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "phoenix-code",
+        "name": "Phoenix Code",
+        "bundle_id": "io.phcode",
+        "install_path": "/Applications/Phoenix Code.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/phoenix-code.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/phcode-dev/phoenix-desktop/releases/download/prod-app-v5.5.11/Phoenix.Code_5.5.11_aarch64.dmg",
+          "x86_64": "https://github.com/phcode-dev/phoenix-desktop/releases/download/prod-app-v5.5.11/Phoenix.Code_5.5.11_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "8F632A866K",
+        "sha256_arm64": "911abf90c1d1972c54d4fa010af691e6c05354f942b495719392a2413129299e",
+        "sha256_x86_64": "531843aa53127001ea0e8fc2825e79342ad300e9e42bb990ae09a283aad20428",
+        "blocking_processes": [],
+        "vendor": "Phcode",
+        "homepage_url": "https://phcode.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/phoenix-code.png",
+        "logo_sha256": "aa0c50de334c09237b297abf01009161fcfadaa0078f5779607d27aa311bd623",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "phpstorm",
         "name": "PHPStorm",
         "bundle_id": "com.jetbrains.PhpStorm",
@@ -8282,6 +8428,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "reflector",
+        "name": "Reflector 4",
+        "bundle_id": "com.squirrels.Reflector-",
+        "install_path": "/Applications/Reflector 4.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/reflector.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.airsquirrels.com/Reflector4/Mac/Reflector-4.1.4.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "67X2M9MT5G",
+        "sha256_universal": "9f2857ea993d31a0b09a245244cd530c488e4edb30e7d7352be103ad7291ab1f",
+        "blocking_processes": [],
+        "vendor": "Airsquirrels",
+        "homepage_url": "https://www.airsquirrels.com/reflector/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/reflector.png",
+        "logo_sha256": "89c5f258157f2eff875dd0e2d72f7eff1bfe8e92066e48224178ad6af8549ca0",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "rhino-app",
         "name": "Rhino 8",
         "bundle_id": "com.mcneel.rhinoceros",
@@ -8527,6 +8701,34 @@
           "browser"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "scapple",
+        "name": "Scapple",
+        "bundle_id": "com.literatureandlatte.scapple",
+        "install_path": "/Applications/Scapple.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/scapple.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://scrivener.s3.amazonaws.com/Scapple.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "W4QTL7X778",
+        "blocking_processes": [],
+        "vendor": "Literatureandlatte",
+        "homepage_url": "https://www.literatureandlatte.com/scapple.php",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scapple.png",
+        "logo_sha256": "54546330e035a65bb4e13879bca5c798438b0e402c4149a6fb62ab8fa796fd9b",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -10117,6 +10319,64 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "typeface",
+        "name": "Typeface",
+        "bundle_id": "com.criminalbird.typeface.standalone",
+        "install_path": "/Applications/Typeface.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/typeface.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://dcdn.typefaceapp.com/Typeface-4.6.0-5413/Typeface-4.6.0-5413.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "X55SP58WS6",
+        "sha256_universal": "5db3122d35dba0722ed9c44dee6acff2993cc3e72f38743ad54db8f38d910992",
+        "blocking_processes": [],
+        "vendor": "Typefaceapp",
+        "homepage_url": "https://typefaceapp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/typeface.png",
+        "logo_sha256": "70bce8e87c7b2ff28520845beab9a87b51c2c7d4b3a045cbc8958f92a51a19a7",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "typinator",
+        "name": "Typinator",
+        "bundle_id": "com.macility.typinator2",
+        "install_path": "/Applications/Typinator.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/typinator.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://storage.ergonis.com/apps/production/typinator/archive/Typinator_103.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "TU7D9Y7GTQ",
+        "sha256_universal": "7251fcfa50a9922f6d36c159400d3608e724a31e9bbb37660ceff1f0da353b3d",
+        "blocking_processes": [],
+        "vendor": "Ergonis",
+        "homepage_url": "https://ergonis.com/en/typinator/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/typinator.png",
+        "logo_sha256": "a3a6a3e3aca80a80e86a5d0551c382a1e9b6b2fef8ddd5dcc0d4ed3ec0605f08",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "typora",
         "name": "Typora",
         "bundle_id": "abnerworks.Typora",
@@ -10899,6 +11159,40 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "whimsical",
+        "name": "Whimsical",
+        "bundle_id": "com.whimsical.desktop",
+        "install_path": "/Applications/Whimsical.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/whimsical.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.todesktop.com/2402209z4j37b73/Whimsical%202026.15.3%20-%20Build%20261124nrpdpw5mr-arm64-mac.zip",
+          "x86_64": "https://download.todesktop.com/2402209z4j37b73/Whimsical%202026.15.3%20-%20Build%20261124nrpdpw5mr-x64-mac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "2N6497CB83",
+        "sha256_arm64": "af11ab192d253cdd824e2005ef892542623596c3082449f912fd214aa0c0cb03",
+        "sha256_x86_64": "2d0af4428254a463a292ee49024fd4de445408770180f32dd6fbaa029dcba95f",
+        "blocking_processes": [
+          "Whimsical"
+        ],
+        "vendor": "Whimsical",
+        "homepage_url": "https://whimsical.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/whimsical.png",
+        "logo_sha256": "78f4158e61cb204aae40b0356994ed4c203b3e1edc363c3d496e80f3edbf1967",
+        "category": "productivity",
+        "tags": [
+          "productivity"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "windows-app",
         "name": "Windows App",
         "bundle_id": "com.microsoft.rdc.macos",
@@ -11353,6 +11647,6 @@
       }
     ]
   },
-  "signature": "1792c0f90d1a1d42cff908327bb3ebf7f11c9fdb9a8ecc2c533c0ba90f923cb4b9ea7050a07bb4f879148ca9310c043d0f475be7e975a0cc0d3a11b426edd10f",
-  "generated_at": "2026-12-14T02:03:01.788648Z"
+  "signature": "7db0c0d20cbfef4d0ea544be51e2b97f52af963a331e2fba60f362bb346f7819f2a5f67f55a67483bd3a01367a143c70ebecb89345280d039b5ebde7d5306500",
+  "generated_at": "2026-12-14T02:04:44.741104Z"
 }

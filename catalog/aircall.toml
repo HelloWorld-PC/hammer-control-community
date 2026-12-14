@@ -1,0 +1,26 @@
+# Generated from Installomator label "aircall" and Homebrew cask "aircall".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "aircall"
+name = "Aircall Workspace"
+bundle_id = "io.aircall.phone"
+install_path = "/Applications/Aircall.app"
+installer_type = "dmg"
+expected_team_id = "3ML357Q795"
+
+vendor = "Aircall"
+homepage_url = "https://aircall.io/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aircall.png"
+logo_sha256 = "60b80b5d40d44687aeee7ec89d53f5ce8f9d731f19e9427d8484c70e0f49f0b4"
+sha256_universal = "d61c50d9f3466fe3751abe4945bc45d68cc9f6b71865b8ffa2a9bfd616fdb35b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download-electron.aircall.io/Aircall-3.1.66.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/aircall.json"
+json_pointer = "/version"

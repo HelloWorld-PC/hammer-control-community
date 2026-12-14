@@ -1,0 +1,25 @@
+# Generated from Installomator label "lightburn" and Homebrew cask "lightburn".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "lightburn"
+name = "LightBurn"
+bundle_id = "com.LightBurnSoftware.LightBurn"
+install_path = "/Applications/LightBurn.app"
+installer_type = "dmg"
+expected_team_id = "UWZQ3LL82C"
+
+vendor = "Lightburnsoftware"
+homepage_url = "https://lightburnsoftware.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lightburn.png"
+logo_sha256 = "9a6bbaf12266a042e385f1d054ae992c4badf3aa9effa04f106533319b1f2056"
+sha256_universal = "f8b11fbff4cffd0277185a55ee6b660167466f95ccc0c65440d0a6c2d7efc567"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.02/LightBurn.V2.2.02.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/lightburn.json"
+json_pointer = "/version"

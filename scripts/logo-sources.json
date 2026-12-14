@@ -9,6 +9,11 @@
     "source": "https://www.publicspace.net/download/ABFRX12.dmg",
     "sha256": "4750a547b197f8c62d68f257888ec50635ab10780b794b1848a6f65b143cefee"
   },
+  "ableton-live-lite": {
+    "kind": "installer",
+    "source": "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_lite_12.4.17_universal.dmg",
+    "sha256": "1b6c4669e2eaafaf461b69b9ed090e715582f351fb9feb39c67baeeb2c03c7c0"
+  },
   "ableton-live-suite": {
     "kind": "installer",
     "source": "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_suite_12.4.17_universal.dmg",
@@ -38,6 +43,11 @@
     "kind": "installer",
     "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Publisher%202%20Affinity%20Store%203782.zip",
     "sha256": "a0d5cec9f4fd5fd23b324c50d064f1a4de9cd871c565a6fb7e805d6737027de9"
+  },
+  "aircall": {
+    "kind": "installer",
+    "source": "https://download-electron.aircall.io/Aircall-3.1.66.dmg",
+    "sha256": "60b80b5d40d44687aeee7ec89d53f5ce8f9d731f19e9427d8484c70e0f49f0b4"
   },
   "airtable": {
     "kind": "installer",
@@ -119,6 +129,11 @@
     "source": "https://desktop-downloads.asana.com/darwin_arm64/prod/v2.12.1/Asana-darwin-arm64-2.12.1.zip",
     "sha256": "920f900b5eb28ea6cdb32436013f2397ef441a6041c8fb99c5de6730cc16da6c"
   },
+  "atext": {
+    "kind": "installer",
+    "source": "https://www.trankynam.com/atext/downloads/aText.dmg",
+    "sha256": "1849f7bcab4cb1bcf0f4a685da97c833ca114c63cd2ba82046f5982271415ad0"
+  },
   "audacity": {
     "kind": "installer",
     "source": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg",
@@ -183,6 +198,11 @@
     "kind": "installer",
     "source": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg",
     "sha256": "33eecbcb704bbca35c0d4db865abdf5f1d72b33a587f0ac54fa76137a62f9ea8"
+  },
+  "bitwig-studio": {
+    "kind": "installer",
+    "source": "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.10/installer_mac",
+    "sha256": "4508ccffa3751d2b6e37aa1eb0e0b4fed8b94300c74bed6c974fb149b4898552"
   },
   "blender": {
     "kind": "installer",
@@ -303,6 +323,11 @@
     "kind": "installer",
     "source": "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg",
     "sha256": "8a8fe2c87f532a5e1a808e7f68dd238e9855897eb08450bb32fdc5e6accf1a91"
+  },
+  "clickshare": {
+    "kind": "installer",
+    "source": "https://assets.cloud.barco.com/clickshare/release/ClickShare-4.52.0-b11_mac.zip",
+    "sha256": "ef9317ffa6252cf3e5251830b5387dcaa968615431dd7307f612d0b5b6157ced"
   },
   "clickup": {
     "kind": "installer",
@@ -719,6 +744,11 @@
     "source": "https://itsycal.s3.amazonaws.com/Itsycal-0.29.0.zip",
     "sha256": "beedf486aca43ecee8ff8c1eaaf5a2f9a715b15cd762c35dd1a59fcf51321fdc"
   },
+  "jasp": {
+    "kind": "installer",
+    "source": "https://github.com/jasp-stats/jasp-desktop/releases/download/v0.99.0/JASP-0.99.0.0-macOS-arm64.dmg",
+    "sha256": "a8e09dd1ae952ba5bf3884a5f1f3d756bce4c7b1ae072d930f65040b5ab1f246"
+  },
   "java-21": {
     "kind": "vendor",
     "source": "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
@@ -828,6 +858,11 @@
     "kind": "installer",
     "source": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg",
     "sha256": "5a65062b1518c0e0e9a04ca363140ae13d87f9ca0ca3c4943a3d20e53e473bd8"
+  },
+  "lightburn": {
+    "kind": "installer",
+    "source": "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.02/LightBurn.V2.2.02.dmg",
+    "sha256": "9a6bbaf12266a042e385f1d054ae992c4badf3aa9effa04f106533319b1f2056"
   },
   "linear": {
     "kind": "installer",
@@ -978,6 +1013,11 @@
     "kind": "installer",
     "source": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg",
     "sha256": "e42cc9f203a7d4f5b1d37fe48501338c19e90be10333bbffffde985d0dbdca0f"
+  },
+  "motion": {
+    "kind": "installer",
+    "source": "https://github.com/usemotion/desktopapp/releases/download/0.117.0/motion-0.117.0-mac-aarch64.zip",
+    "sha256": "8d78b3fd1f021a16f6c5e41f510bb64f395cc2091cb9b14367033971e659e812"
   },
   "mysqlworkbench": {
     "kind": "installer",
@@ -1418,6 +1458,11 @@
     "kind": "installer",
     "source": "https://download.sublimetext.com/sublime_text_build_4215_mac.zip",
     "sha256": "04fe254def3873fd091ef2fa46f9bcddd1394d1728b892a07965990bdb563f1f"
+  },
+  "sunsama": {
+    "kind": "installer",
+    "source": "https://download.todesktop.com/2003096gmmnl0g1/Sunsama%203.5.24%20-%20Build%20261211q7lihfl6l-arm64-mac.zip",
+    "sha256": "00647caeea5594a32e241d7d7e2e6d9f6bdaa8dac21507f0af7d0b94bcc3a9b5"
   },
   "supercollider": {
     "kind": "installer",

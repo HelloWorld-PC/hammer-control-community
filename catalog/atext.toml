@@ -1,0 +1,25 @@
+# Generated from Installomator label "atext" and Homebrew cask "atext".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "atext"
+name = "aText"
+bundle_id = "com.trankynam.aText"
+install_path = "/Applications/aText.app"
+installer_type = "dmg"
+expected_team_id = "KHEMQ2FD9E"
+
+vendor = "Trankynam"
+homepage_url = "https://www.trankynam.com/atext/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/atext.png"
+logo_sha256 = "1849f7bcab4cb1bcf0f4a685da97c833ca114c63cd2ba82046f5982271415ad0"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.trankynam.com/atext/downloads/aText.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/atext.json"
+json_pointer = "/version"

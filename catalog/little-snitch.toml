@@ -1,0 +1,25 @@
+id = "little-snitch"
+name = "Little Snitch"
+bundle_id = "at.obdev.littlesnitch"
+install_path = "/Applications/Little Snitch.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "MLZF7K7B5R"
+
+vendor = "Objective Development"
+homepage_url = "https://www.obdev.at/products/littlesnitch/index.html"
+category = "security_agent"
+tags = ["security", "firewall", "network"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/little-snitch.png"
+logo_sha256 = "662b0efeceb7f9f23ff7aaf88e85c7598bdd798e1517c1bfb16514888b4f0c25"
+sha256_universal = "dc71a9f8f8e1c2d1b5ab52c043a4d7b163f1c042381eae5676886e1c37ce5fcd"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-7.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/little-snitch.json"
+json_pointer = "/version"

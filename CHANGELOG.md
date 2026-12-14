@@ -4,11 +4,23 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.3.6] - 2026-12-14
 
 ### Added
 
 - App logos from the signed catalog appear in the menu bar update list, overview, app detail and MDM list. Each is a small rounded tile with a symbol fallback.
+- Enterprise adds a version row with a refresh action in the sidebar, plus Download latest version in Settings and the menu. Both open the control plane Enterprise package for the enrolled workspace.
+- The Overview gains a This Mac panel with license, engine, control plane, login item, notifications and the full copyable catalog digest. Check now lives there and in onboarding.
+- Jamf Now and Connect a Mac use numbered onboarding steps.
+
+### Changed
+
+- Enterprise no longer opens the compact popover. The menu bar icon and its Open, Settings and Check Status actions bring the big window forward. Community keeps the popover.
+- Onboarding is narrower: it keeps the license, connect flow, Check now and Start action. The readiness dashboard moves to Overview.
+- The Enterprise sidebar keeps Overview, Updates, Activity, Apps and Settings. Changelog and About move behind the About view.
+- The catalog card shows Local signed catalog or Signed release catalog instead of a temporary path and digest prefix.
+- Updates, Apps and Activity empty states use dashboard-style facts and a Check now action.
+- Card and window surfaces use a forge glow, gradient fills, a top highlight and a soft shadow.
 
 ## [0.3.5] - 2026-12-14
 

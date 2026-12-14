@@ -105,8 +105,7 @@ The tamper test used a temporary harness signed with the engine identifier. It w
 
 ## Not yet implemented
 
-- **Protected release catalog key.** The release workflow requires `vars.HAMMER_CONTROL_PQ_PUBKEY` and refuses to build when it is missing or matches the committed development key. See [Release key ceremony](/hammer-control/guides/release-key/).
-- **Developer ID signing and notarization in CI.** Planned for deployment.
+- **PQ key rotation.** The release key is in place; the overlap rotation procedure is documented but has not been exercised on a live fleet. See [Release key ceremony](/hammer-control/guides/release-key/).
 - **Two-Mac Jamf pilot (`#21`).** Apple silicon and Intel, with a 48-hour unattended run.
 
 ## No-root mode

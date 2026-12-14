@@ -1,6 +1,6 @@
 id = "audacity"
 name = "Audacity"
-bundle_id = "org.audacityteam.audacity"
+bundle_id = "org.audacityteam.audacity4"
 install_path = "/Applications/Audacity 4.app"
 installer_type = "dmg"
 install_mode = "update_only"

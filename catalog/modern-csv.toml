@@ -5,7 +5,7 @@ name = "Modern CSV"
 bundle_id = "net.galliumdigital.Modern-CSV"
 install_path = "/Applications/Modern CSV.app"
 installer_type = "dmg"
-expected_team_id = "HV2WS8735K"
+expected_team_id = "YZ85PK6LNM"
 
 vendor = "Moderncsv"
 homepage_url = "https://www.moderncsv.com/"

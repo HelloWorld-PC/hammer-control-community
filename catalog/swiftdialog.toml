@@ -1,6 +1,6 @@
 id = "swiftdialog"
 name = "swiftDialog"
-bundle_id = "com.swiftdialog"
+bundle_id = "au.csiro.dialog"
 install_path = "/Applications/Dialog.app"
 installer_type = "pkg"
 expected_team_id = "PWA5E9TQ59"

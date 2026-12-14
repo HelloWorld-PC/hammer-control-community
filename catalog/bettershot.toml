@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "bettershot"
 name = "BetterShot"
-bundle_id = "com.kartiklabhshetwar.bettershot"
+bundle_id = "com.bettershot.app"
 install_path = "/Applications/BetterShot.app"
 installer_type = "dmg"
 expected_team_id = "8JL39GK2DC"

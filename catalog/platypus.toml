@@ -5,7 +5,7 @@ name = "Platypus"
 bundle_id = "org.sveinbjorn.Platypus"
 install_path = "/Applications/Platypus.app"
 installer_type = "zip"
-expected_team_id = "55GP2M789L"
+expected_team_id = "5WX26Y89JP"
 
 vendor = "Sveinbjorn"
 homepage_url = "https://sveinbjorn.org/platypus"

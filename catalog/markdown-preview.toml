@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "markdown-preview"
 name = "Markdown Preview"
-bundle_id = "doc.md-preview"
+bundle_id = "sh.pluk.md-preview"
 install_path = "/Applications/Markdown Preview.app"
 installer_type = "dmg"
 expected_team_id = "5P3TSMNV42"

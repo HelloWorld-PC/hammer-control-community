@@ -31,7 +31,7 @@ Remove the entries you do not manage and add your own TOML files. [Catalog forma
 ## 2. Generate a catalog key
 
 ```sh
-hammer-control catalog keygen --out private-keys
+hammer-control pq keygen --out private-keys
 ```
 
 Keep `private-keys/catalog.key` offline or in your secret manager. The public key is `private-keys/catalog.pub`.

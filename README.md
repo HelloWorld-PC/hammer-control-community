@@ -59,9 +59,9 @@ cargo run -p hammer-control -- install chrome --user-mode --dry-run
 Catalog signing:
 
 ```sh
-cargo run -p hammer-control -- catalog keygen --out keys
-cargo run -p hammer-control -- catalog build catalog --out catalog.json --key keys/catalog.key
-cargo run -p hammer-control -- catalog verify catalog.json --key keys/catalog.pub
+cargo run -p hammer-control -- pq keygen --out keys
+cargo run -p hammer-control -- catalog build catalog --out catalog.json --pq-key keys/pq.key
+cargo run -p hammer-control -- catalog verify catalog.json --pq-key keys/catalog.pub
 ```
 
 ## How it works

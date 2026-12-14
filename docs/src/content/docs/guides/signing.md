@@ -6,7 +6,7 @@ description: "Generate keys, sign and verify the catalog, embed a release key an
 ## Generate a key pair
 
 ```sh
-hammer-control catalog keygen --out keys
+hammer-control pq keygen --out keys
 ```
 
 ```text
@@ -21,7 +21,7 @@ Keep the private key out of the repo. The development key lives at `~/.config/ha
 ## Build and sign
 
 ```sh
-hammer-control catalog build catalog --out catalog.json --key keys/catalog.key
+hammer-control catalog build catalog --out catalog.json --pq-key keys/pq.key
 ```
 
 ```text
@@ -33,7 +33,7 @@ Without `--key`, the output is an unsigned manifest for inspection. Release buil
 ## Verify
 
 ```sh
-hammer-control catalog verify catalog.json --key keys/catalog.pub
+hammer-control catalog verify catalog.json --pq-key keys/catalog.pub
 ```
 
 ```text

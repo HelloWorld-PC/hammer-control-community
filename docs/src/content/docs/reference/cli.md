@@ -316,10 +316,10 @@ The command reads `control_plane_url` and `ingest_token` from the managed
 profile. `HAMMER_URL` and `HAMMER_INGEST_TOKEN` are development fallbacks only.
 The report is idempotent for one `report_id`; retries reuse it.
 
-## `catalog keygen`
+## `pq keygen`
 
 ```console
-$ hammer-control catalog keygen --out keys
+$ hammer-control pq keygen --out keys
 wrote keys/catalog.key
 wrote keys/catalog.pub
 ```
@@ -331,7 +331,7 @@ wrote keys/catalog.pub
 Compiles every `*.toml` in a directory into one manifest. With `--key`, the output is signed.
 
 ```console
-$ hammer-control catalog build catalog --out catalog.json --key keys/catalog.key
+$ hammer-control catalog build catalog --out catalog.json --pq-key keys/pq.key
 wrote catalog.json (15 apps, signed)
 ```
 
@@ -370,7 +370,7 @@ It checks:
 ## `catalog verify`
 
 ```console
-$ hammer-control catalog verify catalog.json --key keys/catalog.pub
+$ hammer-control catalog verify catalog.json --pq-key keys/catalog.pub
 ok: 15 apps, schema version 1
 digest: sha256:c627828c8cff9c4cfd1b696522c7b8ee1f4156f0a81319d43bb2a0938b660c99
 short digest: sha256:c627828c8cff

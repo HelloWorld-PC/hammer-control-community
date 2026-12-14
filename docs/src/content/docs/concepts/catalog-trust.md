@@ -3,7 +3,7 @@ title: Catalog trust
 description: "The development key, the release key, the signed manifest, rotation and the CI gates that protect the catalog."
 ---
 
-The catalog is the trust root. If an attacker can change an entry, they can point an update at their own installer. hammer-control handles that with Ed25519 signatures and a small number of explicit trust decisions.
+The catalog is the trust root. If an attacker can change an entry, they can point an update at their own installer. hammer-control handles that with ML-DSA-65 signatures and a small number of explicit trust decisions.
 
 ## The manifest
 
@@ -16,7 +16,7 @@ The source of truth is one TOML file per app in `catalog/`. `catalog build` comp
 }
 ```
 
-`catalog build --key <private-key>` signs the canonical JSON with Ed25519 and writes `{ "manifest": …, "signature": "…" }`. `catalog verify --key <public-key>` checks the signature, the schema version and the entry validation.
+`catalog build --pq-key <private-key>` signs the canonical JSON with ML-DSA-65 and writes `{ "manifest": …, "signature": "…" }`. `catalog verify --pq-key <public-key>` checks the signature, the schema version and the entry validation.
 
 A release build verifies the manifest before it uses a single entry. A TOML directory is a development convenience only.
 

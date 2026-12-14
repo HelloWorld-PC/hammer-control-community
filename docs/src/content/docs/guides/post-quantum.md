@@ -18,7 +18,7 @@ Ed25519 to ML-DSA-65 (FIPS 204).
 ## What is not post-quantum yet
 
 CryptoKit does not expose ML-DSA on current macOS. Catalog, update manifest,
-license and evidence signatures are Ed25519 today. Those move to ML-DSA-65 in
+license and evidence signatures are ML-DSA-65. They moved from
 Rust, which already ships in the package as `hammer-control`.
 
 ## Generate a key pair
@@ -51,11 +51,10 @@ Signatures are 3309 bytes and public keys are 1952 bytes for ML-DSA-65.
 Implemented in Rust:
 
 - ML-DSA-65 primitives and the `hammer-control pq` commands
-- the catalog carries an optional `ml_dsa_65` signature next to Ed25519
-- the engine and helper require the ML-DSA signature when
-  `HAMMER_CONTROL_PQ_PUBKEY` is embedded. Lab builds do not carry an Ed25519-only
-  fallback once the PQ key is present.
-- the release signs the update manifest with both Ed25519 and ML-DSA
+- the catalog carries an `ml_dsa_65` signature and no Ed25519 signature
+- the engine and helper require ML-DSA whenever `HAMMER_CONTROL_PQ_PUBKEY` is
+  embedded; there is no Ed25519 fallback.
+- the release signs the update manifest with ML-DSA only
 - the app verifies the update manifest ML-DSA signature through the engine
 
 Release configuration:
@@ -77,7 +76,7 @@ Remaining:
 1. Publish the ML-DSA signature and require it in the verifier.
 2. Rotate the ML-DSA key with an overlap window, embedding the old and new
    public keys in one release.
-3. Keep Ed25519 only for local development catalogs until the development
+3. The development catalog is ML-DSA-65. Do not reintroduce
    signer is retired.
 
 Artifacts migrate in this order:

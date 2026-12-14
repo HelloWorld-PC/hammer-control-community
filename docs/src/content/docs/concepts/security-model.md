@@ -25,7 +25,7 @@ Keeping the root side tiny keeps the code that can harm the machine small and ea
 
 ## Catalog signing
 
-The catalog is compiled to JSON and signed with Ed25519. The repo commits the signed `catalog/catalog.json` and the public `catalog/catalog.pub`; the development private key stays outside the repo at `~/.config/hammer-control/catalog/catalog.key`.
+The catalog is compiled to JSON and signed with ML-DSA-65. The repo commits the signed `catalog/catalog.json` and the public `catalog/catalog.pub`; the development private key stays outside the repo at `~/.config/hammer-control/catalog/catalog.key`.
 
 A release build embeds the public key with `HAMMER_CONTROL_CATALOG_PUBKEY`. An unsigned or tampered manifest is refused. A directory of TOML files is accepted only in debug builds. A runtime `--catalog-key` is accepted only when the build has no embedded key, so a GitHub release binary cannot be redirected; a `cargo install` build can be given the published key.
 
@@ -46,15 +46,15 @@ ML-DSA-65:
 - the helper requires it when the build embeds `HAMMER_CONTROL_PQ_PUBKEY`
 - the update manifest publishes `.sig.mldsa` and the app verifies it through the
   engine
-- Ed25519 remains only for local development catalogs
-- the license and evidence packs still use Ed25519 until the control plane has a
+- the development catalog is ML-DSA-65 as well
+- license and evidence packs are ML-DSA-65
   Rust ML-DSA signer
 
 See [Post-quantum signatures](/hammer-control/guides/post-quantum/).
 
 ## Update manifest signing
 
-`HammerControl-latest.json` is signed with a dedicated Ed25519 key, separate from the catalog key. The release publishes `HammerControl-latest.json.sig`. The app verifies the signature over the exact manifest bytes before reading the version, URL or checksum. It then verifies the SHA-256, the exact signing team, notarization and the version inside the package.
+`HammerControl-latest.json` is signed with a dedicated ML-DSA-65 key, separate from the catalog key. The release publishes `HammerControl-latest.json.sig`. The app verifies the signature over the exact manifest bytes before reading the version, URL or checksum. It then verifies the SHA-256, the exact signing team, notarization and the version inside the package.
 
 Sign a manifest with the release CLI:
 
@@ -66,7 +66,7 @@ The public key is embedded in the app. The private key exists only in the releas
 
 ### Release key storage
 
-- Generate the release key pair once on an offline or access-controlled Mac with `hammer-control catalog keygen`.
+- Generate the release key pair once on an offline or access-controlled Mac with `hammer-control pq keygen`.
 - Store the private key in the organisation's secret manager, not in the repo. Only release managers should be able to read it.
 - Put the public key in the protected release workflow variable or environment, not in a PR-controlled file.
 - The repo commits only the development public key and catalog.

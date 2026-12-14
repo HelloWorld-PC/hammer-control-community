@@ -1,0 +1,24 @@
+id = "macshot"
+name = "macshot"
+bundle_id = "com.sw33tlie.macshot.macshot"
+install_path = "/Applications/macshot.app"
+installer_type = "dmg"
+expected_team_id = "J4XGH8RFS8"
+
+vendor = "sw33tLie"
+homepage_url = "https://github.com/sw33tLie/macshot"
+category = "utility"
+tags = ["utility", "screenshot", "screen-recording"]
+channel = "stable"
+
+sha256_universal = "05262f41598031db256d27e6efb3052692b77bc78670b8554f286258cb917835"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macshot.png"
+logo_sha256 = "5c31174efaab3ee45ae66cb2d8a457b073692ba6b9342268ad398dcf67fb010d"
+[download_url]
+universal = "https://github.com/sw33tLie/macshot/releases/download/v4.4.0/MacShot.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/macshot.json"
+json_pointer = "/version"

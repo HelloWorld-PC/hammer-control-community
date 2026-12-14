@@ -754,6 +754,11 @@
     "source": "https://desktop.githubusercontent.com/releases/4.0.0-0f104a18/GitHubDesktop-arm64.zip",
     "sha256": "26807cdb206923713311250639811bb06fb9ac0c2afda689065c51b0bccad966"
   },
+  "gitkraken": {
+    "kind": "installer",
+    "source": "https://api.gitkraken.dev/releases/production/darwin/arm64/12.7.1/GitKraken-v12.7.1.zip",
+    "sha256": "0bbec5da1edf36a9c2d68be286555af390abbe3da574661a4fe0102a9540b369"
+  },
   "gns3": {
     "kind": "installer",
     "source": "https://github.com/GNS3/gns3-gui/releases/download/v3.0.6/GNS3-3.0.6.dmg",
@@ -1193,6 +1198,11 @@
     "kind": "installer",
     "source": "https://github.com/crystalidea/macs-fan-control/releases/download/v1.5.23/macsfancontrol.zip",
     "sha256": "696bc499abfdb951d5dae8bb8190a66e7214b49d6b3b5f57b47e05214d7dc0bf"
+  },
+  "macshot": {
+    "kind": "installer",
+    "source": "https://github.com/sw33tLie/macshot/releases/download/v4.4.0/MacShot.dmg",
+    "sha256": "5c31174efaab3ee45ae66cb2d8a457b073692ba6b9342268ad398dcf67fb010d"
   },
   "mactracker": {
     "kind": "installer",
@@ -1954,6 +1964,11 @@
     "source": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip",
     "sha256": "d68d98deb94c7e8c0c406eb91e2a480f2c7d7d1802f5aa9e0d77aca69082987a"
   },
+  "tencent-meeting": {
+    "kind": "installer",
+    "source": "https://updatecdn.meeting.qq.com/cos/41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405.publish.arm64.officialwebsite.dmg",
+    "sha256": "daa9e6e66e8c3dd2dba75ba73e08bb83faccf3e4901f57ac0385e1a9ab9daab8"
+  },
   "termius": {
     "kind": "installer",
     "source": "https://autoupdate.termius.com/mac-arm64/Termius.dmg",
@@ -2213,6 +2228,11 @@
     "kind": "installer",
     "source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-macos-20240203-110809-5046fc22.zip",
     "sha256": "a350b1af80519a22e506cb1425f87c0e8abf709e9c4892cd440bdc7082c464a6"
+  },
+  "whatcable": {
+    "kind": "installer",
+    "source": "https://github.com/darrylmorley/whatcable/releases/download/v1.5.1/WhatCable.zip",
+    "sha256": "d86a29bf367d78e0bf3f45f2bb2dbd9632f3fd52a79acfd77b8905c884724091"
   },
   "whatsapp": {
     "kind": "installer",

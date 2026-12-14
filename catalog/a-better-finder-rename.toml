@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "a-better-finder-rename"
 name = "A Better Finder Rename 12"
-bundle_id = "net.publicspace.abfr"
+bundle_id = "net.publicspace.abfr12"
 install_path = "/Applications/A Better Finder Rename 12.app"
 installer_type = "dmg"
 expected_team_id = "7Y9KW4ND8W"

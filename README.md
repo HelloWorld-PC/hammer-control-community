@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/HelloWorld-PC/hammer-control-community/actions/workflows/ci.yml/badge.svg)](https://github.com/HelloWorld-PC/hammer-control-community/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/HelloWorld-PC/hammer-control-community/badge)](https://scorecard.dev/viewer/?uri=github.com/HelloWorld-PC/hammer-control-community)
-[![Docs](https://img.shields.io/badge/docs-helloworld--pc.github.io%2Fpatch--engine-0ea5e9)](https://helloworld-pc.github.io/hammer-control-community/)
+[![Docs](https://img.shields.io/badge/docs-helloworld--pc.github.io%2Fhammer--control--community-0ea5e9)](https://helloworld-pc.github.io/hammer-control-community/)
 [![crates.io](https://img.shields.io/crates/v/hammer-control.svg)](https://crates.io/crates/hammer-control)
 [![Licence: MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
 
@@ -59,9 +59,9 @@ cargo run -p hammer-control -- install chrome --user-mode --dry-run
 Catalog signing:
 
 ```sh
-cargo run -p hammer-control -- catalog keygen --out keys
-cargo run -p hammer-control -- catalog build catalog --out catalog.json --key keys/catalog.key
-cargo run -p hammer-control -- catalog verify catalog.json --key keys/catalog.pub
+cargo run -p hammer-control -- pq keygen --out keys
+cargo run -p hammer-control -- catalog build catalog --out catalog.json --pq-key keys/pq.key
+cargo run -p hammer-control -- catalog verify catalog.json --pq-key keys/pq.pub
 ```
 
 ## How it works

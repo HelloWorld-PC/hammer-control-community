@@ -7,10 +7,10 @@ description: "Every build-time, runtime, helper and packaging environment variab
 
 | Variable | Used by | Effect |
 | --- | --- | --- |
-| `HAMMER_CONTROL_CATALOG_PUBKEY` | `hammer-control` build | Public key(s) embedded in the binary. Accepts one or more hex keys separated by commas or newlines |
+| `HAMMER_CONTROL_PQ_PUBKEY` | `hammer-control` build | Public key(s) embedded in the binary. Accepts one or more hex keys separated by commas or newlines |
 | `HAMMER_CONTROL_TEAM_ID` | `hammer-control-helper` build | The Team ID the release helper requires from its peer |
 
-A release build fails if `HAMMER_CONTROL_CATALOG_PUBKEY` is unset. `scripts/release-build.sh` refuses to build when the value includes the committed development key.
+A release build fails if `HAMMER_CONTROL_PQ_PUBKEY` is unset. `scripts/release-build.sh` refuses to build when the value includes the committed development key.
 
 ## Runtime
 
@@ -18,8 +18,9 @@ A release build fails if `HAMMER_CONTROL_CATALOG_PUBKEY` is unset. `scripts/rele
 | --- | --- | --- |
 | `HOME` | `--user-mode` | Required for user-mode installs; the command fails closed without it |
 | `HAMMER_CONTROL_LOG_DIR` | file logging | Override the log directory (macOS default `~/Library/Logs/hammer-control-<edition>/`) |
-| `HAMMER_CONTROL_CATALOG_KEY` | `scripts/resign-catalog.sh` | Overrides the development private-key path |
-| `CATALOG_SIGNING_KEY` | catalog refresh workflow | The private key used to sign the refreshed catalog (a repository secret) |
+| `HAMMER_CONTROL_EDITION` | engine and helper | `community` or `enterprise`; the launch agents set it. Manual runs fall back to the executable path |
+| `HAMMER_CONTROL_CATALOG_PQ_KEY` | `scripts/resign-catalog.sh` | Overrides the development ML-DSA seed path |
+| `CATALOG_PQ_KEY` | catalog refresh workflow | The ML-DSA seed used to sign the refreshed catalog (a repository secret) |
 | `CATALOG_REFRESH_TOKEN` | catalog refresh workflow | Optional token for pushing the refresh branch; falls back to `GITHUB_TOKEN` |
 
 ## Helper
@@ -29,6 +30,7 @@ A release build fails if `HAMMER_CONTROL_CATALOG_PUBKEY` is unset. `scripts/rele
 | `HAMMER_CONTROL_HELPER_SOCKET` | `/var/run/hammer-control-<edition>/helper.sock` | Unix socket path |
 | `HAMMER_CONTROL_HELPER_STAGING` | `/var/run/hammer-control-<edition>/staging/` | Root-owned staging directory |
 | `HAMMER_CONTROL_HELPER_LOG` | `/var/log/hammer-control-<edition>-helper.log` | Helper request log |
+| `HAMMER_CONTROL_CATALOG_KEY_FILE` | `/Library/Application Support/Hammer Control <Edition>/catalog.pq.pub` | Root-owned environment catalog key written on enrollment |
 
 The helper reads these at startup. Changing them requires restarting the daemon.
 

@@ -39,7 +39,7 @@ hammer-control check --catalog <catalog-url> --catalog-key catalog.pub
 Or embed it at install time:
 
 ```sh
-HAMMER_CONTROL_CATALOG_PUBKEY="$(cat catalog.pub)" cargo install hammer-control --locked
+HAMMER_CONTROL_PQ_PUBKEY="$(cat catalog.pub)" cargo install hammer-control --locked
 ```
 
 A GitHub release binary already embeds the release key and does not need the flag.
@@ -81,7 +81,7 @@ The binaries end up in `target/release/`.
 For a release-style build, embed the catalog public key:
 
 ```sh
-HAMMER_CONTROL_CATALOG_PUBKEY="$(cat catalog/catalog.pub)" \
+HAMMER_CONTROL_PQ_PUBKEY="$(cat catalog/catalog.pub)" \
   cargo build --release -p hammer-control -p hammer-control-helper
 ```
 
@@ -121,7 +121,7 @@ The engine uses the macOS trust store through native root certificates. If your 
 
 ```sh
 hammer-control --version
-hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
+hammer-control catalog verify catalog/catalog.json --pq-key catalog/catalog.pub
 ```
 
 A debug build takes `--catalog-key` for the committed key. A release build embeds it and does not need the flag.

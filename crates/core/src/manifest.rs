@@ -357,14 +357,11 @@ pub fn managed_pq_public_keys() -> Result<Vec<Vec<u8>>> {
     {
         use std::path::PathBuf;
 
-        const DOMAIN: &str = "com.helloworldpc.hammer-control.enterprise";
-
-        let profile = PathBuf::from("/Library/Managed Preferences").join(format!("{DOMAIN}.plist"));
+        let domain = crate::edition::domain();
+        let profile = PathBuf::from("/Library/Managed Preferences").join(format!("{domain}.plist"));
         let enrollment = std::env::var_os("HAMMER_CONTROL_CATALOG_KEY_FILE")
             .map(PathBuf::from)
-            .unwrap_or_else(|| {
-                PathBuf::from("/Library/Application Support/Hammer Control/catalog.pq.pub")
-            });
+            .unwrap_or_else(|| PathBuf::from(crate::edition::support_dir()).join("catalog.pq.pub"));
 
         let mut keys = pq_keys_from_managed_profile(&profile)?;
 

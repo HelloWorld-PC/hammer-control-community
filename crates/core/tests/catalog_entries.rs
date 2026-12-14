@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use hammer_control_core::catalog::{load_dir, InstallerType};
-use hammer_control_core::manifest::{read_signed_manifest, read_verifying_key, Manifest};
+use hammer_control_core::manifest::{read_signed_manifest, Manifest};
 use hammer_control_core::App;
 
 fn catalog_dir() -> PathBuf {
@@ -206,7 +206,8 @@ fn all_poc_entries_are_valid_and_signed() {
     }
 
     let signed = read_signed_manifest(&dir.join("catalog.json")).unwrap();
-    let key = read_verifying_key(&dir.join("catalog.pub")).unwrap();
-    signed.verify(&key).unwrap();
+    let public_hex = std::fs::read_to_string(dir.join("catalog.pub")).unwrap();
+    let key = hammer_control_core::pq::decode_hex(public_hex.trim()).expect("catalog public key");
+    signed.verify_pq_any(&[key]).unwrap();
     assert_eq!(signed.manifest, Manifest::from_apps(apps));
 }

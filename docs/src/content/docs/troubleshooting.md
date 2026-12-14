@@ -12,8 +12,8 @@ catalog signature does not match any trusted key
 ```
 
 - Debug builds need `--catalog-key <public-key>` or an embedded key.
-- Release builds embed `HAMMER_CONTROL_CATALOG_PUBKEY` at build time.
-- Check the file with `hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub`. The `catalog verify` command takes `--key`; `check`, `install`, `plan` and `run` take `--catalog-key`.
+- Release builds embed `HAMMER_CONTROL_PQ_PUBKEY` at build time.
+- Check the file with `hammer-control catalog verify catalog/catalog.json --pq-key catalog/catalog.pub`. The `catalog verify` command takes `--pq-key`; `check`, `install`, `plan` and `run` take `--catalog-key`, which is an ML-DSA-65 public key.
 - A TOML directory is accepted only in debug builds.
 - After editing a TOML entry, re-sign with `scripts/resign-catalog.sh`; a stale `catalog.json` fails the drift check.
 

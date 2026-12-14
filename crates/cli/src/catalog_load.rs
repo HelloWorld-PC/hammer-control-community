@@ -9,10 +9,6 @@ pub struct LoadedCatalog {
     pub source: String,
     pub digest: String,
     pub generated_at: Option<String>,
-    /// Detached signature over the canonical manifest, when the source was signed.
-    /// Only the macOS helper install path reads it.
-    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-    pub signature: Option<String>,
     /// Detached ML-DSA-65 signature over the same bytes, when present.
     #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     pub ml_dsa_65: Option<String>,
@@ -39,25 +35,25 @@ pub async fn load(
     profile_pq_key: Option<&str>,
 ) -> Result<LoadedCatalog> {
     let fetcher = Fetcher::new()?;
-    let embedded = manifest::embedded_public_keys()?;
     let embedded_pq = manifest::embedded_pq_public_keys()?;
-    let keys = match catalog_key {
-        Some(path) => {
-            if !allow_override(embedded.len() + embedded_pq.len(), cfg!(debug_assertions)) {
-                return Err(
-                    "this build embeds a catalog key; --catalog-key is only allowed when the build has no embedded key".into(),
-                );
-            }
-            tracing::debug!("using catalog key {}", path.display());
-            vec![manifest::read_verifying_key(path)?]
-        }
-        None => embedded,
-    };
 
     // An ML-DSA key delivered by the managed profile is trusted the same way
     // the embedded release key is: the profile is root-owned and managed by the
     // MDM. The control plane uses it for the per-environment catalog.
     let mut pq_keys: Vec<Vec<u8>> = Vec::new();
+
+    if let Some(path) = catalog_key {
+        if !allow_override(embedded_pq.len(), cfg!(debug_assertions)) {
+            return Err(
+                "this build embeds a catalog key; --catalog-key is only allowed when the build has no embedded key".into(),
+            );
+        }
+
+        tracing::debug!("using catalog key {}", path.display());
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+
+        pq_keys.extend(manifest::parse_pq_public_keys(text.trim())?);
+    }
 
     let mut sources = vec![profile_pq_key.map(str::to_string)];
 
@@ -73,14 +69,14 @@ pub async fn load(
         }
     }
 
-    if keys.is_empty() && embedded_pq.is_empty() && pq_keys.is_empty() {
+    if embedded_pq.is_empty() && pq_keys.is_empty() {
         return Err(
-            "this build has no catalog public key; pass --catalog-key <public-key> or rebuild with HAMMER_CONTROL_CATALOG_PUBKEY".into(),
+            "this build has no catalog public key; pass --catalog-key <pq-public-key> or rebuild with HAMMER_CONTROL_PQ_PUBKEY".into(),
         );
     }
 
     let (manifest, signed, generated_at, signed_manifest) =
-        manifest::load_catalog_keys_detail(source, &keys, &pq_keys, &fetcher).await?;
+        manifest::load_catalog_keys_detail(source, &[], &pq_keys, &fetcher).await?;
     if !signed {
         tracing::warn!("unsigned catalog directory; release builds only accept a signed manifest");
     }
@@ -91,9 +87,6 @@ pub async fn load(
         source: source.to_string(),
         digest,
         generated_at,
-        signature: signed_manifest
-            .as_ref()
-            .and_then(|envelope| envelope.signature.clone()),
         ml_dsa_65: signed_manifest.and_then(|envelope| envelope.ml_dsa_65),
     };
     if let Err(error) = crate::snapshots::record(

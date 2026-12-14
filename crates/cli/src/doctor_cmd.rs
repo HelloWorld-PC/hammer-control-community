@@ -185,46 +185,46 @@ fn platform_check() -> Check {
 }
 
 fn catalog_key_check(override_key: Option<&Path>) -> Check {
-    let embedded_pq = manifest::embedded_pq_public_keys().unwrap_or_default();
+    let embedded = manifest::embedded_pq_public_keys().unwrap_or_default();
 
     if let Some(path) = override_key {
-        let embedded = manifest::embedded_public_keys().unwrap_or_default();
-        if !crate::catalog_load::allow_override(
-            embedded.len() + embedded_pq.len(),
-            cfg!(debug_assertions),
-        ) {
+        if !crate::catalog_load::allow_override(embedded.len(), cfg!(debug_assertions)) {
             return Check::fail(
                 "catalog key",
                 "--catalog-key is not allowed when this build embeds a key",
             );
         }
-        return match manifest::read_verifying_key(path) {
+
+        let text = match std::fs::read_to_string(path) {
+            Ok(text) => text,
+            Err(error) => {
+                return Check::fail("catalog key", format!("{}: {error}", path.display()))
+            }
+        };
+
+        return match manifest::parse_pq_public_keys(text.trim()) {
             Ok(_) => Check::ok("catalog key", format!("--catalog-key {}", path.display())),
-            Err(error) => Check::fail("catalog key", format!("{}: {error}", path.display())),
+            Err(error) => Check::fail("catalog key", error.to_string()),
         };
     }
 
-    if !embedded_pq.is_empty() {
+    if !embedded.is_empty() {
         return Check::ok(
             "catalog key",
-            format!("{} embedded ML-DSA-65 key(s)", embedded_pq.len()),
+            format!("{} embedded ML-DSA-65 key(s)", embedded.len()),
         );
     }
 
-    match manifest::embedded_public_keys() {
-        Ok(keys) if !keys.is_empty() => Check::ok(
-            "catalog key",
-            format!("{} embedded public key(s)", keys.len()),
-        ),
-        Ok(_) if cfg!(debug_assertions) => Check::warn(
+    if cfg!(debug_assertions) {
+        Check::warn(
             "catalog key",
             "no embedded key; pass --catalog-key for a signed manifest",
-        ),
-        Ok(_) => Check::fail(
+        )
+    } else {
+        Check::fail(
             "catalog key",
             "no embedded key; rebuild with HAMMER_CONTROL_PQ_PUBKEY",
-        ),
-        Err(error) => Check::fail("catalog key", error.to_string()),
+        )
     }
 }
 
@@ -460,7 +460,7 @@ fn state_check() -> Check {
 #[cfg(target_os = "macos")]
 fn profile_check() -> Check {
     let path = PathBuf::from("/Library/Managed Preferences")
-        .join(format!("{}.plist", crate::profile::DOMAIN));
+        .join(format!("{}.plist", crate::profile::domain()));
     if !path.exists() {
         return Check::ok("profile", "not installed; defaults apply");
     }

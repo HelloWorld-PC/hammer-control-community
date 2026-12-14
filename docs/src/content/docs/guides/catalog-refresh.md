@@ -135,7 +135,7 @@ hammer-control status --json | jq '.catalog, .next_check'
 python3 scripts/refresh-catalog.py
 git diff -- catalog
 scripts/resign-catalog.sh
-hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
+hammer-control catalog verify catalog/catalog.json --pq-key catalog/catalog.pub
 ```
 
 `scripts/resign-catalog.sh` uses `HAMMER_CONTROL_CATALOG_KEY` or the default development key path.

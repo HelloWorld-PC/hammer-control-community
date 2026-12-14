@@ -3,10 +3,10 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-pubkeys="${HAMMER_CONTROL_CATALOG_PUBKEY:-}"
+pubkeys="${HAMMER_CONTROL_PQ_PUBKEY:-}"
 
 if [[ -z "$pubkeys" ]]; then
-  echo "HAMMER_CONTROL_CATALOG_PUBKEY is not set" >&2
+  echo "HAMMER_CONTROL_PQ_PUBKEY is not set" >&2
   echo "set it to the protected release public key(s), comma-separated during rotation" >&2
   exit 1
 fi
@@ -17,5 +17,5 @@ if printf '%s' "$pubkeys" | tr -s ',[:space:]' '\n' | grep -Fxq "$dev_key"; then
   exit 1
 fi
 
-HAMMER_CONTROL_CATALOG_PUBKEY="$pubkeys" cargo build --release --locked -p hammer-control
+HAMMER_CONTROL_PQ_PUBKEY="$pubkeys" cargo build --release --locked -p hammer-control
 echo "built target/release/hammer-control"

@@ -10,7 +10,7 @@ This page is the ceremony. It is deliberately manual: the release private key sh
 ## What you need
 
 - An offline Mac, a hardware token or an access-controlled secret store.
-- The release public key (hex) for the repository variable `HAMMER_CONTROL_CATALOG_PUBKEY`.
+- The release public key (hex) for the repository variable `HAMMER_CONTROL_PQ_PUBKEY`.
 - A published URL for the release-signed catalog, used as the profile `catalog_url`.
 
 ## 1. Generate the key pair
@@ -27,10 +27,10 @@ Store `catalog.key` in the secret manager or on encrypted offline media. Record 
 
 ## 2. Set the release public key
 
-Set the repository variable `HAMMER_CONTROL_CATALOG_PUBKEY` to the public key hex. The release workflow embeds it in the binary:
+Set the repository variable `HAMMER_CONTROL_PQ_PUBKEY` to the public key hex. The release workflow embeds it in the binary:
 
 ```sh
-gh variable set HAMMER_CONTROL_CATALOG_PUBKEY \
+gh variable set HAMMER_CONTROL_PQ_PUBKEY \
   --repo HelloWorld-PC/hammer-control-community \
   --body "$(cat ~/release-key/catalog.pub)"
 ```
@@ -38,9 +38,9 @@ gh variable set HAMMER_CONTROL_CATALOG_PUBKEY \
 Verify a release build trusts it:
 
 ```sh
-HAMMER_CONTROL_CATALOG_PUBKEY="$(cat ~/release-key/catalog.pub)" \
+HAMMER_CONTROL_PQ_PUBKEY="$(cat ~/release-key/catalog.pub)" \
   cargo build --release -p hammer-control -p hammer-control-helper
-hammer-control catalog verify release-catalog.json --key ~/release-key/catalog.pub
+hammer-control catalog verify release-catalog.json --pq-key ~/release-key/pq.pub
 ```
 
 Do **not** set the variable to the committed development key. `scripts/release-build.sh` refuses a build whose value includes that key.
@@ -70,7 +70,7 @@ If you can accept the release private key in an audited CI environment, use the 
 
 1. Create a GitHub environment named `release-catalog` with **required reviewers**.
 2. Add the private key as an **environment secret** named `RELEASE_CATALOG_KEY` (the hex value, no newline).
-3. Keep `HAMMER_CONTROL_CATALOG_PUBKEY` as the repository variable with the matching public key.
+3. Keep `HAMMER_CONTROL_PQ_PUBKEY` as the repository variable with the matching public key.
 4. Run **Actions → sign release catalog → Run workflow** with an existing `vX.Y.Z` tag.
 
 The workflow:
@@ -127,12 +127,12 @@ The rule is the same in every option: the private key never enters the repositor
 
 ## Rotation
 
-Use the overlap described in [Catalog trust](/hammer-control/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship N+1, then drop A in N+2. `HAMMER_CONTROL_CATALOG_PUBKEY` accepts multiple keys separated by commas or newlines.
+Use the overlap described in [Catalog trust](/hammer-control/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship N+1, then drop A in N+2. `HAMMER_CONTROL_PQ_PUBKEY` accepts multiple keys separated by commas or newlines.
 
 ## Checklist
 
 - [ ] Release key pair generated offline; private key stored; public key recorded.
-- [ ] `HAMMER_CONTROL_CATALOG_PUBKEY` set to the release public key, not the development key.
+- [ ] `HAMMER_CONTROL_PQ_PUBKEY` set to the release public key, not the development key.
 - [ ] Release catalog signed with the release key and published at `catalog_url`.
 - [ ] A release binary accepts the release catalog and rejects the development-signed one.
 - [ ] Rotation plan documented before the first production release.

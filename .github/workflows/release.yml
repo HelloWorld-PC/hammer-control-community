@@ -293,7 +293,7 @@ jobs:
           case "$pkg" in
             *Enterprise*|*enterprise*) echo "Refusing to publish an enterprise package." >&2; exit 1 ;;
           esac
-          edition=$(/usr/libexec/PlistBuddy -c 'Print :HammerControlEdition' "build/Hammer Control.app/Contents/Info.plist")
+          edition=$(/usr/libexec/PlistBuddy -c 'Print :HammerControlEdition' "build/Hammer Control Community.app/Contents/Info.plist")
           if [ "$edition" != "community" ]; then
             echo "Refusing to publish edition $edition." >&2
             exit 1
@@ -329,6 +329,24 @@ jobs:
             --file build/HammerControl-latest.json \
             --out build/HammerControl-latest.json.sig.mldsa
 
+      - name: Build and sign the release catalog
+        env:
+          PQ_KEY: ${{ secrets.HAMMER_CONTROL_PQ_KEY }}
+          PQ_PUBKEY: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PQ_KEY" ] || [ -z "$PQ_PUBKEY" ]; then
+            echo "::error::the release catalog or public key is not configured."
+            exit 1
+          fi
+          umask 077
+          pq="$RUNNER_TEMP/catalog-pq.key"
+          printf '%s' "$PQ_KEY" > "$pq"
+          trap 'rm -f "$pq"' EXIT
+          ./target/release/hammer-control catalog build catalog --out build/catalog.json --pq-key "$pq"
+          printf '%s\n' "$PQ_PUBKEY" > build/catalog.pub
+          ./target/release/hammer-control catalog verify build/catalog.json --pq-key build/catalog.pub
+
       - name: Verify the pkg
         run: |
           set -euo pipefail
@@ -351,7 +369,8 @@ jobs:
             "$pkg" "$pkg.sha256" \
             build/HammerControl-Community.pkg build/HammerControl-Community.pkg.sha256 \
             build/HammerControl-latest.json \
-            build/HammerControl-latest.json.sig.mldsa --clobber
+            build/HammerControl-latest.json.sig.mldsa \
+            build/catalog.json build/catalog.pub --clobber
       - name: Remove the signing keychain
         if: always()
         run: |

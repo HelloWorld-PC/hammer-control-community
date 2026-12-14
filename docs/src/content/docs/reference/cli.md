@@ -316,26 +316,26 @@ The command reads `control_plane_url` and `ingest_token` from the managed
 profile. `HAMMER_URL` and `HAMMER_INGEST_TOKEN` are development fallbacks only.
 The report is idempotent for one `report_id`; retries reuse it.
 
-## `catalog keygen`
+## `pq keygen`
 
 ```console
-$ hammer-control catalog keygen --out keys
-wrote keys/catalog.key
-wrote keys/catalog.pub
+$ hammer-control pq keygen --out keys
+wrote keys/pq.key
+wrote keys/pq.pub
 ```
 
-`catalog.key` is written with mode `0600` on Unix. The command refuses to overwrite an existing key pair.
+`pq.key` is written with mode `0600` on Unix. The command refuses to overwrite an existing key pair.
 
 ## `catalog build`
 
-Compiles every `*.toml` in a directory into one manifest. With `--key`, the output is signed.
+Compiles every `*.toml` in a directory into one manifest. With `--pq-key`, the output is signed.
 
 ```console
-$ hammer-control catalog build catalog --out catalog.json --key keys/catalog.key
+$ hammer-control catalog build catalog --out catalog.json --pq-key keys/pq.key
 wrote catalog.json (15 apps, signed)
 ```
 
-Without `--key` it writes an unsigned manifest for inspection. Release builds refuse unsigned manifests.
+Without `--pq-key` it writes an unsigned manifest for inspection. Release builds refuse unsigned manifests.
 
 ## `catalog lint`
 
@@ -370,7 +370,7 @@ It checks:
 ## `catalog verify`
 
 ```console
-$ hammer-control catalog verify catalog.json --key keys/catalog.pub
+$ hammer-control catalog verify catalog.json --pq-key keys/pq.pub
 ok: 15 apps, schema version 1
 digest: sha256:c627828c8cff9c4cfd1b696522c7b8ee1f4156f0a81319d43bb2a0938b660c99
 short digest: sha256:c627828c8cff

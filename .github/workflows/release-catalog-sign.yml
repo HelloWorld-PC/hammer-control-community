@@ -41,49 +41,35 @@ jobs:
           toolchain: stable
       - name: Sign and verify the release catalog
         env:
-          KEY: ${{ secrets.RELEASE_CATALOG_KEY }}
-          PUBKEY: ${{ vars.HAMMER_CONTROL_CATALOG_PUBKEY }}
           PQ_KEY_CONTENT: ${{ secrets.HAMMER_CONTROL_PQ_KEY }}
           PQ_PUB_CONTENT: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
         run: |
           set -euo pipefail
-          if [ -z "$KEY" ]; then
-            echo "RELEASE_CATALOG_KEY is not set in the release-catalog environment" >&2
+          if [ -z "$PQ_KEY_CONTENT" ]; then
+            echo "HAMMER_CONTROL_PQ_KEY is not set in the release-catalog environment" >&2
             exit 1
           fi
-          if [ -z "$PUBKEY" ]; then
-            echo "HAMMER_CONTROL_CATALOG_PUBKEY is not set" >&2
+          if [ -z "$PQ_PUB_CONTENT" ]; then
+            echo "HAMMER_CONTROL_PQ_PUBKEY is not set" >&2
             exit 1
           fi
           umask 077
-          key="$RUNNER_TEMP/catalog.key"
-          pub="$RUNNER_TEMP/catalog.pub"
-          trap 'rm -f "$key" "${pq:-}" "${pqpub:-}"' EXIT
-          printf '%s' "$KEY" > "$key"
-          printf '%s' "$PUBKEY" > "$pub"
-          chmod 600 "$key" "$pub"
-          if [ -n "${PQ_KEY_CONTENT:-}" ]; then
-            if [ -z "${PQ_PUB_CONTENT:-}" ]; then
-              echo "HAMMER_CONTROL_PQ_KEY is set but HAMMER_CONTROL_PQ_PUBKEY is not" >&2
-              exit 1
-            fi
-            pq="$RUNNER_TEMP/pq.key"
-            pqpub="$RUNNER_TEMP/pq.pub"
-            printf '%s' "$PQ_KEY_CONTENT" > "$pq"
-            printf '%s' "$PQ_PUB_CONTENT" > "$pqpub"
-            chmod 600 "$pq" "$pqpub"
-            export PQ_KEY="$pq" PQ_PUB="$pqpub"
-          fi
-          scripts/release-catalog-sign.sh "$key" "$pub" dist/catalog.json
+          pq="$RUNNER_TEMP/pq.key"
+          pqpub="$RUNNER_TEMP/pq.pub"
+          trap 'rm -f "$pq" "$pqpub"' EXIT
+          printf '%s' "$PQ_KEY_CONTENT" > "$pq"
+          printf '%s' "$PQ_PUB_CONTENT" > "$pqpub"
+          chmod 600 "$pq" "$pqpub"
+          PQ_KEY="$pq" PQ_PUB="$pqpub" scripts/release-catalog-sign.sh dist/catalog.json
+          cp "$pqpub" dist/catalog.pub
       - name: Upload the signed catalog to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          gh release upload "$TAG" dist/catalog.json "$RUNNER_TEMP/catalog.pub" --clobber \
+          gh release upload "$TAG" dist/catalog.json dist/catalog.pub --clobber \
             --repo "$GITHUB_REPOSITORY"
-          rm -f "$RUNNER_TEMP/catalog.pub"
       - name: Summary
         env:
           TAG: ${{ inputs.tag }}

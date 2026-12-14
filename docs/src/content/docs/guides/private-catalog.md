@@ -13,7 +13,7 @@ A binary only accepts a catalog signed by a key it embeds. That has one importan
 - A private catalog signed with **your** key needs a binary built with **your** public key:
 
 ```sh
-HAMMER_CONTROL_CATALOG_PUBKEY="$(cat private.pub)" \
+HAMMER_CONTROL_PQ_PUBKEY="$(cat private.pub)" \
   cargo build --release -p hammer-control -p hammer-control-helper
 ```
 
@@ -31,20 +31,20 @@ Remove the entries you do not manage and add your own TOML files. [Catalog forma
 ## 2. Generate a catalog key
 
 ```sh
-hammer-control catalog keygen --out private-keys
+hammer-control pq keygen --out private-keys
 ```
 
-Keep `private-keys/catalog.key` offline or in your secret manager. The public key is `private-keys/catalog.pub`.
+Keep `private-keys/pq.key` offline or in your secret manager. The public key is `private-keys/pq.pub`.
 
 ## 3. Sign and verify
 
 ```sh
 hammer-control catalog build private-catalog \
   --out private-catalog.json \
-  --key private-keys/catalog.key
+  --pq-key private-keys/pq.key
 
 hammer-control catalog verify private-catalog.json \
-  --key private-keys/catalog.pub
+  --pq-key private-keys/pq.pub
 ```
 
 `catalog build` validates every entry before signing.

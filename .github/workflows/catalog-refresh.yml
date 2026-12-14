@@ -78,40 +78,20 @@ jobs:
       - name: Sign the refreshed catalog
         if: steps.diff.outputs.changed == 'true'
         env:
-          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
-          PQ_KEY: ${{ secrets.HAMMER_CONTROL_PQ_KEY }}
-          PQ_PUB: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
+          PQ_KEY: ${{ secrets.CATALOG_PQ_KEY }}
         run: |
-          if [ -z "$CATALOG_SIGNING_KEY" ]; then
-            echo "CATALOG_SIGNING_KEY is not set; add the catalog signing key secret" >&2
+          if [ -z "$PQ_KEY" ]; then
+            echo "CATALOG_PQ_KEY is not set; add the dev catalog PQ seed" >&2
             exit 1
           fi
-          key="$RUNNER_TEMP/catalog.key"
+          pq="$RUNNER_TEMP/catalog-pq.key"
           out="$RUNNER_TEMP/catalog.json"
-          printf '%s' "$CATALOG_SIGNING_KEY" > "$key"
-          chmod 600 "$key"
-          extra=""
-          if [ -n "${PQ_KEY:-}" ]; then
-            if [ -z "${PQ_PUB:-}" ]; then
-              echo "HAMMER_CONTROL_PQ_KEY is set but HAMMER_CONTROL_PQ_PUBKEY is not" >&2
-              exit 1
-            fi
-            pq="$RUNNER_TEMP/pq.key"
-            pqpub="$RUNNER_TEMP/pq.pub"
-            printf '%s' "$PQ_KEY" > "$pq"
-            printf '%s' "$PQ_PUB" > "$pqpub"
-            chmod 600 "$pq"
-            extra="--pq-key $pq"
-            verify_extra="--pq-key $pqpub"
-          else
-            verify_extra=""
-          fi
-          # shellcheck disable=SC2086
-          cargo run -q -p hammer-control -- catalog build catalog --out "$out" --key "$key" $extra
-          # shellcheck disable=SC2086
-          cargo run -q -p hammer-control -- catalog verify "$out" --key catalog/catalog.pub $verify_extra
+          printf '%s' "$PQ_KEY" > "$pq"
+          chmod 600 "$pq"
+          cargo run -q -p hammer-control -- catalog build catalog --out "$out" --pq-key "$pq"
+          cargo run -q -p hammer-control -- catalog verify "$out" --pq-key catalog/catalog.pub
           mv "$out" catalog/catalog.json
-          rm -f "$key" "${pq:-}" "${pqpub:-}"
+          rm -f "$pq"
       - name: Build the catalog diff report
         id: catalog_diff
         if: steps.diff.outputs.changed == 'true'
@@ -236,7 +216,7 @@ jobs:
 
           ${diff_note}
 
-          The catalog is signed with CATALOG_SIGNING_KEY. The gate refuses new or removed apps, Team ID changes, metadata changes, policy changes, host changes, version regressions and failed live checks.
+          The catalog is signed with CATALOG_PQ_KEY. The gate refuses new or removed apps, Team ID changes, metadata changes, policy changes, host changes, version regressions and failed live checks.
 
           ${marker}"
           number=$(gh pr list --head "$branch" --json number --jq '.[0].number')

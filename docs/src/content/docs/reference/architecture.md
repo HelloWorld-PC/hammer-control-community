@@ -17,7 +17,7 @@ description: "The hammer-control crates, modules and boundaries."
 
 The catalog is one TOML file per app. `catalog::load_dir` validates every entry, rejects duplicate ids, and sorts the result by id.
 
-`manifest` compiles the entries into one JSON document and signs it with Ed25519. The signature covers the canonical JSON of `{ schema_version, apps }`. A release build embeds the public key with `HAMMER_CONTROL_CATALOG_PUBKEY`; a signed manifest is verified before it is used. A directory of TOMLs is accepted for development only.
+`manifest` compiles the entries into one JSON document and signs it with ML-DSA-65. The signature covers the canonical JSON of `{ schema_version, apps }`. A release build embeds the public key with `HAMMER_CONTROL_PQ_PUBKEY`; a signed manifest is verified before it is used. A directory of TOMLs is accepted for development only.
 
 `version_source` resolves the latest version through one of four sources: `vendor_json`, `sparkle_feed`, `redirect_header` or `fixed_url`. The HTTP fetcher is separate from the parsers, so the parsers are unit-tested without a network.
 

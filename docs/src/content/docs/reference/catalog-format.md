@@ -3,7 +3,7 @@ title: Catalog format
 description: "Every field in a hammer-control catalog entry, the four version sources and the installed-version probes."
 ---
 
-The catalog is a directory with one TOML file per app, for example `catalog/slack.toml`. The engine compiles the directory into one JSON manifest and signs it with Ed25519. A release build refuses an unsigned or tampered manifest.
+The catalog is a directory with one TOML file per app, for example `catalog/slack.toml`. The engine compiles the directory into one JSON manifest and signs it with ML-DSA-65. A release build refuses an unsigned or tampered manifest.
 
 ## Example
 

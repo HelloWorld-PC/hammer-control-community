@@ -60,7 +60,7 @@ struct Cli {
     #[arg(long, global = true)]
     verbose: bool,
 
-    /// Public key for signed catalogs when the build has no embedded key
+    /// ML-DSA-65 public key for signed catalogs when the build has no embedded key
     #[arg(long, global = true, value_name = "PATH")]
     catalog_key: Option<std::path::PathBuf>,
 

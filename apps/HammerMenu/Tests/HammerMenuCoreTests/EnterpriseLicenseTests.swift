@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import XCTest
 
@@ -132,25 +131,4 @@ final class EnterpriseLicenseTests: XCTestCase {
         XCTAssertFalse(Capabilities.enterprise.selfUpdate)
     }
 
-    func testALegacyEd25519LicenseVerifiesDuringTheCutover() throws {
-        let key = Curve25519.Signing.PrivateKey()
-        let unsigned = signed()
-        let payload = Data(LicenseVerifier.payload(for: unsigned).utf8)
-        let signature = try key.signature(for: payload)
-        let license = EnterpriseLicense(
-            organization: unsigned.organization,
-            plan: unsigned.plan,
-            features: unsigned.features,
-            issuedAt: unsigned.issuedAt,
-            expiresAt: unsigned.expiresAt,
-            signature: signature.base64EncodedString()
-        )
-
-        XCTAssertNoThrow(
-            try LicenseVerifier.verify(
-                license,
-                legacyEdPublicKeyBase64: key.publicKey.rawRepresentation.base64EncodedString()
-            )
-        )
-    }
 }

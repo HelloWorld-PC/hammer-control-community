@@ -10,7 +10,7 @@ set -eu
 
 OUT=${1:-"$HOME/.config/hammer-control/release"}
 
-if [ -e "$OUT/catalog.key" ] || [ -e "$OUT/catalog.pub" ]; then
+if [ -e "$OUT/pq.key" ] || [ -e "$OUT/pq.pub" ]; then
   echo "$OUT already contains a key pair; refusing to overwrite" >&2
   exit 1
 fi
@@ -18,14 +18,14 @@ fi
 mkdir -p "$OUT"
 chmod 700 "$OUT"
 
-cargo run -q -p hammer-control -- catalog keygen --out "$OUT"
+cargo run -q -p hammer-control -- pq keygen --out "$OUT"
 
 echo
 echo "release public key:"
-cat "$OUT/catalog.pub"
+cat "$OUT/pq.pub"
 echo
 echo "Next:"
-echo "  1. Store $OUT/catalog.key offline or in a secret manager."
-echo "  2. Set the repository variable HAMMER_CONTROL_CATALOG_PUBKEY to the public key above."
+echo "  1. Store $OUT/pq.key offline or in a secret manager."
+echo "  2. Set the repository variable HAMMER_CONTROL_PQ_PUBKEY to the public key above."
 echo "  3. Sign the release catalog with scripts/release-catalog-sign.sh."
 echo "  4. Never commit the private key or copy it into the repository."

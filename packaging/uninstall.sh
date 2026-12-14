@@ -59,7 +59,7 @@ BASE_ID="com.helloworldpc.hammer-control.$EDITION"
 if [ "$EDITION" = "enterprise" ]; then
   APP="/Applications/Hammer Control Enterprise.app"
 else
-  APP="/Applications/Hammer Control.app"
+  APP="/Applications/Hammer Control Community.app"
 fi
 LIBEXEC="/usr/local/libexec/hammer-control-$EDITION"
 CLI="/usr/local/bin/patch-engine-$EDITION"

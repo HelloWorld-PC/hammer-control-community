@@ -28,7 +28,7 @@ case "$FLAVOR" in
     community)
         FLAVOR_TITLE="Community"
         PKG_ID="com.helloworldpc.hammer-control.community"
-        APP_NAME="Hammer Control"
+        APP_NAME="Hammer Control Community"
         BUNDLE_ID="com.helloworldpc.hammer-control.community"
         SWIFT_FLAGS=""
         ;;

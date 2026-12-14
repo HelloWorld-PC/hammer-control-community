@@ -1,0 +1,26 @@
+# Generated from Installomator label "airstats" and Homebrew cask "airstats".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "airstats"
+name = "AirStats"
+bundle_id = "com.airstat.AirStats"
+install_path = "/Applications/AirStats.app"
+installer_type = "dmg"
+expected_team_id = "L77LA4GLFN"
+
+vendor = "AppRise"
+homepage_url = "https://airstats.app/"
+category = "utility"
+tags = ["utility", "menu-bar"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/airstats.png"
+logo_sha256 = "f2a6b8f86fe7a554e79d09cd802285871e855ae595e26fba07b227362e98c814"
+sha256_universal = "7c321daf6d0ffc04c36666d64692269eab98d93c7e458d0964e724977b0daa9e"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/byrencheema/airstats/releases/download/v1.7/AirStats.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/airstats.json"
+json_pointer = "/version"

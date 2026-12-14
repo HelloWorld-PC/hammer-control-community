@@ -1,0 +1,26 @@
+# Generated from Installomator label "betterzip" and Homebrew cask "betterzip".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "betterzip"
+name = "BetterZip"
+bundle_id = "com.macitbetter.betterzip"
+install_path = "/Applications/BetterZip.app"
+installer_type = "zip"
+expected_team_id = "79RR9LPM2N"
+
+vendor = "MacItBetter"
+homepage_url = "https://macitbetter.com/"
+category = "utility"
+tags = ["utility", "archive"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/betterzip.png"
+logo_sha256 = "1eb8863c0b4f1f133fd973761f4381c63a62c5bfe5bdb9006708f9a93daf1454"
+sha256_universal = "91bbb716426359d2561b87ff9d1606befc52d28f555b4a6464e37da119cd6b8a"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://macitbetter.com/dl/BetterZip-6.2.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/betterzip.json"
+json_pointer = "/version"

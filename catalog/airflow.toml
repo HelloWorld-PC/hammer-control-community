@@ -1,0 +1,26 @@
+# Generated from Installomator label "airflow" and Homebrew cask "airflow".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "airflow"
+name = "Air"
+bundle_id = "com.bitcavehq.Airflow"
+install_path = "/Applications/Airflow.app"
+installer_type = "zip"
+expected_team_id = "8RBYE8TY7T"
+
+vendor = "BitCave"
+homepage_url = "https://airflowapp.com/"
+category = "utility"
+tags = ["utility", "media", "streaming"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/airflow.png"
+logo_sha256 = "7867d13d7d4699c07dffb630a1a2a0e711d2c40e50d34faa6a3921c4c8067d4c"
+sha256_universal = "76a5da7cebebe651fc849d7510c948d960163bdcdcded0d1abb8c061da447c78"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.downloads.iocave.net/Airflow/Airflow%203.3.10.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/airflow.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "middleclick"
+name = "MiddleClick"
+bundle_id = "art.ginzburg.MiddleClick"
+install_path = "/Applications/MiddleClick.app"
+installer_type = "zip"
+expected_team_id = "R2294BC6J8"
+
+vendor = "artginzburg"
+homepage_url = "https://github.com/artginzburg/MiddleClick"
+category = "utility"
+tags = ["utility", "mouse"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/middleclick.png"
+logo_sha256 = "44e5e0fe7036cf2f8d3fdacf8217866c6c2ae319fd65e2fc0164f34bc0e2662c"
+sha256_universal = "475e5e62aa1bf23702f3655ac1b9e92fe79cd3481b2ff37c912df7b79e3d5923"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/artginzburg/MiddleClick/releases/download/3.3.1/MiddleClick.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/middleclick.json"
+json_pointer = "/version"

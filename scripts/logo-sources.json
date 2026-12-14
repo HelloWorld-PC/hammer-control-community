@@ -374,6 +374,11 @@
     "source": "https://desktop-app.chatwork.com/installer/ChatWork.dmg",
     "sha256": "871b0118970269aee4bd5f6967d6123c6e88eef15a90865533c28d6ae3df660d"
   },
+  "cherry-studio": {
+    "kind": "installer",
+    "source": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-mac-arm64.dmg",
+    "sha256": "c89177980550d7e1f8bd095a1f6587d8516aed729716dd70836435a587320c10"
+  },
   "chrome": {
     "kind": "installer",
     "source": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
@@ -789,6 +794,16 @@
     "source": "https://github.com/headlamp-k8s/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-mac-arm64.dmg",
     "sha256": "5b9b0d0e4efc6e7a2bf889ce3a7cf0561ecdaeeb875689bcfe3a97dcb821d8b9"
   },
+  "herdr": {
+    "kind": "installer",
+    "source": "https://releases.herdr.dev/app/0.1.21/Herdr.dmg",
+    "sha256": "34c317225a6c882f4d5346dfcd10f8affb09e4ba2457de45d97437a006e7c005"
+  },
+  "hermes-agent-desktop": {
+    "kind": "installer",
+    "source": "https://hermes-assets.nousresearch.com/Hermes-Setup.dmg?build=4ca1d3b7596d",
+    "sha256": "1b15c45532f6069f9e2a711f18077f6b60592053163cb91bb0782e44fb7615fd"
+  },
   "hex": {
     "kind": "installer",
     "source": "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-macos-arm64.dmg",
@@ -1074,6 +1089,11 @@
     "source": "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg",
     "sha256": "40a3a755745c2fb685a39b69459d32edac7e6ae9a4028d6e3c927cfd2006191f"
   },
+  "lunar": {
+    "kind": "installer",
+    "source": "https://files.lunar.fyi/releases/Lunar-6.11.3.dmg",
+    "sha256": "e4e9223e21a9e264e80f44937e601a12f93e630ab85fffe01a9f942dd4b09909"
+  },
   "mac-mouse-fix": {
     "kind": "installer",
     "source": "https://github.com/noah-nuebling/mac-mouse-fix/releases/download/3.1.0/MacMouseFixApp.zip",
@@ -1154,6 +1174,11 @@
     "source": "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg",
     "sha256": "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
   },
+  "middleclick": {
+    "kind": "installer",
+    "source": "https://github.com/artginzburg/MiddleClick/releases/download/3.3.1/MiddleClick.zip",
+    "sha256": "44e5e0fe7036cf2f8d3fdacf8217866c6c2ae319fd65e2fc0164f34bc0e2662c"
+  },
   "minisim": {
     "kind": "installer",
     "source": "https://github.com/okwasniewski/MiniSim/releases/download/v0.10.0/MiniSim.app.zip",
@@ -1208,6 +1233,11 @@
     "kind": "installer",
     "source": "https://github.com/usemotion/desktopapp/releases/download/0.117.0/motion-0.117.0-mac-aarch64.zip",
     "sha256": "8d78b3fd1f021a16f6c5e41f510bb64f395cc2091cb9b14367033971e659e812"
+  },
+  "motrix": {
+    "kind": "installer",
+    "source": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-arm64.dmg",
+    "sha256": "fd8e3d2eb8a33b6037d2b7a38a04d6be0a3cfd80f6fd59797ba1a596281e46f1"
   },
   "mps": {
     "kind": "installer",
@@ -1333,6 +1363,11 @@
     "kind": "installer",
     "source": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg",
     "sha256": "82a6ccde95c08f9b435ca9466fa634b507560069bea2ac8dc9f2e07deb238957"
+  },
+  "orcaslicer": {
+    "kind": "installer",
+    "source": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Mac_universal_V2.5.3.dmg",
+    "sha256": "d215c2532f27f7670fd2eff875705f343633366d0983f2d6a7a1254b7ac7ab05"
   },
   "orion": {
     "kind": "installer",
@@ -1694,6 +1729,11 @@
     "source": "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg",
     "sha256": "218f5ee9095b19afd1bf08e352226eb3b6d6a4e7c9eef6d25643d07cab6be5aa"
   },
+  "stremio": {
+    "kind": "installer",
+    "source": "https://dl.strem.io/stremio-shell-macos/v5.1.26/Stremio_arm64.dmg",
+    "sha256": "bf8d59bf1f938829cb4e82d8ca5816a5eccdb779d6daccab04b6825c716d35a8"
+  },
   "sublime-merge": {
     "kind": "installer",
     "source": "https://download.sublimetext.com/sublime_merge_build_2136_mac.zip",
@@ -1708,6 +1748,11 @@
     "kind": "installer",
     "source": "https://download.todesktop.com/2003096gmmnl0g1/Sunsama%203.5.24%20-%20Build%20261211q7lihfl6l-arm64-mac.zip",
     "sha256": "00647caeea5594a32e241d7d7e2e6d9f6bdaa8dac21507f0af7d0b94bcc3a9b5"
+  },
+  "supacode": {
+    "kind": "installer",
+    "source": "https://supacode.sh/download/v0.11.11/supacode.dmg",
+    "sha256": "b8a0eb8e7d9f32f0819c3e3bc41700925e6dc79d77d53b5a5974744dba63f197"
   },
   "supercollider": {
     "kind": "installer",
@@ -1978,6 +2023,11 @@
     "kind": "installer",
     "source": "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg",
     "sha256": "3543ca8f42ca08f2df98634782992a01364db5264ed21a816ee55c85a7377c5c"
+  },
+  "wave-terminal": {
+    "kind": "installer",
+    "source": "https://dl.waveterm.dev/releases-w2/Wave-darwin-arm64-0.14.5.dmg",
+    "sha256": "8deb8f74714f9ae62291a74805feb5d0140f1147ffeb30d3b6299704375177a4"
   },
   "waves-central": {
     "kind": "installer",

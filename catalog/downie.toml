@@ -1,0 +1,26 @@
+id = "downie"
+name = "Downie"
+bundle_id = "com.charliemonroe.Downie-4"
+install_path = "/Applications/Downie 4.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "D43XN356JM"
+
+vendor = "Charlie Monroe"
+homepage_url = "https://software.charliemonroe.net/downie.php"
+category = "utility"
+tags = ["utility", "video", "download"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/downie.png"
+logo_sha256 = "95705b52691f642821aa36f27a5357bd837157683a4a70c0a4a6c7f4cfe88c86"
+sha256_universal = "d8a815d901d49289d903aba0de92fe70a77359fa1b2b1a1beb83579a80f44b5b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5321.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/downie.json"
+json_pointer = "/version"
+leading_version = true

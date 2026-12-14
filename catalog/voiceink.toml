@@ -1,0 +1,24 @@
+id = "voiceink"
+name = "VoiceInk"
+bundle_id = "com.prakashjoshipax.VoiceInk"
+install_path = "/Applications/VoiceInk.app"
+installer_type = "dmg"
+expected_team_id = "V6J6A3VWY2"
+
+vendor = "Beingpax"
+homepage_url = "https://tryvoiceink.com/"
+category = "productivity"
+tags = ["productivity", "dictation", "ai"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/voiceink.png"
+logo_sha256 = "9354fec90884a95dacc870a7c95dbb2bbf4b91fd079e26905aa893d0b70662d5"
+sha256_universal = "c18ee000e3d1fd3c3fc2bef7d3cbd25a9553816f66baa439364063e3b00f5c4d"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/Beingpax/VoiceInk/releases/download/v2.30/VoiceInk.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/voiceink.json"
+json_pointer = "/version"

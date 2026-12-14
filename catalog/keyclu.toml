@@ -1,0 +1,24 @@
+id = "keyclu"
+name = "KeyClu"
+bundle_id = "com.0804Team.KeyClu"
+install_path = "/Applications/KeyClu.app"
+installer_type = "zip"
+expected_team_id = "5G3C37344R"
+
+vendor = "Anze"
+homepage_url = "https://sergii.tatarenkov.name/apps/keyclu/"
+category = "utility"
+tags = ["utility", "shortcuts"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keyclu.png"
+logo_sha256 = "adb0d4f046c1662d523aff3bc39169c9bba8941f84815d3769520b9c97f79266"
+sha256_universal = "ce92c33b3416b4f840ba2ae1d408dd774b7f1d758455c54bd8a6069fe4263244"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/Anze/KeyCluCask/releases/download/v0.33/KeyClu.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/keyclu.json"
+json_pointer = "/version"

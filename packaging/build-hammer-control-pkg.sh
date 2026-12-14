@@ -275,7 +275,7 @@ cat > "$STAGE/Library/LaunchAgents/$BASE_ID.report.plist" <<PLIST
   <key>RunAtLoad</key>
   <true/>
   <key>StartInterval</key>
-  <integer>14400</integer>
+  <integer>300</integer>
   <key>LimitLoadToSessionType</key>
   <string>Aqua</string>
   <key>ProcessType</key>

@@ -1214,6 +1214,11 @@
     "source": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg",
     "sha256": "681633200dbb2403d1c39716d4b22b2a2d3e43c86c4d45352c730cc0f5683bc1"
   },
+  "keybase": {
+    "kind": "installer",
+    "source": "https://prerelease.keybase.io/Keybase-arm64.dmg",
+    "sha256": "f3939c218a8a9182ccb7563829dcee9ff74cba0c99ed600b9eba67ce7374ac16"
+  },
   "keyboardcleantool": {
     "kind": "installer",
     "source": "https://folivora.ai/releases/KeyboardCleanTool9.zip",
@@ -1464,15 +1469,35 @@
     "source": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg",
     "sha256": "472e9421382805721c83095affc1f59d005d70dc09502fcd3025f5cb72ce561f"
   },
+  "microsoft-excel": {
+    "kind": "installer",
+    "source": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Excel_16.115.26112915_Installer.pkg",
+    "sha256": "6911ccf3ecf97aac0af9db6efe3e5b308948eb51fe74791ec3794c9839716dd2"
+  },
   "microsoft-onenote": {
     "kind": "installer",
     "source": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_OneNote_16.115.26112915_Updater.pkg",
     "sha256": "3454c8254ff8db76d8ceb220eba22b8fb3ed101b31e3373b4b929eac35d9af7e"
   },
+  "microsoft-outlook": {
+    "kind": "installer",
+    "source": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Outlook_16.115.26110837_Installer.pkg",
+    "sha256": "a841efec6b3ca17a704e91afb21e6df4ecb7254cc13b759e5867d6f37742ee95"
+  },
+  "microsoft-powerpoint": {
+    "kind": "installer",
+    "source": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_PowerPoint_16.115.26112915_Installer.pkg",
+    "sha256": "df9cd692a95c3cdd59489a70bb734c1060850f0531177a45113a1ccfdbd5bcb6"
+  },
   "microsoft-teams": {
     "kind": "installer",
     "source": "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg",
     "sha256": "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
+  },
+  "microsoft-word": {
+    "kind": "installer",
+    "source": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Word_16.115.26112915_Installer.pkg",
+    "sha256": "53c9919c6c09ce3f6ed5e70ade3182eec83d3774289c0e1661089118d1b5ed4a"
   },
   "middleclick": {
     "kind": "installer",
@@ -1649,6 +1674,11 @@
     "source": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
     "sha256": "344f6b833b3960872d22f77fa9a9cf9d7abc037765c09ec7e48bca88bb73800a"
   },
+  "okta-verify": {
+    "kind": "installer",
+    "source": "https://okta.okta.com/artifacts/OKTA_VERIFY_MACOS/9.75.2/OktaVerify-9.75.2-6725-87fbfe5.pkg",
+    "sha256": "759c0c5d6ebc0013a88742c7e1174b6aafe03f3abe4063296f61a8031e6cbf64"
+  },
   "ollama": {
     "kind": "installer",
     "source": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip",
@@ -1663,6 +1693,11 @@
     "kind": "installer",
     "source": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
     "sha256": "70faae3d8f6d8f0e3905bf50b748c450fedecf7703c9208d43b4d430ab90d7ec"
+  },
+  "omnigraffle": {
+    "kind": "installer",
+    "source": "https://downloads.omnigroup.com/software/macOS/14/OmniGraffle-7.26.1.dmg",
+    "sha256": "bafaba873520085f22484e661091c9551b0b67e2ba0bd79161ae4369a648ce20"
   },
   "omniwm": {
     "kind": "installer",
@@ -2124,6 +2159,11 @@
     "source": "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/SFM-1.14.9-Universal.pkg",
     "sha256": "154f32c08725ff6c68b2841025fcbc75e4bca26b435e00afea716304146fe89a"
   },
+  "shapr3d": {
+    "kind": "installer",
+    "source": "https://download.shapr3d.com/mac/Shapr3D-26.230.0.12636.dmg",
+    "sha256": "8fb0cf3b5ecbfdb7f36c690b9b868d1e0d05935fab2f217e1aad5a58b3da155c"
+  },
   "shotcut": {
     "kind": "installer",
     "source": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-macos-26.11.15.dmg",
@@ -2138,6 +2178,11 @@
     "kind": "installer",
     "source": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.38.0.zip",
     "sha256": "c799bebaca8dcb8181bff98d936db0d364d56051972b06229a87fc45ac3b55ea"
+  },
+  "sketch": {
+    "kind": "installer",
+    "source": "https://download.sketch.com/sketch-2026.4.2-238559.zip",
+    "sha256": "828a4f2b5c28406c5cc21b6311bac4c70312a82488f8ac7f3020505a704af4b5"
   },
   "slack": {
     "kind": "installer",

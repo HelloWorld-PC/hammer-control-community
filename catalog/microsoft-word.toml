@@ -1,0 +1,25 @@
+id = "microsoft-word"
+name = "Microsoft Word"
+bundle_id = "com.microsoft.Word"
+install_path = "/Applications/Microsoft Word.app"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "UBF8T346G9"
+
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/en-US/microsoft-365/word"
+category = "productivity"
+tags = ["productivity", "office", "word-processing"]
+channel = "stable"
+
+sha256_universal = "f2dc3db649e32e9bc21117165a756215773ed912b79adfd0b246473ae0a37e46"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-word.png"
+logo_sha256 = "53c9919c6c09ce3f6ed5e70ade3182eec83d3774289c0e1661089118d1b5ed4a"
+[download_url]
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Word_16.115.26112915_Installer.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/microsoft-word.json"
+json_pointer = "/version"

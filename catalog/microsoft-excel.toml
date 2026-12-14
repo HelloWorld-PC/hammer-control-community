@@ -1,0 +1,25 @@
+id = "microsoft-excel"
+name = "Microsoft Excel"
+bundle_id = "com.microsoft.Excel"
+install_path = "/Applications/Microsoft Excel.app"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "UBF8T346G9"
+
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/en-US/microsoft-365/excel"
+category = "productivity"
+tags = ["productivity", "office", "spreadsheet"]
+channel = "stable"
+
+sha256_universal = "ac76af6e6872c2c0260e3af461c41ec34706b6a3f65789437beb6ebcf2dbbd4a"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-excel.png"
+logo_sha256 = "6911ccf3ecf97aac0af9db6efe3e5b308948eb51fe74791ec3794c9839716dd2"
+[download_url]
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Excel_16.115.26112915_Installer.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/microsoft-excel.json"
+json_pointer = "/version"

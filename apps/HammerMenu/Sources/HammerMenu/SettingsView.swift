@@ -57,7 +57,10 @@ struct SettingsView: View {
                     startupSection
                     updatesSection
                     diagnosticsSection
-                    dangerZone
+
+                    #if !ENTERPRISE
+                        dangerZone
+                    #endif
 
                     if let error = model.error {
                         ErrorBanner(message: error)
@@ -104,18 +107,6 @@ struct SettingsView: View {
                 url: notesURL,
                 onClose: { showNotes = false }
             )
-        }
-        .confirmationDialog(
-            "Uninstall Hammer Control?",
-            isPresented: $showUninstall,
-            titleVisibility: .visible
-        ) {
-            Button("Uninstall", role: .destructive) {
-                model.uninstall()
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("This removes the app, engine, helper, launchd jobs, logs and local state. This cannot be undone.")
         }
     }
 
@@ -463,26 +454,40 @@ struct SettingsView: View {
         }
     }
 
-    private var dangerZone: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SectionHeader(title: "Uninstall")
+    #if !ENTERPRISE
+        private var dangerZone: some View {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionHeader(title: "Uninstall")
 
-            Card {
-                VStack(alignment: .leading, spacing: 7) {
-                    Text("Remove Hammer Control from this Mac, including the engine, helper and local state.")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                Card {
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text("Remove Hammer Control from this Mac, including the engine, helper and local state.")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
 
-                    Button("Uninstall Hammer Control…", role: .destructive) {
-                        showUninstall = true
+                        Button("Uninstall Hammer Control…", role: .destructive) {
+                            showUninstall = true
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
                 }
             }
+            .confirmationDialog(
+                "Uninstall Hammer Control?",
+                isPresented: $showUninstall,
+                titleVisibility: .visible
+            ) {
+                Button("Uninstall", role: .destructive) {
+                    model.uninstall()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This removes the app, engine, helper, launchd jobs, logs and local state. This cannot be undone.")
+            }
         }
-    }
+    #endif
 
     private func chooseEngine() {
         NSApp.activate(ignoringOtherApps: true)

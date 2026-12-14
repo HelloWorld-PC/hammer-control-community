@@ -878,6 +878,7 @@ final class StatusModel: ObservableObject {
         actionMessage = "Diagnostics copied."
     }
 
+    #if !ENTERPRISE
     func uninstall() {
         guard let script = Bundle.main.url(forResource: "uninstall", withExtension: "sh") else {
             error = "Uninstall is available from the installed app in /Applications."
@@ -899,6 +900,7 @@ final class StatusModel: ObservableObject {
 
         NSApp.terminate(nil)
     }
+    #endif
 
     func quit() {
         NSApp.terminate(nil)

@@ -176,21 +176,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { await model.checkForUpdates() }
     }
 
-    @objc private func confirmUninstall() {
-        let alert = NSAlert()
-        alert.messageText = "Uninstall \(Brand.displayName)?"
-        alert.informativeText =
-            "This removes the app, the engine, the helper and local state from this Mac."
-        alert.alertStyle = .warning
-        alert.addButton(withTitle: "Cancel")
-        alert.addButton(withTitle: "Uninstall")
+    #if !ENTERPRISE
+        @objc private func confirmUninstall() {
+            let alert = NSAlert()
+            alert.messageText = "Uninstall \(Brand.displayName)?"
+            alert.informativeText =
+                "This removes the app, the engine, the helper and local state from this Mac."
+            alert.alertStyle = .warning
+            alert.addButton(withTitle: "Cancel")
+            alert.addButton(withTitle: "Uninstall")
 
-        guard alert.runModal() == .alertSecondButtonReturn else {
-            return
+            guard alert.runModal() == .alertSecondButtonReturn else {
+                return
+            }
+
+            model.uninstall()
         }
-
-        model.uninstall()
-    }
+    #endif
 
     @objc private func quit() {
         NSApp.terminate(nil)

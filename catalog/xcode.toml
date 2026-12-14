@@ -1,0 +1,15 @@
+# Xcode updates with the App Store; the engine reports it but never installs or updates it.
+id = "xcode"
+name = "Xcode"
+bundle_id = "com.apple.dt.Xcode"
+install_path = "/Applications/Xcode.app"
+managed_by = "app_store"
+
+vendor = "Apple"
+homepage_url = "https://developer.apple.com/xcode/"
+category = "developer_tool"
+tags = ["developer-tools", "ide", "apple"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xcode.png"
+logo_sha256 = "bc7eb2f7fee65370a711c2d4790b00c1b33f6b45cc202cbc8a1513558db5bb1f"
+last_verified_at = "2026-12-13"

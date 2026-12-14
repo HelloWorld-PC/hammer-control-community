@@ -1,0 +1,24 @@
+id = "moom"
+name = "Moom"
+bundle_id = "com.manytricks.Moom"
+install_path = "/Applications/Moom.app"
+installer_type = "dmg"
+expected_team_id = "METK467GW2"
+
+vendor = "Many Tricks"
+homepage_url = "https://manytricks.com/moom/"
+category = "utility"
+tags = ["utility", "window-management"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/moom.png"
+logo_sha256 = "6902f17b7cb1dc5d71a83452e95e935248d38c3ce34f29f5bc1d86780a59d63d"
+sha256_universal = "c380c5c3b1e27fe4a4211fa33f0ece2e79ec980ac5e0ec39009d4defa62224b9"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://manytricks.com/download/_do_not_hotlink_/moom461.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/moom.json"
+json_pointer = "/version"

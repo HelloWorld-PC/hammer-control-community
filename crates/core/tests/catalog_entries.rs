@@ -181,17 +181,19 @@ fn all_poc_entries_are_valid_and_signed() {
         assert!(!app.name.trim().is_empty(), "{id} has no name");
         assert!(app.bundle_id.contains('.'), "{id} bundle id");
         assert!(app.install_path.starts_with('/'), "{id} install path");
-        assert!(
-            is_team_id(&app.expected_team_id),
-            "{id} team id {:?}",
-            app.expected_team_id
-        );
-        assert!(
-            app.download_url.arm64.is_some()
-                || app.download_url.x86_64.is_some()
-                || app.download_url.universal.is_some(),
-            "{id} has no download URL"
-        );
+        if app.managed_by.is_none() {
+            assert!(
+                is_team_id(&app.expected_team_id),
+                "{id} team id {:?}",
+                app.expected_team_id
+            );
+            assert!(
+                app.download_url.arm64.is_some()
+                    || app.download_url.x86_64.is_some()
+                    || app.download_url.universal.is_some(),
+                "{id} has no download URL"
+            );
+        }
         let logo = app.logo_url.as_deref().expect("logo_url");
         assert!(logo.starts_with("https://"), "{id} logo url");
         assert!(

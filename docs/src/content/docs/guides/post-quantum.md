@@ -74,12 +74,11 @@ Remaining:
 
 ## Migration order
 
-1. Publish a second signature next to each artifact. Keep Ed25519 for old
-   clients.
-2. Update the verifier to require both signatures for new payload versions.
-3. Rotate the ML-DSA key with an overlap window, embedding the old and new
+1. Publish the ML-DSA signature and require it in the verifier.
+2. Rotate the ML-DSA key with an overlap window, embedding the old and new
    public keys in one release.
-4. Drop Ed25519 only when every supported client verifies ML-DSA.
+3. Keep Ed25519 only for local development catalogs until the development
+   signer is retired.
 
 Artifacts migrate in this order:
 

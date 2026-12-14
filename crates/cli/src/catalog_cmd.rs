@@ -51,9 +51,9 @@ pub enum CatalogCommand {
     Verify {
         /// Signed manifest JSON
         manifest: PathBuf,
-        /// Public key file
+        /// Public key file for an Ed25519-signed manifest
         #[arg(long)]
-        key: PathBuf,
+        key: Option<PathBuf>,
         /// Also verify this ML-DSA-65 public key
         #[arg(long)]
         pq_key: Option<PathBuf>,
@@ -106,7 +106,7 @@ pub async fn run(
             manifest,
             key,
             pq_key,
-        } => verify(&manifest, &key, pq_key.as_deref()),
+        } => verify(&manifest, key.as_deref(), pq_key.as_deref()),
         CatalogCommand::Export { format, out } => {
             let source = catalog.unwrap_or("catalog");
             catalog_report::export(source, catalog_key, format, out.as_deref()).await
@@ -206,7 +206,12 @@ fn build(dir: &Path, out: &Path, key: Option<&Path>, pq_key: Option<&Path>) -> R
             let signed = manifest::sign_at(&manifest, &signing, Some(generated_at))?;
             (signed.to_pretty_json()?, true)
         }
-        (None, Some(_)) => return Err("--pq-key requires --key".into()),
+        (None, Some(pq_path)) => {
+            let pq_seed = read_pq_seed(pq_path)?;
+            let generated_at = jiff::Timestamp::now().to_string();
+            let signed = manifest::sign_pq(&manifest, &pq_seed, Some(generated_at))?;
+            (signed.to_pretty_json()?, true)
+        }
         (None, None) => (manifest.to_pretty_json()?, false),
     };
 
@@ -462,14 +467,21 @@ fn valid_min_os(value: &str) -> bool {
         })
 }
 
-fn verify(path: &Path, key_path: &Path, pq_key: Option<&Path>) -> Result<()> {
+fn verify(path: &Path, key_path: Option<&Path>, pq_key: Option<&Path>) -> Result<()> {
     let signed = manifest::read_signed_manifest(path)?;
-    let key = manifest::read_verifying_key(key_path)?;
-    signed.verify(&key)?;
+
+    if let Some(key_path) = key_path {
+        let key = manifest::read_verifying_key(key_path)?;
+        signed.verify(&key)?;
+    }
 
     if let Some(pq_path) = pq_key {
         let public = read_pq_public(pq_path)?;
         signed.verify_pq_any(&[public])?;
+    }
+
+    if key_path.is_none() && pq_key.is_none() {
+        return Err("pass --key, --pq-key or both".into());
     }
     println!(
         "ok: {} apps, schema version {}",

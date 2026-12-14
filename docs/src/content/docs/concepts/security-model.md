@@ -39,13 +39,14 @@ The committed key and manifest are the development trust root. CI verifies the c
 
 ## Post-quantum signatures
 
-TLS is hybrid post-quantum (`X25519MLKEM768`). Signatures are migrating to
+TLS is hybrid post-quantum (`X25519MLKEM768`). Release signatures are
 ML-DSA-65:
 
-- the catalog can carry an `ml_dsa_65` signature over the canonical manifest
+- release catalogs carry only an `ml_dsa_65` signature
 - the helper requires it when the build embeds `PATCH_ENGINE_PQ_PUBKEY`
 - the update manifest publishes `.sig.mldsa` and the app verifies it through the
   engine
+- Ed25519 remains only for local development catalogs
 - the license and evidence packs still use Ed25519 until the control plane has a
   Rust ML-DSA signer
 

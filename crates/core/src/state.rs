@@ -15,6 +15,9 @@ pub struct AppState {
     /// Display name, stored so `status --json` does not need the catalog.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub app_name: Option<String>,
+    /// Catalog logo URL for the app, stored so status needs no catalog.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logo_url: Option<String>,
     /// Version seen at the start of the last run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub installed_version: Option<String>,

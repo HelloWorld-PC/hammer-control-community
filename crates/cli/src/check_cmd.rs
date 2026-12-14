@@ -280,6 +280,7 @@ mod output_tests {
         CheckRow {
             app_id: id.into(),
             app_name: id.into(),
+            logo_url: None,
             installed: None,
             latest: Some("2.0".into()),
             status,

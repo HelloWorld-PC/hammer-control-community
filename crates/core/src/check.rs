@@ -54,6 +54,7 @@ impl fmt::Display for CheckStatus {
 pub struct CheckRow {
     pub app_id: String,
     pub app_name: String,
+    pub logo_url: Option<String>,
     pub installed: Option<String>,
     pub latest: Option<String>,
     pub status: CheckStatus,
@@ -101,6 +102,7 @@ pub fn evaluate(
         return CheckRow {
             app_id: app.id.clone(),
             app_name: app.name.clone(),
+            logo_url: app.logo_url.clone(),
             installed,
             latest: None,
             status: CheckStatus::ManagedElsewhere,
@@ -115,6 +117,7 @@ pub fn evaluate(
             return CheckRow {
                 app_id: app.id.clone(),
                 app_name: app.name.clone(),
+                logo_url: app.logo_url.clone(),
                 installed,
                 latest: None,
                 status: CheckStatus::UnsupportedOs,
@@ -135,6 +138,7 @@ pub fn evaluate(
             CheckRow {
                 app_id: app.id.clone(),
                 app_name: app.name.clone(),
+                logo_url: app.logo_url.clone(),
                 installed,
                 latest: Some(latest),
                 status,
@@ -146,6 +150,7 @@ pub fn evaluate(
         Err(error) => CheckRow {
             app_id: app.id.clone(),
             app_name: app.name.clone(),
+            logo_url: app.logo_url.clone(),
             installed,
             latest: None,
             status: CheckStatus::Error,
@@ -173,6 +178,7 @@ pub async fn check_apps(
             rows.push(CheckRow {
                 app_id: app.id.clone(),
                 app_name: app.name.clone(),
+                logo_url: app.logo_url.clone(),
                 installed,
                 latest: None,
                 status: CheckStatus::ManagedElsewhere,
@@ -189,6 +195,7 @@ pub async fn check_apps(
                 rows.push(CheckRow {
                     app_id: app.id.clone(),
                     app_name: app.name.clone(),
+                    logo_url: app.logo_url.clone(),
                     installed: None,
                     latest: None,
                     status: CheckStatus::Error,

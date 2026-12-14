@@ -204,6 +204,7 @@ async fn run_macos(
         println!("{}: managed by {}; skipping", row.app_name, manager);
         let app_state = state.app_mut(&row.app_id);
         app_state.app_name = Some(row.app_name.clone());
+        app_state.logo_url = row.logo_url.clone();
         app_state.installed_version = row.installed.clone();
         app_state.latest_version = None;
         app_state.managed_by = Some(manager.to_string());
@@ -278,6 +279,7 @@ async fn run_macos(
     for row in &pending {
         let app_state = state.app_mut(&row.app_id);
         app_state.app_name = Some(row.app_name.clone());
+        app_state.logo_url = row.logo_url.clone();
         app_state.installed_version = row.installed.clone();
         app_state.latest_version = row.latest.clone();
         let app_config = profile.policy_for_id_name(&row.app_id, &row.app_name, &config);
@@ -924,6 +926,7 @@ async fn install_apps(
                 {
                     let app_state = state.app_mut(&app.id);
                     app_state.app_name = Some(app.name.clone());
+                    app_state.logo_url = app.logo_url.clone();
                     app_state.last_error = Some(message.clone());
                 }
                 record_app_outcome(
@@ -969,6 +972,7 @@ async fn install_apps(
                 {
                     let app_state = state.app_mut(&app.id);
                     app_state.app_name = Some(app.name.clone());
+                    app_state.logo_url = app.logo_url.clone();
                     app_state.last_error = Some(summary.message.clone());
                 }
                 record_app_outcome(
@@ -992,6 +996,7 @@ async fn install_apps(
                 {
                     let app_state = state.app_mut(&app.id);
                     app_state.app_name = Some(app.name.clone());
+                    app_state.logo_url = app.logo_url.clone();
                     app_state.last_error = Some(message.clone());
                 }
                 record_app_outcome(
@@ -1750,6 +1755,7 @@ mod tests {
             CheckRow {
                 app_id: "current".into(),
                 app_name: "Current".into(),
+                logo_url: None,
                 installed: Some("1.0".into()),
                 latest: Some("1.0".into()),
                 status: CheckStatus::UpToDate,
@@ -1760,6 +1766,7 @@ mod tests {
             CheckRow {
                 app_id: "pending".into(),
                 app_name: "Pending".into(),
+                logo_url: None,
                 installed: Some("1.0".into()),
                 latest: Some("2.0".into()),
                 status: CheckStatus::Update,
@@ -1834,6 +1841,7 @@ mod tests {
         CheckRow {
             app_id: id.into(),
             app_name: id.into(),
+            logo_url: None,
             installed: None,
             latest: Some("2.0".into()),
             status,

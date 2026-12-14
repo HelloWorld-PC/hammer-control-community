@@ -98,14 +98,7 @@ struct UpdatesView: View {
 
     private func row(_ update: PendingUpdate) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Brand.forge.opacity(0.10))
-                .frame(width: 30, height: 30)
-                .overlay(
-                    Image(systemName: "app.dashed")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Brand.forge)
-                )
+            AppIconView(url: update.logoUrl, size: 30, fallback: "app.dashed")
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline) {

@@ -11,6 +11,7 @@ enum PreviewData {
             {
               "app": "Slack",
               "app_id": "slack",
+              "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/slack.png",
               "installed_version": "4.41.0",
               "latest_version": "4.41.98",
               "deferrals_left": 2
@@ -18,6 +19,7 @@ enum PreviewData {
             {
               "app": "Google Chrome",
               "app_id": "chrome",
+              "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chrome.png",
               "installed_version": "140.0.0",
               "latest_version": "141.0.0",
               "deferrals_left": 1
@@ -25,6 +27,7 @@ enum PreviewData {
             {
               "app": "Docker Desktop",
               "app_id": "docker",
+              "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/docker-desktop.png",
               "installed_version": "4.38.0",
               "latest_version": "4.39.0",
               "deferrals_left": 0
@@ -54,6 +57,7 @@ enum PreviewData {
             {
               "app": "1Password",
               "app_id": "1password",
+              "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/1password.png",
               "manager": "Jamf",
               "installed_version": "8.10.50"
             }

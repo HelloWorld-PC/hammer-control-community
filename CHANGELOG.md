@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- App logos from the signed catalog appear in the menu bar update list, overview, app detail and MDM list. Each is a small rounded tile with a symbol fallback.
+
 ## [0.3.5] - 2026-12-14
 
 ### Changed

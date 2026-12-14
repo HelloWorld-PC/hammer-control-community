@@ -30,14 +30,7 @@ struct AppDetailView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Brand.forge.opacity(0.12))
-                .frame(width: 38, height: 38)
-                .overlay(
-                    Image(systemName: "app.dashed")
-                        .font(.system(size: 16))
-                        .foregroundStyle(Brand.forge)
-                )
+            AppIconView(url: update.logoUrl, size: 38, fallback: "app.dashed")
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(update.app)

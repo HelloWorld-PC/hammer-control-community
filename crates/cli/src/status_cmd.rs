@@ -159,6 +159,7 @@ pub fn build_report(
             managed_apps.push(ManagedApp {
                 app: app.app_name.clone().unwrap_or_else(|| id.clone()),
                 app_id: id.clone(),
+                logo_url: app.logo_url.clone(),
                 manager: manager.clone(),
                 installed_version: app.installed_version.clone(),
             });
@@ -167,6 +168,7 @@ pub fn build_report(
         pending.push(PendingUpdate {
             app: app.app_name.clone().unwrap_or_else(|| id.clone()),
             app_id: id.clone(),
+            logo_url: app.logo_url.clone(),
             installed_version: app.installed_version.clone(),
             latest_version: app.latest_version.clone(),
             deferrals_left: policy::remaining_deferrals(app, config),

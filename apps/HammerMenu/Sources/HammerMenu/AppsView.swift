@@ -55,14 +55,7 @@ struct AppsView: View {
 
     private func row(_ app: ManagedApp) -> some View {
         HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Color.primary.opacity(0.06))
-                .frame(width: 30, height: 30)
-                .overlay(
-                    Image(systemName: "shippingbox")
-                        .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
-                )
+            AppIconView(url: app.logoUrl, size: 30, fallback: "shippingbox")
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(app.app)

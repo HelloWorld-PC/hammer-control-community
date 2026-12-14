@@ -3,6 +3,7 @@ import Foundation
 public struct PendingUpdate: Codable, Identifiable, Sendable {
     public let app: String
     public let appId: String
+    public let logoUrl: String?
     public let installedVersion: String?
     public let latestVersion: String?
     public let deferralsLeft: Int
@@ -13,6 +14,7 @@ public struct PendingUpdate: Codable, Identifiable, Sendable {
     enum CodingKeys: String, CodingKey {
         case app
         case appId = "app_id"
+        case logoUrl = "logo_url"
         case installedVersion = "installed_version"
         case latestVersion = "latest_version"
         case deferralsLeft = "deferrals_left"
@@ -49,6 +51,7 @@ public struct CatalogStatus: Codable, Sendable {
 public struct ManagedApp: Codable, Identifiable, Sendable {
     public let app: String
     public let appId: String
+    public let logoUrl: String?
     public let manager: String
     public let installedVersion: String?
 
@@ -57,6 +60,7 @@ public struct ManagedApp: Codable, Identifiable, Sendable {
     enum CodingKeys: String, CodingKey {
         case app
         case appId = "app_id"
+        case logoUrl = "logo_url"
         case manager
         case installedVersion = "installed_version"
     }

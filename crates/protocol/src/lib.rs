@@ -30,6 +30,8 @@ pub struct Report {
 pub struct PendingUpdate {
     pub app: String,
     pub app_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logo_url: Option<String>,
     pub installed_version: Option<String>,
     pub latest_version: Option<String>,
     pub deferrals_left: u32,
@@ -41,6 +43,8 @@ pub struct PendingUpdate {
 pub struct ManagedApp {
     pub app: String,
     pub app_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logo_url: Option<String>,
     pub manager: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub installed_version: Option<String>,
@@ -155,6 +159,7 @@ mod tests {
             pending_updates: vec![PendingUpdate {
                 app: "Slack".into(),
                 app_id: "slack".into(),
+                logo_url: None,
                 installed_version: Some("4.0.0".into()),
                 latest_version: Some("4.1.0".into()),
                 deferrals_left: 2,

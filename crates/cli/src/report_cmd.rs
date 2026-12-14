@@ -59,7 +59,11 @@ async fn run_macos(dry_run: bool) -> Result<()> {
 
     let base = normalize_base(base)?;
 
-    let identity = hammer_control_macos::machine_identity()?;
+    let mut identity = hammer_control_macos::machine_identity()?;
+    let mut posture = identity.posture.unwrap_or_default();
+    posture.apps_current = Some(status.pending_updates.is_empty());
+    identity.posture = (!posture.is_empty()).then_some(posture);
+
     let context = ReportContext::new(identity);
     let report_id = context.report_id.clone();
     let report = FleetReport::new(context, status);
@@ -169,6 +173,7 @@ mod tests {
                 os: "macOS 15.2".into(),
                 serial: Some("C02TEST".into()),
                 model: Some("MacBook Pro".into()),
+                posture: None,
             },
             "2026-12-12T00:00:00Z",
         );

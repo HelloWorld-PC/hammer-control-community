@@ -25,7 +25,8 @@ pub use ed25519_dalek::VerifyingKey;
 pub use manifest::{Manifest, SignedManifest};
 pub use policy::{DeferChoice, PolicyConfig, PolicyOverride};
 pub use reporting::{
-    hash_machine_id, AssetIdentity, FleetReport, FleetReporter, NoopFleetReporter, ReportContext,
+    hash_machine_id, AssetIdentity, FleetReport, FleetReporter, NoopFleetReporter, Posture,
+    ReportContext,
 };
 pub use state::{
     AppHistoryEntry, AppOutcome, AppState, CatalogState, RunOutcome, RunRecord, State,

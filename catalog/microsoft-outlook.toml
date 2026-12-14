@@ -1,0 +1,25 @@
+id = "microsoft-outlook"
+name = "Microsoft Outlook"
+bundle_id = "com.microsoft.Outlook"
+install_path = "/Applications/Microsoft Outlook.app"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "UBF8T346G9"
+
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-business"
+category = "communication"
+tags = ["communication", "email", "office"]
+channel = "stable"
+
+sha256_universal = "89a5f392de320615c0940716d19778d8c1ef3a012130147aef87d000a0c25675"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-outlook.png"
+logo_sha256 = "a841efec6b3ca17a704e91afb21e6df4ecb7254cc13b759e5867d6f37742ee95"
+[download_url]
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Outlook_16.115.26110837_Installer.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/microsoft-outlook.json"
+json_pointer = "/version"

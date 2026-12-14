@@ -1,0 +1,26 @@
+id = "sketch"
+name = "Sketch"
+bundle_id = "com.bohemiancoding.sketch3"
+install_path = "/Applications/Sketch.app"
+installer_type = "zip"
+install_mode = "update_only"
+expected_team_id = "WUGMZZ5K46"
+
+vendor = "Sketch B.V."
+homepage_url = "https://www.sketch.com/"
+category = "productivity"
+tags = ["productivity", "design"]
+channel = "stable"
+
+sha256_universal = "55a641523add7a1829a05d7ac956a101abd35ce0f82c8d8f67ec18e0b23d1648"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sketch.png"
+logo_sha256 = "828a4f2b5c28406c5cc21b6311bac4c70312a82488f8ac7f3020505a704af4b5"
+[download_url]
+universal = "https://download.sketch.com/sketch-2026.4.2-238559.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sketch.json"
+json_pointer = "/version"
+leading_version = true

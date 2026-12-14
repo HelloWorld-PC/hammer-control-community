@@ -4,10 +4,20 @@
     "source": "https://downloads.1password.com/mac/1Password.pkg",
     "sha256": "95cd3cb2bc9619a4e338515832ad94237ebb689c1736022c3ae90710d37739a4"
   },
+  "ableton-live-suite": {
+    "kind": "installer",
+    "source": "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_suite_12.4.17_universal.dmg",
+    "sha256": "953b2f6cefaed32e9d51549d9d0f7733b59bdc0488a04a0903b37f1e3bb94a37"
+  },
   "adobe-acrobat-reader": {
     "kind": "vendor",
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/Adobe_Acrobat_Reader_icon_%282020%29.svg",
     "sha256": "701afdf8edad459c2ead5d00a50f8d958b2690855b0edff4f47bf9d8757b1976"
+  },
+  "aegisub": {
+    "kind": "installer",
+    "source": "https://github.com/TypesettingTools/Aegisub/releases/download/v3.5.1/Aegisub-3.5.1-arm64.dmg",
+    "sha256": "ea11c8c5c4309076641f482623f26ccaf7e0e02d517b875a86d2a2f4c991da31"
   },
   "aldente": {
     "kind": "installer",
@@ -404,6 +414,11 @@
     "source": "https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-arm64.dmg",
     "sha256": "82766c74723c0524fae4771cedc3705ac2e22e24a3c6ea93deab31800c1f7be3"
   },
+  "enpass": {
+    "kind": "installer",
+    "source": "https://dl.enpass.io/stable/mac/package/6.12.8.2837/Enpass.pkg",
+    "sha256": "c7a293d96a63839fb25d93c7fb932886db00ba1ad16821f4b5bfcb6d459ef6f4"
+  },
   "ente-auth": {
     "kind": "installer",
     "source": "https://github.com/ente/ente/releases/download/auth-v4.4.27/ente-auth-v4.4.27.dmg",
@@ -543,6 +558,11 @@
     "kind": "installer",
     "source": "https://github.com/macmade/Hot/releases/download/1.9.4/Hot.zip",
     "sha256": "bace804ba101de405416735321d1858c3169f16e0ba0df35b7d676a78fc727f2"
+  },
+  "hp-easy-start": {
+    "kind": "installer",
+    "source": "https://ftp.hp.com/pub/softlib/software12/HP_Quick_Start/osx/HP_Easy_Start.app.zip",
+    "sha256": "6ebd6f7a7d2340702cba630bf31b03fe2360caa9047ed0a922006d450d221f8d"
   },
   "hyper": {
     "kind": "installer",
@@ -929,6 +949,11 @@
     "source": "https://cdn.kagi.com/updates/26_0/153.zip",
     "sha256": "9a676481523017bf772b3195131d47e3daa2fba5d072b5e124fbbd0529dadfaf"
   },
+  "packages": {
+    "kind": "installer",
+    "source": "https://github.com/packagesdev/packages/releases/download/v1.2.11-GM/Packages.dmg",
+    "sha256": "9e7fde480561a95838f303d23e8349791143b2351c579cf4ea145dbca3b796ec"
+  },
   "parsec": {
     "kind": "installer",
     "source": "https://builds.parsec.app/package/parsec-macos.pkg",
@@ -953,6 +978,11 @@
     "kind": "installer",
     "source": "https://github.com/superhighfives/pika/releases/download/2.1.1/Pika-2.1.1.dmg",
     "sha256": "1faaf3910f8f227b16abdfa35eb60216c6a0015c6b0133d2ff1c8c31d3a50282"
+  },
+  "pingplotter": {
+    "kind": "installer",
+    "source": "https://www.pingplotter.com/downloads/pingplotter_osx.zip",
+    "sha256": "db7d53499560eb32cae1b95f1344464ee181021c9db95d3f1db8b79cb060a005"
   },
   "platypus": {
     "kind": "installer",
@@ -1099,6 +1129,11 @@
     "source": "https://download1.rstudio.org/electron/macos/RStudio-2026.11.0-203.dmg",
     "sha256": "6e327e6b6ce2f8e020241cfdd2ac167bacfcca48ff2eb7aea33cf4c25e35400a"
   },
+  "rubymine": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1-aarch64.dmg",
+    "sha256": "7f66d12a2792c93acb47da5a5e98e04133c624f4638e58ee346a37c6c827dff9"
+  },
   "rustdesk": {
     "kind": "installer",
     "source": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg",
@@ -1128,6 +1163,11 @@
     "kind": "installer",
     "source": "https://github.com/maxgoedjen/secretive/releases/download/v4.1.0/Secretive.zip",
     "sha256": "5d5115369a7a564586177421913a2c8b2d9a7c91edca17caffc93fe80c5d6346"
+  },
+  "selfcontrol": {
+    "kind": "installer",
+    "source": "https://downloads.selfcontrolapp.com/SelfControl-4.0.2.zip",
+    "sha256": "0620181608d6d2f0d40f2abbd6f1aa5f3bfeaac0f5a09d29f6d034cbbafe8716"
   },
   "sequel-ace": {
     "kind": "installer",
@@ -1274,6 +1314,11 @@
     "source": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg",
     "sha256": "ffa42a76990dc7529dce759b533ab6b4d18e972e260ba4deabdb35119c953e94"
   },
+  "touchdesigner": {
+    "kind": "installer",
+    "source": "https://download.derivative.ca/TouchDesigner.2025.33550.arm64.dmg",
+    "sha256": "4b67ef078d426ae8a5c8a3328d157dbd5892819daf395fc0e70276ba676adaf8"
+  },
   "tower": {
     "kind": "installer",
     "source": "https://www.git-tower.com/apps/tower3-mac/568-1befb557/Tower-18.5-568.zip",
@@ -1288,6 +1333,11 @@
     "kind": "installer",
     "source": "https://github.com/amebalabs/TRex/releases/download/v2.0.0/TRex-2.0.0.zip",
     "sha256": "4b86cb84b45acecf9f0d15808fa0180491dc2b2db4833c7e8999ce1f200efa81"
+  },
+  "tunnelbear": {
+    "kind": "installer",
+    "source": "https://tunnelbear.s3.amazonaws.com/downloads/mac/TunnelBear-5.10.0.zip",
+    "sha256": "9beb1cfaab59f6ecc41a2abd0dd391d264a2904e7935c061aed7ebd9108553f9"
   },
   "tunnelblick": {
     "kind": "installer",

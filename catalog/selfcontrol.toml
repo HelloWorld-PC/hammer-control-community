@@ -1,0 +1,26 @@
+# Generated from Installomator label "selfcontrol" and Homebrew cask "selfcontrol".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "selfcontrol"
+name = "SelfControl"
+bundle_id = "org.eyebeam.SelfControl"
+install_path = "/Applications/SelfControl.app"
+installer_type = "zip"
+expected_team_id = "EG6ZYP3AQH"
+
+vendor = "Selfcontrolapp"
+homepage_url = "https://selfcontrolapp.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/selfcontrol.png"
+logo_sha256 = "0620181608d6d2f0d40f2abbd6f1aa5f3bfeaac0f5a09d29f6d034cbbafe8716"
+sha256_universal = "15d8fd17839746c608d0c4e929b650d741e691ebee6f893320c783e86ac75926"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://downloads.selfcontrolapp.com/SelfControl-4.0.2.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/selfcontrol.json"
+json_pointer = "/version"

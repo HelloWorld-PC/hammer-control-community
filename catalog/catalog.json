@@ -41,6 +41,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "ableton-live-suite",
+        "name": "Ableton Live 12 Suite",
+        "bundle_id": "com.ableton.live",
+        "install_path": "/Applications/Ableton Live 12 Suite.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ableton-live-suite.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_suite_12.4.17_universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MWR434WD94",
+        "sha256_universal": "99cfe09516c1d06047bed4a190ce0648ef923de48db000e39cd4fe202e1a396b",
+        "blocking_processes": [
+          "Live"
+        ],
+        "vendor": "Ableton",
+        "homepage_url": "https://www.ableton.com/en/live/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ableton-live-suite.png",
+        "logo_sha256": "953b2f6cefaed32e9d51549d9d0f7733b59bdc0488a04a0903b37f1e3bb94a37",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "adobe-acrobat-reader",
         "name": "Adobe Acrobat Reader",
         "bundle_id": "com.adobe.Reader",
@@ -72,6 +104,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "aegisub",
+        "name": "Aegisub",
+        "bundle_id": "com.aegisub.aegisub",
+        "install_path": "/Applications/Aegisub.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/aegisub.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/TypesettingTools/Aegisub/releases/download/v3.5.1/Aegisub-3.5.1-arm64.dmg",
+          "x86_64": "https://github.com/TypesettingTools/Aegisub/releases/download/v3.5.1/Aegisub-3.5.1-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7NZK26BU3C",
+        "sha256_arm64": "593ecfec16e9d318677bb123cb382eace1b81e75f58716f0f3e3b1df31e752e6",
+        "sha256_x86_64": "54b1e56a7f496b723f4fac6110e692775281864244de4fb918d71cc48463864e",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/TypesettingTools/Aegisub/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aegisub.png",
+        "logo_sha256": "ea11c8c5c4309076641f482623f26ccaf7e0e02d517b875a86d2a2f4c991da31",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -2603,6 +2665,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "enpass",
+        "name": "Enpass",
+        "bundle_id": "in.sinew.Enpass-Desktop.App",
+        "install_path": "/Applications/Enpass.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/enpass.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.enpass.io/stable/mac/package/6.12.8.2837/Enpass.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "7ADB8CC6TF",
+        "sha256_universal": "b3f4f96a925bf874132135b517a160db6d2281ea53fb2f8af95a7aeb86597d92",
+        "blocking_processes": [],
+        "vendor": "Enpass",
+        "homepage_url": "https://www.enpass.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/enpass.png",
+        "logo_sha256": "c7a293d96a63839fb25d93c7fb932886db00ba1ad16821f4b5bfcb6d459ef6f4",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "password-manager"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "in.sinew.Enpass-Desktop.App",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "ente-auth",
         "name": "Ente Auth",
         "bundle_id": "io.ente.auth.mac",
@@ -3483,6 +3575,34 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "hp-easy-start",
+        "name": "HP Easy Start",
+        "bundle_id": "com.hp.hp-easy-start",
+        "install_path": "/Applications/HP Easy Start.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hp-easy-start.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://ftp.hp.com/pub/softlib/software12/HP_Quick_Start/osx/HP_Easy_Start.app.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6HB5Y2QTA3",
+        "blocking_processes": [],
+        "vendor": "Hp",
+        "homepage_url": "https://support.hp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hp-easy-start.png",
+        "logo_sha256": "6ebd6f7a7d2340702cba630bf31b03fe2360caa9047ed0a922006d450d221f8d",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -5906,6 +6026,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "packages",
+        "name": "Packages",
+        "bundle_id": "fr.whitebox.Packages",
+        "install_path": "/Applications/Packages.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/packages.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/packagesdev/packages/releases/download/v1.2.11-GM/Packages.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "NL5M9E394P",
+        "sha256_universal": "c7d599842562b18f8dfb6e9f76fc915dde7716a263c967aaf1fe11e17d283ded",
+        "blocking_processes": [],
+        "vendor": "Free",
+        "homepage_url": "http://s.sudre.free.fr/Software/Packages/about.html",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/packages.png",
+        "logo_sha256": "9e7fde480561a95838f303d23e8349791143b2351c579cf4ea145dbca3b796ec",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "parsec",
         "name": "Parsec",
         "bundle_id": "tv.parsec.www",
@@ -6063,6 +6212,33 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "pingplotter",
+        "name": "PingPlotter",
+        "bundle_id": "com.pingman.pingplotter.mac",
+        "install_path": "/Applications/PingPlotter.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/pingplotter.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.pingplotter.com/downloads/pingplotter_osx.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "JXB6F3JSYT",
+        "blocking_processes": [],
+        "vendor": "Pingplotter",
+        "homepage_url": "https://www.pingplotter.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pingplotter.png",
+        "logo_sha256": "db7d53499560eb32cae1b95f1344464ee181021c9db95d3f1db8b79cb060a005",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -6976,6 +7152,39 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "rubymine",
+        "name": "RubyMine",
+        "bundle_id": "com.jetbrains.rubymine",
+        "install_path": "/Applications/RubyMine.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rubymine.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1-aarch64.dmg",
+          "x86_64": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "4800f84fbbdc78de3371e6dda65126703906dc592c5aaaa8d54ddb88a0bc7ef6",
+        "sha256_x86_64": "43c05e424583e9a833f8e0f047667cb1627863f23085b07e3488cb666149e074",
+        "blocking_processes": [],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/ruby/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rubymine.png",
+        "logo_sha256": "7f66d12a2792c93acb47da5a5e98e04133c624f4638e58ee346a37c6c827dff9",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "rustdesk",
         "name": "RustDesk",
         "bundle_id": "com.carriez.rustdesk",
@@ -7157,6 +7366,35 @@
           "keys"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "selfcontrol",
+        "name": "SelfControl",
+        "bundle_id": "org.eyebeam.SelfControl",
+        "install_path": "/Applications/SelfControl.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/selfcontrol.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.selfcontrolapp.com/SelfControl-4.0.2.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "EG6ZYP3AQH",
+        "sha256_universal": "15d8fd17839746c608d0c4e929b650d741e691ebee6f893320c783e86ac75926",
+        "blocking_processes": [],
+        "vendor": "Selfcontrolapp",
+        "homepage_url": "https://selfcontrolapp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/selfcontrol.png",
+        "logo_sha256": "0620181608d6d2f0d40f2abbd6f1aa5f3bfeaac0f5a09d29f6d034cbbafe8716",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -8078,6 +8316,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "touchdesigner",
+        "name": "TouchDesigner",
+        "bundle_id": "ca.derivative.TouchDesigner",
+        "install_path": "/Applications/TouchDesigner.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/touchdesigner.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.derivative.ca/TouchDesigner.2025.33550.arm64.dmg",
+          "x86_64": "https://download.derivative.ca/TouchDesigner.2025.33550.intel.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Z7MPGSMXH2",
+        "sha256_arm64": "239ebd201ac65622d49325424a7b0cdb47c3ff8258db79190ee2e0914e18e3cb",
+        "sha256_x86_64": "a5def6e73adb1fa22d61e6481b03f541087bfea575f4a0cc0ab12f5e95eb00b7",
+        "blocking_processes": [],
+        "vendor": "Derivative",
+        "homepage_url": "https://derivative.ca/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/touchdesigner.png",
+        "logo_sha256": "4b67ef078d426ae8a5c8a3328d157dbd5892819daf395fc0e70276ba676adaf8",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git",
+          "design"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "tower",
         "name": "Tower",
         "bundle_id": "com.fournova.Tower3",
@@ -8163,6 +8433,36 @@
           "utility"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tunnelbear",
+        "name": "TunnelBear",
+        "bundle_id": "com.tunnelbear.mac.TunnelBear",
+        "install_path": "/Applications/TunnelBear.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tunnelbear.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://tunnelbear.s3.amazonaws.com/downloads/mac/TunnelBear-5.10.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "P2PHZ9K5JJ",
+        "sha256_universal": "f1a4ff16be2945bd766d3c796a6da8fb55319a086437a53fc5bb3e0d3dd66044",
+        "blocking_processes": [],
+        "vendor": "Tunnelbear",
+        "homepage_url": "https://www.tunnelbear.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tunnelbear.png",
+        "logo_sha256": "9beb1cfaab59f6ecc41a2abd0dd391d264a2904e7935c061aed7ebd9108553f9",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -9378,6 +9678,6 @@
       }
     ]
   },
-  "signature": "47a20677147adb4cd3afc632c94a3162bfa34e3e5563e426f92d058de4b0b7a0312dd956a0ac332d6e38ff7780fa4579e28fbbf22d85548d0b80caf856853e00",
-  "generated_at": "2026-12-14T01:02:33.927922Z"
+  "signature": "6a4b5108c1eb26ea05dbcd72beb9a4c8ad0ce87e7f8b928da10c13fff15a5ab31174d357a790bb42e5e43bcc1d81765c0843c3d11484bea0089768ccbfadb801",
+  "generated_at": "2026-12-14T01:16:52.145197Z"
 }

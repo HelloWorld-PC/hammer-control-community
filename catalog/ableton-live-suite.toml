@@ -1,0 +1,27 @@
+# Generated from Installomator label "abletonlive12suite" and Homebrew cask "ableton-live-suite".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "ableton-live-suite"
+name = "Ableton Live 12 Suite"
+bundle_id = "com.ableton.live"
+install_path = "/Applications/Ableton Live 12 Suite.app"
+installer_type = "dmg"
+expected_team_id = "MWR434WD94"
+blocking_processes = ["Live"]
+
+vendor = "Ableton"
+homepage_url = "https://www.ableton.com/en/live/"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ableton-live-suite.png"
+logo_sha256 = "953b2f6cefaed32e9d51549d9d0f7733b59bdc0488a04a0903b37f1e3bb94a37"
+sha256_universal = "99cfe09516c1d06047bed4a190ce0648ef923de48db000e39cd4fe202e1a396b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_suite_12.4.17_universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ableton-live-suite.json"
+json_pointer = "/version"

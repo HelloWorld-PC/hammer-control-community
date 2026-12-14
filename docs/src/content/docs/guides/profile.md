@@ -1,9 +1,18 @@
 ---
 title: Managed profile
-description: "Every key in the com.helloworldpc.hammer-control.enterprise configuration profile, with an example payload."
+description: "Every key in the Hammer Control configuration profiles, with the per-edition domains and an example payload."
 ---
 
-Domain: `com.helloworldpc.hammer-control.enterprise`, read from `/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist`.
+Each edition reads its own profile domain:
+
+| Edition | Domain | File |
+| --- | --- | --- |
+| Community | `com.helloworldpc.hammer-control.community` | `/Library/Managed Preferences/com.helloworldpc.hammer-control.community.plist` |
+| Enterprise | `com.helloworldpc.hammer-control.enterprise` | `/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist` |
+
+The domain matches the app bundle, engine, helper, socket and support folder for
+that edition, so a Mac can carry both profiles without either build reading the
+other's keys.
 
 The profile is optional. Missing keys keep their defaults.
 

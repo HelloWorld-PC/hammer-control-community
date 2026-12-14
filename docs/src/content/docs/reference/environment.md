@@ -7,10 +7,10 @@ description: "Every build-time, runtime, helper and packaging environment variab
 
 | Variable | Used by | Effect |
 | --- | --- | --- |
-| `HAMMER_CONTROL_CATALOG_PUBKEY` | `hammer-control` build | Public key(s) embedded in the binary. Accepts one or more hex keys separated by commas or newlines |
+| `HAMMER_CONTROL_PQ_PUBKEY` | `hammer-control` build | Public key(s) embedded in the binary. Accepts one or more hex keys separated by commas or newlines |
 | `HAMMER_CONTROL_TEAM_ID` | `hammer-control-helper` build | The Team ID the release helper requires from its peer |
 
-A release build fails if `HAMMER_CONTROL_CATALOG_PUBKEY` is unset. `scripts/release-build.sh` refuses to build when the value includes the committed development key.
+A release build fails if `HAMMER_CONTROL_PQ_PUBKEY` is unset. `scripts/release-build.sh` refuses to build when the value includes the committed development key.
 
 ## Runtime
 

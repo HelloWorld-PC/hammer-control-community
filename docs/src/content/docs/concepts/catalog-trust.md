@@ -16,7 +16,7 @@ The source of truth is one TOML file per app in `catalog/`. `catalog build` comp
 }
 ```
 
-`catalog build --pq-key <private-key>` signs the canonical JSON with ML-DSA-65 and writes `{ "manifest": …, "signature": "…" }`. `catalog verify --pq-key <public-key>` checks the signature, the schema version and the entry validation.
+`catalog build --pq-key <private-key>` signs the canonical JSON with ML-DSA-65 and writes `{ "manifest": …, "ml_dsa_65": "…" }`. `catalog verify --pq-key <public-key>` checks the signature, the schema version and the entry validation. There is no Ed25519 signature in the manifest.
 
 A release build verifies the manifest before it uses a single entry. A TOML directory is a development convenience only.
 
@@ -27,10 +27,10 @@ The repo commits:
 - `catalog/catalog.pub` — the development public key
 - `catalog/catalog.json` — the signed development catalog
 
-The matching private key lives outside the repo at `~/.config/hammer-control/catalog/catalog.key`. It is used for local builds, `scripts/resign-catalog.sh` and the daily refresh job.
+The matching ML-DSA-65 seed lives outside the repo. `scripts/resign-catalog.sh` reads it from `HAMMER_CONTROL_CATALOG_PQ_KEY` or the default development path, and the daily refresh job reads it from `CATALOG_PQ_KEY`.
 
 :::caution[Do not ship the development key]
-A release must not embed `catalog/catalog.pub` as its trust root. `scripts/release-build.sh` refuses to build when `HAMMER_CONTROL_CATALOG_PUBKEY` contains the development key. The protected release key ceremony is still open; see [Security model](/hammer-control/concepts/security-model/#not-yet-implemented).
+A release must not embed `catalog/catalog.pub` as its trust root. `scripts/release-build.sh` refuses to build when `HAMMER_CONTROL_PQ_PUBKEY` contains the development key. See [Release key ceremony](/hammer-control/guides/release-key/).
 :::
 
 ## The release key
@@ -39,20 +39,20 @@ The intended production setup is the [release key ceremony](/hammer-control/guid
 
 1. Generate a separate release key pair offline.
 2. Store the private key in the organisation's secret manager.
-3. Put the public key in `vars.HAMMER_CONTROL_CATALOG_PUBKEY`.
-4. Sign the release catalog with the release key.
+3. Put the public key in `vars.HAMMER_CONTROL_PQ_PUBKEY`.
+4. Sign the release catalog with the release seed.
 5. Keep the development key for local work only.
 
-`HAMMER_CONTROL_CATALOG_PUBKEY` accepts multiple hex keys separated by commas or newlines. A manifest is accepted if **any** trusted key verifies it, which is what makes rotation possible.
+`HAMMER_CONTROL_PQ_PUBKEY` accepts multiple hex keys separated by commas or newlines. A manifest is accepted if **any** trusted key verifies it, which is what makes rotation possible.
 
 ## Rotation
 
 Rotation uses an overlap release so existing clients are not stranded:
 
 1. Generate key B and store it.
-2. Publish release N+1 with `HAMMER_CONTROL_CATALOG_PUBKEY=A,B`.
+2. Publish release N+1 with `HAMMER_CONTROL_PQ_PUBKEY=A,B`.
 3. Sign the catalog with B and publish it. Clients on N+1 accept it; clients on N cannot until they receive N+1.
-4. Publish release N+2 with `HAMMER_CONTROL_CATALOG_PUBKEY=B`.
+4. Publish release N+2 with `HAMMER_CONTROL_PQ_PUBKEY=B`.
 5. Retire key A after the fleet is on N+1 or later.
 
 The `release-catalog` CI job covers the multi-key path: a catalog signed with either throwaway key passes, and a catalog signed with an untrusted or development key is refused.
@@ -88,7 +88,7 @@ managed policy.
 
 ## The daily refresh
 
-The refresh workflow updates Python, Node and Cursor, signs with `CATALOG_SIGNING_KEY`, opens or updates a review PR, and runs a live catalog check. The private key never leaves the repository secret. See [Catalog refresh](/hammer-control/guides/catalog-refresh/).
+The refresh workflow updates Python, Node and Cursor, signs with `CATALOG_PQ_KEY`, opens or updates a review PR, and runs a live catalog check. The private seed never leaves the repository secret. See [Catalog refresh](/hammer-control/guides/catalog-refresh/).
 
 ## Next
 

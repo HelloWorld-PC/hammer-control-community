@@ -25,15 +25,15 @@ Keeping the root side tiny keeps the code that can harm the machine small and ea
 
 ## Catalog signing
 
-The catalog is compiled to JSON and signed with ML-DSA-65. The repo commits the signed `catalog/catalog.json` and the public `catalog/catalog.pub`; the development private key stays outside the repo at `~/.config/hammer-control/catalog/catalog.key`.
+The catalog is compiled to JSON and signed with ML-DSA-65. The repo commits the signed `catalog/catalog.json` and the public `catalog/catalog.pub`; the development private key stays outside the repo at `outside the repo, at a path you control`.
 
-A release build embeds the public key with `HAMMER_CONTROL_CATALOG_PUBKEY`. An unsigned or tampered manifest is refused. A directory of TOML files is accepted only in debug builds. A runtime `--catalog-key` is accepted only when the build has no embedded key, so a GitHub release binary cannot be redirected; a `cargo install` build can be given the published key.
+A release build embeds the public key with `HAMMER_CONTROL_PQ_PUBKEY`. An unsigned or tampered manifest is refused. A directory of TOML files is accepted only in debug builds. A runtime `--catalog-key` is accepted only when the build has no embedded key, so a GitHub release binary cannot be redirected; a `cargo install` build can be given the published key.
 
 :::caution[The committed key is a development key]
-The committed key and manifest are the development trust root. CI verifies the committed catalog for drift; it cannot detect rotation of the committed key. Production releases must embed the release public key from a protected variable or secret, never read `catalog/catalog.pub` as the trust root. The release workflow refuses to run when `HAMMER_CONTROL_CATALOG_PUBKEY` is missing or is the development key.
+The committed key and manifest are the development trust root. CI verifies the committed catalog for drift; it cannot detect rotation of the committed key. Production releases must embed the release public key from a protected variable or secret, never read `catalog/catalog.pub` as the trust root. The release workflow refuses to run when `HAMMER_CONTROL_PQ_PUBKEY` is missing or is the development key.
 :::
 
-`HAMMER_CONTROL_CATALOG_PUBKEY` accepts one or more hex public keys separated by commas or newlines. A manifest is accepted if any trusted key verifies it. `scripts/release-build.sh` refuses to build when the value includes the committed development key.
+`HAMMER_CONTROL_PQ_PUBKEY` accepts one or more hex public keys separated by commas or newlines. A manifest is accepted if any trusted key verifies it. `scripts/release-build.sh` refuses to build when the value includes the committed development key.
 
 `hammer-control-helper` embeds the same key. It verifies the signed catalog attached to each install request, so a request cannot supply its own Team ID or install path.
 
@@ -54,12 +54,15 @@ See [Post-quantum signatures](/hammer-control/guides/post-quantum/).
 
 ## Update manifest signing
 
-`HammerControl-latest.json` is signed with a dedicated ML-DSA-65 key, separate from the catalog key. The release publishes `HammerControl-latest.json.sig`. The app verifies the signature over the exact manifest bytes before reading the version, URL or checksum. It then verifies the SHA-256, the exact signing team, notarization and the version inside the package.
+`HammerControl-latest.json` is signed with a dedicated ML-DSA-65 key, separate from the catalog key. The release publishes `HammerControl-latest.json.sig.mldsa`. The app verifies the signature over the exact manifest bytes before reading the version, URL or checksum. It then verifies the SHA-256, the exact signing team, notarization and the version inside the package.
 
 Sign a manifest with the release CLI:
 
 ```sh
-hammer-control catalog sign-manifest   --key "$HOME/.config/hammer-control/update.key"   --file HammerControl-latest.json   --out HammerControl-latest.json.sig
+hammer-control pq sign \
+  --key "$HOME/.config/hammer-control/update.key" \
+  --file HammerControl-latest.json \
+  --out HammerControl-latest.json.sig.mldsa
 ```
 
 The public key is embedded in the app. The private key exists only in the release secret store.
@@ -76,9 +79,9 @@ The public key is embedded in the app. The private key exists only in the releas
 Rotation uses an overlap release so existing clients are not stranded:
 
 1. Generate key B and store it.
-2. Publish release N+1 with `HAMMER_CONTROL_CATALOG_PUBKEY=A,B`.
+2. Publish release N+1 with `HAMMER_CONTROL_PQ_PUBKEY=A,B`.
 3. Sign the catalog with B and publish it. Clients on N+1 accept it; clients on N cannot until they receive N+1.
-4. Publish release N+2 with `HAMMER_CONTROL_CATALOG_PUBKEY=B`.
+4. Publish release N+2 with `HAMMER_CONTROL_PQ_PUBKEY=B`.
 5. Retire key A after the fleet is on N+1 or later.
 
 The multi-key path is covered by the `release-catalog` CI job: a catalog signed with either throwaway key passes, and a catalog signed with an untrusted or development key is refused.
@@ -102,7 +105,7 @@ The tamper test used a temporary harness signed with the engine identifier. It w
 
 ## Not yet implemented
 
-- **Protected release catalog key.** The release workflow reads `vars.HAMMER_CONTROL_CATALOG_PUBKEY` when set, but the protected key ceremony has not been performed. See [Release key ceremony](/hammer-control/guides/release-key/). Until it is, the release falls back to the committed development key.
+- **Protected release catalog key.** The release workflow requires `vars.HAMMER_CONTROL_PQ_PUBKEY` and refuses to build when it is missing or matches the committed development key. See [Release key ceremony](/hammer-control/guides/release-key/).
 - **Developer ID signing and notarization in CI.** Planned for deployment.
 - **Two-Mac Jamf pilot (`#21`).** Apple silicon and Intel, with a 48-hour unattended run.
 

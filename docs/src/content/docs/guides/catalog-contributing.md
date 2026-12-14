@@ -67,7 +67,7 @@ reliable. `eol_date` stays empty until a vendor lifecycle date is curated.
 ```bash
 hammer-control catalog lint catalog
 hammer-control catalog build catalog --out /tmp/catalog.json
-hammer-control catalog verify /tmp/catalog.json --key catalog/catalog.pub
+hammer-control catalog verify /tmp/catalog.json --pq-key catalog/catalog.pub
 hammer-control catalog export --format markdown
 ```
 

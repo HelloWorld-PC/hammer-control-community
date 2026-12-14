@@ -63,7 +63,7 @@ The daily catalog refresh runs in GitHub Actions, not on the fleet. The Mac only
 ## How to verify
 
 ```sh
-hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
+hammer-control catalog verify catalog/catalog.json --pq-key catalog/catalog.pub
 hammer-control plan --verbose
 hammer-control report --dry-run
 ```

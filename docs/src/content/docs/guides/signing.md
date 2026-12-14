@@ -10,13 +10,13 @@ hammer-control pq keygen --out keys
 ```
 
 ```text
-wrote keys/catalog.key
-wrote keys/catalog.pub
+wrote keys/pq.key
+wrote keys/pq.pub
 ```
 
-`catalog.key` is written with mode `0600` on Unix. The command refuses to overwrite an existing key pair.
+`pq.key` is written with mode `0600` on Unix. The command refuses to overwrite an existing key pair.
 
-Keep the private key out of the repo. The development key lives at `~/.config/hammer-control/catalog/catalog.key`; a release key belongs in a secret manager.
+Keep the private key out of the repo. The development seed lives outside the repo, at a path you control; a release key belongs in a secret manager.
 
 ## Build and sign
 
@@ -28,7 +28,7 @@ hammer-control catalog build catalog --out catalog.json --pq-key keys/pq.key
 wrote catalog.json (15 apps, signed)
 ```
 
-Without `--key`, the output is an unsigned manifest for inspection. Release builds refuse unsigned manifests.
+Without `--pq-key`, the output is an unsigned manifest for inspection. Release builds refuse unsigned manifests.
 
 ## Verify
 
@@ -61,7 +61,7 @@ hammer-control check --catalog catalog
 Release builds embed the public key at compile time:
 
 ```sh
-HAMMER_CONTROL_CATALOG_PUBKEY="$(cat catalog/catalog.pub)" \
+HAMMER_CONTROL_PQ_PUBKEY="$(cat catalog/catalog.pub)" \
   cargo build --release -p hammer-control -p hammer-control-helper
 ```
 
@@ -72,22 +72,22 @@ hammer-control check --catalog catalog/catalog.json
 ```
 
 :::caution[The committed key is a development key]
-Do not ship `catalog/catalog.pub` as the release trust root. Use a separate release key and follow the [release key ceremony](/hammer-control/guides/release-key/). `scripts/release-build.sh` refuses to build when `HAMMER_CONTROL_CATALOG_PUBKEY` contains the development key.
+Do not ship `catalog/catalog.pub` as the release trust root. Use a separate release key and follow the [release key ceremony](/hammer-control/guides/release-key/). `scripts/release-build.sh` refuses to build when `HAMMER_CONTROL_PQ_PUBKEY` contains the development key.
 :::
 
 ## Multiple keys and rotation
 
-`HAMMER_CONTROL_CATALOG_PUBKEY` accepts one or more hex public keys separated by commas or newlines. A manifest is accepted if any trusted key verifies it.
+`HAMMER_CONTROL_PQ_PUBKEY` accepts one or more hex public keys separated by commas or newlines. A manifest is accepted if any trusted key verifies it.
 
 ## Sign the update manifest
 
 The app checks `HammerControl-latest.json` before an update. Sign the exact bytes with a dedicated key, not the catalog key:
 
 ```sh
-hammer-control catalog sign-manifest \
+hammer-control pq sign \
   --key release/update.key \
   --file HammerControl-latest.json \
-  --out HammerControl-latest.json.sig
+  --out HammerControl-latest.json.sig.mldsa
 ```
 
 The release publishes both files. The app embeds the public key and refuses a manifest without a valid signature.
@@ -95,9 +95,9 @@ The release publishes both files. The app embeds the public key and refuses a ma
 The overlap sequence:
 
 1. Generate key B and store it.
-2. Publish release N+1 with `HAMMER_CONTROL_CATALOG_PUBKEY=A,B`.
+2. Publish release N+1 with `HAMMER_CONTROL_PQ_PUBKEY=A,B`.
 3. Sign the catalog with B and publish it.
-4. Publish release N+2 with `HAMMER_CONTROL_CATALOG_PUBKEY=B`.
+4. Publish release N+2 with `HAMMER_CONTROL_PQ_PUBKEY=B`.
 5. Retire key A.
 
 [Catalog trust](/hammer-control/concepts/catalog-trust/) explains why the overlap is necessary.
@@ -108,7 +108,7 @@ After editing a TOML entry, rebuild and replace the committed manifest:
 
 ```sh
 scripts/resign-catalog.sh
-hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
+hammer-control catalog verify catalog/catalog.json --pq-key catalog/catalog.pub
 ```
 
 The script uses `HAMMER_CONTROL_CATALOG_KEY` or the default development key path. CI's catalog-drift job fails when `catalog/catalog.json` does not match the TOML entries.

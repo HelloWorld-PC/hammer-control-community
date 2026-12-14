@@ -320,22 +320,22 @@ The report is idempotent for one `report_id`; retries reuse it.
 
 ```console
 $ hammer-control pq keygen --out keys
-wrote keys/catalog.key
-wrote keys/catalog.pub
+wrote keys/pq.key
+wrote keys/pq.pub
 ```
 
-`catalog.key` is written with mode `0600` on Unix. The command refuses to overwrite an existing key pair.
+`pq.key` is written with mode `0600` on Unix. The command refuses to overwrite an existing key pair.
 
 ## `catalog build`
 
-Compiles every `*.toml` in a directory into one manifest. With `--key`, the output is signed.
+Compiles every `*.toml` in a directory into one manifest. With `--pq-key`, the output is signed.
 
 ```console
 $ hammer-control catalog build catalog --out catalog.json --pq-key keys/pq.key
 wrote catalog.json (15 apps, signed)
 ```
 
-Without `--key` it writes an unsigned manifest for inspection. Release builds refuse unsigned manifests.
+Without `--pq-key` it writes an unsigned manifest for inspection. Release builds refuse unsigned manifests.
 
 ## `catalog lint`
 

@@ -3,8 +3,8 @@ title: Post-quantum signatures
 description: ML-DSA-65 release signing with the Rust toolchain, and what macOS already covers.
 ---
 
-Transport is already hybrid post-quantum. Release signatures are migrating from
-Ed25519 to ML-DSA-65 (FIPS 204).
+Transport is already hybrid post-quantum. Release signatures are ML-DSA-65
+(FIPS 204), with no Ed25519 path left in the product.
 
 ## What is already post-quantum
 
@@ -15,11 +15,11 @@ Ed25519 to ML-DSA-65 (FIPS 204).
 - API tokens are random secrets stored as SHA-256 hashes. AES-256 and SHA-256
   keep their effective security under Grover's algorithm.
 
-## What is not post-quantum yet
+## Why the app verifies through the engine
 
-CryptoKit does not expose ML-DSA on current macOS. Catalog, update manifest,
-license and evidence signatures are ML-DSA-65. They moved from
-Rust, which already ships in the package as `hammer-control`.
+CryptoKit does not expose ML-DSA on current macOS. The app therefore asks the
+bundled `hammer-control` engine to verify the update manifest and the enterprise
+license. The engine is Rust and carries the ML-DSA-65 verifier.
 
 ## Generate a key pair
 
@@ -36,12 +36,12 @@ Store the private key in the release secret store. Publish only the public key.
 hammer-control pq sign \
   --key release/pq.key \
   --file HammerControl-latest.json \
-  --out HammerControl-latest.json.mldsa
+  --out HammerControl-latest.json.sig.mldsa
 
 hammer-control pq verify \
   --key release/pq.pub \
   --file HammerControl-latest.json \
-  --signature HammerControl-latest.json.mldsa
+  --signature HammerControl-latest.json.sig.mldsa
 ```
 
 Signatures are 3309 bytes and public keys are 1952 bytes for ML-DSA-65.
@@ -53,22 +53,19 @@ Implemented in Rust:
 - ML-DSA-65 primitives and the `hammer-control pq` commands
 - the catalog carries an `ml_dsa_65` signature and no Ed25519 signature
 - the engine and helper require ML-DSA whenever `HAMMER_CONTROL_PQ_PUBKEY` is
-  embedded; there is no Ed25519 fallback.
+  embedded; there is no Ed25519 fallback
 - the release signs the update manifest with ML-DSA only
-- the app verifies the update manifest ML-DSA signature through the engine
+- licenses and evidence packs are ML-DSA only, both in the issuer and in the app
+- the development catalog is ML-DSA-65 as well
 
 Release configuration:
 
-- `HAMMER_CONTROL_PQ_PUBKEY` is a build variable with the hex public key
+- `HAMMER_CONTROL_PQ_PUBKEY` is a build variable with one or more hex public keys
 - `HAMMER_CONTROL_PQ_KEY` is the release secret with the hex private seed
-- the catalog signing scripts add `ml_dsa_65` when the key is present
+- the release signing script writes the `ml_dsa_65` signature
 
 Remaining:
 
-- enterprise license signatures need an ML-DSA signer inside the control
-  plane. PHP has no FIPS 204 support, so this needs a small Rust signer with the
-  private key kept in the server secret store.
-- evidence pack signatures have the same PHP constraint.
 - rotate the PQ key with an overlap release before relying on it alone.
 
 ## Migration order
@@ -76,8 +73,8 @@ Remaining:
 1. Publish the ML-DSA signature and require it in the verifier.
 2. Rotate the ML-DSA key with an overlap window, embedding the old and new
    public keys in one release.
-3. The development catalog is ML-DSA-65. Do not reintroduce
-   signer is retired.
+3. The development catalog is ML-DSA-65. Do not reintroduce an Ed25519
+   path.
 
 Artifacts migrate in this order:
 

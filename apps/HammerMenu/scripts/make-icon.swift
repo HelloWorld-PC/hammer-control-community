@@ -1,6 +1,8 @@
 import AppKit
 
 let output = CommandLine.arguments.dropFirst().first ?? "AppIcon-1024.png"
+let variant = CommandLine.arguments.dropFirst(2).first ?? "community"
+let enterprise = variant == "enterprise"
 let size: CGFloat = 1024
 
 guard let rep = NSBitmapImageRep(
@@ -25,8 +27,11 @@ let canvas = NSRect(x: 0, y: 0, width: size, height: size)
 NSColor.clear.setFill()
 canvas.fill()
 
-let tile = NSRect(x: 100, y: 100, width: 824, height: 824)
-let tilePath = NSBezierPath(roundedRect: tile, xRadius: 184, yRadius: 184)
+let forge = NSColor(calibratedRed: 0.918, green: 0.345, blue: 0.047, alpha: 1)
+let forgeBorder = NSColor(calibratedRed: 0.918, green: 0.345, blue: 0.047, alpha: 0.32)
+
+let tile = NSRect(x: 82, y: 82, width: 860, height: 860)
+let tilePath = NSBezierPath(roundedRect: tile, xRadius: 192, yRadius: 192)
 
 NSGraphicsContext.current?.saveGraphicsState()
 let shadow = NSShadow()
@@ -35,24 +40,30 @@ shadow.shadowOffset = NSSize(width: 0, height: -12)
 shadow.shadowColor = NSColor.black.withAlphaComponent(0.18)
 shadow.set()
 
-let gradient = NSGradient(colors: [
-    NSColor(calibratedRed: 1.000, green: 0.996, blue: 0.984, alpha: 1),
-    NSColor(calibratedRed: 0.957, green: 0.941, blue: 0.910, alpha: 1),
-])!
+let gradient = NSGradient(colors: enterprise
+    ? [
+        NSColor(calibratedRed: 0.118, green: 0.106, blue: 0.094, alpha: 1),
+        NSColor(calibratedRed: 0.075, green: 0.067, blue: 0.059, alpha: 1),
+      ]
+    : [
+        NSColor(calibratedRed: 1.000, green: 0.996, blue: 0.984, alpha: 1),
+        NSColor(calibratedRed: 0.957, green: 0.941, blue: 0.910, alpha: 1),
+      ])!
 gradient.draw(in: tilePath, angle: -90)
 NSGraphicsContext.current?.restoreGraphicsState()
 
-NSColor.white.withAlphaComponent(0.38).setStroke()
-let border = NSBezierPath(roundedRect: tile.insetBy(dx: 1.5, dy: 1.5), xRadius: 182, yRadius: 182)
+(enterprise ? forgeBorder : NSColor.white.withAlphaComponent(0.38)).setStroke()
+let border = NSBezierPath(roundedRect: tile.insetBy(dx: 1.5, dy: 1.5), xRadius: 190, yRadius: 190)
 border.lineWidth = 3
 border.stroke()
 
-let forge = NSColor(calibratedRed: 0.918, green: 0.345, blue: 0.047, alpha: 1)
 forge.setFill()
 
-let scale: CGFloat = 440 / 32
-let originX = (size - 440) / 2
-let originY = (size - 440) / 2
+// Fill more of the tile so the mark reads at Finder and Dock sizes.
+let markSize: CGFloat = 620
+let scale: CGFloat = markSize / 32
+let originX = (size - markSize) / 2
+let originY = (size - markSize) / 2
 
 func point(_ x: CGFloat, _ y: CGFloat) -> NSPoint {
     NSPoint(x: originX + x * scale, y: originY + (32 - y) * scale)

@@ -154,7 +154,8 @@ cargo login <token>
 scripts/publish-crates.sh
 ```
 
-After the five crates exist, set the repository variable
+After the five crates exist, add the `HAMMER_CONTROL_CRATES_TOKEN` repository
+secret (a crates.io token) and set the repository variable
 `HAMMER_CONTROL_CRATES_PUBLISH=true`. Then run the **Publish crates** workflow
 for future versions; tag releases do not publish to crates.io. The old `patch-engine-*` crates can be yanked with
 `cargo yank --version <version> <crate>` once no install depends on them.

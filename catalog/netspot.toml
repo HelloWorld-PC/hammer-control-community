@@ -1,0 +1,25 @@
+# Generated from Installomator label "netspot" and Homebrew cask "netspot".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "netspot"
+name = "NetSpot"
+bundle_id = "com.etwok.netspotwifi"
+install_path = "/Applications/NetSpot.app"
+installer_type = "dmg"
+expected_team_id = "5QLDY8TU83"
+
+vendor = "Netspotapp"
+homepage_url = "https://www.netspotapp.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/netspot.png"
+logo_sha256 = "9038a1304c07245bb64426c3b52c9000d8d888c7783c46cea6e66242e4f17fdc"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.netspotapp.com/download/NetSpot.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/netspot.json"
+json_pointer = "/version"

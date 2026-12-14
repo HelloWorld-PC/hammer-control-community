@@ -619,6 +619,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "azure-data-studio",
+        "name": "Azure Data Studio",
+        "bundle_id": "com.azuredatastudio.oss",
+        "install_path": "/Applications/Azure Data Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/azure-data-studio.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.microsoft.com/download/6b2bfeac-9c1b-4182-9a2f-ce86ff8cc371/azuredatastudio-macos-arm64-1.52.0.zip",
+          "x86_64": "https://download.microsoft.com/download/6b2bfeac-9c1b-4182-9a2f-ce86ff8cc371/azuredatastudio-macos-1.52.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "UBF8T346G9",
+        "sha256_arm64": "7087ae733c556e10ddacb14b550c1e86fea8784c11006df2f4dbd3766c8739de",
+        "sha256_x86_64": "ca3951d85525775b242bec253fec1e97f384b2af2468a0429feccf04f5adbb93",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "homepage_url": "https://docs.microsoft.com/en-us/sql/azure-data-studio/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/azure-data-studio.png",
+        "logo_sha256": "8b98395517ba50c4efd9386947a31fae090267fa797850ced8a2a232f7411abf",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "bambu-studio",
         "name": "BambuStudio",
         "bundle_id": "com.bambulab.bambu-studio",
@@ -2601,6 +2633,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "expressvpn",
+        "name": "ExpressVPN",
+        "bundle_id": "com.express.vpn",
+        "install_path": "/Applications/ExpressVPN.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/expressvpn.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.expressvpn.works/clients/mac/expressvpn-macos-universal-14.4.0.17595_release.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "TC292Y5427",
+        "sha256_universal": "b01703bbcf3e6f86a17852808ab4d1bda898069a72b59b73c18d851bba24ce4d",
+        "blocking_processes": [],
+        "vendor": "Expressvpn",
+        "homepage_url": "https://www.expressvpn.works/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/expressvpn.png",
+        "logo_sha256": "6c29f7208f047ca8362c3bc348a30a4bac5602df19ebbaa76ee2438ba5e53e9e",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "figma",
         "name": "Figma",
         "bundle_id": "com.figma.Desktop",
@@ -3921,6 +3982,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "keeper-password-manager",
+        "name": "Keeper Password Manager",
+        "bundle_id": "com.keepersecurity.passwordmanager",
+        "install_path": "/Applications/Keeper Password Manager.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/keeper-password-manager.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://keepersecurity.com/desktop_electron/Darwin/KeeperSetup.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "234QNB7GCA",
+        "blocking_processes": [],
+        "vendor": "Keepersecurity",
+        "homepage_url": "https://keepersecurity.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keeper-password-manager.png",
+        "logo_sha256": "e9bd4d6941034c898155f9c69e370da8feb484c09391942948e4e2d90d2487b5",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "password-manager",
+          "git"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "keepingyouawake",
         "name": "KeepingYouAwake",
         "bundle_id": "info.marcel-dierkes.KeepingYouAwake",
@@ -4449,6 +4539,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "macpass",
+        "name": "MacPass",
+        "bundle_id": "com.hicknhacksoftware.MacPass",
+        "install_path": "/Applications/MacPass.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/macpass.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/MacPass/MacPass/releases/download/0.8.2/MacPass-0.8.2.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "55SM4L4Z97",
+        "sha256_universal": "1e130f5322329ee75ed39c921ed4ea366101cd4bfb5c495d15735db90b961a73",
+        "blocking_processes": [],
+        "vendor": "Github",
+        "homepage_url": "https://macpass.github.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macpass.png",
+        "logo_sha256": "2059d8b7d88f5ebdbf9baf62cc209f573fd16ca600ee9b0606979df6b0eb09bc",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "password-manager"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "macs-fan-control",
         "name": "Macs Fan Control",
         "bundle_id": "com.crystalidea.macsfancontrol",
@@ -4650,6 +4770,35 @@
           "communication"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "menumeters",
+        "name": "MenuMeters",
+        "bundle_id": "com.yujitach.MenuMeters",
+        "install_path": "/Applications/MenuMeters.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/menumeters.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/yujitach/MenuMeters/releases/download/2.1.7/MenuMeters_2.1.7.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "95AQ7YKR5A",
+        "sha256_universal": "77aba126fbc1020c6c6e61ce7213ae823281ce927ac0140cf5ca91f819b85d06",
+        "blocking_processes": [],
+        "vendor": "Ipmu",
+        "homepage_url": "https://member.ipmu.jp/yuji.tachikawa/MenuMetersElCapitan/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/menumeters.png",
+        "logo_sha256": "b45ed01940fbaef51adeec6420363ee2f81508a66e1e6dedcffd4adda8559b02",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -5049,6 +5198,34 @@
         "homepage_url": "https://www.native-instruments.com/en/specials/native-access-2/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/native-access.png",
         "logo_sha256": "e4a05a2ecce6cb4bfdf3f63e1a191cb63e3687a9d8f908ed9d5e0d291ffdad72",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "netspot",
+        "name": "NetSpot",
+        "bundle_id": "com.etwok.netspotwifi",
+        "install_path": "/Applications/NetSpot.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/netspot.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.netspotapp.com/download/NetSpot.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5QLDY8TU83",
+        "blocking_processes": [],
+        "vendor": "Netspotapp",
+        "homepage_url": "https://www.netspotapp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/netspot.png",
+        "logo_sha256": "9038a1304c07245bb64426c3b52c9000d8d888c7783c46cea6e66242e4f17fdc",
         "category": "utility",
         "tags": [
           "utility"
@@ -6966,6 +7143,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "snagit",
+        "name": "Snagit",
+        "bundle_id": "com.TechSmith.Snagit",
+        "install_path": "/Applications/Snagit.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/snagit.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.techsmith.com/snagitmac/releases/2027.0.1/snagit.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7TQL462TU8",
+        "sha256_universal": "47eefe352d5e0435eb5cb8e01a00ba273f6beb5dd18617b6452a499b604b98eb",
+        "blocking_processes": [],
+        "vendor": "Techsmith",
+        "homepage_url": "https://www.techsmith.com/screen-capture.html",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/snagit.png",
+        "logo_sha256": "ed797c3501b6f96702a2ae2f7289670e2c87ceb2998290d7740bd23885c90e1d",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "sourcetree",
         "name": "Sourcetree",
         "bundle_id": "com.torusknot.SourceTreeNotMAS",
@@ -8262,6 +8468,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "vysor",
+        "name": "Vysor",
+        "bundle_id": "com.electron.vysor",
+        "install_path": "/Applications/Vysor.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/vysor.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/koush/vysor.io/releases/download/v6.0.23/Vysor-darwin-arm64-6.0.23.zip",
+          "x86_64": "https://github.com/koush/vysor.io/releases/download/v6.0.23/Vysor-darwin-x64-6.0.23.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "XT4C9EJNUG",
+        "sha256_arm64": "7c67d94b9f2b22886a733d6763e12e730106f409062161e05455caead9898746",
+        "sha256_x86_64": "6334eb01f0bb400f00edb240f56c4d80d44f84a3412d7063c780f970ad908a1e",
+        "blocking_processes": [],
+        "vendor": "Vysor",
+        "homepage_url": "https://www.vysor.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vysor.png",
+        "logo_sha256": "d44f4788a56c94ee56133b82f23734ff5c6dcd880ebae34973574e4172c57d7c",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "warp",
         "name": "Warp",
         "bundle_id": "dev.warp.Warp-Stable",
@@ -8866,6 +9102,6 @@
       }
     ]
   },
-  "signature": "39ee1900d07d015ee0b577bba37c1b0ad56546b0a869726ea73c0c76eb96e6e56431f0c871ed8a3a058ea3f827e4e673ea5c8e5a579ba41b9a7c83549f6a4e05",
-  "generated_at": "2026-12-14T00:49:29.134386Z"
+  "signature": "e3b78c8b52b17324ba4bbf54b435c48df0fdebaa6c14289bff21a0ae28aad1f0af3b20eb3317ac62f0d69654c4aa9e83a219f5f1ab815ce9b1ec5a7871703706",
+  "generated_at": "2026-12-14T00:52:40.659982Z"
 }

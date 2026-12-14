@@ -1,0 +1,27 @@
+# Generated from Installomator label "vysor" and Homebrew cask "vysor".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "vysor"
+name = "Vysor"
+bundle_id = "com.electron.vysor"
+install_path = "/Applications/Vysor.app"
+installer_type = "zip"
+expected_team_id = "XT4C9EJNUG"
+
+vendor = "Vysor"
+homepage_url = "https://www.vysor.io/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vysor.png"
+logo_sha256 = "d44f4788a56c94ee56133b82f23734ff5c6dcd880ebae34973574e4172c57d7c"
+sha256_arm64 = "7c67d94b9f2b22886a733d6763e12e730106f409062161e05455caead9898746"
+sha256_x86_64 = "6334eb01f0bb400f00edb240f56c4d80d44f84a3412d7063c780f970ad908a1e"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://github.com/koush/vysor.io/releases/download/v6.0.23/Vysor-darwin-arm64-6.0.23.zip"
+x86_64 = "https://github.com/koush/vysor.io/releases/download/v6.0.23/Vysor-darwin-x64-6.0.23.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vysor.json"
+json_pointer = "/version"

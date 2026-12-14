@@ -94,6 +94,11 @@
     "source": "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
     "sha256": "ba6c717570b3fb056ebe00c0616b59f0e19735b203fc33ae4e8434e4f3b53134"
   },
+  "azure-data-studio": {
+    "kind": "installer",
+    "source": "https://download.microsoft.com/download/6b2bfeac-9c1b-4182-9a2f-ce86ff8cc371/azuredatastudio-macos-arm64-1.52.0.zip",
+    "sha256": "8b98395517ba50c4efd9386947a31fae090267fa797850ced8a2a232f7411abf"
+  },
   "bambu-studio": {
     "kind": "installer",
     "source": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg",
@@ -404,6 +409,11 @@
     "source": "https://github.com/espanso/espanso/releases/download/v2.4.1/Espanso-Mac-Universal.dmg",
     "sha256": "8b655e4f35502e204abe69e057770fbb381eba2b5b4a6ca500ef2646b3a9f9e2"
   },
+  "expressvpn": {
+    "kind": "installer",
+    "source": "https://www.expressvpn.works/clients/mac/expressvpn-macos-universal-14.4.0.17595_release.zip",
+    "sha256": "6c29f7208f047ca8362c3bc348a30a4bac5602df19ebbaa76ee2438ba5e53e9e"
+  },
   "figma": {
     "kind": "installer",
     "source": "https://desktop.figma.com/mac-arm/Figma-126.12.8.zip",
@@ -609,6 +619,11 @@
     "source": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
     "sha256": "49cdd040d9e05e65726bb601d98729eb4374c4e685b11291b10c574777ff89ea"
   },
+  "keeper-password-manager": {
+    "kind": "installer",
+    "source": "https://keepersecurity.com/desktop_electron/Darwin/KeeperSetup.dmg",
+    "sha256": "e9bd4d6941034c898155f9c69e370da8feb484c09391942948e4e2d90d2487b5"
+  },
   "keepingyouawake": {
     "kind": "installer",
     "source": "https://github.com/newmarcel/KeepingYouAwake/releases/download/1.6.8/KeepingYouAwake-1.6.8.zip",
@@ -694,6 +709,11 @@
     "source": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
     "sha256": "fb2765a1aade814e0ac1d88ac40eeaa322295df0835f65a834179944970f3467"
   },
+  "macpass": {
+    "kind": "installer",
+    "source": "https://github.com/MacPass/MacPass/releases/download/0.8.2/MacPass-0.8.2.zip",
+    "sha256": "2059d8b7d88f5ebdbf9baf62cc209f573fd16ca600ee9b0606979df6b0eb09bc"
+  },
   "macs-fan-control": {
     "kind": "installer",
     "source": "https://github.com/crystalidea/macs-fan-control/releases/download/v1.5.23/macsfancontrol.zip",
@@ -728,6 +748,11 @@
     "kind": "installer",
     "source": "https://github.com/leits/MeetingBar/releases/download/v5.0.0/MeetingBar.dmg",
     "sha256": "c51a4ade25da682ba4f2241ae58712c818e8a184c84dc3276ffbbace708414b3"
+  },
+  "menumeters": {
+    "kind": "installer",
+    "source": "https://github.com/yujitach/MenuMeters/releases/download/2.1.7/MenuMeters_2.1.7.zip",
+    "sha256": "b45ed01940fbaef51adeec6420363ee2f81508a66e1e6dedcffd4adda8559b02"
   },
   "microsoft-azure-storage-explorer": {
     "kind": "installer",
@@ -793,6 +818,11 @@
     "kind": "installer",
     "source": "https://na-update.native-instruments.com/arm64/Native-Access-arm64-mac-latest.zip",
     "sha256": "e4a05a2ecce6cb4bfdf3f63e1a191cb63e3687a9d8f908ed9d5e0d291ffdad72"
+  },
+  "netspot": {
+    "kind": "installer",
+    "source": "https://cdn.netspotapp.com/download/NetSpot.dmg",
+    "sha256": "9038a1304c07245bb64426c3b52c9000d8d888c7783c46cea6e66242e4f17fdc"
   },
   "nextcloud": {
     "kind": "installer",
@@ -1094,6 +1124,11 @@
     "source": "https://sveinbjorn.org/files/software/sloth/sloth-3.6.zip",
     "sha256": "c265c0ac679075ca5b19a9b6a144cb77b7088076884e24462bbba28fdecbe621"
   },
+  "snagit": {
+    "kind": "installer",
+    "source": "https://download.techsmith.com/snagitmac/releases/2027.0.1/snagit.dmg",
+    "sha256": "ed797c3501b6f96702a2ae2f7289670e2c87ceb2998290d7740bd23885c90e1d"
+  },
   "sourcetree": {
     "kind": "installer",
     "source": "https://product-downloads.atlassian.com/software/sourcetree/ga/Sourcetree_4.2.21_326.zip",
@@ -1298,6 +1333,11 @@
     "kind": "installer",
     "source": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip",
     "sha256": "951b6f5d7f5946c1251c3f96e4d7306b02e6afcbbdb14f0986ceb42ba8e95cfd"
+  },
+  "vysor": {
+    "kind": "installer",
+    "source": "https://github.com/koush/vysor.io/releases/download/v6.0.23/Vysor-darwin-arm64-6.0.23.zip",
+    "sha256": "d44f4788a56c94ee56133b82f23734ff5c6dcd880ebae34973574e4172c57d7c"
   },
   "warp": {
     "kind": "installer",

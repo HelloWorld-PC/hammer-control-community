@@ -1,0 +1,26 @@
+# Generated from Installomator label "menumeters" and Homebrew cask "menumeters".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "menumeters"
+name = "MenuMeters"
+bundle_id = "com.yujitach.MenuMeters"
+install_path = "/Applications/MenuMeters.app"
+installer_type = "zip"
+expected_team_id = "95AQ7YKR5A"
+
+vendor = "Ipmu"
+homepage_url = "https://member.ipmu.jp/yuji.tachikawa/MenuMetersElCapitan/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/menumeters.png"
+logo_sha256 = "b45ed01940fbaef51adeec6420363ee2f81508a66e1e6dedcffd4adda8559b02"
+sha256_universal = "77aba126fbc1020c6c6e61ce7213ae823281ce927ac0140cf5ca91f819b85d06"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/yujitach/MenuMeters/releases/download/2.1.7/MenuMeters_2.1.7.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/menumeters.json"
+json_pointer = "/version"

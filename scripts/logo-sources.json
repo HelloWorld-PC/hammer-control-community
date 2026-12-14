@@ -529,6 +529,11 @@
     "source": "https://files.lowtechguys.com/releases/Clop-3.8.7.dmg",
     "sha256": "9f4ff8df1989a4651e024ce57974846174e437b5eb19604fd39ba507a74782fb"
   },
+  "cmake": {
+    "kind": "installer",
+    "source": "https://cmake.org/files/v4.5/cmake-4.5.1-macos-universal.dmg",
+    "sha256": "5afa582624bbe2ea2e81267b308e0c33c26e60ab3be13d8fa27136aae1661864"
+  },
   "cmux": {
     "kind": "installer",
     "source": "https://github.com/manaflow-ai/cmux/releases/download/v0.65.2.2/cmux-macos.dmg",
@@ -1148,6 +1153,11 @@
     "kind": "installer",
     "source": "https://github.com/wulkano/kap/releases/download/v3.6.0/Kap-3.6.0-arm64.dmg",
     "sha256": "c80c78bb0b4448415a6223c3ba730f79060fdd3bc8a4094d132fae3d457f3485"
+  },
+  "kde-connect": {
+    "kind": "installer",
+    "source": "https://download.kde.org/stable/release-service/26.08.2/macos/kdeconnect-kde-macos-clang-arm64.dmg",
+    "sha256": "99332c11b1670fb7a515953e11e12bf1e55776899ecda3c74f4e1cc02e257d44"
   },
   "kdrive": {
     "kind": "installer",
@@ -1909,6 +1919,11 @@
     "source": "https://github.com/sbarex/QLMarkdown/releases/download/1.5.7/QLMarkdown.zip",
     "sha256": "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a"
   },
+  "qt-creator": {
+    "kind": "installer",
+    "source": "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/qt-creator-opensource-mac-universal-21.0.0.dmg",
+    "sha256": "f78774337aa1959fd4cc94401e20fee7dd96ddb79da8e169907803311cd7b3c1"
+  },
   "quicklook-video": {
     "kind": "installer",
     "source": "https://github.com/Marginal/QuickLookVideo/releases/download/rel-314/QLVideo_314.dmg",
@@ -1968,6 +1983,11 @@
     "kind": "installer",
     "source": "https://download.airsquirrels.com/Reflector4/Mac/Reflector-4.1.4.dmg",
     "sha256": "89c5f258157f2eff875dd0e2d72f7eff1bfe8e92066e48224178ad6af8549ca0"
+  },
+  "reqable": {
+    "kind": "installer",
+    "source": "https://github.com/reqable/reqable-app/releases/download/3.3.19/reqable-app-macos-arm64.dmg",
+    "sha256": "30e7124d6d3fe29292afd971e2118a541b2ef50efa101840823fa64e6976c71b"
   },
   "rhino-app": {
     "kind": "installer",
@@ -2104,6 +2124,11 @@
     "source": "https://download.snipaste.com/archives/Snipaste-2.11.3.dmg",
     "sha256": "4fd7077ccfc1b43bb1829527c796f7102eb81fb065c693c913a7ceb4f2b45916"
   },
+  "solidcraft": {
+    "kind": "installer",
+    "source": "https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-macos-universal.dmg",
+    "sha256": "6e7bb703f5dde3a4a53800800700f36240dae1ce6f2fd55a45a90805f8d4dcdf"
+  },
   "soundsource": {
     "kind": "installer",
     "source": "https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip",
@@ -2113,6 +2138,11 @@
     "kind": "installer",
     "source": "https://product-downloads.atlassian.com/software/sourcetree/ga/Sourcetree_4.2.21_326.zip",
     "sha256": "f9cabc23f2a277a538932fc4b9898d44d4e6bb51673c2fb0c6c4e5c453f75e86"
+  },
+  "spark-mail": {
+    "kind": "installer",
+    "source": "https://downloads.sparkmailapp.com/Spark3/mac/dist/3.33.3.141967/Spark.zip",
+    "sha256": "2cf3a43d61bd54ea78cbdcf18e951dfc8f312e7247afc46c022f7f01093259ce"
   },
   "spotify": {
     "kind": "installer",
@@ -2403,6 +2433,11 @@
     "kind": "installer",
     "source": "https://github.com/unslothai/unsloth/releases/download/v0.1.934-beta/Unsloth-Desktop-MacOS.dmg",
     "sha256": "81ba017f307c28ae2f62b15b39a99781a843ea90339657e19d3b0bcd3f06bbf1"
+  },
+  "updatest": {
+    "kind": "installer",
+    "source": "https://updatest.app/download/Updatest-3.1.2.zip",
+    "sha256": "a56390f9fdfa10fd3ed1f2e3ca5c8e708a60bc5f0348edecd6fb1cdec8bdb194"
   },
   "upscayl": {
     "kind": "installer",

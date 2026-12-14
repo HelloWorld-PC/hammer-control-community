@@ -1,0 +1,26 @@
+# Generated from Installomator label "texliveutility" and Homebrew cask "tex-live-utility".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "tex-live-utility"
+name = "TeX Live Utility"
+bundle_id = "com.googlecode.mactlmgr.tlu"
+install_path = "/Applications/TeX Live Utility.app"
+installer_type = "zip"
+expected_team_id = "966Z24PX4J"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/amaxwell/tlutility"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tex-live-utility.png"
+logo_sha256 = "b87f267c42c9aea57d27c6b3cba600adfcaae72dc519137332217fa93ac003c6"
+sha256_universal = "ddc70b940298ffcb919ce6f2c1467c5b17d2f54de62f143535441f93dd5a6e35"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/amaxwell/tlutility/releases/download/1.58/TeX.Live.Utility.app-1.58.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tex-live-utility.json"
+json_pointer = "/version"

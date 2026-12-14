@@ -41,6 +41,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "a-better-finder-rename",
+        "name": "A Better Finder Rename 12",
+        "bundle_id": "net.publicspace.abfr",
+        "install_path": "/Applications/A Better Finder Rename 12.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/a-better-finder-rename.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.publicspace.net/download/ABFRX12.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7Y9KW4ND8W",
+        "blocking_processes": [],
+        "vendor": "Publicspace",
+        "homepage_url": "https://www.publicspace.net/ABetterFinderRename/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/a-better-finder-rename.png",
+        "logo_sha256": "4750a547b197f8c62d68f257888ec50635ab10780b794b1848a6f65b143cefee",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "photo"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "ableton-live-suite",
         "name": "Ableton Live 12 Suite",
         "bundle_id": "com.ableton.live",
@@ -134,6 +164,69 @@
           "utility"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "affinity-designer",
+        "name": "Affinity Designer 2",
+        "bundle_id": "com.seriflabs.affinitydesigner2",
+        "install_path": "/Applications/Affinity Designer 2.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/affinity-designer.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Designer%202%20Affinity%20Store%203782.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6LVTQB9699",
+        "sha256_universal": "b07e7237ced47fccabd07ed8d1c282c9918bbffbae23a7df5e1c55b2620834f9",
+        "blocking_processes": [],
+        "vendor": "Serif",
+        "homepage_url": "https://affinity.serif.com/en-us/designer/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/affinity-designer.png",
+        "logo_sha256": "dc21f1af34dd56b3a3fb8a7e04195ac67d432636a3dd1094526d64199b31d21a",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "design"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "affinity-photo",
+        "name": "Affinity Photo 2",
+        "bundle_id": "com.seriflabs.affinityphoto2",
+        "install_path": "/Applications/Affinity Photo 2.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/affinity-photo.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Photo%202%20Affinity%20Store%203782.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "6LVTQB9699",
+        "sha256_universal": "8ea03dfac76cebe9eeceef996ac585813b47624217c3f23e6921cbd9580a0788",
+        "blocking_processes": [],
+        "vendor": "Serif",
+        "homepage_url": "https://affinity.serif.com/en-us/photo/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/affinity-photo.png",
+        "logo_sha256": "23be322d70bdf6a4288c905f47d9ebfe72199700b5016dfe81ef27a899c42712",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "photo",
+          "image-editing"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -2481,6 +2574,39 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "duet",
+        "name": "duet",
+        "bundle_id": "com.kairos.duetMac",
+        "install_path": "/Applications/duet.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/duet.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://duetdownload.com/Mac/3_x/duet-dd-3-20-3-0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "J6L96W8A86",
+        "sha256_universal": "2edcc20b4238f1490579595956c1e18dfd441d0e6abbb69c9cba788640e80ab9",
+        "blocking_processes": [
+          "duet",
+          "duet Networking"
+        ],
+        "vendor": "Duetdisplay",
+        "homepage_url": "https://www.duetdisplay.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/duet.png",
+        "logo_sha256": "24137e2e75a10b93923b98183c004170c8b7cddd4ee2e12770cac85e993e405e",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "duo-desktop",
         "name": "Duo Desktop",
         "bundle_id": "com.duosecurity.duo-device-health",
@@ -2783,6 +2909,33 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "etrecheckpro",
+        "name": "EtreCheckPro",
+        "bundle_id": "com.etresoft.EtreCheck4",
+        "install_path": "/Applications/EtreCheckPro.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/etrecheckpro.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.etrecheck.com/EtreCheckPro.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "U87NE528LC",
+        "blocking_processes": [],
+        "vendor": "Etrecheck",
+        "homepage_url": "https://etrecheck.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/etrecheckpro.png",
+        "logo_sha256": "ac38ed3e5581cfe7e80ffe2a9c1ae54fbbd856544f91961444dbd2977939f179",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "expressvpn",
         "name": "ExpressVPN",
         "bundle_id": "com.express.vpn",
@@ -2943,6 +3096,39 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "gather",
+        "name": "Gather",
+        "bundle_id": "com.gather.Gather",
+        "install_path": "/Applications/Gather.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/gather.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/gathertown/gather-town-desktop-releases/releases/download/v1.44.2/Gather-1.44.2-arm64-mac.zip",
+          "x86_64": "https://github.com/gathertown/gather-town-desktop-releases/releases/download/v1.44.2/Gather-1.44.2-mac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "W28UKP642P",
+        "sha256_arm64": "b6418847fe6f7daeded513af704c53dc0f067d52662fac87843f0982b288c3b3",
+        "sha256_x86_64": "4a0508a548f47d63e5d0b1a5698e6517603d50d1f75ee9eec6cdaa38320cefa0",
+        "blocking_processes": [],
+        "vendor": "Gather",
+        "homepage_url": "https://gather.town/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gather.png",
+        "logo_sha256": "592cb49ba17089b11acca7812bae0a85ea2a1fd6d5d29547bf74f002b43e3b76",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video",
+          "virtualization"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "ghostty",
         "name": "Ghostty",
         "bundle_id": "com.mitchellh.ghostty",
@@ -3005,6 +3191,34 @@
           "productivity",
           "image-editing",
           "media"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "gns3",
+        "name": "GNS3",
+        "bundle_id": "net.gns3",
+        "install_path": "/Applications/GNS3.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/gns3.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/GNS3/gns3-gui/releases/download/v3.0.6/GNS3-3.0.6.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5C3VHX9RG5",
+        "sha256_universal": "0b557edb15127ac942f422ff9bff57640bb7c10e4c0e1db331653a2a05dd12ea",
+        "blocking_processes": [],
+        "vendor": "Gns3",
+        "homepage_url": "https://www.gns3.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gns3.png",
+        "logo_sha256": "34aef8f8b526fc4c2c2135775ca0b207ece760d7393fc9e6b816aa1448f5091e",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -5507,6 +5721,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "nextcloud-talk",
+        "name": "Nextcloud Talk",
+        "bundle_id": "com.nextcloud.talk.mac",
+        "install_path": "/Applications/Nextcloud Talk.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/nextcloud-talk.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.6/Nextcloud.Talk-macos-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "NKUJUXUJ3B",
+        "sha256_universal": "bc5e95747c8e1b3df2cf5d5387ecfa520191b7383565e808e9a571e46bff00af",
+        "blocking_processes": [],
+        "vendor": "Nextcloud",
+        "homepage_url": "https://nextcloud.com/talk/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nextcloud-talk.png",
+        "logo_sha256": "8842d5110992e4cb87a719d799d2dbebfe445faf1d89ca1a680e369bbd3d50a9",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "node-lts",
         "name": "Node.js LTS",
         "bundle_id": "org.nodejs.node",
@@ -7248,6 +7490,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "screaming-frog-seo-spider",
+        "name": "Screaming Frog SEO Spider",
+        "bundle_id": "uk.co.screamingfrog.seo.spider",
+        "install_path": "/Applications/Screaming Frog SEO Spider.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/screaming-frog-seo-spider.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.screamingfrog.co.uk/products/seo-spider/ScreamingFrogSEOSpider-25.2-aarch64.dmg",
+          "x86_64": "https://download.screamingfrog.co.uk/products/seo-spider/ScreamingFrogSEOSpider-25.2-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "CAHEVC3HZC",
+        "sha256_arm64": "7aefba9a89903537a68a7435926cfd511bfee237de2abbeb91c96d4fc51d3846",
+        "sha256_x86_64": "a28ceb8f46b9931d4182c965220769ffceab02504608dc220b75eb03f3323580",
+        "blocking_processes": [],
+        "vendor": "Screaming",
+        "homepage_url": "https://www.screamingfrog.co.uk/seo-spider/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/screaming-frog-seo-spider.png",
+        "logo_sha256": "20702e2998ea8af3657f9b473074fe725e755d6397725507fbe9752faf75a117",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "scribus",
         "name": "Scribus",
         "bundle_id": "net.scribus",
@@ -8062,6 +8334,35 @@
           "developer-tools",
           "ssh",
           "terminal"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tex-live-utility",
+        "name": "TeX Live Utility",
+        "bundle_id": "com.googlecode.mactlmgr.tlu",
+        "install_path": "/Applications/TeX Live Utility.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tex-live-utility.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/amaxwell/tlutility/releases/download/1.58/TeX.Live.Utility.app-1.58.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "966Z24PX4J",
+        "sha256_universal": "ddc70b940298ffcb919ce6f2c1467c5b17d2f54de62f143535441f93dd5a6e35",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/amaxwell/tlutility",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tex-live-utility.png",
+        "logo_sha256": "b87f267c42c9aea57d27c6b3cba600adfcaae72dc519137332217fa93ac003c6",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -9678,6 +9979,6 @@
       }
     ]
   },
-  "signature": "6a4b5108c1eb26ea05dbcd72beb9a4c8ad0ce87e7f8b928da10c13fff15a5ab31174d357a790bb42e5e43bcc1d81765c0843c3d11484bea0089768ccbfadb801",
-  "generated_at": "2026-12-14T01:16:52.145197Z"
+  "signature": "0bb08b75534008fe2116404e58dccd303f1733769c86e11dfdf508218e98d27e1e43b5de2623a95b0b399b455589fea8e422d038eba52c97c7f41809524b9203",
+  "generated_at": "2026-12-14T01:24:56.598963Z"
 }

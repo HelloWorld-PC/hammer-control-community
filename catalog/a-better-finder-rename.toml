@@ -1,0 +1,25 @@
+# Generated from Installomator label "abetterfinderrename12" and Homebrew cask "a-better-finder-rename".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "a-better-finder-rename"
+name = "A Better Finder Rename 12"
+bundle_id = "net.publicspace.abfr"
+install_path = "/Applications/A Better Finder Rename 12.app"
+installer_type = "dmg"
+expected_team_id = "7Y9KW4ND8W"
+
+vendor = "Publicspace"
+homepage_url = "https://www.publicspace.net/ABetterFinderRename/"
+category = "utility"
+tags = ["utility", "audio", "photo"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/a-better-finder-rename.png"
+logo_sha256 = "4750a547b197f8c62d68f257888ec50635ab10780b794b1848a6f65b143cefee"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.publicspace.net/download/ABFRX12.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/a-better-finder-rename.json"
+json_pointer = "/version"

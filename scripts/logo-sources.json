@@ -4,6 +4,11 @@
     "source": "https://downloads.1password.com/mac/1Password.pkg",
     "sha256": "95cd3cb2bc9619a4e338515832ad94237ebb689c1736022c3ae90710d37739a4"
   },
+  "a-better-finder-rename": {
+    "kind": "installer",
+    "source": "https://www.publicspace.net/download/ABFRX12.dmg",
+    "sha256": "4750a547b197f8c62d68f257888ec50635ab10780b794b1848a6f65b143cefee"
+  },
   "ableton-live-suite": {
     "kind": "installer",
     "source": "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_suite_12.4.17_universal.dmg",
@@ -18,6 +23,16 @@
     "kind": "installer",
     "source": "https://github.com/TypesettingTools/Aegisub/releases/download/v3.5.1/Aegisub-3.5.1-arm64.dmg",
     "sha256": "ea11c8c5c4309076641f482623f26ccaf7e0e02d517b875a86d2a2f4c991da31"
+  },
+  "affinity-designer": {
+    "kind": "installer",
+    "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Designer%202%20Affinity%20Store%203782.zip",
+    "sha256": "dc21f1af34dd56b3a3fb8a7e04195ac67d432636a3dd1094526d64199b31d21a"
+  },
+  "affinity-photo": {
+    "kind": "installer",
+    "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Photo%202%20Affinity%20Store%203782.zip",
+    "sha256": "23be322d70bdf6a4288c905f47d9ebfe72199700b5016dfe81ef27a899c42712"
   },
   "aldente": {
     "kind": "installer",
@@ -384,6 +399,11 @@
     "source": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20282.4.9012.arm64.dmg",
     "sha256": "59f005b26f1746e5b5103ec23b4c9e825982ba7cd501f6714f3702e313219c6e"
   },
+  "duet": {
+    "kind": "installer",
+    "source": "https://duetdownload.com/Mac/3_x/duet-dd-3-20-3-0.dmg",
+    "sha256": "24137e2e75a10b93923b98183c004170c8b7cddd4ee2e12770cac85e993e405e"
+  },
   "duo-desktop": {
     "kind": "installer",
     "source": "https://dl.duosecurity.com/DuoDesktop-7.24.0.0.pkg",
@@ -434,6 +454,11 @@
     "source": "https://github.com/espanso/espanso/releases/download/v2.4.1/Espanso-Mac-Universal.dmg",
     "sha256": "8b655e4f35502e204abe69e057770fbb381eba2b5b4a6ca500ef2646b3a9f9e2"
   },
+  "etrecheckpro": {
+    "kind": "installer",
+    "source": "https://cdn.etrecheck.com/EtreCheckPro.zip",
+    "sha256": "ac38ed3e5581cfe7e80ffe2a9c1ae54fbbd856544f91961444dbd2977939f179"
+  },
   "expressvpn": {
     "kind": "installer",
     "source": "https://www.expressvpn.works/clients/mac/expressvpn-macos-universal-14.4.0.17595_release.zip",
@@ -459,6 +484,11 @@
     "source": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg",
     "sha256": "582d3106f023c62ca634ee28adb83bd4f5900d16cde6d2055809c60b1b767eeb"
   },
+  "gather": {
+    "kind": "installer",
+    "source": "https://github.com/gathertown/gather-town-desktop-releases/releases/download/v1.44.2/Gather-1.44.2-arm64-mac.zip",
+    "sha256": "592cb49ba17089b11acca7812bae0a85ea2a1fd6d5d29547bf74f002b43e3b76"
+  },
   "ghostty": {
     "kind": "installer",
     "source": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
@@ -468,6 +498,11 @@
     "kind": "installer",
     "source": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
     "sha256": "8118c1aef94a0bd28289ebce04662ad2a0048c70614e64e56fb469cad5ee563a"
+  },
+  "gns3": {
+    "kind": "installer",
+    "source": "https://github.com/GNS3/gns3-gui/releases/download/v3.0.6/GNS3-3.0.6.dmg",
+    "sha256": "34aef8f8b526fc4c2c2135775ca0b207ece760d7393fc9e6b816aa1448f5091e"
   },
   "godot": {
     "kind": "installer",
@@ -869,6 +904,11 @@
     "source": "https://github.com/nextcloud-releases/desktop/releases/download/v35.0.5/Nextcloud-35.0.5.pkg",
     "sha256": "3299c3cc2425acacbf5bd418147a677882c1426ab7f25e032a8adbec56129ddc"
   },
+  "nextcloud-talk": {
+    "kind": "installer",
+    "source": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.6/Nextcloud.Talk-macos-universal.dmg",
+    "sha256": "8842d5110992e4cb87a719d799d2dbebfe445faf1d89ca1a680e369bbd3d50a9"
+  },
   "node-lts": {
     "kind": "vendor",
     "source": "https://cdn.simpleicons.org/nodedotjs/5FA04E",
@@ -1144,6 +1184,11 @@
     "source": "https://download2.gluonhq.com/scenebuilder/27.0.0/install/mac/SceneBuilder-27.0.0-aarch64.dmg",
     "sha256": "be32a9d907f6ac7fd716ff8c9d7de0730e2154cb82209dc7d580f3394e2067cd"
   },
+  "screaming-frog-seo-spider": {
+    "kind": "installer",
+    "source": "https://download.screamingfrog.co.uk/products/seo-spider/ScreamingFrogSEOSpider-25.2-aarch64.dmg",
+    "sha256": "20702e2998ea8af3657f9b473074fe725e755d6397725507fbe9752faf75a117"
+  },
   "scribus": {
     "kind": "installer",
     "source": "https://downloads.sourceforge.net/scribus/scribus/1.6.7/scribus-1.6.7-arm64.dmg",
@@ -1273,6 +1318,11 @@
     "kind": "installer",
     "source": "https://autoupdate.termius.com/mac-arm64/Termius.dmg",
     "sha256": "8bf472da17b0b772ad9c4e76e90fcb1686db5f64b86a8d2cf040b6f820076dfa"
+  },
+  "tex-live-utility": {
+    "kind": "installer",
+    "source": "https://github.com/amaxwell/tlutility/releases/download/1.58/TeX.Live.Utility.app-1.58.zip",
+    "sha256": "b87f267c42c9aea57d27c6b3cba600adfcaae72dc519137332217fa93ac003c6"
   },
   "thaw": {
     "kind": "installer",

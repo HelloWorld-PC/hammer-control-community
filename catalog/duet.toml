@@ -1,0 +1,27 @@
+# Generated from Installomator label "duet" and Homebrew cask "duet".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "duet"
+name = "duet"
+bundle_id = "com.kairos.duetMac"
+install_path = "/Applications/duet.app"
+installer_type = "dmg"
+expected_team_id = "J6L96W8A86"
+blocking_processes = ["duet", "duet Networking"]
+
+vendor = "Duetdisplay"
+homepage_url = "https://www.duetdisplay.com/"
+category = "remote_access"
+tags = ["remote-access", "remote-desktop"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/duet.png"
+logo_sha256 = "24137e2e75a10b93923b98183c004170c8b7cddd4ee2e12770cac85e993e405e"
+sha256_universal = "2edcc20b4238f1490579595956c1e18dfd441d0e6abbb69c9cba788640e80ab9"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://duetdownload.com/Mac/3_x/duet-dd-3-20-3-0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/duet.json"
+json_pointer = "/version"

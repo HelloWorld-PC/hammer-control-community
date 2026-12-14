@@ -1,0 +1,23 @@
+id = "viber"
+name = "Viber"
+bundle_id = "com.viber.osx"
+install_path = "/Applications/Viber.app"
+installer_type = "dmg"
+expected_team_id = "86ZW9CB9ZQ"
+
+vendor = "Viber"
+homepage_url = "https://www.viber.com/"
+category = "communication"
+tags = ["communication", "chat", "voice"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/viber.png"
+logo_sha256 = "a3a313de337fb97e9198fefa58aaa1d6e313ee8f7aa9ef0070f9968562a2d1d7"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download.viber.com/desktop/mac/online/Viber.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/viber.json"
+json_pointer = "/version"

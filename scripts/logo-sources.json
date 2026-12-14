@@ -704,10 +704,15 @@
     "source": "https://github.com/headlamp-k8s/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-mac-arm64.dmg",
     "sha256": "5b9b0d0e4efc6e7a2bf889ce3a7cf0561ecdaeeb875689bcfe3a97dcb821d8b9"
   },
+  "hex": {
+    "kind": "installer",
+    "source": "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-macos-arm64.dmg",
+    "sha256": "77e6da0272dfeb396b8dcc1523d3605074ff2b5386e1fc778672cdb72eb90892"
+  },
   "hex-fiend": {
     "kind": "installer",
     "source": "https://github.com/hexfiend/HexFiend/releases/download/v2.18.1/Hex_Fiend_2.18.1.dmg",
-    "sha256": "1bb0e5c79c34d9b57c904b518c9a2fbdd5f39ca08b3486b090bf80337dd91ec6"
+    "sha256": "4726ff14f000eaef3c7a34519f4eecbc1bac9e96641ebfca39cb81032be58123"
   },
   "hiddenbar": {
     "kind": "installer",
@@ -1284,6 +1289,11 @@
     "source": "https://dl.pstmn.io/download/version/12.40.4/osx_arm64",
     "sha256": "31982998693702c0f90a831e9ca756a671d6819dd16ff6f7f57d058c0cf9d725"
   },
+  "postman-agent": {
+    "kind": "installer",
+    "source": "https://dl-agent.pstmn.io/download/version/0.7.0/osx_arm64",
+    "sha256": "523ee5e2667824ee518aee54c67d154ecdf39591d1a1bc4c901c87dcd312347c"
+  },
   "praat": {
     "kind": "installer",
     "source": "https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_mac.dmg",
@@ -1748,6 +1758,11 @@
     "kind": "installer",
     "source": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_FUSE-T_1.26.31.dmg",
     "sha256": "7bb72a2fa8ca75bfa8086af434f507b3f609524c2a6dfa3debdf8fabe425886f"
+  },
+  "viber": {
+    "kind": "installer",
+    "source": "https://download.viber.com/desktop/mac/online/Viber.dmg",
+    "sha256": "a3a313de337fb97e9198fefa58aaa1d6e313ee8f7aa9ef0070f9968562a2d1d7"
   },
   "virtualbox": {
     "kind": "installer",

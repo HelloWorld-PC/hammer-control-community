@@ -80,10 +80,8 @@ SKIP_NAMES = (
     "updater",
     "reporter",
     "crash",
-    "agent",
     "daemon",
     "uninstall",
-    "service",
 )
 
 

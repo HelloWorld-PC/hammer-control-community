@@ -13,6 +13,8 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/expo-orbit.png"
 logo_sha256 = "d98f821269e30ca94e855cd99bc7285a6d6d93eddb09f97587df58938d6847db"
+sha256_universal = "305b67e611981a0e8befc8d3fca0588ac18f7c7c4911e492b65b44fcddcd3986"
+last_verified_at = "2026-12-13"
 [download_url]
 universal = "https://github.com/expo/orbit/releases/download/expo-orbit-v2.10.0/expo-orbit.v2.10.0-macos.zip"
 

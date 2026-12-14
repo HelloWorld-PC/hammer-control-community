@@ -1,43 +1,11 @@
-# Hammer Control 0.2.5
+# Hammer Control 0.3.5
 
-## One install
+### Changed
 
-`HammerControl.pkg` installs the menu bar app, engine, root helper, launchd jobs
-and the private swiftDialog copy in one pass.
-
-## Menu bar overview
-
-- Fleet state, pending updates, deferrals and next check.
-- Catalog identity, managed apps and per-app history.
-- Last run, failures and the engine's reported issue.
-
-## Updates and deferrals
-
-- Install all pending updates with confirmation, progress and cancel.
-- Defer everything for 1 hour, 4 hours or tomorrow.
-- Open one app for its versions, deferrals, history and a per-app update or
-  deferral.
-- Filter large update lists.
-- See per-app history and recent runs.
-
-## Setup, health and help
-
-- Detect or locate `hammer-control` on first launch.
-- Run the engine doctor from Health.
-- Copy diagnostics, open logs and reveal the config file.
-- Sending diagnostics is always a manual action.
-- Help covers deferrals, failed updates and privacy.
-
-## Settings and updates
-
-- Validated engine path and control plane URL.
-- Opt-in login item and notifications.
-- Automatic app update checks at most once a day, with an opt-out.
-- Manual update check, release notes and a verified installer flow.
-- Uninstall from Settings.
-
-## Privacy
-
-Status and update runs stay local. The Dashboard action opens the configured
-control plane in your browser. Update checks contact GitHub at most once a day
-unless turned off.
+- Catalog signing, catalog verification and update-manifest signing are ML-DSA-65 only. The `catalog keygen`, `catalog build --key`, `catalog verify --key` and `catalog sign-manifest` paths are removed in favour of `pq keygen`, `catalog build --pq-key`, `catalog verify --pq-key` and `pq sign`.
+- The development catalog is signed with ML-DSA-65, and CI builds and verifies with throwaway PQ keys.
+- The enterprise license verifier accepts ML-DSA-65 only. The temporary Ed25519 fallback is removed.
+- The root helper accepts only an ML-DSA-65 catalog signature. The Ed25519 request field is removed.
+- The engine selects its managed profile domain and support folder from the running edition, so Community never reads Enterprise policy.
+- Licenses and evidence packs are ML-DSA-65 only in the control plane.
+- The managed profile guide documents both edition domains, and the catalog docs no longer describe an Ed25519 manifest.

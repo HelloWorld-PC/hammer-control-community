@@ -70,7 +70,7 @@ CODESIGN_IDENTITY='Developer ID Application: HelloWorld P.C. (PU4229499S)' \
 INSTALLER_IDENTITY='Developer ID Installer: HelloWorld P.C. (PU4229499S)' \
 NOTARY_PROFILE=hammer-control-notary \
 UNIVERSAL=1 \
-../../packaging/build-hammer-control-pkg.sh 0.2.5
+../../packaging/build-hammer-control-pkg.sh 0.3.5
 ```
 
 The script writes `build/HammerControl-<version>.pkg` with the app icon and

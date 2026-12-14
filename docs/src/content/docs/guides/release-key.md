@@ -155,7 +155,7 @@ scripts/publish-crates.sh
 ```
 
 After the five crates exist, set the repository variable
-`HAMMER_CONTROL_CRATES_PUBLISH=true`. The tag workflow then publishes future
-versions. The old `patch-engine-*` crates can be yanked with
+`HAMMER_CONTROL_CRATES_PUBLISH=true`. Then run the **Publish crates** workflow
+for future versions; tag releases do not publish to crates.io. The old `patch-engine-*` crates can be yanked with
 `cargo yank --version <version> <crate>` once no install depends on them.
 

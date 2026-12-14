@@ -1,14 +1,16 @@
 #!/bin/sh
-# Remove patch-engine from a Mac.
+# Remove one Hammer Control edition from a Mac.
 #
-# Usage: sudo packaging/uninstall.sh [--dry-run] [--keep-state] [--keep-logs] [--keep-profile]
+# Usage: sudo packaging/uninstall.sh --edition community|enterprise [options]
 #
+# --edition        community or enterprise; only that namespace is removed
 # --dry-run        print the commands without changing anything (no root needed)
-# --keep-state     keep ~/Library/Application Support/patch-engine
-# --keep-logs      keep ~/Library/Logs/patch-engine
-# --keep-profile   keep /Library/Managed Preferences/com.helloworldpc.patch-engine.plist
+# --keep-state     keep this edition's user state directory
+# --keep-logs      keep this edition's log directory
+# --keep-profile   keep the managed profile (Enterprise only)
 set -eu
 
+EDITION=""
 DRY_RUN=0
 KEEP_STATE=0
 KEEP_LOGS=0
@@ -16,35 +18,56 @@ KEEP_PROFILE=0
 
 usage() {
   cat <<'USAGE'
-Usage: sudo packaging/uninstall.sh [--dry-run] [--keep-state] [--keep-logs] [--keep-profile]
+Usage: sudo uninstall.sh --edition community|enterprise [options]
 
+  --edition        community or enterprise; only that namespace is removed
   --dry-run        print the commands without changing anything
-
-  --keep-state     keep the user's state file and directory
-
-  --keep-logs      keep the engine log directory
-
-  --keep-profile   keep the managed profile plist
+  --keep-state     keep this edition's user state directory
+  --keep-logs      keep this edition's log directory
+  --keep-profile   keep the managed profile (Enterprise only)
 USAGE
 }
 
-for arg in "$@"; do
-  case "$arg" in
-    --dry-run) DRY_RUN=1 ;;
-    --keep-state) KEEP_STATE=1 ;;
-    --keep-logs) KEEP_LOGS=1 ;;
-    --keep-profile) KEEP_PROFILE=1 ;;
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --edition)
+      [ "$#" -ge 2 ] || { echo "--edition needs a value" >&2; exit 2; }
+      EDITION="$2"
+      shift 2
+      ;;
+    --dry-run) DRY_RUN=1; shift ;;
+    --keep-state) KEEP_STATE=1; shift ;;
+    --keep-logs) KEEP_LOGS=1; shift ;;
+    --keep-profile) KEEP_PROFILE=1; shift ;;
     -h|--help) usage; exit 0 ;;
-    *) echo "unknown option: $arg" >&2; usage >&2; exit 2 ;;
+    *) echo "unknown option: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
+
+case "$EDITION" in
+  community) TITLE="Community" ;;
+  enterprise) TITLE="Enterprise" ;;
+  *) echo "--edition community|enterprise is required" >&2; usage >&2; exit 2 ;;
+esac
 
 if [ "$DRY_RUN" -ne 1 ] && [ "$(id -u)" -ne 0 ]; then
   echo "run as root (sudo) or use --dry-run" >&2
   exit 1
 fi
 
-# Run a command, or print it in dry-run mode.
+BASE_ID="com.helloworldpc.hammer-control.$EDITION"
+if [ "$EDITION" = "enterprise" ]; then
+  APP="/Applications/Hammer Control Enterprise.app"
+else
+  APP="/Applications/Hammer Control.app"
+fi
+LIBEXEC="/usr/local/libexec/hammer-control-$EDITION"
+CLI="/usr/local/bin/patch-engine-$EDITION"
+SUPPORT="/Library/Application Support/Hammer Control $TITLE"
+SOCKET_DIR="/var/run/hammer-control-$EDITION"
+STATE_FOLDER="hammer-control-$EDITION"
+LOG_FOLDER="hammer-control-$EDITION"
+
 run() {
   if [ "$DRY_RUN" -eq 1 ]; then
     printf 'would: %s\n' "$*"
@@ -53,7 +76,6 @@ run() {
   fi
 }
 
-# Run a command and ignore a failure (for a job that is not loaded).
 try_run() {
   if [ "$DRY_RUN" -eq 1 ]; then
     printf 'would: %s\n' "$*"
@@ -63,20 +85,17 @@ try_run() {
 }
 
 remove_path() {
-  path=$1
-  if [ -e "$path" ] || [ -L "$path" ]; then
-    run rm -f "$path"
+  if [ -e "$1" ] || [ -L "$1" ]; then
+    run rm -f "$1"
   fi
 }
 
 remove_dir() {
-  path=$1
-  if [ -d "$path" ]; then
-    run rm -rf "$path"
+  if [ -d "$1" ]; then
+    run rm -rf "$1"
   fi
 }
 
-# The console user owns the state and the logs.
 console_user=$(stat -f%Su /dev/console 2>/dev/null || true)
 console_uid=""
 console_home=""
@@ -89,44 +108,39 @@ case "$console_user" in
     ;;
 esac
 
-# Stop the menu app and the per-user agent first.
 if [ -n "$console_uid" ]; then
-  try_run launchctl bootout "gui/$console_uid/com.helloworldpc.patch-engine.agent"
-  try_run launchctl asuser "$console_uid"     sudo -u "$console_user" pkill -f "/Applications/Hammer Control.app/Contents/MacOS/HammerMenu"
-  try_run launchctl asuser "$console_uid"     sudo -u "$console_user" pkill -f "/Applications/Hammer Control Enterprise.app/Contents/MacOS/HammerMenu"
+  try_run launchctl bootout "gui/$console_uid/$BASE_ID.agent"
+  try_run launchctl bootout "gui/$console_uid/$BASE_ID.report"
+  try_run launchctl asuser "$console_uid" sudo -u "$console_user" pkill -f "$APP/Contents/MacOS/HammerMenu"
 fi
 
-# Stop and remove the helper daemon.
-try_run launchctl bootout system/com.helloworldpc.patch-engine.helper
-remove_path /Library/LaunchDaemons/com.helloworldpc.patch-engine.helper.plist
-remove_path /Library/LaunchAgents/com.helloworldpc.patch-engine.agent.plist
-remove_path /Library/LaunchAgents/com.helloworldpc.patch-engine.report.plist
-remove_path /usr/local/libexec/patch-engine-helper
-remove_path /usr/local/bin/patch-engine
-remove_dir "/Applications/Hammer Control.app"
-remove_dir "/Applications/Hammer Control Enterprise.app"
-remove_dir "/Applications/HammerMenu.app"
-remove_dir "/Library/Application Support/Hammer Control"
+try_run launchctl bootout system "$BASE_ID.helper"
+remove_path "/Library/LaunchDaemons/$BASE_ID.helper.plist"
+remove_path "/Library/LaunchAgents/$BASE_ID.agent.plist"
+remove_path "/Library/LaunchAgents/$BASE_ID.report.plist"
+remove_path "$LIBEXEC/patch-engine-helper"
+remove_path "$LIBEXEC/patch-engine"
+remove_dir "$LIBEXEC"
+remove_path "$CLI"
+remove_dir "$APP"
+remove_dir "$SUPPORT"
+remove_dir "$SOCKET_DIR"
 
-# User data, unless kept.
 if [ -n "$console_home" ]; then
   if [ "$KEEP_STATE" -ne 1 ]; then
-    remove_dir "$console_home/Library/Application Support/patch-engine"
-    remove_dir "$console_home/Library/Application Support/hammer-control"
+    remove_dir "$console_home/Library/Application Support/$STATE_FOLDER"
   fi
   if [ "$KEEP_LOGS" -ne 1 ]; then
-    remove_dir "$console_home/Library/Logs/patch-engine"
-    remove_dir "$console_home/Library/Logs/hammer-control"
+    remove_dir "$console_home/Library/Logs/$LOG_FOLDER"
   fi
 fi
 
-# The managed profile. Jamf may deliver it again unless it is scoped out.
-if [ "$KEEP_PROFILE" -ne 1 ]; then
-  remove_path /Library/Managed Preferences/com.helloworldpc.patch-engine.plist
+if [ "$EDITION" = "enterprise" ] && [ "$KEEP_PROFILE" -ne 1 ]; then
+  remove_path "/Library/Managed Preferences/$BASE_ID.plist"
 fi
 
 if [ "$DRY_RUN" -eq 1 ]; then
   echo "dry run complete; nothing changed"
 else
-  echo "patch-engine uninstalled"
+  echo "Hammer Control $TITLE uninstalled"
 fi

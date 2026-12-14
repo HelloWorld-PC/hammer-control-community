@@ -80,8 +80,11 @@ fn cache_dir_with(override_dir: Option<PathBuf>, home: Option<PathBuf>) -> Resul
 }
 
 fn cache_dir_with_home(home: Option<PathBuf>) -> Result<PathBuf> {
-    let home = home.ok_or("HOME is not set; cannot resolve ~/Library/Caches/patch-engine")?;
-    Ok(home.join("Library/Caches/patch-engine/downloads"))
+    let home = home.ok_or("HOME is not set; cannot resolve the download cache")?;
+    Ok(home
+        .join("Library/Caches")
+        .join(crate::system::state_folder())
+        .join("downloads"))
 }
 
 /// Install a downloaded artifact. Phase 2 supports user mode only.
@@ -743,7 +746,7 @@ mod tests {
         let home = PathBuf::from("/Users/example");
         assert_eq!(
             cache_dir_with(Some(PathBuf::new()), Some(home.clone())).unwrap(),
-            home.join("Library/Caches/patch-engine/downloads")
+            home.join("Library/Caches/hammer-control-community/downloads")
         );
         assert!(cache_dir_with(None, None).is_err());
     }
@@ -754,7 +757,7 @@ mod tests {
         let home = PathBuf::from("/Users/example");
         assert_eq!(
             cache_dir_with_home(Some(home.clone())).unwrap(),
-            home.join("Library/Caches/patch-engine/downloads")
+            home.join("Library/Caches/hammer-control-community/downloads")
         );
     }
 }

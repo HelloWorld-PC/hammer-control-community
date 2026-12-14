@@ -12,16 +12,16 @@ patch-engine is at 0.2.5. The helper, the Jamf pkg, `run`, deferrals, `status --
 The design splits the work in two:
 
 - **`patch-engine`** runs unprivileged. It reads the catalog, compares versions, decides what to update and talks to the user.
-- **`patch-engine-helper`** is a small root LaunchDaemon (`com.helloworldpc.patch-engine.helper`). Its only job is to verify an app's signature against the Team ID in the catalog and install it.
+- **`patch-engine-helper`** is a small root LaunchDaemon (`com.helloworldpc.hammer-control.<edition>.helper`). Its only job is to verify an app's signature against the Team ID in the catalog and install it.
 
 Keeping the root side tiny keeps the code that can harm the machine small and easy to review.
 
 ## What runs as root today
 
 - **`patch-engine` never needs root.** `check` reads the catalog, local `Info.plist` files and the version-source URLs. It writes nothing. A signed manifest is verified before any entry is used.
-- **`install --user-mode`** downloads to `~/Library/Caches/patch-engine/downloads`, verifies the SHA-256 when the catalog pins one, checks the app or installer signature and Team ID with `codesign`, `pkgutil` and `spctl`, and writes only to `~/Applications`. `pkg` apps are verified and reported, not installed. User mode fails closed when `HOME` is unset; it never falls back to `/Applications` or `/tmp`.
+- **`install --user-mode`** downloads to `~/Library/Caches/hammer-control-<edition>/downloads`, verifies the SHA-256 when the catalog pins one, checks the app or installer signature and Team ID with `codesign`, `pkgutil` and `spctl`, and writes only to `~/Applications`. `pkg` apps are verified and reported, not installed. User mode fails closed when `HOME` is unset; it never falls back to `/Applications` or `/tmp`.
 - **`install` without `--user-mode`** downloads and verifies as the user, then asks the helper to install. The engine sends the signed catalog and the app id. The helper verifies the catalog signature with its own embedded key and derives the install spec from the signed entry. The request cannot choose the Team ID or path.
-- **`patch-engine-helper`** listens on `/var/run/patch-engine/helper.sock`. It checks `getpeereid` and `LOCAL_PEERPID`, refuses root peers, resolves the caller with `proc_pidpath`, and requires the engine's code-signing identifier and (in release builds) Team ID. It copies the artifact into a root-owned staging directory with `O_NOFOLLOW`, verifies it against the signed catalog entry, installs it with the root installers, cleans up, and logs every request to `/var/log/patch-engine-helper.log`. The socket directory must be root-owned and not a symlink. The pre-auth read timeout is 5 seconds and at most 16 connections are handled at once.
+- **`patch-engine-helper`** listens on `/var/run/hammer-control-<edition>/helper.sock`. It checks `getpeereid` and `LOCAL_PEERPID`, refuses root peers, resolves the caller with `proc_pidpath`, and requires the engine's code-signing identifier and (in release builds) Team ID. It copies the artifact into a root-owned staging directory with `O_NOFOLLOW`, verifies it against the signed catalog entry, installs it with the root installers, cleans up, and logs every request to `/var/log/hammer-control-<edition>-helper.log`. The socket directory must be root-owned and not a symlink. The pre-auth read timeout is 5 seconds and at most 16 connections are handled at once.
 
 ## Catalog signing
 
@@ -118,8 +118,8 @@ The private enterprise release workflow signs and notarizes the pkg with the Dev
 
 ```sh
 codesign --force --sign - --identifier com.helloworldpc.patch-engine \
-  /usr/local/bin/patch-engine
-codesign --force --sign - --identifier com.helloworldpc.patch-engine.helper \
+  /usr/local/bin/patch-engine-<edition>
+codesign --force --sign - --identifier com.helloworldpc.hammer-control.<edition>.helper \
   /usr/local/libexec/patch-engine-helper
 ```
 

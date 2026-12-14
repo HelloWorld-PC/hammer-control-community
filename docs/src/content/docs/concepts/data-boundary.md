@@ -46,8 +46,8 @@ inventory or file contents. The serial is never used as the machine ID.
 - Catalog signature verification.
 - The state file, deferrals and history.
 - The managed profile from `/Library/Managed Preferences`.
-- The helper Unix socket at `/var/run/patch-engine/helper.sock`; the helper never listens on the network.
-- Logs under `~/Library/Logs/patch-engine/`.
+- The helper Unix socket at `/var/run/hammer-control-<edition>/helper.sock`; the helper never listens on the network.
+- Logs under `~/Library/Logs/hammer-control-<edition>/`.
 - `status --json` reads the state file only.
 
 ## TLS and proxies

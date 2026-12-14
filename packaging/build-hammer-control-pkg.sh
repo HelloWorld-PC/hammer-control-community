@@ -57,6 +57,20 @@ ENGINE_BIN="${PATCH_ENGINE_BIN:-$ROOT_DIR/target/release/patch-engine}"
 HELPER_BIN="${PATCH_ENGINE_HELPER:-$ROOT_DIR/target/release/patch-engine-helper}"
 DIALOG_APP="${DIALOG_APP:-/Library/Application Support/Dialog/Dialog.app}"
 
+# One namespace per edition: paths, launchd labels and engine state never
+# collide, so Community and Enterprise can live on the same Mac.
+BASE_ID="$PKG_ID"
+SUPPORT_DIR="/Library/Application Support/Hammer Control $FLAVOR_TITLE"
+LIBEXEC_DIR="/usr/local/libexec/hammer-control-$FLAVOR"
+CLI_BIN="/usr/local/bin/patch-engine-$FLAVOR"
+STATE_FOLDER="hammer-control-$FLAVOR"
+LOG_FOLDER="hammer-control-$FLAVOR"
+SOCKET_DIR="/var/run/hammer-control-$FLAVOR"
+HELPER_SOCKET="$SOCKET_DIR/helper.sock"
+HELPER_STAGING="$SOCKET_DIR/staging"
+HELPER_LOG="/var/log/hammer-control-$FLAVOR-helper.log"
+DIALOG_PATH="$SUPPORT_DIR/Dialog.app/Contents/MacOS/Dialog"
+
 for binary in "$ENGINE_BIN" "$HELPER_BIN"; do
     if [ ! -x "$binary" ]; then
         echo "missing executable: $binary" >&2
@@ -147,39 +161,138 @@ else
     codesign --force --sign - "$APP"
 fi
 
+SCRIPTS=$(mktemp -d)
+trap 'rm -rf "$STAGE" "$SCRIPTS"' EXIT
+for script in preinstall postinstall; do
+    sed -e "s|@BASE_ID@|$BASE_ID|g" -e "s|@APP_NAME@|$APP_NAME|g" \
+        "$ROOT_DIR/packaging/scripts/$script" > "$SCRIPTS/$script"
+    chmod +x "$SCRIPTS/$script"
+done
+
 mkdir -p \
     "$STAGE/Applications" \
     "$STAGE/usr/local/bin" \
-    "$STAGE/usr/local/libexec" \
+    "$STAGE$LIBEXEC_DIR" \
     "$STAGE/Library/LaunchDaemons" \
     "$STAGE/Library/LaunchAgents" \
-    "$STAGE/Library/Application Support/Hammer Control"
+    "$STAGE$SUPPORT_DIR"
 
 ditto "$APP" "$STAGE/Applications/$APP_NAME.app"
-install -m 755 "$ENGINE_BIN" "$STAGE/usr/local/bin/patch-engine"
-install -m 755 "$HELPER_BIN" "$STAGE/usr/local/libexec/patch-engine-helper"
-cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.helper.plist" \
-    "$STAGE/Library/LaunchDaemons/"
-cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.agent-unified.plist" \
-    "$STAGE/Library/LaunchAgents/com.helloworldpc.patch-engine.agent.plist"
-cp "$ROOT_DIR/packaging/com.helloworldpc.patch-engine.report.plist" \
-    "$STAGE/Library/LaunchAgents/com.helloworldpc.patch-engine.report.plist"
-ditto "$DIALOG_APP" "$STAGE/Library/Application Support/Hammer Control/Dialog.app"
-cp "$ROOT_DIR/packaging/THIRD_PARTY_NOTICES.md" \
-    "$STAGE/Library/Application Support/Hammer Control/THIRD_PARTY_NOTICES.md"
-printf '%s\n' "$VERSION" \
-    > "$STAGE/Library/Application Support/Hammer Control/VERSION"
+install -m 755 "$ENGINE_BIN" "$STAGE$LIBEXEC_DIR/patch-engine"
+install -m 755 "$HELPER_BIN" "$STAGE$LIBEXEC_DIR/patch-engine-helper"
+ln -s "$LIBEXEC_DIR/patch-engine" "$STAGE$CLI_BIN"
 
-for binary in "$STAGE/usr/local/bin/patch-engine" "$STAGE/usr/local/libexec/patch-engine-helper"; do
+cat > "$STAGE/Library/LaunchDaemons/$BASE_ID.helper.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>$BASE_ID.helper</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$LIBEXEC_DIR/patch-engine-helper</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATCH_ENGINE_HELPER_SOCKET</key>
+    <string>$HELPER_SOCKET</string>
+    <key>PATCH_ENGINE_HELPER_STAGING</key>
+    <string>$HELPER_STAGING</string>
+    <key>PATCH_ENGINE_HELPER_LOG</key>
+    <string>$HELPER_LOG</string>
+    <key>PATCH_ENGINE_CATALOG_KEY_FILE</key>
+    <string>$SUPPORT_DIR/catalog.pq.pub</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>
+PLIST
+
+cat > "$STAGE/Library/LaunchAgents/$BASE_ID.agent.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>$BASE_ID.agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$CLI_BIN</string>
+    <string>run</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATCH_ENGINE_DIALOG</key>
+    <string>$DIALOG_PATH</string>
+    <key>PATCH_ENGINE_STATE_FOLDER</key>
+    <string>$STATE_FOLDER</string>
+    <key>PATCH_ENGINE_LOG_FOLDER</key>
+    <string>$LOG_FOLDER</string>
+    <key>PATCH_ENGINE_HELPER_SOCKET</key>
+    <string>$HELPER_SOCKET</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>3600</integer>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>
+PLIST
+
+cat > "$STAGE/Library/LaunchAgents/$BASE_ID.report.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>$BASE_ID.report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$CLI_BIN</string>
+    <string>report</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATCH_ENGINE_STATE_FOLDER</key>
+    <string>$STATE_FOLDER</string>
+    <key>PATCH_ENGINE_LOG_FOLDER</key>
+    <string>$LOG_FOLDER</string>
+    <key>PATCH_ENGINE_HELPER_SOCKET</key>
+    <string>$HELPER_SOCKET</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>14400</integer>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>
+PLIST
+
+ditto "$DIALOG_APP" "$STAGE$SUPPORT_DIR/Dialog.app"
+cp "$ROOT_DIR/packaging/THIRD_PARTY_NOTICES.md" "$STAGE$SUPPORT_DIR/THIRD_PARTY_NOTICES.md"
+printf '%s\n' "$VERSION" > "$STAGE$SUPPORT_DIR/VERSION"
+
+for binary in "$STAGE$LIBEXEC_DIR/patch-engine" "$STAGE$LIBEXEC_DIR/patch-engine-helper"; do
+    case "$(basename "$binary")" in
+        patch-engine-helper) identifier="$BASE_ID.helper" ;;
+        *) identifier="com.helloworldpc.patch-engine" ;;
+    esac
+
     if [ -n "${CODESIGN_IDENTITY:-}" ]; then
         codesign --force --options runtime --timestamp \
-            --sign "$CODESIGN_IDENTITY" \
-            --identifier "$(basename "$binary" | sed 's/^patch-engine-helper$/com.helloworldpc.patch-engine.helper/; s/^patch-engine$/com.helloworldpc.patch-engine/')" \
-            "$binary"
+            --sign "$CODESIGN_IDENTITY" --identifier "$identifier" "$binary"
     else
-        codesign --force --sign - \
-            --identifier "$(basename "$binary" | sed 's/^patch-engine-helper$/com.helloworldpc.patch-engine.helper/; s/^patch-engine$/com.helloworldpc.patch-engine/')" \
-            "$binary"
+        codesign --force --sign - --identifier "$identifier" "$binary"
     fi
 done
 
@@ -188,7 +301,7 @@ find "$STAGE" -name '.DS_Store' -delete
 
 pkgbuild \
     --root "$STAGE" \
-    --scripts "$ROOT_DIR/packaging/scripts" \
+    --scripts "$SCRIPTS" \
     --ownership recommended \
     --identifier "$PKG_ID" \
     --version "$VERSION" \

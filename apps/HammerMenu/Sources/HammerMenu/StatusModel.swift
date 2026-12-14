@@ -581,6 +581,9 @@ final class StatusModel: ObservableObject {
     /// a self-serve Mac that has no managed profile.
     private var engineEnvironment: [String: String] {
         var environment = Config.dialogEnvironment
+        environment["PATCH_ENGINE_SUPPORT_DIR"] = Config.supportDirectory.path
+        environment["PATCH_ENGINE_LOG_DIR"] = Config.logsDirectory.path
+        environment["PATCH_ENGINE_HELPER_SOCKET"] = Config.helperSocketPath
 
         if let key = enrollment?.catalogPQPublicKey, !key.isEmpty {
             environment["PATCH_ENGINE_CATALOG_PQ_PUBKEY"] = key
@@ -685,8 +688,8 @@ final class StatusModel: ObservableObject {
 
         // The key is hex, so it needs no shell quoting. Writing it inline avoids
         // a race on a user-writable temporary file.
-        let directory = "/Library/Application Support/Hammer Control"
-        let destination = directory + "/catalog.pq.pub"
+        let directory = Config.helperSupportDirectory
+        let destination = Config.catalogKeyPath
         let source = "do shell script \"/usr/bin/install -d -m 755 '\(directory)' && /bin/echo '\(key)' > '\(destination)' && /usr/sbin/chown root:wheel '\(destination)' && /bin/chmod 644 '\(destination)'\" with administrator privileges"
 
         var details: NSDictionary?
@@ -889,7 +892,8 @@ final class StatusModel: ObservableObject {
         let escaped = script.path
             .replacingOccurrences(of: "\\", with: "\\\\")
             .replacingOccurrences(of: "\"", with: "\\\"")
-        let source = "do shell script \"/bin/sh \" & quoted form of \"\(escaped)\" with administrator privileges"
+        let source =
+            "do shell script \"/bin/sh \" & quoted form of \"\(escaped) --edition \(Config.editionKey)\" with administrator privileges"
 
         var details: NSDictionary?
         NSAppleScript(source: source)?.executeAndReturnError(&details)

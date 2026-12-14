@@ -41,7 +41,10 @@ pub fn dir() -> Result<PathBuf> {
         let home = std::env::var_os("HOME")
             .filter(|value| !value.is_empty())
             .ok_or("HOME is not set; cannot resolve the snapshot directory")?;
-        Ok(PathBuf::from(home).join("Library/Caches/patch-engine/catalog"))
+        Ok(PathBuf::from(home)
+            .join("Library/Caches")
+            .join(patch_engine_macos::system::state_folder())
+            .join("catalog"))
     }
 
     #[cfg(not(target_os = "macos"))]

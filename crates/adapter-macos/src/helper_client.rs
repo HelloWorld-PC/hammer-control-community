@@ -8,7 +8,21 @@ use std::time::Duration;
 use patch_engine_core::Result;
 use patch_engine_protocol::helper::{InstallRequest, InstallResponse};
 
-pub const SOCKET_PATH: &str = "/var/run/patch-engine/helper.sock";
+pub const DEFAULT_SOCKET: &str = "/var/run/patch-engine/helper.sock";
+
+/// The helper socket for the installed edition.
+pub fn socket_path() -> std::path::PathBuf {
+    if let Some(path) = std::env::var_os("PATCH_ENGINE_HELPER_SOCKET") {
+        return std::path::PathBuf::from(path);
+    }
+
+    match crate::system::edition_from_exe() {
+        Some(edition) => {
+            std::path::PathBuf::from(format!("/var/run/hammer-control-{edition}/helper.sock"))
+        }
+        None => std::path::PathBuf::from(DEFAULT_SOCKET),
+    }
+}
 const WRITE_TIMEOUT: Duration = Duration::from_secs(30);
 const READ_TIMEOUT: Duration = Duration::from_secs(600);
 const MAX_RESPONSE: u64 = 64 * 1024;
@@ -17,12 +31,7 @@ const MAX_RESPONSE: u64 = 64 * 1024;
 pub fn install_via_helper(request: &InstallRequest) -> Result<InstallResponse> {
     request.validate()?;
 
-    #[cfg(debug_assertions)]
-    let socket = std::env::var_os("PATCH_ENGINE_HELPER_SOCKET")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(SOCKET_PATH));
-    #[cfg(not(debug_assertions))]
-    let socket = PathBuf::from(SOCKET_PATH);
+    let socket = socket_path();
     let mut stream =
         UnixStream::connect(&socket).map_err(|e| format!("{}: {e}", socket.display()))?;
     stream

@@ -39,13 +39,13 @@ The macOS adapter keeps all UI and process work out of core: `dialog` builds the
 
 ## Profile and status
 
-The CLI reads `com.helloworldpc.patch-engine` from `/Library/Managed Preferences`. Policy values override the defaults, and `allowed_apps` filters the catalog for `run` and `plan`. `catalog_url` is used when `--catalog` is left at its default.
+The CLI reads `com.helloworldpc.hammer-control.enterprise` from `/Library/Managed Preferences`. Policy values override the defaults, and `allowed_apps` filters the catalog for `run` and `plan`. `catalog_url` is used when `--catalog` is left at its default.
 
 `status --json` reads the state file only, so Jamf Extension Attributes can run without network access. The protocol crate owns the `StatusReport` shape; the state stores the app name, installed and latest version seen at the last run, deferrals and deadline.
 
 ## Helper boundary
 
-The helper listens on `/var/run/patch-engine/helper.sock`. Before reading a request it checks the peer with `getpeereid`, `LOCAL_PEERPID`, `proc_pidpath` and `codesign`: the engine must carry the expected identifier and, in release builds, the expected Team ID. Root peers are refused.
+The helper listens on `/var/run/hammer-control-<edition>/helper.sock`. Before reading a request it checks the peer with `getpeereid`, `LOCAL_PEERPID`, `proc_pidpath` and `codesign`: the engine must carry the expected identifier and, in release builds, the expected Team ID. Root peers are refused.
 
 Requests are newline-delimited JSON from the protocol crate. The helper validates the paths, copies the artifact into a root-owned staging directory with `O_NOFOLLOW`, re-verifies the copy, installs it as root, cleans up, and logs the request. The engine-side client lives in `adapter-macos`; `install` without `--user-mode` uses it.
 

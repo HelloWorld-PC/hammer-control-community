@@ -59,7 +59,13 @@ fn file_writer() -> Option<tracing_appender::rolling::RollingFileAppender> {
 
     let dir = match std::env::var_os("PATCH_ENGINE_LOG_DIR") {
         Some(path) => PathBuf::from(path),
-        None => PathBuf::from(std::env::var_os("HOME")?).join("Library/Logs/patch-engine"),
+        None => {
+            let folder = std::env::var("PATCH_ENGINE_LOG_FOLDER")
+                .unwrap_or_else(|_| "patch-engine".to_string());
+            PathBuf::from(std::env::var_os("HOME")?)
+                .join("Library/Logs")
+                .join(folder)
+        }
     };
     std::fs::create_dir_all(&dir).ok()?;
     RollingFileAppender::builder()

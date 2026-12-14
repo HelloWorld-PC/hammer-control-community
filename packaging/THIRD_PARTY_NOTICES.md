@@ -12,6 +12,6 @@ the user for update decisions without a separate installation.
   (CSIRO) and contributors
 
 The bundled app is installed at
-`/Library/Application Support/Hammer Control/Dialog.app` and is used only by the
+`/Library/Application Support/Hammer Control Community` or `... Enterprise` and is used only by the
 `patch-engine` LaunchAgent and the menu bar app. It is not registered as a
 separate user-facing application.

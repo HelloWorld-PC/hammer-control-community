@@ -157,7 +157,7 @@ The LaunchAgent ticks every hour. `run` exits before any catalog or vendor reque
 
 Blocking processes are asked to quit first (`osascript` and `killall -TERM`), then forced after a short wait. A blocked or failed install is retried on the next run with the reason in the state file.
 
-State is stored atomically in `~/Library/Application Support/patch-engine/state.json`. A malformed state file is an error rather than being overwritten, so a failed write cannot lose deferrals.
+State is stored atomically in `~/Library/Application Support/hammer-control-<edition>/state.json`. A malformed state file is an error rather than being overwritten, so a failed write cannot lose deferrals.
 
 ### Policy defaults
 
@@ -183,7 +183,7 @@ Development helpers for debug builds, not deployment settings:
 
 ## `status`
 
-Prints the last run from `~/Library/Application Support/patch-engine/state.json`. `--json` is the machine-readable form; the default is a short human summary. The Jamf Extension Attribute scripts in `packaging/ea/` use `--json`.
+Prints the last run from `~/Library/Application Support/hammer-control-<edition>/state.json`. `--json` is the machine-readable form; the default is a short human summary. The Jamf Extension Attribute scripts in `packaging/ea/` use `--json`.
 
 ```console
 $ patch-engine status --json
@@ -267,11 +267,11 @@ staging: /Users/you/Library/Caches/patch-engine/downloads/chrome/chrome.dmg
 destination: /Users/you/Applications/Google Chrome.app
 ```
 
-Without `--dry-run` the engine downloads to `~/Library/Caches/patch-engine/downloads/<app-id>/`, verifies the catalog SHA-256 when present, checks the app or installer signature and Team ID with `codesign`, `pkgutil` and `spctl`, then installs into `~/Applications`.
+Without `--dry-run` the engine downloads to `~/Library/Caches/hammer-control-<edition>/downloads/<app-id>/`, verifies the catalog SHA-256 when present, checks the app or installer signature and Team ID with `codesign`, `pkgutil` and `spctl`, then installs into `~/Applications`.
 
 User mode handles `dmg` and `zip` installers. `pkg` and `pkg in dmg` artifacts are downloaded and verified, then reported as needing the root helper; they are not installed in user mode.
 
-Without `--user-mode`, the engine downloads and verifies the artifact as the user, then sends the install request to the root helper. The helper must be running and listens on `/var/run/patch-engine/helper.sock`. It copies the artifact into a root-owned staging path, re-verifies it, installs it, and logs the request.
+Without `--user-mode`, the engine downloads and verifies the artifact as the user, then sends the install request to the root helper. The helper must be running and listens on `/var/run/hammer-control-<edition>/helper.sock`. It copies the artifact into a root-owned staging path, re-verifies it, installs it, and logs the request.
 
 A wrong Team ID or a SHA-256 mismatch is a hard error and leaves the existing app untouched.
 
@@ -426,14 +426,14 @@ uses `--catalog`, then the repo `catalog` directory.
 
 | Path | What |
 | --- | --- |
-| `~/Library/Caches/patch-engine/downloads/` | Downloads |
-| `~/Library/Caches/patch-engine/downloads/dialog/` | Dialog scratch files |
-| `~/Library/Application Support/patch-engine/state.json` | State |
-| `/var/run/patch-engine/helper.sock` | Helper socket |
-| `/var/run/patch-engine/staging/` | Helper staging |
-| `~/Library/Logs/patch-engine/` | Engine logs (daily rotation, 7 files) |
-| `/var/log/patch-engine-helper.log` | Helper log |
-| `/Library/Managed Preferences/com.helloworldpc.patch-engine.plist` | Managed profile |
+| `~/Library/Caches/hammer-control-<edition>/downloads/` | Downloads |
+| `~/Library/Caches/hammer-control-<edition>/downloads/dialog/` | Dialog scratch files |
+| `~/Library/Application Support/hammer-control-<edition>/state.json` | State |
+| `/var/run/hammer-control-<edition>/helper.sock` | Helper socket |
+| `/var/run/hammer-control-<edition>/staging/` | Helper staging |
+| `~/Library/Logs/hammer-control-<edition>/` | Engine logs (daily rotation, 7 files) |
+| `/var/log/hammer-control-<edition>-helper.log` | Helper log |
+| `/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist` | Managed profile |
 
 ## Not implemented yet
 

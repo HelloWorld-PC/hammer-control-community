@@ -12,14 +12,41 @@ pub struct ConsoleUser {
     pub uid: u32,
 }
 
+/// Edition folder inside Application Support. The installers set
+/// `PATCH_ENGINE_STATE_FOLDER` so Community and Enterprise never share state.
+pub fn state_folder() -> String {
+    std::env::var("PATCH_ENGINE_STATE_FOLDER")
+        .ok()
+        .or_else(|| edition_from_exe().map(|edition| format!("hammer-control-{edition}")))
+        .unwrap_or_else(|| "patch-engine".to_string())
+}
+
+/// Infer the edition from the installed engine path.
+pub fn edition_from_exe() -> Option<&'static str> {
+    let exe = std::env::current_exe().ok()?;
+    let path = exe.to_string_lossy();
+
+    if path.contains("hammer-control-community") {
+        Some("community")
+    } else if path.contains("hammer-control-enterprise") {
+        Some("enterprise")
+    } else {
+        None
+    }
+}
+
 /// Directory for the engine's user state.
 pub fn support_dir() -> Result<PathBuf> {
+    if let Some(dir) = std::env::var_os("PATCH_ENGINE_SUPPORT_DIR") {
+        return Ok(PathBuf::from(dir));
+    }
+
     let home = std::env::var_os("HOME")
         .map(PathBuf::from)
         .ok_or("HOME is not set; cannot resolve the state directory")?;
     Ok(home
         .join("Library/Application Support")
-        .join("patch-engine"))
+        .join(state_folder()))
 }
 
 /// Default state file path.
@@ -29,7 +56,9 @@ pub fn state_path() -> Result<PathBuf> {
 
 /// State file path under a specific user's home, for root-run EAs.
 pub fn state_path_for_home(home: &Path) -> PathBuf {
-    home.join("Library/Application Support/patch-engine/state.json")
+    home.join("Library/Application Support")
+        .join(state_folder())
+        .join("state.json")
 }
 
 /// Resolve a local user's home directory with `dscl`.

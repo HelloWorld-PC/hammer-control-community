@@ -36,10 +36,10 @@ helper refused: ...
 connection refused
 ```
 
-- The helper socket is `/var/run/patch-engine/helper.sock`.
-- The daemon label is `com.helloworldpc.patch-engine.helper`.
-- Check it with `launchctl print system/com.helloworldpc.patch-engine.helper`.
-- The engine must carry `com.helloworldpc.patch-engine` and the expected Team ID; a debug helper accepts an ad-hoc engine with that identifier.
+- The helper socket is `/var/run/hammer-control-<edition>/helper.sock`.
+- The daemon label is `com.helloworldpc.hammer-control.<edition>.helper`.
+- Check it with `launchctl print system/com.helloworldpc.hammer-control.<edition>.helper`.
+- The engine must carry `com.helloworldpc.hammer-control.enterprise` and the expected Team ID; a debug helper accepts an ad-hoc engine with that identifier.
 - Root installs require the helper; `--user-mode` does not.
 - If the helper log is empty, the daemon never started. Check the pkg postinstall and the LaunchDaemon plist.
 
@@ -72,7 +72,7 @@ If the deadline passed, `run` should be in `countdown`. If a blocking process ke
 
 ## Debug logging
 
-`--verbose` logs to stderr. The engine also appends to `~/Library/Logs/patch-engine/patch-engine.log.<date>`, with daily rotation and seven files kept; `PATCH_ENGINE_LOG_DIR` overrides the directory. launchd also keeps the agent's stderr in the unified log.
+`--verbose` logs to stderr. The engine also appends to `~/Library/Logs/hammer-control-<edition>/patch-engine.log.<date>`, with daily rotation and seven files kept; `PATCH_ENGINE_LOG_DIR` overrides the directory. launchd also keeps the agent's stderr in the unified log.
 
 ## Docs or release verification
 

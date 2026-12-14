@@ -7,7 +7,7 @@ use patch_engine_core::check::{CheckRow, CheckStatus};
 use patch_engine_core::{App, PolicyConfig, PolicyOverride, Result};
 
 /// Managed profile domain.
-pub const DOMAIN: &str = "com.helloworldpc.patch-engine";
+pub const DOMAIN: &str = "com.helloworldpc.hammer-control.enterprise";
 
 /// Default fleet check interval when the profile does not set one.
 pub const DEFAULT_CHECK_INTERVAL_HOURS: u32 = 4;

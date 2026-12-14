@@ -1,9 +1,9 @@
 ---
 title: Managed profile
-description: "Every key in the com.helloworldpc.patch-engine configuration profile, with an example payload."
+description: "Every key in the com.helloworldpc.hammer-control.enterprise configuration profile, with an example payload."
 ---
 
-Domain: `com.helloworldpc.patch-engine`, read from `/Library/Managed Preferences/com.helloworldpc.patch-engine.plist`.
+Domain: `com.helloworldpc.hammer-control.enterprise`, read from `/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist`.
 
 The profile is optional. Missing keys keep their defaults.
 

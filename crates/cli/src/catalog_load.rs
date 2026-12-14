@@ -36,11 +36,11 @@ impl LoadedCatalog {
 pub async fn load(
     source: &str,
     catalog_key: Option<&Path>,
-    profile_key: Option<&str>,
+    profile_pq_key: Option<&str>,
 ) -> Result<LoadedCatalog> {
     let fetcher = Fetcher::new()?;
     let embedded = manifest::embedded_public_keys()?;
-    let mut keys = match catalog_key {
+    let keys = match catalog_key {
         Some(path) => {
             if !allow_override(embedded.len(), cfg!(debug_assertions)) {
                 return Err(
@@ -53,24 +53,27 @@ pub async fn load(
         None => embedded,
     };
 
-    // A key delivered by the managed profile is trusted the same way the
-    // embedded release key is: the profile is root-owned and managed by Jamf.
-    if let Some(text) = profile_key {
-        let key = manifest::decode_verifying_key(text.trim())?;
+    // An ML-DSA key delivered by the managed profile is trusted the same way
+    // the embedded release key is: the profile is root-owned and managed by the
+    // MDM. The control plane uses it for the per-environment catalog.
+    let mut pq_keys: Vec<Vec<u8>> = Vec::new();
 
-        if !keys.iter().any(|existing| existing == &key) {
-            keys.push(key);
+    if let Some(text) = profile_pq_key {
+        for key in manifest::parse_pq_public_keys(text.trim())? {
+            if !pq_keys.iter().any(|existing| existing == &key) {
+                pq_keys.push(key);
+            }
         }
     }
 
-    if keys.is_empty() {
+    if keys.is_empty() && manifest::embedded_pq_public_keys()?.is_empty() && pq_keys.is_empty() {
         return Err(
             "this build has no catalog public key; pass --catalog-key <public-key> or rebuild with PATCH_ENGINE_CATALOG_PUBKEY".into(),
         );
     }
 
     let (manifest, signed, generated_at, signed_manifest) =
-        manifest::load_catalog_keys_detail(source, &keys, &fetcher).await?;
+        manifest::load_catalog_keys_detail(source, &keys, &pq_keys, &fetcher).await?;
     if !signed {
         tracing::warn!("unsigned catalog directory; release builds only accept a signed manifest");
     }

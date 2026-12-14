@@ -338,13 +338,57 @@ pub fn embedded_public_keys() -> Result<Vec<VerifyingKey>> {
     }
 }
 
-/// Parse a comma, newline or whitespace separated list of public keys.
 /// ML-DSA public keys baked into this build, if any.
 pub fn embedded_pq_public_keys() -> Result<Vec<Vec<u8>>> {
     match option_env!("PATCH_ENGINE_PQ_PUBKEY") {
         Some(value) => parse_pq_public_keys(value),
         None => Ok(Vec::new()),
     }
+}
+
+/// ML-DSA public keys delivered by the managed profile.
+///
+/// The profile at `/Library/Managed Preferences` is root-owned and installed by
+/// the MDM, so a key in it is trusted the same way the embedded release key is.
+/// The control plane uses it to publish a per-environment catalog with approved
+/// versions and rollbacks. Other platforms have no managed profile.
+pub fn managed_pq_public_keys() -> Result<Vec<Vec<u8>>> {
+    #[cfg(target_os = "macos")]
+    {
+        use std::path::PathBuf;
+
+        const DOMAIN: &str = "com.helloworldpc.patch-engine";
+
+        let path = PathBuf::from("/Library/Managed Preferences").join(format!("{DOMAIN}.plist"));
+
+        pq_keys_from_managed_profile(&path)
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    {
+        Ok(Vec::new())
+    }
+}
+
+/// Read the ML-DSA catalog key from a managed profile plist.
+#[cfg(target_os = "macos")]
+fn pq_keys_from_managed_profile(path: &Path) -> Result<Vec<Vec<u8>>> {
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+
+    let value = plist::Value::from_file(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let Some(dict) = value.as_dictionary() else {
+        return Ok(Vec::new());
+    };
+    let Some(text) = dict
+        .get("catalog_pq_public_key")
+        .and_then(|value| value.as_string())
+    else {
+        return Ok(Vec::new());
+    };
+
+    parse_pq_public_keys(text)
 }
 
 /// Parse comma, newline or whitespace separated ML-DSA public keys.
@@ -354,11 +398,11 @@ pub fn parse_pq_public_keys(value: &str) -> Result<Vec<Vec<u8>>> {
     for part in value.split([',', '\n']) {
         for part in part.split_whitespace() {
             let key =
-                crate::pq::decode_hex(part).map_err(|e| format!("PATCH_ENGINE_PQ_PUBKEY: {e}"))?;
+                crate::pq::decode_hex(part).map_err(|e| format!("catalog ML-DSA key: {e}"))?;
 
             if key.len() != crate::pq::PUBLIC_KEY_LEN {
                 return Err(format!(
-                    "PATCH_ENGINE_PQ_PUBKEY: key must be {} bytes",
+                    "catalog ML-DSA key must be {} bytes",
                     crate::pq::PUBLIC_KEY_LEN
                 )
                 .into());
@@ -402,7 +446,7 @@ pub async fn load_catalog_keys(
     fetcher: &Fetcher,
 ) -> Result<(Manifest, bool)> {
     let (manifest, signed, _, _) =
-        load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await?;
+        load_catalog_keys_with(source, keys, &[], fetcher, ALLOW_UNSIGNED_DIRS).await?;
     Ok((manifest, signed))
 }
 
@@ -413,7 +457,7 @@ pub async fn load_catalog_keys_meta(
     fetcher: &Fetcher,
 ) -> Result<(Manifest, bool, Option<String>)> {
     let (manifest, signed, generated_at, _) =
-        load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await?;
+        load_catalog_keys_with(source, keys, &[], fetcher, ALLOW_UNSIGNED_DIRS).await?;
     Ok((manifest, signed, generated_at))
 }
 
@@ -422,9 +466,10 @@ pub async fn load_catalog_keys_meta(
 pub async fn load_catalog_keys_detail(
     source: &str,
     keys: &[VerifyingKey],
+    profile_pq_keys: &[Vec<u8>],
     fetcher: &Fetcher,
 ) -> Result<(Manifest, bool, Option<String>, Option<SignedManifest>)> {
-    load_catalog_keys_with(source, keys, fetcher, ALLOW_UNSIGNED_DIRS).await
+    load_catalog_keys_with(source, keys, profile_pq_keys, fetcher, ALLOW_UNSIGNED_DIRS).await
 }
 
 async fn load_catalog_with(
@@ -435,24 +480,27 @@ async fn load_catalog_with(
 ) -> Result<(Manifest, bool)> {
     let keys: Vec<VerifyingKey> = key.into_iter().copied().collect();
     let (manifest, signed, _, _) =
-        load_catalog_keys_with(source, &keys, fetcher, allow_unsigned_dirs).await?;
+        load_catalog_keys_with(source, &keys, &[], fetcher, allow_unsigned_dirs).await?;
     Ok((manifest, signed))
 }
 
 async fn load_catalog_keys_with(
     source: &str,
     keys: &[VerifyingKey],
+    profile_pq_keys: &[Vec<u8>],
     fetcher: &Fetcher,
     allow_unsigned_dirs: bool,
 ) -> Result<(Manifest, bool, Option<String>, Option<SignedManifest>)> {
     if source.starts_with("http://") || source.starts_with("https://") {
-        if keys.is_empty() {
+        let pq_keys = merged_pq_public_keys(profile_pq_keys)?;
+
+        if keys.is_empty() && pq_keys.is_empty() {
             return Err("signed catalog requires a public key".into());
         }
+
         let body = fetcher.text(source).await?;
         let signed: SignedManifest =
             serde_json::from_str(&body).map_err(|e| format!("{source}: {e}"))?;
-        let pq_keys = embedded_pq_public_keys()?;
         signed.verify_dual(keys, &pq_keys, !pq_keys.is_empty())?;
         let manifest = signed.manifest.clone();
         let generated_at = signed.generated_at.clone();
@@ -473,11 +521,13 @@ async fn load_catalog_keys_with(
         return Ok((manifest, false, None, None));
     }
     if path.is_file() {
-        if keys.is_empty() {
+        let pq_keys = merged_pq_public_keys(profile_pq_keys)?;
+
+        if keys.is_empty() && pq_keys.is_empty() {
             return Err("signed catalog requires a public key".into());
         }
+
         let signed = read_signed_manifest(path)?;
-        let pq_keys = embedded_pq_public_keys()?;
         signed.verify_dual(keys, &pq_keys, !pq_keys.is_empty())?;
         let manifest = signed.manifest.clone();
         let generated_at = signed.generated_at.clone();
@@ -485,6 +535,19 @@ async fn load_catalog_keys_with(
     }
 
     Err(format!("catalog not found: {source}").into())
+}
+
+/// Merge the baked ML-DSA keys with keys delivered by the managed profile.
+fn merged_pq_public_keys(extra: &[Vec<u8>]) -> Result<Vec<Vec<u8>>> {
+    let mut keys = embedded_pq_public_keys()?;
+
+    for key in extra {
+        if !keys.iter().any(|existing| existing == key) {
+            keys.push(key.clone());
+        }
+    }
+
+    Ok(keys)
 }
 
 /// A [`CatalogSource`](crate::traits::CatalogSource) backed by a manifest.
@@ -913,6 +976,66 @@ mod tests {
             .unwrap_err()
             .to_string();
         assert!(error.contains("requires a public key"));
+
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[tokio::test]
+    async fn a_profile_pq_key_verifies_a_per_environment_catalog() {
+        let dir = temp_dir("profile-pq-key");
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("catalog.json");
+        let manifest = Manifest::from_apps(vec![app("slack")]);
+        let (seed, public) = crate::pq::generate_keypair();
+        let signature = crate::pq::sign(&manifest.to_bytes().unwrap(), &seed).unwrap();
+        let signed = SignedManifest {
+            manifest,
+            signature: None,
+            generated_at: None,
+            ml_dsa_65: Some(crate::pq::encode_hex(&signature)),
+        };
+        fs::write(&path, signed.to_pretty_json().unwrap()).unwrap();
+        let fetcher = Fetcher::new().unwrap();
+
+        let (loaded, verified, _, _) =
+            load_catalog_keys_detail(path.to_str().unwrap(), &[], &[public], &fetcher)
+                .await
+                .unwrap();
+        assert!(verified);
+        assert_eq!(loaded.apps.len(), 1);
+
+        let (_, other_public) = crate::pq::generate_keypair();
+        let error =
+            load_catalog_keys_detail(path.to_str().unwrap(), &[], &[other_public], &fetcher)
+                .await
+                .unwrap_err()
+                .to_string();
+        assert!(error.contains("does not match"));
+
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn a_managed_profile_carries_the_environment_pq_key() {
+        let dir = temp_dir("managed-profile");
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("profile.plist");
+        let (_, public) = crate::pq::generate_keypair();
+        let mut dict = plist::Dictionary::new();
+        dict.insert(
+            "catalog_pq_public_key".into(),
+            plist::Value::from(crate::pq::encode_hex(&public)),
+        );
+        plist::Value::Dictionary(dict).to_file_xml(&path).unwrap();
+
+        assert_eq!(
+            pq_keys_from_managed_profile(&path).unwrap(),
+            vec![public.clone()]
+        );
+
+        let missing = dir.join("missing.plist");
+        assert!(pq_keys_from_managed_profile(&missing).unwrap().is_empty());
 
         fs::remove_dir_all(dir).unwrap();
     }

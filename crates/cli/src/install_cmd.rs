@@ -48,8 +48,12 @@ async fn run_macos(
     catalog_key: Option<&Path>,
 ) -> Result<()> {
     let profile = crate::profile::Profile::load()?;
-    let catalog =
-        catalog_load::load(source, catalog_key, profile.catalog_public_key.as_deref()).await?;
+    let catalog = catalog_load::load(
+        source,
+        catalog_key,
+        profile.catalog_pq_public_key.as_deref(),
+    )
+    .await?;
     let manifest = &catalog.manifest;
     let fetcher = &catalog.fetcher;
     let app = find_app(&manifest.apps, query)?;

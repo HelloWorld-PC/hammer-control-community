@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-14
+
+### Added
+
+- The managed profile can carry an ML-DSA-65 `catalog_pq_public_key`. The engine and the root helper trust it for the per-environment catalog, so organization catalogs with approved versions work on PQ builds.
+- The root helper reads the environment key from the root-owned managed profile and never from an install request.
+
+### Changed
+
+- The profile `catalog_public_key` field is removed. Environment catalogs are ML-DSA-65 only.
+
 ## [0.3.2] - 2026-12-14
 
 ### Added

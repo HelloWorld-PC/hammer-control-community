@@ -1,0 +1,25 @@
+id = "ticktick"
+name = "TickTick"
+bundle_id = "com.TickTick.task.mac"
+install_path = "/Applications/TickTick.app"
+installer_type = "dmg"
+expected_team_id = "75TY9UT8AY"
+
+vendor = "TickTick"
+homepage_url = "https://www.ticktick.com/"
+category = "productivity"
+tags = ["productivity", "tasks"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ticktick.png"
+logo_sha256 = "e2ad619f070f165c049adc5c7b44f41ea3e56fe713b2d3eaf98a285501822fa0"
+sha256_universal = "fb03903c7c691d9ac277b88fb6f6ade6c73e77c50b76d9687f23ee005712ec03"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download.ticktick.app/download/mac/TickTick_8.2.70_930.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ticktick.json"
+json_pointer = "/version"
+leading_version = true

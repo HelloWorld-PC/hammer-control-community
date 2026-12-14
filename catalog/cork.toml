@@ -1,0 +1,24 @@
+id = "cork"
+name = "Cork"
+bundle_id = "eu.davidbures.cork"
+install_path = "/Applications/Cork.app"
+installer_type = "zip"
+expected_team_id = "ZSVA6DVZHM"
+
+vendor = "Cork"
+homepage_url = "https://corkmac.app/"
+category = "developer_tool"
+tags = ["developer-tools", "homebrew", "package-manager"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cork.png"
+logo_sha256 = "7881917661ae336b974319ffac2348a4442964e8cbf56bfd2c85884f87fedd6d"
+sha256_universal = "2208f623cf54eed5cf0720c20e32471ad9f96b0fcfe36eef0d0c91f9b3d350a3"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://corkmac.app/RLS/2.1.2.2/Cork.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cork.json"
+json_pointer = "/version"

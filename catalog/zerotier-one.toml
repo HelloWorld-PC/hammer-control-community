@@ -1,0 +1,24 @@
+id = "zerotier-one"
+name = "ZeroTier One"
+bundle_id = "com.zerotier.ZeroTier-UI"
+install_path = "/Applications/ZeroTier.app"
+installer_type = "pkg"
+expected_team_id = "8ZD9JUCZ4V"
+
+vendor = "ZeroTier"
+homepage_url = "https://www.zerotier.com/"
+category = "security_agent"
+tags = ["security", "vpn", "networking"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zerotier-one.png"
+logo_sha256 = "05fe3ef96e3acb56bd9b455c6250902c1b94c39ef8304a2b3491da7840a55302"
+sha256_universal = "13b5054c0b51e337970e83da6f32bd245a70a5dd92421b08dadbefcaadf2f37f"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download.zerotier.com/RELEASES/1.16.2/dist/ZeroTier%20One.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/zerotier-one.json"
+json_pointer = "/version"

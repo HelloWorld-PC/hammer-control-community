@@ -1,0 +1,24 @@
+id = "input-source-pro"
+name = "Input Source Pro"
+bundle_id = "com.runjuu.Input-Source-Pro"
+install_path = "/Applications/Input Source Pro.app"
+installer_type = "dmg"
+expected_team_id = "468WY4C4MA"
+
+vendor = "Input Source Pro"
+homepage_url = "https://inputsource.pro/"
+category = "utility"
+tags = ["utility", "keyboard", "input-method"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/input-source-pro.png"
+logo_sha256 = "c2e5e678d7496b563a1ed1de8fc3b682adaef9fba651757d541cdb61953d3a3a"
+sha256_universal = "cf2c76e3f18d5c2659a31079a8dc614504dca27879fa9df19cd4bb2ccfe319d8"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://inputsource.pro/stable/Input%20Source%20Pro%202.14.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/input-source-pro.json"
+json_pointer = "/version"

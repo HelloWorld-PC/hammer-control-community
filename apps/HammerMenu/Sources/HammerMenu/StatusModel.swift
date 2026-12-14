@@ -674,25 +674,18 @@ final class StatusModel: ObservableObject {
     /// A self-serve Mac has no managed profile. Write the environment catalog
     /// key to a root-owned file so the privileged helper trusts it too.
     private func installCatalogKeyForHelper(_ key: String?) {
-        guard let key, !key.isEmpty else {
+        guard let key, !key.isEmpty, key.allSatisfy(\.isHexDigit) else {
             return
         }
 
-        let temp = FileManager.default.temporaryDirectory
-            .appendingPathComponent("catalog.pq.pub")
-
-        guard (try? (key + "\n").write(to: temp, atomically: true, encoding: .utf8)) != nil else {
-            return
-        }
-
+        // The key is hex, so it needs no shell quoting. Writing it inline avoids
+        // a race on a user-writable temporary file.
         let directory = "/Library/Application Support/Hammer Control"
         let destination = directory + "/catalog.pq.pub"
-        let source = "do shell script \"/usr/bin/install -d -m 755 '\(directory)' && /usr/bin/install -m 644 -o root -g wheel '\(temp.path)' '\(destination)'\" with administrator privileges"
+        let source = "do shell script \"/usr/bin/install -d -m 755 '\(directory)' && /bin/echo '\(key)' > '\(destination)' && /usr/sbin/chown root:wheel '\(destination)' && /bin/chmod 644 '\(destination)'\" with administrator privileges"
 
         var details: NSDictionary?
         NSAppleScript(source: source)?.executeAndReturnError(&details)
-
-        try? FileManager.default.removeItem(at: temp)
 
         if let details, details.count > 0 {
             actionMessage = "Connected. Approve the administrator prompt next time to allow updates on this Mac."

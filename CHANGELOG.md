@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-14
+
+### Changed
+
+- The enterprise license verifier accepts ML-DSA-65 only. The temporary
+  Ed25519 fallback is removed.
+
 ## [0.3.4] - 2026-12-14
 
 ### Added

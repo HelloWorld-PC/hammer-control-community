@@ -1,0 +1,24 @@
+id = "onlyswitch"
+name = "OnlySwitch"
+bundle_id = "jacklandrin.OnlySwitch"
+install_path = "/Applications/Only Switch.app"
+installer_type = "dmg"
+expected_team_id = "B22726TNGH"
+
+vendor = "Jack Landrin"
+homepage_url = "https://github.com/jacklandrin/OnlySwitch"
+category = "utility"
+tags = ["utility", "system"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onlyswitch.png"
+logo_sha256 = "62c671c8c7bcae9f701430bf588a50d5e4f83fcc11b60e9b486654c23946fa40"
+sha256_universal = "ff0417f20ec823db306accf38e6b2e85fdcb87a9188395335c75c7dc24d0feb0"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.9.1/OnlySwitch.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/only-switch.json"
+json_pointer = "/version"

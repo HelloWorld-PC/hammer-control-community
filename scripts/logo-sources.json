@@ -409,6 +409,11 @@
     "source": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg",
     "sha256": "6bf14e0827d50892d7275381e20d84ade440d4123a9db288f8186503a8bf545c"
   },
+  "chatbox": {
+    "kind": "installer",
+    "source": "https://download.chatboxai.app/releases/Chatbox-1.25.0-arm64.dmg",
+    "sha256": "a6fa892ed38c3585acfb20672ef67c2f079efc5205fc4efb5edd9f897000ef63"
+  },
   "chatgpt": {
     "kind": "installer",
     "source": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
@@ -979,6 +984,11 @@
     "source": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg",
     "sha256": "3d3f2cd9d3e9af45570494009e6f657724458872d9eac2478687ecfd6e55bcec"
   },
+  "input-source-pro": {
+    "kind": "installer",
+    "source": "https://inputsource.pro/stable/Input%20Source%20Pro%202.14.0.dmg",
+    "sha256": "c2e5e678d7496b563a1ed1de8fc3b682adaef9fba651757d541cdb61953d3a3a"
+  },
   "insomnia": {
     "kind": "installer",
     "source": "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/Insomnia.Core-13.5.0.dmg",
@@ -1284,6 +1294,11 @@
     "source": "https://cdn.macwhisper.com/macwhisper/MacWhisper-1630.zip",
     "sha256": "af3bfb89cd1917bad31ddb24af9d227912bff8b61a78c1dc3ffb1ae4bdd49f3c"
   },
+  "magpie": {
+    "kind": "installer",
+    "source": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6350/magpie-darwin-arm64.zip",
+    "sha256": "0e4bcd5dc30963afec567461fa5c58b43fb795bfca0fb735362f4513512edd1a"
+  },
   "malwarebytes": {
     "kind": "installer",
     "source": "https://data-cdn.mbamupdates.com/web/mb5_mac/Malwarebytes-Mac-5.31.0.4441.pkg",
@@ -1404,6 +1419,11 @@
     "source": "https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-macos-aarch64.dmg",
     "sha256": "370c0afe8423bc6e2a593506b251a17ffdb68abb4fffb797ac3c06c180a96d02"
   },
+  "mullvad-browser": {
+    "kind": "installer",
+    "source": "https://cdn.mullvad.net/browser/16.0.4/mullvad-browser-macos-16.0.4.dmg",
+    "sha256": "698da3c306b59fd85dddeb3af6c218e4801854c81f6386f0dce37507ae529f43"
+  },
   "mullvad-vpn": {
     "kind": "installer",
     "source": "https://cdn.mullvad.net/app/desktop/releases/2026.6/MullvadVPN-2026.6.pkg",
@@ -1413,6 +1433,11 @@
     "kind": "installer",
     "source": "https://github.com/musescore/MuseScore/releases/download/v4.7.8/MuseScore-Studio-4.7.8.261202124.dmg",
     "sha256": "53b94fe21570d3d1f21ab580391253de30debed7c94e800aaf1e1326eccd32d1"
+  },
+  "musicbrainz-picard": {
+    "kind": "installer",
+    "source": "https://data.musicbrainz.org/pub/musicbrainz/picard/MusicBrainz-Picard-3.0.6-macOS-13.0-arm64.dmg",
+    "sha256": "5cf974bd6fdb7545e18ef1955f6b52fab74ef552a03ab815e908c3a071d5bc0d"
   },
   "mysqlworkbench": {
     "kind": "installer",
@@ -1524,6 +1549,11 @@
     "source": "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/ONLYOFFICE-arm.dmg",
     "sha256": "05bd07242f2f63031c10e49b39e57565f2a3b1a878e27e53ca83948928a5bf7a"
   },
+  "onlyswitch": {
+    "kind": "installer",
+    "source": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.9.1/OnlySwitch.dmg",
+    "sha256": "62c671c8c7bcae9f701430bf588a50d5e4f83fcc11b60e9b486654c23946fa40"
+  },
   "open-webui": {
     "kind": "installer",
     "source": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64.dmg",
@@ -1608,6 +1638,11 @@
     "kind": "installer",
     "source": "https://downloads.pdfexpert.com/pem3/versions/1187/PDFExpert.zip",
     "sha256": "969cb992ca3dd8115f471909e73fa7fb61871e1fe15c16ae8f22217ebe76a55d"
+  },
+  "pdfcraft": {
+    "kind": "installer",
+    "source": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-macos-universal.dmg",
+    "sha256": "50dbf9330c1bd32e0a18b6facc3a31f50363a1b9bcef62d29f66cf4b42d89a12"
   },
   "pgadmin4": {
     "kind": "installer",
@@ -2144,6 +2179,11 @@
     "source": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg",
     "sha256": "02e7c45e52f0b61bf1ddfee0b25461b120ccb4ebda358bea23c9b206417c35c6"
   },
+  "tolaria": {
+    "kind": "installer",
+    "source": "https://github.com/refactoringhq/tolaria/releases/download/v2026-12-04/Tolaria_2026.12.4_macOS_Silicon.dmg",
+    "sha256": "39edf254906ae4cf7cf43084bc93bf0365e63a4939b0cde28a9d86e34fcd132c"
+  },
   "tor-browser": {
     "kind": "installer",
     "source": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg",
@@ -2438,6 +2478,11 @@
     "kind": "installer",
     "source": "https://github.com/zen-browser/desktop/releases/download/1.26b/zen.macos-universal.dmg",
     "sha256": "53e10a33a30daafde788358087e63fd6bac8829788a3f15a975d87399a5c0ba1"
+  },
+  "zerotier-one": {
+    "kind": "installer",
+    "source": "https://download.zerotier.com/RELEASES/1.16.2/dist/ZeroTier%20One.pkg",
+    "sha256": "05fe3ef96e3acb56bd9b455c6250902c1b94c39ef8304a2b3491da7840a55302"
   },
   "zettlr": {
     "kind": "installer",

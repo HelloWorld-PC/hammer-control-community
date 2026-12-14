@@ -1,0 +1,24 @@
+id = "pdfcraft"
+name = "PdfCraft"
+bundle_id = "ai.storyteller.pdfcraft"
+install_path = "/Applications/PdfCraft.app"
+installer_type = "dmg"
+expected_team_id = "DJ6XS33FX8"
+
+vendor = "Storytold"
+homepage_url = "https://getartcraft.com/apps/pdfcraft"
+category = "productivity"
+tags = ["productivity", "pdf"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pdfcraft.png"
+logo_sha256 = "50dbf9330c1bd32e0a18b6facc3a31f50363a1b9bcef62d29f66cf4b42d89a12"
+sha256_universal = "26aefff5acf556411ba715586a4e299290466a6e45c9950c98b2806b977ac564"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-macos-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pdfcraft.json"
+json_pointer = "/version"

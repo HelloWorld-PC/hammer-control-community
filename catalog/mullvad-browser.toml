@@ -1,0 +1,24 @@
+id = "mullvad-browser"
+name = "Mullvad Browser"
+bundle_id = "net.mullvad.mullvadbrowser"
+install_path = "/Applications/Mullvad Browser.app"
+installer_type = "dmg"
+expected_team_id = "MADPSAYN6T"
+
+vendor = "Mullvad"
+homepage_url = "https://mullvad.net/browser"
+category = "utility"
+tags = ["utility", "browser", "privacy"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mullvad-browser.png"
+logo_sha256 = "698da3c306b59fd85dddeb3af6c218e4801854c81f6386f0dce37507ae529f43"
+sha256_universal = "1134f4f0ee5054a92355414014d07f662d45cca9c3e676a9219ea219dd038a08"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.mullvad.net/browser/16.0.4/mullvad-browser-macos-16.0.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mullvad-browser.json"
+json_pointer = "/version"

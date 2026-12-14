@@ -16,4 +16,6 @@ for crate in \
 do
   echo "publishing $crate"
   cargo publish --locked -p "$crate" "$@"
+  # Give the crates.io index a moment so the next crate can depend on it.
+  sleep 30
 done

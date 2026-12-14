@@ -33,6 +33,15 @@ struct EnterpriseWindowView: View {
             }
         }
 
+        var showsInSidebar: Bool {
+            switch self {
+            case .changelog, .about:
+                return false
+            default:
+                return true
+            }
+        }
+
         var icon: String {
             switch self {
             case .overview: return "gauge"
@@ -112,7 +121,7 @@ struct EnterpriseWindowView: View {
             DividerLine()
 
             VStack(alignment: .leading, spacing: 2) {
-                ForEach(Section.allCases) { item in
+                ForEach(Section.allCases.filter(\.showsInSidebar)) { item in
                     Button {
                         section = item
                     } label: {

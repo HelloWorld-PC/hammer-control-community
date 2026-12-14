@@ -146,15 +146,22 @@ struct BrandMark: View {
 struct BrandLockup: View {
     var subtitle: String?
     var size: CGFloat = 28
+    var edition: Edition?
 
     var body: some View {
         HStack(spacing: 11) {
             BrandMark(size: size)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text(Brand.displayName)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.primary)
+                HStack(spacing: 8) {
+                    Text(Brand.displayName)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.primary)
+
+                    if let edition {
+                        EditionPill(edition: edition, compact: true)
+                    }
+                }
 
                 if let subtitle {
                     Text(subtitle)

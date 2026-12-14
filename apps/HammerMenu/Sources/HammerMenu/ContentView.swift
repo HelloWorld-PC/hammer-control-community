@@ -113,10 +113,7 @@ struct ContentView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                BrandLockup(subtitle: subtitle, size: 26)
-                EditionPill(edition: model.edition, compact: true)
-            }
+            BrandLockup(subtitle: subtitle, size: 26, edition: model.edition)
 
             Spacer(minLength: 8)
 

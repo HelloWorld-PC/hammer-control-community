@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-14
+
+### Changed
+
+- The edition chip sits next to the Hammer Control name and no longer carries an icon.
+
 ## [0.3.3] - 2026-12-14
 
 ### Added

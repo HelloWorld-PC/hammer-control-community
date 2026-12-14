@@ -1,0 +1,24 @@
+id = "adguard"
+name = "AdGuard"
+bundle_id = "com.adguard.mac.adguard"
+install_path = "/Applications/Adguard.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "TC3Q7MAJXF"
+
+vendor = "AdGuard"
+homepage_url = "https://adguard.com/"
+category = "security_agent"
+tags = ["security", "ad-blocking", "privacy"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adguard.png"
+logo_sha256 = "961a451a044655a6fb3a61a475718aa9313e24a88615e5dfb5f68ea7966d44dc"
+sha256_universal = "02cd43799de07c8133a050c33b49a93adbf5659e512f9aa0f447794c4ed04af5"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://static.adguard.com/mac/release/AdGuard-2.20.5.2645.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/adguard.json"
+json_pointer = "/version"

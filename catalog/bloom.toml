@@ -1,0 +1,24 @@
+id = "bloom"
+name = "Bloom"
+bundle_id = "com.asiafu.Bloom"
+install_path = "/Applications/Bloom.app"
+installer_type = "dmg"
+expected_team_id = "FKZE2E3CS5"
+
+vendor = "Bloom"
+homepage_url = "https://bloomapp.club/"
+category = "utility"
+tags = ["utility", "file-manager"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bloom.png"
+logo_sha256 = "9fa24ba995e10ffbadf20c55e6c4bddd3429fc226042ec126159f3b623a23472"
+sha256_universal = "d24d99b41df5aa2a6b24eb54d221ba6dc997bda0cff6a67eed7f2dee6d0b2efa"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://bloomapp.club/downloads/bloom/Bloom-v1.6.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bloom.json"
+json_pointer = "/version"

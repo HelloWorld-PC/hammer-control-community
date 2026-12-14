@@ -1,0 +1,24 @@
+id = "aerial"
+name = "Aerial"
+bundle_id = "com.glouel.Aerial-App"
+install_path = "/Applications/Aerial.app"
+installer_type = "zip"
+expected_team_id = "3L54M5L5KK"
+
+vendor = "Aerial Screensaver"
+homepage_url = "https://aerialscreensaver.github.io/"
+category = "utility"
+tags = ["utility", "screensaver"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aerial.png"
+logo_sha256 = "b69e2a11fb77ec781e15b0a326d6c30b8510d5afe0ac8a76e8bd784c9f93ce72"
+sha256_universal = "fed8598012d14cdc042984c73bf1ba6dbd1d7024cf880251b12648883a4f6f7b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/AerialScreensaver/Aerial/releases/download/v4.2.0/Aerial-4.2.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/aerial.json"
+json_pointer = "/version"

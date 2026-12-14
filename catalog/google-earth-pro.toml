@@ -1,0 +1,23 @@
+id = "google-earth-pro"
+name = "Google Earth Pro"
+bundle_id = "com.Google.GoogleEarthPro"
+install_path = "/Applications/Google Earth Pro.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "EQHXZ8M8AV"
+
+vendor = "Google"
+homepage_url = "https://www.google.com/earth/"
+category = "utility"
+tags = ["utility", "maps", "geospatial"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-earth-pro.png"
+logo_sha256 = "a6b5acc3d57493d3c001371458fd15b77971b6a589f94d107a29cb490a907d7d"
+last_verified_at = "2026-12-13"
+[download_url]
+x86_64 = "https://dl.google.com/dl/earth/client/advanced/current/googleearthpromac-intel-7.3.7.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/google-earth-pro.json"
+json_pointer = "/version"

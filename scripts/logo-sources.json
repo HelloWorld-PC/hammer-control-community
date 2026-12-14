@@ -49,6 +49,11 @@
     "source": "https://github.com/TypesettingTools/Aegisub/releases/download/v3.5.1/Aegisub-3.5.1-arm64.dmg",
     "sha256": "ea11c8c5c4309076641f482623f26ccaf7e0e02d517b875a86d2a2f4c991da31"
   },
+  "aerial": {
+    "kind": "installer",
+    "source": "https://github.com/AerialScreensaver/Aerial/releases/download/v4.2.0/Aerial-4.2.0.zip",
+    "sha256": "b69e2a11fb77ec781e15b0a326d6c30b8510d5afe0ac8a76e8bd784c9f93ce72"
+  },
   "affinity": {
     "kind": "installer",
     "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Affinity%20Store%205004.zip",
@@ -884,6 +889,11 @@
     "source": "https://dl.google.com/drive-file-stream/GoogleDrive.dmg",
     "sha256": "75620c6ee9b7cc1946252ce5e02e19c5272d575b1ee02c347f709ca8d9ceb50e"
   },
+  "google-earth-pro": {
+    "kind": "installer",
+    "source": "https://dl.google.com/dl/earth/client/advanced/current/googleearthpromac-intel-7.3.7.dmg",
+    "sha256": "a6b5acc3d57493d3c001371458fd15b77971b6a589f94d107a29cb490a907d7d"
+  },
   "google-gemini": {
     "kind": "installer",
     "source": "https://dl.google.com/release2/j33ro/release/Gemini.dmg",
@@ -1179,6 +1189,11 @@
     "source": "https://github.com/kaikramer/keystore-explorer/releases/download/v5.7.1/kse-571-arm64.dmg",
     "sha256": "a50a7274bcb0566c74110740b724e202cb39fe220ba057827de4c4e659d777ce"
   },
+  "kid3": {
+    "kind": "installer",
+    "source": "https://downloads.sourceforge.net/kid3/kid3-3.10.2-Darwin-arm64.dmg",
+    "sha256": "4e4f0980321d3c6fed9452ddcad90b0b2e77f0553f78b722f413beb24a3ded5e"
+  },
   "kiro": {
     "kind": "installer",
     "source": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.25/kiro-ide-1.7.25-stable-darwin-arm64.dmg",
@@ -1253,6 +1268,11 @@
     "kind": "installer",
     "source": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-7.0.dmg",
     "sha256": "662b0efeceb7f9f23ff7aaf88e85c7598bdd798e1517c1bfb16514888b4f0c25"
+  },
+  "llama": {
+    "kind": "installer",
+    "source": "https://github.com/ggml-org/Llama-macOS/releases/download/0.51.1/Llama.dmg",
+    "sha256": "b6c2d9d345744a36b992f0519d1df570197dbc06f03089fe608c6c4874f40e72"
   },
   "lm-studio": {
     "kind": "installer",
@@ -1828,6 +1848,11 @@
     "kind": "installer",
     "source": "https://proton.me/download/mail/macos/1.16.1/ProtonMail-desktop.dmg",
     "sha256": "0e40f02a4297d2f78c071f3ecc4859ae9357894f986322ebaf998425f7ac996b"
+  },
+  "proton-mail-bridge": {
+    "kind": "installer",
+    "source": "https://github.com/ProtonMail/proton-bridge/releases/download/v3.27.2/Bridge-Installer.dmg",
+    "sha256": "5d230de8b8902d279863dcd66fbaa0ebfcc137b61892eee5643a157664208b0a"
   },
   "proton-pass": {
     "kind": "installer",
@@ -2418,6 +2443,11 @@
     "kind": "installer",
     "source": "https://swupdate.sparklabs.com/download/mac/release/viscosity/Viscosity%201.13.3.dmg",
     "sha256": "e909f79d66880b8124b3210b6df9fce99546175e28bcee6b82be4d8fff8fc61e"
+  },
+  "visualvm": {
+    "kind": "installer",
+    "source": "https://github.com/oracle/visualvm/releases/download/2.2.2/VisualVM_222.dmg",
+    "sha256": "ee6102aa1ba7461bcec37da02ee5a412963c682761902178e2d76518f6e07d65"
   },
   "vlc": {
     "kind": "installer",

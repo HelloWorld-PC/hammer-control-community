@@ -1,0 +1,26 @@
+id = "jellyfin"
+name = "Jellyfin Server"
+bundle_id = "Jellyfin.Server"
+install_path = "/Applications/Jellyfin.app"
+installer_type = "dmg"
+expected_team_id = "6YC6EAV7ES"
+
+vendor = "Jellyfin"
+homepage_url = "https://jellyfin.org/"
+category = "utility"
+tags = ["utility", "media-server"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jellyfin.png"
+logo_sha256 = "3f0957586f73416509d6e7a5c566b0c6885c2441ae261955fbef7f9fb42a3597"
+sha256_arm64 = "504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d"
+sha256_x86_64 = "333d73eb745b5545168e05d8c79141b53c0693fd5df33add1d1afaf0d8c2a8b8"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://repo.jellyfin.org/files/server/macos/stable/v12.4/arm64/jellyfin_12.4-arm64.dmg"
+x86_64 = "https://repo.jellyfin.org/files/server/macos/stable/v12.4/amd64/jellyfin_12.4-amd64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/jellyfin.json"
+json_pointer = "/version"

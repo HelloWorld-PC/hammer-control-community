@@ -44,6 +44,11 @@
     "source": "https://github.com/TypesettingTools/Aegisub/releases/download/v3.5.1/Aegisub-3.5.1-arm64.dmg",
     "sha256": "ea11c8c5c4309076641f482623f26ccaf7e0e02d517b875a86d2a2f4c991da31"
   },
+  "affinity": {
+    "kind": "installer",
+    "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Affinity%20Store%205004.zip",
+    "sha256": "f980de3e4a5cb56bb145f293fc5e635eac4255fa8273a75fbcb9334ade981d74"
+  },
   "affinity-designer": {
     "kind": "installer",
     "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Designer%202%20Affinity%20Store%203782.zip",
@@ -509,6 +514,11 @@
     "source": "https://www.dbvis.com/product_download/dbvis-26.3.1/media/dbvis_macos-aarch64_26_3_1.dmg",
     "sha256": "866a9660d8adaf554330e5434f64699283390d8e3239f9a994b5a0f06b15e6ef"
   },
+  "dbx": {
+    "kind": "installer",
+    "source": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.dmg",
+    "sha256": "6b6e92a98535054234abfbb5628b3b5f79a36ff0a2f6609dfd527b10a3c5a00b"
+  },
   "deepl": {
     "kind": "installer",
     "source": "https://www.deepl.com/macos/download/26.11/23117384962/DeepL.dmg",
@@ -568,6 +578,11 @@
     "kind": "installer",
     "source": "https://dl.duosecurity.com/DuoDesktop-7.24.0.0.pkg",
     "sha256": "5d40f764f7b2f991b0180303644be2f4bf4d9ee4d426ccb5ea3745c38809dc04"
+  },
+  "easydict": {
+    "kind": "installer",
+    "source": "https://github.com/tisfeng/Easydict/releases/download/2.28.1/Easydict.dmg",
+    "sha256": "627b6558bef6fccf6f774b0737eb1c5f10849dee0b68f4431c14a4b17e2827ea"
   },
   "easyfind": {
     "kind": "installer",
@@ -894,6 +909,11 @@
     "source": "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
     "sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
   },
+  "jellyfin": {
+    "kind": "installer",
+    "source": "https://repo.jellyfin.org/files/server/macos/stable/v12.4/arm64/jellyfin_12.4-arm64.dmg",
+    "sha256": "3f0957586f73416509d6e7a5c566b0c6885c2441ae261955fbef7f9fb42a3597"
+  },
   "jetbrains-air": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/air/installers/macos_aarch64/Air-262.834.70-aarch64.dmg",
@@ -1054,10 +1074,20 @@
     "source": "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg",
     "sha256": "40a3a755745c2fb685a39b69459d32edac7e6ae9a4028d6e3c927cfd2006191f"
   },
+  "mac-mouse-fix": {
+    "kind": "installer",
+    "source": "https://github.com/noah-nuebling/mac-mouse-fix/releases/download/3.1.0/MacMouseFixApp.zip",
+    "sha256": "3abb3a8fb8a3c2c70356272c9da206a86fe1368d32c986bbe7061d0fdd7710cc"
+  },
   "maccy": {
     "kind": "installer",
     "source": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
     "sha256": "fb2765a1aade814e0ac1d88ac40eeaa322295df0835f65a834179944970f3467"
+  },
+  "macpacker": {
+    "kind": "installer",
+    "source": "https://github.com/sarensw/MacPacker/releases/download/v1.4.0/MacPacker_v1.4.0.zip",
+    "sha256": "5a5321d52e15ab8c9896be79d651b161e7f0747d484ad10953a44374a035faf3"
   },
   "macpass": {
     "kind": "installer",
@@ -1078,6 +1108,11 @@
     "kind": "installer",
     "source": "https://github.com/Kruszoneq/macUSB/releases/download/v2.6/macUSB.2.6.dmg",
     "sha256": "23a4d0fa12d93f0ec968e103eb3b426e86edce68aa5ef4004b2b1f14c4b35f61"
+  },
+  "macwhisper": {
+    "kind": "installer",
+    "source": "https://cdn.macwhisper.com/macwhisper/MacWhisper-1630.zip",
+    "sha256": "af3bfb89cd1917bad31ddb24af9d227912bff8b61a78c1dc3ffb1ae4bdd49f3c"
   },
   "malwarebytes": {
     "kind": "installer",
@@ -1319,6 +1354,11 @@
     "source": "https://builds.parsec.app/package/parsec-macos.pkg",
     "sha256": "0b9fd8429e23a691fe566d5f1b6bf4caf57c596bd28c084ba6abeba1d499ec94"
   },
+  "paseo": {
+    "kind": "installer",
+    "source": "https://github.com/getpaseo/paseo/releases/download/v0.21.2/Paseo-0.21.2-arm64.dmg",
+    "sha256": "1c7e75cda7a4ada0cccb25f9cc8b9f5f913f81cc7a7777b165d726d06cde3c15"
+  },
   "pdf-expert": {
     "kind": "installer",
     "source": "https://downloads.pdfexpert.com/pem3/versions/1187/PDFExpert.zip",
@@ -1473,6 +1513,11 @@
     "kind": "installer",
     "source": "https://github.com/sbarex/QLMarkdown/releases/download/1.5.7/QLMarkdown.zip",
     "sha256": "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a"
+  },
+  "r-app": {
+    "kind": "installer",
+    "source": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/base/R-4.6.2-arm64.pkg",
+    "sha256": "b63b44115e017adf30f04af630df039b9f88fdeb68b1f1d04a02104c8c3f5dc7"
   },
   "radix": {
     "kind": "installer",
@@ -1923,6 +1968,11 @@
     "kind": "installer",
     "source": "https://github.com/koush/vysor.io/releases/download/v6.0.23/Vysor-darwin-arm64-6.0.23.zip",
     "sha256": "d44f4788a56c94ee56133b82f23734ff5c6dcd880ebae34973574e4172c57d7c"
+  },
+  "wailbrew": {
+    "kind": "installer",
+    "source": "https://github.com/wickenico/WailBrew/releases/download/v0.15.5/wailbrew-v0.15.5.zip",
+    "sha256": "7e7ca493cfee14ea2f935c19bcbc4e4f942fc466665732d30280107f61c4368c"
   },
   "warp": {
     "kind": "installer",

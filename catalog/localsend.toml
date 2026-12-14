@@ -1,0 +1,24 @@
+id = "localsend"
+name = "LocalSend"
+bundle_id = "org.localsend.localsendApp"
+install_path = "/Applications/LocalSend.app"
+installer_type = "dmg"
+expected_team_id = "3W7H4PYMCV"
+
+vendor = "LocalSend"
+homepage_url = "https://localsend.org/"
+category = "utility"
+tags = ["utility", "file-transfer"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/localsend.png"
+logo_sha256 = "a59e2f96e13ef27de61f04e1f3db419ad27fb8df7d4e925f6d695b8b55e3d370"
+sha256_universal = "92e70bef9a521623de8e2575fe2f2092e72e72fa7c5482b8b4db3ce6a6649b8c"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/localsend.json"
+json_pointer = "/version"

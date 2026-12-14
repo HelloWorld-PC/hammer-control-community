@@ -2,7 +2,7 @@
 # The mounted app is Grok Build.app with CFBundleIdentifier
 # com.todesktop.230313mzl4w4u92, CFBundleName Cursor, Team ID VDXQ22DGB9.
 id = "cursor"
-name = "Cursor"
+name = "Grok Build"
 bundle_id = "com.todesktop.230313mzl4w4u92"
 install_path = "/Applications/Cursor.app"
 installer_type = "dmg"

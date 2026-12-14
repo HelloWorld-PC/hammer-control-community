@@ -61,7 +61,7 @@ struct OverviewView: View {
             .padding(.horizontal, Layout.horizontal)
             .padding(.vertical, 12)
         }
-        .frame(minHeight: 280, maxHeight: 480)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var setupPrompt: some View {

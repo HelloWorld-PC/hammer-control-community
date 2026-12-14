@@ -18,11 +18,11 @@ helper is the only root component and checks the caller's code signature.
 ## Build and signature
 
 ```sh
-codesign --verify --deep --strict --verbose=2 "build/Hammer Control.app"
-codesign -dv --verbose=4 "build/Hammer Control.app" 2>&1 | rg 'Identifier|TeamIdentifier|Runtime'
-pkgutil --check-signature build/HammerControl-0.2.5.pkg
-spctl --assess --type install -vv build/HammerControl-0.2.5.pkg
-xcrun stapler validate build/HammerControl-0.2.5.pkg
+codesign --verify --deep --strict --verbose=2 "build/Hammer Control Community.app"
+codesign -dv --verbose=4 "build/Hammer Control Community.app" 2>&1 | rg 'Identifier|TeamIdentifier|Runtime'
+pkgutil --check-signature build/HammerControl-Community-0.3.5.pkg
+spctl --assess --type install -vv build/HammerControl-Community-0.3.5.pkg
+xcrun stapler validate build/HammerControl-Community-0.3.5.pkg
 ```
 
 Expected:
@@ -36,7 +36,7 @@ Expected:
 ## Pkg payload
 
 ```sh
-pkgutil --payload-files build/HammerControl-0.2.5.pkg
+pkgutil --payload-files build/HammerControl-Community-0.3.5.pkg
 ```
 
 Confirm exactly one app, one engine, one helper, two launchd jobs and the

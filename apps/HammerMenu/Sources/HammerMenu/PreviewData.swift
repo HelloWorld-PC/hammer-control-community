@@ -5,7 +5,7 @@ enum PreviewData {
     static var status: StatusReport {
         let json = """
         {
-          "engine_version": "0.2.5",
+          "engine_version": "0.3.5",
           "last_run": 1765500000,
           "pending_updates": [
             {
@@ -103,7 +103,7 @@ enum PreviewData {
     static var doctor: DoctorReport {
         let json = """
         {
-          "engine_version": "0.2.5",
+          "engine_version": "0.3.5",
           "checks": [
             { "name": "platform", "status": "ok", "detail": "macOS 15.2 on arm64" },
             { "name": "catalog", "status": "ok", "detail": "signed catalog loaded" },

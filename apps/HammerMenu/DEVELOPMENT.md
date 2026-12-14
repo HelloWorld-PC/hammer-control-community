@@ -39,7 +39,7 @@ output, launch demo mode:
 ```sh
 swift run HammerMenu --demo
 # or from the built app
-open "build/Hammer Control.app" --args --demo
+open "build/Hammer Control Community.app" --args --demo
 ```
 
 Demo mode never runs the engine. It is for screenshots and layout feedback.
@@ -133,13 +133,13 @@ execution. Add a test here for any non-UI behavior.
 From the repo root:
 
 ```sh
-UNIVERSAL=1 packaging/build-hammer-control-pkg.sh 0.2.5
-open "build/Hammer Control.app"
+UNIVERSAL=1 packaging/build-hammer-control-pkg.sh 0.3.5
+open "build/Hammer Control Community.app"
 ```
 
 The script builds the app, stages the engine, helper, LaunchDaemons, the bundled
 swiftDialog copy, signs the app and binaries, and writes one pkg at
-`build/HammerControl-0.2.5.pkg`.
+`build/HammerControl-Community-0.3.5.pkg`.
 
 If swiftDialog is not installed locally, set `DIALOG_APP` to a `Dialog.app`
 bundle. The release workflow downloads a pinned swiftDialog 2.5.6 build.
@@ -147,7 +147,7 @@ bundle. The release workflow downloads a pinned swiftDialog 2.5.6 build.
 ## Install the one pkg locally
 
 ```sh
-sudo installer -pkg build/HammerControl-0.2.5.pkg -target /
+sudo installer -pkg build/HammerControl-Community-0.3.5.pkg -target /
 ```
 
 This installs:

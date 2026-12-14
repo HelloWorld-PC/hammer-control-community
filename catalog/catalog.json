@@ -945,6 +945,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "canva",
+        "name": "Canva",
+        "bundle_id": "com.canva.CanvaDesktop",
+        "install_path": "/Applications/Canva.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/canva.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://desktop-release.canva.com/Canva-1.129.0-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5HD2ARTBFS",
+        "sha256_universal": "2f2aa0b64d8ca7e3ca4851f10d70f147a453704748ddd6b4ad087dc1cd6a529a",
+        "blocking_processes": [],
+        "vendor": "Canva",
+        "homepage_url": "https://www.canva.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/canva.png",
+        "logo_sha256": "111ab35b592e0d0247dbb073f65904d29d6b05294700c513cde183df7285a260",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "design"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "capcut",
         "name": "CapCut",
         "bundle_id": "com.lemon.lvoverseas",
@@ -2102,6 +2132,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "flux-app",
+        "name": "Flux",
+        "bundle_id": "org.herf.Flux",
+        "install_path": "/Applications/Flux.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/flux-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://justgetflux.com/mac/Flux42.5.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VZKSA7H9J9",
+        "sha256_universal": "1398470a1940f84a79b243f7caed18c3049464eb044c982f012d4ab2ee007f66",
+        "blocking_processes": [],
+        "vendor": "Justgetflux",
+        "homepage_url": "https://justgetflux.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flux-app.png",
+        "logo_sha256": "5c036d6f7160227ec48aac44aa3509cc7133ff3c7ef3572f6cda09259ca76d76",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "fork",
         "name": "Fork",
         "bundle_id": "com.DanPristupov.Fork",
@@ -2618,6 +2677,35 @@
           "kubernetes"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "hex-fiend",
+        "name": "Hex Fiend",
+        "bundle_id": "com.ridiculousfish.HexFiend",
+        "install_path": "/Applications/Hex Fiend.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hex-fiend.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/hexfiend/HexFiend/releases/download/v2.18.1/Hex_Fiend_2.18.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "QK92QP33YN",
+        "sha256_universal": "837041623a21eaae59b9b6c0bb7f75533938ab96580861ee7e276bb926e0e076",
+        "blocking_processes": [],
+        "vendor": "Hexfiend",
+        "homepage_url": "https://hexfiend.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hex-fiend.png",
+        "logo_sha256": "1bb0e5c79c34d9b57c904b518c9a2fbdd5f39ca08b3486b090bf80337dd91ec6",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -3730,6 +3818,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "malwarebytes",
+        "name": "Malwarebytes",
+        "bundle_id": "com.malwarebytes.mbam.frontend.application",
+        "install_path": "/Applications/Malwarebytes.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/malwarebytes.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://data-cdn.mbamupdates.com/web/mb5_mac/Malwarebytes-Mac-5.31.0.4441.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "GVZRY6KDKR",
+        "sha256_universal": "a306e79127e0b235f38bdc5703a6fdaa022a1a991be438286cd92c571f5bc0f8",
+        "blocking_processes": [],
+        "vendor": "Malwarebytes",
+        "homepage_url": "https://www.malwarebytes.com/mac/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/malwarebytes.png",
+        "logo_sha256": "145e3b73f56e991303da88347b1d6ac985e66b7bc74f4657f4dc96730879ac7b",
+        "category": "security_agent",
+        "tags": [
+          "security"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "markdown-preview",
         "name": "Markdown Preview",
         "bundle_id": "doc.md-preview",
@@ -3919,6 +4036,35 @@
         "relaunch_apps": [
           "Microsoft Teams"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "miro",
+        "name": "Miro",
+        "bundle_id": "com.electron.realtimeboard",
+        "install_path": "/Applications/Miro.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/miro.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg",
+          "x86_64": "https://desktop.miro.com/platforms/darwin/Install-Miro.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "M3GM7MFY7U",
+        "blocking_processes": [],
+        "vendor": "Miro",
+        "homepage_url": "https://miro.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/miro.png",
+        "logo_sha256": "3037c423534a950ad92590a6e05fad6260237d6a68f4d89383c7cabb34c01c75",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -4634,6 +4780,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "pdf-expert",
+        "name": "PDF Expert",
+        "bundle_id": "com.readdle.PDFExpert-Mac",
+        "install_path": "/Applications/PDF Expert.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/pdf-expert.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://downloads.pdfexpert.com/pem3/versions/1187/PDFExpert.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "3L68KQB4HG",
+        "sha256_universal": "1e3f14f1d62d0e508d35acebfec9b0e8cf5a176fd2b8caf3da911d80441f3c20",
+        "blocking_processes": [],
+        "vendor": "Pdfexpert",
+        "homepage_url": "https://pdfexpert.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pdf-expert.png",
+        "logo_sha256": "969cb992ca3dd8115f471909e73fa7fb61871e1fe15c16ae8f22217ebe76a55d",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "pdf"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "pgadmin4",
         "name": "pgAdmin 4",
         "bundle_id": "org.pgadmin.pgadmin4",
@@ -4754,6 +4931,37 @@
           "developer-tools",
           "containers",
           "virtualization"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "porting-kit",
+        "name": "Porting Kit",
+        "bundle_id": "com.paulthetall.portingkit",
+        "install_path": "/Applications/Porting Kit.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/porting-kit.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/vitor251093/porting-kit-releases/releases/download/v6.7.0/Porting.Kit-6.7.0-arm64.dmg",
+          "x86_64": "https://github.com/vitor251093/porting-kit-releases/releases/download/v6.7.0/Porting.Kit-6.7.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "45WEPZ3433",
+        "sha256_arm64": "7e33b70e326c7e5a99c531b65b678b605c44aaa107f51688777ad5dd9e5fbf5a",
+        "sha256_x86_64": "2f19f92a26d464815e10c41e2a4bda5a506ad612415bf0f0c824e5fcec36b0ab",
+        "blocking_processes": [],
+        "vendor": "Portingkit",
+        "homepage_url": "https://portingkit.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/porting-kit.png",
+        "logo_sha256": "0937050ac5f923d0653752072d17f3f788d0eb537ff8fcb1ebc614963a533ab1",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -5237,6 +5445,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "reaper",
+        "name": "REAPER",
+        "bundle_id": "com.cockos.reaper",
+        "install_path": "/Applications/REAPER.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/reaper.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dlcf.reaper.fm/7.x/reaper786_universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Y3T58622SG",
+        "sha256_universal": "259f140eccd919b57d1faf5b2851a35ca077dd9993ca7cc5eb28d6d57b777866",
+        "blocking_processes": [],
+        "vendor": "Reaper",
+        "homepage_url": "https://www.reaper.fm/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/reaper.png",
+        "logo_sha256": "3a08d2145bf0b216ac9a2dc45fcdf7be8ea417c1bdc55d2b773b3da4070a4d16",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git",
+          "audio"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "rectangle",
         "name": "Rectangle",
         "bundle_id": "com.knollsoft.Rectangle",
@@ -5519,6 +5757,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "shotcut",
+        "name": "shotcut",
+        "bundle_id": "com.meltytech.Shotcut",
+        "install_path": "/Applications/Shotcut.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/shotcut.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-macos-26.11.15.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Y6RX44QG2G",
+        "sha256_universal": "664c6ea4195d58dbf3fd43f3d74ae46d59b6310f9ac628d5e70a8e2786a4f80b",
+        "blocking_processes": [],
+        "vendor": "Shotcut",
+        "homepage_url": "https://www.shotcut.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/shotcut.png",
+        "logo_sha256": "54cbf7caaeefe2915f660d87c448cfdf3fb140d7739de13a260f9493edc27c8c",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "shottr",
         "name": "Shottr",
         "bundle_id": "cc.ffitch.shottr",
@@ -5715,6 +5983,36 @@
           "utility",
           "system-monitor",
           "menu-bar"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "sublime-merge",
+        "name": "Sublime Merge",
+        "bundle_id": "com.sublimemerge",
+        "install_path": "/Applications/Sublime Merge.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/sublime-merge.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.sublimetext.com/sublime_merge_build_2136_mac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "Z6D26JE4Y4",
+        "sha256_universal": "8b08e8a15a15f680002839afc76624e1a9895515b48b8cc41867e4c292648110",
+        "blocking_processes": [],
+        "vendor": "Sublimemerge",
+        "homepage_url": "https://www.sublimemerge.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sublime-merge.png",
+        "logo_sha256": "fafde15722cb4e846c628bc74339f4751430c6245a6d7b3dfb865caf175ba681",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -7073,6 +7371,6 @@
       }
     ]
   },
-  "signature": "f3be41f44ea2289545e6cba6eaadf5a2d82ca3da6e778edba894a6e67fa98d9872b543dbd94efda22176ab5743c5e617668c572ba0a086c7a5de9c269d64f701",
-  "generated_at": "2026-12-14T00:25:38.38637Z"
+  "signature": "15a7b7bca12975a95cba358e69bffcba88df2376b03fdb59390a318370721d375a8ec57e4b0792966032cd6765bbea108a1826ca09e05287ea5e806c22ec9e0b",
+  "generated_at": "2026-12-14T00:28:16.172047Z"
 }

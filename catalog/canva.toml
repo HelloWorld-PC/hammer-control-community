@@ -1,0 +1,26 @@
+# Generated from Installomator label "canva" and Homebrew cask "canva".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "canva"
+name = "Canva"
+bundle_id = "com.canva.CanvaDesktop"
+install_path = "/Applications/Canva.app"
+installer_type = "dmg"
+expected_team_id = "5HD2ARTBFS"
+
+vendor = "Canva"
+homepage_url = "https://www.canva.com/"
+category = "productivity"
+tags = ["productivity", "design"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/canva.png"
+logo_sha256 = "111ab35b592e0d0247dbb073f65904d29d6b05294700c513cde183df7285a260"
+sha256_universal = "2f2aa0b64d8ca7e3ca4851f10d70f147a453704748ddd6b4ad087dc1cd6a529a"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://desktop-release.canva.com/Canva-1.129.0-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/canva.json"
+json_pointer = "/version"

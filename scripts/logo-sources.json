@@ -144,6 +144,11 @@
     "source": "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg",
     "sha256": "1c61b8e159dd08e1c4b724fd3b2ed54869a596bb04581f4d9fa1539b95663970"
   },
+  "canva": {
+    "kind": "installer",
+    "source": "https://desktop-release.canva.com/Canva-1.129.0-universal.dmg",
+    "sha256": "111ab35b592e0d0247dbb073f65904d29d6b05294700c513cde183df7285a260"
+  },
   "capcut": {
     "kind": "installer",
     "source": "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/packages/CapCut_9_9_0_4841_capcutpc_0_creatortool_nosandbox.dmg",
@@ -319,6 +324,11 @@
     "source": "https://download.mozilla.org/?product=firefox-pkg-latest-ssl&os=osx&lang=en-US",
     "sha256": "8988b8811537599458f98ebb8304948125db39328f0fb448190e145afd219e5b"
   },
+  "flux-app": {
+    "kind": "installer",
+    "source": "https://justgetflux.com/mac/Flux42.5.zip",
+    "sha256": "5c036d6f7160227ec48aac44aa3509cc7133ff3c7ef3572f6cda09259ca76d76"
+  },
   "fork": {
     "kind": "installer",
     "source": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg",
@@ -398,6 +408,11 @@
     "kind": "installer",
     "source": "https://github.com/headlamp-k8s/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-mac-arm64.dmg",
     "sha256": "5b9b0d0e4efc6e7a2bf889ce3a7cf0561ecdaeeb875689bcfe3a97dcb821d8b9"
+  },
+  "hex-fiend": {
+    "kind": "installer",
+    "source": "https://github.com/hexfiend/HexFiend/releases/download/v2.18.1/Hex_Fiend_2.18.1.dmg",
+    "sha256": "1bb0e5c79c34d9b57c904b518c9a2fbdd5f39ca08b3486b090bf80337dd91ec6"
   },
   "hiddenbar": {
     "kind": "installer",
@@ -574,6 +589,11 @@
     "source": "https://github.com/Kruszoneq/macUSB/releases/download/v2.6/macUSB.2.6.dmg",
     "sha256": "23a4d0fa12d93f0ec968e103eb3b426e86edce68aa5ef4004b2b1f14c4b35f61"
   },
+  "malwarebytes": {
+    "kind": "installer",
+    "source": "https://data-cdn.mbamupdates.com/web/mb5_mac/Malwarebytes-Mac-5.31.0.4441.pkg",
+    "sha256": "145e3b73f56e991303da88347b1d6ac985e66b7bc74f4657f4dc96730879ac7b"
+  },
   "markdown-preview": {
     "kind": "installer",
     "source": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.77/Markdown-Preview.dmg",
@@ -603,6 +623,11 @@
     "kind": "installer",
     "source": "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg",
     "sha256": "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
+  },
+  "miro": {
+    "kind": "installer",
+    "source": "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg",
+    "sha256": "3037c423534a950ad92590a6e05fad6260237d6a68f4d89383c7cabb34c01c75"
   },
   "mist": {
     "kind": "installer",
@@ -714,6 +739,11 @@
     "source": "https://builds.parsec.app/package/parsec-macos.pkg",
     "sha256": "0b9fd8429e23a691fe566d5f1b6bf4caf57c596bd28c084ba6abeba1d499ec94"
   },
+  "pdf-expert": {
+    "kind": "installer",
+    "source": "https://downloads.pdfexpert.com/pem3/versions/1187/PDFExpert.zip",
+    "sha256": "969cb992ca3dd8115f471909e73fa7fb61871e1fe15c16ae8f22217ebe76a55d"
+  },
   "pgadmin4": {
     "kind": "installer",
     "source": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
@@ -733,6 +763,11 @@
     "kind": "installer",
     "source": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
     "sha256": "141a8091bff92ab29cfce09db2d69c9142231aaaf74e8d0648e9a6347f4540df"
+  },
+  "porting-kit": {
+    "kind": "installer",
+    "source": "https://github.com/vitor251093/porting-kit-releases/releases/download/v6.7.0/Porting.Kit-6.7.0-arm64.dmg",
+    "sha256": "0937050ac5f923d0653752072d17f3f788d0eb537ff8fcb1ebc614963a533ab1"
   },
   "postgres-app": {
     "kind": "installer",
@@ -809,6 +844,11 @@
     "source": "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0",
     "sha256": "ea2a0fac72608bd3197bcf8f2527c897bfbc42d6c4120c62aee07b2f366b72b1"
   },
+  "reaper": {
+    "kind": "installer",
+    "source": "https://dlcf.reaper.fm/7.x/reaper786_universal.dmg",
+    "sha256": "3a08d2145bf0b216ac9a2dc45fcdf7be8ea417c1bdc55d2b773b3da4070a4d16"
+  },
   "rectangle": {
     "kind": "installer",
     "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.dmg",
@@ -854,6 +894,11 @@
     "source": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip",
     "sha256": "9fb79cf310a88fa6bd30a5de9fa3ef8dff3733f332e0f2e9b9fa8cc5a2516c6d"
   },
+  "shotcut": {
+    "kind": "installer",
+    "source": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-macos-26.11.15.dmg",
+    "sha256": "54cbf7caaeefe2915f660d87c448cfdf3fb140d7739de13a260f9493edc27c8c"
+  },
   "shottr": {
     "kind": "installer",
     "source": "https://shottr.cc/dl/Shottr-1.10.0b.dmg",
@@ -883,6 +928,11 @@
     "kind": "installer",
     "source": "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg",
     "sha256": "218f5ee9095b19afd1bf08e352226eb3b6d6a4e7c9eef6d25643d07cab6be5aa"
+  },
+  "sublime-merge": {
+    "kind": "installer",
+    "source": "https://download.sublimetext.com/sublime_merge_build_2136_mac.zip",
+    "sha256": "fafde15722cb4e846c628bc74339f4751430c6245a6d7b3dfb865caf175ba681"
   },
   "sublime-text": {
     "kind": "installer",

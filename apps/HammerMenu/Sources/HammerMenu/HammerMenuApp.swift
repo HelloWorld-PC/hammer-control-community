@@ -8,12 +8,8 @@ struct HammerMenuApp: App {
     @StateObject private var model = StatusModel.shared
 
     var body: some Scene {
-        Settings {
-            EmptyView()
-        }
-
         #if ENTERPRISE
-            Window("Hammer Control Enterprise", id: "enterprise") {
+            Window("Hammer Control", id: "enterprise") {
                 EnterpriseWindowView(model: model)
             }
             .defaultSize(width: 1080, height: 720)

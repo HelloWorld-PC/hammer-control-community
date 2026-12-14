@@ -9,10 +9,29 @@ struct AppsView: View {
             VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
                 if let status = model.status {
                     if status.managedApps.isEmpty {
-                        EmptyStateView(
-                            icon: "checkmark.shield",
-                            title: "No managed apps",
-                            message: "Apps managed by Jamf or another MDM appear here separately from Hammer updates."
+                        EmptyStatePanel(
+                            icon: "checkmark.shield.fill",
+                            title: "No MDM-managed apps",
+                            message: "Apps owned by Jamf, the App Store or softwareupdate appear here and stay out of Hammer updates.",
+                            facts: [
+                                EmptyStateFact(
+                                    icon: "arrow.down.circle",
+                                    label: "Hammer updates",
+                                    value: "\(status.pendingCount) pending"
+                                ),
+                                EmptyStateFact(
+                                    icon: "building.2",
+                                    label: "Managed elsewhere",
+                                    value: "\(status.managedApps.count)"
+                                ),
+                                EmptyStateFact(
+                                    icon: "shippingbox",
+                                    label: "Catalog",
+                                    value: status.catalog == nil ? "Not loaded" : "Signed"
+                                ),
+                            ],
+                            actionTitle: "Check now",
+                            action: { Task { await model.refreshNow() } }
                         )
                     } else {
                         header(status)

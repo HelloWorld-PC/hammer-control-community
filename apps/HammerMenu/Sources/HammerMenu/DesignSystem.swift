@@ -47,13 +47,22 @@ struct PanelBackground: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        LinearGradient(
-            colors: colorScheme == .dark
-                ? [Color(nsColor: .windowBackgroundColor), Color.black.opacity(0.18)]
-                : [Color(red: 0.992, green: 0.988, blue: 0.976), Color(red: 0.965, green: 0.955, blue: 0.930)],
-            startPoint: .top,
-            endPoint: .bottom
-        )
+        ZStack {
+            LinearGradient(
+                colors: colorScheme == .dark
+                    ? [Color(nsColor: .windowBackgroundColor), Color.black.opacity(0.22)]
+                    : [Color(red: 0.992, green: 0.988, blue: 0.976), Color(red: 0.961, green: 0.949, blue: 0.921)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+
+            RadialGradient(
+                colors: [Brand.forge.opacity(colorScheme == .dark ? 0.14 : 0.08), .clear],
+                center: .topLeading,
+                startRadius: 0,
+                endRadius: 720
+            )
+        }
         .ignoresSafeArea()
     }
 }
@@ -74,11 +83,37 @@ struct Card<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
-                    .fill(Color(nsColor: .controlBackgroundColor).opacity(colorScheme == .dark ? 0.55 : 0.82))
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color(nsColor: .controlBackgroundColor)
+                                    .opacity(colorScheme == .dark ? 0.62 : 0.90),
+                                Color(nsColor: .controlBackgroundColor)
+                                    .opacity(colorScheme == .dark ? 0.40 : 0.66),
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.10 : 0.07))
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(colorScheme == .dark ? 0.16 : 0.62),
+                                Color.primary.opacity(colorScheme == .dark ? 0.06 : 0.05),
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 0.8
+                    )
+            )
+            .shadow(
+                color: .black.opacity(colorScheme == .dark ? 0.16 : 0.04),
+                radius: 12,
+                y: 4
             )
             .cardHover()
     }
@@ -234,6 +269,118 @@ struct IconButton: View {
         .disabled(disabled)
         .help(help)
         .accessibilityLabel(help)
+    }
+}
+
+struct EmptyStateFact: Identifiable {
+    let id = UUID()
+    let icon: String
+    let label: String
+    let value: String
+}
+
+/// A richer empty state for the wide Enterprise tabs: a soft icon aura, a
+/// short explanation, dashboard-style facts and an optional action.
+struct EmptyStatePanel: View {
+    let icon: String
+    let title: String
+    let message: String
+    var facts: [EmptyStateFact] = []
+    var actionTitle: String?
+    var action: (() -> Void)?
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var appeared = false
+
+    var body: some View {
+        VStack(spacing: 16) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [Brand.forge.opacity(0.28), Brand.forge.opacity(0.02)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 108, height: 108)
+                    .blur(radius: 20)
+
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(.ultraThinMaterial)
+                    .frame(width: 56, height: 56)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .strokeBorder(Color.primary.opacity(0.10))
+                    )
+                    .overlay(
+                        Image(systemName: icon)
+                            .font(.system(size: 22, weight: .light))
+                            .foregroundStyle(Brand.forge)
+                    )
+            }
+            .scaleEffect(appeared && !reduceMotion ? 1 : 0.92)
+            .opacity(appeared ? 1 : 0)
+
+            VStack(spacing: 5) {
+                Text(title)
+                    .font(.system(size: 14, weight: .semibold))
+
+                Text(message)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if !facts.isEmpty {
+                HStack(spacing: 9) {
+                    ForEach(facts) { fact in
+                        VStack(alignment: .leading, spacing: 3) {
+                            Label(fact.label, systemImage: fact.icon)
+                                .font(.system(size: 9, weight: .medium))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+
+                            Text(fact.value)
+                                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                .monospacedDigit()
+                                .lineLimit(1)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(10)
+                        .background(
+                            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                .fill(Color.primary.opacity(0.035))
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                .strokeBorder(Color.primary.opacity(0.06))
+                        )
+                    }
+                }
+                .frame(maxWidth: 560)
+            }
+
+            if let actionTitle, let action {
+                Button(action: action) {
+                    Text(actionTitle)
+                        .font(.system(size: 11, weight: .medium))
+                        .padding(.horizontal, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Brand.forge)
+                .controlSize(.small)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 34)
+        .padding(.horizontal, 18)
+        .onAppear {
+            withAnimation(reduceMotion ? nil : Motion.gentle) {
+                appeared = true
+            }
+        }
     }
 }
 

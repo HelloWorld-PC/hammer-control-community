@@ -276,19 +276,14 @@ struct OverviewView: View {
                                 .foregroundStyle(.tertiary)
                         }
 
-                        Text(catalogHost(catalog))
+                        Text(catalogLabel(catalog))
                             .font(.system(size: 10))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
 
-                        HStack(spacing: 8) {
-                            Text("Loaded \(Format.relative(catalog.loadedAt))")
-                            Text("·")
-                            Text(Format.shortDigest(catalog.digest))
-                        }
-                        .font(.system(size: 10))
-                        .foregroundStyle(.tertiary)
-                        .monospacedDigit()
+                        Text("Loaded \(Format.relative(catalog.loadedAt))")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.tertiary)
                     }
 
                     if !status.managedApps.isEmpty {
@@ -452,8 +447,12 @@ struct OverviewView: View {
         "\(Format.version(update.installedVersion)) → \(Format.version(update.latestVersion))"
     }
 
-    private func catalogHost(_ catalog: CatalogStatus) -> String {
-        URL(string: catalog.source)?.host ?? catalog.source
+    private func catalogLabel(_ catalog: CatalogStatus) -> String {
+        guard let url = URL(string: catalog.source), let host = url.host else {
+            return "Local signed catalog"
+        }
+
+        return host == "github.com" ? "Signed release catalog" : host
     }
 
     private func managerSummary(_ apps: [ManagedApp]) -> String {

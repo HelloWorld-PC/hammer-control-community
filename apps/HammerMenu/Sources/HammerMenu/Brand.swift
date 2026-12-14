@@ -5,6 +5,8 @@ import SwiftUI
 enum Brand {
     static let name = "Hammer Control"
     static let shortName = "Hammer"
+    static let productName = "Hammer Control"
+
     static var displayName: String {
         #if ENTERPRISE
             return "Hammer Control Enterprise"
@@ -155,7 +157,7 @@ struct BrandLockup: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 8) {
-                    Text(Brand.displayName)
+                    Text(Brand.productName)
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(.primary)
 

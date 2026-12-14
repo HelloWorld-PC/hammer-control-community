@@ -61,16 +61,24 @@ struct EnterpriseWindowView: View {
             } else {
                 EnterpriseOnboardingView(
                     model: model,
-                    onComplete: { onboardingComplete = true },
-                    onOpenSettings: {
-                        onboardingComplete = true
-                        section = .settings
-                    }
+                    onComplete: { onboardingComplete = true }
                 )
             }
         }
         .frame(minWidth: 960, minHeight: 640)
         .onAppear {
+            // A persisted completion flag must not open the full shell while
+            // the Mac still has no enrollment or license.
+            var hasAccess = model.enrollment != nil
+
+            if case .licensed = model.licenseState {
+                hasAccess = true
+            }
+
+            if !hasAccess {
+                onboardingComplete = false
+            }
+
             model.refresh()
             model.startAutoRefresh()
         }
@@ -83,7 +91,7 @@ struct EnterpriseWindowView: View {
                     BrandMark(size: 30)
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(Brand.displayName)
+                        Text(Brand.productName)
                             .font(.system(size: 13, weight: .semibold))
                             .lineLimit(1)
 

@@ -51,7 +51,7 @@ struct ActivityView: View {
             .padding(.horizontal, Layout.horizontal)
             .padding(.vertical, 12)
         }
-        .frame(minHeight: 260, maxHeight: 480)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private func runRow(_ run: RunSummary) -> some View {

@@ -329,10 +329,16 @@ struct SettingsView: View {
                         Button {
                             model.downloadLatestEnterprise()
                         } label: {
-                            Label("Download latest version", systemImage: "arrow.down.circle")
+                            if model.installingUpdate {
+                                ProgressView()
+                                    .controlSize(.small)
+                            } else {
+                                Label("Download latest version", systemImage: "arrow.down.circle")
+                            }
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.small)
+                        .disabled(model.installingUpdate)
 
                         Text("Opens the control plane download for your organization. Installer finishes the update.")
                             .font(.system(size: 10))

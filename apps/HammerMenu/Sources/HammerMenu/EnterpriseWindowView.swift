@@ -208,7 +208,7 @@ struct EnterpriseWindowView: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(Brand.forge)
                     .help("Download the latest Enterprise package")
-                    .disabled(model.enterpriseDownloadURL == nil)
+                    .disabled(model.installingUpdate)
                 }
 
                 Text("Update from your control plane")

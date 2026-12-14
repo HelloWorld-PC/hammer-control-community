@@ -113,7 +113,7 @@ rm -rf "$APP" "$PKG"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$BUILD"
 
 cp "$APP_BIN" "$APP/Contents/MacOS/HammerMenu"
-cp "$PACKAGE/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+cp "$PACKAGE/Resources/AppIcon-$FLAVOR_TITLE.icns" "$APP/Contents/Resources/AppIcon.icns"
 NOTES="${RELEASE_NOTES:-$PACKAGE/Resources/RELEASE_NOTES.md}"
 if [ ! -f "$NOTES" ]; then
     echo "missing release notes: $NOTES" >&2

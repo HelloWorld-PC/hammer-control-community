@@ -116,4 +116,4 @@ off in Settings.
 - `Sources/HammerMenu`: SwiftUI views, menu bar app and status model
 - `Tests/HammerMenuCoreTests`: config, status decoding, formatting and process tests
 - `Resources`: app icon
-- `scripts/make-icon.swift`: reproducible icon renderer
+- `scripts/make-icon.swift <output> <community|enterprise>`: reproducible edition-specific icon renderer

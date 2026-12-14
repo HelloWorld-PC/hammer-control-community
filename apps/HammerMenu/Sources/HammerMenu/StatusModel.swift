@@ -1,4 +1,5 @@
 import AppKit
+import CryptoKit
 import Darwin
 import Foundation
 import HammerMenuCore
@@ -832,12 +833,126 @@ final class StatusModel: ObservableObject {
     }
 
     func downloadLatestEnterprise() {
+        guard !installingUpdate else {
+            return
+        }
+
+        guard let enrollment else {
+            openEnterpriseDownloadPage()
+            return
+        }
+
+        guard let base = URL(string: enrollment.controlPlaneURL.trimmingCharacters(in: .whitespacesAndNewlines)) else {
+            error = "The control plane URL is not configured."
+            return
+        }
+
+        let url = base.appendingPathComponent("v1/downloads/macos/enterprise")
+
+        Task {
+            await downloadEnterpriseUpdate(url, token: enrollment.ingestToken)
+        }
+    }
+
+    private func openEnterpriseDownloadPage() {
         guard let url = enterpriseDownloadURL else {
             error = "The control plane URL is not configured."
             return
         }
 
         NSWorkspace.shared.open(url)
+    }
+
+    private func downloadEnterpriseUpdate(_ url: URL, token: String) async {
+        installingUpdate = true
+        updateInstallMessage = nil
+        defer { installingUpdate = false }
+
+        do {
+            var request = URLRequest(url: url)
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            request.timeoutInterval = 120
+
+            let (temporary, response) = try await URLSession.shared.download(for: request)
+
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+                throw UpdateInstallError(message: "The Enterprise download failed.")
+            }
+
+            let version = http.value(forHTTPHeaderField: "X-Hammer-Version")?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let expected = http.value(forHTTPHeaderField: "X-Hammer-SHA256")?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+                .lowercased()
+
+            let data = try Data(contentsOf: temporary)
+
+            if let expected, !expected.isEmpty {
+                let actual = SHA256.hash(data: data)
+                    .map { String(format: "%02x", $0) }
+                    .joined()
+
+                guard actual == expected else {
+                    throw UpdateInstallError(message: "The Enterprise package checksum does not match.")
+                }
+            }
+
+            let directory = FileManager.default.homeDirectoryForCurrentUser
+                .appendingPathComponent("Library/Caches/hammer-control-enterprise/updates", isDirectory: true)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+
+            let name = http.suggestedFilename
+                ?? "HammerControl-Enterprise-\(version ?? "latest").pkg"
+            let destination = directory.appendingPathComponent(name)
+
+            if FileManager.default.fileExists(atPath: destination.path) {
+                try? FileManager.default.removeItem(at: destination)
+            }
+
+            try FileManager.default.moveItem(at: temporary, to: destination)
+
+            if let version, !version.isEmpty {
+                guard let packageVersion = await UpdateInstaller.packageVersion(at: destination),
+                      packageVersion == version
+                else {
+                    throw UpdateInstallError(message: "The Enterprise package version does not match.")
+                }
+            }
+
+            try await verifyDownloadedPackage(destination)
+
+            updateInstallMessage = "Verified. Installer opened."
+            NSWorkspace.shared.open(destination)
+        } catch {
+            updateInstallMessage = "Update failed: \(error.localizedDescription)"
+        }
+    }
+
+    private func verifyDownloadedPackage(_ path: URL) async throws {
+        let signature = await ProcessRunner.run(
+            executable: "/usr/sbin/pkgutil",
+            arguments: ["--check-signature", path.path],
+            timeout: 30
+        )
+
+        switch signature {
+        case .failure(let error):
+            throw UpdateInstallError(message: "The package signature is not valid. \(error.message)")
+        case .success(let output):
+            guard UpdateManifestPolicy.teamID(fromPkgutilOutput: output.stdout) == "PU4229499S" else {
+                throw UpdateInstallError(message: "The package was not signed by the Hammer Control team.")
+            }
+        }
+
+        let assessment = await ProcessRunner.run(
+            executable: "/usr/sbin/spctl",
+            arguments: ["--assess", "--type", "install", "-vv", path.path],
+            timeout: 30
+        )
+
+        if case .failure(let error) = assessment {
+            throw UpdateInstallError(message: "macOS did not accept the package. \(error.message)")
+        }
     }
 
     func openHammerControl() {

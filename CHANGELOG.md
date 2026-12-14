@@ -8,9 +8,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.3.4] - 2026-12-14
 
+### Added
+
+- Community and Enterprise install into separate namespaces: app bundle, engine, helper, socket, launchd labels, support folder, state, logs and cache. Both can live on one Mac.
+- The menu bar icon has a right-click menu with open, settings, check status, check for updates and quit. Uninstall appears only in Community.
+- The Community overview links to the Enterprise landing page.
+- The pkg opens on the Install pane instead of walking through Introduction, Destination Select and Installation Type.
+
 ### Changed
 
+- The project, repository, crates, binaries and environment variables are renamed to Hammer Control. Installed CLIs are `hammer-control-community` and `hammer-control-enterprise`.
 - The edition chip sits next to the Hammer Control name and no longer carries an icon.
+- Refresh switches to Overview so the check status is visible.
+- Community hides the fleet catalog section and says "Everything is up to date".
+- The Enterprise managed profile domain is `com.helloworldpc.hammer-control.enterprise`.
 
 ## [0.3.3] - 2026-12-14
 

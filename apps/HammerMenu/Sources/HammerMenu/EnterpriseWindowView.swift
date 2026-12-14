@@ -15,6 +15,7 @@ struct EnterpriseWindowView: View {
         case updates
         case activity
         case apps
+        case profile
         case settings
         case changelog
         case about
@@ -27,6 +28,7 @@ struct EnterpriseWindowView: View {
             case .updates: return "Updates"
             case .activity: return "Activity"
             case .apps: return "Apps"
+            case .profile: return "Profile"
             case .settings: return "Settings"
             case .changelog: return "Changelog"
             case .about: return "About"
@@ -48,6 +50,7 @@ struct EnterpriseWindowView: View {
             case .updates: return "arrow.down.circle"
             case .activity: return "clock.arrow.circlepath"
             case .apps: return "square.grid.2x2"
+            case .profile: return "person.crop.circle"
             case .settings: return "gearshape"
             case .changelog: return "list.bullet.rectangle"
             case .about: return "info.circle"
@@ -70,7 +73,10 @@ struct EnterpriseWindowView: View {
             } else {
                 EnterpriseOnboardingView(
                     model: model,
-                    onComplete: { onboardingComplete = true }
+                    onComplete: {
+                        onboardingComplete = true
+                        section = .profile
+                    }
                 )
             }
         }
@@ -279,6 +285,9 @@ struct EnterpriseWindowView: View {
         case .apps:
             AppsView(model: model)
                 .frame(maxWidth: .infinity)
+        case .profile:
+            ProfileView(model: model)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .settings:
             SettingsView(
                 model: model,

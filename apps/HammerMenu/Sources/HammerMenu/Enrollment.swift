@@ -13,6 +13,16 @@ struct Enrollment: Codable, Sendable {
         }
     }
 
+    struct User: Codable, Sendable {
+        let name: String
+        let publicId: String
+
+        enum CodingKeys: String, CodingKey {
+            case name
+            case publicId = "public_id"
+        }
+    }
+
     struct Environment: Codable, Sendable {
         let name: String
         let publicId: String
@@ -26,6 +36,7 @@ struct Enrollment: Codable, Sendable {
     }
 
     let organization: Organization
+    let user: User?
     let environment: Environment
     let controlPlaneURL: String
     let dashboardURL: String
@@ -38,6 +49,7 @@ struct Enrollment: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case organization
+        case user
         case environment
         case controlPlaneURL = "control_plane_url"
         case dashboardURL = "dashboard_url"

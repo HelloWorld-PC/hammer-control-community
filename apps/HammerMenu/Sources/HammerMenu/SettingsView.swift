@@ -85,8 +85,7 @@ struct SettingsView: View {
                                 Text("Save changes")
                             }
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Brand.forge)
+                        .buttonStyle(PrimaryActionButtonStyle())
                         .controlSize(.regular)
                         .disabled(saving)
                     }
@@ -363,16 +362,14 @@ struct SettingsView: View {
                                         Label("Update and restart", systemImage: "arrow.down.circle.fill")
                                     }
                                 }
-                                .buttonStyle(.borderedProminent)
-                                .tint(Brand.forge)
+                                .buttonStyle(PrimaryActionButtonStyle())
                                 .controlSize(.small)
                                 .disabled(model.installingUpdate)
                             } else {
                                 Button("Open release") {
                                     model.open(release.url)
                                 }
-                                .buttonStyle(.borderedProminent)
-                                .tint(Brand.forge)
+                                .buttonStyle(PrimaryActionButtonStyle())
                                 .controlSize(.small)
                             }
 

@@ -57,8 +57,7 @@ struct ReleaseNotesView: View {
                     } label: {
                         Label("Open release", systemImage: "arrow.up.right")
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Brand.forge)
+                    .buttonStyle(PrimaryActionButtonStyle())
                     .controlSize(.small)
                 }
                 .padding(.horizontal, Layout.horizontal)

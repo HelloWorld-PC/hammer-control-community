@@ -651,6 +651,7 @@ final class StatusModel: ObservableObject {
 
             let enrollment = Enrollment(
                 organization: claim.organization,
+                user: claim.user,
                 environment: claim.environment,
                 controlPlaneURL: claim.controlPlaneURL,
                 dashboardURL: claim.dashboardURL ?? "https://app.hammercontrol.com",
@@ -944,6 +945,7 @@ final class StatusModel: ObservableObject {
 
 private struct EnrollmentClaimResponse: Decodable {
     let organization: Enrollment.Organization
+    let user: Enrollment.User?
     let environment: Enrollment.Environment
     let controlPlaneURL: String
     let dashboardURL: String?
@@ -955,6 +957,7 @@ private struct EnrollmentClaimResponse: Decodable {
 
     enum CodingKeys: String, CodingKey {
         case organization
+        case user
         case environment
         case controlPlaneURL = "control_plane_url"
         case dashboardURL = "dashboard_url"

@@ -412,8 +412,7 @@ struct ContentView: View {
                             systemImage: model.allPendingDeferred ? "clock" : "arrow.down.circle.fill"
                         )
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Brand.forge)
+                    .buttonStyle(PrimaryActionButtonStyle())
                     .controlSize(.regular)
                     .disabled(
                         model.loading ||

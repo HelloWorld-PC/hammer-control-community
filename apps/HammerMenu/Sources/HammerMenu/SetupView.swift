@@ -54,8 +54,7 @@ struct SetupView: View {
                         Label("Choose hammer-control…", systemImage: "folder")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Brand.forge)
+                    .buttonStyle(PrimaryActionButtonStyle())
                     .controlSize(.regular)
                     .disabled(choosing)
 

@@ -109,6 +109,7 @@ jobs:
           cargo build --release --locked -p hammer-control
           ./target/release/hammer-control pq keygen --out /tmp/patch-keys-a
           ./target/release/hammer-control pq keygen --out /tmp/patch-keys-b
+          ./target/release/hammer-control pq keygen --out /tmp/patch-keys-c
           HAMMER_CONTROL_PQ_PUBKEY="$(cat /tmp/patch-keys-a/pq.pub),$(cat /tmp/patch-keys-b/pq.pub)" cargo build --release --locked -p hammer-control
       - name: Refuse a dev key hidden by whitespace
         run: |
@@ -150,9 +151,9 @@ jobs:
           type = "fixed_url"
           url = "https://example.com/Test-1.2.3.dmg"
           TOML
-          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-a.json --key /tmp/patch-keys-a/catalog.key
-          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-b.json --key /tmp/patch-keys-b/catalog.key
-          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-c.json --key /tmp/patch-keys-c/catalog.key
+          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-a.json --pq-key /tmp/patch-keys-a/pq.key
+          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-b.json --pq-key /tmp/patch-keys-b/pq.key
+          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-c.json --pq-key /tmp/patch-keys-c/pq.key
           ./target/release/hammer-control check --catalog /tmp/catalog-a.json
           ./target/release/hammer-control check --catalog /tmp/catalog-b.json
           if ./target/release/hammer-control check --catalog /tmp/catalog-c.json; then

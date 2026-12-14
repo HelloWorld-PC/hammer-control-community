@@ -144,6 +144,7 @@ pub(crate) fn normalize_base(raw: String) -> Result<String> {
 
 /// The app writes enrollment.json for a self-serve Mac. The LaunchAgents run
 /// without the app, so they read the same file before reporting.
+#[cfg(target_os = "macos")]
 pub(crate) fn enrollment_target() -> Option<(String, String)> {
     let state = hammer_control_macos::state_path().ok()?;
     let path = state.parent()?.join("enrollment.json");

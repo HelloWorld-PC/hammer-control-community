@@ -1,0 +1,26 @@
+# Generated from Installomator label "discordcanary" and Homebrew cask "discord@canary".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "discord-canary"
+name = "Discord Canary"
+bundle_id = "com.hnc.DiscordCanary"
+install_path = "/Applications/Discord Canary.app"
+installer_type = "dmg"
+expected_team_id = "53Q6R32WPB"
+
+vendor = "Discord"
+homepage_url = "https://canary.discord.com/"
+category = "communication"
+tags = ["communication", "chat"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/discord-canary.png"
+logo_sha256 = "2e592f9d56e768fa5fd0f046a7f863852562adc981bfa63a9d057eaef5bbf19b"
+sha256_universal = "63f96c0f1fe88878a5f243ec295f1438f46e43ebbb5c38f16e3a84a6f5d2603c"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1660/DiscordCanary.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/discord@canary.json"
+json_pointer = "/version"

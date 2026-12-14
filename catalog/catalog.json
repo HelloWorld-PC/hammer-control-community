@@ -962,6 +962,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "boop",
+        "name": "Boop",
+        "bundle_id": "com.okatbest.boop",
+        "install_path": "/Applications/Boop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/boop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/IvanMathy/Boop/releases/download/1.4.0/Boop.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "RLZ8XBTX7G",
+        "sha256_universal": "8c4492baf6d5b1d26d157877f53d063259e615d784e8ab4d046d3ee67fb9b345",
+        "blocking_processes": [],
+        "vendor": "Okat",
+        "homepage_url": "https://boop.okat.best/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/boop.png",
+        "logo_sha256": "1edd65d327e56557ab78db2e2875f3591b662a915170a995b9c2cf298d731a10",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "brave",
         "name": "Brave Browser",
         "bundle_id": "com.brave.Browser",
@@ -2213,6 +2241,36 @@
         "relaunch_apps": [
           "Discord"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "discord-canary",
+        "name": "Discord Canary",
+        "bundle_id": "com.hnc.DiscordCanary",
+        "install_path": "/Applications/Discord Canary.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/discord@canary.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1660/DiscordCanary.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "53Q6R32WPB",
+        "sha256_universal": "63f96c0f1fe88878a5f243ec295f1438f46e43ebbb5c38f16e3a84a6f5d2603c",
+        "blocking_processes": [],
+        "vendor": "Discord",
+        "homepage_url": "https://canary.discord.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/discord-canary.png",
+        "logo_sha256": "2e592f9d56e768fa5fd0f046a7f863852562adc981bfa63a9d057eaef5bbf19b",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -3820,6 +3878,40 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "jetbrains-gateway",
+        "name": "JetBrains Gateway",
+        "bundle_id": "com.jetbrains.gateway",
+        "install_path": "/Applications/JetBrains Gateway.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/jetbrains-gateway.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.3.1-aarch64.dmg",
+          "x86_64": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.3.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "4e303d98accf374ade6a29dd86bde1bd0773882ecc097a0ca6c1a3c8a115d762",
+        "sha256_x86_64": "d0f99d83177a9ec36e792894dbab892a7b5155bc04df04da98da9dae164cb9d3",
+        "blocking_processes": [],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/remote-development/gateway/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jetbrains-gateway.png",
+        "logo_sha256": "0775db40c82283ddc894811091b36b477bf5599a3f14b47f401b21978bc64a58",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "remote-desktop",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "jetbrains-toolbox",
         "name": "JetBrains Toolbox",
         "bundle_id": "com.jetbrains.toolbox",
@@ -4996,6 +5088,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "mixxx",
+        "name": "Mixxx",
+        "bundle_id": "org.mixxx.mixxx",
+        "install_path": "/Applications/Mixxx.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mixxx.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "JBLRSP95FC",
+        "sha256_universal": "f724cd8b0048a60963f11694acbffb2438a89c1cf732117559ac3031f8486e27",
+        "blocking_processes": [],
+        "vendor": "Mixxx",
+        "homepage_url": "https://www.mixxx.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mixxx.png",
+        "logo_sha256": "efb9e2e855de7ada8588daf4752b883b5eaaee3ee97cba43e11362d84072baa6",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "mockoon",
         "name": "Mockoon",
         "bundle_id": "com.mockoon.app",
@@ -5553,6 +5673,35 @@
           "developer-tools",
           "ai",
           "llm"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "omnifocus",
+        "name": "OmniFocus",
+        "bundle_id": "com.omnigroup.OmniFocus4",
+        "install_path": "/Applications/OmniFocus.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/omnifocus.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "34YW5XSRB7",
+        "sha256_universal": "6304bb18302be65175b17c4a3ed8125aa61bcbb5b249a2c7e1a021d544e1e4d5",
+        "blocking_processes": [],
+        "vendor": "Omnigroup",
+        "homepage_url": "https://www.omnigroup.com/omnifocus/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnifocus.png",
+        "logo_sha256": "70faae3d8f6d8f0e3905bf50b748c450fedecf7703c9208d43b4d430ab90d7ec",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -6734,6 +6883,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "rocket-chat",
+        "name": "Rocket.Chat",
+        "bundle_id": "chat.rocket",
+        "install_path": "/Applications/Rocket.Chat.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rocket-chat.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.5/rocketchat-4.19.5-mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "S6UPZG7ZR3",
+        "sha256_universal": "c09ef76d952017a2230c11cdcbbf72acd09025ccf810a6b9155a239e8af4fb6f",
+        "blocking_processes": [
+          "Rocket.Chat"
+        ],
+        "vendor": "Rocket",
+        "homepage_url": "https://rocket.chat/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rocket-chat.png",
+        "logo_sha256": "d79467806798a09f5634b64dc44b7f92565937761ccc1d7fb93daf9fda1c82e6",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "royal-tsx",
         "name": "Royal TSX",
         "bundle_id": "com.lemonmojo.RoyalTSX.App",
@@ -6915,6 +7096,37 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "sdm",
+        "name": "strongDM",
+        "bundle_id": "com.electron.sdm",
+        "install_path": "/Applications/SDM.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/sdm.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://downloads.strongdm.com/builds/desktop/25.15.0/darwin-universal/4FD6BE3E614F975032C29195F23126813C2DD54B/SDM-25.15.0.universal.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "W5HSYBBJGA",
+        "sha256_universal": "638fa7a82bb9b0725c2e45e544e5b84a059d526114e043555bb7a032cfeba119",
+        "blocking_processes": [
+          "SDM"
+        ],
+        "vendor": "Strongdm",
+        "homepage_url": "https://www.strongdm.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sdm.png",
+        "logo_sha256": "53f533175532d2c1aa40fa24b49f788ab8aa99cb0f77409f6d32e15d3258d1a4",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7980,6 +8192,38 @@
           "security",
           "vpn",
           "openvpn"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "tuple",
+        "name": "Tuple",
+        "bundle_id": "app.tuple.app",
+        "install_path": "/Applications/Tuple.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tuple.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.0-2026-12-11-ec171bfbac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "DQYU7DR9Q7",
+        "sha256_universal": "ae1ee4de422ba60e56833fac1d90a4d2e8a8bdea0aa888589a9207101837f50f",
+        "blocking_processes": [],
+        "vendor": "Tuple",
+        "homepage_url": "https://tuple.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tuple.png",
+        "logo_sha256": "d014311ab8c273d0779ebbdad8c8dd18a08696972c7a1d259adcc3ed904a627c",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "remote-desktop",
+          "ai"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -9099,9 +9343,41 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "zulip",
+        "name": "Zulip",
+        "bundle_id": "org.zulip.zulip-electron",
+        "install_path": "/Applications/Zulip.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/zulip.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-arm64.dmg",
+          "x86_64": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "66KHCWMEYB",
+        "sha256_arm64": "ef1cd8427f54553f828ece1db8eca2acd4f28dc41a298e5aaf33a29db49343f4",
+        "sha256_x86_64": "84a05ad0efeb764ca663d4759c413d1da0395ef3a11fd590c30405e0e71ad998",
+        "blocking_processes": [],
+        "vendor": "Zulip",
+        "homepage_url": "https://zulip.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulip.png",
+        "logo_sha256": "e8dc872683acfd1298b5182f7aaaa9589d626355665cbd8aab227ab370e761be",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
       }
     ]
   },
-  "signature": "e3b78c8b52b17324ba4bbf54b435c48df0fdebaa6c14289bff21a0ae28aad1f0af3b20eb3317ac62f0d69654c4aa9e83a219f5f1ab815ce9b1ec5a7871703706",
-  "generated_at": "2026-12-14T00:52:40.659982Z"
+  "signature": "47a20677147adb4cd3afc632c94a3162bfa34e3e5563e426f92d058de4b0b7a0312dd956a0ac332d6e38ff7780fa4579e28fbbf22d85548d0b80caf856853e00",
+  "generated_at": "2026-12-14T01:02:33.927922Z"
 }

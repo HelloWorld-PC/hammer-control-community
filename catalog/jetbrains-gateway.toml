@@ -1,0 +1,29 @@
+# Generated from Installomator label "jetbrainsgateway" and Homebrew cask "jetbrains-gateway".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "jetbrains-gateway"
+name = "JetBrains Gateway"
+bundle_id = "com.jetbrains.gateway"
+install_path = "/Applications/JetBrains Gateway.app"
+installer_type = "dmg"
+expected_team_id = "2ZEFAR8TH3"
+
+vendor = "JetBrains"
+homepage_url = "https://www.jetbrains.com/remote-development/gateway/"
+category = "utility"
+tags = ["utility", "remote-desktop", "ai"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jetbrains-gateway.png"
+logo_sha256 = "0775db40c82283ddc894811091b36b477bf5599a3f14b47f401b21978bc64a58"
+sha256_arm64 = "4e303d98accf374ade6a29dd86bde1bd0773882ecc097a0ca6c1a3c8a115d762"
+sha256_x86_64 = "d0f99d83177a9ec36e792894dbab892a7b5155bc04df04da98da9dae164cb9d3"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.3.1-aarch64.dmg"
+x86_64 = "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.3.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/jetbrains-gateway.json"
+json_pointer = "/version"
+leading_version = true

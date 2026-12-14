@@ -149,6 +149,11 @@
     "source": "https://github.com/block/goose/releases/download/v1.63.0/Goose.zip",
     "sha256": "0a6142f33a8ace66578c1e493d73b4208ce37dd56abd656da93c8018cb7c2a4d"
   },
+  "boop": {
+    "kind": "installer",
+    "source": "https://github.com/IvanMathy/Boop/releases/download/1.4.0/Boop.zip",
+    "sha256": "1edd65d327e56557ab78db2e2875f3591b662a915170a995b9c2cf298d731a10"
+  },
   "brave": {
     "kind": "installer",
     "source": "https://referrals.brave.com/latest/Brave-Browser.dmg",
@@ -343,6 +348,11 @@
     "kind": "installer",
     "source": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg",
     "sha256": "2ec6d9473a798f3385ec4ba1be9d2355c806f5187fb435edfa834ab288f809ba"
+  },
+  "discord-canary": {
+    "kind": "installer",
+    "source": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1660/DiscordCanary.dmg",
+    "sha256": "2e592f9d56e768fa5fd0f046a7f863852562adc981bfa63a9d057eaef5bbf19b"
   },
   "displaylink": {
     "kind": "installer",
@@ -594,6 +604,11 @@
     "source": "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
     "sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
   },
+  "jetbrains-gateway": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.3.1-aarch64.dmg",
+    "sha256": "0775db40c82283ddc894811091b36b477bf5599a3f14b47f401b21978bc64a58"
+  },
   "jetbrains-toolbox": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg",
@@ -784,6 +799,11 @@
     "source": "https://github.com/ninxsoft/Mist/releases/download/v0.40/Mist.0.40.pkg",
     "sha256": "c6b42d7767ef9a78677414b4151b0a02ef093251335f18b700a6b54d6d4e4e39"
   },
+  "mixxx": {
+    "kind": "installer",
+    "source": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg",
+    "sha256": "efb9e2e855de7ada8588daf4752b883b5eaaee3ee97cba43e11362d84072baa6"
+  },
   "mockoon": {
     "kind": "installer",
     "source": "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon.setup.9.11.0.arm64.dmg",
@@ -873,6 +893,11 @@
     "kind": "installer",
     "source": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip",
     "sha256": "bc88247486cfce315a4c3b291aa1b96eccab4bdc24ea658add9cca6499f728c0"
+  },
+  "omnifocus": {
+    "kind": "installer",
+    "source": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
+    "sha256": "70faae3d8f6d8f0e3905bf50b748c450fedecf7703c9208d43b4d430ab90d7ec"
   },
   "onedrive": {
     "kind": "installer",
@@ -1059,6 +1084,11 @@
     "source": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1-aarch64.dmg",
     "sha256": "b388ac336076994354daaaa3537b790e5deaa0221e76cb0bc9b6766ccf9e37bf"
   },
+  "rocket-chat": {
+    "kind": "installer",
+    "source": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.5/rocketchat-4.19.5-mac.dmg",
+    "sha256": "d79467806798a09f5634b64dc44b7f92565937761ccc1d7fb93daf9fda1c82e6"
+  },
   "royal-tsx": {
     "kind": "installer",
     "source": "https://royaltsx-v6.royalapps.com/updates/royaltsx_6.4.5.1000.dmg",
@@ -1088,6 +1118,11 @@
     "kind": "installer",
     "source": "https://pilotmoon.com/downloads/ScrollReverser-2.1.1.zip",
     "sha256": "c3a482b1f9a14c6d88dc60bf6346d11be3d989ec1769f2199dc4cff826516887"
+  },
+  "sdm": {
+    "kind": "installer",
+    "source": "https://downloads.strongdm.com/builds/desktop/25.15.0/darwin-universal/4FD6BE3E614F975032C29195F23126813C2DD54B/SDM-25.15.0.universal.zip",
+    "sha256": "53f533175532d2c1aa40fa24b49f788ab8aa99cb0f77409f6d32e15d3258d1a4"
   },
   "secretive": {
     "kind": "installer",
@@ -1259,6 +1294,11 @@
     "source": "https://tunnelblick.net/iprelease/Tunnelblick_10.0.3_build_6610.dmg",
     "sha256": "b6c95e354d87b3418f28bc1e23d3f7b7485e917ddb3316508a9c49a3b32fa678"
   },
+  "tuple": {
+    "kind": "installer",
+    "source": "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.0-2026-12-11-ec171bfbac.zip",
+    "sha256": "d014311ab8c273d0779ebbdad8c8dd18a08696972c7a1d259adcc3ed904a627c"
+  },
   "twingate": {
     "kind": "installer",
     "source": "https://binaries.twingate.com/client/macos/2026.279.29231/Twingate.pkg",
@@ -1428,5 +1468,10 @@
     "kind": "installer",
     "source": "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg",
     "sha256": "23268a6a3e63bebbdd0a2b61efa78fa6f75b1ad81052939bfb48efaf46a989fb"
+  },
+  "zulip": {
+    "kind": "installer",
+    "source": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-arm64.dmg",
+    "sha256": "e8dc872683acfd1298b5182f7aaaa9589d626355665cbd8aab227ab370e761be"
   }
 }

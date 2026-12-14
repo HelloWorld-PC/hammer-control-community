@@ -150,8 +150,7 @@ struct AppDetailView: View {
                 } label: {
                     Label(deferred ? "Deferred" : "Update this app", systemImage: deferred ? "clock" : "arrow.down.circle.fill")
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Brand.forge)
+                .buttonStyle(PrimaryActionButtonStyle())
                 .controlSize(.regular)
                 .disabled(deferred)
 

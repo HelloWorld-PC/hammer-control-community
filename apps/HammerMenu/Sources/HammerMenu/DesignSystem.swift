@@ -368,8 +368,7 @@ struct EmptyStatePanel: View {
                         .font(.system(size: 11, weight: .medium))
                         .padding(.horizontal, 6)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Brand.forge)
+                .buttonStyle(PrimaryActionButtonStyle())
                 .controlSize(.small)
             }
         }
@@ -515,5 +514,28 @@ struct LicenseBanner: View {
             RoundedRectangle(cornerRadius: 10)
                 .strokeBorder(color.opacity(0.18))
         )
+    }
+}
+
+/// Primary action uses the same vivid forge orange as the brand mark and links.
+/// The system `.borderedProminent` tint adds a muted gradient on macOS.
+struct PrimaryActionButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(.white)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 7)
+            .background(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Brand.forge.opacity(isEnabled ? (configuration.isPressed ? 0.82 : 1) : 0.42))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.14), lineWidth: 0.7)
+            )
+            .scaleEffect(configuration.isPressed ? 0.985 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }

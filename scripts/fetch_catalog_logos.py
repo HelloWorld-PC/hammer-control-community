@@ -80,10 +80,8 @@ SKIP_NAMES = (
     "updater",
     "reporter",
     "crash",
-    "agent",
     "daemon",
     "uninstall",
-    "service",
 )
 
 
@@ -226,7 +224,7 @@ def expand_pkg(pkg: Path, destination: Path) -> None:
     run(["pkgutil", "--expand-full", str(pkg), str(destination)])
 
 
-def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) -> Path:
+def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) -> tuple[Path, str | None]:
     installer = str(data.get("installer_type") or "pkg")
     if installer == "dmg":
         mount = work / "mount"
@@ -236,8 +234,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
             app = find_app(mount, preferred_names(data))
             if not app:
                 raise RuntimeError("no .app in dmg")
+            actual = bundle_id_from_app(app)
             render_app_icon(app, output, work)
-            return app
+            return app, actual
         finally:
             detach_dmg(mount)
 
@@ -248,8 +247,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
         app = find_app(extracted, preferred_names(data))
         if not app:
             raise RuntimeError("no .app in zip")
+        actual = bundle_id_from_app(app)
         render_app_icon(app, output, work)
-        return app
+        return app, actual
 
     if installer == "pkg":
         expanded = work / "pkg"
@@ -257,8 +257,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
         app = find_app(expanded, preferred_names(data))
         if not app:
             raise RuntimeError("no .app in pkg")
+        actual = bundle_id_from_app(app)
         render_app_icon(app, output, work)
-        return app
+        return app, actual
 
     if installer == "pkg_in_dmg":
         mount = work / "mount"
@@ -273,8 +274,9 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
             app = find_app(expanded, preferred_names(data))
             if not app:
                 raise RuntimeError("no .app in pkg_in_dmg")
+            actual = bundle_id_from_app(app)
             render_app_icon(app, output, work)
-            return app
+            return app, actual
         finally:
             detach_dmg(mount)
 
@@ -304,8 +306,7 @@ def fetch_one(path: Path, data: dict, force: bool) -> dict:
         artifact = work / f"{app_id}-artifact"
         try:
             download(str(url), artifact)
-            app = extract_from_artifact(data, artifact, target, work)
-            actual = bundle_id_from_app(app)
+            app, actual = extract_from_artifact(data, artifact, target, work)
             if actual and actual != data.get("bundle_id"):
                 text = set_top_level(path.read_text(), "bundle_id", actual)
                 path.write_text(text)

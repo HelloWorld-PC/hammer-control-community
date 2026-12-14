@@ -159,6 +159,11 @@
     "source": "https://releases.arc.net/release/Arc-1.177.0-92859.zip",
     "sha256": "58fb9ba4ed3289e1653ed9c0312d62156afb4470386046a60c462c0e8b47543e"
   },
+  "arduino-ide": {
+    "kind": "installer",
+    "source": "https://github.com/arduino/arduino-ide/releases/download/2.3.11/arduino-ide_2.3.11_macOS_ARM64.dmg",
+    "sha256": "67bd28a96d1229c7a50b4b335b0dff9798ae906c7d596547cfa38b0e34454d5b"
+  },
   "asana": {
     "kind": "installer",
     "source": "https://desktop-downloads.asana.com/darwin_arm64/prod/v2.12.1/Asana-darwin-arm64-2.12.1.zip",
@@ -404,6 +409,11 @@
     "source": "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip",
     "sha256": "532a3116d7e8b342cbe6553daaa86f1485300e0e273b11b6acb280127df96041"
   },
+  "coderunner": {
+    "kind": "installer",
+    "source": "https://coderunnerapp.com/download/update/CodeRunner-4.6.zip",
+    "sha256": "2c74671e1eb776da3f7dfb3c426babeec548e70c4e9915a342910de21f3b1e88"
+  },
   "comet": {
     "kind": "installer",
     "source": "https://www.perplexity.ai/rest/browser/download?channel=stable&platform=mac_arm64",
@@ -453,6 +463,11 @@
     "kind": "installer",
     "source": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1-aarch64.dmg",
     "sha256": "85282a579bf8d92c98e8489ce5f74785f4ae0bdc3f5eb821815d98d5ad173956"
+  },
+  "dataspell": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/python/dataspell-2026.1.3-aarch64.dmg",
+    "sha256": "5481f26b05fefc4812fbfbfe567153f077b6fec78efbdf4da07c4efad7739da8"
   },
   "db-browser-for-sqlite": {
     "kind": "installer",
@@ -624,6 +639,16 @@
     "source": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
     "sha256": "8118c1aef94a0bd28289ebce04662ad2a0048c70614e64e56fb469cad5ee563a"
   },
+  "github-copilot-app": {
+    "kind": "installer",
+    "source": "https://github.com/github/app/releases/download/v1.7.0/GitHub-Copilot-darwin-arm64.dmg",
+    "sha256": "f9f65d22cd388bb5badf950530c6935290d0731514f91c1f637eaa03cdb21b08"
+  },
+  "github-copilot-for-xcode": {
+    "kind": "installer",
+    "source": "https://githubcopilotide.z13.web.core.windows.net/0.52.0/GitHubCopilotForXcode.dmg",
+    "sha256": "de3171ef8ec0019c04a46ce5702383833b78d07b8dd1594234a70e1d06b646fe"
+  },
   "gns3": {
     "kind": "installer",
     "source": "https://github.com/GNS3/gns3-gui/releases/download/v3.0.6/GNS3-3.0.6.dmg",
@@ -663,6 +688,11 @@
     "kind": "installer",
     "source": "https://releases.gpgtools.org/GPG_Suite-2023.3.dmg",
     "sha256": "b4317242dc074352b6451274a7b3c5a19be9e2bd4981fc816a0752a0f934f3a6"
+  },
+  "gram": {
+    "kind": "installer",
+    "source": "https://codeberg.org/GramEditor/gram/releases/download/3.7.0/Gram-aarch64-3.7.0.dmg",
+    "sha256": "003017869e3d009af41b3f5b5a378babb6e76e9398c572bb7ee48b59c9186126"
   },
   "grammarly-desktop": {
     "kind": "installer",
@@ -714,10 +744,15 @@
     "source": "https://github.com/headlamp-k8s/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-mac-arm64.dmg",
     "sha256": "5b9b0d0e4efc6e7a2bf889ce3a7cf0561ecdaeeb875689bcfe3a97dcb821d8b9"
   },
+  "hex": {
+    "kind": "installer",
+    "source": "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-macos-arm64.dmg",
+    "sha256": "77e6da0272dfeb396b8dcc1523d3605074ff2b5386e1fc778672cdb72eb90892"
+  },
   "hex-fiend": {
     "kind": "installer",
     "source": "https://github.com/hexfiend/HexFiend/releases/download/v2.18.1/Hex_Fiend_2.18.1.dmg",
-    "sha256": "1bb0e5c79c34d9b57c904b518c9a2fbdd5f39ca08b3486b090bf80337dd91ec6"
+    "sha256": "4726ff14f000eaef3c7a34519f4eecbc1bac9e96641ebfca39cb81032be58123"
   },
   "hiddenbar": {
     "kind": "installer",
@@ -794,6 +829,11 @@
     "source": "https://download.jetbrains.com/product?code=IIU&latest&distribution=macM1",
     "sha256": "a7b2928e17df0d21c6d5fcb4794ec388209cb0c11808afb3606c287a592d8c5a"
   },
+  "intellij-idea-ce": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/idea/ideaIC-2025.2.5-aarch64.dmg",
+    "sha256": "34dab51cd2119ea48e41dc120ec7bb1061f9eb844edf7a3eb5e90a533bf6155d"
+  },
   "iterm2": {
     "kind": "installer",
     "source": "https://iterm2.com/downloads/stable/iTerm2-3_7_10.zip",
@@ -823,6 +863,11 @@
     "kind": "vendor",
     "source": "https://raw.githubusercontent.com/adoptium/adoptium.net/main/public/images/projects/temurin-project.svg",
     "sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+  },
+  "jetbrains-air": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/air/installers/macos_aarch64/Air-262.834.70-aarch64.dmg",
+    "sha256": "8e62a20e0063951ad19abf3951e975f568f3921f52cea8192f2a6027071a4252"
   },
   "jetbrains-gateway": {
     "kind": "installer",
@@ -1074,10 +1119,20 @@
     "source": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg",
     "sha256": "e42cc9f203a7d4f5b1d37fe48501338c19e90be10333bbffffde985d0dbdca0f"
   },
+  "moom": {
+    "kind": "installer",
+    "source": "https://manytricks.com/download/_do_not_hotlink_/moom461.dmg",
+    "sha256": "6902f17b7cb1dc5d71a83452e95e935248d38c3ce34f29f5bc1d86780a59d63d"
+  },
   "motion": {
     "kind": "installer",
     "source": "https://github.com/usemotion/desktopapp/releases/download/0.117.0/motion-0.117.0-mac-aarch64.zip",
     "sha256": "8d78b3fd1f021a16f6c5e41f510bb64f395cc2091cb9b14367033971e659e812"
+  },
+  "mps": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-macos-aarch64.dmg",
+    "sha256": "370c0afe8423bc6e2a593506b251a17ffdb68abb4fffb797ac3c06c180a96d02"
   },
   "mysqlworkbench": {
     "kind": "installer",
@@ -1279,6 +1334,11 @@
     "source": "https://dl.pstmn.io/download/version/12.40.4/osx_arm64",
     "sha256": "31982998693702c0f90a831e9ca756a671d6819dd16ff6f7f57d058c0cf9d725"
   },
+  "postman-agent": {
+    "kind": "installer",
+    "source": "https://dl-agent.pstmn.io/download/version/0.7.0/osx_arm64",
+    "sha256": "523ee5e2667824ee518aee54c67d154ecdf39591d1a1bc4c901c87dcd312347c"
+  },
   "praat": {
     "kind": "installer",
     "source": "https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_mac.dmg",
@@ -1333,6 +1393,11 @@
     "kind": "installer",
     "source": "https://download.jetbrains.com/python/pycharm-professional-2026.3.1-aarch64.dmg",
     "sha256": "29cd3eacf31bc60fd474b708ce0c43ebbb4bfb01574a8b8e57e521f854e95704"
+  },
+  "pycharm-ce": {
+    "kind": "installer",
+    "source": "https://download.jetbrains.com/python/pycharm-community-2025.2.5-aarch64.dmg",
+    "sha256": "43d55afbb01338b2d172c2896548c6db54b3bc7d2d027c3bb97a07fdb080af67"
   },
   "python-3.14": {
     "kind": "vendor",
@@ -1738,6 +1803,11 @@
     "kind": "installer",
     "source": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_FUSE-T_1.26.31.dmg",
     "sha256": "7bb72a2fa8ca75bfa8086af434f507b3f609524c2a6dfa3debdf8fabe425886f"
+  },
+  "viber": {
+    "kind": "installer",
+    "source": "https://download.viber.com/desktop/mac/online/Viber.dmg",
+    "sha256": "a3a313de337fb97e9198fefa58aaa1d6e313ee8f7aa9ef0070f9968562a2d1d7"
   },
   "virtualbox": {
     "kind": "installer",

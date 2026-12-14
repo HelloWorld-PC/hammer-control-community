@@ -13,6 +13,8 @@ channel = "stable"
 
 sha256_universal = "12f8d7533177bc0280f787754782d2bb6cdb6b60c71e18e3f25d62f4cb60aaf1"
 last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/elgato-stream-deck.png"
+logo_sha256 = "c848be49d844c4720afd71bd2341beb10ad0ffe1cd78fc832727fb42f1b49fcf"
 [download_url]
 universal = "https://edge.elgato.com/egc/macos/sd/Stream_Deck_8.0.0.24582.pkg"
 

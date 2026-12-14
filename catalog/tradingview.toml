@@ -1,0 +1,22 @@
+id = "tradingview"
+name = "TradingView"
+bundle_id = "com.tradingview.tradingviewapp.desktop"
+install_path = "/Applications/TradingView.app"
+installer_type = "dmg"
+expected_team_id = "5ATN337F8Z"
+
+vendor = "TradingView"
+homepage_url = "https://www.tradingview.com/desktop/"
+category = "productivity"
+tags = ["productivity", "finance", "trading"]
+channel = "stable"
+
+sha256_universal = "cdad82143590dcdf82efcd9e7f0cb4c994d331cb3bc76c7a96362910d02d3c23"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tradingview.json"
+json_pointer = "/version"

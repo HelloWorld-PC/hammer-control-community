@@ -1,0 +1,22 @@
+id = "soundsource"
+name = "SoundSource"
+bundle_id = "com.rogueamoeba.soundsource"
+install_path = "/Applications/SoundSource.app"
+installer_type = "zip"
+install_mode = "update_only"
+expected_team_id = "7266XEXAPM"
+
+vendor = "Rogue Amoeba"
+homepage_url = "https://rogueamoeba.com/soundsource/"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/soundsource.json"
+json_pointer = "/version"

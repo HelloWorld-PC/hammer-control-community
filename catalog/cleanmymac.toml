@@ -1,0 +1,24 @@
+id = "cleanmymac"
+name = "CleanMyMac"
+bundle_id = "com.macpaw.CleanMyMac5"
+install_path = "/Applications/CleanMyMac.app"
+installer_type = "zip"
+install_mode = "update_only"
+expected_team_id = "S8EX82NJP6"
+
+vendor = "MacPaw"
+homepage_url = "https://macpaw.com/cleanmymac"
+category = "utility"
+tags = ["utility", "cleanup", "maintenance"]
+channel = "stable"
+
+sha256_universal = "a26df5c3a810b010dc07e85b0a247a1de6715a8edb4d7e372b4191ab1d07a567"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://updates.cleanmymac.com/com.macpaw.cleanmymac5/releases/CleanMyMac5_50705.0.2612010949.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cleanmymac.json"
+json_pointer = "/version"
+leading_version = true

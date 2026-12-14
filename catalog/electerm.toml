@@ -1,0 +1,24 @@
+id = "electerm"
+name = "electerm"
+bundle_id = "org.electerm.electerm"
+install_path = "/Applications/electerm.app"
+installer_type = "dmg"
+expected_team_id = "38ZYC7L6N5"
+
+vendor = "electerm"
+homepage_url = "https://electerm.org/"
+category = "developer_tool"
+tags = ["developer-tools", "terminal", "ssh"]
+channel = "stable"
+
+sha256_arm64 = "b7869c1d77de26ccab63d5fe1fc6cbc9ea1bb810f6eb54e6b0d0bb7c26a9f2fb"
+sha256_x86_64 = "034994a85995ee367d0214eaf6d537f5d584dcd8b67d3287c98dee9600901871"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.5.8/electerm-6.5.8-mac-arm64.dmg"
+x86_64 = "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.5.8/electerm-6.5.8-mac-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/electerm.json"
+json_pointer = "/version"

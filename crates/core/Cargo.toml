@@ -13,7 +13,7 @@ homepage.workspace = true
 patch-engine-protocol.workspace = true
 jiff.workspace = true
 ed25519-dalek.workspace = true
-patch-engine-pq = { path = "../pq", version = "0.2.6" }
+patch-engine-pq = { path = "../pq", version = "0.3.0" }
 getrandom.workspace = true
 reqwest.workspace = true
 serde.workspace = true

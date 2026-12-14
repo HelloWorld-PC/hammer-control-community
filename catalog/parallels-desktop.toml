@@ -1,0 +1,25 @@
+id = "parallels-desktop"
+name = "Parallels Desktop"
+bundle_id = "com.parallels.desktop.console"
+install_path = "/Applications/Parallels Desktop.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "4C6364ACXT"
+
+vendor = "Parallels"
+homepage_url = "https://www.parallels.com/products/desktop/"
+category = "utility"
+tags = ["utility", "virtualization"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/parallels-desktop.png"
+logo_sha256 = "7276309dc3f6306332f0066da6c2435053852d582728a1e3cb46e8f23401930f"
+sha256_universal = "dec875f18bad3ea6e92e02cd5c87b9a6bf60306c76cfa46759eeffdd126aed57"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download.parallels.com/desktop/v27/27.1.0-58756/ParallelsDesktop-27.1.0-58756.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/parallels.json"
+json_pointer = "/version"

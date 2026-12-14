@@ -1117,12 +1117,17 @@
   "knockknock": {
     "kind": "installer",
     "source": "https://github.com/objective-see/KnockKnock/releases/download/v4.1.0/KnockKnock_4.1.0.zip",
-    "sha256": "e2515323b315216880a909c58fa68ade34c8290df9caea61eabb385af0fea38f"
+    "sha256": "453bf5740092b69e2999f493694bcc39a21cc00f58a9a966c9ddded6b972caf4"
   },
   "krita": {
     "kind": "installer",
     "source": "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-signed.dmg",
     "sha256": "bc40293d13297d4da678ecdc4aea089b9c1be967057108958195546eb1106224"
+  },
+  "latest": {
+    "kind": "installer",
+    "source": "https://max.codes/latest/0.11.zip",
+    "sha256": "1a36d22149fd280e5b07e843ac768fb77b21d374033ad1169aaf3d1e29acdd43"
   },
   "launchbar": {
     "kind": "installer",
@@ -1158,6 +1163,11 @@
     "kind": "installer",
     "source": "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg",
     "sha256": "b899c08c49ce48f224d2408b8f76f89229dde0fcb4dab53f177d99578f47de5d"
+  },
+  "little-snitch": {
+    "kind": "installer",
+    "source": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-7.0.dmg",
+    "sha256": "662b0efeceb7f9f23ff7aaf88e85c7598bdd798e1517c1bfb16514888b4f0c25"
   },
   "lm-studio": {
     "kind": "installer",
@@ -1208,6 +1218,11 @@
     "kind": "installer",
     "source": "https://github.com/noah-nuebling/mac-mouse-fix/releases/download/3.1.0/MacMouseFixApp.zip",
     "sha256": "3abb3a8fb8a3c2c70356272c9da206a86fe1368d32c986bbe7061d0fdd7710cc"
+  },
+  "mac-sai": {
+    "kind": "installer",
+    "source": "https://github.com/iliyami/MacSai/releases/download/v1.33.1/MacSai-1.33.1.dmg",
+    "sha256": "9fa7d07853de931dde397bed0967cf1e041d4a7e93051cefbd1fef4845795f21"
   },
   "maccy": {
     "kind": "installer",
@@ -1323,6 +1338,11 @@
     "kind": "installer",
     "source": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg",
     "sha256": "efb9e2e855de7ada8588daf4752b883b5eaaee3ee97cba43e11362d84072baa6"
+  },
+  "mkvtoolnix": {
+    "kind": "installer",
+    "source": "https://mkvtoolnix.download/macos/releases/104.0/MKVToolNix-104.0-1-arm64.dmg",
+    "sha256": "b27fbda89ae8e4efe4b20ce8ee3d9a379bb8ecc1b39201a4d35f1c9865ee2897"
   },
   "mockoon": {
     "kind": "installer",
@@ -1489,6 +1509,11 @@
     "source": "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/ONLYOFFICE-arm.dmg",
     "sha256": "05bd07242f2f63031c10e49b39e57565f2a3b1a878e27e53ca83948928a5bf7a"
   },
+  "open-webui": {
+    "kind": "installer",
+    "source": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64.dmg",
+    "sha256": "d0a16017ae275490fddc39f7c01cad5aa5026a8aa133999f5c7496e920acba8b"
+  },
   "openclaw": {
     "kind": "installer",
     "source": "https://github.com/openclaw/openclaw/releases/download/v2026.12.10/OpenClaw-2026.12.10.dmg",
@@ -1543,6 +1568,11 @@
     "kind": "installer",
     "source": "https://github.com/packagesdev/packages/releases/download/v1.2.11-GM/Packages.dmg",
     "sha256": "9e7fde480561a95838f303d23e8349791143b2351c579cf4ea145dbca3b796ec"
+  },
+  "parallels-desktop": {
+    "kind": "installer",
+    "source": "https://download.parallels.com/desktop/v27/27.1.0-58756/ParallelsDesktop-27.1.0-58756.dmg",
+    "sha256": "7276309dc3f6306332f0066da6c2435053852d582728a1e3cb46e8f23401930f"
   },
   "pareto-security": {
     "kind": "installer",
@@ -1894,6 +1924,11 @@
     "source": "https://download.techsmith.com/snagitmac/releases/2027.0.1/snagit.dmg",
     "sha256": "ed797c3501b6f96702a2ae2f7289670e2c87ceb2998290d7740bd23885c90e1d"
   },
+  "snipaste": {
+    "kind": "installer",
+    "source": "https://download.snipaste.com/archives/Snipaste-2.11.3.dmg",
+    "sha256": "4fd7077ccfc1b43bb1829527c796f7102eb81fb065c693c913a7ceb4f2b45916"
+  },
   "sourcetree": {
     "kind": "installer",
     "source": "https://product-downloads.atlassian.com/software/sourcetree/ga/Sourcetree_4.2.21_326.zip",
@@ -2163,6 +2198,11 @@
     "kind": "installer",
     "source": "https://github.com/ther0n/UnnaturalScrollWheels/releases/download/1.4.2/UnnaturalScrollWheels-1.4.2.dmg",
     "sha256": "4c7e19cb4275a04bb09194f498d857cf6d93ff19c4b7fc94509e2331ae48fdd9"
+  },
+  "unsloth-desktop": {
+    "kind": "installer",
+    "source": "https://github.com/unslothai/unsloth/releases/download/v0.1.934-beta/Unsloth-Desktop-MacOS.dmg",
+    "sha256": "81ba017f307c28ae2f62b15b39a99781a843ea90339657e19d3b0bcd3f06bbf1"
   },
   "upscayl": {
     "kind": "installer",

@@ -1,0 +1,24 @@
+id = "mac-sai"
+name = "Mac Sai"
+bundle_id = "com.macclean.app"
+install_path = "/Applications/Mac Sai.app"
+installer_type = "dmg"
+expected_team_id = "H3XLS95QV4"
+
+vendor = "iliyami"
+homepage_url = "https://github.com/iliyami/MacSai"
+category = "utility"
+tags = ["utility", "system"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mac-sai.png"
+logo_sha256 = "9fa7d07853de931dde397bed0967cf1e041d4a7e93051cefbd1fef4845795f21"
+sha256_universal = "77f2d7ab13253d1ddba13d97dc91448cdc3df84cc65895ee2761a65887e33883"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/iliyami/MacSai/releases/download/v1.33.1/MacSai-1.33.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mac-sai.json"
+json_pointer = "/version"

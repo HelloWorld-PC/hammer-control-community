@@ -1,0 +1,24 @@
+id = "snipaste"
+name = "Snipaste"
+bundle_id = "com.Snipaste"
+install_path = "/Applications/Snipaste.app"
+installer_type = "dmg"
+expected_team_id = "NGTL73P583"
+
+vendor = "Snipaste"
+homepage_url = "https://www.snipaste.com/"
+category = "utility"
+tags = ["utility", "screenshot"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/snipaste.png"
+logo_sha256 = "4fd7077ccfc1b43bb1829527c796f7102eb81fb065c693c913a7ceb4f2b45916"
+sha256_universal = "a2287838889e7b1734a65d952bae5ef7f479bdc163d0c31be91859bca120fd3e"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download.snipaste.com/archives/Snipaste-2.11.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/snipaste.json"
+json_pointer = "/version"

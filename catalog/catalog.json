@@ -594,6 +594,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "beeper",
+        "name": "Beeper Desktop",
+        "bundle_id": "com.automattic.beeper.desktop",
+        "install_path": "/Applications/Beeper Desktop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/beeper.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.418-arm64-mac.zip",
+          "x86_64": "https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.418-x86_64.AppImage"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "PZYM8XX95Q",
+        "sha256_arm64": "81771210baec970f2235baa0eb6557ebf06077027731ba230ce9f925ac8572e0",
+        "sha256_x86_64": "3828da53bb2bc3d9fc3243cfe7e266ce0e390dec2b6183e54f68c4e5c6c91236",
+        "blocking_processes": [],
+        "vendor": "Beeper",
+        "homepage_url": "https://www.beeper.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/beeper.png",
+        "logo_sha256": "54c1e855b44459a9673c0f4ace855c16cffe02bb37fda6fb658b9425bce42150",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "betterdisplay",
         "name": "BetterDisplay",
         "bundle_id": "pro.betterdisplay.BetterDisplay",
@@ -2981,6 +3013,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "kap",
+        "name": "Kap",
+        "bundle_id": "com.wulkano.kap",
+        "install_path": "/Applications/Kap.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/kap.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/wulkano/kap/releases/download/v3.6.0/Kap-3.6.0-arm64.dmg",
+          "x86_64": "https://github.com/wulkano/kap/releases/download/v3.6.0/Kap-3.6.0-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2KEEHXF6R6",
+        "sha256_arm64": "0f4b69d5fd4ec59da7b6e153722314c93dc263db2b81c0d0191e256360473ce3",
+        "sha256_x86_64": "8086dd10963177b878bdc709081e4efbbc713baeacb64d962bcd081bd0bf780f",
+        "blocking_processes": [],
+        "vendor": "Getkap",
+        "homepage_url": "https://getkap.co/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kap.png",
+        "logo_sha256": "c80c78bb0b4448415a6223c3ba730f79060fdd3bc8a4094d132fae3d457f3485",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "keepassxc",
         "name": "KeePassXC",
         "bundle_id": "org.keepassxc.keepassxc",
@@ -3362,6 +3425,70 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "loom",
+        "name": "Loom",
+        "bundle_id": "com.loom.desktop",
+        "install_path": "/Applications/Loom.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/loom.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
+          "x86_64": "https://packages.loom.com/desktop-packages/Loom-0.392.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "QGD2ZPXZZG",
+        "sha256_arm64": "f29dd40ff02bae7685209bcb585877ac9c1de9a257f902a24d74577faca93a16",
+        "sha256_x86_64": "9ebe17631032b0ade3bcc95e976b300bc926223061168290d2a04577b7f37a1c",
+        "blocking_processes": [],
+        "vendor": "Loom",
+        "homepage_url": "https://www.loom.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/loom.png",
+        "logo_sha256": "9a15c239a3a9023425d0defe813301b57afdfbb40163c4f781766a7b7899ecfc",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "losslesscut",
+        "name": "LosslessCut",
+        "bundle_id": "no.mifi.losslesscut-mac",
+        "install_path": "/Applications/LosslessCut.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/losslesscut.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-mac-arm64.dmg",
+          "x86_64": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-mac-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "46F6T3M669",
+        "sha256_arm64": "3c0e2b3ec25fec66cf0cef343450d9a333e4bba5d64456c34cd18e891a3f5947",
+        "sha256_x86_64": "5504f5b1ed485d694929f64db9c41516cfe866f5dc5f8bb2afaad7d9a99d975c",
+        "blocking_processes": [],
+        "vendor": "Losslesscut",
+        "homepage_url": "https://losslesscut.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/losslesscut.png",
+        "logo_sha256": "74c6edc872cc162a44899749e6e6624cf70d31d202803922a89aab42b092f7bc",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video",
+          "audio"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "lulu",
         "name": "LuLu",
         "bundle_id": "com.objective-see.lulu",
@@ -3453,6 +3580,93 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "macusb",
+        "name": "macUSB",
+        "bundle_id": "com.kruszoneq.macUSB",
+        "install_path": "/Applications/macUSB.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/macusb.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Kruszoneq/macUSB/releases/download/v2.6/macUSB.2.6.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "27NC66L8P2",
+        "sha256_universal": "2e48bc5d316d859aa74429f471501726e7dccb4ffcb4e3ab1e36d6fa7defe254",
+        "blocking_processes": [],
+        "vendor": "Macusb",
+        "homepage_url": "https://www.macusb.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macusb.png",
+        "logo_sha256": "23a4d0fa12d93f0ec968e103eb3b426e86edce68aa5ef4004b2b1f14c4b35f61",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "markdown-preview",
+        "name": "Markdown Preview",
+        "bundle_id": "doc.md-preview",
+        "install_path": "/Applications/Markdown Preview.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/markdown-preview.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.77/Markdown-Preview.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5P3TSMNV42",
+        "sha256_universal": "d5c694ff4b9d802e08c8f489f1d9a2997404efb06f17cecc8d045d8af5a46c59",
+        "blocking_processes": [],
+        "vendor": "Markdownpreview",
+        "homepage_url": "https://markdownpreview.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/markdown-preview.png",
+        "logo_sha256": "45a57c87aede4835c45c46d2500ed057dd3c479da205094246e502cdf106d2bb",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "mattermost",
+        "name": "Mattermost",
+        "bundle_id": "Mattermost.Desktop",
+        "install_path": "/Applications/Mattermost.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mattermost.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://releases.mattermost.com/desktop/6.4.1/mattermost-desktop-6.4.1-mac-arm64.zip",
+          "x86_64": "https://releases.mattermost.com/desktop/6.4.1/mattermost-desktop-6.4.1-mac-x64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "UQ8HT4Q2XM",
+        "sha256_arm64": "afd9e366aa667061f4bf93322d6fc0efdbd9f48cb7b5400612458ae5db46326b",
+        "sha256_x86_64": "5ed554e5a7e5644f432139e583f2a49d0c73d26d74fbf8532828802a8b763a61",
+        "blocking_processes": [],
+        "vendor": "Mattermost",
+        "homepage_url": "https://mattermost.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mattermost.png",
+        "logo_sha256": "8328a0ecbb961f3cfca1c2cb5df3e8a2883535594be8a72fc39b1b5739827047",
+        "category": "communication",
+        "tags": [
+          "communication"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "meetingbar",
         "name": "Meetingbar",
         "bundle_id": "leits.MeetingBar",
@@ -3476,6 +3690,36 @@
         "category": "communication",
         "tags": [
           "communication"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "microsoft-azure-storage-explorer",
+        "name": "Microsoft Azure Storage Explorer",
+        "bundle_id": "com.microsoft.StorageExplorer",
+        "install_path": "/Applications/Microsoft Azure Storage Explorer.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/microsoft-azure-storage-explorer.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/microsoft/AzureStorageExplorer/releases/download/v1.47.1/StorageExplorer-darwin-arm64.zip",
+          "x86_64": "https://github.com/microsoft/AzureStorageExplorer/releases/download/v1.47.1/StorageExplorer-darwin-x64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "UBF8T346G9",
+        "sha256_arm64": "bee06b5d49a281b7ddc11846925cdc1849358752732ee17af7806d02b6125f87",
+        "sha256_x86_64": "f50db6b43f4644e189b5b3ae1f13f28b0cf1d5cc07cdbfe1f63e644da88d4b5c",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "homepage_url": "https://azure.microsoft.com/en-us/features/storage-explorer/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-azure-storage-explorer.png",
+        "logo_sha256": "f02bea705f7ffbb7cd7020992e27f50833fac75e8da9b38fad1c23993d7b1e8e",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -4172,6 +4416,39 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "parsec",
+        "name": "Parsec",
+        "bundle_id": "tv.parsec.www",
+        "install_path": "/Applications/Parsec.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/parsec.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://builds.parsec.app/package/parsec-macos.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "Y9MY52XZDB",
+        "blocking_processes": [
+          "NONE"
+        ],
+        "vendor": "Parsec",
+        "homepage_url": "https://parsec.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/parsec.png",
+        "logo_sha256": "0b9fd8429e23a691fe566d5f1b6bf4caf57c596bd28c084ba6abeba1d499ec94",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "pkg_receipt_id": "tv.parsec.www",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "pgadmin4",
         "name": "pgAdmin 4",
         "bundle_id": "org.pgadmin.pgadmin4",
@@ -4333,6 +4610,35 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "corp.sap.privileges.pkg",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "proton-drive",
+        "name": "Proton Drive",
+        "bundle_id": "ch.protonmail.drive",
+        "install_path": "/Applications/Proton Drive.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/proton-drive.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://proton.me/download/drive/macos/3.2.0/ProtonDrive-3.2.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2SB5Z68H26",
+        "sha256_universal": "aa8b13c9b4085e90106017b55dd0195073961fc01b2ffe58b308820327a9818c",
+        "blocking_processes": [],
+        "vendor": "Proton",
+        "homepage_url": "https://proton.me/drive",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proton-drive.png",
+        "logo_sha256": "e44400c9e42574e3835d37802c4b1717f8379b330a699af08ebc3c70cd00eb9b",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -6464,6 +6770,6 @@
       }
     ]
   },
-  "signature": "e6159c964fa8bdf011e4bbf75e22103a5f050572cfec77ca13db930123ed9399a3018852315f1e931509fb785304ce979b21d126183aabaf005406766b9ffd0f",
-  "generated_at": "2026-12-14T00:17:42.892729Z"
+  "signature": "1a7e51682f217cc74a62e114aef505e0db88d04e00aecd4dbc275f2d1a70e11ca06fc128367c28e55d82a20d1992f8dd3cb2d441d0195e09030a6bf9ada29b08",
+  "generated_at": "2026-12-14T00:20:46.365021Z"
 }

@@ -1,0 +1,28 @@
+# Generated from Installomator label "loom" and Homebrew cask "loom".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "loom"
+name = "Loom"
+bundle_id = "com.loom.desktop"
+install_path = "/Applications/Loom.app"
+installer_type = "dmg"
+expected_team_id = "QGD2ZPXZZG"
+
+vendor = "Loom"
+homepage_url = "https://www.loom.com/"
+category = "developer_tool"
+tags = ["developer-tools", "video"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/loom.png"
+logo_sha256 = "9a15c239a3a9023425d0defe813301b57afdfbb40163c4f781766a7b7899ecfc"
+sha256_arm64 = "f29dd40ff02bae7685209bcb585877ac9c1de9a257f902a24d74577faca93a16"
+sha256_x86_64 = "9ebe17631032b0ade3bcc95e976b300bc926223061168290d2a04577b7f37a1c"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg"
+x86_64 = "https://packages.loom.com/desktop-packages/Loom-0.392.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/loom.json"
+json_pointer = "/version"

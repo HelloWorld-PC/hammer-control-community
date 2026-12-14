@@ -1079,6 +1079,11 @@
     "source": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg",
     "sha256": "e42cc9f203a7d4f5b1d37fe48501338c19e90be10333bbffffde985d0dbdca0f"
   },
+  "moom": {
+    "kind": "installer",
+    "source": "https://manytricks.com/download/_do_not_hotlink_/moom461.dmg",
+    "sha256": "6902f17b7cb1dc5d71a83452e95e935248d38c3ce34f29f5bc1d86780a59d63d"
+  },
   "motion": {
     "kind": "installer",
     "source": "https://github.com/usemotion/desktopapp/releases/download/0.117.0/motion-0.117.0-mac-aarch64.zip",

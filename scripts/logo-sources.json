@@ -69,6 +69,11 @@
     "source": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac_arm.dmg",
     "sha256": "b2f6cbcf3c0f319ce255cd9c722d8be7c222a07808fbda374d69d935ddfbce51"
   },
+  "ankerwork": {
+    "kind": "installer",
+    "source": "https://ankerwork.s3.amazonaws.com/electron/AnkerWork-Setup-arm64.dmg",
+    "sha256": "408b95aa2443ff957a8dc191c210a6e879e84f922d5dc5c02b9c230d14624bae"
+  },
   "anki": {
     "kind": "installer",
     "source": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg",
@@ -133,6 +138,11 @@
     "kind": "installer",
     "source": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg",
     "sha256": "b15944ee496cfdea9627065c3c8c89a884b4b1e0216bf941bcc6be45cc7fe400"
+  },
+  "basecamp": {
+    "kind": "installer",
+    "source": "https://basecamp.com/desktop/Basecamp-5.2.5-mac.zip",
+    "sha256": "bbe7ec87533aeffec1c41c95729f5cf6cd6891b4353a1aa41a56bb2a5a723e59"
   },
   "bbedit": {
     "kind": "installer",
@@ -259,10 +269,20 @@
     "source": "https://persistent.oaistatic.com/classic/public/ChatGPT_Classic.dmg",
     "sha256": "41adf614f4c591e15b12299157bd246ac6a52daf41bcd29c0bfba1f558632b1c"
   },
+  "chatwork": {
+    "kind": "installer",
+    "source": "https://desktop-app.chatwork.com/installer/ChatWork.dmg",
+    "sha256": "871b0118970269aee4bd5f6967d6123c6e88eef15a90865533c28d6ae3df660d"
+  },
   "chrome": {
     "kind": "installer",
     "source": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
     "sha256": "7d076322d5eda8a19e40bd552aa0a050ad027c835145765350b927f10db93a7c"
+  },
+  "chronosync": {
+    "kind": "installer",
+    "source": "https://downloads.econtechnologies.com/CS4_Download.dmg",
+    "sha256": "e44f380f9ef5f1c347d6c0cf8ce6ee2d5873c9857216aaea79e5936fd2ed3d96"
   },
   "citrix-workspace": {
     "kind": "installer",
@@ -499,6 +519,11 @@
     "source": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg",
     "sha256": "582d3106f023c62ca634ee28adb83bd4f5900d16cde6d2055809c60b1b767eeb"
   },
+  "franz": {
+    "kind": "installer",
+    "source": "https://github.com/meetfranz/franz-6/releases/download/v6.12.1/Franz-arm64.dmg",
+    "sha256": "3b87f8cebb758e5a94b386391a6c717955e47506f124b67a332e0758e3fcc5c0"
+  },
   "gather": {
     "kind": "installer",
     "source": "https://github.com/gathertown/gather-town-desktop-releases/releases/download/v1.44.2/Gather-1.44.2-arm64-mac.zip",
@@ -543,6 +568,11 @@
     "kind": "installer",
     "source": "https://dl.google.com/release2/j33ro/release/Gemini.dmg",
     "sha256": "39524bb72e5b7c61a85c903d95f4581b84d6add62898b04a37cf0bc553b8a5b4"
+  },
+  "gotiengviet": {
+    "kind": "installer",
+    "source": "https://www.trankynam.com/gotv/downloads/GoTiengViet.dmg",
+    "sha256": "99cfdeaf5f5baff69f7130d628b92c700f265774e40358c1f944e28b82674557"
   },
   "gpg-suite": {
     "kind": "installer",
@@ -1244,6 +1274,11 @@
     "source": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg",
     "sha256": "a384e1b2eba1dceb8313f8dc8e077223198bae42bc2b7a50bc8df5e19b96e6d0"
   },
+  "safe-exam-browser": {
+    "kind": "installer",
+    "source": "https://github.com/SafeExamBrowser/seb-mac/releases/download/3.7.2/SafeExamBrowser-3.7.2.dmg",
+    "sha256": "f6836dee8c2280a177f6a42d2f65af0cccf450a04df686ba672f56ae0fd70af7"
+  },
   "scenebuilder": {
     "kind": "installer",
     "source": "https://download2.gluonhq.com/scenebuilder/27.0.0/install/mac/SceneBuilder-27.0.0-aarch64.dmg",
@@ -1489,6 +1524,11 @@
     "source": "https://downloads.typora.io/mac/Typora-1.14.18.dmg",
     "sha256": "9d7d45e96d1109102a10d1aef34974d208a82b479f076372142081b5610e13e0"
   },
+  "ua-connect": {
+    "kind": "installer",
+    "source": "https://builds.uaudio.com/apps/UA_Connect/UA_Connect_1_11_2_3961_Mac.dmg",
+    "sha256": "0b6d7e2a7b1a560ed69a610f1144ab31f71866fc6f1efe461cde5ebdce98e4be"
+  },
   "ultimaker-cura": {
     "kind": "installer",
     "source": "https://github.com/Ultimaker/Cura/releases/download/5.14.1/UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
@@ -1563,6 +1603,11 @@
     "kind": "installer",
     "source": "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg",
     "sha256": "3543ca8f42ca08f2df98634782992a01364db5264ed21a816ee55c85a7377c5c"
+  },
+  "waves-central": {
+    "kind": "installer",
+    "source": "https://cf-installers.waves.com/WavesCentral/Install_Waves_Central.dmg",
+    "sha256": "476adbb24686f87cf01b22976a157a9b7c8cce21702163611cffa178b7bc54ce"
   },
   "weasis": {
     "kind": "installer",

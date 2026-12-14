@@ -454,6 +454,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "ankerwork",
+        "name": "AnkerWork",
+        "bundle_id": "com.anker.pcankerwork",
+        "install_path": "/Applications/AnkerWork.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ankerwork.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://ankerwork.s3.amazonaws.com/electron/AnkerWork-Setup-arm64.dmg",
+          "x86_64": "https://ankerwork.s3.amazonaws.com/electron/AnkerWork-Setup-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "BVL93LPC7F",
+        "blocking_processes": [],
+        "vendor": "Ankerwork",
+        "homepage_url": "https://us.ankerwork.com/pages/download-software",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ankerwork.png",
+        "logo_sha256": "408b95aa2443ff957a8dc191c210a6e879e84f922d5dc5c02b9c230d14624bae",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "anki",
         "name": "Anki",
         "bundle_id": "net.ankiweb.anki",
@@ -864,6 +893,36 @@
           "3d-printing"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "basecamp",
+        "name": "Basecamp 3",
+        "bundle_id": "com.basecamp.basecamp3",
+        "install_path": "/Applications/Basecamp.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/basecamp.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://basecamp.com/desktop/Basecamp-5.2.5-mac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "2WNYUYRS7G",
+        "sha256_universal": "b9cb6b22d23327b9c866059383030effee261866c8918f64ead2d3c3029303fd",
+        "blocking_processes": [],
+        "vendor": "Basecamp",
+        "homepage_url": "https://basecamp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/basecamp.png",
+        "logo_sha256": "bbe7ec87533aeffec1c41c95729f5cf6cd6891b4353a1aa41a56bb2a5a723e59",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -1651,6 +1710,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "chatwork",
+        "name": "Chatwork",
+        "bundle_id": "com.electron.chatwork",
+        "install_path": "/Applications/Chatwork.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/chatwork.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://desktop-app.chatwork.com/installer/ChatWork.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "H34A3H2Y54",
+        "blocking_processes": [],
+        "vendor": "Chatwork",
+        "homepage_url": "https://www.chatwork.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chatwork.png",
+        "logo_sha256": "871b0118970269aee4bd5f6967d6123c6e88eef15a90865533c28d6ae3df660d",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "chrome",
         "name": "Google Chrome",
         "bundle_id": "com.google.Chrome",
@@ -1684,6 +1772,36 @@
         "relaunch_apps": [
           "Google Chrome"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "chronosync",
+        "name": "ChronoSync",
+        "bundle_id": "com.econtechnologies.chronosync",
+        "install_path": "/Applications/ChronoSync.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/chronosync.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.econtechnologies.com/CS4_Download.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "9U697UM7YX",
+        "blocking_processes": [],
+        "vendor": "Econtechnologies",
+        "homepage_url": "https://www.econtechnologies.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chronosync.png",
+        "logo_sha256": "e44f380f9ef5f1c347d6c0cf8ce6ee2d5873c9857216aaea79e5936fd2ed3d96",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "backup",
+          "sync"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "com.econtechnologies.pkg.ChronoSyncApplication",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -3188,6 +3306,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "franz",
+        "name": "Franz",
+        "bundle_id": "com.meetfranz.franz",
+        "install_path": "/Applications/Franz.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/franz.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/meetfranz/franz-6/releases/download/v6.12.1/Franz-arm64.dmg",
+          "x86_64": "https://github.com/meetfranz/franz-6/releases/download/v6.12.1/Franz-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "TAC9P63ANZ",
+        "sha256_arm64": "70c0d7890fd6d1ba2554e06fbab2b33dff387bad507d8e1f24b12859d0c83bda",
+        "sha256_x86_64": "6167e119f7585e429b97c3422a72dc805381f46a07e80f00af1eb56c3e98bf37",
+        "blocking_processes": [],
+        "vendor": "Meetfranz",
+        "homepage_url": "https://meetfranz.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/franz.png",
+        "logo_sha256": "3b87f8cebb758e5a94b386391a6c717955e47506f124b67a332e0758e3fcc5c0",
+        "category": "communication",
+        "tags": [
+          "communication"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "gather",
         "name": "Gather",
         "bundle_id": "com.gather.Gather",
@@ -3478,6 +3627,33 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "gotiengviet",
+        "name": "GoTiengViet",
+        "bundle_id": "com.trankynam.GoTiengViet",
+        "install_path": "/Applications/GoTiengViet.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/gotiengviet.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.trankynam.com/gotv/downloads/GoTiengViet.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "KHEMQ2FD9E",
+        "blocking_processes": [],
+        "vendor": "Trankynam",
+        "homepage_url": "https://www.trankynam.com/gotv/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gotiengviet.png",
+        "logo_sha256": "99cfdeaf5f5baff69f7130d628b92c700f265774e40358c1f944e28b82674557",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7845,6 +8021,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "safe-exam-browser",
+        "name": "Safe Exam Browser",
+        "bundle_id": "org.safeexambrowser.SafeExamBrowser",
+        "install_path": "/Applications/Safe Exam Browser.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/safe-exam-browser.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/SafeExamBrowser/seb-mac/releases/download/3.7.2/SafeExamBrowser-3.7.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "6F38DNSC7X",
+        "sha256_universal": "a3e1936174a3e75bbe013f5aaf8a9af9d66c3a6d6ddaced608d0223837f0a8ab",
+        "blocking_processes": [
+          "NONE"
+        ],
+        "vendor": "Safeexambrowser",
+        "homepage_url": "https://safeexambrowser.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/safe-exam-browser.png",
+        "logo_sha256": "f6836dee8c2280a177f6a42d2f65af0cccf450a04df686ba672f56ae0fd70af7",
+        "category": "browser",
+        "tags": [
+          "browser"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "scenebuilder",
         "name": "SceneBuilder",
         "bundle_id": "com.oracle.javafx.scenebuilder",
@@ -9369,6 +9575,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "ua-connect",
+        "name": "UA Connect",
+        "bundle_id": "com.uaudio.ua-connect",
+        "install_path": "/Applications/UA Connect.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ua-connect.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://builds.uaudio.com/apps/UA_Connect/UA_Connect_1_11_2_3961_Mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4KAC9AX6CG",
+        "sha256_universal": "2e0b1721efbaac421c308610abd5bdf9056ccadf788e7912a85afc35094dd7a0",
+        "blocking_processes": [],
+        "vendor": "Uaudio",
+        "homepage_url": "https://www.uaudio.com/pages/download-ua-connect",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ua-connect.png",
+        "logo_sha256": "0b6d7e2a7b1a560ed69a610f1144ab31f71866fc6f1efe461cde5ebdce98e4be",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "ultimaker-cura",
         "name": "Ultimaker Cura",
         "bundle_id": "nl.ultimaker.cura.dmg",
@@ -9853,6 +10090,34 @@
         "relaunch_apps": [
           "Warp"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "waves-central",
+        "name": "Waves Central",
+        "bundle_id": "com.WavesAudio.central",
+        "install_path": "/Applications/Waves Central.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/waves-central.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cf-installers.waves.com/WavesCentral/Install_Waves_Central.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "GT6E3XD798",
+        "blocking_processes": [],
+        "vendor": "Waves",
+        "homepage_url": "https://www.waves.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/waves-central.png",
+        "logo_sha256": "476adbb24686f87cf01b22976a157a9b7c8cce21702163611cffa178b7bc54ce",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -10513,6 +10778,6 @@
       }
     ]
   },
-  "signature": "88701232ab031f0af0696dee26ed22fd2e21b1ab100ed7b1667d0705f0cae8fe82b1ed0fd48e3230a27ea95b4ccdc070f9e804c4956a3d74c870e34b5166740a",
-  "generated_at": "2026-12-14T01:41:38.621364Z"
+  "signature": "a43eed3aea5f24f27355bd651dd4e55b387e26a1aa805705cd37a6a9065354b272e5975bcb07b23d21efb9bc233668815acb7e54b810a93c1d6d74b605cf5d0e",
+  "generated_at": "2026-12-14T01:45:34.301885Z"
 }

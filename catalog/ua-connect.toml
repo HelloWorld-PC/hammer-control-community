@@ -1,0 +1,27 @@
+# Generated from Installomator label "uaconnect" and Homebrew cask "ua-connect".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "ua-connect"
+name = "UA Connect"
+bundle_id = "com.uaudio.ua-connect"
+install_path = "/Applications/UA Connect.app"
+installer_type = "dmg"
+expected_team_id = "4KAC9AX6CG"
+
+vendor = "Uaudio"
+homepage_url = "https://www.uaudio.com/pages/download-ua-connect"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ua-connect.png"
+logo_sha256 = "0b6d7e2a7b1a560ed69a610f1144ab31f71866fc6f1efe461cde5ebdce98e4be"
+sha256_universal = "2e0b1721efbaac421c308610abd5bdf9056ccadf788e7912a85afc35094dd7a0"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://builds.uaudio.com/apps/UA_Connect/UA_Connect_1_11_2_3961_Mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ua-connect.json"
+json_pointer = "/version"
+leading_version = true

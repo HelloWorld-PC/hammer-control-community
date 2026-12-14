@@ -1,0 +1,25 @@
+# Generated from Installomator label "chronosync" and Homebrew cask "chronosync".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "chronosync"
+name = "ChronoSync"
+bundle_id = "com.econtechnologies.chronosync"
+install_path = "/Applications/ChronoSync.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "9U697UM7YX"
+
+vendor = "Econtechnologies"
+homepage_url = "https://www.econtechnologies.com/"
+category = "utility"
+tags = ["utility", "backup", "sync"]
+channel = "stable"
+pkg_receipt_id = "com.econtechnologies.pkg.ChronoSyncApplication"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chronosync.png"
+logo_sha256 = "e44f380f9ef5f1c347d6c0cf8ce6ee2d5873c9857216aaea79e5936fd2ed3d96"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://downloads.econtechnologies.com/CS4_Download.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/chronosync.json"
+json_pointer = "/version"

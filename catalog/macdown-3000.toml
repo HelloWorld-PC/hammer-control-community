@@ -1,0 +1,24 @@
+id = "macdown-3000"
+name = "MacDown 3000"
+bundle_id = "app.macdown.macdown3000"
+install_path = "/Applications/MacDown 3000.app"
+installer_type = "dmg"
+expected_team_id = "EDUS6QCV5X"
+
+vendor = "schuyler"
+homepage_url = "https://macdown.app/"
+category = "productivity"
+tags = ["productivity", "markdown", "editor"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macdown-3000.png"
+logo_sha256 = "7157d25e0ef5911b902251e6067aa236dcfc9bcedfc332b37d5beaa81ba0fc7c"
+sha256_universal = "9d24f5d9e84319893854819c8ff148a8933015fba1ab69a2e3b0480a5bff65b7"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/schuyler/macdown3000/releases/download/v3000.0.8/MacDown-3000.0.8.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/macdown-3000.json"
+json_pointer = "/version"

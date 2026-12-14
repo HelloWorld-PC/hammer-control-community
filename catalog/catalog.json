@@ -2599,6 +2599,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "claudebar",
+        "name": "ClaudeBar",
+        "bundle_id": "com.tddworks.claudebar",
+        "install_path": "/Applications/ClaudeBar.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/claudebar.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/tddworks/ClaudeBar/releases/download/v0.5.38/ClaudeBar-0.5.38.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Y5856NSDZU",
+        "sha256_universal": "6523b685b24f331a83f5f4a530551258e779c9c43513dcac4587fea5a6ab4dfa",
+        "blocking_processes": [],
+        "vendor": "tddworks",
+        "homepage_url": "https://github.com/tddworks/ClaudeBar",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/claudebar.png",
+        "logo_sha256": "044dd728d2019d84e5c0faf648a2ab01492a3472710fef0ec4eca5968704fedb",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "claude"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "cleanshot-x",
         "name": "CleanShot X",
         "bundle_id": "pl.maketheweb.cleanshotx",
@@ -2754,6 +2784,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "clop",
+        "name": "Clop",
+        "bundle_id": "com.lowtechguys.Clop",
+        "install_path": "/Applications/Clop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/clop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://files.lowtechguys.com/releases/Clop-3.8.7.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "RDDXV84A73",
+        "sha256_universal": "1f26922f4333f32b489f9a58c14c17cddd485da3aa2f8dedceb885b5318bbf39",
+        "blocking_processes": [],
+        "vendor": "LowTechGuys",
+        "homepage_url": "https://lowtechguys.com/clop/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clop.png",
+        "logo_sha256": "9f4ff8df1989a4651e024ce57974846174e437b5eb19604fd39ba507a74782fb",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "media",
+          "compression"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -6372,6 +6432,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "keyclu",
+        "name": "KeyClu",
+        "bundle_id": "com.0804Team.KeyClu",
+        "install_path": "/Applications/KeyClu.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/keyclu.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Anze/KeyCluCask/releases/download/v0.33/KeyClu.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "5G3C37344R",
+        "sha256_universal": "ce92c33b3416b4f840ba2ae1d408dd774b7f1d758455c54bd8a6069fe4263244",
+        "blocking_processes": [],
+        "vendor": "Anze",
+        "homepage_url": "https://sergii.tatarenkov.name/apps/keyclu/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keyclu.png",
+        "logo_sha256": "adb0d4f046c1662d523aff3bc39169c9bba8941f84815d3769520b9c97f79266",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "shortcuts"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "keystore-explorer",
         "name": "KeyStore Explorer",
         "bundle_id": "org.kse.keystore-explorer",
@@ -7072,6 +7161,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "macdown-3000",
+        "name": "MacDown 3000",
+        "bundle_id": "app.macdown.macdown3000",
+        "install_path": "/Applications/MacDown 3000.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/macdown-3000.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.8/MacDown-3000.0.8.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "EDUS6QCV5X",
+        "sha256_universal": "9d24f5d9e84319893854819c8ff148a8933015fba1ab69a2e3b0480a5bff65b7",
+        "blocking_processes": [],
+        "vendor": "schuyler",
+        "homepage_url": "https://macdown.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macdown-3000.png",
+        "logo_sha256": "7157d25e0ef5911b902251e6067aa236dcfc9bcedfc332b37d5beaa81ba0fc7c",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "markdown",
+          "editor"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7978,6 +8097,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "netnewswire",
+        "name": "NetNewsWire",
+        "bundle_id": "com.ranchero.NetNewsWire-Evergreen",
+        "install_path": "/Applications/NetNewsWire.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/netnewswire.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.3.1/NetNewsWire7.3.1.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "M8L2WTLA8W",
+        "sha256_universal": "280ffd15e2df86a39146410d362f2bafca2c559f33cab78cd538669e96245ab9",
+        "blocking_processes": [],
+        "vendor": "Ranchero Software",
+        "homepage_url": "https://netnewswire.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/netnewswire.png",
+        "logo_sha256": "ce424ef030170599b2f358765581e9ce4d5d36b195944237ddc0ef87783f7c5d",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "rss",
+          "news"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -10708,6 +10857,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "sfm",
+        "name": "SFM",
+        "bundle_id": "io.nekohasekai.sfamt.standalone",
+        "install_path": "/Applications/SFM.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/sfm.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/SFM-1.14.9-Universal.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "P8XK3KHB48",
+        "sha256_universal": "29f472e685fc05d031066bf1df8dcdde46837ce69cc3da8ead99bef4b5eb86a5",
+        "blocking_processes": [],
+        "vendor": "SagerNet",
+        "homepage_url": "https://sing-box.sagernet.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sfm.png",
+        "logo_sha256": "154f32c08725ff6c68b2841025fcbc75e4bca26b435e00afea716304146fe89a",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "proxy",
+          "vpn"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "shotcut",
         "name": "shotcut",
         "bundle_id": "com.meltytech.Shotcut",
@@ -10993,6 +11172,36 @@
         "relaunch_apps": [
           "Spotify"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "squirrel",
+        "name": "Squirrel",
+        "bundle_id": "im.rime.inputmethod.Squirrel",
+        "install_path": "/Library/Input Methods/Squirrel.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/squirrel-app.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/rime/squirrel/releases/download/1.1.2/Squirrel-1.1.2.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "28HU5A7B46",
+        "sha256_universal": "614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287",
+        "blocking_processes": [],
+        "vendor": "Rime",
+        "homepage_url": "https://rime.im/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/squirrel.png",
+        "logo_sha256": "47ae9f3c7528c587e63db88a5cf7616ab33eb2d265063eac7d9f1c52f553c46b",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "input-method"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -12323,6 +12532,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "ubersicht",
+        "name": "Übersicht",
+        "bundle_id": "tracesOf.Uebersicht",
+        "install_path": "/Applications/Übersicht.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ubersicht.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://tracesof.net/uebersicht/releases/Uebersicht-1.6.82.app.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "S3P44NRLCW",
+        "sha256_universal": "39db5e0abf03f6390992511c946c19b97a89f84ebe2ac87219ebf921fffb972b",
+        "blocking_processes": [],
+        "vendor": "TracesOf",
+        "homepage_url": "https://tracesof.net/uebersicht/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ubersicht.png",
+        "logo_sha256": "1b7612afc983cf60cfa86d451f5ca7e306e15246dc60a70e87a614ae571b0669",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "desktop",
+          "widgets"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -13733,6 +13972,6 @@
       }
     ]
   },
-  "signature": "d7c92b4d4ce92fcb3ce15ea5e4f5f2598edcaa51bc6f7bbf9cadf8b7b216592f26fd3f56018a3dc55647d8134ec4872ff65ec61d7fe20e20b624e6d86ecf4704",
-  "generated_at": "2026-12-14T12:22:51.21845Z"
+  "signature": "7e339aa594a404b4fb0476dcd86010b6c6936029b43d826d337e48010cec27cb0cea4f35de577980ef374a58d427c3257ca13649762a844a0a662edfa640e601",
+  "generated_at": "2026-12-14T12:57:29.833578Z"
 }

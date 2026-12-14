@@ -414,6 +414,11 @@
     "source": "https://downloads.claude.ai/releases/darwin/universal/19.9903.1/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip",
     "sha256": "ef2f2681f5fef0d71d0711cd61427429a0e0fd4ebbdbc3e10b2be2e59a701f83"
   },
+  "claudebar": {
+    "kind": "installer",
+    "source": "https://github.com/tddworks/ClaudeBar/releases/download/v0.5.38/ClaudeBar-0.5.38.dmg",
+    "sha256": "044dd728d2019d84e5c0faf648a2ab01492a3472710fef0ec4eca5968704fedb"
+  },
   "cleanshot-x": {
     "kind": "installer",
     "source": "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg",
@@ -438,6 +443,11 @@
     "kind": "installer",
     "source": "https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg",
     "sha256": "df00f6effb699330a8ad7c1e88d1fd46acadb662a7f302c7715e910bc83c340f"
+  },
+  "clop": {
+    "kind": "installer",
+    "source": "https://files.lowtechguys.com/releases/Clop-3.8.7.dmg",
+    "sha256": "9f4ff8df1989a4651e024ce57974846174e437b5eb19604fd39ba507a74782fb"
   },
   "cmux": {
     "kind": "installer",
@@ -1014,6 +1024,11 @@
     "source": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg",
     "sha256": "681633200dbb2403d1c39716d4b22b2a2d3e43c86c4d45352c730cc0f5683bc1"
   },
+  "keyclu": {
+    "kind": "installer",
+    "source": "https://github.com/Anze/KeyCluCask/releases/download/v0.33/KeyClu.zip",
+    "sha256": "adb0d4f046c1662d523aff3bc39169c9bba8941f84815d3769520b9c97f79266"
+  },
   "keystore-explorer": {
     "kind": "installer",
     "source": "https://github.com/kaikramer/keystore-explorer/releases/download/v5.7.1/kse-571-arm64.dmg",
@@ -1128,6 +1143,11 @@
     "kind": "installer",
     "source": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
     "sha256": "fb2765a1aade814e0ac1d88ac40eeaa322295df0835f65a834179944970f3467"
+  },
+  "macdown-3000": {
+    "kind": "installer",
+    "source": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.8/MacDown-3000.0.8.dmg",
+    "sha256": "7157d25e0ef5911b902251e6067aa236dcfc9bcedfc332b37d5beaa81ba0fc7c"
   },
   "macpacker": {
     "kind": "installer",
@@ -1278,6 +1298,11 @@
     "kind": "installer",
     "source": "https://na-update.native-instruments.com/arm64/Native-Access-arm64-mac-latest.zip",
     "sha256": "e4a05a2ecce6cb4bfdf3f63e1a191cb63e3687a9d8f908ed9d5e0d291ffdad72"
+  },
+  "netnewswire": {
+    "kind": "installer",
+    "source": "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.3.1/NetNewsWire7.3.1.zip",
+    "sha256": "ce424ef030170599b2f358765581e9ce4d5d36b195944237ddc0ef87783f7c5d"
   },
   "netspot": {
     "kind": "installer",
@@ -1719,6 +1744,11 @@
     "source": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip",
     "sha256": "9fb79cf310a88fa6bd30a5de9fa3ef8dff3733f332e0f2e9b9fa8cc5a2516c6d"
   },
+  "sfm": {
+    "kind": "installer",
+    "source": "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/SFM-1.14.9-Universal.pkg",
+    "sha256": "154f32c08725ff6c68b2841025fcbc75e4bca26b435e00afea716304146fe89a"
+  },
   "shotcut": {
     "kind": "installer",
     "source": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-macos-26.11.15.dmg",
@@ -1763,6 +1793,11 @@
     "kind": "installer",
     "source": "https://download.scdn.co/SpotifyARM64.dmg",
     "sha256": "f1dec68565e33f41b1fd7afde38f68ed590eef34c90b3e1bf6617a01c024fe10"
+  },
+  "squirrel": {
+    "kind": "installer",
+    "source": "https://github.com/rime/squirrel/releases/download/1.1.2/Squirrel-1.1.2.pkg",
+    "sha256": "47ae9f3c7528c587e63db88a5cf7616ab33eb2d265063eac7d9f1c52f553c46b"
   },
   "stats": {
     "kind": "installer",
@@ -1978,6 +2013,11 @@
     "kind": "installer",
     "source": "https://builds.uaudio.com/apps/UA_Connect/UA_Connect_1_11_2_3961_Mac.dmg",
     "sha256": "0b6d7e2a7b1a560ed69a610f1144ab31f71866fc6f1efe461cde5ebdce98e4be"
+  },
+  "ubersicht": {
+    "kind": "installer",
+    "source": "https://tracesof.net/uebersicht/releases/Uebersicht-1.6.82.app.zip",
+    "sha256": "1b7612afc983cf60cfa86d451f5ca7e306e15246dc60a70e87a614ae571b0669"
   },
   "ultimaker-cura": {
     "kind": "installer",

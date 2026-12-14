@@ -1,0 +1,24 @@
+id = "laravel-herd"
+name = "Laravel Herd"
+bundle_id = "de.beyondco.herd"
+install_path = "/Applications/Herd.app"
+installer_type = "dmg"
+expected_team_id = "8Z259RPWAC"
+
+vendor = "Laravel"
+homepage_url = "https://herd.laravel.com/"
+category = "developer_tool"
+tags = ["developer-tools", "php", "web-server"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/laravel-herd.png"
+logo_sha256 = "578af43c461b9cd41dde67aafa553a0eec7af0efdd30f9e0f5619f8931ce35fc"
+sha256_universal = "7d77756497f329a814245dc6731b9868750b4806d1fadb7b23131745f6962e93"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download.herdphp.com/app_versions/Herd_2.4.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/herd.json"
+json_pointer = "/version"

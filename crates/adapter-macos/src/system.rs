@@ -26,9 +26,9 @@ pub fn edition_from_exe() -> Option<&'static str> {
     let exe = std::env::current_exe().ok()?;
     let path = exe.to_string_lossy();
 
-    if path.contains("hammer-control-community") {
+    if path.contains("/libexec/hammer-control-community/") {
         Some("community")
-    } else if path.contains("hammer-control-enterprise") {
+    } else if path.contains("/libexec/hammer-control-enterprise/") {
         Some("enterprise")
     } else {
         None

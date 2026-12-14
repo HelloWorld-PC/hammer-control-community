@@ -207,8 +207,7 @@ fn all_poc_entries_are_valid_and_signed() {
 
     let signed = read_signed_manifest(&dir.join("catalog.json")).unwrap();
     let public_hex = std::fs::read_to_string(dir.join("catalog.pub")).unwrap();
-    let key =
-        hammer_control_core::pq::decode_hex(public_hex.trim()).expect("catalog public key");
+    let key = hammer_control_core::pq::decode_hex(public_hex.trim()).expect("catalog public key");
     signed.verify_pq_any(&[key]).unwrap();
     assert_eq!(signed.manifest, Manifest::from_apps(apps));
 }

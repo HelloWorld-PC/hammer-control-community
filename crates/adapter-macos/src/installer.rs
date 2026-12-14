@@ -746,7 +746,7 @@ mod tests {
         let home = PathBuf::from("/Users/example");
         assert_eq!(
             cache_dir_with(Some(PathBuf::new()), Some(home.clone())).unwrap(),
-            home.join("Library/Caches/hammer-control-community/downloads")
+            home.join("Library/Caches/hammer-control/downloads")
         );
         assert!(cache_dir_with(None, None).is_err());
     }
@@ -757,7 +757,7 @@ mod tests {
         let home = PathBuf::from("/Users/example");
         assert_eq!(
             cache_dir_with_home(Some(home.clone())).unwrap(),
-            home.join("Library/Caches/hammer-control-community/downloads")
+            home.join("Library/Caches/hammer-control/downloads")
         );
     }
 }

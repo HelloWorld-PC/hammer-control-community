@@ -1,0 +1,25 @@
+# Generated from Installomator label "rogueamoebaaudiohijack4" and Homebrew cask "audio-hijack".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "audio-hijack"
+name = "Audio Hijack"
+bundle_id = "com.rogueamoeba.audiohijack"
+install_path = "/Applications/Audio Hijack.app"
+installer_type = "zip"
+expected_team_id = "7266XEXAPM"
+
+vendor = "Rogue Amoeba"
+homepage_url = "https://rogueamoeba.com/audiohijack/"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/audio-hijack.png"
+logo_sha256 = "07167152e75d6eac6ebdc6e8fc38a1aa41179bd533bb6b349bd17695f4084b0b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.rogueamoeba.com/audiohijack/download/AudioHijack.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/audio-hijack.json"
+json_pointer = "/version"

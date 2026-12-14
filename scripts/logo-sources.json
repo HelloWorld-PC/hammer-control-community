@@ -69,10 +69,20 @@
     "source": "https://releases.arc.net/release/Arc-1.177.0-92859.zip",
     "sha256": "58fb9ba4ed3289e1653ed9c0312d62156afb4470386046a60c462c0e8b47543e"
   },
+  "asana": {
+    "kind": "installer",
+    "source": "https://desktop-downloads.asana.com/darwin_arm64/prod/v2.12.1/Asana-darwin-arm64-2.12.1.zip",
+    "sha256": "920f900b5eb28ea6cdb32436013f2397ef441a6041c8fb99c5de6730cc16da6c"
+  },
   "audacity": {
     "kind": "installer",
     "source": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg",
     "sha256": "8d88f676e9fdd85e39abcab054d8e92933e01ce0fd4c10317394c07646fe2e44"
+  },
+  "audio-hijack": {
+    "kind": "installer",
+    "source": "https://cdn.rogueamoeba.com/audiohijack/download/AudioHijack.zip",
+    "sha256": "07167152e75d6eac6ebdc6e8fc38a1aa41179bd533bb6b349bd17695f4084b0b"
   },
   "aws-cli": {
     "kind": "vendor",
@@ -204,6 +214,11 @@
     "source": "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg",
     "sha256": "8a8fe2c87f532a5e1a808e7f68dd238e9855897eb08450bb32fdc5e6accf1a91"
   },
+  "clickup": {
+    "kind": "installer",
+    "source": "https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.452%20-%20Build%20261201b6psn2xzb-arm64.dmg",
+    "sha256": "6ed910ab7040bd350df80ffe507bf72e0b3c6dcc3ed98912bd8ac1c274d0648e"
+  },
   "clion": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/cpp/CLion-2026.3.1-aarch64.dmg",
@@ -329,6 +344,11 @@
     "source": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-java-2026-12-R-macosx-cocoa-aarch64.dmg&r=1",
     "sha256": "9cb8b582486234e565ab3fce174cbe9244a948f5cdc2d4b97825863693aa3de5"
   },
+  "elasticvue": {
+    "kind": "installer",
+    "source": "https://github.com/cars10/elasticvue/releases/download/v2.0.1/elasticvue_2.0.1_aarch64.dmg",
+    "sha256": "499c4b087aba9c8965b94fb40e9258ff2da12cdc18ebc91ad963ac752e9ea164"
+  },
   "element": {
     "kind": "installer",
     "source": "https://packages.element.io/desktop/update/macos/Element-1.12.36-universal-mac.zip",
@@ -444,6 +464,11 @@
     "source": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
     "sha256": "0370db3338d78fcdca8c4baa474adc34ac8abd5502fe5eccc1029ba5d7b2f75d"
   },
+  "hazel": {
+    "kind": "installer",
+    "source": "https://s3.amazonaws.com/Noodlesoft/Hazel-6.1.2.dmg",
+    "sha256": "e9939e890be05b8c36dfbb56bc04e8749a19bb96ce30e2451cc242540db5184b"
+  },
   "headlamp": {
     "kind": "installer",
     "source": "https://github.com/headlamp-k8s/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-mac-arm64.dmg",
@@ -558,6 +583,11 @@
     "kind": "installer",
     "source": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg",
     "sha256": "681633200dbb2403d1c39716d4b22b2a2d3e43c86c4d45352c730cc0f5683bc1"
+  },
+  "keystore-explorer": {
+    "kind": "installer",
+    "source": "https://github.com/kaikramer/keystore-explorer/releases/download/v5.7.1/kse-571-arm64.dmg",
+    "sha256": "a50a7274bcb0566c74110740b724e202cb39fe220ba057827de4c4e659d777ce"
   },
   "kiro": {
     "kind": "installer",
@@ -813,6 +843,11 @@
     "kind": "installer",
     "source": "https://github.com/superhighfives/pika/releases/download/2.1.1/Pika-2.1.1.dmg",
     "sha256": "1faaf3910f8f227b16abdfa35eb60216c6a0015c6b0133d2ff1c8c31d3a50282"
+  },
+  "platypus": {
+    "kind": "installer",
+    "source": "https://sveinbjorn.org/files/software/platypus/platypus5.5.0.zip",
+    "sha256": "baf89222ac2e07c52af827e2757480a598f6b67df8f2d6376e0271a2297376c1"
   },
   "plex-media-server": {
     "kind": "installer",
@@ -1094,6 +1129,11 @@
     "source": "https://download-cdn.panic.com/transmit/Transmit%205.11.7.zip",
     "sha256": "d4ac01094d48450d1ca973ff07bd560a702cb0daa1b6f2dc1b663593cad1b494"
   },
+  "trex": {
+    "kind": "installer",
+    "source": "https://github.com/amebalabs/TRex/releases/download/v2.0.0/TRex-2.0.0.zip",
+    "sha256": "4b86cb84b45acecf9f0d15808fa0180491dc2b2db4833c7e8999ce1f200efa81"
+  },
   "tunnelblick": {
     "kind": "installer",
     "source": "https://tunnelblick.net/iprelease/Tunnelblick_10.0.3_build_6610.dmg",
@@ -1103,6 +1143,11 @@
     "kind": "installer",
     "source": "https://downloads.typora.io/mac/Typora-1.14.18.dmg",
     "sha256": "9d7d45e96d1109102a10d1aef34974d208a82b479f076372142081b5610e13e0"
+  },
+  "ultimaker-cura": {
+    "kind": "installer",
+    "source": "https://github.com/Ultimaker/Cura/releases/download/5.14.1/UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
+    "sha256": "dda39c18db08d4ff99981cf9aaa4e5a4889a724063bc1361b920abd0386bdd71"
   },
   "unity-hub": {
     "kind": "installer",
@@ -1123,6 +1168,11 @@
     "kind": "installer",
     "source": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.dmg",
     "sha256": "bc299e6de6ad42ad6085730bcee3d058605b95e096fcc5816a85a0f994af7e18"
+  },
+  "veracrypt-fuse-t": {
+    "kind": "installer",
+    "source": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_FUSE-T_1.26.31.dmg",
+    "sha256": "7bb72a2fa8ca75bfa8086af434f507b3f609524c2a6dfa3debdf8fabe425886f"
   },
   "virtualbox": {
     "kind": "installer",

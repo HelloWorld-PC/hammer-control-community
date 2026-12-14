@@ -1,0 +1,26 @@
+# Generated from Installomator label "veracrypt-fuse-t" and Homebrew cask "veracrypt-fuse-t".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "veracrypt-fuse-t"
+name = "VeraCrypt"
+bundle_id = "org.idrix.VeraCrypt"
+install_path = "/Applications/VeraCrypt.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "Z933746L2S"
+
+vendor = "Veracrypt"
+homepage_url = "https://www.veracrypt.fr/"
+category = "security_agent"
+tags = ["security"]
+channel = "stable"
+pkg_receipt_id = "com.idrix.pkg.veracrypt"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/veracrypt-fuse-t.png"
+logo_sha256 = "7bb72a2fa8ca75bfa8086af434f507b3f609524c2a6dfa3debdf8fabe425886f"
+sha256_universal = "eff8b6e7f3da3be2e75f5b0074dc7d1da8f503dff02e9b0698d5af647a1aaf87"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_FUSE-T_1.26.31.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/veracrypt-fuse-t.json"
+json_pointer = "/version"

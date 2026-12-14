@@ -462,6 +462,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "asana",
+        "name": "Asana",
+        "bundle_id": "com.electron.asana",
+        "install_path": "/Applications/Asana.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/asana.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://desktop-downloads.asana.com/darwin_arm64/prod/v2.12.1/Asana-darwin-arm64-2.12.1.zip",
+          "x86_64": "https://desktop-downloads.asana.com/darwin_x64/prod/v2.12.1/Asana-darwin-x64-2.12.1.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "A679L395M8",
+        "sha256_arm64": "c8262d12911ac16a0baaa7bfe80436bb2af30a183ce6648e6565bbc9a05fb2f5",
+        "sha256_x86_64": "f030f4a38628ebc496b2c9575d401bc401c2dd0810f2a3d1c1d110dbb2ab58f9",
+        "blocking_processes": [],
+        "vendor": "Asana",
+        "homepage_url": "https://asana.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/asana.png",
+        "logo_sha256": "920f900b5eb28ea6cdb32436013f2397ef441a6041c8fb99c5de6730cc16da6c",
+        "category": "productivity",
+        "tags": [
+          "productivity"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "audacity",
         "name": "Audacity",
         "bundle_id": "org.audacityteam.audacity",
@@ -493,6 +524,35 @@
           "media"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "audio-hijack",
+        "name": "Audio Hijack",
+        "bundle_id": "com.rogueamoeba.audiohijack",
+        "install_path": "/Applications/Audio Hijack.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/audio-hijack.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.rogueamoeba.com/audiohijack/download/AudioHijack.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "7266XEXAPM",
+        "blocking_processes": [],
+        "vendor": "Rogue Amoeba",
+        "homepage_url": "https://rogueamoeba.com/audiohijack/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/audio-hijack.png",
+        "logo_sha256": "07167152e75d6eac6ebdc6e8fc38a1aa41179bd533bb6b349bd17695f4084b0b",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -1334,6 +1394,39 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "clickup",
+        "name": "ClickUp",
+        "bundle_id": "com.clickup.desktop-app",
+        "install_path": "/Applications/ClickUp.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/clickup.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.452%20-%20Build%20261201b6psn2xzb-arm64.dmg",
+          "x86_64": "https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.452%20-%20Build%20261201b6psn2xzb-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5RJWFAUGXQ",
+        "sha256_arm64": "2cbb8856c963052b6cb71104edf6382bb6f1dfa20a45fe06c67f4e40e259c783",
+        "sha256_x86_64": "cc1323554fb52231712ed342894d6c38ec9394b93c7a97a73bcd7341d0b73bd8",
+        "blocking_processes": [],
+        "vendor": "Clickup",
+        "homepage_url": "https://clickup.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clickup.png",
+        "logo_sha256": "6ed910ab7040bd350df80ffe507bf72e0b3c6dcc3ed98912bd8ac1c274d0648e",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "clion",
         "name": "CLion",
         "bundle_id": "com.jetbrains.CLion",
@@ -2153,6 +2246,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "elasticvue",
+        "name": "elasticvue",
+        "bundle_id": "com.elasticvue.app",
+        "install_path": "/Applications/elasticvue.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/elasticvue.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/cars10/elasticvue/releases/download/v2.0.1/elasticvue_2.0.1_aarch64.dmg",
+          "x86_64": "https://github.com/cars10/elasticvue/releases/download/v2.0.1/elasticvue_2.0.1_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "9L4YGY6JVY",
+        "sha256_arm64": "ead3641731c9e50883c4577f00098ea282183417030832c69084924728b15995",
+        "sha256_x86_64": "728240acb3a9e2acacf5bc8eb6216646d13a5bbd1a2f7001f67da70e78efc5e9",
+        "blocking_processes": [],
+        "vendor": "Elasticvue",
+        "homepage_url": "https://elasticvue.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/elasticvue.png",
+        "logo_sha256": "499c4b087aba9c8965b94fb40e9258ff2da12cdc18ebc91ad963ac752e9ea164",
+        "category": "browser",
+        "tags": [
+          "browser"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "element",
         "name": "Element",
         "bundle_id": "im.riot.app",
@@ -2883,6 +3007,35 @@
         "tags": [
           "utility",
           "dictation"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "hazel",
+        "name": "Hazel",
+        "bundle_id": "com.noodlesoft.Hazel",
+        "install_path": "/Applications/Hazel.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hazel.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://s3.amazonaws.com/Noodlesoft/Hazel-6.1.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "86Z3GCJ4MF",
+        "sha256_universal": "5f169b65ef2527901119187559c40fd17d693d8db723b738f3b8dbe3ab9f5726",
+        "blocking_processes": [],
+        "vendor": "Noodlesoft",
+        "homepage_url": "https://www.noodlesoft.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hazel.png",
+        "logo_sha256": "e9939e890be05b8c36dfbb56bc04e8749a19bb96ce30e2451cc242540db5184b",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -3621,6 +3774,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "keystore-explorer",
+        "name": "KeyStore Explorer",
+        "bundle_id": "org.kse.keystore-explorer",
+        "install_path": "/Applications/KeyStore Explorer.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/keystore-explorer.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/kaikramer/keystore-explorer/releases/download/v5.7.1/kse-571-arm64.dmg",
+          "x86_64": "https://github.com/kaikramer/keystore-explorer/releases/download/v5.7.1/kse-571-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "BKXPBP395L",
+        "sha256_arm64": "11bf9c73606df8d3fa7a781e1348258a39801f55b674564f57739ad5c21476f5",
+        "sha256_x86_64": "34d4f7dbf3714d508e8f5bcb5b54baeea74c533757b95a2586afdd5316b6717f",
+        "blocking_processes": [],
+        "vendor": "Keystore Explorer",
+        "homepage_url": "https://keystore-explorer.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keystore-explorer.png",
+        "logo_sha256": "a50a7274bcb0566c74110740b724e202cb39fe220ba057827de4c4e659d777ce",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -5226,6 +5409,35 @@
         "homepage_url": "https://superhighfives.com/pika",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pika.png",
         "logo_sha256": "1faaf3910f8f227b16abdfa35eb60216c6a0015c6b0133d2ff1c8c31d3a50282",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "platypus",
+        "name": "Platypus",
+        "bundle_id": "org.sveinbjorn.Platypus",
+        "install_path": "/Applications/Platypus.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/platypus.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://sveinbjorn.org/files/software/platypus/platypus5.5.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "55GP2M789L",
+        "sha256_universal": "2fad132e717e6543b41e5e7aeb357e8846baf8c9f3b3cb2919dc0f5eec3de415",
+        "blocking_processes": [],
+        "vendor": "Sveinbjorn",
+        "homepage_url": "https://sveinbjorn.org/platypus",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/platypus.png",
+        "logo_sha256": "baf89222ac2e07c52af827e2757480a598f6b67df8f2d6376e0271a2297376c1",
         "category": "utility",
         "tags": [
           "utility"
@@ -7009,6 +7221,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "trex",
+        "name": "TRex",
+        "bundle_id": "com.ameba.TRex",
+        "install_path": "/Applications/TRex.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/trex.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/amebalabs/TRex/releases/download/v2.0.0/TRex-2.0.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "X93LWC49WV",
+        "sha256_universal": "4e8defc680daa6e09cb2daba576aa243683c775b93a9510ce5f12544d222de4d",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/amebalabs/TRex/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/trex.png",
+        "logo_sha256": "4b86cb84b45acecf9f0d15808fa0180491dc2b2db4833c7e8999ce1f200efa81",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "tunnelblick",
         "name": "Tunnelblick",
         "bundle_id": "net.tunnelblick.tunnelblick",
@@ -7071,6 +7311,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "ultimaker-cura",
+        "name": "Ultimaker Cura",
+        "bundle_id": "nl.ultimaker.cura.dmg",
+        "install_path": "/Applications/UltiMaker Cura.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ultimaker-cura.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/Ultimaker/Cura/releases/download/5.14.1/UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
+          "x86_64": "https://github.com/Ultimaker/Cura/releases/download/5.14.1/UltiMaker-Cura-5.14.1-macos-X64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "V4B3JXRRQS",
+        "sha256_arm64": "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5",
+        "sha256_x86_64": "dc9c0dbde7a7d84f59a0fa042d34503e2cbf858933fcd2d0fdbdacc39afe6aa3",
+        "blocking_processes": [],
+        "vendor": "Ultimaker",
+        "homepage_url": "https://ultimaker.com/software/ultimaker-cura",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ultimaker-cura.png",
+        "logo_sha256": "dda39c18db08d4ff99981cf9aaa4e5a4889a724063bc1361b920abd0386bdd71",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7196,6 +7466,35 @@
           "virtualization"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "veracrypt-fuse-t",
+        "name": "VeraCrypt",
+        "bundle_id": "org.idrix.VeraCrypt",
+        "install_path": "/Applications/VeraCrypt.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/veracrypt-fuse-t.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_FUSE-T_1.26.31.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "Z933746L2S",
+        "sha256_universal": "eff8b6e7f3da3be2e75f5b0074dc7d1da8f503dff02e9b0698d5af647a1aaf87",
+        "blocking_processes": [],
+        "vendor": "Veracrypt",
+        "homepage_url": "https://www.veracrypt.fr/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/veracrypt-fuse-t.png",
+        "logo_sha256": "7bb72a2fa8ca75bfa8086af434f507b3f609524c2a6dfa3debdf8fabe425886f",
+        "category": "security_agent",
+        "tags": [
+          "security"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "com.idrix.pkg.veracrypt",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7979,6 +8278,6 @@
       }
     ]
   },
-  "signature": "c652c6e25438e1dfaf80fe981f8ee725e0b38bd9689a06f2c462a6c215af8038709f3a5fbb236efeea5ab6efcf87db634d71d2221fa547e3660c1a684757340e",
-  "generated_at": "2026-12-14T00:41:06.022597Z"
+  "signature": "0b38d4d6d51a7a2b5ec0cdbbaeae0afccd27e7e06f16dcb874d09b656b95213ccbb3141e9b63df6c69ec137f00c96092e797c7458a3a481d031772f81f71150b",
+  "generated_at": "2026-12-14T00:43:17.849231Z"
 }

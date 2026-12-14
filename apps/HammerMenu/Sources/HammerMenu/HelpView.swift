@@ -1,3 +1,4 @@
+import HammerMenuCore
 import SwiftUI
 
 struct HelpView: View {
@@ -106,7 +107,7 @@ struct HelpView: View {
 
             disclosure(
                 "The engine is missing",
-                "The installer places hammer-control at /usr/local/bin/hammer-control. If it is missing, reinstall HammerControl.pkg. Settings also lets you choose a different binary for development."
+                "The installer places the engine at \(Config.defaultEnginePath). If it is missing, reinstall the package. Settings also lets you choose a different binary for development."
             )
             disclosure(
                 "An app will not install",

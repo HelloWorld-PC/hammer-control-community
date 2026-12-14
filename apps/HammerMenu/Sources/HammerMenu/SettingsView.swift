@@ -120,7 +120,7 @@ struct SettingsView: View {
                         .font(.system(size: 11, weight: .medium))
 
                     HStack(spacing: 6) {
-                        TextField("/usr/local/bin/hammer-control", text: $enginePath)
+                        TextField(Config.defaultEnginePath, text: $enginePath)
                             .textFieldStyle(.roundedBorder)
                             .font(.system(size: 11, design: .monospaced))
 

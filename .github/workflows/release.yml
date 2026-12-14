@@ -32,6 +32,9 @@ jobs:
 
   publish:
     name: Publish to crates.io
+    # Crates must exist before OIDC trusted publishing can release them.
+    # Set this repository variable after the manual first publish.
+    if: vars.HAMMER_CONTROL_CRATES_PUBLISH == 'true'
     needs: preflight
     runs-on: ubuntu-latest
     permissions:

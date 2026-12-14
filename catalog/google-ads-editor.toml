@@ -1,0 +1,25 @@
+# Generated from Installomator label "googleadseditor" and Homebrew cask "google-ads-editor".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "google-ads-editor"
+name = "Google Ads Editor"
+bundle_id = "com.google.googleadseditor"
+install_path = "/Applications/Google Ads Editor.app"
+installer_type = "dmg"
+expected_team_id = "EQHXZ8M8AV"
+
+vendor = "Google"
+homepage_url = "https://ads.google.com/home/tools/ads-editor/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-ads-editor.png"
+logo_sha256 = "1ed53281e808b846c126fc96fa1974a27f60bed9efedfc0999a85d26ebbb0d9c"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://dl.google.com/adwords_editor/Google_AdWords_Editor.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/google-ads-editor.json"
+json_pointer = "/version"

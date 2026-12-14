@@ -1,0 +1,26 @@
+# Generated from Installomator label "hexfiend" and Homebrew cask "hex-fiend".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "hex-fiend"
+name = "Hex Fiend"
+bundle_id = "com.ridiculousfish.HexFiend"
+install_path = "/Applications/Hex Fiend.app"
+installer_type = "dmg"
+expected_team_id = "QK92QP33YN"
+
+vendor = "Hexfiend"
+homepage_url = "https://hexfiend.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hex-fiend.png"
+logo_sha256 = "1bb0e5c79c34d9b57c904b518c9a2fbdd5f39ca08b3486b090bf80337dd91ec6"
+sha256_universal = "837041623a21eaae59b9b6c0bb7f75533938ab96580861ee7e276bb926e0e076"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/hexfiend/HexFiend/releases/download/v2.18.1/Hex_Fiend_2.18.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/hex-fiend.json"
+json_pointer = "/version"

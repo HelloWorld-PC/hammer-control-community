@@ -1,0 +1,26 @@
+# Generated from Installomator label "insomnia" and Homebrew cask "insomnia".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "insomnia"
+name = "Insomnia"
+bundle_id = "com.insomnia.app"
+install_path = "/Applications/Insomnia.app"
+installer_type = "dmg"
+expected_team_id = "FX44YY62GV"
+
+vendor = "Kong"
+homepage_url = "https://insomnia.rest/"
+category = "developer_tool"
+tags = ["developer-tools", "api", "http"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/insomnia.png"
+logo_sha256 = "944b895dfb81c461534b74633113e80cdd31f7ee6e0ec7560b0b99f873fd40bc"
+sha256_universal = "bf10dc8e0bd59636938b9122fc957632f74e5a8843b6f511101c9083c3a73337"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/Insomnia.Core-13.5.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/insomnia.json"
+json_pointer = "/version"

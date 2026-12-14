@@ -1,0 +1,26 @@
+# Generated from Installomator label "omnifocus3" and Homebrew cask "omnifocus".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "omnifocus"
+name = "OmniFocus"
+bundle_id = "com.omnigroup.OmniFocus4"
+install_path = "/Applications/OmniFocus.app"
+installer_type = "dmg"
+expected_team_id = "34YW5XSRB7"
+
+vendor = "Omnigroup"
+homepage_url = "https://www.omnigroup.com/omnifocus/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnifocus.png"
+logo_sha256 = "70faae3d8f6d8f0e3905bf50b748c450fedecf7703c9208d43b4d430ab90d7ec"
+sha256_universal = "6304bb18302be65175b17c4a3ed8125aa61bcbb5b249a2c7e1a021d544e1e4d5"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/omnifocus.json"
+json_pointer = "/version"

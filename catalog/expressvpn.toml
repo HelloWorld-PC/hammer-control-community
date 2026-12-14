@@ -1,0 +1,25 @@
+# Generated from Installomator label "expressvpn" and Homebrew cask "expressvpn".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "expressvpn"
+name = "ExpressVPN"
+bundle_id = "com.express.vpn"
+install_path = "/Applications/ExpressVPN.app"
+installer_type = "zip"
+expected_team_id = "TC292Y5427"
+
+vendor = "Expressvpn"
+homepage_url = "https://www.expressvpn.works/"
+category = "security_agent"
+tags = ["security", "vpn"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/expressvpn.png"
+logo_sha256 = "6c29f7208f047ca8362c3bc348a30a4bac5602df19ebbaa76ee2438ba5e53e9e"
+sha256_universal = "b01703bbcf3e6f86a17852808ab4d1bda898069a72b59b73c18d851bba24ce4d"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.expressvpn.works/clients/mac/expressvpn-macos-universal-14.4.0.17595_release.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/expressvpn.json"
+json_pointer = "/version"

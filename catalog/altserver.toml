@@ -1,0 +1,26 @@
+# Generated from Installomator label "altserver" and Homebrew cask "altserver".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "altserver"
+name = "AltServer"
+bundle_id = "com.rileytestut.AltServer"
+install_path = "/Applications/AltServer.app"
+installer_type = "zip"
+expected_team_id = "6XVY5G3U44"
+
+vendor = "Altstore"
+homepage_url = "https://altstore.io/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/altserver.png"
+logo_sha256 = "876205a6927c555ed2346b29caaac51368e10cf96c42714f5bff4f141bbd8b3f"
+sha256_universal = "eafecbb73073a0178c5069b5a59e193a2891b311b08e50acbd3358792dd87927"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.altstore.io/file/altstore/altserver/1_8_6.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/altserver.json"
+json_pointer = "/version"

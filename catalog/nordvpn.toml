@@ -1,0 +1,27 @@
+# Generated from Installomator label "nordvpn" and Homebrew cask "nordvpn".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "nordvpn"
+name = "NordVPN"
+bundle_id = "com.nordvpn.macos"
+install_path = "/Applications/NordVPN.app"
+installer_type = "pkg"
+expected_team_id = "W5W395V82Y"
+
+vendor = "Nord Security"
+homepage_url = "https://nordvpn.com/"
+category = "security_agent"
+tags = ["security", "vpn"]
+channel = "stable"
+self_updating = true
+pkg_receipt_id = "com.nordvpn.macos"
+sha256_universal = "7d865d64ba1dea8e78f1f4eb385447fde178d2ccdf83c6be03f6e455df7afe27"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nordvpn.png"
+logo_sha256 = "b8447f1dd6b822dcacfb3bb4620c0b84048f3b9af21b79b601a790762341c5c8"
+[download_url]
+universal = "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/nordvpn.json"
+json_pointer = "/version"

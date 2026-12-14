@@ -1,0 +1,26 @@
+# Generated from Installomator label "mactracker" and Homebrew cask "mactracker".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "mactracker"
+name = "Mactracker"
+bundle_id = "com.mactrackerapp.Mactracker"
+install_path = "/Applications/Mactracker.app"
+installer_type = "zip"
+expected_team_id = "63TP32R3AB"
+
+vendor = "Mactracker"
+homepage_url = "https://mactracker.ca/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mactracker.png"
+logo_sha256 = "a95c80a2a27f73bebaf5e6b5b4b66b7daf06040705afd135903cf90a3a06d280"
+sha256_universal = "989615d7f1cb7eebc46d0a5457bf2b3afca0d0c34faedb6433ad3c12ed4e0c1b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://mactracker.ca/downloads/Mactracker_8.4.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mactracker.json"
+json_pointer = "/version"

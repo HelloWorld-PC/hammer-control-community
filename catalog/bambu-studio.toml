@@ -1,0 +1,26 @@
+# Generated from Installomator label "bambustudio" and Homebrew cask "bambu-studio".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "bambu-studio"
+name = "BambuStudio"
+bundle_id = "com.bambulab.bambu-studio"
+install_path = "/Applications/BambuStudio.app"
+installer_type = "dmg"
+expected_team_id = "T3UBR9Y3B2"
+
+vendor = "Bambu Lab"
+homepage_url = "https://bambulab.com/en/download/studio"
+category = "utility"
+tags = ["utility", "3d-printing"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bambu-studio.png"
+logo_sha256 = "b15944ee496cfdea9627065c3c8c89a884b4b1e0216bf941bcc6be45cc7fe400"
+sha256_universal = "bcd8bbec4b95e673badb156de56fe6a9d86987425a7cf7d89807771373a20213"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bambu-studio.json"
+json_pointer = "/version"
+leading_version = true

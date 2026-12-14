@@ -1,0 +1,26 @@
+# Generated from Installomator label "deepl" and Homebrew cask "deepl".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "deepl"
+name = "DeepL"
+bundle_id = "com.linguee.DeepLCopyTranslator"
+install_path = "/Applications/DeepL.app"
+installer_type = "dmg"
+expected_team_id = "4N8BGCG336"
+
+vendor = "Deepl"
+homepage_url = "https://www.deepl.com/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deepl.png"
+logo_sha256 = "c50099b873225c1d19313404da5d9f58c87f745c15a5e2699b068956814601d1"
+sha256_universal = "dfa27ea2700e02ef8cc84fcc9c62386b7a6f70766dea6e7a85b72fc6f90245b0"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.deepl.com/macos/download/26.11/23117384962/DeepL.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/deepl.json"
+json_pointer = "/version"

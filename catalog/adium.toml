@@ -1,0 +1,26 @@
+# Generated from Installomator label "adium" and Homebrew cask "adium".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "adium"
+name = "Adium"
+bundle_id = "com.adiumX.adiumX"
+install_path = "/Applications/Adium.app"
+installer_type = "dmg"
+expected_team_id = "VQ6ZEL8UD3"
+
+vendor = "Adium"
+homepage_url = "https://www.adium.im/"
+category = "communication"
+tags = ["communication"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adium.png"
+logo_sha256 = "0bd9b8f68c520701aa2bccc122c6ac0d3979b79ae923efeecb1d3b8dc80d2b0e"
+sha256_universal = "31fa3fd32b86dd3381b60e0d5aafbc2a9452036f0fb4963bffbc2a6c64a9458b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://adiumx.cachefly.net/Adium_1.5.10.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/adium.json"
+json_pointer = "/version"

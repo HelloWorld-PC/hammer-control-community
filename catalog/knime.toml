@@ -1,0 +1,28 @@
+# Generated from Installomator label "knime" and Homebrew cask "knime".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "knime"
+name = "KNIME ${appNewVersion}"
+bundle_id = "org.knime.product"
+install_path = "/Applications/KNIME 5.12.1.app"
+installer_type = "dmg"
+expected_team_id = "V7WZJX2HS9"
+
+vendor = "Knime"
+homepage_url = "https://www.knime.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/knime.png"
+logo_sha256 = "925e61f67f35290a9bfd052b1e93618e88fbec817417a26f76280ae33cf15786"
+sha256_arm64 = "5bc4a6a6011a36c85ecdec5bbdcea32ecf7378af8380ff8ca92f0d0f639ccb20"
+sha256_x86_64 = "4dab02c9806bd8653e05576c83ca7132f8b57a4bba73155b0e67b1e4bb947bda"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://download.knime.org/analytics-platform/macosx/knime_5.12.1.app.macosx.cocoa.aarch64.dmg"
+x86_64 = "https://download.knime.org/analytics-platform/macosx/knime_5.12.1.app.macosx.cocoa.x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/knime.json"
+json_pointer = "/version"

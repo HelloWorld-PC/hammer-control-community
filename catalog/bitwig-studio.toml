@@ -1,0 +1,25 @@
+# Generated from Installomator label "bitwigstudio" and Homebrew cask "bitwig-studio".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "bitwig-studio"
+name = "Bitwig Studio"
+bundle_id = "com.bitwig.studio"
+install_path = "/Applications/Bitwig Studio.app"
+installer_type = "dmg"
+expected_team_id = "2B6K987585"
+
+vendor = "Bitwig"
+homepage_url = "https://www.bitwig.com/"
+category = "developer_tool"
+tags = ["developer-tools", "git", "audio"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bitwig-studio.png"
+logo_sha256 = "4508ccffa3751d2b6e37aa1eb0e0b4fed8b94300c74bed6c974fb149b4898552"
+sha256_universal = "e7d3a971cac3446774bcde8bba8074f92861ac6f14eb0189b55ecd8ff3624a8e"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.10/installer_mac"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bitwig-studio.json"
+json_pointer = "/version"

@@ -1,0 +1,27 @@
+# Generated from Installomator label "abletonlive12lite" and Homebrew cask "ableton-live-lite".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "ableton-live-lite"
+name = "Ableton Live 12 Lite"
+bundle_id = "com.ableton.live"
+install_path = "/Applications/Ableton Live 12 Lite.app"
+installer_type = "dmg"
+expected_team_id = "MWR434WD94"
+blocking_processes = ["Live"]
+
+vendor = "Ableton"
+homepage_url = "https://www.ableton.com/en/products/live-lite/"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ableton-live-lite.png"
+logo_sha256 = "1b6c4669e2eaafaf461b69b9ed090e715582f351fb9feb39c67baeeb2c03c7c0"
+sha256_universal = "a1c65a8bb710840150dec168e97eab8c78d4367a49138fa10f80bc36700f4fba"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_lite_12.4.17_universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ableton-live-lite.json"
+json_pointer = "/version"

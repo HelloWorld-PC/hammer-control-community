@@ -1,0 +1,26 @@
+# Generated from Installomator label "cameracontroller" and Homebrew cask "cameracontroller".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "cameracontroller"
+name = "CameraController"
+bundle_id = "com.itaysoft.CameraController"
+install_path = "/Applications/CameraController.app"
+installer_type = "zip"
+expected_team_id = "PY9WJ3M9MW"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/Itaybre/CameraController/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cameracontroller.png"
+logo_sha256 = "0ac17ba6fff0e898752a08582836d9dedd1632eb1bf9d6dd723f5a94e910b929"
+sha256_universal = "8a46dcb20a8d8898d4c47540f636e990ca3e3401c0ff062043efe5cc33d39dda"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/Itaybre/CameraController/releases/download/v1.4.0/CameraController.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cameracontroller.json"
+json_pointer = "/version"

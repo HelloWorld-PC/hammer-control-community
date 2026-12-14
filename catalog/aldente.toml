@@ -1,0 +1,26 @@
+# Generated from Installomator label "aldente" and Homebrew cask "aldente".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "aldente"
+name = "AlDente"
+bundle_id = "com.apphousekitchen.aldente-pro"
+install_path = "/Applications/AlDente.app"
+installer_type = "dmg"
+expected_team_id = "3WVC84GB99"
+
+vendor = "AppHouseKitchen"
+homepage_url = "https://apphousekitchen.com/"
+category = "utility"
+tags = ["utility", "battery"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aldente.png"
+logo_sha256 = "d8b866e60939920016ec6484175f6cd6a0817eb1eddfaa930a04606e876f58a8"
+last_verified_at = "2026-12-13"
+sha256_universal = "47ef3b30415a049173ca564ec4d34bcedf22806934e613d1f9bf0723c88d7cdb"
+[download_url]
+universal = "https://apphousekitchen.com/aldente/AlDente1.40.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/aldente.json"
+json_pointer = "/version"

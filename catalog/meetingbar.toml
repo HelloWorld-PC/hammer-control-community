@@ -1,0 +1,25 @@
+# Generated from Installomator label "meetingbar" and Homebrew cask "meetingbar".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "meetingbar"
+name = "Meetingbar"
+bundle_id = "leits.MeetingBar"
+install_path = "/Applications/MeetingBar.app"
+installer_type = "dmg"
+expected_team_id = "KGH289N6T8"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/leits/MeetingBar"
+category = "communication"
+tags = ["communication"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meetingbar.png"
+logo_sha256 = "c51a4ade25da682ba4f2241ae58712c818e8a184c84dc3276ffbbace708414b3"
+sha256_universal = "26d4759f73f429c2aa93d225704bf85cdde8b1c035c12aadeb63d4dddbdae1e4"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/leits/MeetingBar/releases/download/v5.0.0/MeetingBar.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/meetingbar.json"
+json_pointer = "/version"

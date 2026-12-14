@@ -1,0 +1,27 @@
+# Generated from Installomator label "touchdesigner" and Homebrew cask "touchdesigner".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "touchdesigner"
+name = "TouchDesigner"
+bundle_id = "ca.derivative.TouchDesigner"
+install_path = "/Applications/TouchDesigner.app"
+installer_type = "dmg"
+expected_team_id = "Z7MPGSMXH2"
+
+vendor = "Derivative"
+homepage_url = "https://derivative.ca/"
+category = "developer_tool"
+tags = ["developer-tools", "git", "design"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/touchdesigner.png"
+logo_sha256 = "4b67ef078d426ae8a5c8a3328d157dbd5892819daf395fc0e70276ba676adaf8"
+sha256_arm64 = "239ebd201ac65622d49325424a7b0cdb47c3ff8258db79190ee2e0914e18e3cb"
+sha256_x86_64 = "a5def6e73adb1fa22d61e6481b03f541087bfea575f4a0cc0ab12f5e95eb00b7"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://download.derivative.ca/TouchDesigner.2025.33550.arm64.dmg"
+x86_64 = "https://download.derivative.ca/TouchDesigner.2025.33550.intel.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/touchdesigner.json"
+json_pointer = "/version"

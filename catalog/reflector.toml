@@ -1,0 +1,25 @@
+# Generated from Installomator label "reflector4" and Homebrew cask "reflector".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "reflector"
+name = "Reflector 4"
+bundle_id = "com.squirrels.Reflector-"
+install_path = "/Applications/Reflector 4.app"
+installer_type = "dmg"
+expected_team_id = "67X2M9MT5G"
+
+vendor = "Airsquirrels"
+homepage_url = "https://www.airsquirrels.com/reflector/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/reflector.png"
+logo_sha256 = "89c5f258157f2eff875dd0e2d72f7eff1bfe8e92066e48224178ad6af8549ca0"
+sha256_universal = "9f2857ea993d31a0b09a245244cd530c488e4edb30e7d7352be103ad7291ab1f"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download.airsquirrels.com/Reflector4/Mac/Reflector-4.1.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/reflector.json"
+json_pointer = "/version"

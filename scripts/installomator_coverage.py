@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 OVERRIDES = ROOT / "scripts" / "installomator-overrides.json"
 HOMEBREW_MAP = ROOT / "scripts" / "homebrew-casks.json"
+BUNDLE_HINTS = ROOT / "scripts" / "installomator-bundle-ids.json"
 DEFAULT_STATE = ROOT / "coverage" / "installomator.json"
 
 INSTALLOMATOR_ARCHIVE = (
@@ -1173,11 +1174,18 @@ def merge_homebrew_map(
 
 
 def load_overrides(path: Path) -> dict[str, Any]:
-    if not path.exists():
-        return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise SystemExit(f"{path}: overrides must be a JSON object")
+    data: dict[str, Any] = {}
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise SystemExit(f"{path}: overrides must be a JSON object")
+
+    # Auto-derived cask hints never override a curated bundle-ID override.
+    if BUNDLE_HINTS.exists():
+        hints = json.loads(BUNDLE_HINTS.read_text(encoding="utf-8"))
+        merged = dict(hints.get("bundle_ids") or {})
+        merged.update(data.get("bundle_ids") or {})
+        data["bundle_ids"] = merged
     return data
 
 

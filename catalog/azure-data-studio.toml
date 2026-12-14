@@ -1,0 +1,28 @@
+# Generated from Installomator label "azuredatastudio" and Homebrew cask "azure-data-studio".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "azure-data-studio"
+name = "Azure Data Studio"
+bundle_id = "com.azuredatastudio.oss"
+install_path = "/Applications/Azure Data Studio.app"
+installer_type = "zip"
+expected_team_id = "UBF8T346G9"
+
+vendor = "Microsoft"
+homepage_url = "https://docs.microsoft.com/en-us/sql/azure-data-studio/"
+category = "developer_tool"
+tags = ["developer-tools", "database"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/azure-data-studio.png"
+logo_sha256 = "8b98395517ba50c4efd9386947a31fae090267fa797850ced8a2a232f7411abf"
+sha256_arm64 = "7087ae733c556e10ddacb14b550c1e86fea8784c11006df2f4dbd3766c8739de"
+sha256_x86_64 = "ca3951d85525775b242bec253fec1e97f384b2af2468a0429feccf04f5adbb93"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://download.microsoft.com/download/6b2bfeac-9c1b-4182-9a2f-ce86ff8cc371/azuredatastudio-macos-arm64-1.52.0.zip"
+x86_64 = "https://download.microsoft.com/download/6b2bfeac-9c1b-4182-9a2f-ce86ff8cc371/azuredatastudio-macos-1.52.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/azure-data-studio.json"
+json_pointer = "/version"

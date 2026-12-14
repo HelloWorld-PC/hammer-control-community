@@ -1,0 +1,29 @@
+# Generated from Installomator label "goland" and Homebrew cask "goland".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "goland"
+name = "GoLand"
+bundle_id = "com.jetbrains.goland"
+install_path = "/Applications/GoLand.app"
+installer_type = "dmg"
+expected_team_id = "2ZEFAR8TH3"
+
+vendor = "JetBrains"
+homepage_url = "https://www.jetbrains.com/go/"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/goland.png"
+logo_sha256 = "08cdec0fa908210f156da8bc98af68b199a63ecf0ad1a4f665471df57142f334"
+sha256_arm64 = "352fcc04f48ff02c555135eaab302c0c933a68a9fb7c8b5c050a29505db50262"
+sha256_x86_64 = "154c4d186e7b145d10888fa59c7fbe6938877a08f9804efe8e6c617003900ef8"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://download.jetbrains.com/go/goland-2026.3.1-aarch64.dmg"
+x86_64 = "https://download.jetbrains.com/go/goland-2026.3.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/goland.json"
+json_pointer = "/version"
+leading_version = true

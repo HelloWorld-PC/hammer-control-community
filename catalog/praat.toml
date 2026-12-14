@@ -1,0 +1,26 @@
+# Generated from Installomator label "praat" and Homebrew cask "praat".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "praat"
+name = "Praat"
+bundle_id = "org.praat.Praat"
+install_path = "/Applications/Praat.app"
+installer_type = "dmg"
+expected_team_id = "J9C6R9XA5W"
+
+vendor = "Praat"
+homepage_url = "https://praat.org/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/praat.png"
+logo_sha256 = "17d7f638c43a3946ed244705def99cd9fed001e35e3d8d05e414003d2b0af90b"
+sha256_universal = "5a8eda57682cd16ec38ebd0461bb5e699b30ba2e25fe135ba3847961d8e4fdbb"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/praat.json"
+json_pointer = "/version"
+leading_version = true

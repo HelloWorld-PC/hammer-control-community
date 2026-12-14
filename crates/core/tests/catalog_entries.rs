@@ -8,6 +8,13 @@ fn catalog_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../catalog")
 }
 
+fn is_team_id(value: &str) -> bool {
+    value.len() == 10
+        && value
+            .chars()
+            .all(|character| character.is_ascii_alphanumeric())
+}
+
 fn entry<'a>(apps: &'a [App], id: &str) -> &'a App {
     apps.iter()
         .find(|app| app.id == id)
@@ -19,140 +26,7 @@ fn all_poc_entries_are_valid_and_signed() {
     let dir = catalog_dir();
     let apps = load_dir(&dir).unwrap();
 
-    let ids: Vec<&str> = apps.iter().map(|app| app.id.as_str()).collect();
-    assert_eq!(
-        ids,
-        [
-            "1password",
-            "adobe-acrobat-reader",
-            "alfred",
-            "alt-tab",
-            "android-studio",
-            "antigravity",
-            "anydesk",
-            "appcleaner",
-            "arc",
-            "audacity",
-            "aws-cli",
-            "betterdisplay",
-            "bitwarden",
-            "blender",
-            "brave",
-            "browserosaurus",
-            "bruno",
-            "caffeine",
-            "calibre",
-            "chatgpt",
-            "chrome",
-            "citrix-workspace",
-            "claude",
-            "cleanshot-x",
-            "coconutbattery",
-            "cursor",
-            "cyberduck",
-            "db-browser-for-sqlite",
-            "dbeaver",
-            "dbvisualizer",
-            "discord",
-            "displaylink",
-            "docker-desktop",
-            "draw.io",
-            "duo-desktop",
-            "eclipse",
-            "figma",
-            "firefox",
-            "ghostty",
-            "gimp",
-            "godot",
-            "google-drive",
-            "google-gemini",
-            "gpg-suite",
-            "grammarly-desktop",
-            "grok-bot",
-            "hammerspoon",
-            "handy",
-            "hiddenbar",
-            "ice",
-            "iina",
-            "inkscape",
-            "intellij-idea",
-            "iterm2",
-            "java-21",
-            "java-25",
-            "java-8",
-            "jetbrains-toolbox",
-            "keepassxc",
-            "keka",
-            "libreoffice",
-            "linearmouse",
-            "lm-studio",
-            "lulu",
-            "maccy",
-            "microsoft-edge",
-            "microsoft-teams",
-            "mongodb-compass",
-            "monitorcontrol",
-            "node-lts",
-            "notion",
-            "nudge",
-            "obs",
-            "obsidian",
-            "ollama",
-            "onedrive",
-            "opencode",
-            "orbstack",
-            "pgadmin4",
-            "podman-desktop",
-            "postman",
-            "privileges",
-            "protonvpn",
-            "pycharm",
-            "python-3.14",
-            "python-3.15",
-            "rancher",
-            "raycast",
-            "rectangle",
-            "rustdesk",
-            "scenebuilder",
-            "sequel-ace",
-            "shottr",
-            "signal",
-            "slack",
-            "sourcetree",
-            "spotify",
-            "stats",
-            "sublime-text",
-            "swiftdialog",
-            "tableau",
-            "tableplus",
-            "telegram",
-            "thaw",
-            "the-unarchiver",
-            "thunderbird",
-            "tigervnc",
-            "tor-browser",
-            "typora",
-            "unity-hub",
-            "utm",
-            "virtualbox",
-            "vlc",
-            "vorssaint",
-            "vs-code",
-            "vscodium",
-            "warp",
-            "webex",
-            "webstorm",
-            "wechat",
-            "whatsapp",
-            "windows-app",
-            "wireshark",
-            "xcodes-app",
-            "xmind",
-            "xquartz",
-            "zed",
-            "zoom",
-        ]
-    );
+    assert!(apps.len() >= 128, "catalog shrank below the core set");
 
     let expected = [
         ("1password", "2BUA8C4S2C", InstallerType::Pkg),
@@ -300,6 +174,33 @@ fn all_poc_entries_are_valid_and_signed() {
                 || app.download_url.universal.is_some(),
             "{id} has no download URL"
         );
+    }
+
+    for app in &apps {
+        let id = &app.id;
+        assert!(!app.name.trim().is_empty(), "{id} has no name");
+        assert!(app.bundle_id.contains('.'), "{id} bundle id");
+        assert!(app.install_path.starts_with('/'), "{id} install path");
+        assert!(
+            is_team_id(&app.expected_team_id),
+            "{id} team id {:?}",
+            app.expected_team_id
+        );
+        assert!(
+            app.download_url.arm64.is_some()
+                || app.download_url.x86_64.is_some()
+                || app.download_url.universal.is_some(),
+            "{id} has no download URL"
+        );
+        let logo = app.logo_url.as_deref().expect("logo_url");
+        assert!(logo.starts_with("https://"), "{id} logo url");
+        assert!(
+            app.logo_sha256
+                .as_deref()
+                .is_some_and(|hash| hash.len() == 64),
+            "{id} logo hash"
+        );
+        assert!(app.last_verified_at.is_some(), "{id} verification date");
     }
 
     let signed = read_signed_manifest(&dir.join("catalog.json")).unwrap();

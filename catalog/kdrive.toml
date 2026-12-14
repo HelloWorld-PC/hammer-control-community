@@ -1,0 +1,26 @@
+# Generated from Installomator label "kdrive" and Homebrew cask "kdrive".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "kdrive"
+name = "kDrive"
+bundle_id = "com.infomaniak.drive.desktopclient"
+install_path = "/Applications/kDrive.app"
+installer_type = "pkg"
+expected_team_id = "864VDCS2QY"
+
+vendor = "Infomaniak"
+homepage_url = "https://www.infomaniak.com/en/ksuite/kdrive"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kdrive.png"
+logo_sha256 = "fccd26bd56dd368bf26fcb20a75668b4c09b0aa633b9b2a6a74e6bb196421da0"
+sha256_universal = "96dbffb07f067ff5bb17abc53be13e67796239ea3cc901935c18695165c2d744"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://download.storage.infomaniak.com/drive/desktopclient/kDrive-4.0.4.2.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/kdrive.json"
+json_pointer = "/version"

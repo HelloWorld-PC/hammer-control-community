@@ -1,0 +1,26 @@
+# Generated from Installomator label "protonpass" and Homebrew cask "proton-pass".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "proton-pass"
+name = "Proton Pass"
+bundle_id = "me.proton.pass.electron"
+install_path = "/Applications/Proton Pass.app"
+installer_type = "dmg"
+expected_team_id = "2SB5Z68H26"
+
+vendor = "Proton"
+homepage_url = "https://proton.me/pass"
+category = "security_agent"
+tags = ["security", "password-manager"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proton-pass.png"
+logo_sha256 = "c5bdb1a62daad1115fc30e32acb9898ccad86c672ba879129de24fbf6ab11a4a"
+sha256_universal = "c51c3eade4be5f0f5dbd7cf3ba70fadff711a8cb4a617246a278bf91bd8e01ef"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://proton.me/download/pass/macos/ProtonPass_1.45.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/proton-pass.json"
+json_pointer = "/version"

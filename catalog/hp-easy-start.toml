@@ -1,0 +1,25 @@
+# Generated from Installomator label "hpeasystart" and Homebrew cask "hp-easy-start".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "hp-easy-start"
+name = "HP Easy Start"
+bundle_id = "com.hp.hp-easy-start"
+install_path = "/Applications/HP Easy Start.app"
+installer_type = "zip"
+expected_team_id = "6HB5Y2QTA3"
+
+vendor = "Hp"
+homepage_url = "https://support.hp.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hp-easy-start.png"
+logo_sha256 = "6ebd6f7a7d2340702cba630bf31b03fe2360caa9047ed0a922006d450d221f8d"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://ftp.hp.com/pub/softlib/software12/HP_Quick_Start/osx/HP_Easy_Start.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/hp-easy-start.json"
+json_pointer = "/version"
+leading_version = true

@@ -1,0 +1,27 @@
+# Generated from Installomator label "typeface" and Homebrew cask "typeface".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "typeface"
+name = "Typeface"
+bundle_id = "com.criminalbird.typeface.standalone"
+install_path = "/Applications/Typeface.app"
+installer_type = "dmg"
+expected_team_id = "X55SP58WS6"
+
+vendor = "Typefaceapp"
+homepage_url = "https://typefaceapp.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/typeface.png"
+logo_sha256 = "70bce8e87c7b2ff28520845beab9a87b51c2c7d4b3a045cbc8958f92a51a19a7"
+sha256_universal = "5db3122d35dba0722ed9c44dee6acff2993cc3e72f38743ad54db8f38d910992"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://dcdn.typefaceapp.com/Typeface-4.6.0-5413/Typeface-4.6.0-5413.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/typeface.json"
+json_pointer = "/version"
+leading_version = true

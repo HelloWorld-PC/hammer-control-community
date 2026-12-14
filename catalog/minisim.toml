@@ -1,0 +1,25 @@
+# Generated from Installomator label "minisim" and Homebrew cask "minisim".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "minisim"
+name = "Minisim"
+bundle_id = "com.oskarkwasniewski.MiniSim"
+install_path = "/Applications/MiniSim.app"
+installer_type = "zip"
+expected_team_id = "Z3M9P6G4WY"
+
+vendor = "Minisim"
+homepage_url = "https://www.minisim.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/minisim.png"
+logo_sha256 = "d904639517b3e4aee472c322e28c2db01cc264b0c02aec5345bef8aa7c0011c9"
+sha256_universal = "b6af5775f0afb1b3c12a438fc35c1f4207a87341fbd39e256e6d3fbfa5aca64d"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/okwasniewski/MiniSim/releases/download/v0.10.0/MiniSim.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/minisim.json"
+json_pointer = "/version"

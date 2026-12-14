@@ -1,0 +1,26 @@
+# Generated from Installomator label "miro" and Homebrew cask "miro".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "miro"
+name = "Miro"
+bundle_id = "com.electron.realtimeboard"
+install_path = "/Applications/Miro.app"
+installer_type = "dmg"
+expected_team_id = "M3GM7MFY7U"
+
+vendor = "Miro"
+homepage_url = "https://miro.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/miro.png"
+logo_sha256 = "3037c423534a950ad92590a6e05fad6260237d6a68f4d89383c7cabb34c01c75"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg"
+x86_64 = "https://desktop.miro.com/platforms/darwin/Install-Miro.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/miro.json"
+json_pointer = "/version"

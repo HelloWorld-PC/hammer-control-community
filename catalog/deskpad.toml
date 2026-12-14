@@ -1,0 +1,25 @@
+# Generated from Installomator label "deskpad" and Homebrew cask "deskpad".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "deskpad"
+name = "DeskPad"
+bundle_id = "com.stengo.DeskPad"
+install_path = "/Applications/DeskPad.app"
+installer_type = "zip"
+expected_team_id = "TYPC962S4N"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/Stengo/DeskPad"
+category = "utility"
+tags = ["utility", "virtualization"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deskpad.png"
+logo_sha256 = "7566db6e627390c2e47008a02759533f1909c00dd782438bbfb4c9060662a445"
+sha256_universal = "b7aae212364193177a6feb2fed6a7942ae9a705d6d491c15e479c58585b85ae0"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/Stengo/DeskPad/releases/download/v1.3.2/DeskPad.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/deskpad.json"
+json_pointer = "/version"

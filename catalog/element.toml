@@ -1,0 +1,26 @@
+# Generated from Installomator label "element" and Homebrew cask "element".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "element"
+name = "Element"
+bundle_id = "im.riot.app"
+install_path = "/Applications/Element.app"
+installer_type = "zip"
+expected_team_id = "7J4U792NQT"
+
+vendor = "Element"
+homepage_url = "https://element.io/get-started"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/element.png"
+logo_sha256 = "8b6e8d25e3b7389241de390651d451861575c4181acf9cb526092ba1dad09584"
+sha256_universal = "d68e617407a4237c11c9a209a929fc8ba7030bfa46e734e464f2926228e568ad"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://packages.element.io/desktop/update/macos/Element-1.12.36-universal-mac.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/element.json"
+json_pointer = "/version"

@@ -1,0 +1,27 @@
+# Generated from Installomator label "strongdm" and Homebrew cask "sdm".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "sdm"
+name = "strongDM"
+bundle_id = "com.electron.sdm"
+install_path = "/Applications/SDM.app"
+installer_type = "zip"
+expected_team_id = "W5HSYBBJGA"
+blocking_processes = ["SDM"]
+
+vendor = "Strongdm"
+homepage_url = "https://www.strongdm.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sdm.png"
+logo_sha256 = "53f533175532d2c1aa40fa24b49f788ab8aa99cb0f77409f6d32e15d3258d1a4"
+sha256_universal = "638fa7a82bb9b0725c2e45e544e5b84a059d526114e043555bb7a032cfeba119"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://downloads.strongdm.com/builds/desktop/25.15.0/darwin-universal/4FD6BE3E614F975032C29195F23126813C2DD54B/SDM-25.15.0.universal.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sdm.json"
+json_pointer = "/version"
+leading_version = true

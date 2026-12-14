@@ -1,0 +1,27 @@
+# Generated from Installomator label "clickshare" and Homebrew cask "clickshare".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "clickshare"
+name = "ClickShare"
+bundle_id = "com.barco.clickshare.updater"
+install_path = "/Applications/ClickShare.app"
+installer_type = "zip"
+expected_team_id = "P6CDJZR997"
+
+vendor = "Barco"
+homepage_url = "https://www.barco.com/en/product/clickshare-app"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clickshare.png"
+logo_sha256 = "ef9317ffa6252cf3e5251830b5387dcaa968615431dd7307f612d0b5b6157ced"
+sha256_universal = "be0db58f1f4ae2b0d982690aaffe40bf20447404fcd54d072f68e67f9df965d3"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://assets.cloud.barco.com/clickshare/release/ClickShare-4.52.0-b11_mac.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/clickshare.json"
+json_pointer = "/version"
+leading_version = true

@@ -1,0 +1,25 @@
+# Generated from Installomator label "daisydisk" and Homebrew cask "daisydisk".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "daisydisk"
+name = "DaisyDisk"
+bundle_id = "com.daisydiskapp.DaisyDiskStandAlone"
+install_path = "/Applications/DaisyDisk.app"
+installer_type = "zip"
+expected_team_id = "4CBU3JHV97"
+
+vendor = "Software Ambience"
+homepage_url = "https://daisydiskapp.com/"
+category = "utility"
+tags = ["utility", "disk-usage"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/daisydisk.png"
+logo_sha256 = "38d2db66678991e828ca46c3d510d333dfb004a2ab8b49f099d0024ca2f2f5d7"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://daisydiskapp.com/download/DaisyDisk.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/daisydisk.json"
+json_pointer = "/version"

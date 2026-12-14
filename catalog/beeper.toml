@@ -1,0 +1,28 @@
+# Generated from Installomator label "beeperdesktop" and Homebrew cask "beeper".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "beeper"
+name = "Beeper Desktop"
+bundle_id = "com.automattic.beeper.desktop"
+install_path = "/Applications/Beeper Desktop.app"
+installer_type = "zip"
+expected_team_id = "PZYM8XX95Q"
+
+vendor = "Beeper"
+homepage_url = "https://www.beeper.com/"
+category = "communication"
+tags = ["communication", "chat"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/beeper.png"
+logo_sha256 = "54c1e855b44459a9673c0f4ace855c16cffe02bb37fda6fb658b9425bce42150"
+sha256_arm64 = "81771210baec970f2235baa0eb6557ebf06077027731ba230ce9f925ac8572e0"
+sha256_x86_64 = "3828da53bb2bc3d9fc3243cfe7e266ce0e390dec2b6183e54f68c4e5c6c91236"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.418-arm64-mac.zip"
+x86_64 = "https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.418-x86_64.AppImage"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/beeper.json"
+json_pointer = "/version"

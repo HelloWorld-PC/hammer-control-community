@@ -1,0 +1,27 @@
+# Generated from Installomator label "emdash" and Homebrew cask "emdash".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "emdash"
+name = "Emdash"
+bundle_id = "com.emdash.stable"
+install_path = "/Applications/Emdash.app"
+installer_type = "dmg"
+expected_team_id = "2AZ6648627"
+
+vendor = "Emdash"
+homepage_url = "https://www.emdash.sh/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/emdash.png"
+logo_sha256 = "82766c74723c0524fae4771cedc3705ac2e22e24a3c6ea93deab31800c1f7be3"
+sha256_arm64 = "a6f5828383a135fd5198937ba4f8f7d802369efde9ad21d0d99dd37815680af7"
+sha256_x86_64 = "94e2f2526eca838c5162c093b1571f6180e98dff9418787be94fbb24bfd8bebb"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-arm64.dmg"
+x86_64 = "https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/emdash.json"
+json_pointer = "/version"

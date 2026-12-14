@@ -13,6 +13,16 @@ use crate::Result;
 /// Overall budget for one `check` run, so one slow vendor cannot stall it.
 pub const CHECK_DEADLINE: Duration = Duration::from_secs(60);
 
+/// The nightly job raises this for large catalogs. Keep the short default for
+/// interactive runs so one slow vendor cannot stall a user's prompt.
+fn check_deadline() -> Duration {
+    std::env::var("PATCH_ENGINE_CHECK_DEADLINE_SECS")
+        .ok()
+        .and_then(|value| value.parse::<u64>().ok())
+        .map(Duration::from_secs)
+        .unwrap_or(CHECK_DEADLINE)
+}
+
 /// Outcome of checking one app.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CheckStatus {
@@ -155,7 +165,7 @@ pub async fn check_apps(
     current_os: Option<&str>,
 ) -> Vec<CheckRow> {
     let mut rows = Vec::with_capacity(apps.len());
-    let deadline = Instant::now() + CHECK_DEADLINE;
+    let deadline = Instant::now() + check_deadline();
 
     for app in apps {
         if let Some(managed_by) = app.managed_by {
@@ -207,7 +217,7 @@ pub async fn check_apps(
 }
 
 fn deadline_error() -> Box<dyn std::error::Error + Send + Sync> {
-    format!("check deadline of {}s exceeded", CHECK_DEADLINE.as_secs()).into()
+    format!("check deadline of {}s exceeded", check_deadline().as_secs()).into()
 }
 
 #[cfg(test)]

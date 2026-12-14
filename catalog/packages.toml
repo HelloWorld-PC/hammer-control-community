@@ -1,0 +1,26 @@
+# Generated from Installomator label "packages" and Homebrew cask "packages".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "packages"
+name = "Packages"
+bundle_id = "fr.whitebox.Packages"
+install_path = "/Applications/Packages.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "NL5M9E394P"
+
+vendor = "Free"
+homepage_url = "http://s.sudre.free.fr/Software/Packages/about.html"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/packages.png"
+logo_sha256 = "9e7fde480561a95838f303d23e8349791143b2351c579cf4ea145dbca3b796ec"
+sha256_universal = "c7d599842562b18f8dfb6e9f76fc915dde7716a263c967aaf1fe11e17d283ded"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/packagesdev/packages/releases/download/v1.2.11-GM/Packages.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/packages.json"
+json_pointer = "/version"

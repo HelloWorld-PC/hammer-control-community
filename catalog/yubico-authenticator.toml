@@ -1,0 +1,25 @@
+# Generated from Installomator label "yubicoauthenticator" and Homebrew cask "yubico-authenticator".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "yubico-authenticator"
+name = "Yubico Authenticator"
+bundle_id = "com.yubico.yubioath"
+install_path = "/Applications/Yubico Authenticator.app"
+installer_type = "dmg"
+expected_team_id = "LQA3CS5MM7"
+
+vendor = "Yubico"
+homepage_url = "https://developers.yubico.com/yubioath-flutter/"
+category = "security_agent"
+tags = ["security", "mfa", "otp"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubico-authenticator.png"
+logo_sha256 = "e8f04e44b52bd246033c649fca965ebc921e4feb70b18181470837883e16f1bc"
+sha256_universal = "551fdf19e17a7848ad45837b90896327c7fd0449d569e781db8627fc06a1540b"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.0-macos.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/yubico-authenticator.json"
+json_pointer = "/version"

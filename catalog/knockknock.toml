@@ -1,0 +1,25 @@
+# Generated from Installomator label "knockknock" and Homebrew cask "knockknock".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "knockknock"
+name = "KnockKnock"
+bundle_id = "com.objective-see.KnockKnock"
+install_path = "/Applications/KnockKnock.app"
+installer_type = "zip"
+expected_team_id = "VBG97UB4TA"
+
+vendor = "Objective See"
+homepage_url = "https://objective-see.org/products/knockknock.html"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/knockknock.png"
+logo_sha256 = "e2515323b315216880a909c58fa68ade34c8290df9caea61eabb385af0fea38f"
+sha256_universal = "98eae6cda5a7e122e6c7e68622617c00d6533a909f505f002c93dd90941a3f9e"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/objective-see/KnockKnock/releases/download/v4.1.0/KnockKnock_4.1.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/knockknock.json"
+json_pointer = "/version"

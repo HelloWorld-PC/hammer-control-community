@@ -1,0 +1,25 @@
+# Generated from Installomator label "chatwork" and Homebrew cask "chatwork".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "chatwork"
+name = "Chatwork"
+bundle_id = "com.electron.chatwork"
+install_path = "/Applications/Chatwork.app"
+installer_type = "dmg"
+expected_team_id = "H34A3H2Y54"
+
+vendor = "Chatwork"
+homepage_url = "https://www.chatwork.com/"
+category = "communication"
+tags = ["communication", "chat"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chatwork.png"
+logo_sha256 = "871b0118970269aee4bd5f6967d6123c6e88eef15a90865533c28d6ae3df660d"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://desktop-app.chatwork.com/installer/ChatWork.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/chatwork.json"
+json_pointer = "/version"

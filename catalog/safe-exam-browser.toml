@@ -1,0 +1,26 @@
+# Generated from Installomator label "safeexambrowser" and Homebrew cask "safe-exam-browser".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "safe-exam-browser"
+name = "Safe Exam Browser"
+bundle_id = "org.safeexambrowser.SafeExamBrowser"
+install_path = "/Applications/Safe Exam Browser.app"
+installer_type = "dmg"
+expected_team_id = "6F38DNSC7X"
+blocking_processes = ["NONE"]
+
+vendor = "Safeexambrowser"
+homepage_url = "https://safeexambrowser.org/"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/safe-exam-browser.png"
+logo_sha256 = "f6836dee8c2280a177f6a42d2f65af0cccf450a04df686ba672f56ae0fd70af7"
+sha256_universal = "a3e1936174a3e75bbe013f5aaf8a9af9d66c3a6d6ddaced608d0223837f0a8ab"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/SafeExamBrowser/seb-mac/releases/download/3.7.2/SafeExamBrowser-3.7.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/safe-exam-browser.json"
+json_pointer = "/version"

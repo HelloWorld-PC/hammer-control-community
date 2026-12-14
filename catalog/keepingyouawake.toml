@@ -1,0 +1,26 @@
+# Generated from Installomator label "keepingyouawake" and Homebrew cask "keepingyouawake".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "keepingyouawake"
+name = "KeepingYouAwake"
+bundle_id = "info.marcel-dierkes.KeepingYouAwake"
+install_path = "/Applications/KeepingYouAwake.app"
+installer_type = "zip"
+expected_team_id = "5KESHV9W85"
+
+vendor = "KeepingYouAwake"
+homepage_url = "https://keepingyouawake.app/"
+category = "utility"
+tags = ["utility", "power-management"]
+channel = "stable"
+self_updating = true
+sha256_universal = "8001a149b4490c008fdac19898bce9902d516c4aa6412a7eb0f9a37443b15c6b"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keepingyouawake.png"
+logo_sha256 = "58bcc2230418121eac36ec775e2b81dd7666d31234c07243d4e3c6ecf3ecd585"
+[download_url]
+universal = "https://github.com/newmarcel/KeepingYouAwake/releases/download/1.6.8/KeepingYouAwake-1.6.8.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/keepingyouawake.json"
+json_pointer = "/version"

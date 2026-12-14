@@ -1,0 +1,26 @@
+# Generated from Installomator label "nativeaccess" and Homebrew cask "native-access".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "native-access"
+name = "Native Access"
+bundle_id = "com.native-instruments.nativeaccess2"
+install_path = "/Applications/Native Access.app"
+installer_type = "zip"
+expected_team_id = "83K5EG6Z9V"
+
+vendor = "Native Instruments"
+homepage_url = "https://www.native-instruments.com/en/specials/native-access-2/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/native-access.png"
+logo_sha256 = "e4a05a2ecce6cb4bfdf3f63e1a191cb63e3687a9d8f908ed9d5e0d291ffdad72"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://na-update.native-instruments.com/arm64/Native-Access-arm64-mac-latest.zip"
+x86_64 = "https://na-update.native-instruments.com/Native-Access-x64-mac-latest.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/native-access.json"
+json_pointer = "/version"

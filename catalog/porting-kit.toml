@@ -1,0 +1,28 @@
+# Generated from Installomator label "portingkit" and Homebrew cask "porting-kit".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "porting-kit"
+name = "Porting Kit"
+bundle_id = "com.paulthetall.portingkit"
+install_path = "/Applications/Porting Kit.app"
+installer_type = "dmg"
+expected_team_id = "45WEPZ3433"
+
+vendor = "Portingkit"
+homepage_url = "https://portingkit.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/porting-kit.png"
+logo_sha256 = "0937050ac5f923d0653752072d17f3f788d0eb537ff8fcb1ebc614963a533ab1"
+sha256_arm64 = "7e33b70e326c7e5a99c531b65b678b605c44aaa107f51688777ad5dd9e5fbf5a"
+sha256_x86_64 = "2f19f92a26d464815e10c41e2a4bda5a506ad612415bf0f0c824e5fcec36b0ab"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://github.com/vitor251093/porting-kit-releases/releases/download/v6.7.0/Porting.Kit-6.7.0-arm64.dmg"
+x86_64 = "https://github.com/vitor251093/porting-kit-releases/releases/download/v6.7.0/Porting.Kit-6.7.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/porting-kit.json"
+json_pointer = "/version"

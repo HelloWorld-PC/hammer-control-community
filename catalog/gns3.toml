@@ -1,0 +1,25 @@
+# Generated from Installomator label "gns3" and Homebrew cask "gns3".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "gns3"
+name = "GNS3"
+bundle_id = "net.gns3"
+install_path = "/Applications/GNS3.app"
+installer_type = "dmg"
+expected_team_id = "5C3VHX9RG5"
+
+vendor = "Gns3"
+homepage_url = "https://www.gns3.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gns3.png"
+logo_sha256 = "34aef8f8b526fc4c2c2135775ca0b207ece760d7393fc9e6b816aa1448f5091e"
+sha256_universal = "0b557edb15127ac942f422ff9bff57640bb7c10e4c0e1db331653a2a05dd12ea"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/GNS3/gns3-gui/releases/download/v3.0.6/GNS3-3.0.6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gns3.json"
+json_pointer = "/version"

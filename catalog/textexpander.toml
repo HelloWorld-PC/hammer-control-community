@@ -1,0 +1,27 @@
+# Generated from Installomator label "textexpander" and Homebrew cask "textexpander".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "textexpander"
+name = "TextExpander"
+bundle_id = "com.smileonmymac.textexpander"
+install_path = "/Applications/TextExpander.app"
+installer_type = "dmg"
+expected_team_id = "7PKJ6G4DXL"
+
+vendor = "Textexpander"
+homepage_url = "https://textexpander.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/textexpander.png"
+logo_sha256 = "572b4885b9c4c10f4385e72a4d12fddca0e824a9ba75af49fc87540955cd2195"
+sha256_universal = "c4bf220e40b48170d272e586514535ba56f77365ec0b59addb78ea4a020c1b1e"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/textexpander.json"
+json_pointer = "/version"
+leading_version = true

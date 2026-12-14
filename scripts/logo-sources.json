@@ -29,6 +29,11 @@
     "source": "https://flyingmeat.com/download/Acorn-8.7.3.zip",
     "sha256": "869e2cb8c22985fd3b2aae8071f841a0feb8aeed37fa672debbc0c60c0d04cee"
   },
+  "activitywatch": {
+    "kind": "installer",
+    "source": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-v0.14.3-macos-arm64.dmg",
+    "sha256": "2fb254a53105a44a7b61b894dc9f748e6b4d86d7ce9856209c170718efe2e3ed"
+  },
   "adguard": {
     "kind": "installer",
     "source": "https://static.adguard.com/mac/release/AdGuard-2.20.5.2645.dmg",
@@ -569,6 +574,11 @@
     "source": "https://download.todesktop.com/241012ess7yxs0e/Comfy%20Desktop%201.2.5%20-%20Build%202612089j3jd34zh-arm64-mac.zip",
     "sha256": "d97ae182d97e3730f18443b762d245b4f87756fc6df838184867d1c084d17303"
   },
+  "cork": {
+    "kind": "installer",
+    "source": "https://corkmac.app/RLS/2.1.2.2/Cork.zip",
+    "sha256": "7881917661ae336b974319ffac2348a4442964e8cbf56bfd2c85884f87fedd6d"
+  },
   "coteditor": {
     "kind": "installer",
     "source": "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg",
@@ -923,6 +933,11 @@
     "kind": "installer",
     "source": "https://releases.gpgtools.org/GPG_Suite-2023.3.dmg",
     "sha256": "b4317242dc074352b6451274a7b3c5a19be9e2bd4981fc816a0752a0f934f3a6"
+  },
+  "gqrx": {
+    "kind": "installer",
+    "source": "https://github.com/gqrx-sdr/gqrx/releases/download/v2.17.7/Gqrx-2.17.7-arm64.dmg",
+    "sha256": "543061468e0b7d28d2a650643fdc026e51c4475bfa591306904640bd843ed0b4"
   },
   "gram": {
     "kind": "installer",
@@ -1649,6 +1664,11 @@
     "source": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
     "sha256": "70faae3d8f6d8f0e3905bf50b748c450fedecf7703c9208d43b4d430ab90d7ec"
   },
+  "omniwm": {
+    "kind": "installer",
+    "source": "https://github.com/OmniNull/OmniWM/releases/download/v0.9.5/OmniWM-v0.9.5.zip",
+    "sha256": "5df2b692ab9073c4b7cae9b257618ae6ce97c2da9c0d823c0b2fc44e86f4193b"
+  },
   "onedrive": {
     "kind": "installer",
     "source": "https://oneclient.sfx.ms/Mac/Installers/26.228.1122.0003/universal/OneDrive.pkg",
@@ -2334,6 +2354,11 @@
     "source": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
     "sha256": "1b10a6a9e8dabce9a1c82cebc58ef8aa10ed185c77c82d69d1f1b6e89adc63b4"
   },
+  "ticktick": {
+    "kind": "installer",
+    "source": "https://download.ticktick.app/download/mac/TickTick_8.2.70_930.dmg",
+    "sha256": "e2ad619f070f165c049adc5c7b44f41ea3e56fe713b2d3eaf98a285501822fa0"
+  },
   "tidal": {
     "kind": "installer",
     "source": "https://download.tidal.com/desktop/mac/TIDAL.arm64.2.48.0.zip",
@@ -2478,6 +2503,11 @@
     "kind": "installer",
     "source": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.dmg",
     "sha256": "bc299e6de6ad42ad6085730bcee3d058605b95e096fcc5816a85a0f994af7e18"
+  },
+  "uu-remote": {
+    "kind": "installer",
+    "source": "https://a56.gdl.netease.com/uuyc_4.51.0_nochannel.pkg",
+    "sha256": "eb3b2d1a0f67ca96603f924726d2e2aaacf646d4bdf78cc6d5080702824e73e9"
   },
   "veracrypt-fuse-t": {
     "kind": "installer",
@@ -2658,6 +2688,11 @@
     "kind": "installer",
     "source": "https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.7/XQuartz-2.8.7.pkg",
     "sha256": "7ec6933b009647e741b8627862759c5c1f0fc960985ca1c6a8f320cce8eb64ea"
+  },
+  "yaak": {
+    "kind": "installer",
+    "source": "https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_aarch64.dmg",
+    "sha256": "2d1bab6dade8c1da9e0b4e956833eb74afef9ca070e583e484eed9ed545bb385"
   },
   "yed": {
     "kind": "installer",

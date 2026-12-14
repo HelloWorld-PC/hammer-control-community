@@ -1,0 +1,24 @@
+id = "uu-remote"
+name = "UU Remote"
+bundle_id = "com.netease.uuremote"
+install_path = "/Applications/UURemote.app"
+installer_type = "pkg"
+expected_team_id = "PU9BNSBJW7"
+
+vendor = "NetEase"
+homepage_url = "https://uuyc.163.com/"
+category = "utility"
+tags = ["utility", "remote-desktop"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/uu-remote.png"
+logo_sha256 = "eb3b2d1a0f67ca96603f924726d2e2aaacf646d4bdf78cc6d5080702824e73e9"
+sha256_universal = "c16a40acb8d0916e18d9e18e0bada85b79328c8cb3b89865dc2f7c3ba4519907"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://a56.gdl.netease.com/uuyc_4.51.0_nochannel.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/uuremote.json"
+json_pointer = "/version"

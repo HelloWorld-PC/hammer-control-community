@@ -1,17 +1,17 @@
-# Generated from Installomator label "reaper" and Homebrew cask "reaper".
-# Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "reaper"
 name = "REAPER"
 bundle_id = "com.cockos.reaper"
 install_path = "/Applications/REAPER.app"
 installer_type = "dmg"
+install_mode = "update_only"
 expected_team_id = "Y3T58622SG"
 
-vendor = "Reaper"
+vendor = "Cockos"
 homepage_url = "https://www.reaper.fm/"
-category = "developer_tool"
-tags = ["developer-tools", "git", "audio"]
+category = "productivity"
+tags = ["productivity", "audio", "daw"]
 channel = "stable"
+
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/reaper.png"
 logo_sha256 = "3a08d2145bf0b216ac9a2dc45fcdf7be8ea417c1bdc55d2b773b3da4070a4d16"
 sha256_universal = "259f140eccd919b57d1faf5b2851a35ca077dd9993ca7cc5eb28d6d57b777866"

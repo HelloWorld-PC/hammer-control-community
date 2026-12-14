@@ -1,0 +1,24 @@
+id = "cmake"
+name = "CMake"
+bundle_id = "org.cmake.cmake"
+install_path = "/Applications/CMake.app"
+installer_type = "dmg"
+expected_team_id = "W38PE5Y733"
+
+vendor = "Kitware"
+homepage_url = "https://cmake.org/"
+category = "developer_tool"
+tags = ["developer-tools", "build"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cmake.png"
+logo_sha256 = "5afa582624bbe2ea2e81267b308e0c33c26e60ab3be13d8fa27136aae1661864"
+sha256_universal = "df917aaebeb035966b957ee6edd30dcecf26e65617cad7f381cc846c8f553718"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cmake.org/files/v4.5/cmake-4.5.1-macos-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cmake-app.json"
+json_pointer = "/version"

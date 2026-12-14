@@ -1,0 +1,24 @@
+id = "updatest"
+name = "Updatest"
+bundle_id = "app.updatest.Updatest"
+install_path = "/Applications/Updatest.app"
+installer_type = "zip"
+expected_team_id = "J7Y6D5GNLH"
+
+vendor = "Updatest"
+homepage_url = "https://updatest.app/"
+category = "utility"
+tags = ["utility", "app-updates"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/updatest.png"
+logo_sha256 = "a56390f9fdfa10fd3ed1f2e3ca5c8e708a60bc5f0348edecd6fb1cdec8bdb194"
+sha256_universal = "e20d2e890d52eaded74c9b5d7bfede5ba66e3e948bb6e20bdf82239330b9355a"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://updatest.app/download/Updatest-3.1.2.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/updatest.json"
+json_pointer = "/version"

@@ -7,17 +7,17 @@ hero:
   tagline: A signed catalog, a tiny root helper, swiftDialog deferrals and a Jamf-native status feed.
   image:
     file: ../../assets/mark.svg
-    alt: patch-engine
+    alt: hammer-control
   actions:
     - text: Quickstart
-      link: /patch-engine/getting-started/quickstart/
+      link: /hammer-control/getting-started/quickstart/
       icon: right-arrow
       variant: primary
     - text: GitHub
-      link: https://github.com/HelloWorld-PC/patch-engine
+      link: https://github.com/HelloWorld-PC/hammer-control-community
       icon: external
     - text: Security model
-      link: /patch-engine/concepts/security-model/
+      link: /hammer-control/concepts/security-model/
       icon: document
       variant: minimal
 ---
@@ -25,23 +25,23 @@ hero:
 import { Aside, Card, CardGrid, TabItem, Tabs } from '@astrojs/starlight/components';
 
 <div class="pe-badges">
-  <a href="https://github.com/HelloWorld-PC/patch-engine/actions/workflows/ci.yml"><img src="https://github.com/HelloWorld-PC/patch-engine/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/HelloWorld-PC/patch-engine/actions/workflows/docs.yml"><img src="https://github.com/HelloWorld-PC/patch-engine/actions/workflows/docs.yml/badge.svg" alt="Docs" /></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/HelloWorld-PC/patch-engine"><img src="https://api.scorecard.dev/projects/github.com/HelloWorld-PC/patch-engine/badge" alt="OpenSSF Scorecard" /></a>
-  <a href="https://crates.io/crates/patch-engine"><img src="https://img.shields.io/crates/v/patch-engine.svg" alt="crates.io" /></a>
+  <a href="https://github.com/HelloWorld-PC/hammer-control-community/actions/workflows/ci.yml"><img src="https://github.com/HelloWorld-PC/hammer-control-community/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/HelloWorld-PC/hammer-control-community/actions/workflows/docs.yml"><img src="https://github.com/HelloWorld-PC/hammer-control-community/actions/workflows/docs.yml/badge.svg" alt="Docs" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/HelloWorld-PC/hammer-control-community"><img src="https://api.scorecard.dev/projects/github.com/HelloWorld-PC/hammer-control-community/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://crates.io/crates/hammer-control"><img src="https://img.shields.io/crates/v/hammer-control.svg" alt="crates.io" /></a>
 </div>
 
 <div class="pe-nav">
-  <a href="/patch-engine/getting-started/quickstart/">Getting started</a>
-  <a href="/patch-engine/concepts/how-it-works/">Concepts</a>
-  <a href="/patch-engine/guides/jamf/">Guides</a>
-  <a href="/patch-engine/reference/cli/">Reference</a>
-  <a href="/patch-engine/faq/">Help</a>
+  <a href="/hammer-control/getting-started/quickstart/">Getting started</a>
+  <a href="/hammer-control/concepts/how-it-works/">Concepts</a>
+  <a href="/hammer-control/guides/jamf/">Guides</a>
+  <a href="/hammer-control/reference/cli/">Reference</a>
+  <a href="/hammer-control/faq/">Help</a>
 </div>
 
-```console title="patch-engine plan"
-$ patch-engine plan --catalog catalog/catalog.json
-state: ~/Library/Application Support/patch-engine/state.json
+```console title="hammer-control plan"
+$ hammer-control plan --catalog catalog/catalog.json
+state: ~/Library/Application Support/hammer-control/state.json
 policy: 3 deferrals · 5 day deadline · 300s countdown
 console: marios
 
@@ -50,7 +50,7 @@ Claude         18.35363.2 -> 18.57950.0  prompt (3 deferrals left)
 Chrome         158.0.8127 -> 159.0.8154  install silently (not running)
 Brave Browser  200.62     -> 200.62      up to date
 
-$ patch-engine run
+$ hammer-control run
 [swiftDialog] Update now · Defer 1 hour · 4 hours · Tomorrow
 ```
 
@@ -82,7 +82,7 @@ One signed catalog describes every app. The engine decides, the helper installs,
 <div class="pe-flow">
   <div class="pe-flow-step">Jamf or login<span>pkg + profile</span></div>
   <div class="pe-flow-arrow">&rarr;</div>
-  <div class="pe-flow-step">patch-engine<span>runs as the user</span></div>
+  <div class="pe-flow-step">hammer-control<span>runs as the user</span></div>
   <div class="pe-flow-arrow">&rarr;</div>
   <div class="pe-flow-step">Plan / prompt<span>defer or update</span></div>
   <div class="pe-flow-arrow">&rarr;</div>
@@ -93,16 +93,16 @@ One signed catalog describes every app. The engine decides, the helper installs,
 
 `check` reads installed versions and the vendor's latest. `plan` shows the decision without side effects. `run` prompts when a blocking app is open, defers when asked, and installs silently when it is safe. `status --json` reads only the state file, so Jamf inventory never waits on a vendor.
 
-The catalog is the trust root: every entry names the app, its bundle ID, its download URL and the Apple Team ID it must be signed with. The engine verifies the manifest before it uses a single entry. [Catalog trust](/patch-engine/concepts/catalog-trust/) explains the development key, the release key and rotation.
+The catalog is the trust root: every entry names the app, its bundle ID, its download URL and the Apple Team ID it must be signed with. The engine verifies the manifest before it uses a single entry. [Catalog trust](/hammer-control/concepts/catalog-trust/) explains the development key, the release key and rotation.
 
 ## Get started
 
 <Tabs>
   <TabItem label="crates.io">
     ```sh
-    cargo install patch-engine
-    cargo install patch-engine-helper
-    patch-engine --help
+    cargo install hammer-control
+    cargo install hammer-control-helper
+    hammer-control --help
     ```
 
     Needs Rust 1.88 or newer. The helper is installed separately because it is the only part that can run as root.
@@ -110,19 +110,19 @@ The catalog is the trust root: every entry names the app, its bundle ID, its dow
   <TabItem label="Release binaries">
     ```sh
     # macOS universal: Apple Silicon and Intel
-    curl -LO https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/patch-engine-v0.2.5-macos-universal.tar.gz
-    tar xzf patch-engine-v0.2.5-macos-universal.tar.gz
-    ./patch-engine --help
+    curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/hammer-control-v0.2.5-macos-universal.tar.gz
+    tar xzf hammer-control-v0.2.5-macos-universal.tar.gz
+    ./hammer-control --help
     ```
 
-    Each release is signed with cosign, carries build provenance and ships a CycloneDX SBOM. [Verify a release](/patch-engine/getting-started/verify/) has the exact commands.
+    Each release is signed with cosign, carries build provenance and ships a CycloneDX SBOM. [Verify a release](/hammer-control/getting-started/verify/) has the exact commands.
   </TabItem>
   <TabItem label="From source">
     ```sh
-    git clone https://github.com/HelloWorld-PC/patch-engine
-    cd patch-engine
-    cargo build -p patch-engine -p patch-engine-helper
-    ./target/debug/patch-engine plan \
+    git clone https://github.com/HelloWorld-PC/hammer-control-community
+    cd hammer-control
+    cargo build -p hammer-control -p hammer-control-helper
+    ./target/debug/hammer-control plan \
       --catalog catalog/catalog.json \
       --catalog-key catalog/catalog.pub
     ```
@@ -138,22 +138,22 @@ Fifteen apps ship in the reference catalog: **Arc, Brave, Chrome, Claude, Cursor
 Safari is intentionally excluded: it updates with macOS. Mac App Store apps are out of scope.
 
 <Aside type="tip" title="The root path is small on purpose">
-  `patch-engine` never needs root. Only `patch-engine-helper` runs as root, and it re-verifies every signature and Team ID in its own staging directory before installing. [Security model](/patch-engine/concepts/security-model/) lists exactly what runs privileged, what the helper refuses, and what is still on the roadmap.
+  `hammer-control` never needs root. Only `hammer-control-helper` runs as root, and it re-verifies every signature and Team ID in its own staging directory before installing. [Security model](/hammer-control/concepts/security-model/) lists exactly what runs privileged, what the helper refuses, and what is still on the roadmap.
 </Aside>
 
 ## Where next
 
 <CardGrid>
   <Card title="First run" icon="rocket">
-    [Quickstart](/patch-engine/getting-started/quickstart/) takes a clone to a verified `plan` in about five minutes.
+    [Quickstart](/hammer-control/getting-started/quickstart/) takes a clone to a verified `plan` in about five minutes.
   </Card>
   <Card title="Roll it out" icon="puzzle">
-    [Jamf deployment](/patch-engine/guides/jamf/) covers the pkg, launchd jobs, the managed profile and Extension Attributes.
+    [Jamf deployment](/hammer-control/guides/jamf/) covers the pkg, launchd jobs, the managed profile and Extension Attributes.
   </Card>
   <Card title="Own the trust root" icon="lock">
-    [Catalog signing](/patch-engine/guides/signing/) covers keygen, signing, verification and rotation.
+    [Catalog signing](/hammer-control/guides/signing/) covers keygen, signing, verification and rotation.
   </Card>
   <Card title="Fix a bad run" icon="information">
-    [Troubleshooting](/patch-engine/troubleshooting/) starts with the signature, swiftDialog, console user and helper checks that cause most first-day failures.
+    [Troubleshooting](/hammer-control/troubleshooting/) starts with the signature, swiftDialog, console user and helper checks that cause most first-day failures.
   </Card>
 </CardGrid>

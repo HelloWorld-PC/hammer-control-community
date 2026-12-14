@@ -6,17 +6,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the suggestion. The most useful thing here is a verifiable Team ID and a stable download and version source. Read the [catalog format](https://helloworld-pc.github.io/patch-engine/catalog-format.html) first.
+        Thanks for the suggestion. The most useful thing here is a verifiable Team ID and a stable download and version source. Read the [catalog format](https://helloworld-pc.github.io/hammer-control-community/catalog-format.html) first.
   - type: checkboxes
     id: preflight
     attributes:
       label: Before you open this
       options:
-        - label: "I searched [existing issues](https://github.com/HelloWorld-PC/patch-engine/issues?q=is%3Aissue) and this isn't one of them."
+        - label: "I searched [existing issues](https://github.com/HelloWorld-PC/hammer-control-community/issues?q=is%3Aissue) and this isn't one of them."
           required: true
         - label: "The app isn't already in `catalog/`."
           required: true
-        - label: "I read the [catalog format](https://helloworld-pc.github.io/patch-engine/catalog-format.html)."
+        - label: "I read the [catalog format](https://helloworld-pc.github.io/hammer-control-community/catalog-format.html)."
           required: true
   - type: input
     id: app

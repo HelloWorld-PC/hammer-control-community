@@ -24,7 +24,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import urlparse
 
-DOMAIN = "com.helloworldpc.patch-engine"
+DOMAIN = "com.helloworldpc.hammer-control.enterprise"
 
 
 def slugify(value: str) -> str:

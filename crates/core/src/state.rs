@@ -267,7 +267,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "patch-engine-state-{name}-{}-{stamp}.json",
+            "hammer-control-state-{name}-{}-{stamp}.json",
             std::process::id()
         ))
     }

@@ -83,17 +83,17 @@ jobs:
       - name: Build both architectures
         run: |
           for target in aarch64-apple-darwin x86_64-apple-darwin; do
-            cargo build --release --locked --target "$target" -p patch-engine -p patch-engine-helper
+            cargo build --release --locked --target "$target" -p hammer-control -p hammer-control-helper
           done
       - name: Combine with lipo
         run: |
           mkdir -p dist
-          for bin in patch-engine patch-engine-helper; do
+          for bin in hammer-control hammer-control-helper; do
             lipo -create -output "dist/$bin" \
               "target/aarch64-apple-darwin/release/$bin" \
               "target/x86_64-apple-darwin/release/$bin"
           done
-          lipo -info dist/patch-engine dist/patch-engine-helper
+          lipo -info dist/hammer-control dist/hammer-control-helper
 
   release-catalog:
     runs-on: ubuntu-latest
@@ -106,27 +106,27 @@ jobs:
           toolchain: stable
       - name: Build release with throwaway rotation keys
         run: |
-          cargo build --release --locked -p patch-engine
-          ./target/release/patch-engine catalog keygen --out /tmp/patch-keys-a
-          ./target/release/patch-engine catalog keygen --out /tmp/patch-keys-b
-          ./target/release/patch-engine catalog keygen --out /tmp/patch-keys-c
-          PATCH_ENGINE_CATALOG_PUBKEY="$(cat /tmp/patch-keys-a/catalog.pub),$(cat /tmp/patch-keys-b/catalog.pub)" cargo build --release --locked -p patch-engine
+          cargo build --release --locked -p hammer-control
+          ./target/release/hammer-control catalog keygen --out /tmp/patch-keys-a
+          ./target/release/hammer-control catalog keygen --out /tmp/patch-keys-b
+          ./target/release/hammer-control catalog keygen --out /tmp/patch-keys-c
+          HAMMER_CONTROL_CATALOG_PUBKEY="$(cat /tmp/patch-keys-a/catalog.pub),$(cat /tmp/patch-keys-b/catalog.pub)" cargo build --release --locked -p hammer-control
       - name: Refuse a dev key hidden by whitespace
         run: |
           a="$(cat /tmp/patch-keys-a/catalog.pub)"
           dev="$(cat catalog/catalog.pub)"
-          if PATCH_ENGINE_CATALOG_PUBKEY="$(printf '%s\n%s' "$a" "$dev")" ./scripts/release-build.sh; then
+          if HAMMER_CONTROL_CATALOG_PUBKEY="$(printf '%s\n%s' "$a" "$dev")" ./scripts/release-build.sh; then
             echo "release-build accepted a newline-separated dev key"
             exit 1
           fi
-          if PATCH_ENGINE_CATALOG_PUBKEY="$a, $dev" ./scripts/release-build.sh; then
+          if HAMMER_CONTROL_CATALOG_PUBKEY="$a, $dev" ./scripts/release-build.sh; then
             echo "release-build accepted a space-separated dev key"
             exit 1
           fi
       - name: Verify the committed dev catalog (drift check)
         run: |
-          ./target/release/patch-engine catalog verify catalog/catalog.json --key catalog/catalog.pub
-          ./target/release/patch-engine catalog build catalog --out /tmp/catalog.unsigned.json
+          ./target/release/hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
+          ./target/release/hammer-control catalog build catalog --out /tmp/catalog.unsigned.json
           python3 - <<'PY'
           import json
           signed = json.load(open("catalog/catalog.json"))["manifest"]
@@ -151,20 +151,20 @@ jobs:
           type = "fixed_url"
           url = "https://example.com/Test-1.2.3.dmg"
           TOML
-          ./target/release/patch-engine catalog build /tmp/catalog --out /tmp/catalog-a.json --key /tmp/patch-keys-a/catalog.key
-          ./target/release/patch-engine catalog build /tmp/catalog --out /tmp/catalog-b.json --key /tmp/patch-keys-b/catalog.key
-          ./target/release/patch-engine catalog build /tmp/catalog --out /tmp/catalog-c.json --key /tmp/patch-keys-c/catalog.key
-          ./target/release/patch-engine check --catalog /tmp/catalog-a.json
-          ./target/release/patch-engine check --catalog /tmp/catalog-b.json
-          if ./target/release/patch-engine check --catalog /tmp/catalog-c.json; then
+          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-a.json --key /tmp/patch-keys-a/catalog.key
+          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-b.json --key /tmp/patch-keys-b/catalog.key
+          ./target/release/hammer-control catalog build /tmp/catalog --out /tmp/catalog-c.json --key /tmp/patch-keys-c/catalog.key
+          ./target/release/hammer-control check --catalog /tmp/catalog-a.json
+          ./target/release/hammer-control check --catalog /tmp/catalog-b.json
+          if ./target/release/hammer-control check --catalog /tmp/catalog-c.json; then
             echo "release accepted a catalog signed by an untrusted key"
             exit 1
           fi
-          if ./target/release/patch-engine check --catalog catalog/catalog.json; then
+          if ./target/release/hammer-control check --catalog catalog/catalog.json; then
             echo "release accepted the dev-signed catalog"
             exit 1
           fi
-          if ./target/release/patch-engine check --catalog /tmp/catalog; then
+          if ./target/release/hammer-control check --catalog /tmp/catalog; then
             echo "release accepted an unsigned directory"
             exit 1
           fi
@@ -175,7 +175,7 @@ jobs:
           data["manifest"]["apps"][0]["name"] = "Tampered"
           json.dump(data, open(path, "w"))
           PY
-          if ./target/release/patch-engine check --catalog /tmp/catalog-a.json; then
+          if ./target/release/hammer-control check --catalog /tmp/catalog-a.json; then
             echo "release accepted a tampered manifest"
             exit 1
           fi

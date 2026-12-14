@@ -42,9 +42,9 @@ jobs:
       - name: Sign and verify the release catalog
         env:
           KEY: ${{ secrets.RELEASE_CATALOG_KEY }}
-          PUBKEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
-          PQ_KEY_CONTENT: ${{ secrets.PATCH_ENGINE_PQ_KEY }}
-          PQ_PUB_CONTENT: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
+          PUBKEY: ${{ vars.HAMMER_CONTROL_CATALOG_PUBKEY }}
+          PQ_KEY_CONTENT: ${{ secrets.HAMMER_CONTROL_PQ_KEY }}
+          PQ_PUB_CONTENT: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
         run: |
           set -euo pipefail
           if [ -z "$KEY" ]; then
@@ -52,7 +52,7 @@ jobs:
             exit 1
           fi
           if [ -z "$PUBKEY" ]; then
-            echo "PATCH_ENGINE_CATALOG_PUBKEY is not set" >&2
+            echo "HAMMER_CONTROL_CATALOG_PUBKEY is not set" >&2
             exit 1
           fi
           umask 077
@@ -64,7 +64,7 @@ jobs:
           chmod 600 "$key" "$pub"
           if [ -n "${PQ_KEY_CONTENT:-}" ]; then
             if [ -z "${PQ_PUB_CONTENT:-}" ]; then
-              echo "PATCH_ENGINE_PQ_KEY is set but PATCH_ENGINE_PQ_PUBKEY is not" >&2
+              echo "HAMMER_CONTROL_PQ_KEY is set but HAMMER_CONTROL_PQ_PUBKEY is not" >&2
               exit 1
             fi
             pq="$RUNNER_TEMP/pq.key"

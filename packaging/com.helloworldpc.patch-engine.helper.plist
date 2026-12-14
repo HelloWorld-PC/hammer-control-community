@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.helloworldpc.patch-engine.helper</string>
+  <string>com.helloworldpc.hammer-control.helper</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/usr/local/libexec/patch-engine-helper</string>
+    <string>/usr/local/libexec/hammer-control-helper</string>
   </array>
   <key>RunAtLoad</key>
   <true/>

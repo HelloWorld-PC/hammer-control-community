@@ -10,13 +10,13 @@ mod server;
 #[tokio::main]
 async fn main() {
     if let Err(error) = server::run().await {
-        eprintln!("patch-engine-helper: {error}");
+        eprintln!("hammer-control-helper: {error}");
         std::process::exit(1);
     }
 }
 
 #[cfg(not(target_os = "macos"))]
 fn main() {
-    eprintln!("patch-engine-helper is macOS-only");
+    eprintln!("hammer-control-helper is macOS-only");
     std::process::exit(1);
 }

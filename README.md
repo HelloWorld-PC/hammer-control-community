@@ -1,12 +1,12 @@
-# patch-engine
+# hammer-control
 
-[![CI](https://github.com/HelloWorld-PC/patch-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/HelloWorld-PC/patch-engine/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/HelloWorld-PC/patch-engine/badge)](https://scorecard.dev/viewer/?uri=github.com/HelloWorld-PC/patch-engine)
-[![Docs](https://img.shields.io/badge/docs-helloworld--pc.github.io%2Fpatch--engine-0ea5e9)](https://helloworld-pc.github.io/patch-engine/)
-[![crates.io](https://img.shields.io/crates/v/patch-engine.svg)](https://crates.io/crates/patch-engine)
+[![CI](https://github.com/HelloWorld-PC/hammer-control-community/actions/workflows/ci.yml/badge.svg)](https://github.com/HelloWorld-PC/hammer-control-community/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/HelloWorld-PC/hammer-control-community/badge)](https://scorecard.dev/viewer/?uri=github.com/HelloWorld-PC/hammer-control-community)
+[![Docs](https://img.shields.io/badge/docs-helloworld--pc.github.io%2Fpatch--engine-0ea5e9)](https://helloworld-pc.github.io/hammer-control-community/)
+[![crates.io](https://img.shields.io/crates/v/hammer-control.svg)](https://crates.io/crates/hammer-control)
 [![Licence: MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
 
-patch-engine is an open source engine that keeps Mac apps up to date. You
+hammer-control is an open source engine that keeps Mac apps up to date. You
 describe each app in a small TOML catalog entry (bundle ID, Apple Team ID,
 download URL) and deploy the engine with Jamf. It is built to check versions,
 prompt users with [swiftDialog](https://github.com/swiftDialog/swiftDialog) and
@@ -34,44 +34,44 @@ swiftDialog copy. The app is the front end; the engine stays open source. See
 From crates.io (needs Rust 1.88 or newer):
 
 ```sh
-cargo install patch-engine
-patch-engine --help
+cargo install hammer-control
+hammer-control --help
 ```
 
 Or download the macOS universal binaries (Apple Silicon and Intel) from
-[GitHub Releases](https://github.com/HelloWorld-PC/patch-engine/releases). Each
-release has a `patch-engine-<tag>-macos-universal.tar.gz` holding
-`patch-engine` and `patch-engine-helper`.
+[GitHub Releases](https://github.com/HelloWorld-PC/hammer-control-community/releases). Each
+release has a `hammer-control-<tag>-macos-universal.tar.gz` holding
+`hammer-control` and `hammer-control-helper`.
 
 From source:
 
 ```sh
-git clone https://github.com/HelloWorld-PC/patch-engine
-cd patch-engine
-cargo run -p patch-engine -- check --catalog catalog
+git clone https://github.com/HelloWorld-PC/hammer-control-community
+cd hammer-control
+cargo run -p hammer-control -- check --catalog catalog
 # APP            INSTALLED       LATEST         STATUS
 # Google Chrome  158.0.8127.108  159.0.8154.59  update
 # Slack          4.53.292        4.53.304       update
 
-cargo run -p patch-engine -- install chrome --user-mode --dry-run
+cargo run -p hammer-control -- install chrome --user-mode --dry-run
 ```
 
 Catalog signing:
 
 ```sh
-cargo run -p patch-engine -- catalog keygen --out keys
-cargo run -p patch-engine -- catalog build catalog --out catalog.json --key keys/catalog.key
-cargo run -p patch-engine -- catalog verify catalog.json --key keys/catalog.pub
+cargo run -p hammer-control -- catalog keygen --out keys
+cargo run -p hammer-control -- catalog build catalog --out catalog.json --key keys/catalog.key
+cargo run -p hammer-control -- catalog verify catalog.json --key keys/catalog.pub
 ```
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    Jamf[Jamf policy] --> Engine["patch-engine (runs as user)"]
+    Jamf[Jamf policy] --> Engine["hammer-control (runs as user)"]
     Catalog[catalog/*.toml] --> Engine
     Engine -->|prompt| Dialog[swiftDialog]
-    Engine -->|install request| Helper["patch-engine-helper (root LaunchDaemon)"]
+    Engine -->|install request| Helper["hammer-control-helper (root LaunchDaemon)"]
     Helper -->|verify Team ID, install| App["/Applications"]
 ```
 
@@ -81,16 +81,16 @@ copies the artifact into a root-owned staging path and re-verifies it before
 installing. `plan` and `run` add swiftDialog prompts, deferrals, deadlines,
 quiet hours and blocking-process handling; `status --json` feeds the Jamf EAs.
 See
-[Security model](https://helloworld-pc.github.io/patch-engine/concepts/security-model/)
+[Security model](https://helloworld-pc.github.io/hammer-control-community/concepts/security-model/)
 for what runs as root.
 
 | Path | What |
 | --- | --- |
-| `crates/core` | `patch-engine-core`: catalog, signed manifest, version sources, check, download and SHA-256, version compare, policy/state, extension traits |
-| `crates/protocol` | `patch-engine-protocol`: report and helper formats |
-| `crates/adapter-macos` | `patch-engine-macos`: installed version lookup, signature checks, installers, swiftDialog, console/process helpers |
-| `crates/helper` | `patch-engine-helper`: root helper with peer/signature auth, staging and root installs |
-| `crates/cli` | `patch-engine`: the binary admins run, `status`, profile and run orchestration |
+| `crates/core` | `hammer-control-core`: catalog, signed manifest, version sources, check, download and SHA-256, version compare, policy/state, extension traits |
+| `crates/protocol` | `hammer-control-protocol`: report and helper formats |
+| `crates/adapter-macos` | `hammer-control-macos`: installed version lookup, signature checks, installers, swiftDialog, console/process helpers |
+| `crates/helper` | `hammer-control-helper`: root helper with peer/signature auth, staging and root installs |
+| `crates/cli` | `hammer-control`: the binary admins run, `status`, profile and run orchestration |
 | `catalog/` | one TOML file per app |
 | `packaging/` | pkg/launchd plists, postinstall and Jamf EA scripts |
 | `docs/` | Astro Starlight documentation site |
@@ -99,17 +99,17 @@ Commercial extensions build on the core traits; the open build works on its own.
 
 ## Docs
 
-Full docs: <https://helloworld-pc.github.io/patch-engine/>
+Full docs: <https://helloworld-pc.github.io/hammer-control-community/>
 
-- [Quickstart](https://helloworld-pc.github.io/patch-engine/getting-started/quickstart/)
-- [Install](https://helloworld-pc.github.io/patch-engine/getting-started/install/)
-- [CLI](https://helloworld-pc.github.io/patch-engine/reference/cli/)
-- [Catalog format](https://helloworld-pc.github.io/patch-engine/reference/catalog-format/)
-- [No-root mode](https://helloworld-pc.github.io/patch-engine/guides/no-root/)
-- [Jamf deployment](https://helloworld-pc.github.io/patch-engine/guides/jamf/)
-- [Troubleshooting](https://helloworld-pc.github.io/patch-engine/troubleshooting/)
-- [Security model](https://helloworld-pc.github.io/patch-engine/concepts/security-model/)
-- [Architecture](https://helloworld-pc.github.io/patch-engine/reference/architecture/)
+- [Quickstart](https://helloworld-pc.github.io/hammer-control-community/getting-started/quickstart/)
+- [Install](https://helloworld-pc.github.io/hammer-control-community/getting-started/install/)
+- [CLI](https://helloworld-pc.github.io/hammer-control-community/reference/cli/)
+- [Catalog format](https://helloworld-pc.github.io/hammer-control-community/reference/catalog-format/)
+- [No-root mode](https://helloworld-pc.github.io/hammer-control-community/guides/no-root/)
+- [Jamf deployment](https://helloworld-pc.github.io/hammer-control-community/guides/jamf/)
+- [Troubleshooting](https://helloworld-pc.github.io/hammer-control-community/troubleshooting/)
+- [Security model](https://helloworld-pc.github.io/hammer-control-community/concepts/security-model/)
+- [Architecture](https://helloworld-pc.github.io/hammer-control-community/reference/architecture/)
 
 Build them locally with `cd docs && npm ci && npm run build` (Node 22, output in `docs/dist`).
 

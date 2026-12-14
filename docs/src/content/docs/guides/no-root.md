@@ -6,19 +6,19 @@ description: "Install dmg and zip apps into ~/Applications with no helper and no
 `--user-mode` keeps the engine away from `/Applications` and the root helper. It is useful for a single Mac, a test account or a fleet where the pkg path is not available yet.
 
 ```sh
-patch-engine check --user-mode --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
-patch-engine install chrome --user-mode --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
-patch-engine plan --user-mode --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
-patch-engine run --user-mode --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
+hammer-control check --user-mode --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
+hammer-control install chrome --user-mode --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
+hammer-control plan --user-mode --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
+hammer-control run --user-mode --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
 ```
 
 ## What works
 
 - `dmg` and `zip` apps install into `~/Applications`.
-- Downloads stay in `~/Library/Caches/patch-engine/downloads`.
+- Downloads stay in `~/Library/Caches/hammer-control/downloads`.
 - Signatures and Team IDs are verified before the copy.
 - `run` uses the same deferrals, deadlines, quiet hours and dialogs as root mode, but installs into the user's home.
-- State is still `~/Library/Application Support/patch-engine/state.json`.
+- State is still `~/Library/Application Support/hammer-control/state.json`.
 
 `HOME` must be set. Without it the engine fails closed instead of falling back to `/Applications` or a shared temporary directory.
 
@@ -32,7 +32,7 @@ patch-engine run --user-mode --catalog catalog/catalog.json --catalog-key catalo
 ## Filtering apps
 
 ```sh
-patch-engine run --user-mode --app chrome \
+hammer-control run --user-mode --app chrome \
   --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
 ```
 
@@ -40,6 +40,6 @@ A user-mode run with the full catalog reports the pkg-only apps as not installed
 
 ## Next
 
-- [Install](/patch-engine/getting-started/install/) for the pkg path.
-- [Deferrals and policy](/patch-engine/concepts/policy/) for the prompt behaviour.
-- [Security model](/patch-engine/concepts/security-model/) for what user mode verifies.
+- [Install](/hammer-control/getting-started/install/) for the pkg path.
+- [Deferrals and policy](/hammer-control/concepts/policy/) for the prompt behaviour.
+- [Security model](/hammer-control/concepts/security-model/) for what user mode verifies.

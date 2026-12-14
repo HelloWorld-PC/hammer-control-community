@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-14
+
+### Added
+
+- Community and Enterprise install into separate namespaces: app bundle, engine, helper, socket, launchd labels, support folder, state, logs and cache. Both can live on one Mac.
+- The menu bar icon has a right-click menu with open, settings, check status, check for updates and quit. Uninstall appears only in Community.
+- The Community overview links to the Enterprise landing page.
+- The pkg opens on the Install pane instead of walking through Introduction, Destination Select and Installation Type.
+
+### Changed
+
+- The project, repository, crates, binaries and environment variables are renamed to Hammer Control. Installed CLIs are `hammer-control-community` and `hammer-control-enterprise`.
+- The edition chip sits next to the Hammer Control name and no longer carries an icon.
+- Refresh switches to Overview so the check status is visible.
+- Community hides the fleet catalog section and says "Everything is up to date".
+- The Enterprise managed profile domain is `com.helloworldpc.hammer-control.enterprise`.
+
 ## [0.3.3] - 2026-12-14
 
 ### Added
@@ -13,7 +30,7 @@ All notable changes to this project are documented here. The format follows
 - The managed profile can carry an ML-DSA-65 `catalog_pq_public_key`. The engine and the root helper trust it for the per-environment catalog, so organization catalogs with approved versions work on PQ builds.
 - The root helper reads the environment key from the root-owned managed profile and never from an install request.
 - A self-serve Mac writes the environment key to a root-owned file that the helper trusts, so root installs work without MDM.
-- `patch-engine license-verify` verifies an enterprise license with ML-DSA-65, which lets the app verify licenses on macOS 13 where CryptoKit has no FIPS 204 support.
+- `hammer-control license-verify` verifies an enterprise license with ML-DSA-65, which lets the app verify licenses on macOS 13 where CryptoKit has no FIPS 204 support.
 - The app also accepts a legacy 64-byte Ed25519 license while the fleet moves to ML-DSA. Remove that path once every Mac is on 0.3.3.
 
 ### Changed
@@ -28,11 +45,11 @@ All notable changes to this project are documented here. The format follows
 - The menu bar app now has onboarding and repair, validated settings, login item and notification opt-ins, auto-refresh, install confirmation, cancellation, diagnostics, a custom app icon and a template menu bar icon.
 - The app shows catalog identity, schedule, managed apps and per-app history from `status --json`.
 - Deferrals can be applied from the menu bar for every pending update or from one app's detail view: 1 hour, 4 hours or tomorrow. The engine still enforces the deferral cap and deadline.
-- `patch-engine defer --for 1h|4h|tomorrow` applies a deferral without showing the prompt. `--app` scopes it to one app.
+- `hammer-control defer --for 1h|4h|tomorrow` applies a deferral without showing the prompt. `--app` scopes it to one app.
 - Automatic app update checks at most once a day, with an opt-out in Settings.
 - A `HammerControl-latest.json` manifest with version, pkg URL, SHA-256, release URL and notes.
 - The app verifies the installer SHA-256 and signature before opening Installer.
-- Health runs `patch-engine doctor --json`; Help covers deferrals, updates and privacy.
+- Health runs `hammer-control doctor --json`; Help covers deferrals, updates and privacy.
 - Swift core tests cover config parsing, status decoding, doctor decoding, version comparison, formatting and process execution.
 - A weekly Installomator discovery job reads upstream labels and Homebrew cask metadata, measures coverage against the catalog, ranks the gap by cask install popularity and opens a review PR with bounded draft batches. It never executes upstream label code.
 - `scripts/installomator_coverage.py` writes a deterministic `coverage/installomator.json` snapshot, reports covered, ready, missing-metadata and unsupported apps, and verifies draft download URLs before a PR is opened.
@@ -41,7 +58,7 @@ All notable changes to this project are documented here. The format follows
 - Per-architecture `sha256_arm64`, `sha256_x86_64` and `sha256_universal` fields fix integrity checks for apps that publish separate artifacts. The installer prefers the architecture-specific hash, then the universal hash, then the legacy `sha256`.
 - The 128-app reference catalog now records vendor, homepage, support and release-note URLs, category, tags, release channel, self-updating, package receipt, restart and relaunch metadata where the publisher or Homebrew provides a high-confidence value. `eol_date` is intentionally left empty until a vendor lifecycle date is curated.
 - Each catalog entry now pins a 256x256 logo with `logo_url` and `logo_sha256`. The signed catalog authenticates the URL; the hash verifies the image bytes. The reference tiles are the real app icons extracted from vendor installers, with vendor brand logos for runtime tools and a monogram fallback only when no official icon is reachable.
-- The nightly catalog job now verifies every entry with `patch-engine check --json` before refreshing URLs. It records `last_verified_at` only when an entry changed or the stamp is more than seven days old, captures `published_at` from draw.io and Sparkle feeds, and writes per-architecture hashes from Homebrew cask metadata.
+- The nightly catalog job now verifies every entry with `hammer-control check --json` before refreshing URLs. It records `last_verified_at` only when an entry changed or the stamp is more than seven days old, captures `published_at` from draw.io and Sparkle feeds, and writes per-architecture hashes from Homebrew cask metadata.
 - `catalog lint` warns on a missing pinned digest, a missing or older-than-seven-day `last_verified_at`, and invalid hash or date values.
 - The refresh workflow now runs at `00:17 UTC`, reports updated, verified-only, failed and stale counts in the PR, and opens a rolling catalog freshness issue after 14 stale days.
 - Catalog coverage batch 8 (Installomator top 100): Ghostty, OrbStack, Stats, ChatGPT, Blender, Zed, Warp, Android Studio, Raycast, Discord, VLC, Spotify, OpenCode, Ollama, BetterDisplay, WhatsApp, IINA, Antigravity, Notion, LM Studio, Bitwarden, OBS, Telegram, Hammerspoon, Ice, Vorssaint, Godot, calibre, Inkscape, LinearMouse, pgAdmin 4, DB Browser for SQLite, GIMP, Podman Desktop, Signal, RustDesk, VSCodium, Hidden Bar, Alfred, Thaw, MongoDB Compass, MonitorControl, KeePassXC, JetBrains Toolbox, Caffeine, Unity Hub, TablePlus, Shottr, Rancher Desktop, Handy, TigerVNC, Tor Browser, The Unarchiver, Thunderbird, ProtonVPN, WeChat, Sequel Ace, LuLu, Xcodes and XQuartz. Top-100 coverage is now 95/100; the five remaining labels are system-level or CLI tools (macFUSE, MacTeX Basic, MacTeX Full, Miniconda and multipass).
@@ -49,20 +66,20 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - Release catalogs and update manifests are ML-DSA-65 only. Ed25519 remains only for local development catalogs. A PQ build no longer requires a dual signature.
-- The PQ primitives ship inside `patch-engine-core` instead of a new crate, so the release does not need a manual first publish.
+- The PQ primitives ship inside `hammer-control-core` instead of a new crate, so the release does not need a manual first publish.
 
 ### Security
 
 - Breaking: release builds embed an ML-DSA-65 public key and refuse an Ed25519-only catalog or update manifest. Existing Ed25519-only catalogs must be dual-signed.
 - Catalogs carry an optional `ml_dsa_65` signature next to Ed25519. Update manifests publish `.sig.mldsa`, and the app verifies it through the engine.
-- The engine and helper verify both signatures when a PQ key is embedded. The `patch-engine pq` command generates keys and signs or verifies files.
+- The engine and helper verify both signatures when a PQ key is embedded. The `hammer-control pq` command generates keys and signs or verifies files.
 - The Enterprise app checks `GET /v1/license` at launch and refresh. A deleted organization returns 401 and locks the app; a renewed license is signature-verified before it is stored.
 - The issued license lifetime is 30 days and renews on every online check, so an offline Mac stops being licensed after a month.
 - Organization deletion removes the Jamf managed profile by name before deleting the connection, best effort.
 
 ### Changed
 
-- `PATCH_ENGINE_DIALOG` is honoured by release builds so the unified installer can point at its private prompt copy.
+- `HAMMER_CONTROL_DIALOG` is honoured by release builds so the unified installer can point at its private prompt copy.
 - The release workflow publishes one notarized `HammerControl.pkg` instead of separate engine and menu app packages.
 
 ### Fixed
@@ -104,7 +121,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Stable `patch-engine.pkg` and checksum release assets alongside the versioned pkg, for Jamf Now and landing downloads.
+- Stable `hammer-control.pkg` and checksum release assets alongside the versioned pkg, for Jamf Now and landing downloads.
 
 ## [0.2.2] - 2026-12-11
 
@@ -120,7 +137,7 @@ All notable changes to this project are documented here. The format follows
 
 - Fleet reporting contract: `AssetIdentity`, `ReportContext`, `FleetReport`, `FleetReporter` and `NoopFleetReporter`.
 - Stable UUIDv4 report ids and SHA-256 machine identifiers.
-- `patch-engine-macos::machine_identity()` for serial, hostname, OS version and model.
+- `hammer-control-macos::machine_identity()` for serial, hostname, OS version and model.
 - Reporting contract reference for `patch-pro`.
 
 ## [0.2.0] - 2026-12-11
@@ -159,10 +176,10 @@ All notable changes to this project are documented here. The format follows
 
 - `check --json` and `plan --json` machine-readable output for automation.
 - `run --app` and `plan --app` (repeatable) for pilot-sized runs; an app that is not in the catalog or is filtered out by the profile is rejected.
-- `patch-engine doctor` (with `--json`): environment, catalog, dialog, console-user, helper, state, profile and code-signature diagnostics.
+- `hammer-control doctor` (with `--json`): environment, catalog, dialog, console-user, helper, state, profile and code-signature diagnostics.
 - `scripts/release-keygen.sh`, `scripts/release-catalog-sign.sh` and the release-key ceremony guide.
 - `packaging/uninstall.sh` with `--dry-run` and `--keep-state` / `--keep-logs` / `--keep-profile`, plus the documented in-place upgrade path.
-- File logging to `~/Library/Logs/patch-engine/` with daily rotation and seven files kept, plus a bounded 20-run history in the state file and the last five runs in `status --json`.
+- File logging to `~/Library/Logs/hammer-control/` with daily rotation and seven files kept, plus a bounded 20-run history in the state file and the last five runs in `status --json`.
 
 ### Changed
 
@@ -193,16 +210,16 @@ All notable changes to this project are documented here. The format follows
 - New docs landing page and custom mdBook theme with a quickstart, grouped guides/reference navigation, install tabs and a hero terminal.
 - No-root mode guide, troubleshooting page and the v0.1 release checklist.
 - `status --json` and the protocol `StatusReport`: engine version, last run, pending updates, deferrals left and last error, read from the state file without network access.
-- Managed profile support for `com.helloworldpc.patch-engine`: deferrals, deadline, countdown, quiet hours, allowed apps and catalog URL.
+- Managed profile support for `com.helloworldpc.hammer-control`: deferrals, deadline, countdown, quiet hours, allowed apps and catalog URL.
 - Jamf packaging: engine/helper/LaunchDaemon/LaunchAgent pkg, postinstall daemon bootstrap, optional Developer ID signing and notarization, and Extension Attribute scripts.
 - `plan` and `run` commands: one prompt for pending apps, 1 hour / 4 hours / tomorrow deferrals, a five-day deadline, a five-minute countdown, and Cmd+Q as a one-hour deferral.
 - Silent installs for closed apps and for runs with no console user, with a swiftDialog banner after a silent install.
 - Quiet hours, best-effort Focus/presentation suppression, and blocking-process quit/force-quit before install.
-- Atomic state in `~/Library/Application Support/patch-engine/state.json` for deferrals, deadlines, last run and last error, plus `PATCH_ENGINE_NOW_UNIX` and shortened-countdown test overrides.
+- Atomic state in `~/Library/Application Support/hammer-control/state.json` for deferrals, deadlines, last run and last error, plus `HAMMER_CONTROL_NOW_UNIX` and shortened-countdown test overrides.
 - swiftDialog JSON/command-file driver, console-user detection, and process helpers in the macOS adapter.
 - Brave compares `CFBundleVersion` and the Sparkle build number, avoiding the mismatched short-version schemes.
 - `installed_version_key` and `sparkle_feed.prefer_build_version` catalog options, plus `scripts/resign-catalog.sh` for the pinned-feed re-sign step.
-- Multi-key release trust roots: `PATCH_ENGINE_CATALOG_PUBKEY` accepts comma-separated keys for rotation, and a catalog is accepted if any key verifies it.
+- Multi-key release trust roots: `HAMMER_CONTROL_CATALOG_PUBKEY` accepts comma-separated keys for rotation, and a catalog is accepted if any key verifies it.
 - `scripts/release-build.sh` refuses to build a release that trusts the committed dev catalog key.
 - CI release gate checks that a dev-signed, untrusted-key, unsigned-directory or tampered catalog is refused.
 - Full catalog schema and loader: per-arch download URLs, installer types, expected Team ID, optional SHA-256, blocking processes, minimum macOS, and four version sources.
@@ -211,7 +228,7 @@ All notable changes to this project are documented here. The format follows
 - macOS installed version lookup from `Contents/Info.plist`.
 - Universal macOS build and `mdbook build docs` in CI.
 - Catalog, signing and CLI documentation.
-- Downloads stream to `~/Library/Caches/patch-engine/downloads` with SHA-256 and a size cap.
+- Downloads stream to `~/Library/Caches/hammer-control/downloads` with SHA-256 and a size cap.
 - User-mode `dmg` and `zip` installers with atomic replacement in `~/Applications`.
 - `codesign`, `pkgutil` and `spctl` verification with Team ID and optional SHA-256 enforcement.
 - `pkg` and `pkg in dmg` verification, reported as needing the root helper instead of installing.
@@ -247,5 +264,5 @@ All notable changes to this project are documented here. The format follows
 - Initial workspace scaffold: core, protocol, macOS adapter, helper and CLI stubs.
 - Example catalog entry, packaging stubs and mdBook docs.
 
-[Unreleased]: https://github.com/HelloWorld-PC/patch-engine/compare/v0.0.1...HEAD
-[0.0.1]: https://github.com/HelloWorld-PC/patch-engine/releases/tag/v0.0.1
+[Unreleased]: https://github.com/HelloWorld-PC/hammer-control-community/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/HelloWorld-PC/hammer-control-community/releases/tag/v0.0.1

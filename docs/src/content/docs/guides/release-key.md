@@ -10,7 +10,7 @@ This page is the ceremony. It is deliberately manual: the release private key sh
 ## What you need
 
 - An offline Mac, a hardware token or an access-controlled secret store.
-- The release public key (hex) for the repository variable `PATCH_ENGINE_CATALOG_PUBKEY`.
+- The release public key (hex) for the repository variable `HAMMER_CONTROL_CATALOG_PUBKEY`.
 - A published URL for the release-signed catalog, used as the profile `catalog_url`.
 
 ## 1. Generate the key pair
@@ -27,20 +27,20 @@ Store `catalog.key` in the secret manager or on encrypted offline media. Record 
 
 ## 2. Set the release public key
 
-Set the repository variable `PATCH_ENGINE_CATALOG_PUBKEY` to the public key hex. The release workflow embeds it in the binary:
+Set the repository variable `HAMMER_CONTROL_CATALOG_PUBKEY` to the public key hex. The release workflow embeds it in the binary:
 
 ```sh
-gh variable set PATCH_ENGINE_CATALOG_PUBKEY \
-  --repo HelloWorld-PC/patch-engine \
+gh variable set HAMMER_CONTROL_CATALOG_PUBKEY \
+  --repo HelloWorld-PC/hammer-control-community \
   --body "$(cat ~/release-key/catalog.pub)"
 ```
 
 Verify a release build trusts it:
 
 ```sh
-PATCH_ENGINE_CATALOG_PUBKEY="$(cat ~/release-key/catalog.pub)" \
-  cargo build --release -p patch-engine -p patch-engine-helper
-patch-engine catalog verify release-catalog.json --key ~/release-key/catalog.pub
+HAMMER_CONTROL_CATALOG_PUBKEY="$(cat ~/release-key/catalog.pub)" \
+  cargo build --release -p hammer-control -p hammer-control-helper
+hammer-control catalog verify release-catalog.json --key ~/release-key/catalog.pub
 ```
 
 Do **not** set the variable to the committed development key. `scripts/release-build.sh` refuses a build whose value includes that key.
@@ -62,7 +62,7 @@ Publish `dist/catalog.json` at the `catalog_url` your managed profile uses. The 
 
 The helper also embeds this key. It verifies the signed catalog attached to each install request, so the helper does not trust a Team ID or path from the engine request.
 
-The update manifest uses a separate key. See [Sign the update manifest](/patch-engine/guides/signing/#sign-the-update-manifest).
+The update manifest uses a separate key. See [Sign the update manifest](/hammer-control/guides/signing/#sign-the-update-manifest).
 
 ### Protected CI option
 
@@ -70,7 +70,7 @@ If you can accept the release private key in an audited CI environment, use the 
 
 1. Create a GitHub environment named `release-catalog` with **required reviewers**.
 2. Add the private key as an **environment secret** named `RELEASE_CATALOG_KEY` (the hex value, no newline).
-3. Keep `PATCH_ENGINE_CATALOG_PUBKEY` as the repository variable with the matching public key.
+3. Keep `HAMMER_CONTROL_CATALOG_PUBKEY` as the repository variable with the matching public key.
 4. Run **Actions → sign release catalog → Run workflow** with an existing `vX.Y.Z` tag.
 
 The workflow:
@@ -90,13 +90,13 @@ The simplest stable URL is a release asset:
 
 ```sh
 gh release upload vX.Y.Z dist/catalog.json ~/release-key/catalog.pub \
-  --repo HelloWorld-PC/patch-engine
+  --repo HelloWorld-PC/hammer-control-community
 ```
 
 Then set the profile `catalog_url` to:
 
 ```text
-https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json
+https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json
 ```
 
 `latest` always points at the newest release, and the asset is the release-signed manifest.
@@ -106,7 +106,7 @@ https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.j
 On a test Mac with the release binary:
 
 ```sh
-patch-engine check --catalog https://example.com/catalog.json
+hammer-control check --catalog https://example.com/catalog.json
 ```
 
 A catalog signed by the development key must fail:
@@ -127,18 +127,36 @@ The rule is the same in every option: the private key never enters the repositor
 
 ## Rotation
 
-Use the overlap described in [Catalog trust](/patch-engine/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship N+1, then drop A in N+2. `PATCH_ENGINE_CATALOG_PUBKEY` accepts multiple keys separated by commas or newlines.
+Use the overlap described in [Catalog trust](/hammer-control/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship N+1, then drop A in N+2. `HAMMER_CONTROL_CATALOG_PUBKEY` accepts multiple keys separated by commas or newlines.
 
 ## Checklist
 
 - [ ] Release key pair generated offline; private key stored; public key recorded.
-- [ ] `PATCH_ENGINE_CATALOG_PUBKEY` set to the release public key, not the development key.
+- [ ] `HAMMER_CONTROL_CATALOG_PUBKEY` set to the release public key, not the development key.
 - [ ] Release catalog signed with the release key and published at `catalog_url`.
 - [ ] A release binary accepts the release catalog and rejects the development-signed one.
 - [ ] Rotation plan documented before the first production release.
 
 ## Next
 
-- [Catalog trust](/patch-engine/concepts/catalog-trust/) for the model.
-- [Catalog signing](/patch-engine/guides/signing/) for the commands.
-- [Catalog refresh](/patch-engine/guides/catalog-refresh/) for the daily development catalog.
+- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the model.
+- [Catalog signing](/hammer-control/guides/signing/) for the commands.
+- [Catalog refresh](/hammer-control/guides/catalog-refresh/) for the daily development catalog.
+
+## Crates.io
+
+The crates were renamed from `patch-engine-*` to `hammer-control-*`. OIDC
+trusted publishing cannot create a new crate, so the first release of each new
+crate is manual:
+
+```sh
+cargo login <token>
+scripts/publish-crates.sh
+```
+
+After the five crates exist, set the repository variable
+`HAMMER_CONTROL_CRATES_PUBLISH=true`. Then run the **Publish crates** workflow
+for future versions; it uses crates.io trusted publishing. Tag releases do not
+publish to crates.io. The old `patch-engine-*` crates can be yanked with
+`cargo yank --version <version> <crate>` once no install depends on them.
+

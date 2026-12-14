@@ -1,13 +1,13 @@
 use std::path::Path;
 
-use patch_engine_core::Result;
+use hammer_control_core::Result;
 
 #[cfg(target_os = "macos")]
-use patch_engine_core::{App, Fetcher, InstallMode, InstallerType};
+use hammer_control_core::{App, Fetcher, InstallMode, InstallerType};
 #[cfg(target_os = "macos")]
-use patch_engine_macos::InstallSpec;
+use hammer_control_macos::InstallSpec;
 #[cfg(target_os = "macos")]
-use patch_engine_protocol::helper::InstallRequest;
+use hammer_control_protocol::helper::InstallRequest;
 
 #[cfg(target_os = "macos")]
 use crate::catalog_load::{self, LoadedCatalog};
@@ -60,7 +60,7 @@ async fn run_macos(
     refuse_managed(app)?;
     let profile = crate::profile::Profile::load()?;
     refuse_blocked(&profile, app)?;
-    let installed = patch_engine_macos::installed_version(app, user_mode)?;
+    let installed = hammer_control_macos::installed_version(app, user_mode)?;
     refuse_update_only_absent(app, installed.as_deref())?;
     let arch = std::env::consts::ARCH;
     let url = app
@@ -68,7 +68,7 @@ async fn run_macos(
         .for_arch(arch)
         .ok_or_else(|| format!("{}: no download URL for {arch}", app.id))?;
 
-    let staging = patch_engine_macos::cache_dir()?.join(&app.id);
+    let staging = hammer_control_macos::cache_dir()?.join(&app.id);
     let artifact = staging.join(format!("{}.{}", app.id, extension(app.installer_type)));
 
     if dry_run {
@@ -95,7 +95,7 @@ pub(crate) async fn install_app(
         .for_arch(arch)
         .ok_or_else(|| format!("{}: no download URL for {arch}", app.id))?;
 
-    let staging = patch_engine_macos::cache_dir()?.join(&app.id);
+    let staging = hammer_control_macos::cache_dir()?.join(&app.id);
     let artifact = staging.join(format!("{}.{}", app.id, extension(app.installer_type)));
     std::fs::create_dir_all(&staging).map_err(|e| format!("{}: {e}", staging.display()))?;
 
@@ -125,9 +125,9 @@ pub(crate) async fn install_app(
     };
 
     let summary = if user_mode {
-        let outcome = patch_engine_macos::install(app, &download.path, user_mode)?;
+        let outcome = hammer_control_macos::install(app, &download.path, user_mode)?;
         match outcome {
-            patch_engine_macos::InstallOutcome::Installed { path, version } => match version {
+            hammer_control_macos::InstallOutcome::Installed { path, version } => match version {
                 Some(version) => InstallSummary {
                     message: format!("installed {} {} at {}", app.name, version, path.display()),
                     installed: true,
@@ -137,7 +137,7 @@ pub(crate) async fn install_app(
                     installed: true,
                 },
             },
-            patch_engine_macos::InstallOutcome::RequiresHelper { reason } => InstallSummary {
+            hammer_control_macos::InstallOutcome::RequiresHelper { reason } => InstallSummary {
                 message: format!("not installed: {reason}"),
                 installed: false,
             },
@@ -145,7 +145,7 @@ pub(crate) async fn install_app(
     } else {
         // The engine verifies once; the helper re-verifies in its own
         // root-owned staging path before installing.
-        patch_engine_macos::verify_artifact(&spec, &download.path)?;
+        hammer_control_macos::verify_artifact(&spec, &download.path)?;
         let request = InstallRequest {
             request_id: request_id(),
             app_id: app.id.clone(),
@@ -160,7 +160,7 @@ pub(crate) async fn install_app(
             catalog_signature: catalog.signature.clone(),
             catalog_ml_dsa_65: catalog.ml_dsa_65.clone(),
         };
-        let response = patch_engine_macos::install_via_helper(&request)?;
+        let response = hammer_control_macos::install_via_helper(&request)?;
         if !response.ok {
             return Err(format!("helper refused: {}", response.message).into());
         }
@@ -330,7 +330,7 @@ mod tests {
     #[test]
     fn refuses_a_managed_app() {
         let mut managed = app("install");
-        managed.managed_by = Some(patch_engine_core::ManagedBy::AppStore);
+        managed.managed_by = Some(hammer_control_core::ManagedBy::AppStore);
         let error = refuse_managed(&managed).unwrap_err();
         assert!(error.to_string().contains("managed by app_store"));
     }

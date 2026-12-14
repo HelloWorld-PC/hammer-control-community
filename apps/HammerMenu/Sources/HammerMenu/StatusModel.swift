@@ -6,6 +6,8 @@ import ServiceManagement
 
 @MainActor
 final class StatusModel: ObservableObject {
+    static let shared = StatusModel()
+
     @Published var status: StatusReport?
     @Published var error: String?
     @Published var actionMessage: String?
@@ -26,6 +28,9 @@ final class StatusModel: ObservableObject {
     @Published var updateCheckMessage: String?
     @Published var installingUpdate = false
     @Published var updateInstallMessage: String?
+    /// Set by the menu bar context menu before the popover opens.
+    @Published var openSettingsOnNextShow = false
+    @Published var showOverviewOnNextShow = false
     @Published var autoCheckUpdates = true
     @Published var edition: Edition = .community
     @Published var capabilities: Capabilities = .community
@@ -431,7 +436,7 @@ final class StatusModel: ObservableObject {
         let url = hammerURL.trimmingCharacters(in: .whitespacesAndNewlines)
 
         guard Config.isExecutable(path) else {
-            error = "Choose an executable patch-engine binary."
+            error = "Choose an executable hammer-control binary."
             return false
         }
 
@@ -446,7 +451,7 @@ final class StatusModel: ObservableObject {
 
         do {
             try Config.update([
-                "PATCH_ENGINE_BIN": path,
+                "HAMMER_CONTROL_BIN": path,
                 "HAMMER_URL": url,
             ])
         } catch {
@@ -576,9 +581,12 @@ final class StatusModel: ObservableObject {
     /// a self-serve Mac that has no managed profile.
     private var engineEnvironment: [String: String] {
         var environment = Config.dialogEnvironment
+        environment["HAMMER_CONTROL_SUPPORT_DIR"] = Config.supportDirectory.path
+        environment["HAMMER_CONTROL_LOG_DIR"] = Config.logsDirectory.path
+        environment["HAMMER_CONTROL_HELPER_SOCKET"] = Config.helperSocketPath
 
         if let key = enrollment?.catalogPQPublicKey, !key.isEmpty {
-            environment["PATCH_ENGINE_CATALOG_PQ_PUBKEY"] = key
+            environment["HAMMER_CONTROL_CATALOG_PQ_PUBKEY"] = key
         }
 
         return environment
@@ -659,7 +667,7 @@ final class StatusModel: ObservableObject {
             installCatalogKeyForHelper(claim.catalogPQPublicKey)
 
             try Config.update([
-                "PATCH_ENGINE_BIN": Config.patchEngineBinary,
+                "HAMMER_CONTROL_BIN": Config.patchEngineBinary,
                 "HAMMER_URL": enrollment.dashboardURL,
             ])
 
@@ -680,8 +688,8 @@ final class StatusModel: ObservableObject {
 
         // The key is hex, so it needs no shell quoting. Writing it inline avoids
         // a race on a user-writable temporary file.
-        let directory = "/Library/Application Support/Hammer Control"
-        let destination = directory + "/catalog.pq.pub"
+        let directory = Config.helperSupportDirectory
+        let destination = Config.catalogKeyPath
         let source = "do shell script \"/usr/bin/install -d -m 755 '\(directory)' && /bin/echo '\(key)' > '\(destination)' && /usr/sbin/chown root:wheel '\(destination)' && /bin/chmod 644 '\(destination)'\" with administrator privileges"
 
         var details: NSDictionary?
@@ -702,7 +710,7 @@ final class StatusModel: ObservableObject {
         environment["HAMMER_INGEST_TOKEN"] = enrollment.ingestToken
 
         if let catalog = enrollment.catalogURL, !catalog.isEmpty {
-            environment["PATCH_ENGINE_CATALOG_URL"] = catalog
+            environment["HAMMER_CONTROL_CATALOG_URL"] = catalog
         }
 
         var arguments = ["report"]
@@ -874,6 +882,7 @@ final class StatusModel: ObservableObject {
         actionMessage = "Diagnostics copied."
     }
 
+    #if !ENTERPRISE
     func uninstall() {
         guard let script = Bundle.main.url(forResource: "uninstall", withExtension: "sh") else {
             error = "Uninstall is available from the installed app in /Applications."
@@ -883,7 +892,8 @@ final class StatusModel: ObservableObject {
         let escaped = script.path
             .replacingOccurrences(of: "\\", with: "\\\\")
             .replacingOccurrences(of: "\"", with: "\\\"")
-        let source = "do shell script \"/bin/sh \" & quoted form of \"\(escaped)\" with administrator privileges"
+        let source =
+            "do shell script \"/bin/sh \" & quoted form of \"\(escaped) --edition \(Config.editionKey)\" with administrator privileges"
 
         var details: NSDictionary?
         NSAppleScript(source: source)?.executeAndReturnError(&details)
@@ -895,6 +905,7 @@ final class StatusModel: ObservableObject {
 
         NSApp.terminate(nil)
     }
+    #endif
 
     func quit() {
         NSApp.terminate(nil)
@@ -903,7 +914,7 @@ final class StatusModel: ObservableObject {
     private func friendlyMessage(_ failure: ProcessRunnerError) -> String {
         switch failure {
         case .cannotRun:
-            return "patch-engine was not found at \(Config.patchEngineBinary). Choose the binary in Settings."
+            return "hammer-control was not found at \(Config.patchEngineBinary). Choose the binary in Settings."
         default:
             return failure.message
         }

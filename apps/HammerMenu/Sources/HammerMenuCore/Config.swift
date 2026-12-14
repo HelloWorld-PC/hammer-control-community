@@ -1,22 +1,47 @@
 import Foundation
 
 public enum Config {
-    public static let defaultEnginePath = "/usr/local/bin/patch-engine"
+    #if ENTERPRISE
+        public static let editionKey = "enterprise"
+        public static let editionTitle = "Enterprise"
+    #else
+        public static let editionKey = "community"
+        public static let editionTitle = "Community"
+    #endif
+
+    public static let defaultEnginePath = "/usr/local/bin/hammer-control-\(editionKey)"
 
     public static let engineCandidates = [
-        "/usr/local/bin/patch-engine",
-        "/opt/homebrew/bin/patch-engine",
-        "/usr/bin/patch-engine",
+        defaultEnginePath,
+        "/usr/local/bin/hammer-control",
+        "/opt/homebrew/bin/hammer-control",
+        "/usr/bin/hammer-control",
     ]
 
     public static var supportDirectory: URL {
         FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/hammer-control", isDirectory: true)
+            .appendingPathComponent(
+                "Library/Application Support/hammer-control-\(editionKey)",
+                isDirectory: true
+            )
     }
 
     public static var logsDirectory: URL {
         FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Logs/hammer-control", isDirectory: true)
+            .appendingPathComponent("Library/Logs/hammer-control-\(editionKey)", isDirectory: true)
+    }
+
+    /// Root-owned support folder used by the helper and the Dialog component.
+    public static var helperSupportDirectory: String {
+        "/Library/Application Support/Hammer Control \(editionTitle)"
+    }
+
+    public static var catalogKeyPath: String {
+        helperSupportDirectory + "/catalog.pq.pub"
+    }
+
+    public static var helperSocketPath: String {
+        "/var/run/hammer-control-\(editionKey)/helper.sock"
     }
 
     public static var reportConfigURL: URL {
@@ -28,7 +53,7 @@ public enum Config {
     }
 
     public static var configuredEnginePath: String? {
-        guard let value = values["PATCH_ENGINE_BIN"] else {
+        guard let value = values["HAMMER_CONTROL_BIN"] else {
             return nil
         }
 
@@ -59,7 +84,7 @@ public enum Config {
     }
 
     public static var dialogPath: String? {
-        let bundled = "/Library/Application Support/Hammer Control/Dialog.app/Contents/MacOS/Dialog"
+        let bundled = helperSupportDirectory + "/Dialog.app/Contents/MacOS/Dialog"
 
         if isExecutable(bundled) {
             return bundled
@@ -80,7 +105,7 @@ public enum Config {
             return [:]
         }
 
-        return ["PATCH_ENGINE_DIALOG": dialogPath]
+        return ["HAMMER_CONTROL_DIALOG": dialogPath]
     }
 
     public static func detectedEnginePath() -> String? {

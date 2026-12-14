@@ -2,24 +2,24 @@
 
 use std::path::Path;
 
-use patch_engine_core::Result;
+use hammer_control_core::Result;
 
 #[cfg(target_os = "macos")]
-use patch_engine_core::Manifest;
+use hammer_control_core::Manifest;
 
 #[cfg(target_os = "macos")]
-use jiff::ZonedDateTime;
+use hammer_control_core::check::{check_apps, CheckRow, CheckStatus};
 #[cfg(target_os = "macos")]
-use patch_engine_core::check::{check_apps, CheckRow, CheckStatus};
+use hammer_control_core::{clock, policy, State};
 #[cfg(target_os = "macos")]
-use patch_engine_core::{clock, policy, State};
-#[cfg(target_os = "macos")]
-use patch_engine_core::{
+use hammer_control_core::{
     App, AppHistoryEntry, AppOutcome, AppState, DeferChoice, InstallMode, PolicyConfig, RunOutcome,
     RunRecord,
 };
 #[cfg(target_os = "macos")]
-use patch_engine_macos::{DialogSession, PromptApp, PromptChoice};
+use hammer_control_macos::{DialogSession, PromptApp, PromptChoice};
+#[cfg(target_os = "macos")]
+use jiff::ZonedDateTime;
 
 #[cfg(target_os = "macos")]
 use crate::profile::Profile;
@@ -82,7 +82,7 @@ fn retain_apps(manifest: &mut Manifest, apps: &[String]) -> Result<()> {
 }
 
 #[cfg(target_os = "macos")]
-fn matches_app(app: &patch_engine_core::App, wanted: &str) -> bool {
+fn matches_app(app: &hammer_control_core::App, wanted: &str) -> bool {
     app.id.eq_ignore_ascii_case(wanted) || app.name.eq_ignore_ascii_case(wanted)
 }
 
@@ -99,7 +99,7 @@ async fn run_macos(
     let profile = crate::profile::Profile::load()?;
     let now = clock::now();
     let now_secs = now.timestamp().as_second();
-    let state_path = patch_engine_macos::state_path()?;
+    let state_path = hammer_control_macos::state_path()?;
     let mut state = State::load(&state_path)?;
     let schedule = Schedule::current(&profile, &state, now_secs);
 
@@ -137,7 +137,7 @@ async fn run_macos(
     let mut rows = check_apps(
         &manifest.apps,
         fetcher,
-        |app| patch_engine_macos::installed_version(app, user_mode),
+        |app| hammer_control_macos::installed_version(app, user_mode),
         crate::os::version().as_deref(),
     )
     .await;
@@ -240,7 +240,7 @@ async fn run_macos(
         return Ok(());
     }
 
-    let console = patch_engine_macos::console_user()?;
+    let console = hammer_control_macos::console_user()?;
     if console.is_none() {
         println!(
             "no console user; installing {} update(s) silently",
@@ -302,7 +302,7 @@ async fn run_macos(
     let apps = apps_for_ids(&manifest.apps, &due_ids)?;
     let mut running_any = false;
     for app in &apps {
-        if !patch_engine_macos::blocking_running(app)?.is_empty() {
+        if !hammer_control_macos::blocking_running(app)?.is_empty() {
             running_any = true;
             break;
         }
@@ -321,7 +321,7 @@ async fn run_macos(
         )
         .await?;
         if installed > 0 {
-            let _ = patch_engine_macos::banner(
+            let _ = hammer_control_macos::banner(
                 "Updates installed",
                 &format!("{installed} app(s) updated, {failed} failed"),
             );
@@ -369,7 +369,7 @@ async fn run_macos(
         return Ok(());
     }
 
-    if let Some(reason) = patch_engine_macos::prompt_suppression()? {
+    if let Some(reason) = hammer_control_macos::prompt_suppression()? {
         println!("prompt skipped during {reason}; trying again next run");
         state.record_run(run_record(
             now_unix,
@@ -625,7 +625,7 @@ pub fn defer(apps: &[String], choice: DeferChoice, dry_run: bool) -> Result<()> 
     let profile = Profile::load()?;
     let base = PolicyConfig::default();
     let now = clock::now();
-    let state_path = patch_engine_macos::state_path()?;
+    let state_path = hammer_control_macos::state_path()?;
     let mut state = State::load(&state_path)?;
 
     let ids: Vec<String> = if apps.is_empty() {
@@ -776,7 +776,7 @@ fn defer_detail(choice: DeferChoice) -> &'static str {
 #[allow(clippy::too_many_arguments)]
 async fn prompt_and_install(
     state: &mut State,
-    fetcher: &patch_engine_core::Fetcher,
+    fetcher: &hammer_control_core::Fetcher,
     catalog: &crate::catalog_load::LoadedCatalog,
     apps: &[App],
     rows: &[CheckRow],
@@ -794,7 +794,7 @@ async fn prompt_and_install(
     if countdown {
         let countdown_seconds = shortest_countdown(ids, rows, profile, base_config);
         println!("countdown for {} update(s)", ids.len());
-        if let Err(error) = patch_engine_macos::countdown(&prompt_apps, countdown_seconds) {
+        if let Err(error) = hammer_control_macos::countdown(&prompt_apps, countdown_seconds) {
             state.fail(error.to_string());
             state.save(state_path)?;
             return Err(error);
@@ -815,10 +815,10 @@ async fn prompt_and_install(
             })
             .min()
             .unwrap_or(0);
-        match patch_engine_macos::prompt(&prompt_apps, remaining)? {
+        match hammer_control_macos::prompt(&prompt_apps, remaining)? {
             PromptChoice::UpdateNow => {}
             PromptChoice::Defer => {
-                if let Some(choice) = patch_engine_macos::defer_prompt()? {
+                if let Some(choice) = hammer_control_macos::defer_prompt()? {
                     defer_due(state, ids, rows, now, choice, profile, base_config)?;
                     state.save(state_path)?;
                 }
@@ -865,7 +865,7 @@ async fn prompt_and_install(
         }
     }
 
-    let progress = patch_engine_macos::progress(
+    let progress = hammer_control_macos::progress(
         "Updating apps",
         &format!("Installing {} update(s)...", selected.len()),
     )
@@ -886,7 +886,7 @@ async fn prompt_and_install(
 #[cfg(target_os = "macos")]
 async fn install_apps(
     state: &mut State,
-    fetcher: &patch_engine_core::Fetcher,
+    fetcher: &hammer_control_core::Fetcher,
     catalog: &crate::catalog_load::LoadedCatalog,
     apps: &[&App],
     user_mode: bool,
@@ -903,14 +903,14 @@ async fn install_apps(
             let _ = progress.progress(percent, &format!("Installing {}...", app.name));
         }
 
-        let running = patch_engine_macos::blocking_running(app)?;
+        let running = hammer_control_macos::blocking_running(app)?;
         if !running.is_empty() {
             println!(
                 "{} is running ({}); asking it to quit",
                 app.name,
                 running.join(", ")
             );
-            let still_running = patch_engine_macos::stop_blocking_processes(app)?;
+            let still_running = hammer_control_macos::stop_blocking_processes(app)?;
             if !still_running.is_empty() {
                 let message = format!(
                     "{} is still running: {}",
@@ -1118,7 +1118,7 @@ fn plan_entries(
             false
         } else {
             match apps.iter().find(|app| app.id == row.app_id) {
-                Some(app) => !patch_engine_macos::blocking_running(app)?.is_empty(),
+                Some(app) => !hammer_control_macos::blocking_running(app)?.is_empty(),
                 None => false,
             }
         };
@@ -1175,8 +1175,8 @@ fn build_plan(
     state_path: &Path,
     user_mode: bool,
 ) -> Result<PlanReport> {
-    let console = patch_engine_macos::console_user()?;
-    let suppression = patch_engine_macos::prompt_suppression()?;
+    let console = hammer_control_macos::console_user()?;
+    let suppression = hammer_control_macos::prompt_suppression()?;
     let entries = plan_entries(
         apps,
         rows,
@@ -1567,10 +1567,10 @@ mod tests {
         let profile = Profile {
             app_overrides: Some(std::collections::BTreeMap::from([(
                 "quiet".into(),
-                patch_engine_core::PolicyOverride {
+                hammer_control_core::PolicyOverride {
                     quiet_start_hour: Some(11),
                     quiet_end_hour: Some(13),
-                    ..patch_engine_core::PolicyOverride::default()
+                    ..hammer_control_core::PolicyOverride::default()
                 },
             )])),
             ..Profile::default()
@@ -1606,9 +1606,9 @@ mod tests {
         let profile = Profile {
             app_overrides: Some(std::collections::BTreeMap::from([(
                 "strict".into(),
-                patch_engine_core::PolicyOverride {
+                hammer_control_core::PolicyOverride {
                     max_deferrals: Some(0),
-                    ..patch_engine_core::PolicyOverride::default()
+                    ..hammer_control_core::PolicyOverride::default()
                 },
             )])),
             ..Profile::default()
@@ -1636,16 +1636,16 @@ mod tests {
             app_overrides: Some(std::collections::BTreeMap::from([
                 (
                     "strict".into(),
-                    patch_engine_core::PolicyOverride {
+                    hammer_control_core::PolicyOverride {
                         max_deferrals: Some(0),
-                        ..patch_engine_core::PolicyOverride::default()
+                        ..hammer_control_core::PolicyOverride::default()
                     },
                 ),
                 (
                     "relaxed".into(),
-                    patch_engine_core::PolicyOverride {
+                    hammer_control_core::PolicyOverride {
                         max_deferrals: Some(2),
-                        ..patch_engine_core::PolicyOverride::default()
+                        ..hammer_control_core::PolicyOverride::default()
                     },
                 ),
             ])),
@@ -1709,16 +1709,16 @@ mod tests {
             app_overrides: Some(std::collections::BTreeMap::from([
                 (
                     "slow".into(),
-                    patch_engine_core::PolicyOverride {
+                    hammer_control_core::PolicyOverride {
                         countdown_seconds: Some(120),
-                        ..patch_engine_core::PolicyOverride::default()
+                        ..hammer_control_core::PolicyOverride::default()
                     },
                 ),
                 (
                     "fast".into(),
-                    patch_engine_core::PolicyOverride {
+                    hammer_control_core::PolicyOverride {
                         countdown_seconds: Some(15),
-                        ..patch_engine_core::PolicyOverride::default()
+                        ..hammer_control_core::PolicyOverride::default()
                     },
                 ),
             ])),
@@ -1885,10 +1885,10 @@ mod tests {
         let profile = Profile {
             app_overrides: Some(std::collections::BTreeMap::from([(
                 "slack".into(),
-                patch_engine_core::PolicyOverride {
+                hammer_control_core::PolicyOverride {
                     max_deferrals: Some(1),
                     deadline_days: Some(2),
-                    ..patch_engine_core::PolicyOverride::default()
+                    ..hammer_control_core::PolicyOverride::default()
                 },
             )])),
             ..Profile::default()
@@ -1950,7 +1950,7 @@ mod tests {
     fn a_managed_app_is_visible_in_the_plan_and_skipped() {
         let now = at(12, 0);
         let mut managed = row("pages", CheckStatus::ManagedElsewhere, InstallMode::Install);
-        managed.managed_by = Some(patch_engine_core::ManagedBy::AppStore);
+        managed.managed_by = Some(hammer_control_core::ManagedBy::AppStore);
         let rows = vec![
             managed,
             row("slack", CheckStatus::UpToDate, InstallMode::Install),

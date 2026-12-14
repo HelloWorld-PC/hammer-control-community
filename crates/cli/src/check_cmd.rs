@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use patch_engine_core::{
+use hammer_control_core::{
     check::{check_apps, CheckRow, CheckStatus},
     App, Result,
 };
@@ -50,11 +50,11 @@ pub async fn run(
 /// Remember the catalog identity so `status --json` can report it offline.
 #[cfg(target_os = "macos")]
 fn record_catalog(catalog: &catalog_load::LoadedCatalog) -> Result<()> {
-    use patch_engine_core::State;
+    use hammer_control_core::State;
 
-    let path = patch_engine_macos::state_path()?;
+    let path = hammer_control_macos::state_path()?;
     let mut state = State::load(&path)?;
-    let loaded_at = patch_engine_core::clock::now().timestamp().as_second();
+    let loaded_at = hammer_control_core::clock::now().timestamp().as_second();
     state.catalog = Some(catalog.state(loaded_at));
     state.save(&path)?;
     Ok(())
@@ -120,7 +120,7 @@ fn installed_version(app: &App, user_mode: bool) -> Result<Option<String>> {
                 return Ok(None);
             }
         }
-        patch_engine_macos::installed_version(app, user_mode)
+        hammer_control_macos::installed_version(app, user_mode)
     }
     #[cfg(not(target_os = "macos"))]
     {
@@ -246,7 +246,7 @@ fn display_status(row: &CheckRow) -> String {
 #[cfg(all(test, target_os = "macos"))]
 mod tests {
     use super::*;
-    use patch_engine_core::App;
+    use hammer_control_core::App;
 
     fn app(install_path: &str) -> App {
         serde_json::from_str(&format!(
@@ -274,7 +274,7 @@ mod tests {
 #[cfg(test)]
 mod output_tests {
     use super::*;
-    use patch_engine_core::InstallMode;
+    use hammer_control_core::InstallMode;
 
     fn row(id: &str, status: CheckStatus, install_mode: InstallMode) -> CheckRow {
         CheckRow {
@@ -315,7 +315,7 @@ mod output_tests {
     #[test]
     fn managed_apps_are_counted_and_show_their_manager() {
         let mut managed = row("pages", CheckStatus::ManagedElsewhere, InstallMode::Install);
-        managed.managed_by = Some(patch_engine_core::ManagedBy::AppStore);
+        managed.managed_by = Some(hammer_control_core::ManagedBy::AppStore);
         let rows = [managed];
         let report = json_report(&rows);
         assert_eq!(report["summary"]["managed_elsewhere"], 1);

@@ -1,12 +1,12 @@
 //! Clock used by policy decisions.
 //!
-//! Tests and manual deadline checks can set `PATCH_ENGINE_NOW_UNIX` to a Unix
+//! Tests and manual deadline checks can set `HAMMER_CONTROL_NOW_UNIX` to a Unix
 //! timestamp. Production runs use the real local clock.
 
 use jiff::{tz::TimeZone, Timestamp, ZonedDateTime};
 
 /// Optional Unix-seconds override for tests and shortened deadline runs.
-pub const NOW_OVERRIDE_ENV: &str = "PATCH_ENGINE_NOW_UNIX";
+pub const NOW_OVERRIDE_ENV: &str = "HAMMER_CONTROL_NOW_UNIX";
 
 /// Current local time.
 ///

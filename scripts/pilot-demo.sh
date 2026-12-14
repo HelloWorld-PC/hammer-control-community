@@ -2,15 +2,15 @@
 # Safe read-only pilot demo. Set BIN to the release binary.
 #
 # Usage:
-#   BIN=/tmp/pe-demo/patch-engine scripts/pilot-demo.sh
+#   BIN=/tmp/pe-demo/hammer-control scripts/pilot-demo.sh
 #
 # Optional:
 #   APP=firefox CATALOG=https://example.com/catalog.json scripts/pilot-demo.sh
 set -eu
 
-BIN=${BIN:-./patch-engine}
+BIN=${BIN:-./hammer-control}
 APP=${APP:-firefox}
-CATALOG=${CATALOG:-https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json}
+CATALOG=${CATALOG:-https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json}
 
 if [ ! -x "$BIN" ]; then
   echo "BIN=$BIN is not executable; point it at the release binary" >&2

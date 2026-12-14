@@ -4,12 +4,12 @@ use std::os::unix::io::RawFd;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-use patch_engine_core::Result;
+use hammer_control_core::Result;
 
 /// Identifier the engine binary must carry.
-pub const ENGINE_IDENTIFIER: &str = "com.helloworldpc.patch-engine";
+pub const ENGINE_IDENTIFIER: &str = "com.helloworldpc.hammer-control";
 /// Team ID baked into a release helper build.
-pub const ENGINE_TEAM_ID: Option<&str> = option_env!("PATCH_ENGINE_TEAM_ID");
+pub const ENGINE_TEAM_ID: Option<&str> = option_env!("HAMMER_CONTROL_TEAM_ID");
 
 const PROC_PIDPATHINFO_MAXSIZE: usize = 4096;
 

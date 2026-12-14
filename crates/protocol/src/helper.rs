@@ -157,7 +157,7 @@ mod tests {
             installer_type: "pkg".into(),
             installed_version_key: "short".into(),
             expected_team_id: "BQR82RBBHL".into(),
-            artifact_path: "/Users/me/Library/Caches/patch-engine/slack.pkg".into(),
+            artifact_path: "/Users/me/Library/Caches/hammer-control/slack.pkg".into(),
             catalog_manifest_hex: "7b7d".into(),
             catalog_signature: Some("00".repeat(64)),
             catalog_ml_dsa_65: None,

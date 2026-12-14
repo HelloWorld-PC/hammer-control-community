@@ -19,8 +19,8 @@ mod imp {
     use std::path::{Path, PathBuf};
     use std::process::Command;
 
-    use patch_engine_core::version_source::{extract_leading_version, version_from_url};
-    use patch_engine_core::{App, InstalledVersionKey, Result};
+    use hammer_control_core::version_source::{extract_leading_version, version_from_url};
+    use hammer_control_core::{App, InstalledVersionKey, Result};
 
     /// Read the installed version from the app's `Info.plist`, the Node binary
     /// or the python.org framework, depending on the catalog entry.
@@ -238,7 +238,7 @@ mod tests {
     use std::time::{SystemTime, UNIX_EPOCH};
 
     use super::imp::{installed_version_at, installed_version_at_command};
-    use patch_engine_core::InstalledVersionKey;
+    use hammer_control_core::InstalledVersionKey;
 
     fn temp_dir(name: &str) -> std::path::PathBuf {
         let stamp = SystemTime::now()
@@ -246,7 +246,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "patch-engine-macos-{name}-{}-{stamp}",
+            "hammer-control-macos-{name}-{}-{stamp}",
             std::process::id()
         ));
         fs::create_dir_all(&root).unwrap();
@@ -266,7 +266,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "patch-engine-macos-{name}-{}-{stamp}",
+            "hammer-control-macos-{name}-{}-{stamp}",
             std::process::id()
         ));
         let contents = root.join("Test.app/Contents");

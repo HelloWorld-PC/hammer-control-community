@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use clap::ValueEnum;
-use patch_engine_core::version_source::version_from_url;
-use patch_engine_core::{Manifest, Result};
+use hammer_control_core::version_source::version_from_url;
+use hammer_control_core::{Manifest, Result};
 use serde::Serialize;
 
 use crate::catalog_load;
@@ -298,7 +298,7 @@ fn apps(manifest: &Manifest) -> Vec<ExportApp> {
     apps
 }
 
-fn pick_url(app: &patch_engine_core::App) -> Option<String> {
+fn pick_url(app: &hammer_control_core::App) -> Option<String> {
     for url in [
         app.download_url.universal.as_deref(),
         app.download_url.arm64.as_deref(),
@@ -585,7 +585,7 @@ mod tests {
     }
 
     fn manifest(id: &str, team: &str, version: &str) -> Manifest {
-        use patch_engine_core::catalog::{App, DownloadUrls, InstallerType, VersionSource};
+        use hammer_control_core::catalog::{App, DownloadUrls, InstallerType, VersionSource};
 
         Manifest::from_apps(vec![App {
             id: id.into(),

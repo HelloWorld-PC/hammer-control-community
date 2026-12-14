@@ -1,7 +1,7 @@
 //! Verify an enterprise license signature offline.
 
 use base64::Engine as _;
-use patch_engine_core::{pq, Result};
+use hammer_control_core::{pq, Result};
 
 /// Verify a base64 ML-DSA-65 signature over the exact license payload string.
 pub fn verify(payload: &str, signature_base64: &str, key_hex: &str) -> Result<()> {
@@ -29,7 +29,7 @@ pub fn verify(payload: &str, signature_base64: &str, key_hex: &str) -> Result<()
 #[cfg(test)]
 mod tests {
     use super::verify;
-    use patch_engine_core::pq;
+    use hammer_control_core::pq;
 
     fn license() -> (String, String, String) {
         let (seed, public) = pq::generate_keypair();

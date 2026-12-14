@@ -7,7 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use patch_engine_protocol::StatusReport;
+use hammer_control_protocol::StatusReport;
 
 use crate::Result;
 

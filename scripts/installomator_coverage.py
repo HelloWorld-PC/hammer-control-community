@@ -39,7 +39,7 @@ INSTALLOMATOR_ARCHIVE = (
 )
 CASK_INDEX = "https://formulae.brew.sh/api/cask.json"
 CASK_ANALYTICS = "https://formulae.brew.sh/api/analytics/cask-install/365d.json"
-USER_AGENT = "patch-engine-installomator-coverage/1.0"
+USER_AGENT = "hammer-control-installomator-coverage/1.0"
 
 SUPPORTED_TYPES = {
     "dmg": "dmg",
@@ -417,7 +417,7 @@ def load_labels_from_archive(path: Path) -> dict[str, Label]:
 
 
 def download_labels() -> dict[str, Label]:
-    with tempfile.TemporaryDirectory(prefix="patch-engine-installomator-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="hammer-control-installomator-") as tmp:
         archive = Path(tmp) / "installomator.tar.gz"
         archive.write_bytes(fetch_bytes(INSTALLOMATOR_ARCHIVE))
         return load_labels_from_archive(archive)

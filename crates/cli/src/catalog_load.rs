@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use patch_engine_core::{manifest, Fetcher, Manifest, Result};
+use hammer_control_core::{manifest, Fetcher, Manifest, Result};
 
 /// A verified catalog plus the identity metadata computed from it.
 pub struct LoadedCatalog {
@@ -21,8 +21,8 @@ pub struct LoadedCatalog {
 impl LoadedCatalog {
     /// Snapshot the identity for the persistent state file.
     #[cfg(target_os = "macos")]
-    pub fn state(&self, loaded_at: i64) -> patch_engine_core::CatalogState {
-        patch_engine_core::CatalogState {
+    pub fn state(&self, loaded_at: i64) -> hammer_control_core::CatalogState {
+        hammer_control_core::CatalogState {
             source: self.source.clone(),
             digest: self.digest.clone(),
             generated_at: self.generated_at.clone(),
@@ -63,7 +63,7 @@ pub async fn load(
 
     // A self-serve Mac has no managed profile. The app passes the claim's key
     // in this variable. The root helper never reads it.
-    sources.push(std::env::var("PATCH_ENGINE_CATALOG_PQ_PUBKEY").ok());
+    sources.push(std::env::var("HAMMER_CONTROL_CATALOG_PQ_PUBKEY").ok());
 
     for text in sources.into_iter().flatten() {
         for key in manifest::parse_pq_public_keys(text.trim())? {
@@ -75,7 +75,7 @@ pub async fn load(
 
     if keys.is_empty() && embedded_pq.is_empty() && pq_keys.is_empty() {
         return Err(
-            "this build has no catalog public key; pass --catalog-key <public-key> or rebuild with PATCH_ENGINE_CATALOG_PUBKEY".into(),
+            "this build has no catalog public key; pass --catalog-key <public-key> or rebuild with HAMMER_CONTROL_CATALOG_PUBKEY".into(),
         );
     }
 

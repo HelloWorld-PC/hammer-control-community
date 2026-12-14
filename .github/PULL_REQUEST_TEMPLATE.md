@@ -1,12 +1,12 @@
 ## Before you open this
 
 - [ ] This is one phase from `POC-SPEC.md` §8, on its own branch, or a change small enough not to need one: Fixes #
-- [ ] I read [CONTRIBUTING.md](https://github.com/HelloWorld-PC/patch-engine/blob/main/CONTRIBUTING.md) and the ground rules in `POC-SPEC.md` §1.
+- [ ] I read [CONTRIBUTING.md](https://github.com/HelloWorld-PC/hammer-control-community/blob/main/CONTRIBUTING.md) and the ground rules in `POC-SPEC.md` §1.
 - [ ] No secrets, private keys or AI co-author trailers are in this branch.
 
 ## What this changes
 
-<!-- One or two sentences: what changes for someone using patch-engine, and why. -->
+<!-- One or two sentences: what changes for someone using hammer-control, and why. -->
 
 ## Phase / type of change
 

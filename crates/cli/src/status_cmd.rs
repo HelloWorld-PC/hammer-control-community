@@ -1,7 +1,7 @@
 //! `status --json` for Jamf Extension Attributes.
 
-use patch_engine_core::{manifest, policy, PolicyConfig, Result, State};
-use patch_engine_protocol::{
+use hammer_control_core::{manifest, policy, PolicyConfig, Result, State};
+use hammer_control_protocol::{
     AppHistory, AppHistoryEntry as ProtocolAppHistoryEntry, CatalogStatus, ManagedApp,
     PendingUpdate, RunSummary, ScheduleStatus, StatusReport,
 };
@@ -26,20 +26,20 @@ pub fn run(json: bool) -> Result<()> {
 
 #[cfg(target_os = "macos")]
 fn run_macos(json: bool) -> Result<()> {
-    let state_path = match patch_engine_macos::console_user()? {
+    let state_path = match hammer_control_macos::console_user()? {
         Some(user) => {
-            let home = patch_engine_macos::home_dir(&user.name)?
+            let home = hammer_control_macos::home_dir(&user.name)?
                 .ok_or_else(|| format!("cannot resolve home for {}", user.name))?;
-            patch_engine_macos::state_path_for_home(&home)
+            hammer_control_macos::state_path_for_home(&home)
         }
-        None => patch_engine_macos::state_path()?,
+        None => hammer_control_macos::state_path()?,
     };
     let state = State::load(&state_path)?;
     let profile = profile::Profile::load()?;
     let schedule = Schedule::current(
         &profile,
         &state,
-        patch_engine_core::clock::now().timestamp().as_second(),
+        hammer_control_core::clock::now().timestamp().as_second(),
     );
     let report = build_report(
         &state,
@@ -251,7 +251,7 @@ pub fn build_report(
 #[cfg(all(test, target_os = "macos"))]
 mod tests {
     use super::*;
-    use patch_engine_core::{AppHistoryEntry, AppOutcome, AppState};
+    use hammer_control_core::{AppHistoryEntry, AppOutcome, AppState};
 
     fn schedule() -> ScheduleStatus {
         ScheduleStatus {
@@ -341,7 +341,7 @@ mod tests {
     #[test]
     fn reports_the_last_loaded_catalog() {
         let state = State {
-            catalog: Some(patch_engine_core::CatalogState {
+            catalog: Some(hammer_control_core::CatalogState {
                 source: "catalog/catalog.json".into(),
                 digest: "sha256:0123456789abcdef".into(),
                 generated_at: Some("2026-12-11T12:00:00Z".into()),

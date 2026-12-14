@@ -16,7 +16,7 @@ pub const CHECK_DEADLINE: Duration = Duration::from_secs(60);
 /// The nightly job raises this for large catalogs. Keep the short default for
 /// interactive runs so one slow vendor cannot stall a user's prompt.
 fn check_deadline() -> Duration {
-    std::env::var("PATCH_ENGINE_CHECK_DEADLINE_SECS")
+    std::env::var("HAMMER_CONTROL_CHECK_DEADLINE_SECS")
         .ok()
         .and_then(|value| value.parse::<u64>().ok())
         .map(Duration::from_secs)
@@ -49,7 +49,7 @@ impl fmt::Display for CheckStatus {
     }
 }
 
-/// One row of `patch-engine check`.
+/// One row of `hammer-control check`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CheckRow {
     pub app_id: String,

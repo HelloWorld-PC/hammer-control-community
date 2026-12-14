@@ -4,8 +4,8 @@ use std::path::{Component, Path, PathBuf};
 use std::process::{Command, Output};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use patch_engine_core::{App, InstalledVersionKey, InstallerType, Result};
-use patch_engine_protocol::helper::is_managed_install_path;
+use hammer_control_core::{App, InstalledVersionKey, InstallerType, Result};
+use hammer_control_protocol::helper::is_managed_install_path;
 
 use crate::installed_version;
 
@@ -65,7 +65,7 @@ impl InstallSpec {
 /// Download cache for the user-mode engine. Fails closed without `HOME`.
 pub fn cache_dir() -> Result<PathBuf> {
     cache_dir_with(
-        std::env::var_os("PATCH_ENGINE_CACHE_DIR").map(PathBuf::from),
+        std::env::var_os("HAMMER_CONTROL_CACHE_DIR").map(PathBuf::from),
         std::env::var_os("HOME").map(PathBuf::from),
     )
 }
@@ -80,8 +80,11 @@ fn cache_dir_with(override_dir: Option<PathBuf>, home: Option<PathBuf>) -> Resul
 }
 
 fn cache_dir_with_home(home: Option<PathBuf>) -> Result<PathBuf> {
-    let home = home.ok_or("HOME is not set; cannot resolve ~/Library/Caches/patch-engine")?;
-    Ok(home.join("Library/Caches/patch-engine/downloads"))
+    let home = home.ok_or("HOME is not set; cannot resolve the download cache")?;
+    Ok(home
+        .join("Library/Caches")
+        .join(crate::system::state_folder())
+        .join("downloads"))
 }
 
 /// Install a downloaded artifact. Phase 2 supports user mode only.
@@ -537,7 +540,7 @@ fn copy_app(source: &Path, dest: &Path) -> Result<PathBuf> {
         .file_name()
         .and_then(|name| name.to_str())
         .ok_or_else(|| format!("{} has no file name", dest.display()))?;
-    let new_path = parent.join(format!(".{name}.patch-engine-new"));
+    let new_path = parent.join(format!(".{name}.hammer-control-new"));
     let _ = std::fs::remove_dir_all(&new_path);
 
     let result = run(Command::new("ditto").arg(source).arg(&new_path), "ditto");
@@ -556,7 +559,7 @@ fn swap_app(new_path: &Path, dest: &Path) -> Result<()> {
         .file_name()
         .and_then(|name| name.to_str())
         .ok_or_else(|| format!("{} has no file name", dest.display()))?;
-    let old_path = parent.join(format!(".{name}.patch-engine-old"));
+    let old_path = parent.join(format!(".{name}.hammer-control-old"));
     let _ = std::fs::remove_dir_all(&old_path);
 
     if dest.exists() {
@@ -606,7 +609,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "patch-engine-installer-{name}-{}-{stamp}",
+            "hammer-control-installer-{name}-{}-{stamp}",
             std::process::id()
         ))
     }
@@ -667,10 +670,10 @@ mod tests {
         assert!(dest.join("new.txt").exists());
         assert!(!dest.join("old.txt").exists());
         assert!(!root
-            .join("Applications/.Dest.app.patch-engine-new")
+            .join("Applications/.Dest.app.hammer-control-new")
             .exists());
         assert!(!root
-            .join("Applications/.Dest.app.patch-engine-old")
+            .join("Applications/.Dest.app.hammer-control-old")
             .exists());
 
         fs::remove_dir_all(root).unwrap();
@@ -703,7 +706,7 @@ mod tests {
         let error = copy_app(&root.join("Missing.app"), &dest).unwrap_err();
         assert!(error.to_string().contains("ditto"));
         assert!(!root
-            .join("Applications/.Dest.app.patch-engine-new")
+            .join("Applications/.Dest.app.hammer-control-new")
             .exists());
 
         fs::remove_dir_all(root).unwrap();
@@ -735,7 +738,7 @@ mod tests {
 
     #[test]
     fn cache_dir_prefers_override_and_falls_back_to_home() {
-        let override_dir = PathBuf::from("/tmp/patch-engine-cache");
+        let override_dir = PathBuf::from("/tmp/hammer-control-cache");
         assert_eq!(
             cache_dir_with(Some(override_dir.clone()), None).unwrap(),
             override_dir
@@ -743,7 +746,7 @@ mod tests {
         let home = PathBuf::from("/Users/example");
         assert_eq!(
             cache_dir_with(Some(PathBuf::new()), Some(home.clone())).unwrap(),
-            home.join("Library/Caches/patch-engine/downloads")
+            home.join("Library/Caches/hammer-control-community/downloads")
         );
         assert!(cache_dir_with(None, None).is_err());
     }
@@ -754,7 +757,7 @@ mod tests {
         let home = PathBuf::from("/Users/example");
         assert_eq!(
             cache_dir_with_home(Some(home.clone())).unwrap(),
-            home.join("Library/Caches/patch-engine/downloads")
+            home.join("Library/Caches/hammer-control-community/downloads")
         );
     }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# patch-engine gate. Runs in pre-commit and final mode.
+# hammer-control gate. Runs in pre-commit and final mode.
 set -euo pipefail
 
 cargo fmt --all -- --check

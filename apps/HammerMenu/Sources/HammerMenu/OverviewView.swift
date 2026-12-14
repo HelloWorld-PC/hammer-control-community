@@ -23,9 +23,15 @@ struct OverviewView: View {
                     metrics(status)
                     nextUp(status)
 
-                    if !status.managedApps.isEmpty || status.catalog != nil {
-                        fleet(status)
-                    }
+                    #if ENTERPRISE
+                        if !status.managedApps.isEmpty || status.catalog != nil {
+                            fleet(status)
+                        }
+                    #endif
+
+                    #if !ENTERPRISE
+                        enterpriseCard
+                    #endif
 
                     if let run = status.recentRuns.last {
                         lastRun(run)
@@ -44,7 +50,7 @@ struct OverviewView: View {
                     EmptyStateView(
                         icon: "hourglass",
                         title: "Checking status",
-                        message: "Reading the local patch-engine state."
+                        message: "Reading the local hammer-control state."
                     )
                 } else {
                     setupPrompt
@@ -60,7 +66,7 @@ struct OverviewView: View {
         VStack(alignment: .leading, spacing: 10) {
             EmptyStateView(
                 icon: "wrench.and.screwdriver",
-                title: "Connect patch-engine",
+                title: "Connect hammer-control",
                 message: "The menu reads local status, so the engine must be installed on this Mac."
             )
 
@@ -88,7 +94,7 @@ struct OverviewView: View {
             ? "checkmark.seal.fill"
             : (deferred ? "clock.fill" : "arrow.down.circle.fill")
         let title = upToDate
-            ? "Fleet is up to date"
+            ? (model.edition == .community ? "Everything is up to date" : "Fleet is up to date")
             : (deferred ? "Updates are deferred" : "Updates are ready")
         let detail = upToDate
             ? "No pending app updates."
@@ -176,6 +182,34 @@ struct OverviewView: View {
 
         return "every \(status.effectiveIntervalHours)h"
     }
+
+    #if !ENTERPRISE
+        private var enterpriseCard: some View {
+            Card {
+                VStack(alignment: .leading, spacing: 7) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "building.2")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(Brand.forge)
+
+                        Text("Hammer Control Enterprise")
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+
+                    Text("Run this across your Macs with policy, audit evidence, SSO and Jamf.")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Button("Explore Enterprise") {
+                        model.open(Brand.enterprise)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                }
+            }
+        }
+    #endif
 
     @ViewBuilder
     private func nextUp(_ status: StatusReport) -> some View {

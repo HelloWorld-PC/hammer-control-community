@@ -57,7 +57,10 @@ struct SettingsView: View {
                     startupSection
                     updatesSection
                     diagnosticsSection
-                    dangerZone
+
+                    #if !ENTERPRISE
+                        dangerZone
+                    #endif
 
                     if let error = model.error {
                         ErrorBanner(message: error)
@@ -105,18 +108,6 @@ struct SettingsView: View {
                 onClose: { showNotes = false }
             )
         }
-        .confirmationDialog(
-            "Uninstall Hammer Control?",
-            isPresented: $showUninstall,
-            titleVisibility: .visible
-        ) {
-            Button("Uninstall", role: .destructive) {
-                model.uninstall()
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("This removes the app, engine, helper, launchd jobs, logs and local state. This cannot be undone.")
-        }
     }
 
     private var engineSection: some View {
@@ -125,11 +116,11 @@ struct SettingsView: View {
 
             Card {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("patch-engine binary")
+                    Text("hammer-control binary")
                         .font(.system(size: 11, weight: .medium))
 
                     HStack(spacing: 6) {
-                        TextField("/usr/local/bin/patch-engine", text: $enginePath)
+                        TextField(Config.defaultEnginePath, text: $enginePath)
                             .textFieldStyle(.roundedBorder)
                             .font(.system(size: 11, design: .monospaced))
 
@@ -463,32 +454,46 @@ struct SettingsView: View {
         }
     }
 
-    private var dangerZone: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SectionHeader(title: "Uninstall")
+    #if !ENTERPRISE
+        private var dangerZone: some View {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionHeader(title: "Uninstall")
 
-            Card {
-                VStack(alignment: .leading, spacing: 7) {
-                    Text("Remove Hammer Control from this Mac, including the engine, helper and local state.")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                Card {
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text("Remove Hammer Control from this Mac, including the engine, helper and local state.")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
 
-                    Button("Uninstall Hammer Control…", role: .destructive) {
-                        showUninstall = true
+                        Button("Uninstall Hammer Control…", role: .destructive) {
+                            showUninstall = true
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
                 }
             }
+            .confirmationDialog(
+                "Uninstall Hammer Control?",
+                isPresented: $showUninstall,
+                titleVisibility: .visible
+            ) {
+                Button("Uninstall", role: .destructive) {
+                    model.uninstall()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This removes the app, engine, helper, launchd jobs, logs and local state. This cannot be undone.")
+            }
         }
-    }
+    #endif
 
     private func chooseEngine() {
         NSApp.activate(ignoringOtherApps: true)
 
         let panel = NSOpenPanel()
-        panel.title = "Choose patch-engine"
+        panel.title = "Choose hammer-control"
         panel.prompt = "Choose"
         panel.canChooseFiles = true
         panel.canChooseDirectories = false

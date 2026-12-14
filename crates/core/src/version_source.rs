@@ -163,7 +163,7 @@ async fn read_text(url: &str, mut response: reqwest::Response) -> Result<String>
 }
 
 fn user_agent() -> String {
-    format!("patch-engine/{}", env!("CARGO_PKG_VERSION"))
+    format!("hammer-control/{}", env!("CARGO_PKG_VERSION"))
 }
 
 /// Keep the first dotted numeric version and drop a build or channel suffix.

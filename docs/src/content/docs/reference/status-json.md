@@ -1,9 +1,9 @@
 ---
 title: Status JSON
-description: "The StatusReport shape printed by patch-engine status --json and read by the Jamf Extension Attributes."
+description: "The StatusReport shape printed by hammer-control status --json and read by the Jamf Extension Attributes."
 ---
 
-`patch-engine status --json` prints a `StatusReport`. It reads only `~/Library/Application Support/patch-engine/state.json`; it never contacts a vendor.
+`hammer-control status --json` prints a `StatusReport`. It reads only `~/Library/Application Support/hammer-control/state.json`; it never contacts a vendor.
 
 ## Shape
 
@@ -164,12 +164,12 @@ Before the first `run`, the state file is absent and every EA returns its fallba
 ## Reading it safely
 
 ```sh
-patch-engine status --json | jq -r '.pending_count'
-patch-engine status --json | jq -r '.pending_updates[] | "\(.app) \(.installed_version) -> \(.latest_version)"'
+hammer-control status --json | jq -r '.pending_count'
+hammer-control status --json | jq -r '.pending_updates[] | "\(.app) \(.installed_version) -> \(.latest_version)"'
 ```
 
 ## Next
 
-- [Jamf deployment](/patch-engine/guides/jamf/) for the EA scripts.
-- [Deferrals and policy](/patch-engine/concepts/policy/) for what the fields mean.
-- [CLI](/patch-engine/reference/cli/#status) for the command.
+- [Jamf deployment](/hammer-control/guides/jamf/) for the EA scripts.
+- [Deferrals and policy](/hammer-control/concepts/policy/) for what the fields mean.
+- [CLI](/hammer-control/reference/cli/#status) for the command.

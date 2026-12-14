@@ -19,7 +19,7 @@ mod snapshots;
 mod status_cmd;
 
 use clap::{Parser, Subcommand, ValueEnum};
-use patch_engine_core::Result;
+use hammer_control_core::Result;
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
 enum DeferWhen {
@@ -31,7 +31,7 @@ enum DeferWhen {
     Tomorrow,
 }
 
-impl From<DeferWhen> for patch_engine_core::DeferChoice {
+impl From<DeferWhen> for hammer_control_core::DeferChoice {
     fn from(value: DeferWhen) -> Self {
         match value {
             DeferWhen::Hour => Self::Hour,
@@ -150,7 +150,10 @@ enum Command {
 async fn main() {
     let cli = Cli::parse();
     logging::init(cli.verbose);
-    tracing::info!(version = env!("CARGO_PKG_VERSION"), "patch-engine starting");
+    tracing::info!(
+        version = env!("CARGO_PKG_VERSION"),
+        "hammer-control starting"
+    );
 
     if let Err(error) = run(cli).await {
         eprintln!("error: {error}");

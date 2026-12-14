@@ -1,7 +1,7 @@
 //! Extension points. The defaults do nothing, so the open build works on its
 //! own and other crates can plug in their own behaviour.
 
-use patch_engine_protocol::Report;
+use hammer_control_protocol::Report;
 
 use crate::{App, Result};
 

@@ -14,14 +14,14 @@ There is no Electron or Tauri layer.
 Build the engine once:
 
 ```sh
-cargo build -p patch-engine
+cargo build -p hammer-control
 ```
 
 Point the app at that binary. The app reads
 `~/Library/Application Support/hammer-control/report.env`:
 
 ```sh
-PATCH_ENGINE_BIN=/Users/you/Development/patch-engine/target/debug/patch-engine
+HAMMER_CONTROL_BIN=/Users/you/Development/hammer-control/target/debug/hammer-control
 HAMMER_URL=https://app.hammercontrol.com
 ```
 
@@ -84,13 +84,13 @@ Build the engine first. Then use a temporary state file so you do not change
 your real deferrals:
 
 ```sh
-mkdir -p /tmp/hc-defer-home/Library/Application\ Support/patch-engine
-cat > "/tmp/hc-defer-home/Library/Application Support/patch-engine/state.json" <<'JSON'
+mkdir -p /tmp/hc-defer-home/Library/Application\ Support/hammer-control
+cat > "/tmp/hc-defer-home/Library/Application Support/hammer-control/state.json" <<'JSON'
 {"apps":{"slack":{"app_name":"Slack","installed_version":"4.41.0","latest_version":"4.41.98","deferrals":0}}}
 JSON
 
-HOME=/tmp/hc-defer-home target/debug/patch-engine defer --for 4h
-HOME=/tmp/hc-defer-home target/debug/patch-engine defer --app slack --for tomorrow
+HOME=/tmp/hc-defer-home target/debug/hammer-control defer --for 4h
+HOME=/tmp/hc-defer-home target/debug/hammer-control defer --app slack --for tomorrow
 ```
 
 The app calls the same command from the Defer menus.
@@ -152,9 +152,9 @@ sudo installer -pkg build/HammerControl-0.2.5.pkg -target /
 
 This installs:
 
-- `/Applications/Hammer Control.app`
-- `/usr/local/bin/patch-engine`
-- `/usr/local/libexec/patch-engine-helper`
+- `/Applications/Hammer Control Community.app`
+- `/usr/local/bin/hammer-control`
+- `/usr/local/libexec/hammer-control-helper`
 - the helper LaunchDaemon and engine LaunchAgent
 - `/Library/Application Support/Hammer Control/Dialog.app`
 
@@ -170,18 +170,18 @@ sudo packaging/uninstall.sh
 
 - **The icon is not in the menu bar**: check Activity Monitor for `HammerMenu`.
   It may be in a hidden menu bar section. `killall HammerMenu` and run again.
-- **patch-engine not found**: set `PATCH_ENGINE_BIN` in `report.env` or use Setup
+- **hammer-control not found**: set `HAMMER_CONTROL_BIN` in `report.env` or use Setup
   to choose the binary.
 - **Login item does not work**: `SMAppService` requires a signed app bundle in
   `/Applications`. It will fail from `swift run` or an ad-hoc build.
 - **Notifications do not appear**: they require the installed app bundle and
   permission in System Settings. `swift run` has no bundle identifier.
 - **Two Hammer Control icons**: quit the old `/Applications/HammerMenu.app` and
-  use the new `/Applications/Hammer Control.app`.
+  use the new `/Applications/Hammer Control Community.app`.
 
 ## Feedback loop
 
-1. Pull the latest `patch-engine` main branch.
+1. Pull the latest `hammer-control` main branch.
 2. Run `swift run` or the app bundle.
 3. Send a screenshot, the exact click path, and any console or engine log lines.
 4. For behavior bugs, include the current `status --json` output with secrets

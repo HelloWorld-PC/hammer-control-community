@@ -3,12 +3,12 @@
 //! The control plane URL and ingest token come from the root-owned managed
 //! profile. Environment variables are a development fallback only.
 
-use patch_engine_core::Result;
+use hammer_control_core::Result;
 
 #[cfg(target_os = "macos")]
-use patch_engine_core::{clock, FleetReport, ReportContext, State};
+use hammer_control_core::{clock, FleetReport, ReportContext, State};
 #[cfg(target_os = "macos")]
-use patch_engine_protocol::StatusReport;
+use hammer_control_protocol::StatusReport;
 #[cfg(target_os = "macos")]
 use std::time::Duration;
 
@@ -35,7 +35,7 @@ pub async fn run(dry_run: bool) -> Result<()> {
 #[cfg(target_os = "macos")]
 async fn run_macos(dry_run: bool) -> Result<()> {
     let profile = Profile::load()?;
-    let state_path = patch_engine_macos::state_path()?;
+    let state_path = hammer_control_macos::state_path()?;
     let mut state = State::load(&state_path)?;
     let now = clock::now();
     let schedule = Schedule::current(&profile, &state, now.timestamp().as_second());
@@ -59,7 +59,7 @@ async fn run_macos(dry_run: bool) -> Result<()> {
 
     let base = normalize_base(base)?;
 
-    let identity = patch_engine_macos::machine_identity()?;
+    let identity = hammer_control_macos::machine_identity()?;
     let context = ReportContext::new(identity);
     let report_id = context.report_id.clone();
     let report = FleetReport::new(context, status);
@@ -73,7 +73,7 @@ async fn run_macos(dry_run: bool) -> Result<()> {
     let endpoint = format!("{base}/v1/ingest/patch");
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(15))
-        .user_agent(format!("patch-engine/{}", env!("CARGO_PKG_VERSION")))
+        .user_agent(format!("hammer-control/{}", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|e| format!("HTTP client: {e}"))?;
     let response = match client
@@ -159,7 +159,7 @@ fn resolve_target(
 #[cfg(all(test, target_os = "macos"))]
 mod tests {
     use super::*;
-    use patch_engine_core::{AssetIdentity, ReportContext};
+    use hammer_control_core::{AssetIdentity, ReportContext};
 
     fn report() -> FleetReport {
         let context = ReportContext::at(

@@ -45,14 +45,14 @@ private Dialog.app. No user-writable root configuration.
 ## Helper
 
 ```sh
-patch-engine doctor
-launchctl print system/com.helloworldpc.patch-engine.helper
-ls -lde /var/run/patch-engine /var/run/patch-engine/helper.sock
+hammer-control doctor
+launchctl print system/com.helloworldpc.hammer-control.helper
+ls -lde /var/run/hammer-control /var/run/hammer-control/helper.sock
 ```
 
 - socket owned by root, mode 0666 but peer credentials are checked
 - peer must be the signed engine identifier and team
-- staging under `/var/run/patch-engine` is root-only
+- staging under `/var/run/hammer-control` is root-only
 - a non-engine process is refused
 
 ## Update security matrix
@@ -73,8 +73,8 @@ The app never installs silently. Installer asks for the administrator password.
 ## Deferral state
 
 ```sh
-ls -l ~/Library/Application\ Support/patch-engine/state.json
-patch-engine defer --app slack --for 1h
+ls -l ~/Library/Application\ Support/hammer-control/state.json
+hammer-control defer --app slack --for 1h
 ```
 
 - the state file is owned by the user and not world-writable

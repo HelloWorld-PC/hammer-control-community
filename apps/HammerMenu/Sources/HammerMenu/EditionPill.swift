@@ -8,13 +8,8 @@ struct EditionPill: View {
     var compact = false
 
     var body: some View {
-        HStack(spacing: 4) {
-            Image(systemName: edition == .enterprise ? "checkmark.seal.fill" : "person.3.fill")
-                .font(.system(size: compact ? 8 : 9, weight: .semibold))
-
-            Text(edition == .enterprise ? "Enterprise" : "Community")
-                .font(.system(size: compact ? 9 : 10, weight: .semibold))
-        }
+        Text(edition == .enterprise ? "Enterprise" : "Community")
+            .font(.system(size: compact ? 9 : 10, weight: .semibold))
         .foregroundStyle(edition == .enterprise ? Brand.forge : .secondary)
         .padding(.horizontal, compact ? 6 : 8)
         .padding(.vertical, compact ? 2 : 3)

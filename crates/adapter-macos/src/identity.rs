@@ -5,7 +5,7 @@
 
 use std::process::Command;
 
-use patch_engine_core::{hash_machine_id, AssetIdentity, Result};
+use hammer_control_core::{hash_machine_id, AssetIdentity, Result};
 
 /// Collect the identity for this Mac.
 pub fn machine_identity() -> Result<AssetIdentity> {

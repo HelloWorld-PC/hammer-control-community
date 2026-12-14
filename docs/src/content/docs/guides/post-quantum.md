@@ -19,12 +19,12 @@ Ed25519 to ML-DSA-65 (FIPS 204).
 
 CryptoKit does not expose ML-DSA on current macOS. Catalog, update manifest,
 license and evidence signatures are Ed25519 today. Those move to ML-DSA-65 in
-Rust, which already ships in the package as `patch-engine`.
+Rust, which already ships in the package as `hammer-control`.
 
 ## Generate a key pair
 
 ```sh
-patch-engine pq keygen --out release/pq
+hammer-control pq keygen --out release/pq
 ```
 
 This writes `release/pq.key` (32-byte seed, mode 0600) and `release/pq.pub`.
@@ -33,12 +33,12 @@ Store the private key in the release secret store. Publish only the public key.
 ## Sign and verify
 
 ```sh
-patch-engine pq sign \
+hammer-control pq sign \
   --key release/pq.key \
   --file HammerControl-latest.json \
   --out HammerControl-latest.json.mldsa
 
-patch-engine pq verify \
+hammer-control pq verify \
   --key release/pq.pub \
   --file HammerControl-latest.json \
   --signature HammerControl-latest.json.mldsa
@@ -50,18 +50,18 @@ Signatures are 3309 bytes and public keys are 1952 bytes for ML-DSA-65.
 
 Implemented in Rust:
 
-- ML-DSA-65 primitives and the `patch-engine pq` commands
+- ML-DSA-65 primitives and the `hammer-control pq` commands
 - the catalog carries an optional `ml_dsa_65` signature next to Ed25519
 - the engine and helper require the ML-DSA signature when
-  `PATCH_ENGINE_PQ_PUBKEY` is embedded. Lab builds do not carry an Ed25519-only
+  `HAMMER_CONTROL_PQ_PUBKEY` is embedded. Lab builds do not carry an Ed25519-only
   fallback once the PQ key is present.
 - the release signs the update manifest with both Ed25519 and ML-DSA
 - the app verifies the update manifest ML-DSA signature through the engine
 
 Release configuration:
 
-- `PATCH_ENGINE_PQ_PUBKEY` is a build variable with the hex public key
-- `PATCH_ENGINE_PQ_KEY` is the release secret with the hex private seed
+- `HAMMER_CONTROL_PQ_PUBKEY` is a build variable with the hex public key
+- `HAMMER_CONTROL_PQ_KEY` is the release secret with the hex private seed
 - the catalog signing scripts add `ml_dsa_65` when the key is present
 
 Remaining:
@@ -90,7 +90,7 @@ Artifacts migrate in this order:
 ## Verify the toolchain
 
 ```sh
-cargo test -p patch-engine-core pq
+cargo test -p hammer-control-core pq
 ```
 
 The tests cover key generation, a valid signature, a tampered message, and bad

@@ -1,6 +1,6 @@
 ---
 title: Install
-description: "Install patch-engine from crates.io, from a signed release, or from source; install the helper and verify the catalog."
+description: "Install hammer-control from crates.io, from a signed release, or from source; install the helper and verify the catalog."
 ---
 
 ## Install Hammer Control
@@ -8,7 +8,7 @@ description: "Install patch-engine from crates.io, from a signed release, or fro
 For a normal Mac, download and install one package:
 
 ```sh
-curl -LO https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/HammerControl.pkg
+curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/HammerControl.pkg
 sudo installer -pkg HammerControl.pkg -target /
 ```
 
@@ -22,8 +22,8 @@ covers the developer, CLI and headless paths.
 ## From crates.io
 
 ```sh
-cargo install patch-engine          # the CLI and agent
-cargo install patch-engine-helper   # the root helper
+cargo install hammer-control          # the CLI and agent
+cargo install hammer-control-helper   # the root helper
 ```
 
 Needs Rust 1.88 or newer. The helper is installed separately because it is the only component designed to run as root.
@@ -32,14 +32,14 @@ Needs Rust 1.88 or newer. The helper is installed separately because it is the o
 A plain `cargo install` has no embedded catalog key. Pass the published release key at runtime:
 
 ```sh
-curl -LO https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.pub
-patch-engine check --catalog <catalog-url> --catalog-key catalog.pub
+curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.pub
+hammer-control check --catalog <catalog-url> --catalog-key catalog.pub
 ```
 
 Or embed it at install time:
 
 ```sh
-PATCH_ENGINE_CATALOG_PUBKEY="$(cat catalog.pub)" cargo install patch-engine --locked
+HAMMER_CONTROL_CATALOG_PUBKEY="$(cat catalog.pub)" cargo install hammer-control --locked
 ```
 
 A GitHub release binary already embeds the release key and does not need the flag.
@@ -47,33 +47,33 @@ A GitHub release binary already embeds the release key and does not need the fla
 
 ## Release binaries
 
-Every tagged release on [GitHub](https://github.com/HelloWorld-PC/patch-engine/releases) ships a macOS universal archive with both binaries:
+Every tagged release on [GitHub](https://github.com/HelloWorld-PC/hammer-control-community/releases) ships a macOS universal archive with both binaries:
 
 ```sh
 TAG=v0.2.5
-curl -LO "https://github.com/HelloWorld-PC/patch-engine/releases/download/${TAG}/patch-engine-${TAG}-macos-universal.tar.gz"
-curl -LO "https://github.com/HelloWorld-PC/patch-engine/releases/download/${TAG}/patch-engine-${TAG}-macos-universal.tar.gz.sha256"
-shasum -a 256 -c "patch-engine-${TAG}-macos-universal.tar.gz.sha256"
-tar xzf "patch-engine-${TAG}-macos-universal.tar.gz"
-./patch-engine --help
+curl -LO "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}/hammer-control-${TAG}-macos-universal.tar.gz"
+curl -LO "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}/hammer-control-${TAG}-macos-universal.tar.gz.sha256"
+shasum -a 256 -c "hammer-control-${TAG}-macos-universal.tar.gz.sha256"
+tar xzf "hammer-control-${TAG}-macos-universal.tar.gz"
+./hammer-control --help
 ```
 
-The archive contains `patch-engine` and `patch-engine-helper`. Releases also carry a cosign `.sigstore` bundle, `.intoto.jsonl` provenance and `sbom.cdx.json`. [Verify a release](/patch-engine/getting-started/verify/) covers those.
+The archive contains `hammer-control` and `hammer-control-helper`. Releases also carry a cosign `.sigstore` bundle, `.intoto.jsonl` provenance and `sbom.cdx.json`. [Verify a release](/hammer-control/getting-started/verify/) covers those.
 
 :::note[Signed and notarized]
-Release binaries are signed with the HelloWorld PC Developer ID (`PU4229499S`) and the pkg is notarized and stapled by the release workflow. Verify the checksum and signatures in [Verify a release](/patch-engine/getting-started/verify/). If macOS quarantines a locally built binary, remove the attribute:
+Release binaries are signed with the HelloWorld PC Developer ID (`PU4229499S`) and the pkg is notarized and stapled by the release workflow. Verify the checksum and signatures in [Verify a release](/hammer-control/getting-started/verify/). If macOS quarantines a locally built binary, remove the attribute:
 
 ```sh
-xattr -d com.apple.quarantine patch-engine
+xattr -d com.apple.quarantine hammer-control
 ```
 :::
 
 ## From source
 
 ```sh
-git clone https://github.com/HelloWorld-PC/patch-engine
-cd patch-engine
-cargo build --release -p patch-engine -p patch-engine-helper
+git clone https://github.com/HelloWorld-PC/hammer-control-community
+cd hammer-control
+cargo build --release -p hammer-control -p hammer-control-helper
 ```
 
 The binaries end up in `target/release/`.
@@ -81,11 +81,11 @@ The binaries end up in `target/release/`.
 For a release-style build, embed the catalog public key:
 
 ```sh
-PATCH_ENGINE_CATALOG_PUBKEY="$(cat catalog/catalog.pub)" \
-  cargo build --release -p patch-engine -p patch-engine-helper
+HAMMER_CONTROL_CATALOG_PUBKEY="$(cat catalog/catalog.pub)" \
+  cargo build --release -p hammer-control -p hammer-control-helper
 ```
 
-`scripts/release-build.sh` refuses to build with the committed *development* key, so use it for a real release. See [Catalog signing](/patch-engine/guides/signing/).
+`scripts/release-build.sh` refuses to build with the committed *development* key, so use it for a real release. See [Catalog signing](/hammer-control/guides/signing/).
 
 ## Engine-only install (advanced)
 
@@ -95,22 +95,22 @@ engine-only pkg instead:
 
 ```sh
 packaging/build-pkg.sh 0.2.5
-sudo installer -pkg patch-engine-0.2.5.pkg -target /
-launchctl print system/com.helloworldpc.patch-engine.helper
+sudo installer -pkg hammer-control-0.2.5.pkg -target /
+launchctl print system/com.helloworldpc.hammer-control.helper
 ```
 
-The engine-only pkg installs `patch-engine`, the helper, the LaunchDaemon and
+The engine-only pkg installs `hammer-control`, the helper, the LaunchDaemon and
 the LaunchAgent. It does not install the menu bar app or the bundled
 swiftDialog. Use the unified pkg unless you have a reason to omit the app.
 
 To run the helper by hand for development:
 
 ```sh
-sudo /usr/local/libexec/patch-engine-helper
+sudo /usr/local/libexec/hammer-control-helper
 ```
 
 :::note[Helper validated]
-The helper's real `sudo` end-to-end validation (`#16`) passed on 2026-12-10: `pkg` and `pkg_in_dmg` installs, non-engine and tampered-artifact refusals, and staging permissions. See [Security model](/patch-engine/concepts/security-model/#helper-validation).
+The helper's real `sudo` end-to-end validation (`#16`) passed on 2026-12-10: `pkg` and `pkg_in_dmg` installs, non-engine and tampered-artifact refusals, and staging permissions. See [Security model](/hammer-control/concepts/security-model/#helper-validation).
 :::
 
 ## Proxies and certificates
@@ -120,14 +120,14 @@ The engine uses the macOS trust store through native root certificates. If your 
 ## Verify the install
 
 ```sh
-patch-engine --version
-patch-engine catalog verify catalog/catalog.json --key catalog/catalog.pub
+hammer-control --version
+hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
 ```
 
 A debug build takes `--catalog-key` for the committed key. A release build embeds it and does not need the flag.
 
 ## Next
 
-- [Quickstart](/patch-engine/getting-started/quickstart/) to plan and install your first app.
-- [No-root mode](/patch-engine/guides/no-root/) if you do not want the helper.
-- [Troubleshooting](/patch-engine/troubleshooting/) if the helper or signature complains.
+- [Quickstart](/hammer-control/getting-started/quickstart/) to plan and install your first app.
+- [No-root mode](/hammer-control/guides/no-root/) if you do not want the helper.
+- [Troubleshooting](/hammer-control/troubleshooting/) if the helper or signature complains.

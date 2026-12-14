@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the catalog entries whose vendors publish moving targets.
 
-The daily job also verifies every entry through ``patch-engine check`` and
+The daily job also verifies every entry through ``hammer-control check`` and
 records a freshness stamp. Only entries that changed, or whose stamp is older
 than a week, are rewritten, so a quiet night does not produce a 128-file PR.
 """
@@ -24,7 +24,7 @@ from installomator_coverage import download_urls_for, parse_toml
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
-USER_AGENT = "patch-engine-catalog-refresh/1.0"
+USER_AGENT = "hammer-control-catalog-refresh/1.0"
 STAMP_AFTER_DAYS = 7
 STALE_AFTER_DAYS = 14
 

@@ -1,17 +1,34 @@
 #!/bin/sh
-# Quit the running menu bar app before an install or upgrade replaces the
-# bundle. The postinstall opens the new build for the logged-in user. If the
-# user cancels the installer, this script never runs and the app stays open.
+# Quit this edition before an install or upgrade replaces the bundle. The
+# postinstall opens the new build for the logged-in user.
 set -eu
 
-pkill -f "/Applications/Hammer Control.app/Contents/MacOS/HammerMenu" 2>/dev/null || true
-pkill -f "/Applications/Hammer Control Enterprise.app/Contents/MacOS/HammerMenu" 2>/dev/null || true
+pkill -f "/Applications/@APP_NAME@.app/Contents/MacOS/HammerMenu" 2>/dev/null || true
+launchctl bootout system/@BASE_ID@.helper 2>/dev/null || true
 
-# Only one edition may hold the shared engine, helper and LaunchAgents. Remove
-# both app bundles before the payload installs the selected edition.
-rm -rf "/Applications/Hammer Control.app" "/Applications/Hammer Control Enterprise.app" 2>/dev/null || true
+# Remove the shared 0.3.x namespace so exactly one edition owns the machine.
+LEGACY=com.helloworldpc.patch-engine
+launchctl bootout system/$LEGACY.helper 2>/dev/null || true
+rm -f "/Library/LaunchDaemons/$LEGACY.helper.plist" \
+    "/Library/LaunchAgents/$LEGACY.agent.plist" \
+    "/Library/LaunchAgents/$LEGACY.report.plist" 2>/dev/null || true
+rm -f /usr/local/libexec/patch-engine-helper /usr/local/bin/patch-engine 2>/dev/null || true
+rm -rf "/Library/Application Support/Hammer Control" "/Applications/HammerMenu.app" 2>/dev/null || true
 
-# Give AppKit a moment to terminate before the bundle is replaced.
+console_user=$(stat -f%Su /dev/console 2>/dev/null || true)
+case "$console_user" in
+    ""|root|loginwindow) ;;
+    *)
+        console_uid=$(id -u "$console_user" 2>/dev/null || true)
+        if [ -n "$console_uid" ]; then
+            launchctl bootout "gui/$console_uid/@BASE_ID@.agent" 2>/dev/null || true
+        fi
+        ;;
+esac
+
+# Only this edition's app bundle is replaced. The other edition keeps its app.
+rm -rf "/Applications/@APP_NAME@.app" 2>/dev/null || true
+
 sleep 1
 
 exit 0

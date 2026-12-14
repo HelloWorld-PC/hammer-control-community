@@ -298,7 +298,7 @@ impl InstalledVersionKey {
             "command" => Self::Command,
             _ => return None,
         };
-        patch_engine_protocol::helper::SUPPORTED_INSTALLED_VERSION_KEYS
+        hammer_control_protocol::helper::SUPPORTED_INSTALLED_VERSION_KEYS
             .contains(&key.as_str())
             .then_some(key)
     }
@@ -326,7 +326,7 @@ impl InstallerType {
     }
 }
 
-/// Who owns an app that patch-engine must not install or update.
+/// Who owns an app that hammer-control must not install or update.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ManagedBy {
@@ -620,7 +620,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "patch-engine-catalog-{name}-{}-{stamp}",
+            "hammer-control-catalog-{name}-{}-{stamp}",
             std::process::id()
         ))
     }
@@ -730,7 +730,7 @@ mod tests {
 
     #[test]
     fn every_protocol_version_key_round_trips() {
-        for key in patch_engine_protocol::helper::SUPPORTED_INSTALLED_VERSION_KEYS {
+        for key in hammer_control_protocol::helper::SUPPORTED_INSTALLED_VERSION_KEYS {
             let parsed = InstalledVersionKey::parse(key).unwrap();
             assert_eq!(parsed.as_str(), *key);
         }

@@ -82,8 +82,8 @@ jobs:
         id: promote
         env:
           CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
-          PATCH_ENGINE_PQ_KEY: ${{ secrets.PATCH_ENGINE_PQ_KEY }}
-          PATCH_ENGINE_PQ_PUBKEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
+          HAMMER_CONTROL_PQ_KEY: ${{ secrets.HAMMER_CONTROL_PQ_KEY }}
+          HAMMER_CONTROL_PQ_PUBKEY: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -98,21 +98,21 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y librsvg2-bin
             python3 scripts/catalog_logos.py generate
-            cargo run -q -p patch-engine -- catalog lint catalog
+            cargo run -q -p hammer-control -- catalog lint catalog
             key="$RUNNER_TEMP/catalog.key"
             out="$RUNNER_TEMP/catalog.json"
             printf '%s' "$CATALOG_SIGNING_KEY" > "$key"
             chmod 600 "$key"
             extra=""
-            if [ -n "${PATCH_ENGINE_PQ_KEY:-}" ]; then
-              if [ -z "${PATCH_ENGINE_PQ_PUBKEY:-}" ]; then
-                echo "PATCH_ENGINE_PQ_KEY is set but PATCH_ENGINE_PQ_PUBKEY is not" >&2
+            if [ -n "${HAMMER_CONTROL_PQ_KEY:-}" ]; then
+              if [ -z "${HAMMER_CONTROL_PQ_PUBKEY:-}" ]; then
+                echo "HAMMER_CONTROL_PQ_KEY is set but HAMMER_CONTROL_PQ_PUBKEY is not" >&2
                 exit 1
               fi
               pq="$RUNNER_TEMP/pq.key"
               pqpub="$RUNNER_TEMP/pq.pub"
-              printf '%s' "$PATCH_ENGINE_PQ_KEY" > "$pq"
-              printf '%s' "$PATCH_ENGINE_PQ_PUBKEY" > "$pqpub"
+              printf '%s' "$HAMMER_CONTROL_PQ_KEY" > "$pq"
+              printf '%s' "$HAMMER_CONTROL_PQ_PUBKEY" > "$pqpub"
               chmod 600 "$pq"
               extra="--pq-key $pq"
               verify_extra="--pq-key $pqpub"
@@ -120,9 +120,9 @@ jobs:
               verify_extra=""
             fi
             # shellcheck disable=SC2086
-            cargo run -q -p patch-engine -- catalog build catalog --out "$out" --key "$key" $extra
+            cargo run -q -p hammer-control -- catalog build catalog --out "$out" --key "$key" $extra
             # shellcheck disable=SC2086
-            cargo run -q -p patch-engine -- catalog verify "$out" --key catalog/catalog.pub $verify_extra
+            cargo run -q -p hammer-control -- catalog verify "$out" --key catalog/catalog.pub $verify_extra
             rm -f "${pq:-}" "${pqpub:-}"
             mv "$out" catalog/catalog.json
             rm -f "$key"

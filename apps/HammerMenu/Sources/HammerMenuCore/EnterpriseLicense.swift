@@ -216,15 +216,10 @@ public enum LicenseVerifier {
 
 public enum LicenseStore {
     public static let managedProfilePath =
-        "/Library/Managed Preferences/com.helloworldpc.patch-engine.plist"
+        "/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist"
 
     public static var localPath: String {
-        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
-            .first?
-            .appendingPathComponent("hammer-control", isDirectory: true)
-            .appendingPathComponent("enterprise.license")
-
-        return support?.path ?? ""
+        Config.supportDirectory.appendingPathComponent("enterprise.license").path
     }
 
     public static func load() -> EnterpriseLicense? {

@@ -1,30 +1,19 @@
 #!/bin/sh
-# Finish a Hammer Control install or upgrade.
+# Finish an install or upgrade for this edition.
 set -eu
 
-# Remove the old standalone menu app so there is only one Hammer Control.
-pkill -f "/Applications/HammerMenu.app/Contents/MacOS/HammerMenu" 2>/dev/null || true
-rm -rf "/Applications/HammerMenu.app" 2>/dev/null || true
-
-# Load the helper daemon after install or upgrade.
-plist="/Library/LaunchDaemons/com.helloworldpc.patch-engine.helper.plist"
+plist="/Library/LaunchDaemons/@BASE_ID@.helper.plist"
 launchctl bootout system "$plist" 2>/dev/null || true
 launchctl bootstrap system "$plist"
 
-# Open the menu bar app once for the logged-in user. It is a menu bar app, so
-# this only adds the icon; it does not take over the screen.
 console_user=$(stat -f%Su /dev/console 2>/dev/null || true)
 case "$console_user" in
     ""|root|loginwindow) ;;
     *)
         console_uid=$(id -u "$console_user" 2>/dev/null || true)
         if [ -n "$console_uid" ]; then
-            app="/Applications/Hammer Control.app"
-            if [ -d "/Applications/Hammer Control Enterprise.app" ]; then
-                app="/Applications/Hammer Control Enterprise.app"
-            fi
             launchctl asuser "$console_uid" \
-                sudo -u "$console_user" open "$app" \
+                sudo -u "$console_user" open "/Applications/@APP_NAME@.app" \
                 >/dev/null 2>&1 || true
         fi
         ;;

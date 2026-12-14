@@ -22,7 +22,7 @@ and the private swiftDialog copy in one pass.
 
 ## Setup, health and help
 
-- Detect or locate `patch-engine` on first launch.
+- Detect or locate `hammer-control` on first launch.
 - Run the engine doctor from Health.
 - Copy diagnostics, open logs and reveal the config file.
 - Sending diagnostics is always a manual action.

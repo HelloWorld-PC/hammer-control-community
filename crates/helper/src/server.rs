@@ -8,11 +8,11 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use patch_engine_core::{
+use hammer_control_core::{
     manifest, InstalledVersionKey, InstallerType, Manifest, Result, SignedManifest,
 };
-use patch_engine_macos::{install_root, InstallOutcome, InstallSpec};
-use patch_engine_protocol::helper::{InstallRequest, InstallResponse};
+use hammer_control_macos::{install_root, InstallOutcome, InstallSpec};
+use hammer_control_protocol::helper::{InstallRequest, InstallResponse};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{UnixListener, UnixStream};
 use tokio::sync::Semaphore;
@@ -20,18 +20,18 @@ use tokio::time::timeout;
 
 use crate::peer;
 
-const DEFAULT_SOCKET: &str = "/var/run/patch-engine/helper.sock";
-const DEFAULT_STAGING: &str = "/var/run/patch-engine/staging";
-const DEFAULT_LOG: &str = "/var/log/patch-engine-helper.log";
+const DEFAULT_SOCKET: &str = "/var/run/hammer-control/helper.sock";
+const DEFAULT_STAGING: &str = "/var/run/hammer-control/staging";
+const DEFAULT_LOG: &str = "/var/log/hammer-control-helper.log";
 const MAX_REQUEST: u64 = 2 * 1024 * 1024;
 const READ_TIMEOUT: Duration = Duration::from_secs(5);
 
 pub async fn run() -> Result<()> {
     if unsafe { libc::geteuid() } != 0 {
-        return Err("patch-engine-helper must run as root".into());
+        return Err("hammer-control-helper must run as root".into());
     }
     if cfg!(not(debug_assertions)) && peer::ENGINE_TEAM_ID.is_none() {
-        return Err("release helper built without PATCH_ENGINE_TEAM_ID".into());
+        return Err("release helper built without HAMMER_CONTROL_TEAM_ID".into());
     }
 
     let socket = socket_path();
@@ -142,7 +142,7 @@ async fn handle_connection(stream: UnixStream, staging: &Path, cache: &Path) -> 
 
 fn install_spec(
     request: &InstallRequest,
-    keys: &[patch_engine_core::VerifyingKey],
+    keys: &[hammer_control_core::VerifyingKey],
     pq_keys: &[Vec<u8>],
 ) -> Result<InstallSpec> {
     // The request is not the trust anchor. Verify the signed catalog and take
@@ -297,19 +297,19 @@ fn set_mode(path: &Path, mode: u32) -> Result<()> {
 }
 
 fn socket_path() -> PathBuf {
-    std::env::var_os("PATCH_ENGINE_HELPER_SOCKET")
+    std::env::var_os("HAMMER_CONTROL_HELPER_SOCKET")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(DEFAULT_SOCKET))
 }
 
 fn staging_dir() -> PathBuf {
-    std::env::var_os("PATCH_ENGINE_HELPER_STAGING")
+    std::env::var_os("HAMMER_CONTROL_HELPER_STAGING")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(DEFAULT_STAGING))
 }
 
 fn log_path() -> PathBuf {
-    std::env::var_os("PATCH_ENGINE_HELPER_LOG")
+    std::env::var_os("HAMMER_CONTROL_HELPER_LOG")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(DEFAULT_LOG))
 }
@@ -347,7 +347,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "patch-engine-helper-{name}-{}-{stamp}",
+            "hammer-control-helper-{name}-{}-{stamp}",
             std::process::id()
         ))
     }
@@ -384,20 +384,20 @@ mod tests {
 
     #[test]
     fn install_spec_comes_from_the_signed_catalog() {
-        use patch_engine_core::manifest::{generate_keypair, sign};
+        use hammer_control_core::manifest::{generate_keypair, sign};
 
-        let app = patch_engine_core::App {
+        let app = hammer_control_core::App {
             id: "slack".into(),
             name: "Slack".into(),
             bundle_id: "com.tinyspeck.slackmacgap".into(),
             install_path: "/Applications/Slack.app".into(),
             installer_type: InstallerType::Pkg,
             expected_team_id: "BQR82RBBHL".into(),
-            download_url: patch_engine_core::DownloadUrls {
+            download_url: hammer_control_core::DownloadUrls {
                 universal: Some("https://example.com/Slack-1.2.3.pkg".into()),
                 ..Default::default()
             },
-            version_source: Some(patch_engine_core::VersionSource::FixedUrl {
+            version_source: Some(hammer_control_core::VersionSource::FixedUrl {
                 url: "https://example.com/Slack-1.2.3.pkg".into(),
             }),
             ..Default::default()
@@ -415,7 +415,7 @@ mod tests {
             installer_type: app.installer_type.as_str().into(),
             installed_version_key: app.installed_version_key.as_str().into(),
             expected_team_id: app.expected_team_id.clone(),
-            artifact_path: "/Users/me/Library/Caches/patch-engine/slack.pkg".into(),
+            artifact_path: "/Users/me/Library/Caches/hammer-control/slack.pkg".into(),
             catalog_manifest_hex: manifest.to_hex().unwrap(),
             catalog_signature: signed.signature.clone(),
             catalog_ml_dsa_65: None,

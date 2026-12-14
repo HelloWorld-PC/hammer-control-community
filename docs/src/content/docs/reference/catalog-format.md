@@ -1,6 +1,6 @@
 ---
 title: Catalog format
-description: "Every field in a patch-engine catalog entry, the four version sources and the installed-version probes."
+description: "Every field in a hammer-control catalog entry, the four version sources and the installed-version probes."
 ---
 
 The catalog is a directory with one TOML file per app, for example `catalog/slack.toml`. The engine compiles the directory into one JSON manifest and signs it with Ed25519. A release build refuses an unsigned or tampered manifest.
@@ -94,7 +94,7 @@ This is catalog data, not an MDM replacement: Jamf or another MDM still decides 
 
 ## Managed elsewhere
 
-Some apps are owned by another manager and must never be installed or updated by patch-engine:
+Some apps are owned by another manager and must never be installed or updated by hammer-control:
 
 ```toml
 managed_by = "app_store"   # or "mdm" or "softwareupdate"
@@ -131,7 +131,7 @@ monogram is only a fallback when no official icon is reachable.
 Entries pin both the location and the bytes:
 
 ```toml
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/slack.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/slack.png"
 logo_sha256 = "…64 hex…"
 ```
 
@@ -166,7 +166,7 @@ legacy hash if one is present.
 
 `published_at`, `last_verified_at` and `eol_date` are calendar dates in
 `YYYY-MM-DD` form. `last_verified_at` is written by the nightly refresh after
-`patch-engine check` resolves the entry successfully. It is not a claim that the
+`hammer-control check` resolves the entry successfully. It is not a claim that the
 URL was downloaded, only that the version source and catalog metadata were
 resolved that day.
 
@@ -344,6 +344,6 @@ The same checks run when a manifest is loaded, so a signed but invalid manifest 
 
 ## Next
 
-- [Catalog signing](/patch-engine/guides/signing/) to sign after editing.
-- [Catalog trust](/patch-engine/concepts/catalog-trust/) for the trust model.
-- [Catalog refresh](/patch-engine/guides/catalog-refresh/) for the moving targets.
+- [Catalog signing](/hammer-control/guides/signing/) to sign after editing.
+- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the trust model.
+- [Catalog refresh](/hammer-control/guides/catalog-refresh/) for the moving targets.

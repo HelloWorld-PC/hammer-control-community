@@ -88,6 +88,17 @@ struct ContentView: View {
         .frame(width: Layout.width)
         .animation(reduceMotion ? nil : Motion.route, value: route)
         .onAppear {
+            if model.openSettingsOnNextShow {
+                model.openSettingsOnNextShow = false
+                route = .settings
+            }
+
+            if model.showOverviewOnNextShow {
+                model.showOverviewOnNextShow = false
+                route = .main
+                tab = .overview
+            }
+
             model.refresh()
             model.startAutoRefresh()
         }
@@ -104,7 +115,7 @@ struct ContentView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This runs patch-engine with your current policy. Some installs may require a restart.")
+            Text("This runs hammer-control with your current policy. Some installs may require a restart.")
         }
         .sheet(item: $selectedUpdate) { update in
             AppDetailView(model: model, update: update)
@@ -113,10 +124,7 @@ struct ContentView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                BrandLockup(subtitle: subtitle, size: 26)
-                EditionPill(edition: model.edition, compact: true)
-            }
+            BrandLockup(subtitle: subtitle, size: 26, edition: model.edition)
 
             Spacer(minLength: 8)
 
@@ -137,6 +145,8 @@ struct ContentView: View {
                 help: "Refresh status",
                 disabled: model.loading || model.running
             ) {
+                tab = .overview
+                route = .main
                 model.refresh()
             }
 
@@ -161,7 +171,7 @@ struct ContentView: View {
         }
 
         if model.needsSetup {
-            return "patch-engine not found"
+            return "hammer-control not found"
         }
 
         if model.error != nil {
@@ -524,7 +534,7 @@ struct ContentView: View {
         let count = model.status?.pendingCount ?? 0
 
         if count == 0 {
-            return "Run patch-engine?"
+            return "Run hammer-control?"
         }
 
         return "Install \(Format.count(count, "update"))?"

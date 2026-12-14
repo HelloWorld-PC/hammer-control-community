@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
-use patch_engine_core::pq::{decode_hex, encode_hex};
-use patch_engine_core::Result;
+use hammer_control_core::pq::{decode_hex, encode_hex};
+use hammer_control_core::Result;
 
 #[derive(Subcommand)]
 pub enum PqCommand {
@@ -60,7 +60,7 @@ fn keygen(out: &Path) -> Result<()> {
 
     std::fs::create_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;
 
-    let (seed, public) = patch_engine_core::pq::generate_keypair();
+    let (seed, public) = hammer_control_core::pq::generate_keypair();
 
     write_private(&key_path, &format!("{}\n", encode_hex(&seed)))?;
     std::fs::write(&pub_path, format!("{}\n", encode_hex(&public)))
@@ -74,7 +74,7 @@ fn keygen(out: &Path) -> Result<()> {
 fn sign(key: &Path, file: &Path, out: &Path) -> Result<()> {
     let seed = read_hex(key)?;
     let bytes = std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))?;
-    let signature = patch_engine_core::pq::sign(&bytes, &seed)?;
+    let signature = hammer_control_core::pq::sign(&bytes, &seed)?;
 
     std::fs::write(out, format!("{}\n", encode_hex(&signature)))
         .map_err(|e| format!("{}: {e}", out.display()))?;
@@ -85,11 +85,13 @@ fn sign(key: &Path, file: &Path, out: &Path) -> Result<()> {
 fn verify(key: Option<&Path>, file: &Path, signature: &Path) -> Result<()> {
     let keys = match key {
         Some(path) => vec![read_hex(path)?],
-        None => patch_engine_core::manifest::embedded_pq_public_keys()?,
+        None => hammer_control_core::manifest::embedded_pq_public_keys()?,
     };
 
     if keys.is_empty() {
-        return Err("no ML-DSA public key: pass --key or build with PATCH_ENGINE_PQ_PUBKEY".into());
+        return Err(
+            "no ML-DSA public key: pass --key or build with HAMMER_CONTROL_PQ_PUBKEY".into(),
+        );
     }
 
     let bytes = std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))?;
@@ -97,7 +99,7 @@ fn verify(key: Option<&Path>, file: &Path, signature: &Path) -> Result<()> {
 
     if !keys
         .iter()
-        .any(|public| patch_engine_core::pq::verify(&bytes, &signature, public).is_ok())
+        .any(|public| hammer_control_core::pq::verify(&bytes, &signature, public).is_ok())
     {
         return Err("signature does not match any trusted ML-DSA key".into());
     }

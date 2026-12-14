@@ -1,6 +1,6 @@
 ---
 title: Private catalog
-description: Run patch-engine against your own apps and your own signed catalog URL.
+description: Run hammer-control against your own apps and your own signed catalog URL.
 ---
 
 The reference catalog is a starting point. A fleet can own its catalog: add internal apps, pin versions, sign with its own key and host the manifest at its own URL.
@@ -13,8 +13,8 @@ A binary only accepts a catalog signed by a key it embeds. That has one importan
 - A private catalog signed with **your** key needs a binary built with **your** public key:
 
 ```sh
-PATCH_ENGINE_CATALOG_PUBKEY="$(cat private.pub)" \
-  cargo build --release -p patch-engine -p patch-engine-helper
+HAMMER_CONTROL_CATALOG_PUBKEY="$(cat private.pub)" \
+  cargo build --release -p hammer-control -p hammer-control-helper
 ```
 
 A `cargo install` build has no embedded key and can use `--catalog-key private.pub`, but a fleet binary should embed the key.
@@ -22,16 +22,16 @@ A `cargo install` build has no embedded key and can use `--catalog-key private.p
 ## 1. Copy the catalog
 
 ```sh
-git clone https://github.com/HelloWorld-PC/patch-engine
-cp -R patch-engine/catalog ./private-catalog
+git clone https://github.com/HelloWorld-PC/hammer-control-community
+cp -R hammer-control/catalog ./private-catalog
 ```
 
-Remove the entries you do not manage and add your own TOML files. [Catalog format](/patch-engine/reference/catalog-format/) has every field.
+Remove the entries you do not manage and add your own TOML files. [Catalog format](/hammer-control/reference/catalog-format/) has every field.
 
 ## 2. Generate a catalog key
 
 ```sh
-patch-engine catalog keygen --out private-keys
+hammer-control catalog keygen --out private-keys
 ```
 
 Keep `private-keys/catalog.key` offline or in your secret manager. The public key is `private-keys/catalog.pub`.
@@ -39,11 +39,11 @@ Keep `private-keys/catalog.key` offline or in your secret manager. The public ke
 ## 3. Sign and verify
 
 ```sh
-patch-engine catalog build private-catalog \
+hammer-control catalog build private-catalog \
   --out private-catalog.json \
   --key private-keys/catalog.key
 
-patch-engine catalog verify private-catalog.json \
+hammer-control catalog verify private-catalog.json \
   --key private-keys/catalog.pub
 ```
 
@@ -61,7 +61,7 @@ Publish `private-catalog.json` over HTTPS, for example on your own web server, a
 The engine uses it when `--catalog` is omitted. You can also pass it explicitly:
 
 ```sh
-patch-engine check --catalog https://example.com/private-catalog.json
+hammer-control check --catalog https://example.com/private-catalog.json
 ```
 
 ## 5. Pin versions when needed
@@ -92,11 +92,11 @@ Use the profile `allowed_apps` list to expose only the apps a group should see:
 
 ## 7. Rotate the catalog key
 
-Use the overlap in [Catalog trust](/patch-engine/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship the new binary, then drop A. The release key ceremony applies to a private catalog too; see [Release key ceremony](/patch-engine/guides/release-key/).
+Use the overlap in [Catalog trust](/hammer-control/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship the new binary, then drop A. The release key ceremony applies to a private catalog too; see [Release key ceremony](/hammer-control/guides/release-key/).
 
 ## Next
 
-- [Catalog signing](/patch-engine/guides/signing/) for the commands.
-- [Catalog format](/patch-engine/reference/catalog-format/) for the fields.
-- [Deferrals and policy](/patch-engine/concepts/policy/) for the profile.
-- [Data boundary](/patch-engine/concepts/data-boundary/) for what the catalog can contact.
+- [Catalog signing](/hammer-control/guides/signing/) for the commands.
+- [Catalog format](/hammer-control/reference/catalog-format/) for the fields.
+- [Deferrals and policy](/hammer-control/concepts/policy/) for the profile.
+- [Data boundary](/hammer-control/concepts/data-boundary/) for what the catalog can contact.

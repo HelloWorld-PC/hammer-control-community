@@ -1,7 +1,7 @@
 # Hammer Control menu bar app
 
 The native menu bar app for the open patch engine. It reads
-`patch-engine status --json`, shows the fleet state and runs updates without a
+`hammer-control status --json`, shows the fleet state and runs updates without a
 terminal.
 
 The app ships as **Hammer Control**. The executable and package stay
@@ -31,7 +31,7 @@ needed.
 To preview the full interface with sample data, launch with `--demo`:
 
 ```sh
-open "/Applications/Hammer Control.app" --args --demo
+open "/Applications/Hammer Control Community.app" --args --demo
 ```
 
 For development you need macOS 13 or newer and Swift 5.9+.
@@ -43,7 +43,7 @@ For development you need macOS 13 or newer and Swift 5.9+.
 - **Updates**: every pending app with installed and approved versions,
   deferrals and a filter.
 - **Activity**: recent runs and per-app history.
-- **Setup**: detects or locates `patch-engine` on first launch instead of
+- **Setup**: detects or locates `hammer-control` on first launch instead of
   failing silently.
 - **Settings**: engine path validation, control plane URL, login item,
   notifications, logs and diagnostics.
@@ -68,14 +68,14 @@ To build the signed `.app` and pkg:
 ```sh
 CODESIGN_IDENTITY='Developer ID Application: HelloWorld P.C. (PU4229499S)' \
 INSTALLER_IDENTITY='Developer ID Installer: HelloWorld P.C. (PU4229499S)' \
-NOTARY_PROFILE=patch-engine-notary \
+NOTARY_PROFILE=hammer-control-notary \
 UNIVERSAL=1 \
 ../../packaging/build-hammer-control-pkg.sh 0.2.5
 ```
 
 The script writes `build/HammerControl-<version>.pkg` with the app icon and
 `LSUIElement` set. The release workflow builds and notarizes it when
-`PATCH_ENGINE_PKG_SIGNING=true`.
+`HAMMER_CONTROL_PKG_SIGNING=true`.
 
 The app registers as a login item only when the person turns it on in Settings.
 It no longer registers itself on first launch.
@@ -85,7 +85,7 @@ It no longer registers itself on first launch.
 The app reads `~/Library/Application Support/hammer-control/report.env`:
 
 ```sh
-PATCH_ENGINE_BIN=/usr/local/bin/patch-engine
+HAMMER_CONTROL_BIN=/usr/local/bin/hammer-control
 HAMMER_URL=https://app.hammercontrol.com
 ```
 
@@ -102,7 +102,7 @@ always runs.
 
 When an update is available, the app downloads the pkg, verifies its SHA-256
 and notarized signature, then opens Installer for the administrator prompt. It
-never installs silently. See [Versioning and releases](https://helloworld-pc.github.io/patch-engine/reference/versioning/).
+never installs silently. See [Versioning and releases](https://helloworld-pc.github.io/hammer-control-community/reference/versioning/).
 
 ## Privacy
 

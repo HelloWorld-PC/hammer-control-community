@@ -21,8 +21,8 @@ CATALOG = ROOT / "catalog"
 DRAFTS = Path("/tmp/top5002-drafts")
 ORDERED = Path("/tmp/top5002-ordered.json")
 FAILED = Path("/tmp/top500-failed.json")
-LOG = Path.home() / "Library/Logs/patch-engine/top500-run.log"
-KEY = Path.home() / ".config/patch-engine/catalog/catalog.key"
+LOG = Path.home() / "Library/Logs/hammer-control/top500-run.log"
+KEY = Path.home() / ".config/hammer-control/catalog/catalog.key"
 BATCH_SIZE = 10
 SKIP = {"macfuse"}
 
@@ -105,7 +105,7 @@ def batch(ids: list[str]) -> None:
                 "run",
                 "-q",
                 "-p",
-                "patch-engine",
+                "hammer-control",
                 "--",
                 "catalog",
                 "build",
@@ -124,7 +124,7 @@ def batch(ids: list[str]) -> None:
                 "run",
                 "-q",
                 "-p",
-                "patch-engine",
+                "hammer-control",
                 "--",
                 "check",
                 "--catalog",
@@ -143,7 +143,7 @@ def batch(ids: list[str]) -> None:
             "run",
             "-q",
             "-p",
-            "patch-engine",
+            "hammer-control",
             "--",
             "catalog",
             "build",
@@ -162,7 +162,7 @@ def batch(ids: list[str]) -> None:
             "run",
             "-q",
             "-p",
-            "patch-engine",
+            "hammer-control",
             "--",
             "catalog",
             "verify",
@@ -180,7 +180,7 @@ def batch(ids: list[str]) -> None:
             "run",
             "-q",
             "-p",
-            "patch-engine",
+            "hammer-control",
             "--",
             "catalog",
             "lint",

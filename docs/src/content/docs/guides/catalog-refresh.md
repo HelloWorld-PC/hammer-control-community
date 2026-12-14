@@ -3,7 +3,7 @@ title: Catalog refresh
 description: "The daily job that updates moving vendor targets, signs the catalog and opens a review PR."
 ---
 
-The catalog is not static. Python, Node and Cursor publish moving targets whose version and installer URL change without a patch-engine release.
+The catalog is not static. Python, Node and Cursor publish moving targets whose version and installer URL change without a hammer-control release.
 
 The `catalog refresh` workflow checks them daily and opens or updates a PR. Routine URL and version changes auto-merge after a verification gate; anything unusual waits for a human.
 
@@ -15,7 +15,7 @@ The `catalog refresh` workflow checks them daily and opens or updates a PR. Rout
 ## What it does
 
 1. Checks out the repo with a token that can push and open PRs.
-2. Runs `patch-engine check --json` over every signed catalog entry. The report is passed to the refresh script and is the source of truth for "verified".
+2. Runs `hammer-control check --json` over every signed catalog entry. The report is passed to the refresh script and is the source of truth for "verified".
 3. Runs `scripts/refresh-catalog.py`, which:
    - updates Python, Node, Cursor, Sublime, draw.io and Homebrew-backed URLs,
    - writes per-architecture `sha256_*` values from the Homebrew cask API,
@@ -71,15 +71,15 @@ A gate-passed commit carries a `catalog-gate` commit status with state `success`
 
 `CATALOG_SIGNING_KEY` holds the private catalog key. The workflow writes it to a temp file with mode `0600`, signs, verifies and removes the file.
 
-The public half is `catalog/catalog.pub`, the development key committed to the repo. A production deployment should move this job to the protected release key after the ceremony described in [Catalog trust](/patch-engine/concepts/catalog-trust/).
+The public half is `catalog/catalog.pub`, the development key committed to the repo. A production deployment should move this job to the protected release key after the ceremony described in [Catalog trust](/hammer-control/concepts/catalog-trust/).
 
 :::caution[Do not rotate the key by accident]
-Rotating the committed key strands clients that embed the old public key. Follow the overlap sequence in [Catalog trust](/patch-engine/concepts/catalog-trust/#rotation), and never replace `catalog/catalog.pub` in a PR that only means to refresh versions.
+Rotating the committed key strands clients that embed the old public key. Follow the overlap sequence in [Catalog trust](/hammer-control/concepts/catalog-trust/#rotation), and never replace `catalog/catalog.pub` in a PR that only means to refresh versions.
 :::
 
 ## Discovering new apps
 
-The daily job only refreshes entries that already exist. New applications come from the weekly [Installomator discovery](/patch-engine/guides/installomator/) job, which compares upstream labels with `catalog/`, ranks the gap and opens a review PR with a bounded batch of drafts.
+The daily job only refreshes entries that already exist. New applications come from the weekly [Installomator discovery](/hammer-control/guides/installomator/) job, which compares upstream labels with `catalog/`, ranks the gap and opens a review PR with a bounded batch of drafts.
 
 ## What is automated
 
@@ -96,13 +96,13 @@ pile of one-off Python.
 ## Inspecting the diff
 
 Every successful catalog load writes a bounded snapshot under
-`~/Library/Caches/patch-engine/catalog/` (30 files or seven days). Review a
+`~/Library/Caches/hammer-control/catalog/` (30 files or seven days). Review a
 refresh before merging:
 
 ```sh
-patch-engine catalog diff --since yesterday --format markdown --out catalog-diff.md
-patch-engine catalog diff --from ./previous-catalog.json --to catalog/catalog.json --format json
-patch-engine catalog export --format markdown --out catalog-export.md
+hammer-control catalog diff --since yesterday --format markdown --out catalog-diff.md
+hammer-control catalog diff --from ./previous-catalog.json --to catalog/catalog.json --format json
+hammer-control catalog export --format markdown --out catalog-export.md
 ```
 
 `--since` checks the local snapshots first, then falls back to
@@ -120,13 +120,13 @@ check after a refresh, run as the logged-in user, not as root:
 
 ```sh
 launchctl asuser "$(stat -f%u /dev/console)" \
-  /usr/local/bin/patch-engine run --force
+  /usr/local/bin/hammer-control run --force
 ```
 
 Verify the Mac saw the new catalog:
 
 ```sh
-patch-engine status --json | jq '.catalog, .next_check'
+hammer-control status --json | jq '.catalog, .next_check'
 ```
 
 ## Running it locally
@@ -135,13 +135,13 @@ patch-engine status --json | jq '.catalog, .next_check'
 python3 scripts/refresh-catalog.py
 git diff -- catalog
 scripts/resign-catalog.sh
-patch-engine catalog verify catalog/catalog.json --key catalog/catalog.pub
+hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
 ```
 
-`scripts/resign-catalog.sh` uses `PATCH_ENGINE_CATALOG_KEY` or the default development key path.
+`scripts/resign-catalog.sh` uses `HAMMER_CONTROL_CATALOG_KEY` or the default development key path.
 
 ## Next
 
-- [Catalog signing](/patch-engine/guides/signing/) for the key commands.
-- [Catalog trust](/patch-engine/concepts/catalog-trust/) for the trust model.
-- [Catalog format](/patch-engine/reference/catalog-format/) for the fields the script edits.
+- [Catalog signing](/hammer-control/guides/signing/) for the key commands.
+- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the trust model.
+- [Catalog format](/hammer-control/reference/catalog-format/) for the fields the script edits.

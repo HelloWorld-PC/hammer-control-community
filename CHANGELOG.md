@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
 ### Added
 
 - One `HammerControl.pkg` installs the SwiftUI menu bar app, the engine, the root helper, the launchd jobs and a private swiftDialog copy. The user no longer installs the engine, the app and the prompt component separately.
@@ -30,10 +32,23 @@ All notable changes to this project are documented here. The format follows
 - The refresh workflow now runs at `00:17 UTC`, reports updated, verified-only, failed and stale counts in the PR, and opens a rolling catalog freshness issue after 14 stale days.
 - Catalog coverage batch 8 (Installomator top 100): Ghostty, OrbStack, Stats, ChatGPT, Blender, Zed, Warp, Android Studio, Raycast, Discord, VLC, Spotify, OpenCode, Ollama, BetterDisplay, WhatsApp, IINA, Antigravity, Notion, LM Studio, Bitwarden, OBS, Telegram, Hammerspoon, Ice, Vorssaint, Godot, calibre, Inkscape, LinearMouse, pgAdmin 4, DB Browser for SQLite, GIMP, Podman Desktop, Signal, RustDesk, VSCodium, Hidden Bar, Alfred, Thaw, MongoDB Compass, MonitorControl, KeePassXC, JetBrains Toolbox, Caffeine, Unity Hub, TablePlus, Shottr, Rancher Desktop, Handy, TigerVNC, Tor Browser, The Unarchiver, Thunderbird, ProtonVPN, WeChat, Sequel Ace, LuLu, Xcodes and XQuartz. Top-100 coverage is now 95/100; the five remaining labels are system-level or CLI tools (macFUSE, MacTeX Basic, MacTeX Full, Miniconda and multipass).
 
+### Security
+
+- Breaking: release builds embed an ML-DSA-65 public key and refuse an Ed25519-only catalog or update manifest. Existing Ed25519-only catalogs must be dual-signed.
+- Catalogs carry an optional `ml_dsa_65` signature next to Ed25519. Update manifests publish `.sig.mldsa`, and the app verifies it through the engine.
+- The engine and helper verify both signatures when a PQ key is embedded. The `patch-engine pq` command generates keys and signs or verifies files.
+- The Enterprise app checks `GET /v1/license` at launch and refresh. A deleted organization returns 401 and locks the app; a renewed license is signature-verified before it is stored.
+- The issued license lifetime is 30 days and renews on every online check, so an offline Mac stops being licensed after a month.
+- Organization deletion removes the Jamf managed profile by name before deleting the connection, best effort.
+
 ### Changed
 
 - `PATCH_ENGINE_DIALOG` is honoured by release builds so the unified installer can point at its private prompt copy.
 - The release workflow publishes one notarized `HammerControl.pkg` instead of separate engine and menu app packages.
+
+### Fixed
+
+- The unified `HammerControl.pkg` is now published as a release asset, so the download page, the in-app update manifest and the Jamf Now deployment guide resolve to the installer instead of a missing file.
 
 ## [0.2.5] - 2026-12-12
 

@@ -1,0 +1,26 @@
+# Generated from Installomator label "rapidapi" and Homebrew cask "rapidapi".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "rapidapi"
+name = "RapidAPI"
+bundle_id = "com.luckymarmot.Paw"
+install_path = "/Applications/RapidAPI.app"
+installer_type = "zip"
+expected_team_id = "84599RL58A"
+
+vendor = "Paw"
+homepage_url = "https://paw.cloud/"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rapidapi.png"
+logo_sha256 = "2dde42de3aa347bef141caca2e9d70f866f0b457084b9ed3f3a38e7ddb7d05ad"
+sha256_universal = "d5447b2e3ff87dd870608be55a3b28f2d1833bed2c1fc5e48b2b173768baffbf"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn-builds.paw.cloud/paw/RapidAPI-4.5.5.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rapidapi.json"
+json_pointer = "/version"

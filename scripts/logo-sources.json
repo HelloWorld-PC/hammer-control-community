@@ -59,6 +59,11 @@
     "source": "https://download.anydesk.com/anydesk.dmg",
     "sha256": "add4da35153292f15bab14a08bcbe365de3332f984267231201ad06e5551e3ae"
   },
+  "apparency": {
+    "kind": "installer",
+    "source": "https://www.mothersruin.com/software/archives/Apparency-3.5.dmg",
+    "sha256": "b4adf407b736f1da528a61b2687984ee235ee1625b2574935f2eaea419a67fb6"
+  },
   "appcleaner": {
     "kind": "installer",
     "source": "https://www.freemacsoft.net/downloads/AppCleaner_3.7.zip",
@@ -114,6 +119,11 @@
     "source": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg",
     "sha256": "abe9dfbd4c847a1b6ff9166da1c54cf1bad1666ce84eb317ab4382ba9e77a55f"
   },
+  "bettershot": {
+    "kind": "installer",
+    "source": "https://github.com/KartikLabhshetwar/better-shot/releases/download/v0.5.9/BetterShot-0.5.9_arm64.dmg",
+    "sha256": "78294d44e179e87c8a46e8766ee18ece50caa5b0df632e503871e5a1fa8a424b"
+  },
   "bettertouchtool": {
     "kind": "installer",
     "source": "https://folivora.ai/releases/btt6.1232-2026121002.zip",
@@ -168,6 +178,11 @@
     "kind": "installer",
     "source": "https://github.com/Itaybre/CameraController/releases/download/v1.4.0/CameraController.zip",
     "sha256": "0ac17ba6fff0e898752a08582836d9dedd1632eb1bf9d6dd723f5a94e910b929"
+  },
+  "camunda-modeler": {
+    "kind": "installer",
+    "source": "https://downloads.camunda.cloud/release/camunda-modeler/5.54.0/camunda-modeler-5.54.0-mac-arm64.dmg",
+    "sha256": "b491d57f1e6611728a952e80196ba807ed10555d09639609f93131b59f564617"
   },
   "canva": {
     "kind": "installer",
@@ -564,6 +579,11 @@
     "source": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
     "sha256": "bba97e8e6e67f972bf9a7d229d4a25e6e6769a1dd2fb0760e1782abf19b26d4b"
   },
+  "jump-desktop": {
+    "kind": "installer",
+    "source": "https://mirror.jumpdesktop.com/downloads/viewer/JumpDesktopMac-10.15.46.zip",
+    "sha256": "dddf33b829962c4829b7059fbe095b7bad2d2d690e4c25a21c0654b0523389f3"
+  },
   "kap": {
     "kind": "installer",
     "source": "https://github.com/wulkano/kap/releases/download/v3.6.0/Kap-3.6.0-arm64.dmg",
@@ -658,6 +678,11 @@
     "kind": "installer",
     "source": "https://github.com/crystalidea/macs-fan-control/releases/download/v1.5.23/macsfancontrol.zip",
     "sha256": "696bc499abfdb951d5dae8bb8190a66e7214b49d6b3b5f57b47e05214d7dc0bf"
+  },
+  "mactracker": {
+    "kind": "installer",
+    "source": "https://mactracker.ca/downloads/Mactracker_8.4.zip",
+    "sha256": "a95c80a2a27f73bebaf5e6b5b4b66b7daf06040705afd135903cf90a3a06d280"
   },
   "macusb": {
     "kind": "installer",
@@ -939,6 +964,11 @@
     "source": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.aarch64.dmg",
     "sha256": "51095b100a1480a783870d866256f8f34bc3b16bf5136cb1c3df586eb3ad49f8"
   },
+  "rapidapi": {
+    "kind": "installer",
+    "source": "https://cdn-builds.paw.cloud/paw/RapidAPI-4.5.5.zip",
+    "sha256": "2dde42de3aa347bef141caca2e9d70f866f0b457084b9ed3f3a38e7ddb7d05ad"
+  },
   "raycast": {
     "kind": "installer",
     "source": "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0",
@@ -983,6 +1013,11 @@
     "kind": "installer",
     "source": "https://download2.gluonhq.com/scenebuilder/27.0.0/install/mac/SceneBuilder-27.0.0-aarch64.dmg",
     "sha256": "be32a9d907f6ac7fd716ff8c9d7de0730e2154cb82209dc7d580f3394e2067cd"
+  },
+  "scribus": {
+    "kind": "installer",
+    "source": "https://downloads.sourceforge.net/scribus/scribus/1.6.7/scribus-1.6.7-arm64.dmg",
+    "sha256": "feae9fa0bfeeb6c372d1ad690daa52ade02a0dafbe637950c4279f0b82cfdf37"
   },
   "scroll-reverser": {
     "kind": "installer",
@@ -1043,6 +1078,11 @@
     "kind": "installer",
     "source": "https://download.sublimetext.com/sublime_text_build_4215_mac.zip",
     "sha256": "04fe254def3873fd091ef2fa46f9bcddd1394d1728b892a07965990bdb563f1f"
+  },
+  "supercollider": {
+    "kind": "installer",
+    "source": "https://github.com/supercollider/supercollider/releases/download/Version-3.14.1/SuperCollider-3.14.1-macOS-universal.dmg",
+    "sha256": "65303fe3dac7e96510ec533cb5d1e0b2c533bf06800c2de7c84f71eefb96a624"
   },
   "superwhisper": {
     "kind": "installer",
@@ -1124,6 +1164,11 @@
     "source": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg",
     "sha256": "ffa42a76990dc7529dce759b533ab6b4d18e972e260ba4deabdb35119c953e94"
   },
+  "tower": {
+    "kind": "installer",
+    "source": "https://www.git-tower.com/apps/tower3-mac/568-1befb557/Tower-18.5-568.zip",
+    "sha256": "cda0115ddd7c24874b78be53a0378bc347d44c414b1c77a61b1e71331e147f4d"
+  },
   "transmit": {
     "kind": "installer",
     "source": "https://download-cdn.panic.com/transmit/Transmit%205.11.7.zip",
@@ -1183,6 +1228,11 @@
     "kind": "installer",
     "source": "https://github.com/insidegui/VirtualBuddy/releases/download/2.2.1/VirtualBuddy_v2.2.1-430.dmg",
     "sha256": "49e75f0f7f89cc8e4ce0788ff6ee5b5749536bca6e7cf4bb0c3af47891f43d00"
+  },
+  "viscosity": {
+    "kind": "installer",
+    "source": "https://swupdate.sparklabs.com/download/mac/release/viscosity/Viscosity%201.13.3.dmg",
+    "sha256": "e909f79d66880b8124b3210b6df9fce99546175e28bcee6b82be4d8fff8fc61e"
   },
   "vlc": {
     "kind": "installer",

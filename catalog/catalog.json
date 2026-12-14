@@ -395,6 +395,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "apparency",
+        "name": "Apparency",
+        "bundle_id": "com.mothersruin.Apparency",
+        "install_path": "/Applications/Apparency.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/apparency.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.mothersruin.com/software/archives/Apparency-3.5.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "936EB786NH",
+        "sha256_universal": "6c497a59b6258c50e57dd96312f392cfeb06518258c1e6f72d8c21dae54c5a6b",
+        "blocking_processes": [],
+        "vendor": "Mothersruin",
+        "homepage_url": "https://www.mothersruin.com/software/Apparency/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/apparency.png",
+        "logo_sha256": "b4adf407b736f1da528a61b2687984ee235ee1625b2574935f2eaea419a67fb6",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "appcleaner",
         "name": "AppCleaner",
         "bundle_id": "net.freemacsoft.AppCleaner",
@@ -739,6 +767,37 @@
         "tags": [
           "utility",
           "display"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "bettershot",
+        "name": "BetterShot",
+        "bundle_id": "com.kartiklabhshetwar.bettershot",
+        "install_path": "/Applications/BetterShot.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bettershot.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/KartikLabhshetwar/better-shot/releases/download/v0.5.9/BetterShot-0.5.9_arm64.dmg",
+          "x86_64": "https://github.com/KartikLabhshetwar/better-shot/releases/download/v0.5.9/BetterShot-0.5.9_x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "8JL39GK2DC",
+        "sha256_arm64": "38a2a63c35f1ebf5ce6460eb5229fede12bc96f80edb1eff2066a1a31f525348",
+        "sha256_x86_64": "a1959fb6d2dd835bf7ebb0190fa3bce6531294675dd425bf90df3ad6e444d2e0",
+        "blocking_processes": [],
+        "vendor": "Bettershot",
+        "homepage_url": "https://bettershot.site/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bettershot.png",
+        "logo_sha256": "78294d44e179e87c8a46e8766ee18ece50caa5b0df632e503871e5a1fa8a424b",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -1092,6 +1151,36 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "camunda-modeler",
+        "name": "Camunda Modeler",
+        "bundle_id": "com.camunda.CamundaModeler",
+        "install_path": "/Applications/Camunda Modeler.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/camunda-modeler.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://downloads.camunda.cloud/release/camunda-modeler/5.54.0/camunda-modeler-5.54.0-mac-arm64.dmg",
+          "x86_64": "https://downloads.camunda.cloud/release/camunda-modeler/5.54.0/camunda-modeler-5.54.0-mac-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3JVGD57JQZ",
+        "sha256_arm64": "3f5922dbd2851227cd66125d911be213ae76917262a796d8d4893cfd7f08f3cf",
+        "sha256_x86_64": "ef0c9cf693fa9554578eb66c6a5d89688d467b31a12aca56e09ba78b5123daff",
+        "blocking_processes": [],
+        "vendor": "Camunda",
+        "homepage_url": "https://camunda.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/camunda-modeler.png",
+        "logo_sha256": "b491d57f1e6611728a952e80196ba807ed10555d09639609f93131b59f564617",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -3647,6 +3736,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "jump-desktop",
+        "name": "Jump Desktop",
+        "bundle_id": "com.p5sys.jump.mac.viewer.web",
+        "install_path": "/Applications/Jump Desktop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/jump-desktop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://mirror.jumpdesktop.com/downloads/viewer/JumpDesktopMac-10.15.46.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "2HCKV38EEC",
+        "sha256_universal": "6e4db1e0ae5bb2f8a6f2829273a5947be1502d3fea651e7c317614b6e1a173c0",
+        "blocking_processes": [],
+        "vendor": "Jumpdesktop",
+        "homepage_url": "https://jumpdesktop.com/#jdmac",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jump-desktop.png",
+        "logo_sha256": "dddf33b829962c4829b7059fbe095b7bad2d2d690e4c25a21c0654b0523389f3",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "kap",
         "name": "Kap",
         "bundle_id": "com.wulkano.kap",
@@ -4238,6 +4356,36 @@
         "tags": [
           "utility",
           "fan-control"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "mactracker",
+        "name": "Mactracker",
+        "bundle_id": "com.mactrackerapp.Mactracker",
+        "install_path": "/Applications/Mactracker.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mactracker.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://mactracker.ca/downloads/Mactracker_8.4.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "63TP32R3AB",
+        "sha256_universal": "989615d7f1cb7eebc46d0a5457bf2b3afca0d0c34faedb6433ad3c12ed4e0c1b",
+        "blocking_processes": [],
+        "vendor": "Mactracker",
+        "homepage_url": "https://mactracker.ca/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mactracker.png",
+        "logo_sha256": "a95c80a2a27f73bebaf5e6b5b4b66b7daf06040705afd135903cf90a3a06d280",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "ai"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -6019,6 +6167,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "rapidapi",
+        "name": "RapidAPI",
+        "bundle_id": "com.luckymarmot.Paw",
+        "install_path": "/Applications/RapidAPI.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rapidapi.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn-builds.paw.cloud/paw/RapidAPI-4.5.5.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "84599RL58A",
+        "sha256_universal": "d5447b2e3ff87dd870608be55a3b28f2d1833bed2c1fc5e48b2b173768baffbf",
+        "blocking_processes": [],
+        "vendor": "Paw",
+        "homepage_url": "https://paw.cloud/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rapidapi.png",
+        "logo_sha256": "2dde42de3aa347bef141caca2e9d70f866f0b457084b9ed3f3a38e7ddb7d05ad",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "raycast",
         "name": "Raycast",
         "bundle_id": "com.raycast.macos",
@@ -6295,6 +6472,36 @@
         "tags": [
           "developer-tools",
           "javafx"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "scribus",
+        "name": "Scribus",
+        "bundle_id": "net.scribus",
+        "install_path": "/Applications/Scribus.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/scribus.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://downloads.sourceforge.net/scribus/scribus/1.6.7/scribus-1.6.7-arm64.dmg",
+          "x86_64": "https://downloads.sourceforge.net/scribus/scribus/1.6.7/scribus-1.6.7-linux-x86_64.AppImage"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "627FV4LMG7",
+        "sha256_arm64": "46729a3bdc0e432bd3cfbae508da401aeb9f7a0159a7a03f3fef1de631557ac6",
+        "sha256_x86_64": "aa2c175b7ff6676f5e94460635d16b233da11c11ec1a37648359808684df2fc2",
+        "blocking_processes": [],
+        "vendor": "Scribus",
+        "homepage_url": "https://www.scribus.net/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scribus.png",
+        "logo_sha256": "feae9fa0bfeeb6c372d1ad690daa52ade02a0dafbe637950c4279f0b82cfdf37",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -6684,6 +6891,34 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "supercollider",
+        "name": "SuperCollider",
+        "bundle_id": "net.sourceforge.supercollider",
+        "install_path": "/Applications/SuperCollider.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/supercollider.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/supercollider/supercollider/releases/download/Version-3.14.1/SuperCollider-3.14.1-macOS-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HE5VJFE9E4",
+        "sha256_universal": "ed264b32752d27fc86e506dd0a7eb36de7c19ebce73c3fdf2ed5514f8c73f02e",
+        "blocking_processes": [],
+        "vendor": "Github",
+        "homepage_url": "https://supercollider.github.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/supercollider.png",
+        "logo_sha256": "65303fe3dac7e96510ec533cb5d1e0b2c533bf06800c2de7c84f71eefb96a624",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7192,6 +7427,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "tower",
+        "name": "Tower",
+        "bundle_id": "com.fournova.Tower3",
+        "install_path": "/Applications/Tower.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tower.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://www.git-tower.com/apps/tower3-mac/568-1befb557/Tower-18.5-568.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "UN97WY764J",
+        "sha256_universal": "950898ff838223c99851c0409382d5632e336df45b6f8f8a4c55275b2094a2c0",
+        "blocking_processes": [],
+        "vendor": "Git Tower",
+        "homepage_url": "https://www.git-tower.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tower.png",
+        "logo_sha256": "cda0115ddd7c24874b78be53a0378bc347d44c414b1c77a61b1e71331e147f4d",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "transmit",
         "name": "Transmit",
         "bundle_id": "com.panic.Transmit",
@@ -7557,6 +7823,36 @@
         "tags": [
           "developer-tools",
           "virtualization"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "viscosity",
+        "name": "Viscosity",
+        "bundle_id": "com.viscosityvpn.Viscosity",
+        "install_path": "/Applications/Viscosity.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/viscosity.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://swupdate.sparklabs.com/download/mac/release/viscosity/Viscosity%201.13.3.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "34XR7GXFPX",
+        "sha256_universal": "04babd968d35c9ebd1066fe7786454443ccf734a72777b8f91cafc0efb4866ef",
+        "blocking_processes": [],
+        "vendor": "Sparklabs",
+        "homepage_url": "https://www.sparklabs.com/viscosity/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/viscosity.png",
+        "logo_sha256": "e909f79d66880b8124b3210b6df9fce99546175e28bcee6b82be4d8fff8fc61e",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -8278,6 +8574,6 @@
       }
     ]
   },
-  "signature": "0b38d4d6d51a7a2b5ec0cdbbaeae0afccd27e7e06f16dcb874d09b656b95213ccbb3141e9b63df6c69ec137f00c96092e797c7458a3a481d031772f81f71150b",
-  "generated_at": "2026-12-14T00:43:17.849231Z"
+  "signature": "70cb2a50ddbb2d09c4f34c11b500520f2e0470009e551acafd0ee2ef87e9dda00e3615e6517a1cac6707b0235134fdd1081ca08d15bb3755a603c112040ac901",
+  "generated_at": "2026-12-14T00:46:39.309441Z"
 }

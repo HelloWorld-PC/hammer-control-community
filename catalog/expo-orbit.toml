@@ -1,0 +1,22 @@
+id = "expo-orbit"
+name = "Expo Orbit"
+bundle_id = "dev.expo.orbit"
+install_path = "/Applications/Expo Orbit.app"
+installer_type = "zip"
+expected_team_id = "C8D8QTF339"
+
+vendor = "Expo"
+homepage_url = "https://github.com/expo/orbit/"
+category = "developer_tool"
+tags = ["developer-tools", "mobile", "react-native"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/expo-orbit.png"
+logo_sha256 = "d98f821269e30ca94e855cd99bc7285a6d6d93eddb09f97587df58938d6847db"
+[download_url]
+universal = "https://github.com/expo/orbit/releases/download/expo-orbit-v2.10.0/expo-orbit.v2.10.0-macos.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/expo-orbit.json"
+json_pointer = "/version"

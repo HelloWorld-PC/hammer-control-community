@@ -129,6 +129,11 @@
     "source": "https://github.com/ianyh/Amethyst/releases/download/v0.25.1/Amethyst.zip",
     "sha256": "41d7eaa25f62a463a4b6f8aeb3722e8611aae9aa18f2917139c21158fc3ab3ed"
   },
+  "amneziavpn": {
+    "kind": "installer",
+    "source": "https://github.com/amnezia-vpn/amnezia-client/releases/download/5.1.1.10/AmneziaVPN_5.1.1.10_macos_x64.pkg",
+    "sha256": "6c1a9dbe043209d095d505ab0286df0bf17f09872465666ea786a3c376200bcc"
+  },
   "android-file-transfer": {
     "kind": "installer",
     "source": "https://dl.google.com/dl/androidjumper/mtp/5071136/androidfiletransfer.dmg",
@@ -178,6 +183,11 @@
     "kind": "installer",
     "source": "https://www.freemacsoft.net/downloads/AppCleaner_3.7.zip",
     "sha256": "23b2ce5ee05af5f1f667c239eb984387a8a3c545a0dc52db1940e390809198cc"
+  },
+  "appium-inspector": {
+    "kind": "installer",
+    "source": "https://github.com/appium/appium-inspector/releases/download/v2026.7.1/Appium-Inspector-2026.7.1-mac-arm64.zip",
+    "sha256": "76c731ca03bc7e7ea016c6c1a81bc25e3589dde1386eab62f2ff991073e701c6"
   },
   "aquaskk": {
     "kind": "installer",
@@ -469,10 +479,20 @@
     "source": "https://downloads.claude.ai/releases/darwin/universal/19.9903.1/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip",
     "sha256": "ef2f2681f5fef0d71d0711cd61427429a0e0fd4ebbdbc3e10b2be2e59a701f83"
   },
+  "claude-devtools": {
+    "kind": "installer",
+    "source": "https://github.com/matt1398/claude-devtools/releases/download/v0.5.0/claude-devtools-0.5.0-arm64.dmg",
+    "sha256": "327c42433bf47db0cb3073b22b0cf1509c8823e81292fe2f713954de817f6b0e"
+  },
   "claudebar": {
     "kind": "installer",
     "source": "https://github.com/tddworks/ClaudeBar/releases/download/v0.5.38/ClaudeBar-0.5.38.dmg",
     "sha256": "044dd728d2019d84e5c0faf648a2ab01492a3472710fef0ec4eca5968704fedb"
+  },
+  "cleanmymac": {
+    "kind": "installer",
+    "source": "https://updates.cleanmymac.com/com.macpaw.cleanmymac5/releases/CleanMyMac5_50705.0.2612010949.zip",
+    "sha256": "3f06518e027378bb0e6b9b3051175cd10b55fe2ed8b57fbb6a84920023a48c2b"
   },
   "cleanshot-x": {
     "kind": "installer",
@@ -629,6 +649,11 @@
     "source": "https://windsurf-stable.codeiumdata.com/darwin-arm64-dmg/stable/a165b2eb0a68542b92a3c89cc68b4700e819a409/Devin-darwin-arm64-3.14.30833.dmg",
     "sha256": "a9cf529f7257cd07c59c440ebe0fad5354996377adb0107a411d4135db8f70b4"
   },
+  "devtoys": {
+    "kind": "installer",
+    "source": "https://github.com/DevToys-app/DevToys/releases/download/v2.0.9.0/devtoys_osx_arm64.zip",
+    "sha256": "b9cb6b372855a584d866c1469e99a7eb909fc7d3ca227939f3c6edfd8a6e45ff"
+  },
   "discord": {
     "kind": "installer",
     "source": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg",
@@ -704,10 +729,20 @@
     "source": "https://github.com/cars10/elasticvue/releases/download/v2.0.1/elasticvue_2.0.1_aarch64.dmg",
     "sha256": "499c4b087aba9c8965b94fb40e9258ff2da12cdc18ebc91ad963ac752e9ea164"
   },
+  "electerm": {
+    "kind": "installer",
+    "source": "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.5.8/electerm-6.5.8-mac-arm64.dmg",
+    "sha256": "72e09ecc99f5e47ee8b35b8a79444d33ffeadae7efc6653b1cc621690ac5ffbf"
+  },
   "element": {
     "kind": "installer",
     "source": "https://packages.element.io/desktop/update/macos/Element-1.12.36-universal-mac.zip",
     "sha256": "8b6e8d25e3b7389241de390651d451861575c4181acf9cb526092ba1dad09584"
+  },
+  "elgato-stream-deck": {
+    "kind": "installer",
+    "source": "https://edge.elgato.com/egc/macos/sd/Stream_Deck_8.0.0.24582.pkg",
+    "sha256": "c848be49d844c4720afd71bd2341beb10ad0ffe1cd78fc832727fb42f1b49fcf"
   },
   "emdash": {
     "kind": "installer",
@@ -1989,6 +2024,11 @@
     "source": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip",
     "sha256": "9fb79cf310a88fa6bd30a5de9fa3ef8dff3733f332e0f2e9b9fa8cc5a2516c6d"
   },
+  "setapp": {
+    "kind": "installer",
+    "source": "https://dl.devmate.com/com.setapp.DesktopClient/169/1796933560/Setapp-169.zip",
+    "sha256": "9dff8f80ac4f358d6530bc22044b042f8b06a58d00aa21788df5665d0967de0d"
+  },
   "sfm": {
     "kind": "installer",
     "source": "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/SFM-1.14.9-Universal.pkg",
@@ -2033,6 +2073,11 @@
     "kind": "installer",
     "source": "https://download.snipaste.com/archives/Snipaste-2.11.3.dmg",
     "sha256": "4fd7077ccfc1b43bb1829527c796f7102eb81fb065c693c913a7ceb4f2b45916"
+  },
+  "soundsource": {
+    "kind": "installer",
+    "source": "https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip",
+    "sha256": "0299bc2dfb8bbbeb680ea9e8a1b0b9885f834ea823325ce655fdc0b038171101"
   },
   "sourcetree": {
     "kind": "installer",
@@ -2243,6 +2288,11 @@
     "kind": "installer",
     "source": "https://www.git-tower.com/apps/tower3-mac/568-1befb557/Tower-18.5-568.zip",
     "sha256": "cda0115ddd7c24874b78be53a0378bc347d44c414b1c77a61b1e71331e147f4d"
+  },
+  "tradingview": {
+    "kind": "installer",
+    "source": "https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg",
+    "sha256": "e3a0d628faa6cb6f3bdf7039ec6c6d187c59ba2e260580bac61268e2c75e789b"
   },
   "transfer": {
     "kind": "installer",

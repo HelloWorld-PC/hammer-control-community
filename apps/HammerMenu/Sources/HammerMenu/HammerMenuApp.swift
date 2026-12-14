@@ -81,6 +81,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             action: #selector(checkForUpdates),
             keyEquivalent: ""
         )
+
+        #if ENTERPRISE
+            let downloadUpdate = NSMenuItem(
+                title: "Download latest version…",
+                action: #selector(downloadLatestEnterprise),
+                keyEquivalent: ""
+            )
+        #endif
         let quit = NSMenuItem(
             title: "Quit \(Brand.displayName)",
             action: #selector(quit),
@@ -92,6 +100,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(status)
         menu.addItem(updates)
+
+        #if ENTERPRISE
+            menu.addItem(downloadUpdate)
+        #endif
 
         #if !ENTERPRISE
             menu.addItem(.separator())
@@ -173,6 +185,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.openSettingsOnNextShow = true
         showPopover()
     }
+
+    #if ENTERPRISE
+        @objc private func downloadLatestEnterprise() {
+            model.downloadLatestEnterprise()
+        }
+    #endif
 
     @objc private func checkStatusNow() {
         model.showOverviewOnNextShow = true

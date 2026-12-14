@@ -327,9 +327,18 @@ struct SettingsView: View {
                     }
 
                     if !model.capabilities.selfUpdate {
-                        Text("Updates are managed by your administrator.")
+                        Button {
+                            model.downloadLatestEnterprise()
+                        } label: {
+                            Label("Download latest version", systemImage: "arrow.down.circle")
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+
+                        Text("Opens the control plane download for your organization. Installer finishes the update.")
                             .font(.system(size: 10))
                             .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
 
                     if let message = model.updateCheckMessage {

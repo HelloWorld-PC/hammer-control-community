@@ -818,6 +818,27 @@ final class StatusModel: ObservableObject {
         refreshTask = nil
     }
 
+    var enterpriseDownloadURL: URL? {
+        let base = enrollment?.dashboardURL
+            ?? Config.hammerURL?.absoluteString
+            ?? "https://app.hammercontrol.com"
+
+        guard let url = URL(string: base.trimmingCharacters(in: .whitespacesAndNewlines)) else {
+            return nil
+        }
+
+        return url.appendingPathComponent("downloads/macos/enterprise")
+    }
+
+    func downloadLatestEnterprise() {
+        guard let url = enterpriseDownloadURL else {
+            error = "The control plane URL is not configured."
+            return
+        }
+
+        NSWorkspace.shared.open(url)
+    }
+
     func openHammerControl() {
         if let url = Config.hammerURL {
             NSWorkspace.shared.open(url)

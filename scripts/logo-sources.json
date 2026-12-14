@@ -64,6 +64,16 @@
     "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Publisher%202%20Affinity%20Store%203782.zip",
     "sha256": "a0d5cec9f4fd5fd23b324c50d064f1a4de9cd871c565a6fb7e805d6737027de9"
   },
+  "agentsview": {
+    "kind": "installer",
+    "source": "https://github.com/kenn-io/agentsview/releases/download/v0.51.0/AgentsView_0.51.0_aarch64.dmg",
+    "sha256": "428e10fb45d1ec3d151439dfcaacce6fc722a8c7d281292a462e70dcdbb3f586"
+  },
+  "aionui": {
+    "kind": "installer",
+    "source": "https://static.aionui.com/releases/2.2.2/AionUi-2.2.2-mac-arm64.dmg",
+    "sha256": "dac47a97e1daaa73d1e915ab411213705175f77df3717ed6e284671fdea22cb5"
+  },
   "aircall": {
     "kind": "installer",
     "source": "https://download-electron.aircall.io/Aircall-3.1.66.dmg",
@@ -1209,6 +1219,11 @@
     "source": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.77/Markdown-Preview.dmg",
     "sha256": "45a57c87aede4835c45c46d2500ed057dd3c479da205094246e502cdf106d2bb"
   },
+  "marta": {
+    "kind": "installer",
+    "source": "https://updates.marta.sh/release/Marta-0.8.2.dmg",
+    "sha256": "1d00a2b2459f75298b6ae590d258299b5b0135a09375aefa6ec8fccbfa0e3313"
+  },
   "mattermost": {
     "kind": "installer",
     "source": "https://releases.mattermost.com/desktop/6.4.1/mattermost-desktop-6.4.1-mac-arm64.zip",
@@ -1308,6 +1323,11 @@
     "kind": "installer",
     "source": "https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-macos-aarch64.dmg",
     "sha256": "370c0afe8423bc6e2a593506b251a17ffdb68abb4fffb797ac3c06c180a96d02"
+  },
+  "mullvad-vpn": {
+    "kind": "installer",
+    "source": "https://cdn.mullvad.net/app/desktop/releases/2026.6/MullvadVPN-2026.6.pkg",
+    "sha256": "54330b6b444302dba5e15d3bda93a49673fe4665641d31d40c27bac6c2692b75"
   },
   "mysqlworkbench": {
     "kind": "installer",
@@ -1663,6 +1683,11 @@
     "kind": "installer",
     "source": "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0",
     "sha256": "ea2a0fac72608bd3197bcf8f2527c897bfbc42d6c4120c62aee07b2f366b72b1"
+  },
+  "realvnc-viewer": {
+    "kind": "installer",
+    "source": "https://downloads.realvnc.com/download/file/realvnc-connect-viewer/RealVNC-Connect-Viewer-8.6.2-MacOSX-universal.pkg",
+    "sha256": "d842e885f57e00c160e72660c5560fa24a16adfae521ceaebe64050036fe925e"
   },
   "reaper": {
     "kind": "installer",

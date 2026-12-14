@@ -1,0 +1,24 @@
+id = "marta"
+name = "Marta"
+bundle_id = "org.yanex.marta"
+install_path = "/Applications/Marta.app"
+installer_type = "dmg"
+expected_team_id = "PYJ26U4KNX"
+
+vendor = "Marta"
+homepage_url = "https://marta.sh/"
+category = "utility"
+tags = ["utility", "file-manager"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/marta.png"
+logo_sha256 = "1d00a2b2459f75298b6ae590d258299b5b0135a09375aefa6ec8fccbfa0e3313"
+sha256_universal = "960f3529c099a6e1429dbb15ab120c09ab9d76c6424133a18bdb954c4465bdb6"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://updates.marta.sh/release/Marta-0.8.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/marta.json"
+json_pointer = "/version"

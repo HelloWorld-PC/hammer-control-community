@@ -17,20 +17,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Refuse the development catalog key
+      - name: Check the release catalog key
         env:
-          KEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
           PQ_KEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
         run: |
-          if [ -z "$KEY" ]; then
-            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is not set. Refusing to release."
+          if [ -z "$PQ_KEY" ]; then
+            echo "::error::PATCH_ENGINE_PQ_PUBKEY is not set. Refusing to release."
             exit 1
           fi
-          if [ "$KEY" = "$(cat catalog/catalog.pub)" ]; then
-            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is the development key. Refusing to release."
-            exit 1
-          fi
-          if [ -n "$PQ_KEY" ] && [ ${#PQ_KEY} -ne 3904 ]; then
+          if [ ${#PQ_KEY} -ne 3904 ]; then
             echo "::error::PATCH_ENGINE_PQ_PUBKEY must be 1952 bytes of hex."
             exit 1
           fi
@@ -80,29 +75,24 @@ jobs:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
       - name: Check the release catalog key
         env:
-          KEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
+          PQ_KEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
         run: |
-          if [ -z "$KEY" ]; then
-            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is not set. Refusing to embed the development catalog key."
-            exit 1
-          fi
-          if [ "$KEY" = "$(cat catalog/catalog.pub)" ]; then
-            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is the development key. Use the protected release key."
+          if [ -z "$PQ_KEY" ]; then
+            echo "::error::PATCH_ENGINE_PQ_PUBKEY is not set. Refusing to build."
             exit 1
           fi
       - name: Build universal binaries
         env:
-          PATCH_ENGINE_CATALOG_PUBKEY: ${{ vars.PATCH_ENGINE_CATALOG_PUBKEY }}
           PATCH_ENGINE_PQ_PUBKEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
           # The helper only gets a Team ID when signing is enabled, so a
           # half-configured release cannot ship a helper that expects one.
           PATCH_ENGINE_TEAM_ID: ${{ vars.PATCH_ENGINE_PKG_SIGNING == 'true' && vars.PATCH_ENGINE_TEAM_ID || '' }}
         run: |
-          if [ -z "${PATCH_ENGINE_CATALOG_PUBKEY:-}" ]; then
-            echo "::error::PATCH_ENGINE_CATALOG_PUBKEY is not set."
+          if [ -z "${PATCH_ENGINE_PQ_PUBKEY:-}" ]; then
+            echo "::error::PATCH_ENGINE_PQ_PUBKEY is not set."
             exit 1
           fi
-          export PATCH_ENGINE_CATALOG_PUBKEY
+          export PATCH_ENGINE_PQ_PUBKEY
           if [ -z "${PATCH_ENGINE_TEAM_ID:-}" ]; then
             unset PATCH_ENGINE_TEAM_ID
           fi

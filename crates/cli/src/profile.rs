@@ -26,8 +26,8 @@ pub struct Profile {
     pub blocked_apps: Option<Vec<String>>,
     pub app_overrides: Option<BTreeMap<String, PolicyOverride>>,
     pub catalog_url: Option<String>,
-    /// Public key for a per-environment signed catalog.
-    pub catalog_public_key: Option<String>,
+    /// ML-DSA public key for a per-environment signed catalog.
+    pub catalog_pq_public_key: Option<String>,
     /// Managed fleet check interval in hours. Only the managed profile sets it.
     pub check_interval_hours: u32,
     /// Control plane base URL for status reporting.
@@ -44,7 +44,7 @@ impl Default for Profile {
             blocked_apps: None,
             app_overrides: None,
             catalog_url: None,
-            catalog_public_key: None,
+            catalog_pq_public_key: None,
             check_interval_hours: DEFAULT_CHECK_INTERVAL_HOURS,
             control_plane_url: None,
             ingest_token: None,
@@ -103,12 +103,12 @@ impl Profile {
                     .to_string(),
             ),
         };
-        let catalog_public_key = match dict.get("catalog_public_key") {
+        let catalog_pq_public_key = match dict.get("catalog_pq_public_key") {
             None => None,
             Some(value) => Some(
                 value
                     .as_string()
-                    .ok_or("profile catalog_public_key must be a string")?
+                    .ok_or("profile catalog_pq_public_key must be a string")?
                     .to_string(),
             ),
         };
@@ -138,7 +138,7 @@ impl Profile {
             blocked_apps,
             app_overrides,
             catalog_url,
-            catalog_public_key,
+            catalog_pq_public_key,
             check_interval_hours,
             control_plane_url,
             ingest_token,
@@ -412,10 +412,8 @@ mod tests {
             plist::Value::from("https://example.com/catalog.json"),
         );
         dict.insert(
-            "catalog_public_key".into(),
-            plist::Value::from(
-                "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".to_string(),
-            ),
+            "catalog_pq_public_key".into(),
+            plist::Value::from("ab".repeat(1952)),
         );
         dict.insert(
             "control_plane_url".into(),
@@ -451,9 +449,10 @@ mod tests {
             profile.catalog_url.as_deref(),
             Some("https://example.com/catalog.json")
         );
+        let expected_pq_key = "ab".repeat(1952);
         assert_eq!(
-            profile.catalog_public_key.as_deref(),
-            Some("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+            profile.catalog_pq_public_key.as_deref(),
+            Some(expected_pq_key.as_str())
         );
         let override_policy = profile
             .app_overrides

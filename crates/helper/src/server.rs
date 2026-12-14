@@ -143,6 +143,7 @@ async fn handle_connection(stream: UnixStream, staging: &Path, cache: &Path) -> 
 fn install_spec(
     request: &InstallRequest,
     keys: &[patch_engine_core::VerifyingKey],
+    pq_keys: &[Vec<u8>],
 ) -> Result<InstallSpec> {
     // The request is not the trust anchor. Verify the signed catalog and take
     // the install spec from the catalog entry, not from the caller.
@@ -154,12 +155,10 @@ fn install_spec(
         ml_dsa_65: request.catalog_ml_dsa_65.clone(),
     };
 
-    let pq_keys = manifest::embedded_pq_public_keys()?;
-
     if pq_keys.is_empty() {
         signed.verify_any(keys)?;
     } else {
-        signed.verify_pq_any(&pq_keys)?;
+        signed.verify_pq_any(pq_keys)?;
     }
 
     let entry = signed
@@ -205,11 +204,21 @@ fn process_request(
 ) -> Result<(String, Option<String>)> {
     let keys = manifest::embedded_public_keys()?;
 
-    if keys.is_empty() {
+    // The managed profile is root-owned, so its ML-DSA key is trusted for the
+    // per-environment catalog exactly like the embedded release key.
+    let mut pq_keys = manifest::embedded_pq_public_keys()?;
+
+    for key in manifest::managed_pq_public_keys()? {
+        if !pq_keys.iter().any(|existing| existing == &key) {
+            pq_keys.push(key);
+        }
+    }
+
+    if keys.is_empty() && pq_keys.is_empty() {
         return Err("the helper was built without a catalog public key".into());
     }
 
-    let spec = install_spec(request, &keys)?;
+    let spec = install_spec(request, &keys, &pq_keys)?;
     spec.validate()?;
 
     let request_dir = staging.join(&request.request_id);
@@ -412,19 +421,19 @@ mod tests {
             catalog_ml_dsa_65: None,
         };
 
-        let spec = install_spec(&request, &[verifying]).unwrap();
+        let spec = install_spec(&request, &[verifying], &[]).unwrap();
         assert_eq!(spec.app_id, "slack");
         assert_eq!(spec.install_path, "/Applications/Slack.app");
 
         // A different path in the request cannot change the signed entry.
         let mut tampered = request.clone();
         tampered.install_path = "/usr/local/Slack.app".into();
-        assert!(install_spec(&tampered, &[verifying]).is_err());
+        assert!(install_spec(&tampered, &[verifying], &[]).is_err());
 
         // A bad signature is rejected before any comparison.
         let mut unsigned = request;
         unsigned.catalog_signature = Some("00".repeat(64));
-        assert!(install_spec(&unsigned, &[verifying]).is_err());
+        assert!(install_spec(&unsigned, &[verifying], &[]).is_err());
     }
 
     #[test]

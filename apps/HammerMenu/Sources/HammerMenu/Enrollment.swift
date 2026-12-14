@@ -31,6 +31,8 @@ struct Enrollment: Codable, Sendable {
     let dashboardURL: String
     let ingestToken: String
     let catalogURL: String?
+    /// ML-DSA-65 key for the environment catalog, from the enrollment claim.
+    let catalogPQPublicKey: String?
     let reportIntervalHours: Int
     let enrolledAt: String
 
@@ -41,6 +43,7 @@ struct Enrollment: Codable, Sendable {
         case dashboardURL = "dashboard_url"
         case ingestToken = "ingest_token"
         case catalogURL = "catalog_url"
+        case catalogPQPublicKey = "catalog_pq_public_key"
         case reportIntervalHours = "report_interval_hours"
         case enrolledAt = "enrolled_at"
     }

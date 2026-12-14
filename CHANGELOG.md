@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-14
+
+### Added
+
+- The managed profile can carry an ML-DSA-65 `catalog_pq_public_key`. The engine and the root helper trust it for the per-environment catalog, so organization catalogs with approved versions work on PQ builds.
+- The root helper reads the environment key from the root-owned managed profile and never from an install request.
+- A self-serve Mac writes the environment key to a root-owned file that the helper trusts, so root installs work without MDM.
+- `patch-engine license-verify` verifies an enterprise license with ML-DSA-65, which lets the app verify licenses on macOS 13 where CryptoKit has no FIPS 204 support.
+- The app also accepts a legacy 64-byte Ed25519 license while the fleet moves to ML-DSA. Remove that path once every Mac is on 0.3.3.
+
+### Changed
+
+- The profile `catalog_public_key` field is removed. Environment catalogs are ML-DSA-65 only.
+
 ## [0.3.2] - 2026-12-14
 
 ### Added

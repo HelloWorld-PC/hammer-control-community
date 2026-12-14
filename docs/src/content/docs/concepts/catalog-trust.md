@@ -59,11 +59,19 @@ The `release-catalog` CI job covers the multi-key path: a catalog signed with ei
 
 ## Per-environment catalogs
 
-A managed profile can carry a `catalog_public_key`. The control plane uses it to
-publish a per-environment catalog signed with that organization's key, containing
-the approved versions for that environment. The agent trusts the profile key in
-addition to the embedded release key, so the upstream catalog and the
-environment catalog both verify.
+A managed profile can carry a `catalog_pq_public_key`. The control plane uses it
+to publish a per-environment catalog signed with ML-DSA-65 and that
+organization's key, containing the approved versions for that environment. The
+agent and the root helper trust the profile key in addition to the embedded
+release key, so the upstream catalog and the environment catalog both verify.
+The root helper reads the key from the same root-owned profile, so it does not
+trust a key passed by an unprivileged caller.
+
+A self-serve Mac enrolled with a one-time code has no managed profile. The app
+passes the environment key from the enrollment claim to the engine in
+`PATCH_ENGINE_CATALOG_PQ_PUBKEY` and writes it, with administrator approval, to
+`/Library/Application Support/Hammer Control/catalog.pq.pub`. The root helper
+reads that root-owned file, so root installs work without MDM.
 
 The private key never leaves the control plane. The public key is delivered
 inside the root-owned Jamf profile, the same trust boundary as the rest of the

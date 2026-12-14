@@ -153,7 +153,8 @@ final class StatusModel: ObservableObject {
         let result = await ProcessRunner.run(
             executable: path,
             arguments: statusArguments,
-            timeout: 12
+            timeout: 12,
+            environment: engineEnvironment
         )
 
         switch result {
@@ -234,7 +235,7 @@ final class StatusModel: ObservableObject {
                 arguments: arguments,
                 timeout: nil,
                 handle: handle,
-                environment: Config.dialogEnvironment
+                environment: engineEnvironment
             )
 
             running = false
@@ -571,6 +572,18 @@ final class StatusModel: ObservableObject {
         UserDefaults.standard.set(enabled, forKey: notificationsKey)
     }
 
+    /// Environment passed to the engine, including the claim's catalog key on
+    /// a self-serve Mac that has no managed profile.
+    private var engineEnvironment: [String: String] {
+        var environment = Config.dialogEnvironment
+
+        if let key = enrollment?.catalogPQPublicKey, !key.isEmpty {
+            environment["PATCH_ENGINE_CATALOG_PQ_PUBKEY"] = key
+        }
+
+        return environment
+    }
+
     private var statusArguments: [String] {
         var arguments = ["status", "--json"]
 
@@ -635,12 +648,15 @@ final class StatusModel: ObservableObject {
                 dashboardURL: claim.dashboardURL ?? "https://app.hammercontrol.com",
                 ingestToken: claim.ingestToken,
                 catalogURL: claim.catalogURL,
+                catalogPQPublicKey: claim.catalogPQPublicKey,
                 reportIntervalHours: claim.reportIntervalHours,
                 enrolledAt: ISO8601DateFormatter().string(from: Date())
             )
 
             try EnrollmentStore.save(enrollment)
             self.enrollment = enrollment
+
+            installCatalogKeyForHelper(claim.catalogPQPublicKey)
 
             try Config.update([
                 "PATCH_ENGINE_BIN": Config.patchEngineBinary,
@@ -655,12 +671,33 @@ final class StatusModel: ObservableObject {
         }
     }
 
+    /// A self-serve Mac has no managed profile. Write the environment catalog
+    /// key to a root-owned file so the privileged helper trusts it too.
+    private func installCatalogKeyForHelper(_ key: String?) {
+        guard let key, !key.isEmpty, key.allSatisfy(\.isHexDigit) else {
+            return
+        }
+
+        // The key is hex, so it needs no shell quoting. Writing it inline avoids
+        // a race on a user-writable temporary file.
+        let directory = "/Library/Application Support/Hammer Control"
+        let destination = directory + "/catalog.pq.pub"
+        let source = "do shell script \"/usr/bin/install -d -m 755 '\(directory)' && /bin/echo '\(key)' > '\(destination)' && /usr/sbin/chown root:wheel '\(destination)' && /bin/chmod 644 '\(destination)'\" with administrator privileges"
+
+        var details: NSDictionary?
+        NSAppleScript(source: source)?.executeAndReturnError(&details)
+
+        if let details, details.count > 0 {
+            actionMessage = "Connected. Approve the administrator prompt next time to allow updates on this Mac."
+        }
+    }
+
     func reportEnrollment() async {
         guard capabilities.fleetReporting, case .licensed = licenseState, let enrollment else {
             return
         }
 
-        var environment = Config.dialogEnvironment
+        var environment = engineEnvironment
         environment["HAMMER_URL"] = enrollment.controlPlaneURL
         environment["HAMMER_INGEST_TOKEN"] = enrollment.ingestToken
 
@@ -880,6 +917,7 @@ private struct EnrollmentClaimResponse: Decodable {
     let dashboardURL: String?
     let ingestToken: String
     let catalogURL: String?
+    let catalogPQPublicKey: String?
     let license: EnterpriseLicense
     let reportIntervalHours: Int
 
@@ -890,6 +928,7 @@ private struct EnrollmentClaimResponse: Decodable {
         case dashboardURL = "dashboard_url"
         case ingestToken = "ingest_token"
         case catalogURL = "catalog_url"
+        case catalogPQPublicKey = "catalog_pq_public_key"
         case license
         case reportIntervalHours = "report_interval_hours"
     }

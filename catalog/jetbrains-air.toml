@@ -1,0 +1,27 @@
+# Priority import from Homebrew cask jetbrains-air.
+id = "jetbrains-air"
+name = "JetBrains Air"
+bundle_id = "com.jetbrains.air"
+install_path = "/Applications/Air.app"
+installer_type = "dmg"
+expected_team_id = "2ZEFAR8TH3"
+
+vendor = "JetBrains"
+homepage_url = "https://air.dev/"
+category = "developer_tool"
+tags = ["developer-tools", "ide"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jetbrains-air.png"
+logo_sha256 = "8e62a20e0063951ad19abf3951e975f568f3921f52cea8192f2a6027071a4252"
+sha256_arm64 = "0e491ba2c147f3ff77566cb2a85e63774dbea6591da60f4177d02432e2eb65ec"
+sha256_x86_64 = "a88b66bc83651afd75079c6d6ce27538be369edc21fa4d7e6a1523ba06bd3c3d"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://download.jetbrains.com/air/installers/macos_aarch64/Air-262.834.70-aarch64.dmg"
+x86_64 = "https://download.jetbrains.com/air/installers/macos_x64/Air-262.834.70.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/jetbrains-air.json"
+json_pointer = "/version"

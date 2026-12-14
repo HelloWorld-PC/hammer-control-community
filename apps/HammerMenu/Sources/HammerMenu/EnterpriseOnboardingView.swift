@@ -115,8 +115,7 @@ struct EnterpriseOnboardingView: View {
                         Text("Connect")
                     }
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Brand.forge)
+                .buttonStyle(PrimaryActionButtonStyle())
                 .disabled(
                     model.enrolling ||
                         code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -193,8 +192,7 @@ struct EnterpriseOnboardingView: View {
                 Text("Start using Hammer Control")
                     .frame(minWidth: 170)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(Brand.forge)
+            .buttonStyle(PrimaryActionButtonStyle())
             .disabled(model.enrollment == nil && !isLicensed)
 
             Button {

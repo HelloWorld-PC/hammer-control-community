@@ -76,8 +76,7 @@ struct HelpView: View {
                         } label: {
                             Label("Copy diagnostics and contact support", systemImage: "envelope")
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Brand.forge)
+                        .buttonStyle(PrimaryActionButtonStyle())
                         .controlSize(.small)
 
                         Button("Choose your persona") {

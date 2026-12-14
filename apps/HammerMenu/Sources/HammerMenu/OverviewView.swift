@@ -74,8 +74,7 @@ struct OverviewView: View {
 
             HStack {
                 Button("Open settings", action: onOpenSettings)
-                    .buttonStyle(.borderedProminent)
-                    .tint(Brand.forge)
+                    .buttonStyle(PrimaryActionButtonStyle())
                     .controlSize(.regular)
 
                 Button("Install guide") {

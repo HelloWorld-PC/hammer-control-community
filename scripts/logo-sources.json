@@ -179,6 +179,11 @@
     "source": "https://cdn.anythingllm.com/latest/AnythingLLMDesktop-Silicon.dmg",
     "sha256": "320e6d3c3bd9bc1168751ca0957b400155ecc38c93d8e0069452cfcf32e41d95"
   },
+  "apifox": {
+    "kind": "installer",
+    "source": "https://file-assets.apifox.com/download/2.8.57/Apifox-macOS-arm64-2.8.57.dmg",
+    "sha256": "c2aa6cb90ac5d899a7d8c0057b0b44ee4b0303ead6da597fa951599e09687a4a"
+  },
   "apparency": {
     "kind": "installer",
     "source": "https://www.mothersruin.com/software/archives/Apparency-3.5.dmg",
@@ -789,6 +794,11 @@
     "source": "https://cdn.etrecheck.com/EtreCheckPro.zip",
     "sha256": "ac38ed3e5581cfe7e80ffe2a9c1ae54fbbd856544f91961444dbd2977939f179"
   },
+  "expo-orbit": {
+    "kind": "installer",
+    "source": "https://github.com/expo/orbit/releases/download/expo-orbit-v2.10.0/expo-orbit.v2.10.0-macos.zip",
+    "sha256": "d98f821269e30ca94e855cd99bc7285a6d6d93eddb09f97587df58938d6847db"
+  },
   "expressvpn": {
     "kind": "installer",
     "source": "https://www.expressvpn.works/clients/mac/expressvpn-macos-universal-14.4.0.17595_release.zip",
@@ -1158,6 +1168,11 @@
     "kind": "installer",
     "source": "https://download.kde.org/stable/release-service/26.08.2/macos/kdeconnect-kde-macos-clang-arm64.dmg",
     "sha256": "99332c11b1670fb7a515953e11e12bf1e55776899ecda3c74f4e1cc02e257d44"
+  },
+  "kdenlive": {
+    "kind": "installer",
+    "source": "https://cdn.download.kde.org/stable/kdenlive/26.08/macOS/kdenlive-26.08.3-arm64.dmg",
+    "sha256": "760a55c316d48c8ae8d77474a65b2c3798f53847cc402a2ecf52c0da6cc52920"
   },
   "kdrive": {
     "kind": "installer",
@@ -1654,6 +1669,11 @@
     "source": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.9.1/OnlySwitch.dmg",
     "sha256": "62c671c8c7bcae9f701430bf588a50d5e4f83fcc11b60e9b486654c23946fa40"
   },
+  "open-design": {
+    "kind": "installer",
+    "source": "https://github.com/nexu-io/open-design/releases/download/open-design-v0.27.4/open-design-0.27.4-mac-arm64.dmg",
+    "sha256": "d3e9d4068ad3a8bb38e90d74ad972c126c80e18061cf4631928a996bb7fef61c"
+  },
   "open-webui": {
     "kind": "installer",
     "source": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64.dmg",
@@ -2134,6 +2154,11 @@
     "source": "https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip",
     "sha256": "0299bc2dfb8bbbeb680ea9e8a1b0b9885f834ea823325ce655fdc0b038171101"
   },
+  "sourcegit": {
+    "kind": "installer",
+    "source": "https://github.com/ybeapps/homebrew-sourcegit/releases/download/v2026.25-signed/SourceGit-v2026.25-arm64-signed.dmg",
+    "sha256": "e969bcf3712c6bbc3c49c976880f1fe007e2dbdedfd27499e36654e4407057dc"
+  },
   "sourcetree": {
     "kind": "installer",
     "source": "https://product-downloads.atlassian.com/software/sourcetree/ga/Sourcetree_4.2.21_326.zip",
@@ -2354,6 +2379,11 @@
     "source": "https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg",
     "sha256": "e3a0d628faa6cb6f3bdf7039ec6c6d187c59ba2e260580bac61268e2c75e789b"
   },
+  "trae": {
+    "kind": "installer",
+    "source": "https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.106769/darwin/TRAE-darwin-arm64.dmg",
+    "sha256": "53470eb268321198325876531297ca17f8b242ef0802e42da7c9683bccdba0f1"
+  },
   "transfer": {
     "kind": "installer",
     "source": "https://www.intuitibits.com/downloads/Transfer_2.5.1.dmg",
@@ -2518,6 +2548,11 @@
     "kind": "installer",
     "source": "https://github.com/wickenico/WailBrew/releases/download/v0.15.5/wailbrew-v0.15.5.zip",
     "sha256": "7e7ca493cfee14ea2f935c19bcbc4e4f942fc466665732d30280107f61c4368c"
+  },
+  "wallspace": {
+    "kind": "installer",
+    "source": "https://dvivcibhncrefmnjtjeq.supabase.co/functions/v1/download-version?v=1.7.2",
+    "sha256": "e1c4e857efccd4b75d0a8dcae1cad5ad00750e039118ca8eea985e4fe05777ab"
   },
   "warp": {
     "kind": "installer",

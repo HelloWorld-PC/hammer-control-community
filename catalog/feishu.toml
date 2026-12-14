@@ -1,0 +1,25 @@
+id = "feishu"
+name = "Feishu"
+bundle_id = "com.electron.lark"
+install_path = "/Applications/Feishu.app"
+installer_type = "dmg"
+expected_team_id = "XY6NLV7YTS"
+
+vendor = "ByteDance"
+homepage_url = "https://www.feishu.cn/"
+category = "communication"
+tags = ["communication", "chat", "collaboration"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/feishu.png"
+logo_sha256 = "76e986849134816496bd8f37e35b401ef74ebca39aabb54ac93d779bcb6fc406"
+sha256_arm64 = "b44a58423d007d30dc6f39cb6b7794e6abbae6c206fa163728beb470b611092b"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/3fd8c7d1/Feishu-darwin_arm64-8.10.10-signed.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/feishu.json"
+json_pointer = "/version"
+leading_version = true

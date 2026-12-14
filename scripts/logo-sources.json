@@ -554,6 +554,11 @@
     "source": "https://www.deepl.com/macos/download/26.11/23117384962/DeepL.dmg",
     "sha256": "c50099b873225c1d19313404da5d9f58c87f745c15a5e2699b068956814601d1"
   },
+  "deepseek-harness": {
+    "kind": "installer",
+    "source": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.1-mac-arm64.zip",
+    "sha256": "be05f75a694f370d3da4449b83aa5eb90da0061c164686edfe5357e0c4c9e3a1"
+  },
   "deskpad": {
     "kind": "installer",
     "source": "https://github.com/Stengo/DeskPad/releases/download/v1.3.2/DeskPad.app.zip",
@@ -593,6 +598,11 @@
     "kind": "installer",
     "source": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5321.dmg",
     "sha256": "95705b52691f642821aa36f27a5357bd837157683a4a70c0a4a6c7f4cfe88c86"
+  },
+  "draw-things": {
+    "kind": "installer",
+    "source": "https://static.drawthings.ai/DrawThings-26.1123.0-5b18d539.zip",
+    "sha256": "752fde4ffe9bdf826a5bcee2cd92842fa9d803de102fb3c6be043935fd792f3a"
   },
   "draw.io": {
     "kind": "installer",
@@ -673,6 +683,11 @@
     "kind": "installer",
     "source": "https://www.expressvpn.works/clients/mac/expressvpn-macos-universal-14.4.0.17595_release.zip",
     "sha256": "6c29f7208f047ca8362c3bc348a30a4bac5602df19ebbaa76ee2438ba5e53e9e"
+  },
+  "feishu": {
+    "kind": "installer",
+    "source": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/3fd8c7d1/Feishu-darwin_arm64-8.10.10-signed.dmg",
+    "sha256": "76e986849134816496bd8f37e35b401ef74ebca39aabb54ac93d779bcb6fc406"
   },
   "figma": {
     "kind": "installer",
@@ -1114,6 +1129,11 @@
     "source": "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
     "sha256": "9a15c239a3a9023425d0defe813301b57afdfbb40163c4f781766a7b7899ecfc"
   },
+  "loop": {
+    "kind": "installer",
+    "source": "https://github.com/MrKai77/Loop/releases/download/1.4.2/Loop.zip",
+    "sha256": "88fdc659997a6addf281e780fb1f8c16cf820a7a4621b85abcb402a240dd1a6f"
+  },
   "loopback": {
     "kind": "installer",
     "source": "https://cdn.rogueamoeba.com/loopback/download/Loopback.zip",
@@ -1298,6 +1318,11 @@
     "kind": "installer",
     "source": "https://na-update.native-instruments.com/arm64/Native-Access-arm64-mac-latest.zip",
     "sha256": "e4a05a2ecce6cb4bfdf3f63e1a191cb63e3687a9d8f908ed9d5e0d291ffdad72"
+  },
+  "neovide": {
+    "kind": "installer",
+    "source": "https://github.com/neovide/neovide/releases/download/0.17.7/Neovide-aarch64-apple-darwin.dmg",
+    "sha256": "c9df51191bed2c4e3a0d690cacccdf610d093cb0bfd2e4ccc59c82aff24a8791"
   },
   "netnewswire": {
     "kind": "installer",
@@ -1854,6 +1879,11 @@
     "source": "https://www10.sync.com/download/apple/Sync-2.2.66.dmg",
     "sha256": "5d5b5cf8c5849e77cbc9a497cf86261f80b1241a4178b148dc2593fd09c14b5d"
   },
+  "syntax-highlight": {
+    "kind": "installer",
+    "source": "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases/download/2.1.32/Syntax.Highlight.zip",
+    "sha256": "2201403d43117511c70a7116cc89ce521b7fc89ec3a851603e6da56072845a0b"
+  },
   "t3-code": {
     "kind": "installer",
     "source": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.dmg",
@@ -1873,6 +1903,11 @@
     "kind": "installer",
     "source": "https://files.tableplus.com/macos/862/TablePlus.dmg",
     "sha256": "13b518bffa6442e7e75a5b8629d77748bca5cea77158ac70791c61d9f02583e6"
+  },
+  "tablepro": {
+    "kind": "installer",
+    "source": "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-arm64.dmg",
+    "sha256": "54d2cec4b00d333092c5af5083079541a8852c575d79fc06d5fdba11f862febf"
   },
   "tailscale": {
     "kind": "installer",
@@ -1943,6 +1978,11 @@
     "kind": "installer",
     "source": "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg",
     "sha256": "7d4667c6b3377959b00b5023d40bdde6a2ec7a5d36e6fb7236c791664e69bfe2"
+  },
+  "todoist": {
+    "kind": "installer",
+    "source": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg",
+    "sha256": "02e7c45e52f0b61bf1ddfee0b25461b120ccb4ebda358bea23c9b206417c35c6"
   },
   "tor-browser": {
     "kind": "installer",
@@ -2203,6 +2243,11 @@
     "kind": "installer",
     "source": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.0-macos.dmg",
     "sha256": "e8f04e44b52bd246033c649fca965ebc921e4feb70b18181470837883e16f1bc"
+  },
+  "zap": {
+    "kind": "installer",
+    "source": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_aarch64.dmg",
+    "sha256": "558c6a00397e06eacb3ef1a22bea0894c762fb3f6b94168fc2b347745c0853c9"
   },
   "zed": {
     "kind": "installer",

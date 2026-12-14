@@ -1,0 +1,24 @@
+id = "loop"
+name = "Loop"
+bundle_id = "com.MrKai77.Loop"
+install_path = "/Applications/Loop.app"
+installer_type = "zip"
+expected_team_id = "5F967GYF84"
+
+vendor = "MrKai77"
+homepage_url = "https://github.com/MrKai77/Loop"
+category = "utility"
+tags = ["utility", "window-management"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/loop.png"
+logo_sha256 = "88fdc659997a6addf281e780fb1f8c16cf820a7a4621b85abcb402a240dd1a6f"
+sha256_universal = "514e97faab3843cdfb8b1859b91333704639a1a2ce580e4f684d75efe007d386"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/MrKai77/Loop/releases/download/1.4.2/Loop.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/loop.json"
+json_pointer = "/version"

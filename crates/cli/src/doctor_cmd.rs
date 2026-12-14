@@ -185,9 +185,14 @@ fn platform_check() -> Check {
 }
 
 fn catalog_key_check(override_key: Option<&Path>) -> Check {
+    let embedded_pq = manifest::embedded_pq_public_keys().unwrap_or_default();
+
     if let Some(path) = override_key {
         let embedded = manifest::embedded_public_keys().unwrap_or_default();
-        if !crate::catalog_load::allow_override(embedded.len(), cfg!(debug_assertions)) {
+        if !crate::catalog_load::allow_override(
+            embedded.len() + embedded_pq.len(),
+            cfg!(debug_assertions),
+        ) {
             return Check::fail(
                 "catalog key",
                 "--catalog-key is not allowed when this build embeds a key",
@@ -198,6 +203,14 @@ fn catalog_key_check(override_key: Option<&Path>) -> Check {
             Err(error) => Check::fail("catalog key", format!("{}: {error}", path.display())),
         };
     }
+
+    if !embedded_pq.is_empty() {
+        return Check::ok(
+            "catalog key",
+            format!("{} embedded ML-DSA-65 key(s)", embedded_pq.len()),
+        );
+    }
+
     match manifest::embedded_public_keys() {
         Ok(keys) if !keys.is_empty() => Check::ok(
             "catalog key",
@@ -209,7 +222,7 @@ fn catalog_key_check(override_key: Option<&Path>) -> Check {
         ),
         Ok(_) => Check::fail(
             "catalog key",
-            "no embedded key; pass --catalog-key or rebuild with PATCH_ENGINE_CATALOG_PUBKEY",
+            "no embedded key; rebuild with PATCH_ENGINE_PQ_PUBKEY",
         ),
         Err(error) => Check::fail("catalog key", error.to_string()),
     }

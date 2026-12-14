@@ -40,9 +40,10 @@ pub async fn load(
 ) -> Result<LoadedCatalog> {
     let fetcher = Fetcher::new()?;
     let embedded = manifest::embedded_public_keys()?;
+    let embedded_pq = manifest::embedded_pq_public_keys()?;
     let keys = match catalog_key {
         Some(path) => {
-            if !allow_override(embedded.len(), cfg!(debug_assertions)) {
+            if !allow_override(embedded.len() + embedded_pq.len(), cfg!(debug_assertions)) {
                 return Err(
                     "this build embeds a catalog key; --catalog-key is only allowed when the build has no embedded key".into(),
                 );
@@ -72,7 +73,7 @@ pub async fn load(
         }
     }
 
-    if keys.is_empty() && manifest::embedded_pq_public_keys()?.is_empty() && pq_keys.is_empty() {
+    if keys.is_empty() && embedded_pq.is_empty() && pq_keys.is_empty() {
         return Err(
             "this build has no catalog public key; pass --catalog-key <public-key> or rebuild with PATCH_ENGINE_CATALOG_PUBKEY".into(),
         );

@@ -131,7 +131,7 @@ def main() -> int:
     print(f"Public key: {public_key}")
     print("")
     print("For local testing, copy it to:")
-    print(f"  {Path.home()}/Library/Application Support/hammer-control/enterprise.license")
+    print(f"  {Path.home()}/Library/Application Support/hammer-control-enterprise/enterprise.license")
     print("For a managed fleet, put the JSON in the enterprise_license key of the")
     print("managed profile.")
 

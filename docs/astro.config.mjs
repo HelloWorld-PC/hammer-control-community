@@ -3,7 +3,7 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
   site: 'https://helloworld-pc.github.io',
-  base: '/hammer-control',
+  base: '/hammer-control-community',
   integrations: [
     starlight({
       title: 'hammer-control',

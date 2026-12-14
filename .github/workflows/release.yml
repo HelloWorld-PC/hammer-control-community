@@ -331,7 +331,7 @@ jobs:
             --arg min_macos "13.0" \
             --arg channel "stable" \
             --arg edition "community" \
-            --arg pkg_url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/HammerControl.pkg" \
+            --arg pkg_url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/HammerControl-Community.pkg" \
             --arg pkg_sha256 "$sha" \
             --arg release_url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}" \
             --arg published_at "$(date -u +%FT%TZ)" \
@@ -372,11 +372,11 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           pkg="build/HammerControl-Community-${version}.pkg"
           shasum -a 256 "$pkg" > "$pkg.sha256"
-          cp "$pkg" build/HammerControl.pkg
-          shasum -a 256 build/HammerControl.pkg > build/HammerControl.pkg.sha256
+          cp "$pkg" build/HammerControl-Community.pkg
+          shasum -a 256 build/HammerControl-Community.pkg > build/HammerControl-Community.pkg.sha256
           gh release upload "$GITHUB_REF_NAME" \
             "$pkg" "$pkg.sha256" \
-            build/HammerControl.pkg build/HammerControl.pkg.sha256 \
+            build/HammerControl-Community.pkg build/HammerControl-Community.pkg.sha256 \
             build/HammerControl-latest.json \
             build/HammerControl-latest.json.sig.mldsa --clobber
       - name: Remove the signing keychain

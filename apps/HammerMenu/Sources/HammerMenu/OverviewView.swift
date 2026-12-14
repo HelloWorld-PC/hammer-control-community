@@ -41,6 +41,8 @@ struct OverviewView: View {
                         if model.capabilities.controlPlane {
                             controlPlane(status)
                         }
+
+                        ThisMacPanel(model: model)
                     #endif
 
                     if let lastError = status.lastError, !lastError.isEmpty {

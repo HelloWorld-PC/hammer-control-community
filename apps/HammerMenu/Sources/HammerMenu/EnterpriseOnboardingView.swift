@@ -17,10 +17,7 @@ struct EnterpriseOnboardingView: View {
                 VStack(alignment: .leading, spacing: 26) {
                     header
 
-                    HStack(alignment: .top, spacing: 28) {
-                        welcome
-                        readiness
-                    }
+                    welcome
 
                     footer
                 }
@@ -180,111 +177,12 @@ struct EnterpriseOnboardingView: View {
         }
     }
 
-    private var readiness: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            Text("This Mac")
-                .font(.system(size: 14, weight: .semibold))
-
-            readinessRow(
-                "License",
-                detail: licenseDetail,
-                ready: isLicensed
-            )
-            readinessRow(
-                "Engine",
-                detail: engineDetail,
-                ready: model.engineAvailable
-            )
-            readinessRow(
-                "Control plane",
-                detail: reportDetail,
-                ready: model.status?.lastReport != nil
-            )
-            readinessRow(
-                "Login item",
-                detail: model.launchAtLogin ? "On" : "Off",
-                ready: model.launchAtLogin
-            )
-            readinessRow(
-                "Notifications",
-                detail: model.notificationsEnabled ? "On" : "Off",
-                ready: model.notificationsEnabled
-            )
-            readinessRow(
-                "Catalog",
-                detail: catalogDetail,
-                ready: model.status?.catalog != nil
-            )
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
     private var isLicensed: Bool {
         if case .licensed = model.licenseState {
             return true
         }
 
         return false
-    }
-
-    private var licenseDetail: String {
-        switch model.licenseState {
-        case .licensed(let license):
-            return license.organization
-        case .missing:
-            return "Missing"
-        case .invalid:
-            return "Invalid"
-        case .community:
-            return "Not licensed"
-        }
-    }
-
-    private var engineDetail: String {
-        guard model.engineAvailable else {
-            return "Not found"
-        }
-
-        return model.engineVersion.map { "v\($0)" } ?? "Found"
-    }
-
-    private var reportDetail: String {
-        if let last = model.status?.lastReport {
-            return "Last report \(Format.relative(last))"
-        }
-
-        if let error = model.status?.lastReportError, !error.isEmpty {
-            return error
-        }
-
-        return "No report yet"
-    }
-
-    private var catalogDetail: String {
-        guard let catalog = model.status?.catalog else {
-            return "Not loaded"
-        }
-
-        return String(catalog.digest.prefix(12)) + "…"
-    }
-
-    private func readinessRow(_ title: String, detail: String, ready: Bool) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: ready ? "checkmark.circle.fill" : "circle")
-                .font(.system(size: 11))
-                .foregroundStyle(ready ? .green : .secondary)
-
-            Text(title)
-                .font(.system(size: 11, weight: .medium))
-
-            Spacer()
-
-            Text(detail)
-                .font(.system(size: 10))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-        }
-        .padding(.vertical, 3)
     }
 
     private var footer: some View {
@@ -298,6 +196,14 @@ struct EnterpriseOnboardingView: View {
             .buttonStyle(.borderedProminent)
             .tint(Brand.forge)
             .disabled(model.enrollment == nil && !isLicensed)
+
+            Button {
+                Task { await model.refreshNow() }
+            } label: {
+                Label("Check now", systemImage: "arrow.clockwise")
+            }
+            .buttonStyle(.bordered)
+            .disabled(model.loading)
 
             Button("Support") {
                 model.open(Brand.support)

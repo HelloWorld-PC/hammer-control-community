@@ -107,25 +107,24 @@ jobs:
       - name: Build release with throwaway rotation keys
         run: |
           cargo build --release --locked -p hammer-control
-          ./target/release/hammer-control catalog keygen --out /tmp/patch-keys-a
-          ./target/release/hammer-control catalog keygen --out /tmp/patch-keys-b
-          ./target/release/hammer-control catalog keygen --out /tmp/patch-keys-c
-          HAMMER_CONTROL_CATALOG_PUBKEY="$(cat /tmp/patch-keys-a/catalog.pub),$(cat /tmp/patch-keys-b/catalog.pub)" cargo build --release --locked -p hammer-control
+          ./target/release/hammer-control pq keygen --out /tmp/patch-keys-a
+          ./target/release/hammer-control pq keygen --out /tmp/patch-keys-b
+          HAMMER_CONTROL_PQ_PUBKEY="$(cat /tmp/patch-keys-a/pq.pub),$(cat /tmp/patch-keys-b/pq.pub)" cargo build --release --locked -p hammer-control
       - name: Refuse a dev key hidden by whitespace
         run: |
-          a="$(cat /tmp/patch-keys-a/catalog.pub)"
+          a="$(cat /tmp/patch-keys-a/pq.pub)"
           dev="$(cat catalog/catalog.pub)"
-          if HAMMER_CONTROL_CATALOG_PUBKEY="$(printf '%s\n%s' "$a" "$dev")" ./scripts/release-build.sh; then
+          if HAMMER_CONTROL_PQ_PUBKEY="$(printf '%s\n%s' "$a" "$dev")" ./scripts/release-build.sh; then
             echo "release-build accepted a newline-separated dev key"
             exit 1
           fi
-          if HAMMER_CONTROL_CATALOG_PUBKEY="$a, $dev" ./scripts/release-build.sh; then
+          if HAMMER_CONTROL_PQ_PUBKEY="$a, $dev" ./scripts/release-build.sh; then
             echo "release-build accepted a space-separated dev key"
             exit 1
           fi
       - name: Verify the committed dev catalog (drift check)
         run: |
-          ./target/release/hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
+          ./target/release/hammer-control catalog verify catalog/catalog.json --pq-key catalog/catalog.pub
           ./target/release/hammer-control catalog build catalog --out /tmp/catalog.unsigned.json
           python3 - <<'PY'
           import json

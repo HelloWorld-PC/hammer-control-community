@@ -14,8 +14,8 @@ fi
 out="catalog/catalog.json.tmp"
 trap 'rm -f "$out"' EXIT
 
-cargo run -q -p hammer-control -- catalog build catalog --out "$out" --key "$key"
-cargo run -q -p hammer-control -- catalog verify "$out" --key catalog/catalog.pub
+cargo run -q -p hammer-control -- catalog build catalog --out "$out" --pq-key "$key"
+cargo run -q -p hammer-control -- catalog verify "$out" --pq-key catalog/catalog.pub
 mv "$out" catalog/catalog.json
 trap - EXIT
 echo "rebuilt and verified catalog/catalog.json"

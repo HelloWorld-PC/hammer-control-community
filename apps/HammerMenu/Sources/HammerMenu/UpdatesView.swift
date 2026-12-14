@@ -49,10 +49,29 @@ struct UpdatesView: View {
                         )
                     }
                 } else {
-                    EmptyStateView(
-                        icon: "checkmark.circle",
-                        title: "Everything is approved",
-                        message: "No managed app is waiting for an update."
+                    EmptyStatePanel(
+                        icon: "checkmark.seal.fill",
+                        title: "Fleet is up to date",
+                        message: "No managed app is waiting for an update. The next managed check runs on schedule.",
+                        facts: [
+                            EmptyStateFact(
+                                icon: "clock",
+                                label: "Next check",
+                                value: Format.relative(model.status?.nextCheck)
+                            ),
+                            EmptyStateFact(
+                                icon: "arrow.triangle.2.circlepath",
+                                label: "Deferrals",
+                                value: "\(model.status?.deferralsLeft ?? 0) left"
+                            ),
+                            EmptyStateFact(
+                                icon: "shippingbox",
+                                label: "Catalog",
+                                value: model.status?.catalog == nil ? "Not loaded" : "Signed"
+                            ),
+                        ],
+                        actionTitle: "Check now",
+                        action: { Task { await model.refreshNow() } }
                     )
                 }
             }

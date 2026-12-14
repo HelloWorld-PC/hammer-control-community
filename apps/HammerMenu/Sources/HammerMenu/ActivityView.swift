@@ -22,10 +22,29 @@ struct ActivityView: View {
                         appHistory(status.appHistory)
                     }
                 } else {
-                    EmptyStateView(
-                        icon: "clock",
+                    EmptyStatePanel(
+                        icon: "clock.arrow.circlepath",
                         title: "No activity yet",
-                        message: "Run an update to start the local history."
+                        message: "Run a check or install an update. Every run and per-app outcome lands here.",
+                        facts: [
+                            EmptyStateFact(
+                                icon: "checkmark.circle",
+                                label: "Last check",
+                                value: Format.relative(model.status?.lastCheck)
+                            ),
+                            EmptyStateFact(
+                                icon: "shippingbox",
+                                label: "Engine",
+                                value: model.status.map { "v\($0.engineVersion)" } ?? "Unknown"
+                            ),
+                            EmptyStateFact(
+                                icon: "arrow.down.circle",
+                                label: "Pending",
+                                value: "\(model.status?.pendingCount ?? 0)"
+                            ),
+                        ],
+                        actionTitle: "Check now",
+                        action: { Task { await model.refreshNow() } }
                     )
                 }
             }

@@ -7,7 +7,6 @@ import SwiftUI
 struct EnterpriseOnboardingView: View {
     @ObservedObject var model: StatusModel
     let onComplete: () -> Void
-    let onOpenSettings: () -> Void
     @State private var code = ""
 
     var body: some View {
@@ -37,7 +36,7 @@ struct EnterpriseOnboardingView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 8) {
-                    Text(Brand.displayName)
+                    Text(Brand.productName)
                         .font(.system(size: 24, weight: .semibold))
 
                     EditionPill(edition: .enterprise)
@@ -299,16 +298,6 @@ struct EnterpriseOnboardingView: View {
             .buttonStyle(.borderedProminent)
             .tint(Brand.forge)
             .disabled(model.enrollment == nil && !isLicensed)
-
-            Button("Open dashboard") {
-                model.openHammerControl()
-            }
-            .buttonStyle(.bordered)
-
-            Button("Settings") {
-                onOpenSettings()
-            }
-            .buttonStyle(.bordered)
 
             Button("Support") {
                 model.open(Brand.support)

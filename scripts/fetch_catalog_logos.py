@@ -235,7 +235,7 @@ def expand_pkg(pkg: Path, destination: Path) -> None:
     run(["pkgutil", "--expand-full", str(pkg), str(destination)])
 
 
-def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) -> tuple[Path, str | None, str | None]:
+def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path, render: bool = True) -> tuple[Path, str | None, str | None]:
     installer = str(data.get("installer_type") or "pkg")
     if installer == "dmg":
         mount = work / "mount"
@@ -247,7 +247,8 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
                 raise RuntimeError("no .app in dmg")
             actual = bundle_id_from_app(app)
             actual_team = team_id_from_app(app)
-            render_app_icon(app, output, work)
+            if render:
+                render_app_icon(app, output, work)
             return app, actual, actual_team
         finally:
             detach_dmg(mount)
@@ -261,7 +262,8 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
             raise RuntimeError("no .app in zip")
         actual = bundle_id_from_app(app)
         actual_team = team_id_from_app(app)
-        render_app_icon(app, output, work)
+        if render:
+            render_app_icon(app, output, work)
         return app, actual, actual_team
 
     if installer == "pkg":
@@ -272,7 +274,8 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
             raise RuntimeError("no .app in pkg")
         actual = bundle_id_from_app(app)
         actual_team = team_id_from_app(app)
-        render_app_icon(app, output, work)
+        if render:
+            render_app_icon(app, output, work)
         return app, actual, actual_team
 
     if installer == "pkg_in_dmg":
@@ -290,7 +293,8 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
                 raise RuntimeError("no .app in pkg_in_dmg")
             actual = bundle_id_from_app(app)
             actual_team = team_id_from_app(app)
-            render_app_icon(app, output, work)
+            if render:
+                render_app_icon(app, output, work)
             return app, actual, actual_team
         finally:
             detach_dmg(mount)
@@ -298,10 +302,12 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path) 
     raise RuntimeError(f"unsupported installer type {installer}")
 
 
-def fetch_one(path: Path, data: dict, force: bool) -> dict:
+def fetch_one(path: Path, data: dict, force: bool, verify: bool = False) -> dict:
     app_id = str(data["id"])
     target = LOGOS / f"{app_id}.png"
-    if target.exists() and not force:
+    if verify:
+        target = Path(tempfile.gettempdir()) / f"catalog-verify-{app_id}.png"
+    elif target.exists() and not force:
         return {"id": app_id, "kind": "existing", "source": None}
 
     urls = data.get("download_url") or {}
@@ -321,7 +327,17 @@ def fetch_one(path: Path, data: dict, force: bool) -> dict:
         artifact = work / f"{app_id}-artifact"
         try:
             download(str(url), artifact)
-            app, actual, actual_team = extract_from_artifact(data, artifact, target, work)
+            app, actual, actual_team = extract_from_artifact(data, artifact, target, work, render=not verify)
+            if verify:
+                return {
+                    "id": app_id,
+                    "kind": "installer",
+                    "source": str(url),
+                    "expected_bundle_id": data.get("bundle_id"),
+                    "actual_bundle_id": actual,
+                    "expected_team_id": data.get("expected_team_id"),
+                    "actual_team_id": actual_team,
+                }
             if actual and actual != data.get("bundle_id"):
                 text = set_top_level(path.read_text(), "bundle_id", actual)
                 path.write_text(text)
@@ -346,6 +362,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip", help="comma-separated catalog ids")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--report", type=Path, default=SOURCES)
+    parser.add_argument("--verify", action="store_true", help="download and compare bundle/team ids without changing files")
+    parser.add_argument("--json-out", type=Path, help="write the verification report here")
     args = parser.parse_args(argv)
 
     LOGOS.mkdir(parents=True, exist_ok=True)
@@ -363,13 +381,43 @@ def main(argv: list[str] | None = None) -> int:
         app_id = data["id"]
         print(f"[{index}/{len(entries)}] {app_id}", flush=True)
         try:
-            result = fetch_one(path, data, args.force)
+            if args.verify and not data.get("download_url"):
+                continue
+            result = fetch_one(path, data, args.force, verify=args.verify)
+            if args.verify:
+                results.append(result)
+                continue
             if result["kind"] != "existing":
                 result["sha256"] = sha256(LOGOS / f"{app_id}.png")
             results.append(result)
         except Exception as error:  # noqa: BLE001 - report and continue
             failures.append({"id": app_id, "error": str(error)[:300]})
             print(f"  failed: {error}", file=sys.stderr)
+
+    if args.verify:
+        mismatches = [
+            r for r in results
+            if r.get("actual_bundle_id") and r.get("actual_bundle_id") != r.get("expected_bundle_id")
+        ]
+        team_mismatches = [
+            r for r in results
+            if r.get("actual_team_id")
+            and r.get("expected_team_id") not in (None, "", "TBD0000000")
+            and r.get("actual_team_id") != r.get("expected_team_id")
+        ]
+        report = {
+            "checked": len(results),
+            "bundle_id_mismatches": mismatches,
+            "team_id_mismatches": team_mismatches,
+            "failures": failures,
+        }
+        if args.json_out:
+            args.json_out.parent.mkdir(parents=True, exist_ok=True)
+            args.json_out.write_text(json.dumps(report, indent=2) + "\n")
+        print(f"checked {len(results)}; bundle mismatches {len(mismatches)}; team mismatches {len(team_mismatches)}; failures {len(failures)}")
+        for item in mismatches:
+            print(f"  bundle {item['id']}: {item['expected_bundle_id']} -> {item['actual_bundle_id']}")
+        return 1 if (mismatches or team_mismatches) else 0
 
     existing = {}
     if args.report.exists():

@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "the-unarchiver"
 name = "The Unarchiver"
-bundle_id = "cx.c3.theunarchiver"
+bundle_id = "com.macpaw.site.theunarchiver"
 install_path = "/Applications/The Unarchiver.app"
 installer_type = "zip"
 expected_team_id = "S8EX82NJP6"

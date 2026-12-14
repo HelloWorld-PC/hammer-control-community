@@ -1,11 +1,11 @@
 # Generated from Installomator label "airflow" and Homebrew cask "airflow".
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "airflow"
-name = "Air"
+name = "Airflow"
 bundle_id = "com.bitcavehq.Airflow"
 install_path = "/Applications/Airflow.app"
 installer_type = "zip"
-expected_team_id = "8RBYE8TY7T"
+expected_team_id = "BZLSWD546E"
 
 vendor = "BitCave"
 homepage_url = "https://airflowapp.com/"

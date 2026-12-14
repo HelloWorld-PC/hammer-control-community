@@ -5,7 +5,7 @@
 
 use std::process::Command;
 
-use hammer_control_core::{hash_machine_id, AssetIdentity, Result};
+use hammer_control_core::{hash_machine_id, AssetIdentity, Posture, Result};
 
 /// Collect the identity for this Mac.
 pub fn machine_identity() -> Result<AssetIdentity> {
@@ -17,12 +17,15 @@ pub fn machine_identity() -> Result<AssetIdentity> {
         .or_else(|| system_profiler_value(&hardware, "Serial Number (system)"))
         .ok_or("cannot read the hardware serial number")?;
 
+    let posture = collect_posture();
+
     Ok(AssetIdentity {
         machine_id: hash_machine_id(&serial),
         hostname: computer_name(),
         os: os_version(),
         serial: Some(serial),
         model: system_profiler_value(&hardware, "Model Name"),
+        posture: (!posture.is_empty()).then_some(posture),
     })
 }
 
@@ -52,6 +55,23 @@ fn os_version() -> String {
         .filter(|version| !version.is_empty())
         .map(|version| format!("macOS {version}"))
         .unwrap_or_else(|| "macOS unknown".into())
+}
+
+fn collect_posture() -> Posture {
+    Posture {
+        os_current: command_output("softwareupdate", &["--list", "--no-scan"])
+            .map(|output| output.contains("No new software available")),
+        apps_current: None,
+        filevault: command_output("fdesetup", &["status"])
+            .map(|output| output.contains("FileVault is On")),
+        firewall: command_output(
+            "/usr/libexec/ApplicationFirewall/socketfilterfw",
+            &["--getglobalstate"],
+        )
+        .map(|output| output.contains("enabled") || output.contains("State = 1")),
+        sip: command_output("csrutil", &["status"])
+            .map(|output| output.contains("System Integrity Protection status: enabled")),
+    }
 }
 
 fn ioreg_value(output: &str, key: &str) -> Option<String> {

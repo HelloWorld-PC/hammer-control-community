@@ -11,6 +11,31 @@ use hammer_control_protocol::StatusReport;
 
 use crate::Result;
 
+/// Security posture reported by the agent, when the platform can read it.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Posture {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub os_current: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub apps_current: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filevault: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub firewall: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sip: Option<bool>,
+}
+
+impl Posture {
+    pub fn is_empty(&self) -> bool {
+        self.os_current.is_none()
+            && self.apps_current.is_none()
+            && self.filevault.is_none()
+            && self.firewall.is_none()
+            && self.sip.is_none()
+    }
+}
+
 /// Stable identity for the Mac that produced a report.
 ///
 /// The struct deliberately has no user name, home directory, file path or
@@ -27,6 +52,8 @@ pub struct AssetIdentity {
     pub serial: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub posture: Option<Posture>,
 }
 
 /// Collection metadata for one fleet report.
@@ -132,6 +159,7 @@ mod tests {
             os: "macOS 15.2".into(),
             serial: Some("H52DT2XGHL".into()),
             model: Some("MacBook Pro".into()),
+            posture: None,
         }
     }
 

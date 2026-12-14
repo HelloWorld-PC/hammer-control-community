@@ -174,6 +174,11 @@
     "source": "https://download.microsoft.com/download/6b2bfeac-9c1b-4182-9a2f-ce86ff8cc371/azuredatastudio-macos-arm64-1.52.0.zip",
     "sha256": "8b98395517ba50c4efd9386947a31fae090267fa797850ced8a2a232f7411abf"
   },
+  "balenaetcher": {
+    "kind": "installer",
+    "source": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-arm64.dmg",
+    "sha256": "3c00a42ebda752b38a72254df0ca641acf66a0c6ec4f71abf742d930321a277d"
+  },
   "bambu-studio": {
     "kind": "installer",
     "source": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg",
@@ -304,6 +309,11 @@
     "source": "https://files.bombich.com/ccc-7.2.3.8491.zip",
     "sha256": "82fbe68ca8b7ec4b48e43e163a1e4af6f6f4d02b7d9e6dfe331621b7990ba9ff"
   },
+  "cc-switch": {
+    "kind": "installer",
+    "source": "https://github.com/farion1231/cc-switch/releases/download/v4.0.53/CC-Switch-v4.0.53-macOS.dmg",
+    "sha256": "d9713f347f307297e6ca2d0ba36d482d1b7aee59ac24402a7ae85b4b280f3d3b"
+  },
   "chatgpt": {
     "kind": "installer",
     "source": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
@@ -364,6 +374,11 @@
     "source": "https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg",
     "sha256": "df00f6effb699330a8ad7c1e88d1fd46acadb662a7f302c7715e910bc83c340f"
   },
+  "cmux": {
+    "kind": "installer",
+    "source": "https://github.com/manaflow-ai/cmux/releases/download/v0.65.2.2/cmux-macos.dmg",
+    "sha256": "f84d9aef1d28ce821f7bd26ae01bd6ca473eb876184e3ab6ea0fe4e0dece7634"
+  },
   "coconutbattery": {
     "kind": "installer",
     "source": "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip",
@@ -373,6 +388,11 @@
     "kind": "installer",
     "source": "https://coderunnerapp.com/download/update/CodeRunner-4.6.zip",
     "sha256": "2c74671e1eb776da3f7dfb3c426babeec548e70c4e9915a342910de21f3b1e88"
+  },
+  "codex": {
+    "kind": "installer",
+    "source": "https://persistent.oaistatic.com/codex-app-prod/Codex-darwin-arm64-26.623.141536.zip",
+    "sha256": "6de1db7dc06003ae0fc9e7ab45a5eb28114fad2271d2e3b80318eedaec239ca7"
   },
   "comet": {
     "kind": "installer",
@@ -478,6 +498,11 @@
     "kind": "installer",
     "source": "https://www.synaptics.com/sites/default/files/exe_files/2026-12/DisplayLink%20Manager%20Graphics%20Connectivity18-EXE.pkg",
     "sha256": "5e9cb8d25f8c37fdf3c088467b9e4bfda700239fa12114d8ab8907611e8745f6"
+  },
+  "dockdoor": {
+    "kind": "installer",
+    "source": "https://github.com/ejbills/DockDoor/releases/download/1.42.5/DockDoor.dmg",
+    "sha256": "ec64a9596447377833a27e7dd8c61e8ff5802a81f61a03b2191713b7cbbc2ddf"
   },
   "docker-desktop": {
     "kind": "installer",
@@ -608,6 +633,11 @@
     "kind": "installer",
     "source": "https://githubcopilotide.z13.web.core.windows.net/0.52.0/GitHubCopilotForXcode.dmg",
     "sha256": "de3171ef8ec0019c04a46ce5702383833b78d07b8dd1594234a70e1d06b646fe"
+  },
+  "github-desktop": {
+    "kind": "installer",
+    "source": "https://desktop.githubusercontent.com/releases/4.0.0-0f104a18/GitHubDesktop-arm64.zip",
+    "sha256": "26807cdb206923713311250639811bb06fb9ac0c2afda689065c51b0bccad966"
   },
   "gns3": {
     "kind": "installer",
@@ -894,6 +924,11 @@
     "source": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.25/kiro-ide-1.7.25-stable-darwin-arm64.dmg",
     "sha256": "df24f219314c594dcae8b0412b77b3a6e0b07cecf45f1f3b9360bc1cca558529"
   },
+  "kitty": {
+    "kind": "installer",
+    "source": "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1.dmg",
+    "sha256": "b732f68f405f996aca14453b4575b24f83771501424f1f2d16840494b03ce733"
+  },
   "knime": {
     "kind": "installer",
     "source": "https://download.knime.org/analytics-platform/macosx/knime_5.12.1.app.macosx.cocoa.aarch64.dmg",
@@ -924,6 +959,11 @@
     "source": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg",
     "sha256": "5a65062b1518c0e0e9a04ca363140ae13d87f9ca0ca3c4943a3d20e53e473bd8"
   },
+  "librewolf": {
+    "kind": "installer",
+    "source": "https://dl.librewolf.net/librewolf/162.0-1/librewolf-162.0-1-macos-arm64-package.dmg",
+    "sha256": "554798e6ff59cf39e0cb5da6c90d27133cf95337afdbd9c354501e4d67003324"
+  },
   "lightburn": {
     "kind": "installer",
     "source": "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.02/LightBurn.V2.2.02.dmg",
@@ -943,6 +983,11 @@
     "kind": "installer",
     "source": "https://installers.lmstudio.ai/darwin/arm64/0.4.31-1/LM-Studio-0.4.31-1-arm64.dmg",
     "sha256": "4499275ea8b923765a200c849c0016493b7f1422a6bd862ce881970de6481645"
+  },
+  "localsend": {
+    "kind": "installer",
+    "source": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1.dmg",
+    "sha256": "a59e2f96e13ef27de61f04e1f3db419ad27fb8df7d4e925f6d695b8b55e3d370"
   },
   "logseq": {
     "kind": "installer",
@@ -1189,10 +1234,20 @@
     "source": "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/ONLYOFFICE-arm.dmg",
     "sha256": "05bd07242f2f63031c10e49b39e57565f2a3b1a878e27e53ca83948928a5bf7a"
   },
+  "openclaw": {
+    "kind": "installer",
+    "source": "https://github.com/openclaw/openclaw/releases/download/v2026.12.10/OpenClaw-2026.12.10.dmg",
+    "sha256": "c17a108ccfb5a9bdd223fcac6f8f3af0e16a09e44a74e00328d792770e424678"
+  },
   "opencode": {
     "kind": "installer",
     "source": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg",
     "sha256": "c123d8c44fe7753283d80ba134cf4802b040194431e0d4a4ad57b2be8a11924f"
+  },
+  "openmtp": {
+    "kind": "installer",
+    "source": "https://github.com/ganeshrvel/openmtp/releases/download/v3.3.0/openmtp-3.3.0-mac-arm64.zip",
+    "sha256": "db042d30d8cd7f4e1558c32fff0a708c1697729d67205910ac8e2327f6dd4ee8"
   },
   "opera": {
     "kind": "installer",
@@ -1373,6 +1428,11 @@
     "kind": "installer",
     "source": "https://qlab.app/downloads/archive/QLab-5.6.5.zip",
     "sha256": "8ee17ebbb82b385ea858983a42e2f5cedfe1948c54d3c2209f4708d6e6b57bb1"
+  },
+  "qlmarkdown": {
+    "kind": "installer",
+    "source": "https://github.com/sbarex/QLMarkdown/releases/download/1.5.7/QLMarkdown.zip",
+    "sha256": "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a"
   },
   "radix": {
     "kind": "installer",
@@ -1574,6 +1634,11 @@
     "source": "https://builds.superwhisper.com/v3.2.2/superwhisper.zip",
     "sha256": "14a1d00035c59afc9c8d1a1110006f642f5f572e5025fb438e96f74d89a7859e"
   },
+  "swiftbar": {
+    "kind": "installer",
+    "source": "https://github.com/swiftbar/SwiftBar/releases/download/v2.1.1/SwiftBar.v2.1.1.b597.zip",
+    "sha256": "5e47ff2253eff566fbad8ca15a3fc03f80a132ce3b880eb6f1ed0a79693c2798"
+  },
   "swiftdialog": {
     "kind": "installer",
     "source": "https://github.com/swiftDialog/swiftDialog/releases/download/v3.1.1/dialog-3.1.1-5000.pkg",
@@ -1583,6 +1648,11 @@
     "kind": "installer",
     "source": "https://www10.sync.com/download/apple/Sync-2.2.66.dmg",
     "sha256": "5d5b5cf8c5849e77cbc9a497cf86261f80b1241a4178b148dc2593fd09c14b5d"
+  },
+  "t3-code": {
+    "kind": "installer",
+    "source": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.dmg",
+    "sha256": "ae630372c1230f953cd874e0d163c39efecc2517a791c46a1ba6004298ef7ee2"
   },
   "tabby": {
     "kind": "installer",
@@ -1598,6 +1668,11 @@
     "kind": "installer",
     "source": "https://files.tableplus.com/macos/862/TablePlus.dmg",
     "sha256": "13b518bffa6442e7e75a5b8629d77748bca5cea77158ac70791c61d9f02583e6"
+  },
+  "tailscale": {
+    "kind": "installer",
+    "source": "https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.pkg",
+    "sha256": "e32f66c29c6beb6bb841dc889678fc75979bc304315dce533e64a2ef69c49591"
   },
   "teamviewer": {
     "kind": "installer",
@@ -1844,6 +1919,11 @@
     "source": "https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.98_270690.dmg",
     "sha256": "d4b4e1faf485ed5fd718a9e4dd04691b505e0cfa5c31bdd6818dcd3b520faf4f"
   },
+  "wezterm": {
+    "kind": "installer",
+    "source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-macos-20240203-110809-5046fc22.zip",
+    "sha256": "a350b1af80519a22e506cb1425f87c0e8abf709e9c4892cd440bdc7082c464a6"
+  },
   "whatsapp": {
     "kind": "installer",
     "source": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true",
@@ -1903,6 +1983,11 @@
     "kind": "installer",
     "source": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
     "sha256": "e5cb34341a7d7a7ecacc434e66afaf3f8c43bbedd1bab168bacc2c418a40e15d"
+  },
+  "zen-browser": {
+    "kind": "installer",
+    "source": "https://github.com/zen-browser/desktop/releases/download/1.26b/zen.macos-universal.dmg",
+    "sha256": "53e10a33a30daafde788358087e63fd6bac8829788a3f15a975d87399a5c0ba1"
   },
   "zettlr": {
     "kind": "installer",

@@ -1,0 +1,25 @@
+id = "wezterm"
+name = "WezTerm"
+bundle_id = "com.github.wez.wezterm"
+install_path = "/Applications/WezTerm.app"
+installer_type = "zip"
+expected_team_id = "P4A6FU9KZ3"
+
+vendor = "Wez"
+homepage_url = "https://wezterm.org/"
+category = "developer_tool"
+tags = ["developer-tools", "terminal"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wezterm.png"
+logo_sha256 = "a350b1af80519a22e506cb1425f87c0e8abf709e9c4892cd440bdc7082c464a6"
+sha256_universal = "e77388cad55f2e9da95a220a89206a6c58f865874a629b7c3ea3c162f5692224"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-macos-20240203-110809-5046fc22.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/wezterm.json"
+json_pointer = "/version"
+leading_version = true

@@ -1,0 +1,24 @@
+id = "qlmarkdown"
+name = "QLMarkdown"
+bundle_id = "org.sbarex.QLMarkdown"
+install_path = "/Applications/QLMarkdown.app"
+installer_type = "zip"
+expected_team_id = "D5VMCLD3ZK"
+
+vendor = "sbarex"
+homepage_url = "https://github.com/sbarex/QLMarkdown"
+category = "utility"
+tags = ["utility", "quicklook", "markdown"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qlmarkdown.png"
+logo_sha256 = "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a"
+sha256_universal = "96cc95553ee63557f7ec58f41a568ff1fe5bca95b6bcd3883709fa8337c685d4"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/sbarex/QLMarkdown/releases/download/1.5.7/QLMarkdown.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/qlmarkdown.json"
+json_pointer = "/version"

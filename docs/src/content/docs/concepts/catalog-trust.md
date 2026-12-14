@@ -69,8 +69,9 @@ trust a key passed by an unprivileged caller.
 
 A self-serve Mac enrolled with a one-time code has no managed profile. The app
 passes the environment key from the enrollment claim to the engine in
-`PATCH_ENGINE_CATALOG_PQ_PUBKEY`. The helper ignores that variable, so a
-self-serve Mac still needs the managed profile for root installs.
+`PATCH_ENGINE_CATALOG_PQ_PUBKEY` and writes it, with administrator approval, to
+`/Library/Application Support/Hammer Control/catalog.pq.pub`. The root helper
+reads that root-owned file, so root installs work without MDM.
 
 The private key never leaves the control plane. The public key is delivered
 inside the root-owned Jamf profile, the same trust boundary as the rest of the

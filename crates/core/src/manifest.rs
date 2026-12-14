@@ -359,15 +359,39 @@ pub fn managed_pq_public_keys() -> Result<Vec<Vec<u8>>> {
 
         const DOMAIN: &str = "com.helloworldpc.patch-engine";
 
-        let path = PathBuf::from("/Library/Managed Preferences").join(format!("{DOMAIN}.plist"));
+        let profile = PathBuf::from("/Library/Managed Preferences").join(format!("{DOMAIN}.plist"));
+        let enrollment =
+            PathBuf::from("/Library/Application Support/Hammer Control/catalog.pq.pub");
 
-        pq_keys_from_managed_profile(&path)
+        let mut keys = pq_keys_from_managed_profile(&profile)?;
+
+        for key in pq_keys_from_enrollment_file(&enrollment)? {
+            if !keys.iter().any(|existing| existing == &key) {
+                keys.push(key);
+            }
+        }
+
+        Ok(keys)
     }
 
     #[cfg(not(target_os = "macos"))]
     {
         Ok(Vec::new())
     }
+}
+
+/// Read the ML-DSA catalog key a self-serve Mac enrolled with.
+///
+/// The app writes this file with administrator approval, so it is root-owned.
+#[cfg(target_os = "macos")]
+fn pq_keys_from_enrollment_file(path: &Path) -> Result<Vec<Vec<u8>>> {
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+
+    let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+
+    parse_pq_public_keys(text.trim())
 }
 
 /// Read the ML-DSA catalog key from a managed profile plist.
@@ -1036,6 +1060,13 @@ mod tests {
 
         let missing = dir.join("missing.plist");
         assert!(pq_keys_from_managed_profile(&missing).unwrap().is_empty());
+
+        let enrollment = dir.join("catalog.pq.pub");
+        fs::write(&enrollment, crate::pq::encode_hex(&public)).unwrap();
+        assert_eq!(
+            pq_keys_from_enrollment_file(&enrollment).unwrap(),
+            vec![public]
+        );
 
         fs::remove_dir_all(dir).unwrap();
     }

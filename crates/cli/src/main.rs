@@ -4,6 +4,7 @@ mod catalog_report;
 mod check_cmd;
 mod doctor_cmd;
 mod install_cmd;
+mod license_cmd;
 mod logging;
 mod os;
 mod pq_cmd;
@@ -121,6 +122,18 @@ enum Command {
     },
     /// Report the local status to the configured Hammer Control organization
     Report,
+    /// Verify an enterprise license signature with ML-DSA-65
+    LicenseVerify {
+        /// Signed payload string, exactly as the issuer built it
+        #[arg(long)]
+        payload: String,
+        /// Base64 ML-DSA-65 signature
+        #[arg(long)]
+        signature: String,
+        /// ML-DSA-65 public key, hex
+        #[arg(long, value_name = "HEX")]
+        key: String,
+    },
     /// Post-quantum signing: keys, sign, verify
     Pq {
         #[command(subcommand)]
@@ -216,6 +229,11 @@ async fn run(cli: Cli) -> Result<()> {
                 Err("status is macOS-only".into())
             }
         }
+        Command::LicenseVerify {
+            payload,
+            signature,
+            key,
+        } => license_cmd::verify(&payload, &signature, &key),
         Command::Pq { command } => pq_cmd::run(command),
         Command::Catalog { command } => {
             catalog_cmd::run(command, cli.catalog.as_deref(), catalog_key).await

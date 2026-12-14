@@ -1184,6 +1184,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "comet",
+        "name": "Comet",
+        "bundle_id": "ai.perplexity.comet",
+        "install_path": "/Applications/Comet.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/comet.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://www.perplexity.ai/rest/browser/download?channel=stable&platform=mac_arm64",
+          "x86_64": "https://www.perplexity.ai/rest/browser/download?channel=stable&platform=mac_x64"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7S8W4W365S",
+        "blocking_processes": [],
+        "vendor": "Perplexity",
+        "homepage_url": "https://www.perplexity.ai/comet",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/comet.png",
+        "logo_sha256": "236ffbdff37410dac830f4715e995b771a43d6f2b859788cbb9029ff6e907145",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "comfy",
         "name": "Comfy Desktop",
         "bundle_id": "com.todesktop.241012ess7yxs0e",
@@ -1539,6 +1569,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "deepl",
+        "name": "DeepL",
+        "bundle_id": "com.linguee.DeepLCopyTranslator",
+        "install_path": "/Applications/DeepL.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/deepl.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.deepl.com/macos/download/26.11/23117384962/DeepL.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4N8BGCG336",
+        "sha256_universal": "dfa27ea2700e02ef8cc84fcc9c62386b7a6f70766dea6e7a85b72fc6f90245b0",
+        "blocking_processes": [],
+        "vendor": "Deepl",
+        "homepage_url": "https://www.deepl.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deepl.png",
+        "logo_sha256": "c50099b873225c1d19313404da5d9f58c87f745c15a5e2699b068956814601d1",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "devin-desktop",
         "name": "Devin",
         "bundle_id": "com.exafunction.windsurf",
@@ -1815,6 +1875,35 @@
           "java"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "element",
+        "name": "Element",
+        "bundle_id": "im.riot.app",
+        "install_path": "/Applications/Element.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/element.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://packages.element.io/desktop/update/macos/Element-1.12.36-universal-mac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "7J4U792NQT",
+        "sha256_universal": "d68e617407a4237c11c9a209a929fc8ba7030bfa46e734e464f2926228e568ad",
+        "blocking_processes": [],
+        "vendor": "Element",
+        "homepage_url": "https://element.io/get-started",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/element.png",
+        "logo_sha256": "8b6e8d25e3b7389241de390651d451861575c4181acf9cb526092ba1dad09584",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -3024,6 +3113,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "knockknock",
+        "name": "KnockKnock",
+        "bundle_id": "com.objective-see.KnockKnock",
+        "install_path": "/Applications/KnockKnock.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/knockknock.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/objective-see/KnockKnock/releases/download/v4.1.0/KnockKnock_4.1.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VBG97UB4TA",
+        "sha256_universal": "98eae6cda5a7e122e6c7e68622617c00d6533a909f505f002c93dd90941a3f9e",
+        "blocking_processes": [],
+        "vendor": "Objective See",
+        "homepage_url": "https://objective-see.org/products/knockknock.html",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/knockknock.png",
+        "logo_sha256": "e2515323b315216880a909c58fa68ade34c8290df9caea61eabb385af0fea38f",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "krita",
         "name": "krita",
         "bundle_id": "org.krita",
@@ -3214,6 +3331,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "logseq",
+        "name": "Logseq",
+        "bundle_id": "com.electron.logseq",
+        "install_path": "/Applications/Logseq.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/logseq.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
+          "x86_64": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-x64-2.0.4.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "K378MFWK59",
+        "sha256_arm64": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
+        "sha256_x86_64": "14b31edcf0bb2fdc098c0f7f9a6941a2fc7f4ec99fae9300ba835ecc3f232aec",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/logseq/logseq",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/logseq.png",
+        "logo_sha256": "315740cc193e53eec6aa2b29e7c3b2d7104ef73d73bbc376fda0254084ba4404",
+        "category": "browser",
+        "tags": [
+          "browser"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "lulu",
         "name": "LuLu",
         "bundle_id": "com.objective-see.lulu",
@@ -3302,6 +3450,34 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "meetingbar",
+        "name": "Meetingbar",
+        "bundle_id": "leits.MeetingBar",
+        "install_path": "/Applications/MeetingBar.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/meetingbar.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/leits/MeetingBar/releases/download/v5.0.0/MeetingBar.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "KGH289N6T8",
+        "sha256_universal": "26d4759f73f429c2aa93d225704bf85cdde8b1c035c12aadeb63d4dddbdae1e4",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/leits/MeetingBar",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meetingbar.png",
+        "logo_sha256": "c51a4ade25da682ba4f2241ae58712c818e8a184c84dc3276ffbbace708414b3",
+        "category": "communication",
+        "tags": [
+          "communication"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -3629,6 +3805,38 @@
         "relaunch_apps": [
           "Notion"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "notion-calendar",
+        "name": "Notion Calendar",
+        "bundle_id": "com.cron.electron",
+        "install_path": "/Applications/Notion Calendar.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/notion-calendar.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://calendar-desktop-release.notion-static.com/Notion%20Calendar-darwin-arm64-1.144.0.zip",
+          "x86_64": "https://calendar-desktop-release.notion-static.com/Notion%20Calendar-darwin-x64-1.144.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "LBQJ96FQ8D",
+        "sha256_arm64": "de46c810ed1a20e479052f65b43aac40c19c0e51236be2ebf7aed9cf7c50c7bb",
+        "sha256_x86_64": "eb85d7ef8ff3b86003c67ec4c8fd5a0750cf731a3df109acae12683877f180c7",
+        "blocking_processes": [],
+        "vendor": "Notion",
+        "homepage_url": "https://www.notion.com/product/calendar",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/notion-calendar.png",
+        "logo_sha256": "0e150085be11c2b1a4574fb489269372efb69ddb2e6190b2d46fd927b49ef895",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "calendar"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -4029,6 +4237,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "postgres-app",
+        "name": "Postgres",
+        "bundle_id": "com.postgresapp.Postgres2",
+        "install_path": "/Applications/Postgres.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/postgres-app.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/PostgresApp/PostgresApp/releases/download/v3.0/Postgres-3.0-14-15-16-17-18-19.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "ZF84SJ5A3G",
+        "sha256_universal": "23b479f2c89cd1c3f16bb055424b0624405583007568912ee11268ee5b8a6c9d",
+        "blocking_processes": [],
+        "vendor": "Postgresapp",
+        "homepage_url": "https://postgresapp.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/postgres-app.png",
+        "logo_sha256": "5352fd9a83ed945a839fdece1cfa2af788e907754e859f54cf5a96b06a72c7c8",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "postman",
         "name": "Postman",
         "bundle_id": "com.postmanlabs.mac",
@@ -4095,6 +4333,37 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "corp.sap.privileges.pkg",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "proton-mail",
+        "name": "Proton Mail",
+        "bundle_id": "ch.protonmail.desktop",
+        "install_path": "/Applications/Proton Mail.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/proton-mail.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://proton.me/download/mail/macos/1.16.1/ProtonMail-desktop.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2SB5Z68H26",
+        "sha256_universal": "9e6926d6dc6c6caa5404fb4b4e98d94a12ba32b2201b33e938ef46f8bb40bee9",
+        "blocking_processes": [],
+        "vendor": "Proton",
+        "homepage_url": "https://proton.me/mail",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proton-mail.png",
+        "logo_sha256": "0e40f02a4297d2f78c071f3ecc4859ae9357894f986322ebaf998425f7ac996b",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "calendar",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -4417,6 +4686,38 @@
           "developer-tools",
           "database",
           "redis"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "rider",
+        "name": "Rider",
+        "bundle_id": "com.jetbrains.rider",
+        "install_path": "/Applications/Rider.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rider.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1-aarch64.dmg",
+          "x86_64": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "47a55d620ed21e92b98a9cabec6c1112e5b7d503a053809a58f189dd759283f3",
+        "sha256_x86_64": "8af81ffdb5ec225f0862ab2e039a208ffa3fcd8fd39e93f4d792da6c72ae9680",
+        "blocking_processes": [],
+        "vendor": "JetBrains",
+        "homepage_url": "https://www.jetbrains.com/rider/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rider.png",
+        "logo_sha256": "b388ac336076994354daaaa3537b790e5deaa0221e76cb0bc9b6766ccf9e37bf",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -6163,6 +6464,6 @@
       }
     ]
   },
-  "signature": "17f18dcf3430f78ba198b04b14e2d64168dc5bf5ee788a825140028e849f2db1a9dee1e84cc74b8b4923c6b41fc729a08564b63626de94519ae3209878807e00",
-  "generated_at": "2026-12-13T23:18:44.493619Z"
+  "signature": "e6159c964fa8bdf011e4bbf75e22103a5f050572cfec77ca13db930123ed9399a3018852315f1e931509fb785304ce979b21d126183aabaf005406766b9ffd0f",
+  "generated_at": "2026-12-14T00:17:42.892729Z"
 }

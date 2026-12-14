@@ -1,0 +1,26 @@
+# Generated from Installomator label "comet" and Homebrew cask "comet".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "comet"
+name = "Comet"
+bundle_id = "ai.perplexity.comet"
+install_path = "/Applications/Comet.app"
+installer_type = "dmg"
+expected_team_id = "7S8W4W365S"
+
+vendor = "Perplexity"
+homepage_url = "https://www.perplexity.ai/comet"
+category = "browser"
+tags = ["browser", "ai"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/comet.png"
+logo_sha256 = "236ffbdff37410dac830f4715e995b771a43d6f2b859788cbb9029ff6e907145"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://www.perplexity.ai/rest/browser/download?channel=stable&platform=mac_arm64"
+x86_64 = "https://www.perplexity.ai/rest/browser/download?channel=stable&platform=mac_x64"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/comet.json"
+json_pointer = "/version"

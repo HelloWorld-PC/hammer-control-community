@@ -1,0 +1,25 @@
+id = "microsoft-onenote"
+name = "Microsoft OneNote"
+bundle_id = "com.microsoft.onenote.mac"
+install_path = "/Applications/Microsoft OneNote.app"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "UBF8T346G9"
+
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/en-us/microsoft-365/onenote/digital-note-taking-app"
+category = "productivity"
+tags = ["productivity", "notes", "office"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-onenote.png"
+logo_sha256 = "3454c8254ff8db76d8ceb220eba22b8fb3ed101b31e3373b4b929eac35d9af7e"
+sha256_universal = "e7003d0939e64f6a90e3963e61fa845cfb68d73b66e1621f616eef21c59b4667"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_OneNote_16.115.26112915_Updater.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/microsoft-onenote.json"
+json_pointer = "/version"

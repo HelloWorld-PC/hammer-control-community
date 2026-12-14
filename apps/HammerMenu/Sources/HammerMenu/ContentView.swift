@@ -93,6 +93,12 @@ struct ContentView: View {
                 route = .settings
             }
 
+            if model.showOverviewOnNextShow {
+                model.showOverviewOnNextShow = false
+                route = .main
+                tab = .overview
+            }
+
             model.refresh()
             model.startAutoRefresh()
         }
@@ -139,6 +145,8 @@ struct ContentView: View {
                 help: "Refresh status",
                 disabled: model.loading || model.running
             ) {
+                tab = .overview
+                route = .main
                 model.refresh()
             }
 

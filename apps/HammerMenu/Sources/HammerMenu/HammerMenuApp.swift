@@ -75,6 +75,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             action: #selector(openSettings),
             keyEquivalent: ","
         )
+        let status = NSMenuItem(
+            title: "Check Status Now",
+            action: #selector(checkStatusNow),
+            keyEquivalent: ""
+        )
         let updates = NSMenuItem(
             title: "Check for Updates…",
             action: #selector(checkForUpdates),
@@ -89,6 +94,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(open)
         menu.addItem(settings)
         menu.addItem(.separator())
+        menu.addItem(status)
         menu.addItem(updates)
 
         #if !ENTERPRISE
@@ -170,6 +176,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func openSettings() {
         model.openSettingsOnNextShow = true
         showPopover()
+    }
+
+    @objc private func checkStatusNow() {
+        model.showOverviewOnNextShow = true
+        showPopover()
+        model.refresh()
     }
 
     @objc private func checkForUpdates() {

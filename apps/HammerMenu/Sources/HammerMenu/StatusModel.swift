@@ -30,6 +30,7 @@ final class StatusModel: ObservableObject {
     @Published var updateInstallMessage: String?
     /// Set by the menu bar context menu before the popover opens.
     @Published var openSettingsOnNextShow = false
+    @Published var showOverviewOnNextShow = false
     @Published var autoCheckUpdates = true
     @Published var edition: Edition = .community
     @Published var capabilities: Capabilities = .community

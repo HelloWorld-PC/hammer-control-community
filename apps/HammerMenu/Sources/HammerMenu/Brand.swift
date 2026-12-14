@@ -48,6 +48,7 @@ enum Brand {
     static let forgeDeep = Color(red: 0.780, green: 0.263, blue: 0.020)
 
     static let website = URL(string: "https://hammercontrol.com")!
+    static let enterprise = URL(string: "https://hammercontrol.com/product/")!
     static let docs = URL(string: "https://hammercontrol.com/docs/")!
     static let engineDocs = URL(string: "https://helloworld-pc.github.io/patch-engine/")!
     static let apiDocs = URL(string: "https://hammercontrol.com/api-docs/")!

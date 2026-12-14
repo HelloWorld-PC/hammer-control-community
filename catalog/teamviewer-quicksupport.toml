@@ -1,0 +1,24 @@
+# Generated from Installomator label "teamviewerqs" and Homebrew cask "teamviewer-quicksupport".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "teamviewer-quicksupport"
+name = "TeamViewerQS"
+bundle_id = "com.teamviewer.TeamViewerQS"
+install_path = "/Applications/TeamViewer QuickSupport.app"
+installer_type = "dmg"
+expected_team_id = "H7UGFBUGV6"
+
+vendor = "TeamViewer"
+homepage_url = "https://www.teamviewer.com/"
+category = "remote_access"
+tags = ["remote-access", "remote-desktop"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewer-quicksupport.png"
+logo_sha256 = "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://dl.teamviewer.com/download/version_15x/TeamViewerQS.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/teamviewer-quicksupport.json"
+json_pointer = "/version"

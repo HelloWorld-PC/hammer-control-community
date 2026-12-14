@@ -224,6 +224,11 @@
     "source": "https://releases.reincubate.com/camo/camo-macos-30090.zip",
     "sha256": "e1cfb19ebcd710e36ba841ec29750a9e1ed3806857fffae4d50ff5c652bd8e09"
   },
+  "camtasia": {
+    "kind": "installer",
+    "source": "https://download.techsmith.com/camtasiamac/releases/2027.0.2/Camtasia.dmg",
+    "sha256": "25375b0bceab057f5b771be95eb7962a5cecdc879be688b9a472ee526bf68248"
+  },
   "camunda-modeler": {
     "kind": "installer",
     "source": "https://downloads.camunda.cloud/release/camunda-modeler/5.54.0/camunda-modeler-5.54.0-mac-arm64.dmg",
@@ -328,6 +333,11 @@
     "kind": "installer",
     "source": "https://daisydiskapp.com/download/DaisyDisk.zip",
     "sha256": "38d2db66678991e828ca46c3d510d333dfb004a2ab8b49f099d0024ca2f2f5d7"
+  },
+  "dangerzone": {
+    "kind": "installer",
+    "source": "https://github.com/freedomofpress/dangerzone/releases/download/v0.11.2/Dangerzone-0.11.2-arm64.dmg",
+    "sha256": "b4b36a5396e12750a8c51a4a4eaf5bbf03e1604a18ba398db60d5d7ae93d7a5e"
   },
   "darktable": {
     "kind": "installer",
@@ -518,6 +528,11 @@
     "kind": "installer",
     "source": "https://download.jetbrains.com/go/goland-2026.3.1-aarch64.dmg",
     "sha256": "08cdec0fa908210f156da8bc98af68b199a63ecf0ad1a4f665471df57142f334"
+  },
+  "google-ads-editor": {
+    "kind": "installer",
+    "source": "https://dl.google.com/adwords_editor/Google_AdWords_Editor.dmg",
+    "sha256": "1ed53281e808b846c126fc96fa1974a27f60bed9efedfc0999a85d26ebbb0d9c"
   },
   "google-drive": {
     "kind": "installer",
@@ -748,6 +763,11 @@
     "kind": "installer",
     "source": "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-signed.dmg",
     "sha256": "bc40293d13297d4da678ecdc4aea089b9c1be967057108958195546eb1106224"
+  },
+  "launchbar": {
+    "kind": "installer",
+    "source": "https://www.obdev.at/downloads/launchbar/LaunchBar-6.24.dmg",
+    "sha256": "c278f81447c7cf5eae8e66f0b4edf379208c43f03d2b1af153e58ec2c0a86acd"
   },
   "lens": {
     "kind": "installer",
@@ -1099,6 +1119,11 @@
     "source": "https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_mac.dmg",
     "sha256": "17d7f638c43a3946ed244705def99cd9fed001e35e3d8d05e414003d2b0af90b"
   },
+  "prism": {
+    "kind": "installer",
+    "source": "https://cdn.graphpad.com/downloads/prism/11/11.2.0/InstallPrism11.dmg",
+    "sha256": "835a1306f529ca1b49c0a3ddfc913e44331d0657c2aee5a0766b73e93d584ab5"
+  },
   "privileges": {
     "kind": "installer",
     "source": "https://github.com/SAP/macOS-enterprise-privileges/releases/download/2.6.0/Privileges_2.6.0.pkg",
@@ -1354,6 +1379,11 @@
     "source": "https://dl.teamviewer.com/download/version_15x/update/15.84.8/TeamViewer.pkg",
     "sha256": "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
   },
+  "teamviewer-quicksupport": {
+    "kind": "installer",
+    "source": "https://dl.teamviewer.com/download/version_15x/TeamViewerQS.dmg",
+    "sha256": "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
+  },
   "telegram": {
     "kind": "installer",
     "source": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip",
@@ -1368,6 +1398,11 @@
     "kind": "installer",
     "source": "https://github.com/amaxwell/tlutility/releases/download/1.58/TeX.Live.Utility.app-1.58.zip",
     "sha256": "b87f267c42c9aea57d27c6b3cba600adfcaae72dc519137332217fa93ac003c6"
+  },
+  "textexpander": {
+    "kind": "installer",
+    "source": "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg",
+    "sha256": "572b4885b9c4c10f4385e72a4d12fddca0e824a9ba75af49fc87540955cd2195"
   },
   "thaw": {
     "kind": "installer",
@@ -1568,6 +1603,11 @@
     "kind": "installer",
     "source": "https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg",
     "sha256": "5a525e90a145b40e247a8870cc3d3f4d20ff62e08ad6bcfb58f638754e61a871"
+  },
+  "xattred": {
+    "kind": "installer",
+    "source": "https://eclecticlight.co/wp-content/uploads/2025/12/xattred17.zip",
+    "sha256": "6ca5b9056f8eea5e4d3a4f8b9cdb51da614f02d57758fa7e2711d95d85e729db"
   },
   "xbar": {
     "kind": "installer",

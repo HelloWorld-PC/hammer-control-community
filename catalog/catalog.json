@@ -1431,6 +1431,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "camtasia",
+        "name": "Camtasia",
+        "bundle_id": "com.techsmith.camtasia",
+        "install_path": "/Applications/Camtasia.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/camtasia.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.techsmith.com/camtasiamac/releases/2027.0.2/Camtasia.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7TQL462TU8",
+        "sha256_universal": "df975f86cdcf1b041ea3152df2738bb6aae91d90401a8a3297aa46cd8bdbe356",
+        "blocking_processes": [],
+        "vendor": "Techsmith",
+        "homepage_url": "https://www.techsmith.com/video-editor.html",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/camtasia.png",
+        "logo_sha256": "25375b0bceab057f5b771be95eb7962a5cecdc879be688b9a472ee526bf68248",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "camunda-modeler",
         "name": "Camunda Modeler",
         "bundle_id": "com.camunda.CamundaModeler",
@@ -2112,6 +2142,37 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "dangerzone",
+        "name": "Dangerzone",
+        "bundle_id": "press.freedom.dangerzone",
+        "install_path": "/Applications/Dangerzone.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/dangerzone.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/freedomofpress/dangerzone/releases/download/v0.11.2/Dangerzone-0.11.2-arm64.dmg",
+          "x86_64": "https://github.com/freedomofpress/dangerzone/releases/download/v0.11.2/Dangerzone-0.11.2-i686.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "94ZZGGGJ3W",
+        "sha256_arm64": "acc8336c119f6437040979af6ac4efafc6dd9592c138c7cdb84e317d2df69f1a",
+        "sha256_x86_64": "f74b45379d14a2289d23abd4508282f4a375295bab7b9466489fb4017bc3c454",
+        "blocking_processes": [],
+        "vendor": "Dangerzone",
+        "homepage_url": "https://dangerzone.rocks/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dangerzone.png",
+        "logo_sha256": "b4b36a5396e12750a8c51a4a4eaf5bbf03e1604a18ba398db60d5d7ae93d7a5e",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "pdf"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -3313,6 +3374,35 @@
         "category": "developer_tool",
         "tags": [
           "developer-tools"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "google-ads-editor",
+        "name": "Google Ads Editor",
+        "bundle_id": "com.google.googleadseditor",
+        "install_path": "/Applications/Google Ads Editor.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/google-ads-editor.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.google.com/adwords_editor/Google_AdWords_Editor.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "blocking_processes": [],
+        "vendor": "Google",
+        "homepage_url": "https://ads.google.com/home/tools/ads-editor/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-ads-editor.png",
+        "logo_sha256": "1ed53281e808b846c126fc96fa1974a27f60bed9efedfc0999a85d26ebbb0d9c",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "ai"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -4768,6 +4858,35 @@
           "art"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "launchbar",
+        "name": "LaunchBar",
+        "bundle_id": "at.obdev.LaunchBar",
+        "install_path": "/Applications/LaunchBar.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/launchbar.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.obdev.at/downloads/launchbar/LaunchBar-6.24.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MLZF7K7B5R",
+        "sha256_universal": "8f71c28e8ac9d9d283ad7cda1f2f3d89a8b0b12a386b97277b197eb283886d1c",
+        "blocking_processes": [],
+        "vendor": "Obdev",
+        "homepage_url": "https://www.obdev.at/products/launchbar/index.html",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/launchbar.png",
+        "logo_sha256": "c278f81447c7cf5eae8e66f0b4edf379208c43f03d2b1af153e58ec2c0a86acd",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -6944,6 +7063,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "prism",
+        "name": "Prism 11",
+        "bundle_id": "com.GraphPad.Prism",
+        "install_path": "/Applications/Prism 11.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/prism.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.graphpad.com/downloads/prism/11/11.2.0/InstallPrism11.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "YQ2D36NS9M",
+        "sha256_universal": "951be55de9129ac2526f6bacd02ac15b1e336a50685ca314c5e9307a9ac4552c",
+        "blocking_processes": [],
+        "vendor": "Graphpad",
+        "homepage_url": "https://graphpad.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prism.png",
+        "logo_sha256": "835a1306f529ca1b49c0a3ddfc913e44331d0657c2aee5a0766b73e93d584ab5",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "privileges",
         "name": "Privileges",
         "bundle_id": "corp.sap.privileges",
@@ -8543,6 +8691,34 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "teamviewer-quicksupport",
+        "name": "TeamViewerQS",
+        "bundle_id": "com.teamviewer.TeamViewerQS",
+        "install_path": "/Applications/TeamViewer QuickSupport.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/teamviewer-quicksupport.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.teamviewer.com/download/version_15x/TeamViewerQS.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "H7UGFBUGV6",
+        "blocking_processes": [],
+        "vendor": "TeamViewer",
+        "homepage_url": "https://www.teamviewer.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewer-quicksupport.png",
+        "logo_sha256": "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "telegram",
         "name": "Telegram",
         "bundle_id": "ru.keepcoder.Telegram",
@@ -8629,6 +8805,36 @@
         "homepage_url": "https://github.com/amaxwell/tlutility",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tex-live-utility.png",
         "logo_sha256": "b87f267c42c9aea57d27c6b3cba600adfcaae72dc519137332217fa93ac003c6",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "textexpander",
+        "name": "TextExpander",
+        "bundle_id": "com.smileonmymac.textexpander",
+        "install_path": "/Applications/TextExpander.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/textexpander.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7PKJ6G4DXL",
+        "sha256_universal": "c4bf220e40b48170d272e586514535ba56f77365ec0b59addb78ea4a020c1b1e",
+        "blocking_processes": [],
+        "vendor": "Textexpander",
+        "homepage_url": "https://textexpander.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/textexpander.png",
+        "logo_sha256": "572b4885b9c4c10f4385e72a4d12fddca0e824a9ba75af49fc87540955cd2195",
         "category": "utility",
         "tags": [
           "utility"
@@ -9920,6 +10126,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "xattred",
+        "name": "xattred",
+        "bundle_id": "co.eclecticlight.xattred",
+        "install_path": "/Applications/xattred.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/xattred.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://eclecticlight.co/wp-content/uploads/2025/12/xattred17.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "QWY4LRW926",
+        "sha256_universal": "74ef7894a18bd6ea828a300fb8b3ca583826ce99e3b54939ec87a3d56a5ba803",
+        "blocking_processes": [],
+        "vendor": "Eclecticlight",
+        "homepage_url": "https://eclecticlight.co/xattred-sandstrip-xattr-tools/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xattred.png",
+        "logo_sha256": "6ca5b9056f8eea5e4d3a4f8b9cdb51da614f02d57758fa7e2711d95d85e729db",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "xbar",
         "name": "xbar",
         "bundle_id": "com.xbarapp.app",
@@ -10278,6 +10513,6 @@
       }
     ]
   },
-  "signature": "d1950c22775f829c3517aa47c113fc61ed751298cce613741e8f9197a39dd082bb7a8f01a0995414f981817ff7457d113790ac299f66d38587709d4289ddb20b",
-  "generated_at": "2026-12-14T01:35:51.442977Z"
+  "signature": "88701232ab031f0af0696dee26ed22fd2e21b1ab100ed7b1667d0705f0cae8fe82b1ed0fd48e3230a27ea95b4ccdc070f9e804c4956a3d74c870e34b5166740a",
+  "generated_at": "2026-12-14T01:41:38.621364Z"
 }

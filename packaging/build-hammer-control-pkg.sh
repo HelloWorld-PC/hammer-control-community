@@ -194,11 +194,35 @@ pkgbuild \
     --version "$VERSION" \
     "$PKG"
 
+# Wrap the component package in a minimal distribution. A single hidden
+# choice and a fixed system-volume destination means Installer opens straight
+# on the Install pane instead of Introduction, Destination Select and
+# Installation Type.
+DIST="$BUILD/HammerControl-$FLAVOR_TITLE-$VERSION-distribution.xml"
+PRODUCT="$BUILD/HammerControl-$FLAVOR_TITLE-$VERSION-product.pkg"
+cat > "$DIST" <<DIST_EOF
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>Hammer Control</title>
+  <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+  <options customize="never" require-scripts="false"/>
+  <choices-outline>
+    <line choice="default"/>
+  </choices-outline>
+  <choice id="default" visible="false">
+    <pkg-ref id="$PKG_ID"/>
+  </choice>
+  <pkg-ref id="$PKG_ID" version="$VERSION" onConclusion="none">$(basename "$PKG")</pkg-ref>
+</installer-gui-script>
+DIST_EOF
+
 if [ -n "${INSTALLER_IDENTITY:-}" ]; then
-    SIGNED="$BUILD/HammerControl-$FLAVOR_TITLE-$VERSION-signed.pkg"
-    productsign --sign "$INSTALLER_IDENTITY" "$PKG" "$SIGNED"
-    mv "$SIGNED" "$PKG"
+    productbuild --distribution "$DIST" --package-path "$BUILD" \
+        --sign "$INSTALLER_IDENTITY" "$PRODUCT"
+else
+    productbuild --distribution "$DIST" --package-path "$BUILD" "$PRODUCT"
 fi
+mv "$PRODUCT" "$PKG"
 
 if [ -n "${NOTARY_PROFILE:-}" ] && [ -n "${INSTALLER_IDENTITY:-}" ]; then
     xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait

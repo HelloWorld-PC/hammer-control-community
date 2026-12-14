@@ -19,6 +19,10 @@ pub struct Posture {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub apps_current: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub os_installed: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub os_update: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub filevault: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub firewall: Option<bool>,
@@ -30,6 +34,8 @@ impl Posture {
     pub fn is_empty(&self) -> bool {
         self.os_current.is_none()
             && self.apps_current.is_none()
+            && self.os_installed.is_none()
+            && self.os_update.is_none()
             && self.filevault.is_none()
             && self.firewall.is_none()
             && self.sip.is_none()

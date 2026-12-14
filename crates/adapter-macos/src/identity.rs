@@ -114,6 +114,8 @@ fn collect_posture() -> Posture {
     Posture {
         os_current: Some(snapshot.os_current),
         apps_current: None,
+        os_installed: Some(snapshot.os_installed),
+        os_update: snapshot.os_update,
         filevault: Some(snapshot.filevault),
         firewall: Some(snapshot.firewall),
         sip: Some(snapshot.sip),

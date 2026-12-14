@@ -154,10 +154,11 @@ fn install_spec(
         ml_dsa_65: request.catalog_ml_dsa_65.clone(),
     };
 
-    signed.verify_any(keys)?;
-
     let pq_keys = manifest::embedded_pq_public_keys()?;
-    if !pq_keys.is_empty() {
+
+    if pq_keys.is_empty() {
+        signed.verify_any(keys)?;
+    } else {
         signed.verify_pq_any(&pq_keys)?;
     }
 
@@ -422,7 +423,7 @@ mod tests {
 
         // A bad signature is rejected before any comparison.
         let mut unsigned = request;
-        unsigned.catalog_signature = "00".repeat(64);
+        unsigned.catalog_signature = Some("00".repeat(64));
         assert!(install_spec(&unsigned, &[verifying]).is_err());
     }
 

@@ -105,7 +105,8 @@ impl Manifest {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SignedManifest {
     pub manifest: Manifest,
-    pub signature: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub signature: Option<String>,
     /// When `catalog build` produced this envelope. Informational only: the
     /// signature covers the canonical manifest bytes, never this field.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -125,7 +126,11 @@ impl SignedManifest {
     /// Verify the signature over the canonical manifest bytes.
     pub fn verify(&self, key: &VerifyingKey) -> Result<()> {
         let bytes = self.manifest.to_bytes()?;
-        let signature = decode_signature(&self.signature)?;
+        let signature = decode_signature(
+            self.signature
+                .as_deref()
+                .ok_or("catalog has no Ed25519 signature")?,
+        )?;
         key.verify(&bytes, &signature)
             .map_err(|_| "catalog signature does not match")?;
         self.manifest.check_schema_version()?;
@@ -141,7 +146,11 @@ impl SignedManifest {
             return Err("signed catalog requires a public key".into());
         }
         let bytes = self.manifest.to_bytes()?;
-        let signature = decode_signature(&self.signature)?;
+        let signature = decode_signature(
+            self.signature
+                .as_deref()
+                .ok_or("catalog has no Ed25519 signature")?,
+        )?;
         if !keys
             .iter()
             .any(|key| key.verify(&bytes, &signature).is_ok())
@@ -182,13 +191,20 @@ impl SignedManifest {
         pq_keys: &[Vec<u8>],
         require_pq: bool,
     ) -> Result<()> {
-        self.verify_any(ed25519_keys)?;
-
-        if require_pq || !pq_keys.is_empty() {
+        if !pq_keys.is_empty() {
+            // A PQ build accepts an ML-DSA-only catalog.
             self.verify_pq_any(pq_keys)?;
+
+            return Ok(());
         }
 
-        Ok(())
+        if require_pq {
+            self.verify_pq_any(pq_keys)?;
+
+            return Ok(());
+        }
+
+        self.verify_any(ed25519_keys)
     }
 
     pub fn to_pretty_json(&self) -> Result<String> {
@@ -211,9 +227,25 @@ pub fn sign_at(
     let signature = key.sign(&bytes);
     Ok(SignedManifest {
         manifest: manifest.clone(),
-        signature: crate::hex::encode(&signature.to_bytes()),
+        signature: Some(crate::hex::encode(&signature.to_bytes())),
         generated_at,
         ml_dsa_65: None,
+    })
+}
+
+/// Sign a manifest with ML-DSA-65 only.
+pub fn sign_pq(
+    manifest: &Manifest,
+    pq_seed: &[u8],
+    generated_at: Option<String>,
+) -> Result<SignedManifest> {
+    let bytes = manifest.to_bytes()?;
+
+    Ok(SignedManifest {
+        manifest: manifest.clone(),
+        signature: None,
+        generated_at,
+        ml_dsa_65: Some(crate::pq::encode_hex(&crate::pq::sign(&bytes, pq_seed)?)),
     })
 }
 
@@ -587,7 +619,7 @@ mod tests {
         let (signing, verifying) = generate_keypair();
         let signed = sign(&manifest, &signing).unwrap();
         signed.verify(&verifying).unwrap();
-        assert_eq!(signed.signature.len(), 128);
+        assert_eq!(signed.signature.as_ref().unwrap().len(), 128);
     }
 
     #[test]
@@ -772,8 +804,8 @@ mod tests {
         let verifying = signing.verifying_key();
         let signed = sign(&manifest, &signing).unwrap();
         assert_eq!(
-            signed.signature,
-            "0714f7a8c9540db5e5940e555b5822de05c5d9d374238386fc0a29af475079301c9afb230e728ffcbe2c79e81c8e7be8a05d892e5050c5d86b67f851809e7407"
+            signed.signature.as_deref(),
+            Some("0714f7a8c9540db5e5940e555b5822de05c5d9d374238386fc0a29af475079301c9afb230e728ffcbe2c79e81c8e7be8a05d892e5050c5d86b67f851809e7407")
         );
         signed.verify(&verifying).unwrap();
     }

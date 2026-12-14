@@ -142,10 +142,6 @@ pub(crate) async fn install_app(
         // The engine verifies once; the helper re-verifies in its own
         // root-owned staging path before installing.
         patch_engine_macos::verify_artifact(&spec, &download.path)?;
-        let signature = catalog
-            .signature
-            .as_deref()
-            .ok_or("the root helper only installs from a signed catalog; use a signed manifest")?;
         let request = InstallRequest {
             request_id: request_id(),
             app_id: app.id.clone(),
@@ -157,7 +153,7 @@ pub(crate) async fn install_app(
             expected_team_id: app.expected_team_id.clone(),
             artifact_path: download.path.display().to_string(),
             catalog_manifest_hex: catalog.manifest.to_hex()?,
-            catalog_signature: signature.to_string(),
+            catalog_signature: catalog.signature.clone(),
             catalog_ml_dsa_65: catalog.ml_dsa_65.clone(),
         };
         let response = patch_engine_macos::install_via_helper(&request)?;

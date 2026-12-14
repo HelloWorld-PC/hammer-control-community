@@ -83,7 +83,7 @@ pub async fn load(
         generated_at,
         signature: signed_manifest
             .as_ref()
-            .map(|envelope| envelope.signature.clone()),
+            .and_then(|envelope| envelope.signature.clone()),
         ml_dsa_65: signed_manifest.and_then(|envelope| envelope.ml_dsa_65),
     };
     if let Err(error) = crate::snapshots::record(

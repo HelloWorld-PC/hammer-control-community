@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.3.7] - 2026-12-14
+
+### Added
+
+- The agent reports FileVault, firewall, SIP, cached macOS update state and whether managed apps are current. The control plane stores those checks and shows severity, description and remediation for each posture row.
+
 ## [0.3.6] - 2026-12-14
 
 ### Added

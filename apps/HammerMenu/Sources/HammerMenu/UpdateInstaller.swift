@@ -96,7 +96,7 @@ enum UpdateInstaller {
 
     /// Expand the signed package and read its own version. This stops a signed
     /// manifest from pointing at an older package with a newer version label.
-    private static func packageVersion(at url: URL) async -> String? {
+    static func packageVersion(at url: URL) async -> String? {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("hammer-update-\(UUID().uuidString)", isDirectory: true)
         let expanded = directory.appendingPathComponent("expanded", isDirectory: true)

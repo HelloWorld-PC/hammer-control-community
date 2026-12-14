@@ -88,6 +88,11 @@ struct ContentView: View {
         .frame(width: Layout.width)
         .animation(reduceMotion ? nil : Motion.route, value: route)
         .onAppear {
+            if model.openSettingsOnNextShow {
+                model.openSettingsOnNextShow = false
+                route = .settings
+            }
+
             model.refresh()
             model.startAutoRefresh()
         }

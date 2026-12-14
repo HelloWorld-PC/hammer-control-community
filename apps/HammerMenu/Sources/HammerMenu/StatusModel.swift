@@ -6,6 +6,8 @@ import ServiceManagement
 
 @MainActor
 final class StatusModel: ObservableObject {
+    static let shared = StatusModel()
+
     @Published var status: StatusReport?
     @Published var error: String?
     @Published var actionMessage: String?
@@ -26,6 +28,8 @@ final class StatusModel: ObservableObject {
     @Published var updateCheckMessage: String?
     @Published var installingUpdate = false
     @Published var updateInstallMessage: String?
+    /// Set by the menu bar context menu before the popover opens.
+    @Published var openSettingsOnNextShow = false
     @Published var autoCheckUpdates = true
     @Published var edition: Edition = .community
     @Published var capabilities: Capabilities = .community

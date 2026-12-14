@@ -22,6 +22,8 @@ case "$console_user" in
         console_uid=$(id -u "$console_user" 2>/dev/null || true)
         if [ -n "$console_uid" ]; then
             launchctl bootout "gui/$console_uid/@BASE_ID@.agent" 2>/dev/null || true
+            launchctl bootout "gui/$console_uid/@BASE_ID@.report" 2>/dev/null || true
+            launchctl bootout "gui/$console_uid/@BASE_ID@.pq-report" 2>/dev/null || true
         fi
         ;;
 esac

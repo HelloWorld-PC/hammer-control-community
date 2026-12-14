@@ -5,6 +5,20 @@ import Foundation
 import HammerMenuCore
 import ServiceManagement
 
+struct AppToast: Identifiable, Equatable {
+    enum Kind: Equatable {
+        case progress
+        case success
+        case info
+        case error
+    }
+
+    let id = UUID()
+    let title: String
+    let detail: String?
+    let kind: Kind
+}
+
 @MainActor
 final class StatusModel: ObservableObject {
     static let shared = StatusModel()
@@ -39,6 +53,8 @@ final class StatusModel: ObservableObject {
     @Published var enrollment: Enrollment?
     @Published var enrolling = false
     @Published var enrollmentError: String?
+    @Published var checkingPosture = false
+    @Published var toast: AppToast?
 
     private let notificationsKey = "HammerMenu.notificationsEnabled"
     private let autoCheckKey = "HammerMenu.autoCheckUpdates"
@@ -49,6 +65,7 @@ final class StatusModel: ObservableObject {
     private var runHandle: ProcessHandle?
     private var refreshTask: Task<Void, Never>?
     private var previousPendingCount = 0
+    private var toastTask: Task<Void, Never>?
 
     init(autoRefresh: Bool = true, isPreview: Bool = false) {
         #if DEBUG
@@ -142,9 +159,61 @@ final class StatusModel: ObservableObject {
         }
     }
 
-    func refreshNow() async {
+    func showToast(
+        title: String,
+        detail: String? = nil,
+        kind: AppToast.Kind = .info,
+        duration: TimeInterval? = 4,
+        notify: Bool = false
+    ) {
+        toastTask?.cancel()
+        let next = AppToast(title: title, detail: detail, kind: kind)
+        toast = next
+
+        if notify, notificationsEnabled, edition == .enterprise {
+            NotificationService.shared.send(
+                title: title,
+                body: detail ?? ""
+            )
+        }
+
+        guard let duration else {
+            return
+        }
+
+        toastTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000))
+            guard !Task.isCancelled else {
+                return
+            }
+
+            if self?.toast?.id == next.id {
+                self?.toast = nil
+            }
+        }
+    }
+
+    func dismissToast() {
+        toastTask?.cancel()
+        toast = nil
+    }
+
+    func checkNow() async {
+        await refreshNow(userInitiated: true)
+    }
+
+    func refreshNow(userInitiated: Bool = false) async {
         guard !isPreview, !loading else {
             return
+        }
+
+        if userInitiated {
+            showToast(
+                title: "Checking…",
+                detail: "Reading local status.",
+                kind: .progress,
+                duration: nil
+            )
         }
 
         refreshEdition()
@@ -177,7 +246,17 @@ final class StatusModel: ObservableObject {
                 lastChecked = Date()
                 previousPendingCount = report.pendingCount
 
-                if notificationsEnabled, report.pendingCount > previous {
+                if userInitiated {
+                    showToast(
+                        title: report.isUpToDate ? "Everything is current" : "Updates ready",
+                        detail: report.isUpToDate
+                            ? "No pending app updates."
+                            : "\(Format.count(report.pendingCount, "app")) ready to update.",
+                        kind: report.isUpToDate ? .success : .info,
+                        duration: 4,
+                        notify: true
+                    )
+                } else if notificationsEnabled, report.pendingCount > previous {
                     NotificationService.shared.send(
                         title: "Updates ready",
                         body: "\(Format.count(report.pendingCount, "app")) can be updated."
@@ -185,11 +264,31 @@ final class StatusModel: ObservableObject {
                 }
             } catch {
                 self.error = "The engine returned status the app could not read. \(error.localizedDescription)"
+
+                if userInitiated {
+                    showToast(
+                        title: "Status check failed",
+                        detail: error.localizedDescription,
+                        kind: .error,
+                        duration: 6,
+                        notify: true
+                    )
+                }
             }
 
         case .failure(let failure):
             error = friendlyMessage(failure)
             lastChecked = Date()
+
+            if userInitiated {
+                showToast(
+                    title: "Status check failed",
+                    detail: failure.message,
+                    kind: .error,
+                    duration: 6,
+                    notify: true
+                )
+            }
         }
     }
 
@@ -251,23 +350,31 @@ final class StatusModel: ObservableObject {
             switch result {
             case .success:
                 actionMessage = successMessage
-                if notificationsEnabled {
-                    NotificationService.shared.send(
-                        title: notificationTitle,
-                        body: notificationBody
-                    )
-                }
+                showToast(
+                    title: notificationTitle,
+                    detail: notificationBody,
+                    kind: .success,
+                    duration: 5,
+                    notify: true
+                )
             case .failure(let failure):
                 if case .cancelled = failure {
                     actionMessage = "Update cancelled."
+                    showToast(
+                        title: "Update cancelled",
+                        detail: nil,
+                        kind: .info,
+                        duration: 3
+                    )
                 } else {
                     error = failure.message
-                    if notificationsEnabled {
-                        NotificationService.shared.send(
-                            title: "Update failed",
-                            body: failure.message
-                        )
-                    }
+                    showToast(
+                        title: "Update failed",
+                        detail: failure.message,
+                        kind: .error,
+                        duration: 6,
+                        notify: true
+                    )
                 }
             }
 
@@ -307,6 +414,59 @@ final class StatusModel: ObservableObject {
         doctorLoading = false
     }
 
+    /// Refresh the local posture, send it to the control plane, then read the
+    /// new state so a firewall or app change is visible immediately.
+    func checkPostureNow() async {
+        guard !checkingPosture else {
+            return
+        }
+
+        checkingPosture = true
+        defer { checkingPosture = false }
+
+        showToast(
+            title: "Checking posture…",
+            detail: "Reading FileVault, firewall, SIP, macOS and apps.",
+            kind: .progress,
+            duration: nil
+        )
+
+        await refreshNow()
+        await reportEnrollment()
+        await refreshNow()
+
+        guard let posture = status?.posture else {
+            showToast(
+                title: "Posture unavailable",
+                detail: "The engine did not return posture data.",
+                kind: .error,
+                duration: 6,
+                notify: true
+            )
+            return
+        }
+
+        let failing = [
+            posture.osCurrent,
+            posture.appsCurrent,
+            posture.filevault,
+            posture.firewall,
+            posture.sip,
+        ]
+        .filter { !$0 }
+        .count
+
+        showToast(
+            title: failing == 0 ? "Posture is clean" : "\(failing) checks need attention",
+            detail: failing == 0
+                ? "All five checks pass."
+                : "Open Posture to review the fixes.",
+            kind: failing == 0 ? .success : .info,
+            duration: 5,
+            notify: true
+        )
+    }
+
     func checkForUpdates(automatic: Bool = false) async {
         guard !isPreview, !checkingForUpdates else {
             return
@@ -314,11 +474,30 @@ final class StatusModel: ObservableObject {
 
         guard capabilities.selfUpdate else {
             updateCheckMessage = "Updates are managed by your administrator."
+
+            if !automatic {
+                showToast(
+                    title: "Updates are managed",
+                    detail: "Your administrator controls the app version.",
+                    kind: .info,
+                    duration: 4
+                )
+            }
+
             return
         }
 
         checkingForUpdates = true
         updateCheckMessage = nil
+
+        if !automatic {
+            showToast(
+                title: "Checking for updates…",
+                detail: "Contacting the release feed.",
+                kind: .progress,
+                duration: nil
+            )
+        }
 
         do {
             let release = try await UpdateChecker.latest()
@@ -327,12 +506,36 @@ final class StatusModel: ObservableObject {
 
             if release.isNewer {
                 updateCheckMessage = "Hammer Control \(release.version) is available."
+
+                if !automatic {
+                    showToast(
+                        title: "Hammer Control \(release.version) is available",
+                        detail: "Open the update to install it.",
+                        kind: .info,
+                        duration: 5,
+                        notify: true
+                    )
+                }
             } else if !automatic {
                 updateCheckMessage = "You are on the latest version."
+                showToast(
+                    title: "You are on the latest version",
+                    detail: "Hammer Control \(Brand.version).",
+                    kind: .success,
+                    duration: 4,
+                    notify: true
+                )
             }
         } catch {
             if !automatic {
                 updateCheckMessage = "Could not check for updates. \(error.localizedDescription)"
+                showToast(
+                    title: "Update check failed",
+                    detail: error.localizedDescription,
+                    kind: .error,
+                    duration: 6,
+                    notify: true
+                )
             }
         }
 
@@ -463,6 +666,7 @@ final class StatusModel: ObservableObject {
         self.enginePath = path
         engineAvailable = true
         actionMessage = "Settings saved."
+        showToast(title: "Settings saved", kind: .success)
         await refreshNow()
         return true
     }
@@ -844,10 +1048,23 @@ final class StatusModel: ObservableObject {
 
         guard let base = URL(string: enrollment.controlPlaneURL.trimmingCharacters(in: .whitespacesAndNewlines)) else {
             error = "The control plane URL is not configured."
+            showToast(
+                title: "Download failed",
+                detail: "The control plane URL is not configured.",
+                kind: .error,
+                duration: 6
+            )
             return
         }
 
         let url = base.appendingPathComponent("v1/downloads/macos/enterprise")
+
+        showToast(
+            title: "Downloading Enterprise…",
+            detail: "Verifying the signed package.",
+            kind: .progress,
+            duration: nil
+        )
 
         Task {
             await downloadEnterpriseUpdate(url, token: enrollment.ingestToken)
@@ -923,8 +1140,21 @@ final class StatusModel: ObservableObject {
 
             updateInstallMessage = "Verified. Installer opened."
             NSWorkspace.shared.open(destination)
+            showToast(
+                title: "Installer opened",
+                detail: "Finish the install in Installer.",
+                kind: .success,
+                duration: 5
+            )
         } catch {
             updateInstallMessage = "Update failed: \(error.localizedDescription)"
+            showToast(
+                title: "Update failed",
+                detail: error.localizedDescription,
+                kind: .error,
+                duration: 6,
+                notify: true
+            )
         }
     }
 

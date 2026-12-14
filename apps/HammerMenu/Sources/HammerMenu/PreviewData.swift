@@ -97,7 +97,17 @@ enum PreviewData {
               "failed": 1,
               "detail": "Docker required a restart."
             }
-          ]
+          ],
+          "posture": {
+            "os_current": false,
+            "os_installed": "macOS 27.2.1",
+            "os_update": "macOS 27.3",
+            "apps_current": false,
+            "pending_apps": 3,
+            "filevault": true,
+            "firewall": false,
+            "sip": true
+          }
         }
         """
 

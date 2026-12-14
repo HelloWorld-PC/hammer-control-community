@@ -19,7 +19,7 @@ struct ThisMacPanel: View {
                 Spacer()
 
                 Button {
-                    Task { await model.refreshNow() }
+                    Task { await model.checkNow() }
                 } label: {
                     Label("Check now", systemImage: "arrow.clockwise")
                         .font(.system(size: 10, weight: .medium))

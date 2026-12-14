@@ -1,0 +1,153 @@
+//! `pq-report`: push a pq-doctor post-quantum report to the control plane.
+//!
+//! Hammer Control owns the hourly schedule. pq-doctor is the scanner, so this
+//! command only resolves the enrolled control plane and token, then runs its
+//! native push endpoint. A missing pq-doctor is reported and the schedule
+//! retries on the next interval.
+
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
+
+use hammer_control_core::Result;
+
+use crate::profile::Profile;
+
+pub fn run(dry_run: bool) -> Result<()> {
+    let profile = Profile::load()?;
+    let target = crate::report_cmd::resolve_target(
+        profile.control_plane_url.clone(),
+        profile.ingest_token.clone(),
+        std::env::var("HAMMER_URL").ok(),
+        std::env::var("HAMMER_INGEST_TOKEN").ok(),
+    )?
+    .or_else(crate::report_cmd::enrollment_target);
+
+    let pq_doctor = find_pq_doctor()?;
+    let local_report = local_report_path()?;
+    let target = target
+        .map(|(base, token)| crate::report_cmd::normalize_base(base).map(|base| (base, token)))
+        .transpose()?;
+
+    if dry_run {
+        println!(
+            "would run {} scan --json -o {}",
+            pq_doctor.display(),
+            local_report.display()
+        );
+        if let Some((base, _)) = &target {
+            println!("would push the report to {base}/v1/reports");
+        }
+        return Ok(());
+    }
+
+    let scan = std::process::Command::new(&pq_doctor)
+        .arg("scan")
+        .arg("--json")
+        .arg("-o")
+        .arg(&local_report)
+        .status()
+        .map_err(|error| format!("running {} scan: {error}", pq_doctor.display()))?;
+
+    if !scan.success() {
+        return Err(format!("pq-doctor scan exited with {scan}").into());
+    }
+
+    let Some((base, token)) = target else {
+        println!("saved local pq-doctor report to {}", local_report.display());
+        return Ok(());
+    };
+
+    let endpoint = format!("{base}/v1/reports");
+    let push = std::process::Command::new(&pq_doctor)
+        .arg("push")
+        .arg(&endpoint)
+        .arg("--file")
+        .arg(&local_report)
+        .env("PQ_DOCTOR_TOKEN", token)
+        .status()
+        .map_err(|error| format!("running {} push: {error}", pq_doctor.display()))?;
+
+    if !push.success() {
+        return Err(format!("pq-doctor push exited with {push}").into());
+    }
+
+    println!("pushed {} to {endpoint}", local_report.display());
+
+    Ok(())
+}
+
+fn local_report_path() -> Result<PathBuf> {
+    let state = hammer_control_macos::state_path()?;
+    let directory = state
+        .parent()
+        .map(Path::to_path_buf)
+        .ok_or("cannot find the Hammer Control state directory")?;
+
+    std::fs::create_dir_all(&directory)
+        .map_err(|error| format!("creating {}: {error}", directory.display()))?;
+
+    Ok(directory.join("pq-report.json"))
+}
+
+/// Prefer a pinned install path, then the scheduler's PATH. The package does
+/// not bundle pq-doctor yet, so a clear error is better than a silent skip.
+fn find_pq_doctor() -> Result<PathBuf> {
+    if let Some(path) = std::env::var_os("HAMMER_PQ_DOCTOR") {
+        let path = PathBuf::from(path);
+        if is_executable(&path) {
+            return Ok(path);
+        }
+
+        return Err(format!("HAMMER_PQ_DOCTOR is not executable: {}", path.display()).into());
+    }
+
+    for candidate in [
+        "/opt/homebrew/bin/pq-doctor",
+        "/usr/local/bin/pq-doctor",
+        "/opt/local/bin/pq-doctor",
+    ] {
+        let path = PathBuf::from(candidate);
+        if is_executable(&path) {
+            return Ok(path);
+        }
+    }
+
+    if let Some(paths) = std::env::var_os("PATH") {
+        for directory in std::env::split_paths(&paths) {
+            let path = directory.join("pq-doctor");
+            if is_executable(&path) {
+                return Ok(path);
+            }
+        }
+    }
+
+    Err("pq-doctor is not installed; install it with brew install pq-doctor".into())
+}
+
+fn is_executable(path: &Path) -> bool {
+    path.metadata()
+        .map(|metadata| metadata.is_file() && metadata.permissions().mode() & 0o111 != 0)
+        .unwrap_or(false)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    #[test]
+    fn detects_an_executable_file() {
+        let directory = std::env::temp_dir().join(format!("pq-doctor-test-{}", std::process::id()));
+        std::fs::create_dir_all(&directory).unwrap();
+        let binary = directory.join("pq-doctor");
+        std::fs::write(&binary, b"#!/bin/sh\n").unwrap();
+        std::fs::set_permissions(&binary, std::fs::Permissions::from_mode(0o755)).unwrap();
+
+        assert!(is_executable(&binary));
+
+        std::fs::set_permissions(&binary, std::fs::Permissions::from_mode(0o644)).unwrap();
+        assert!(!is_executable(&binary));
+
+        let _ = std::fs::remove_dir_all(directory);
+    }
+}

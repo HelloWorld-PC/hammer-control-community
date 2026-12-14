@@ -1,0 +1,26 @@
+# Generated from Installomator label "paretosecurity" and Homebrew cask "pareto-security".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "pareto-security"
+name = "Pareto Security"
+bundle_id = "niteo.co.Pareto"
+install_path = "/Applications/Pareto Security.app"
+installer_type = "dmg"
+expected_team_id = "PM784W7B8X"
+
+vendor = "Paretosecurity"
+homepage_url = "https://paretosecurity.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pareto-security.png"
+logo_sha256 = "b5e7fe73ab5d47a837340b977de41b6e46726349f9edbbec72f8caae05e902c5"
+sha256_universal = "b494328fcb8f8feb6c20251add31eadda3e6736cf82617e59a5ac392f550ad4d"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/ParetoSecurity/pareto-mac/releases/download/1.52.0/ParetoSecurity.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pareto-security.json"
+json_pointer = "/version"

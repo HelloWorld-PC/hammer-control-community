@@ -1,0 +1,26 @@
+# Generated from Installomator label "transfer" and Homebrew cask "transfer".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "transfer"
+name = "Transfer"
+bundle_id = "com.adriangranados.Transfer"
+install_path = "/Applications/Transfer.app"
+installer_type = "dmg"
+expected_team_id = "2B9R362QNU"
+
+vendor = "Intuitibits"
+homepage_url = "https://www.intuitibits.com/products/transfer/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/transfer.png"
+logo_sha256 = "3aa57c312dc5c8307c0a9b27738ff95898fd6a23c652cc53cc3a40be621f4455"
+sha256_universal = "42853921d26c90419d2f34fefe7a20e9932e59baf3a2775bdfdecd334dc10471"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://www.intuitibits.com/downloads/Transfer_2.5.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/transfer.json"
+json_pointer = "/version"

@@ -1,0 +1,25 @@
+# Generated from Installomator label "onionshare" and Homebrew cask "onionshare".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "onionshare"
+name = "OnionShare"
+bundle_id = "org.onionshare.onionshare"
+install_path = "/Applications/OnionShare.app"
+installer_type = "dmg"
+expected_team_id = "N9B95FDWH4"
+
+vendor = "Onionshare"
+homepage_url = "https://onionshare.org/"
+category = "communication"
+tags = ["communication", "chat"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onionshare.png"
+logo_sha256 = "7165a33f5e0e5c357997493cc1f126ca5c193fb383df3b14bbe3c62d496234e1"
+sha256_universal = "6fa4fe394834cea3082f4e13f2972cefef3a3edb5bdf73ca2d473b61890c7f03"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://onionshare.org/dist/2.7.3/OnionShare-2.7.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/onionshare.json"
+json_pointer = "/version"

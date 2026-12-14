@@ -34,6 +34,11 @@
     "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Photo%202%20Affinity%20Store%203782.zip",
     "sha256": "23be322d70bdf6a4288c905f47d9ebfe72199700b5016dfe81ef27a899c42712"
   },
+  "affinity-publisher": {
+    "kind": "installer",
+    "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Publisher%202%20Affinity%20Store%203782.zip",
+    "sha256": "a0d5cec9f4fd5fd23b324c50d064f1a4de9cd871c565a6fb7e805d6737027de9"
+  },
   "airtable": {
     "kind": "installer",
     "source": "https://static.airtable.com/download/macos/Airtable-1.7.4.dmg",
@@ -664,6 +669,11 @@
     "source": "https://github.com/jordanbaird/ice-releases/releases/download/0.11.12/Ice.zip",
     "sha256": "0b263dc957c40b67876a06af2105c6f23af73f89766083820da8ceb826b5ce62"
   },
+  "idrive": {
+    "kind": "installer",
+    "source": "https://static.idriveonlinebackup.com/downloads/121326/IDrive.dmg",
+    "sha256": "106960a84e4a9973161454a2d90526f3b037d8b554a838b129ab30d35b228c9c"
+  },
   "iina": {
     "kind": "installer",
     "source": "https://dl.iina.io/IINA.v1.5.2.dmg",
@@ -754,6 +764,11 @@
     "source": "https://github.com/wulkano/kap/releases/download/v3.6.0/Kap-3.6.0-arm64.dmg",
     "sha256": "c80c78bb0b4448415a6223c3ba730f79060fdd3bc8a4094d132fae3d457f3485"
   },
+  "kdrive": {
+    "kind": "installer",
+    "source": "https://download.storage.infomaniak.com/drive/desktopclient/kDrive-4.0.4.2.pkg",
+    "sha256": "fccd26bd56dd368bf26fcb20a75668b4c09b0aa633b9b2a6a74e6bb196421da0"
+  },
   "keepassxc": {
     "kind": "installer",
     "source": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
@@ -783,6 +798,11 @@
     "kind": "installer",
     "source": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.25/kiro-ide-1.7.25-stable-darwin-arm64.dmg",
     "sha256": "df24f219314c594dcae8b0412b77b3a6e0b07cecf45f1f3b9360bc1cca558529"
+  },
+  "knime": {
+    "kind": "installer",
+    "source": "https://download.knime.org/analytics-platform/macosx/knime_5.12.1.app.macosx.cocoa.aarch64.dmg",
+    "sha256": "925e61f67f35290a9bfd052b1e93618e88fbec817417a26f76280ae33cf15786"
   },
   "knockknock": {
     "kind": "installer",
@@ -1044,6 +1064,11 @@
     "source": "https://oneclient.sfx.ms/Mac/Installers/26.228.1122.0003/universal/OneDrive.pkg",
     "sha256": "a64e545e670f5b6fda72037dfe2b419e3abcd9a5565d2ab307ac740d05d1c37e"
   },
+  "onionshare": {
+    "kind": "installer",
+    "source": "https://onionshare.org/dist/2.7.3/OnionShare-2.7.3.dmg",
+    "sha256": "7165a33f5e0e5c357997493cc1f126ca5c193fb383df3b14bbe3c62d496234e1"
+  },
   "onlyoffice": {
     "kind": "installer",
     "source": "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/ONLYOFFICE-arm.dmg",
@@ -1073,6 +1098,11 @@
     "kind": "installer",
     "source": "https://github.com/packagesdev/packages/releases/download/v1.2.11-GM/Packages.dmg",
     "sha256": "9e7fde480561a95838f303d23e8349791143b2351c579cf4ea145dbca3b796ec"
+  },
+  "pareto-security": {
+    "kind": "installer",
+    "source": "https://github.com/ParetoSecurity/pareto-mac/releases/download/1.52.0/ParetoSecurity.dmg",
+    "sha256": "b5e7fe73ab5d47a837340b977de41b6e46726349f9edbbec72f8caae05e902c5"
   },
   "parsec": {
     "kind": "installer",
@@ -1209,6 +1239,11 @@
     "source": "https://cdn.simpleicons.org/python/3776AB",
     "sha256": "bc1fa6d2e64619f13e225191f8abf8036a523c2e5f1fcf9ff1277bf4ce611862"
   },
+  "qlab": {
+    "kind": "installer",
+    "source": "https://qlab.app/downloads/archive/QLab-5.6.5.zip",
+    "sha256": "8ee17ebbb82b385ea858983a42e2f5cedfe1948c54d3c2209f4708d6e6b57bb1"
+  },
   "radix": {
     "kind": "installer",
     "source": "https://github.com/colinvkim/Radix/releases/download/v1.9.0/Radix.zip",
@@ -1243,6 +1278,11 @@
     "kind": "installer",
     "source": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.10.2/Redis-Insight-mac-arm64.dmg",
     "sha256": "3ad1fe3eada083dd2faa50278483fcfa3f8fdce816714346ae989f8016248e03"
+  },
+  "rhino-app": {
+    "kind": "installer",
+    "source": "https://files.mcneel.com/rhino/8/mac/releases/rhino_8.38.26343.13002.dmg",
+    "sha256": "62dbd29058b588d089ef036b2d954b69a003e40ad23d1a27711c7325f6306fc9"
   },
   "rider": {
     "kind": "installer",
@@ -1394,6 +1434,11 @@
     "source": "https://github.com/swiftDialog/swiftDialog/releases/download/v3.1.1/dialog-3.1.1-5000.pkg",
     "sha256": "de67370ad94a133f7d2ec77f5bd7a5718aeeddade82a0889d9d4e24c3909f039"
   },
+  "sync": {
+    "kind": "installer",
+    "source": "https://www10.sync.com/download/apple/Sync-2.2.66.dmg",
+    "sha256": "5d5b5cf8c5849e77cbc9a497cf86261f80b1241a4178b148dc2593fd09c14b5d"
+  },
   "tabby": {
     "kind": "installer",
     "source": "https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-macos-arm64.zip",
@@ -1488,6 +1533,11 @@
     "kind": "installer",
     "source": "https://www.git-tower.com/apps/tower3-mac/568-1befb557/Tower-18.5-568.zip",
     "sha256": "cda0115ddd7c24874b78be53a0378bc347d44c414b1c77a61b1e71331e147f4d"
+  },
+  "transfer": {
+    "kind": "installer",
+    "source": "https://www.intuitibits.com/downloads/Transfer_2.5.1.dmg",
+    "sha256": "3aa57c312dc5c8307c0a9b27738ff95898fd6a23c652cc53cc3a40be621f4455"
   },
   "transmit": {
     "kind": "installer",

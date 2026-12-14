@@ -1,0 +1,27 @@
+# Generated from Installomator label "affinitypublisher2" and Homebrew cask "affinity-publisher".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "affinity-publisher"
+name = "Affinity Publisher 2"
+bundle_id = "com.seriflabs.affinitypublisher2"
+install_path = "/Applications/Affinity Publisher 2.app"
+installer_type = "zip"
+expected_team_id = "6LVTQB9699"
+
+vendor = "Serif"
+homepage_url = "https://affinity.serif.com/en-us/publisher/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/affinity-publisher.png"
+logo_sha256 = "a0d5cec9f4fd5fd23b324c50d064f1a4de9cd871c565a6fb7e805d6737027de9"
+sha256_universal = "06b9628d108e7ecee5a2c4b3d607ba58996d5cdef4ef83a76195db48c1df9efa"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Publisher%202%20Affinity%20Store%203782.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/affinity-publisher.json"
+json_pointer = "/version"
+leading_version = true

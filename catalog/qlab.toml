@@ -1,0 +1,26 @@
+# Generated from Installomator label "qlab" and Homebrew cask "qlab".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "qlab"
+name = "QLab"
+bundle_id = "com.figure53.QLab.5"
+install_path = "/Applications/QLab.app"
+installer_type = "zip"
+expected_team_id = "7672N4CCJM"
+
+vendor = "Qlab"
+homepage_url = "https://qlab.app/"
+category = "developer_tool"
+tags = ["developer-tools", "video"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qlab.png"
+logo_sha256 = "8ee17ebbb82b385ea858983a42e2f5cedfe1948c54d3c2209f4708d6e6b57bb1"
+sha256_universal = "0e3a2c894f03fdcd29588fa0ac3f632c061f304a83b56fc1971c167c57733a98"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://qlab.app/downloads/archive/QLab-5.6.5.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/qlab.json"
+json_pointer = "/version"

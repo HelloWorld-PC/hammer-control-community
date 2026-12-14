@@ -31,7 +31,7 @@ struct AppsView: View {
                                 ),
                             ],
                             actionTitle: "Check now",
-                            action: { Task { await model.refreshNow() } }
+                            action: { Task { await model.checkNow() } }
                         )
                     } else {
                         header(status)

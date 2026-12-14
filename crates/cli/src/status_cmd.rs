@@ -3,7 +3,7 @@
 use hammer_control_core::{manifest, policy, PolicyConfig, Result, State};
 use hammer_control_protocol::{
     AppHistory, AppHistoryEntry as ProtocolAppHistoryEntry, CatalogStatus, ManagedApp,
-    PendingUpdate, RunSummary, ScheduleStatus, StatusReport,
+    PendingUpdate, PostureStatus, RunSummary, ScheduleStatus, StatusReport,
 };
 
 #[cfg(target_os = "macos")]
@@ -41,12 +41,23 @@ fn run_macos(json: bool) -> Result<()> {
         &state,
         hammer_control_core::clock::now().timestamp().as_second(),
     );
-    let report = build_report(
+    let mut report = build_report(
         &state,
         &profile.policy,
         env!("CARGO_PKG_VERSION"),
         schedule.status(),
     );
+    let posture = hammer_control_macos::posture_snapshot();
+    report.posture = Some(PostureStatus {
+        os_current: posture.os_current,
+        os_installed: posture.os_installed,
+        os_update: posture.os_update,
+        apps_current: report.pending_updates.is_empty(),
+        pending_apps: report.pending_updates.len() as u32,
+        filevault: posture.filevault,
+        firewall: posture.firewall,
+        sip: posture.sip,
+    });
 
     if json {
         println!("{}", serde_json::to_string_pretty(&report)?);
@@ -247,6 +258,7 @@ pub fn build_report(
         managed_apps,
         app_history,
         recent_runs,
+        posture: None,
     }
 }
 

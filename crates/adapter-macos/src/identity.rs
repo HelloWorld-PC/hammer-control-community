@@ -57,20 +57,68 @@ fn os_version() -> String {
         .unwrap_or_else(|| "macOS unknown".into())
 }
 
-fn collect_posture() -> Posture {
-    Posture {
-        os_current: command_output("softwareupdate", &["--list", "--no-scan"])
-            .map(|output| output.contains("No new software available")),
-        apps_current: None,
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PostureSnapshot {
+    pub os_current: bool,
+    pub os_installed: String,
+    pub os_update: Option<String>,
+    pub filevault: bool,
+    pub firewall: bool,
+    pub sip: bool,
+}
+
+/// Read the local posture once for both the fleet report and the app UI.
+pub fn posture_snapshot() -> PostureSnapshot {
+    let software = command_output("softwareupdate", &["--list", "--no-scan"]);
+    let (os_current, os_update) = software_update(software.as_deref());
+
+    PostureSnapshot {
+        os_current,
+        os_installed: os_version(),
+        os_update,
         filevault: command_output("fdesetup", &["status"])
-            .map(|output| output.contains("FileVault is On")),
+            .map(|output| output.contains("FileVault is On"))
+            .unwrap_or(false),
         firewall: command_output(
             "/usr/libexec/ApplicationFirewall/socketfilterfw",
             &["--getglobalstate"],
         )
-        .map(|output| output.contains("enabled") || output.contains("State = 1")),
+        .map(|output| output.contains("enabled") || output.contains("State = 1"))
+        .unwrap_or(false),
         sip: command_output("csrutil", &["status"])
-            .map(|output| output.contains("System Integrity Protection status: enabled")),
+            .map(|output| output.contains("System Integrity Protection status: enabled"))
+            .unwrap_or(false),
+    }
+}
+
+fn software_update(output: Option<&str>) -> (bool, Option<String>) {
+    let Some(output) = output else {
+        return (false, None);
+    };
+
+    let current = output.contains("No new software available");
+    let update = output
+        .lines()
+        .find_map(|line| line.trim().strip_prefix("Title:").map(str::trim))
+        .and_then(|rest| rest.split(',').next())
+        .map(str::trim)
+        .filter(|title| !title.is_empty())
+        .map(str::to_string);
+
+    (current, update)
+}
+
+fn collect_posture() -> Posture {
+    let snapshot = posture_snapshot();
+
+    Posture {
+        os_current: Some(snapshot.os_current),
+        apps_current: None,
+        os_installed: Some(snapshot.os_installed),
+        os_update: snapshot.os_update,
+        filevault: Some(snapshot.filevault),
+        firewall: Some(snapshot.firewall),
+        sip: Some(snapshot.sip),
     }
 }
 

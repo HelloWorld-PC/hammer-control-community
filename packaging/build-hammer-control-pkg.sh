@@ -284,6 +284,41 @@ cat > "$STAGE/Library/LaunchAgents/$BASE_ID.report.plist" <<PLIST
 </plist>
 PLIST
 
+cat > "$STAGE/Library/LaunchAgents/$BASE_ID.pq-report.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>$BASE_ID.pq-report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$CLI_BIN</string>
+    <string>pq-report</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HAMMER_CONTROL_STATE_FOLDER</key>
+    <string>$STATE_FOLDER</string>
+    <key>HAMMER_CONTROL_LOG_FOLDER</key>
+    <string>$LOG_FOLDER</string>
+    <key>HAMMER_CONTROL_HELPER_SOCKET</key>
+    <string>$HELPER_SOCKET</string>
+    <key>HAMMER_CONTROL_EDITION</key>
+    <string>$FLAVOR</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>3600</integer>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>
+PLIST
+
 ditto "$DIALOG_APP" "$STAGE$SUPPORT_DIR/Dialog.app"
 cp "$ROOT_DIR/packaging/THIRD_PARTY_NOTICES.md" "$STAGE$SUPPORT_DIR/THIRD_PARTY_NOTICES.md"
 printf '%s\n' "$VERSION" > "$STAGE$SUPPORT_DIR/VERSION"

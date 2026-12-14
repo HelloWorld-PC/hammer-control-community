@@ -1,0 +1,23 @@
+id = "anythingllm"
+name = "AnythingLLM"
+bundle_id = "com.anythingllm"
+install_path = "/Applications/AnythingLLM.app"
+installer_type = "dmg"
+expected_team_id = "35S2NMU3G4"
+
+vendor = "Mintplex Labs"
+homepage_url = "https://anythingllm.com/"
+category = "developer_tool"
+tags = ["developer-tools", "ai", "llm"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/anythingllm.png"
+logo_sha256 = "320e6d3c3bd9bc1168751ca0957b400155ecc38c93d8e0069452cfcf32e41d95"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.anythingllm.com/latest/AnythingLLMDesktop-Silicon.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/anythingllm.json"
+json_pointer = "/version"

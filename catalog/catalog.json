@@ -691,6 +691,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "amethyst",
+        "name": "Amethyst",
+        "bundle_id": "com.amethyst.Amethyst",
+        "install_path": "/Applications/Amethyst.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/amethyst.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/ianyh/Amethyst/releases/download/v0.25.1/Amethyst.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "82P2XLB4UH",
+        "sha256_universal": "ab1a290a40bb4d31bf589f74246683660789a2c988110aadc6d7e2c24a7f7835",
+        "blocking_processes": [],
+        "vendor": "ianyh",
+        "homepage_url": "https://ianyh.com/amethyst/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amethyst.png",
+        "logo_sha256": "41d7eaa25f62a463a4b6f8aeb3722e8611aae9aa18f2917139c21158fc3ab3ed",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "window-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "android-file-transfer",
         "name": "Android File Transfer",
         "bundle_id": "com.google.android.mtpviewer",
@@ -908,6 +937,35 @@
         "tags": [
           "remote-access",
           "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "anythingllm",
+        "name": "AnythingLLM",
+        "bundle_id": "com.anythingllm",
+        "install_path": "/Applications/AnythingLLM.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/anythingllm.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.anythingllm.com/latest/AnythingLLMDesktop-Silicon.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "35S2NMU3G4",
+        "blocking_processes": [],
+        "vendor": "Mintplex Labs",
+        "homepage_url": "https://anythingllm.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/anythingllm.png",
+        "logo_sha256": "320e6d3c3bd9bc1168751ca0957b400155ecc38c93d8e0069452cfcf32e41d95",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "llm"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -1344,6 +1402,36 @@
         "tags": [
           "utility",
           "3d-printing"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "bartender",
+        "name": "Bartender",
+        "bundle_id": "com.surteesstudios.Bartender",
+        "install_path": "/Applications/Bartender 7.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bartender.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.macbartender.com/Bartender7/updates/7-3-0/Bartender%207.zip"
+        },
+        "installer_type": "zip",
+        "install_mode": "update_only",
+        "expected_team_id": "24J875RH8J",
+        "sha256_universal": "e71e44ddc419a442096fa4206bef70cd91069c19ccd98f89ed81eb45d7ea15e7",
+        "blocking_processes": [],
+        "vendor": "MacBartender",
+        "homepage_url": "https://www.macbartender.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bartender.png",
+        "logo_sha256": "8192eef73728857a051ed972afcde8dc87e32a14734d2952f93913b85acd3652",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "menu-bar"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -3564,6 +3652,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "downie",
+        "name": "Downie",
+        "bundle_id": "com.charliemonroe.Downie-4",
+        "install_path": "/Applications/Downie 4.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/downie.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5321.dmg"
+        },
+        "installer_type": "dmg",
+        "install_mode": "update_only",
+        "expected_team_id": "D43XN356JM",
+        "sha256_universal": "d8a815d901d49289d903aba0de92fe70a77359fa1b2b1a1beb83579a80f44b5b",
+        "blocking_processes": [],
+        "vendor": "Charlie Monroe",
+        "homepage_url": "https://software.charliemonroe.net/downie.php",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/downie.png",
+        "logo_sha256": "95705b52691f642821aa36f27a5357bd837157683a4a70c0a4a6c7f4cfe88c86",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "video",
+          "download"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "draw.io",
         "name": "draw.io",
         "bundle_id": "com.jgraph.drawio.desktop",
@@ -5609,6 +5729,35 @@
           "developer-tools",
           "ide",
           "java"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "istat-menus",
+        "name": "iStat Menus",
+        "bundle_id": "com.bjango.istatmenus",
+        "install_path": "/Applications/iStat Menus.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/istat-menus.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.istatmenus.app/files/istatmenus7/versions/iStatMenus7.50.3.zip"
+        },
+        "installer_type": "zip",
+        "install_mode": "update_only",
+        "expected_team_id": "Y93TK974AT",
+        "blocking_processes": [],
+        "vendor": "Bjango",
+        "homepage_url": "https://bjango.com/mac/istatmenus/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/istat-menus.png",
+        "logo_sha256": "69039e627dfce1a67ef8959d3a7e1a1e754aa013f2196d0ad19ff6c106073700",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "system-monitor"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -8464,6 +8613,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "opensuperwhisper",
+        "name": "OpenSuperWhisper",
+        "bundle_id": "ru.starmel.OpenSuperWhisper",
+        "install_path": "/Applications/OpenSuperWhisper.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/opensuperwhisper.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/starmel/OpenSuperWhisper/releases/download/0.1.0/OpenSuperWhisper.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "8LLDD7HWZK",
+        "sha256_universal": "af5ca5142c22e5bed3ba7d2642223c0a481e49935f5a5a6cf1bc766c7ecd9d69",
+        "blocking_processes": [],
+        "vendor": "starmel",
+        "homepage_url": "https://github.com/starmel/OpenSuperWhisper",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/opensuperwhisper.png",
+        "logo_sha256": "8052525ef8f78ab8d3c8eaf311b61fb5f951e2d37a0e88fa45586ef9e266869c",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "dictation",
+          "ai"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "opera",
         "name": "Opera",
         "bundle_id": "com.operasoftware.Opera",
@@ -8585,6 +8764,35 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "osaurus",
+        "name": "Osaurus",
+        "bundle_id": "com.dinoki.osaurus",
+        "install_path": "/Applications/Osaurus.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/osaurus.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/osaurus-ai/osaurus/releases/download/1.0.21/Osaurus-1.0.21.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4W8QF9VR2F",
+        "sha256_universal": "e361c7b72bf6f03d6ccf69bfc909e166eed78e53e27fc795a94d5305dc39f648",
+        "blocking_processes": [],
+        "vendor": "Osaurus",
+        "homepage_url": "https://osaurus.ai/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/osaurus.png",
+        "logo_sha256": "f7e4e0aca9f06dac0ac9241c392e318ed4bb0f3ab73f2c2b5610e619cc9ea0be",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -9669,6 +9877,36 @@
           "utility",
           "quicklook",
           "markdown"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "quicklook-video",
+        "name": "QuickLook Video",
+        "bundle_id": "uk.org.marginal.qlvideo",
+        "install_path": "/Applications/QuickLook Video.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/quicklook-video.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Marginal/QuickLookVideo/releases/download/rel-314/QLVideo_314.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "R8954VZGV2",
+        "sha256_universal": "a90cf4c46b225d5e37ecd9f3387b6ac117989e94660c870dff14d1aa0060bca8",
+        "blocking_processes": [],
+        "vendor": "Marginal",
+        "homepage_url": "https://github.com/Marginal/QuickLookVideo",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/quicklook-video.png",
+        "logo_sha256": "3034d2acceeb3af7d73c43d10a18fa4d9543ae5732019e750cb568d89778aad9",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "quicklook",
+          "video"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -12430,6 +12668,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "voiceink",
+        "name": "VoiceInk",
+        "bundle_id": "com.prakashjoshipax.VoiceInk",
+        "install_path": "/Applications/VoiceInk.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/voiceink.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Beingpax/VoiceInk/releases/download/v2.30/VoiceInk.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "V6J6A3VWY2",
+        "sha256_universal": "c18ee000e3d1fd3c3fc2bef7d3cbd25a9553816f66baa439364063e3b00f5c4d",
+        "blocking_processes": [],
+        "vendor": "Beingpax",
+        "homepage_url": "https://tryvoiceink.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/voiceink.png",
+        "logo_sha256": "9354fec90884a95dacc870a7c95dbb2bbf4b91fd079e26905aa893d0b70662d5",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "dictation",
+          "ai"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "vorssaint",
         "name": "Vorssaint",
         "bundle_id": "com.vorssaint.utils",
@@ -13465,6 +13733,6 @@
       }
     ]
   },
-  "signature": "f10adbc1f2f314998703e547f097f4db8e94190c0fb665ffa63c11f7a50d9daaa6a99ec7e7e0a5aa4304738345745257dbb365a0bbf0c6c024afe0c01f31b60e",
-  "generated_at": "2026-12-14T12:17:18.71391Z"
+  "signature": "d7c92b4d4ce92fcb3ce15ea5e4f5f2598edcaa51bc6f7bbf9cadf8b7b216592f26fd3f56018a3dc55647d8134ec4872ff65ec61d7fe20e20b624e6d86ecf4704",
+  "generated_at": "2026-12-14T12:20:56.849153Z"
 }

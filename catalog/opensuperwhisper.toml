@@ -1,0 +1,24 @@
+id = "opensuperwhisper"
+name = "OpenSuperWhisper"
+bundle_id = "ru.starmel.OpenSuperWhisper"
+install_path = "/Applications/OpenSuperWhisper.app"
+installer_type = "dmg"
+expected_team_id = "8LLDD7HWZK"
+
+vendor = "starmel"
+homepage_url = "https://github.com/starmel/OpenSuperWhisper"
+category = "productivity"
+tags = ["productivity", "dictation", "ai"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/opensuperwhisper.png"
+logo_sha256 = "8052525ef8f78ab8d3c8eaf311b61fb5f951e2d37a0e88fa45586ef9e266869c"
+sha256_universal = "af5ca5142c22e5bed3ba7d2642223c0a481e49935f5a5a6cf1bc766c7ecd9d69"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/starmel/OpenSuperWhisper/releases/download/0.1.0/OpenSuperWhisper.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/opensuperwhisper.json"
+json_pointer = "/version"

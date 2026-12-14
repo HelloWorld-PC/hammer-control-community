@@ -109,6 +109,11 @@
     "source": "https://clients.chime.aws/mac-nme/AmazonChime-5.23.22533.dmg",
     "sha256": "6164ce9467a6586e94ab5385fa9ec577dcb3f972750d7256e872564dd2f3d432"
   },
+  "amethyst": {
+    "kind": "installer",
+    "source": "https://github.com/ianyh/Amethyst/releases/download/v0.25.1/Amethyst.zip",
+    "sha256": "41d7eaa25f62a463a4b6f8aeb3722e8611aae9aa18f2917139c21158fc3ab3ed"
+  },
   "android-file-transfer": {
     "kind": "installer",
     "source": "https://dl.google.com/dl/androidjumper/mtp/5071136/androidfiletransfer.dmg",
@@ -143,6 +148,11 @@
     "kind": "installer",
     "source": "https://download.anydesk.com/anydesk.dmg",
     "sha256": "add4da35153292f15bab14a08bcbe365de3332f984267231201ad06e5551e3ae"
+  },
+  "anythingllm": {
+    "kind": "installer",
+    "source": "https://cdn.anythingllm.com/latest/AnythingLLMDesktop-Silicon.dmg",
+    "sha256": "320e6d3c3bd9bc1168751ca0957b400155ecc38c93d8e0069452cfcf32e41d95"
   },
   "apparency": {
     "kind": "installer",
@@ -213,6 +223,11 @@
     "kind": "installer",
     "source": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg",
     "sha256": "b15944ee496cfdea9627065c3c8c89a884b4b1e0216bf941bcc6be45cc7fe400"
+  },
+  "bartender": {
+    "kind": "installer",
+    "source": "https://downloads.macbartender.com/Bartender7/updates/7-3-0/Bartender%207.zip",
+    "sha256": "8192eef73728857a051ed972afcde8dc87e32a14734d2952f93913b85acd3652"
   },
   "basecamp": {
     "kind": "installer",
@@ -564,6 +579,11 @@
     "source": "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg",
     "sha256": "0042c780b89fcde278d75e79cbc1920b593f4d6f3e2d74ac6e19607c2ab97af8"
   },
+  "downie": {
+    "kind": "installer",
+    "source": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5321.dmg",
+    "sha256": "95705b52691f642821aa36f27a5357bd837157683a4a70c0a4a6c7f4cfe88c86"
+  },
   "draw.io": {
     "kind": "installer",
     "source": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-universal-32.8.0.dmg",
@@ -893,6 +913,11 @@
     "kind": "installer",
     "source": "https://download.jetbrains.com/idea/ideaIC-2025.2.5-aarch64.dmg",
     "sha256": "34dab51cd2119ea48e41dc120ec7bb1061f9eb844edf7a3eb5e90a533bf6155d"
+  },
+  "istat-menus": {
+    "kind": "installer",
+    "source": "https://cdn.istatmenus.app/files/istatmenus7/versions/iStatMenus7.50.3.zip",
+    "sha256": "69039e627dfce1a67ef8959d3a7e1a1e754aa013f2196d0ad19ff6c106073700"
   },
   "iterm2": {
     "kind": "installer",
@@ -1354,6 +1379,11 @@
     "source": "https://github.com/ganeshrvel/openmtp/releases/download/v3.3.0/openmtp-3.3.0-mac-arm64.zip",
     "sha256": "db042d30d8cd7f4e1558c32fff0a708c1697729d67205910ac8e2327f6dd4ee8"
   },
+  "opensuperwhisper": {
+    "kind": "installer",
+    "source": "https://github.com/starmel/OpenSuperWhisper/releases/download/0.1.0/OpenSuperWhisper.dmg",
+    "sha256": "8052525ef8f78ab8d3c8eaf311b61fb5f951e2d37a0e88fa45586ef9e266869c"
+  },
   "opera": {
     "kind": "installer",
     "source": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg",
@@ -1373,6 +1403,11 @@
     "kind": "installer",
     "source": "https://cdn.kagi.com/updates/26_0/153.zip",
     "sha256": "9a676481523017bf772b3195131d47e3daa2fba5d072b5e124fbbd0529dadfaf"
+  },
+  "osaurus": {
+    "kind": "installer",
+    "source": "https://github.com/osaurus-ai/osaurus/releases/download/1.0.21/Osaurus-1.0.21.dmg",
+    "sha256": "f7e4e0aca9f06dac0ac9241c392e318ed4bb0f3ab73f2c2b5610e619cc9ea0be"
   },
   "packages": {
     "kind": "installer",
@@ -1548,6 +1583,11 @@
     "kind": "installer",
     "source": "https://github.com/sbarex/QLMarkdown/releases/download/1.5.7/QLMarkdown.zip",
     "sha256": "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a"
+  },
+  "quicklook-video": {
+    "kind": "installer",
+    "source": "https://github.com/Marginal/QuickLookVideo/releases/download/rel-314/QLVideo_314.dmg",
+    "sha256": "3034d2acceeb3af7d73c43d10a18fa4d9543ae5732019e750cb568d89778aad9"
   },
   "r-app": {
     "kind": "installer",
@@ -1993,6 +2033,11 @@
     "kind": "installer",
     "source": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
     "sha256": "a0e4d8cbf0b1d6f2e44190138b99a234338c9d6962f514f98a9b8c1a93329871"
+  },
+  "voiceink": {
+    "kind": "installer",
+    "source": "https://github.com/Beingpax/VoiceInk/releases/download/v2.30/VoiceInk.dmg",
+    "sha256": "9354fec90884a95dacc870a7c95dbb2bbf4b91fd079e26905aa893d0b70662d5"
   },
   "vorssaint": {
     "kind": "installer",

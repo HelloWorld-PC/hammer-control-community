@@ -23,7 +23,8 @@ The script produces one `HammerControl-0.2.5.pkg` with:
 
 | Path on the Mac | What |
 | --- | --- |
-| `/Applications/Hammer Control.app` | The SwiftUI menu bar app |
+| `/Applications/Hammer Control Community.app` | The Community menu bar app |
+| `/Applications/Hammer Control Enterprise.app` | The Enterprise app |
 | `/usr/local/bin/patch-engine` | The CLI and agent |
 | `/usr/local/libexec/patch-engine-helper` | The root helper |
 | `/Library/LaunchDaemons/com.helloworldpc.patch-engine.helper.plist` | Helper daemon, `RunAtLoad` |

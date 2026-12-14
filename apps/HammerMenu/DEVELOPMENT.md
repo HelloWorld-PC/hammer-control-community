@@ -152,7 +152,7 @@ sudo installer -pkg build/HammerControl-0.2.5.pkg -target /
 
 This installs:
 
-- `/Applications/Hammer Control.app`
+- `/Applications/Hammer Control Community.app`
 - `/usr/local/bin/patch-engine`
 - `/usr/local/libexec/patch-engine-helper`
 - the helper LaunchDaemon and engine LaunchAgent
@@ -177,7 +177,7 @@ sudo packaging/uninstall.sh
 - **Notifications do not appear**: they require the installed app bundle and
   permission in System Settings. `swift run` has no bundle identifier.
 - **Two Hammer Control icons**: quit the old `/Applications/HammerMenu.app` and
-  use the new `/Applications/Hammer Control.app`.
+  use the new `/Applications/Hammer Control Community.app`.
 
 ## Feedback loop
 

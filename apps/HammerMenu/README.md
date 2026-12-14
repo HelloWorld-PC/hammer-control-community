@@ -31,7 +31,7 @@ needed.
 To preview the full interface with sample data, launch with `--demo`:
 
 ```sh
-open "/Applications/Hammer Control.app" --args --demo
+open "/Applications/Hammer Control Community.app" --args --demo
 ```
 
 For development you need macOS 13 or newer and Swift 5.9+.

@@ -1629,6 +1629,11 @@
     "source": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64.dmg",
     "sha256": "d0a16017ae275490fddc39f7c01cad5aa5026a8aa133999f5c7496e920acba8b"
   },
+  "openchamber": {
+    "kind": "installer",
+    "source": "https://github.com/openchamber/openchamber/releases/download/v2.10.0/OpenChamber-2.10.0-mac-arm64.dmg",
+    "sha256": "c5c420b2261f3792955dfba682429f0929a057a98a4c9b3e9e8acba1ed76be61"
+  },
   "openclaw": {
     "kind": "installer",
     "source": "https://github.com/openclaw/openclaw/releases/download/v2026.12.10/OpenClaw-2026.12.10.dmg",
@@ -2543,6 +2548,11 @@
     "kind": "installer",
     "source": "https://dl3.xmind.net/Xmind-for-macOS-27.01.05089-202611160640.dmg",
     "sha256": "f98faa9ce77a76f45328ebb5c2e808a3c64dee299562524162d80976aef0fdc8"
+  },
+  "xnview-mp": {
+    "kind": "installer",
+    "source": "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-1.12.3-mac.dmg",
+    "sha256": "401a4c51b864519604273e40e2c8408f1d8f73abf44faea50f83be2b54a24e6b"
   },
   "xquartz": {
     "kind": "installer",

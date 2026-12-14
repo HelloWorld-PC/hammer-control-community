@@ -30,36 +30,9 @@ jobs:
             exit 1
           fi
 
-  publish:
-    name: Publish to crates.io
-    # Crates must exist before OIDC trusted publishing can release them.
-    # Set this repository variable after the manual first publish.
-    if: vars.HAMMER_CONTROL_CRATES_PUBLISH == 'true'
-    needs: preflight
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write # trusted publishing
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-        with:
-          toolchain: stable
-      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
-        id: auth
-      - name: Publish in dependency order
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
-        run: |
-          for crate in hammer-control-protocol hammer-control-core hammer-control-macos hammer-control-helper hammer-control; do
-            cargo publish --locked -p "$crate"
-          done
-
   macos:
     name: macOS universal binaries
-    needs: publish
+    needs: preflight
     environment: release
     runs-on: macos-latest
     outputs:

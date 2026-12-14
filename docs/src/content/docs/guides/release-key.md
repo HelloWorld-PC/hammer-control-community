@@ -142,3 +142,20 @@ Use the overlap described in [Catalog trust](/hammer-control/concepts/catalog-tr
 - [Catalog trust](/hammer-control/concepts/catalog-trust/) for the model.
 - [Catalog signing](/hammer-control/guides/signing/) for the commands.
 - [Catalog refresh](/hammer-control/guides/catalog-refresh/) for the daily development catalog.
+
+## Crates.io
+
+The crates were renamed from `patch-engine-*` to `hammer-control-*`. OIDC
+trusted publishing cannot create a new crate, so the first release of each new
+crate is manual:
+
+```sh
+cargo login <token>
+scripts/publish-crates.sh
+```
+
+After the five crates exist, set the repository variable
+`HAMMER_CONTROL_CRATES_PUBLISH=true`. The tag workflow then publishes future
+versions. The old `patch-engine-*` crates can be yanked with
+`cargo yank --version <version> <crate>` once no install depends on them.
+

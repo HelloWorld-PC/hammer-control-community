@@ -29,6 +29,11 @@
     "source": "https://flyingmeat.com/download/Acorn-8.7.3.zip",
     "sha256": "869e2cb8c22985fd3b2aae8071f841a0feb8aeed37fa672debbc0c60c0d04cee"
   },
+  "adguard": {
+    "kind": "installer",
+    "source": "https://static.adguard.com/mac/release/AdGuard-2.20.5.2645.dmg",
+    "sha256": "961a451a044655a6fb3a61a475718aa9313e24a88615e5dfb5f68ea7966d44dc"
+  },
   "adium": {
     "kind": "installer",
     "source": "https://adiumx.cachefly.net/Adium_1.5.10.4.dmg",
@@ -328,6 +333,11 @@
     "kind": "installer",
     "source": "https://github.com/block/goose/releases/download/v1.63.0/Goose.zip",
     "sha256": "0a6142f33a8ace66578c1e493d73b4208ce37dd56abd656da93c8018cb7c2a4d"
+  },
+  "bloom": {
+    "kind": "installer",
+    "source": "https://bloomapp.club/downloads/bloom/Bloom-v1.6.1.dmg",
+    "sha256": "9fa24ba995e10ffbadf20c55e6c4bddd3429fc226042ec126159f3b623a23472"
   },
   "boop": {
     "kind": "installer",
@@ -769,6 +779,11 @@
     "source": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg",
     "sha256": "582d3106f023c62ca634ee28adb83bd4f5900d16cde6d2055809c60b1b767eeb"
   },
+  "forklift": {
+    "kind": "installer",
+    "source": "https://download.binarynights.com/ForkLift/ForkLift4.7.8.zip",
+    "sha256": "02308a49f01d705f9c8dbe12954262587cefed3fceb2d3d681d801cd24ddfad4"
+  },
   "franz": {
     "kind": "installer",
     "source": "https://github.com/meetfranz/franz-6/releases/download/v6.12.1/Franz-arm64.dmg",
@@ -1049,6 +1064,11 @@
     "source": "https://repo.jellyfin.org/files/server/macos/stable/v12.4/arm64/jellyfin_12.4-arm64.dmg",
     "sha256": "3f0957586f73416509d6e7a5c566b0c6885c2441ae261955fbef7f9fb42a3597"
   },
+  "jellyfin-media-player": {
+    "kind": "installer",
+    "source": "https://github.com/jellyfin/jellyfin-media-player/releases/download/v1.12.0/JellyfinMediaPlayer-1.12.0-AppleSilicon.dmg",
+    "sha256": "5427f71a29c502c317ccdef85743d4251c31651dccfe5b2ea14325527f917e3c"
+  },
   "jetbrains-air": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/air/installers/macos_aarch64/Air-262.834.70-aarch64.dmg",
@@ -1148,6 +1168,11 @@
     "kind": "installer",
     "source": "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-signed.dmg",
     "sha256": "bc40293d13297d4da678ecdc4aea089b9c1be967057108958195546eb1106224"
+  },
+  "laravel-herd": {
+    "kind": "installer",
+    "source": "https://download.herdphp.com/app_versions/Herd_2.4.0.dmg",
+    "sha256": "578af43c461b9cd41dde67aafa553a0eec7af0efdd30f9e0f5619f8931ce35fc"
   },
   "latest": {
     "kind": "installer",
@@ -1289,6 +1314,11 @@
     "source": "https://github.com/Kruszoneq/macUSB/releases/download/v2.6/macUSB.2.6.dmg",
     "sha256": "23a4d0fa12d93f0ec968e103eb3b426e86edce68aa5ef4004b2b1f14c4b35f61"
   },
+  "macvim": {
+    "kind": "installer",
+    "source": "https://github.com/macvim-dev/macvim/releases/download/release-184/MacVim.dmg",
+    "sha256": "ad7e5cc6f2e6186eb11969013aed1dce59e807a4b4560f25b590c9228a117691"
+  },
   "macwhisper": {
     "kind": "installer",
     "source": "https://cdn.macwhisper.com/macwhisper/MacWhisper-1630.zip",
@@ -1338,6 +1368,11 @@
     "kind": "installer",
     "source": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg",
     "sha256": "472e9421382805721c83095affc1f59d005d70dc09502fcd3025f5cb72ce561f"
+  },
+  "microsoft-onenote": {
+    "kind": "installer",
+    "source": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_OneNote_16.115.26112915_Updater.pkg",
+    "sha256": "3454c8254ff8db76d8ceb220eba22b8fb3ed101b31e3373b4b929eac35d9af7e"
   },
   "microsoft-teams": {
     "kind": "installer",
@@ -1568,6 +1603,11 @@
     "kind": "installer",
     "source": "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg",
     "sha256": "c123d8c44fe7753283d80ba134cf4802b040194431e0d4a4ad57b2be8a11924f"
+  },
+  "openinterminal": {
+    "kind": "installer",
+    "source": "https://github.com/Ji4n1ng/OpenInTerminal/releases/download/v2.3.9/OpenInTerminal.zip",
+    "sha256": "4ebb4b8e383cfb89040e50aaf60e102d8a8edcdf3506982e19703dc1c941e843"
   },
   "openmtp": {
     "kind": "installer",
@@ -2098,6 +2138,11 @@
     "kind": "installer",
     "source": "https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.pkg",
     "sha256": "e32f66c29c6beb6bb841dc889678fc75979bc304315dce533e64a2ef69c49591"
+  },
+  "taphouse": {
+    "kind": "installer",
+    "source": "https://taphouse.multimodalsolutions.gr/downloads/Taphouse-1.5.9.4.dmg",
+    "sha256": "41f888372d87f951b9768fe65ec889fd19e673c99922d1f54378b7c749c37411"
   },
   "teamviewer": {
     "kind": "installer",

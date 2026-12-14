@@ -8,6 +8,7 @@ pub mod download;
 mod hex;
 pub mod manifest;
 pub mod policy;
+pub mod pq;
 pub mod reporting;
 pub mod state;
 pub mod traits;

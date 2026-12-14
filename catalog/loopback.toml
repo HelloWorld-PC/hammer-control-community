@@ -1,0 +1,25 @@
+# Generated from Installomator label "rogueamoebaloopback2" and Homebrew cask "loopback".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "loopback"
+name = "Loopback"
+bundle_id = "com.rogueamoeba.Loopback"
+install_path = "/Applications/Loopback.app"
+installer_type = "zip"
+expected_team_id = "7266XEXAPM"
+
+vendor = "Rogue Amoeba"
+homepage_url = "https://rogueamoeba.com/loopback/"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/loopback.png"
+logo_sha256 = "8aa602c15ef21df062549880b79f1efeed43e2e9d59e049d85b6bb71aa769f5a"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.rogueamoeba.com/loopback/download/Loopback.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/loopback.json"
+json_pointer = "/version"

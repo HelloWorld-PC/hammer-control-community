@@ -179,6 +179,11 @@
     "source": "https://github.com/Itaybre/CameraController/releases/download/v1.4.0/CameraController.zip",
     "sha256": "0ac17ba6fff0e898752a08582836d9dedd1632eb1bf9d6dd723f5a94e910b929"
   },
+  "camo-studio": {
+    "kind": "installer",
+    "source": "https://releases.reincubate.com/camo/camo-macos-30090.zip",
+    "sha256": "e1cfb19ebcd710e36ba841ec29750a9e1ed3806857fffae4d50ff5c652bd8e09"
+  },
   "camunda-modeler": {
     "kind": "installer",
     "source": "https://downloads.camunda.cloud/release/camunda-modeler/5.54.0/camunda-modeler-5.54.0-mac-arm64.dmg",
@@ -304,6 +309,11 @@
     "source": "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg",
     "sha256": "158629048a8a2d1c5e2315aa708a53a31bd4b214dc698102746fe02bb0ee4c46"
   },
+  "dbgate": {
+    "kind": "installer",
+    "source": "https://github.com/dbgate/dbgate/releases/download/v7.3.7/dbgate-7.3.7-mac_universal.dmg",
+    "sha256": "c563d92a53a925d6b4d03539aa52de3a2fec76fc7d46d5693f1e89c5e671362e"
+  },
   "dbvisualizer": {
     "kind": "installer",
     "source": "https://www.dbvis.com/product_download/dbvis-26.3.1/media/dbvis_macos-aarch64_26_3_1.dmg",
@@ -353,6 +363,11 @@
     "kind": "installer",
     "source": "https://dl.duosecurity.com/DuoDesktop-7.24.0.0.pkg",
     "sha256": "5d40f764f7b2f991b0180303644be2f4bf4d9ee4d426ccb5ea3745c38809dc04"
+  },
+  "easyfind": {
+    "kind": "installer",
+    "source": "https://download.devontechnologies.com/download/freeware/easyfind/6.0/EasyFind.app.zip",
+    "sha256": "3fefab44cb60b9729dd23d785d026bed412259f26f576dbe17aeb6c5fa35c748"
   },
   "eclipse": {
     "kind": "installer",
@@ -659,6 +674,11 @@
     "source": "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
     "sha256": "9a15c239a3a9023425d0defe813301b57afdfbb40163c4f781766a7b7899ecfc"
   },
+  "loopback": {
+    "kind": "installer",
+    "source": "https://cdn.rogueamoeba.com/loopback/download/Loopback.zip",
+    "sha256": "8aa602c15ef21df062549880b79f1efeed43e2e9d59e049d85b6bb71aa769f5a"
+  },
   "losslesscut": {
     "kind": "installer",
     "source": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-mac-arm64.dmg",
@@ -724,6 +744,11 @@
     "source": "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg",
     "sha256": "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
   },
+  "minisim": {
+    "kind": "installer",
+    "source": "https://github.com/okwasniewski/MiniSim/releases/download/v0.10.0/MiniSim.app.zip",
+    "sha256": "d904639517b3e4aee472c322e28c2db01cc264b0c02aec5345bef8aa7c0011c9"
+  },
   "miro": {
     "kind": "installer",
     "source": "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg",
@@ -763,6 +788,11 @@
     "kind": "installer",
     "source": "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg",
     "sha256": "7cd30d67145a11b30e5320d60036127486964f08f29ef565efb53c5b6da8c5d7"
+  },
+  "native-access": {
+    "kind": "installer",
+    "source": "https://na-update.native-instruments.com/arm64/Native-Access-arm64-mac-latest.zip",
+    "sha256": "e4a05a2ecce6cb4bfdf3f63e1a191cb63e3687a9d8f908ed9d5e0d291ffdad72"
   },
   "nextcloud": {
     "kind": "installer",
@@ -939,6 +969,11 @@
     "source": "https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.8/PrusaSlicer-2.9.8.dmg",
     "sha256": "a6e6f49c8939921facba4b9405317c6b1dca0b36cceeb0e604b3483b1687eb11"
   },
+  "pulsar": {
+    "kind": "installer",
+    "source": "https://github.com/pulsar-edit/pulsar/releases/download/v1.133.1/Silicon.Mac.Pulsar-1.133.1-arm64.dmg",
+    "sha256": "4b4a597b9647569a431d95082a056242f5b2f64c7c77934d98b3614c5c9f695d"
+  },
   "pycharm": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/python/pycharm-professional-2026.3.1-aarch64.dmg",
@@ -1053,6 +1088,11 @@
     "kind": "installer",
     "source": "https://slack.com/api/desktop.latestRelease?redirect=1&variant=pkg&arch=universal",
     "sha256": "0c4943e7503010eae470b869e9af984afbea9607ba2c1f5bb5db849d2277938c"
+  },
+  "sloth": {
+    "kind": "installer",
+    "source": "https://sveinbjorn.org/files/software/sloth/sloth-3.6.zip",
+    "sha256": "c265c0ac679075ca5b19a9b6a144cb77b7088076884e24462bbba28fdecbe621"
   },
   "sourcetree": {
     "kind": "installer",
@@ -1184,6 +1224,11 @@
     "source": "https://tunnelblick.net/iprelease/Tunnelblick_10.0.3_build_6610.dmg",
     "sha256": "b6c95e354d87b3418f28bc1e23d3f7b7485e917ddb3316508a9c49a3b32fa678"
   },
+  "twingate": {
+    "kind": "installer",
+    "source": "https://binaries.twingate.com/client/macos/2026.279.29231/Twingate.pkg",
+    "sha256": "7b534da0b23a9ba74cbae0570d0762bcb0bcd4395c207cb314b2dc40fb2d338b"
+  },
   "typora": {
     "kind": "installer",
     "source": "https://downloads.typora.io/mac/Typora-1.14.18.dmg",
@@ -1263,6 +1308,11 @@
     "kind": "installer",
     "source": "https://github.com/nroduit/Weasis/releases/download/v4.8.1/Weasis-4.8.1-aarch64.pkg",
     "sha256": "c2483e06c573232ab917ce88f2f1d88026ff72a1dfa06b9a2c0ddb0911c9c801"
+  },
+  "webcatalog": {
+    "kind": "installer",
+    "source": "https://cdn-2.webcatalog.io/webcatalog/WebCatalog-85.4.1-universal.dmg",
+    "sha256": "1d8c085eae3288553af363068e5e134a254501b1a6b51f8b9a87eae5d23eb3fa"
   },
   "webex": {
     "kind": "installer",

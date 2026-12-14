@@ -1,0 +1,26 @@
+# Generated from Installomator label "webcatalog" and Homebrew cask "webcatalog".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "webcatalog"
+name = "WebCatalog"
+bundle_id = "com.webcatalog.jordan"
+install_path = "/Applications/WebCatalog.app"
+installer_type = "dmg"
+expected_team_id = "36UJGA8U65"
+
+vendor = "Webcatalog"
+homepage_url = "https://webcatalog.io/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/webcatalog.png"
+logo_sha256 = "1d8c085eae3288553af363068e5e134a254501b1a6b51f8b9a87eae5d23eb3fa"
+sha256_universal = "9dd7d2d3c408f96183565d939a8808dd02a4d3d6ff2410028b08031ac8c895e6"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn-2.webcatalog.io/webcatalog/WebCatalog-85.4.1-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/webcatalog.json"
+json_pointer = "/version"

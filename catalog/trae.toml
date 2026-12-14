@@ -1,0 +1,23 @@
+id = "trae"
+name = "Trae"
+bundle_id = "com.trae.app"
+install_path = "/Applications/Trae.app"
+installer_type = "dmg"
+expected_team_id = "79M8227NKH"
+
+vendor = "ByteDance"
+homepage_url = "https://www.trae.ai/"
+category = "developer_tool"
+tags = ["developer-tools", "ai", "ide"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/trae.png"
+logo_sha256 = "53470eb268321198325876531297ca17f8b242ef0802e42da7c9683bccdba0f1"
+[download_url]
+arm64 = "https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.106769/darwin/TRAE-darwin-arm64.dmg"
+x86_64 = "https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.106769/darwin/TRAE-darwin-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/trae.json"
+json_pointer = "/version"

@@ -1,0 +1,23 @@
+id = "wallspace"
+name = "Wallspace"
+bundle_id = "wallspace.app"
+install_path = "/Applications/Wallspace.app"
+installer_type = "zip"
+install_mode = "update_only"
+expected_team_id = "2RW5RZ6S29"
+
+vendor = "Wallspace"
+homepage_url = "https://wallspace.app/"
+category = "utility"
+tags = ["utility", "wallpaper"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wallspace.png"
+logo_sha256 = "e1c4e857efccd4b75d0a8dcae1cad5ad00750e039118ca8eea985e4fe05777ab"
+[download_url]
+universal = "https://dvivcibhncrefmnjtjeq.supabase.co/functions/v1/download-version?v=1.7.2"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/wallspace.json"
+json_pointer = "/version"

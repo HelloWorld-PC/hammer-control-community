@@ -1,0 +1,23 @@
+id = "kdenlive"
+name = "Kdenlive"
+bundle_id = "org.kde.Kdenlive"
+install_path = "/Applications/kdenlive.app"
+installer_type = "dmg"
+expected_team_id = "5433B4KXM8"
+
+vendor = "KDE"
+homepage_url = "https://kdenlive.org/"
+category = "productivity"
+tags = ["productivity", "video", "editing"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kdenlive.png"
+logo_sha256 = "760a55c316d48c8ae8d77474a65b2c3798f53847cc402a2ecf52c0da6cc52920"
+[download_url]
+arm64 = "https://cdn.download.kde.org/stable/kdenlive/26.08/macOS/kdenlive-26.08.3-arm64.dmg"
+x86_64 = "https://cdn.download.kde.org/stable/kdenlive/26.08/macOS/kdenlive-26.08.3-x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/kdenlive.json"
+json_pointer = "/version"

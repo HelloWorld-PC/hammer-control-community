@@ -1,0 +1,24 @@
+id = "mullvad-vpn"
+name = "Mullvad VPN"
+bundle_id = "net.mullvad.vpn"
+install_path = "/Applications/Mullvad VPN.app"
+installer_type = "pkg"
+expected_team_id = "CKG9MXH72F"
+
+vendor = "Mullvad"
+homepage_url = "https://mullvad.net/"
+category = "security_agent"
+tags = ["security", "vpn", "privacy"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mullvad-vpn.png"
+logo_sha256 = "54330b6b444302dba5e15d3bda93a49673fe4665641d31d40c27bac6c2692b75"
+sha256_universal = "c8c7dffed9d7f95d348dde3583d3264df683b22b7f3331d436a52a90807d93e6"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.mullvad.net/app/desktop/releases/2026.6/MullvadVPN-2026.6.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mullvad-vpn.json"
+json_pointer = "/version"

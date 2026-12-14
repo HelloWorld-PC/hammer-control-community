@@ -1,0 +1,26 @@
+id = "aionui"
+name = "AionUi"
+bundle_id = "com.aionui.app"
+install_path = "/Applications/AionUi.app"
+installer_type = "dmg"
+expected_team_id = "52JQX2HUSC"
+
+vendor = "AionUi"
+homepage_url = "https://www.aionui.com/"
+category = "productivity"
+tags = ["productivity", "ai", "assistant"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aionui.png"
+logo_sha256 = "dac47a97e1daaa73d1e915ab411213705175f77df3717ed6e284671fdea22cb5"
+sha256_arm64 = "813dae4972fdc6352567ed201702e79ad67b0332e400a281fcd4a46e36b3b253"
+sha256_x86_64 = "d25b1acb6d3bf987257a5336e9f57a673f077215eb9e5109aca481b20070239d"
+last_verified_at = "2026-12-13"
+[download_url]
+arm64 = "https://static.aionui.com/releases/2.2.2/AionUi-2.2.2-mac-arm64.dmg"
+x86_64 = "https://static.aionui.com/releases/2.2.2/AionUi-2.2.2-mac-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/aionui.json"
+json_pointer = "/version"

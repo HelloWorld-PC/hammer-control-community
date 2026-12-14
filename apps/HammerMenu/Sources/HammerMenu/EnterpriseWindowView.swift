@@ -75,6 +75,18 @@ struct EnterpriseWindowView: View {
             }
         }
         .frame(minWidth: 960, minHeight: 640)
+        .onChange(of: model.openSettingsOnNextShow) { shouldOpen in
+            if shouldOpen {
+                model.openSettingsOnNextShow = false
+                section = .settings
+            }
+        }
+        .onChange(of: model.showOverviewOnNextShow) { shouldOpen in
+            if shouldOpen {
+                model.showOverviewOnNextShow = false
+                section = .overview
+            }
+        }
         .onAppear {
             // A persisted completion flag must not open the full shell while
             // the Mac still has no enrollment or license.

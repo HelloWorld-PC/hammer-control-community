@@ -4,7 +4,7 @@ use std::path::Path;
 use std::process::Command;
 use std::time::Duration;
 
-use patch_engine_core::{App, Result};
+use hammer_control_core::{App, Result};
 
 /// Read the executable name of every running process.
 pub fn running_process_names() -> Result<Vec<String>> {

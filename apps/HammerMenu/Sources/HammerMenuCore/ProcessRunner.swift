@@ -25,7 +25,7 @@ public enum ProcessRunnerError: Error, Sendable {
             let trimmed = detail.trimmingCharacters(in: .whitespacesAndNewlines)
 
             if trimmed.isEmpty {
-                return "patch-engine exited with status \(code)."
+                return "hammer-control exited with status \(code)."
             }
 
             return trimmed

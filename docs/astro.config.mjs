@@ -3,26 +3,26 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
   site: 'https://helloworld-pc.github.io',
-  base: '/patch-engine',
+  base: '/hammer-control',
   integrations: [
     starlight({
-      title: 'patch-engine',
+      title: 'hammer-control',
       description:
         'Keep every Mac app current. Give root almost nothing. A signed catalog, a tiny root helper, swiftDialog deferrals and a Jamf-native status feed.',
       logo: {
         src: './src/assets/mark.svg',
-        alt: 'patch-engine',
+        alt: 'hammer-control',
       },
       favicon: '/mark.svg',
       social: [
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/HelloWorld-PC/patch-engine',
+          href: 'https://github.com/HelloWorld-PC/hammer-control-community',
         },
       ],
       editLink: {
-        baseUrl: 'https://github.com/HelloWorld-PC/patch-engine/edit/main/docs/',
+        baseUrl: 'https://github.com/HelloWorld-PC/hammer-control-community/edit/main/docs/',
       },
       customCss: ['./src/styles/custom.css'],
       sidebar: [
@@ -81,10 +81,10 @@ export default defineConfig({
           items: [
             { label: 'FAQ', slug: 'faq' },
             { label: 'Troubleshooting', slug: 'troubleshooting' },
-            { label: 'Contributing', link: 'https://github.com/HelloWorld-PC/patch-engine/blob/main/CONTRIBUTING.md' },
-            { label: 'Security', link: 'https://github.com/HelloWorld-PC/patch-engine/blob/main/SECURITY.md' },
-            { label: 'Changelog', link: 'https://github.com/HelloWorld-PC/patch-engine/blob/main/CHANGELOG.md' },
-            { label: 'Releases', link: 'https://github.com/HelloWorld-PC/patch-engine/releases' },
+            { label: 'Contributing', link: 'https://github.com/HelloWorld-PC/hammer-control-community/blob/main/CONTRIBUTING.md' },
+            { label: 'Security', link: 'https://github.com/HelloWorld-PC/hammer-control-community/blob/main/SECURITY.md' },
+            { label: 'Changelog', link: 'https://github.com/HelloWorld-PC/hammer-control-community/blob/main/CHANGELOG.md' },
+            { label: 'Releases', link: 'https://github.com/HelloWorld-PC/hammer-control-community/releases' },
           ],
         },
       ],

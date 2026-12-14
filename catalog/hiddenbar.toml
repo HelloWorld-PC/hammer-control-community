@@ -15,7 +15,7 @@ release_notes_url = "https://github.com/consolelabs/hidden/releases"
 category = "utility"
 tags = ["utility", "menu-bar"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hiddenbar.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/hiddenbar.png"
 logo_sha256 = "584c814d2b4dd86dc8a9b29abfd72d62e6d083587f49b4c8c3e4adc1361bedda"
 [download_url]
 universal = "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip"

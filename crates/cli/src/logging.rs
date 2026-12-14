@@ -1,8 +1,8 @@
 //! Console and file logging.
 //!
 //! Console output stays on stderr at warn (debug with `--verbose`). On macOS a
-//! second layer appends to `~/Library/Logs/patch-engine/` with daily rotation
-//! and keeps seven files. `PATCH_ENGINE_LOG_DIR` overrides the directory.
+//! second layer appends to `~/Library/Logs/hammer-control/` with daily rotation
+//! and keeps seven files. `HAMMER_CONTROL_LOG_DIR` overrides the directory.
 
 use tracing::Level;
 #[cfg(target_os = "macos")]
@@ -57,11 +57,11 @@ fn file_writer() -> Option<tracing_appender::rolling::RollingFileAppender> {
     use std::path::PathBuf;
     use tracing_appender::rolling::{RollingFileAppender, Rotation};
 
-    let dir = match std::env::var_os("PATCH_ENGINE_LOG_DIR") {
+    let dir = match std::env::var_os("HAMMER_CONTROL_LOG_DIR") {
         Some(path) => PathBuf::from(path),
         None => {
-            let folder = std::env::var("PATCH_ENGINE_LOG_FOLDER")
-                .unwrap_or_else(|_| "patch-engine".to_string());
+            let folder = std::env::var("HAMMER_CONTROL_LOG_FOLDER")
+                .unwrap_or_else(|_| "hammer-control".to_string());
             PathBuf::from(std::env::var_os("HOME")?)
                 .join("Library/Logs")
                 .join(folder)
@@ -70,7 +70,7 @@ fn file_writer() -> Option<tracing_appender::rolling::RollingFileAppender> {
     std::fs::create_dir_all(&dir).ok()?;
     RollingFileAppender::builder()
         .rotation(Rotation::DAILY)
-        .filename_prefix("patch-engine.log")
+        .filename_prefix("hammer-control.log")
         .max_log_files(7)
         .build(&dir)
         .ok()

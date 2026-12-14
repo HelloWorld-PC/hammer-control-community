@@ -1,6 +1,6 @@
 [package]
-name = "patch-engine-core"
-description = "OS-agnostic core of patch-engine: catalog, version compare, deferral logic"
+name = "hammer-control-core"
+description = "OS-agnostic core of hammer-control: catalog, version compare, deferral logic"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,7 +10,7 @@ repository.workspace = true
 homepage.workspace = true
 
 [dependencies]
-patch-engine-protocol.workspace = true
+hammer-control-protocol.workspace = true
 jiff.workspace = true
 ed25519-dalek.workspace = true
 ml-dsa = "0.1.3"

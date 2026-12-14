@@ -15,7 +15,7 @@ category = "developer_tool"
 tags = ["developer-tools", "editor"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sublime-text.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/sublime-text.png"
 logo_sha256 = "04fe254def3873fd091ef2fa46f9bcddd1394d1728b892a07965990bdb563f1f"
 [download_url]
 universal = "https://download.sublimetext.com/sublime_text_build_4215_mac.zip"

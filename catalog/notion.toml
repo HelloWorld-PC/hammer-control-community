@@ -18,7 +18,7 @@ tags = ["productivity", "notes", "workspace"]
 channel = "stable"
 relaunch_apps = ["Notion"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/notion.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/notion.png"
 logo_sha256 = "df692ef1b9f9367ecc0e0030771b5935292f43b2111a6e421bdc9fd68270b505"
 [download_url]
 arm64 = "https://desktop-release.notion-static.com/Notion-7.46.1-arm64.dmg"

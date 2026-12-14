@@ -15,7 +15,7 @@ category = "communication"
 tags = ["communication", "email"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thunderbird.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/thunderbird.png"
 logo_sha256 = "1b10a6a9e8dabce9a1c82cebc58ef8aa10ed185c77c82d69d1f1b6e89adc63b4"
 [download_url]
 universal = "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg"

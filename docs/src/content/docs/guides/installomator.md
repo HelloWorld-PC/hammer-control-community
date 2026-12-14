@@ -3,7 +3,7 @@ title: Installomator discovery
 description: "How the weekly job tracks Installomator labels, measures coverage and proposes new catalog entries."
 ---
 
-Installomator maintains the largest public set of macOS app install recipes. patch-engine uses it as a **discovery source**, not as a runtime dependency. The weekly job reads the labels, ranks the apps, compares them with `catalog/` and opens a review PR with a bounded batch of new entries.
+Installomator maintains the largest public set of macOS app install recipes. hammer-control uses it as a **discovery source**, not as a runtime dependency. The weekly job reads the labels, ranks the apps, compares them with `catalog/` and opens a review PR with a bounded batch of new entries.
 
 ## What runs
 
@@ -65,9 +65,9 @@ Review checklist:
 - The entry is valid:
 
 ```sh
-cargo run -p patch-engine -- catalog lint catalog
-cargo run -p patch-engine -- catalog build catalog --out /tmp/catalog.json
-cargo run -p patch-engine -- catalog check catalog
+cargo run -p hammer-control -- catalog lint catalog
+cargo run -p hammer-control -- catalog build catalog --out /tmp/catalog.json
+cargo run -p hammer-control -- catalog check catalog
 ```
 
 ## Running it locally
@@ -109,10 +109,10 @@ Every override is a reviewed change. That is where the judgment lives; the scrip
 
 ## Relationship to the daily refresh
 
-The daily [`catalog refresh`](/patch-engine/guides/catalog-refresh/) job keeps existing entries' download URLs current. This job grows the catalog. New entries use the Homebrew cask API as a moving version source, and the coverage job adds them to `scripts/homebrew-casks.json` so the daily refresh can update their URLs.
+The daily [`catalog refresh`](/hammer-control/guides/catalog-refresh/) job keeps existing entries' download URLs current. This job grows the catalog. New entries use the Homebrew cask API as a moving version source, and the coverage job adds them to `scripts/homebrew-casks.json` so the daily refresh can update their URLs.
 
 ## Next
 
-- [Catalog refresh](/patch-engine/guides/catalog-refresh/) for the daily URL/version job.
-- [Catalog format](/patch-engine/reference/catalog-format/) for every field in a draft.
-- [Catalog coverage](/patch-engine/guides/coverage/) for the private fleet matrix.
+- [Catalog refresh](/hammer-control/guides/catalog-refresh/) for the daily URL/version job.
+- [Catalog format](/hammer-control/reference/catalog-format/) for every field in a draft.
+- [Catalog coverage](/hammer-control/guides/coverage/) for the private fleet matrix.

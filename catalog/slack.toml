@@ -16,7 +16,7 @@ tags = ["communication", "chat"]
 channel = "stable"
 relaunch_apps = ["Slack"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/slack.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/slack.png"
 logo_sha256 = "0c4943e7503010eae470b869e9af984afbea9607ba2c1f5bb5db849d2277938c"
 [download_url]
 universal = "https://slack.com/api/desktop.latestRelease?redirect=1&variant=pkg&arch=universal"

@@ -50,7 +50,7 @@ enum Brand {
     static let website = URL(string: "https://hammercontrol.com")!
     static let enterprise = URL(string: "https://hammercontrol.com/product/")!
     static let docs = URL(string: "https://hammercontrol.com/docs/")!
-    static let engineDocs = URL(string: "https://helloworld-pc.github.io/patch-engine/")!
+    static let engineDocs = URL(string: "https://helloworld-pc.github.io/hammer-control-community/")!
     static let apiDocs = URL(string: "https://hammercontrol.com/api-docs/")!
     static let personas = URL(
         string: "https://hammercontrol.com/docs/personas/overview/"
@@ -58,10 +58,10 @@ enum Brand {
     static let installGuide = URL(
         string: "https://hammercontrol.com/docs/getting-started/mac-app/"
     )!
-    static let releases = URL(string: "https://github.com/HelloWorld-PC/patch-engine/releases")!
+    static let releases = URL(string: "https://github.com/HelloWorld-PC/hammer-control-community/releases")!
     static let privacy = URL(string: "https://hammercontrol.com/privacy")!
     static let support = URL(string: "https://hammercontrol.com/contact")!
-    static let source = URL(string: "https://github.com/HelloWorld-PC/patch-engine")!
+    static let source = URL(string: "https://github.com/HelloWorld-PC/hammer-control-community")!
 
     static var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"

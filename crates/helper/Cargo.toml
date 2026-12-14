@@ -1,6 +1,6 @@
 [package]
-name = "patch-engine-helper"
-description = "Small root helper for patch-engine, run as a LaunchDaemon"
+name = "hammer-control-helper"
+description = "Small root helper for hammer-control, run as a LaunchDaemon"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,9 +10,9 @@ repository.workspace = true
 homepage.workspace = true
 
 [target.'cfg(target_os = "macos")'.dependencies]
-patch-engine-core.workspace = true
-patch-engine-macos.workspace = true
-patch-engine-protocol.workspace = true
+hammer-control-core.workspace = true
+hammer-control-macos.workspace = true
+hammer-control-protocol.workspace = true
 libc.workspace = true
 serde_json.workspace = true
 tokio.workspace = true

@@ -14,7 +14,7 @@ category = "developer_tool"
 tags = ["developer-tools", "database"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dbeaver.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/dbeaver.png"
 logo_sha256 = "158629048a8a2d1c5e2315aa708a53a31bd4b214dc698102746fe02bb0ee4c46"
 [download_url]
 arm64 = "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg"

@@ -13,7 +13,7 @@ category = "utility"
 tags = ["utility"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/waves-central.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/waves-central.png"
 logo_sha256 = "476adbb24686f87cf01b22976a157a9b7c8cce21702163611cffa178b7bc54ce"
 last_verified_at = "2026-12-13"
 [download_url]

@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "ai"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openclaw.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/openclaw.png"
 logo_sha256 = "c17a108ccfb5a9bdd223fcac6f8f3af0e16a09e44a74e00328d792770e424678"
 sha256_universal = "63c56bcea378794cd90fe6d435cd3cf9cad6e55094eebb43e4a95c50fc2659f1"
 last_verified_at = "2026-12-13"

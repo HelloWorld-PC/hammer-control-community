@@ -20,7 +20,7 @@ final class UpdateManifestPolicyTests: XCTestCase {
     func test_package_hosts_are_limited() {
         XCTAssertTrue(
             UpdateManifestPolicy.allowedPackageURL(
-                "https://github.com/HelloWorld-PC/patch-engine/releases/download/v0.2.5/HammerControl.pkg"
+                "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.2.5/HammerControl.pkg"
             )
         )
         XCTAssertTrue(

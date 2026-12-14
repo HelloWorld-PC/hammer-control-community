@@ -17,7 +17,7 @@ category = "developer_tool"
 tags = ["developer-tools", "game-dev"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/unity-hub.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/unity-hub.png"
 logo_sha256 = "2997ff49367ca0a20fc0aae27e2797ca43d778e3ae2ed98f6cb6b7f67db9a5be"
 [download_url]
 arm64 = "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg"

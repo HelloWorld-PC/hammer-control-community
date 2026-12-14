@@ -1,12 +1,12 @@
 ---
 title: CLI
-description: "Every patch-engine command, flag, exit code and path."
+description: "Every hammer-control command, flag, exit code and path."
 ---
 
-The binary is `patch-engine`.
+The binary is `hammer-control`.
 
 ```text
-Usage: patch-engine [OPTIONS] <COMMAND>
+Usage: hammer-control [OPTIONS] <COMMAND>
 
 Commands:
   check    Check installed apps against the latest catalog versions
@@ -45,7 +45,7 @@ A release binary that embeds a public key (the GitHub release) is locked to it a
 Loads the catalog, reads each installed app's version, fetches the latest version from its `version_source`, and prints one row per app. Managed-elsewhere entries are reported without a vendor request.
 
 ```console
-$ patch-engine check --catalog catalog
+$ hammer-control check --catalog catalog
 APP    INSTALLED  LATEST    STATUS
 Slack  4.53.292   4.53.304  update
 
@@ -72,8 +72,8 @@ A single app's error becomes an `error` row and is printed to stderr; the rest o
 Shows what `run` would do for every pending app without prompting, downloading or writing state. It uses the same catalog check, deferral state and policy as `run`. Apps whose `min_os` is newer than the current macOS are shown as `unsupported OS`.
 
 ```console
-$ patch-engine plan --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
-state: /Users/you/Library/Application Support/patch-engine/state.json
+$ hammer-control plan --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
+state: /Users/you/Library/Application Support/hammer-control/state.json
 policy: 3 deferrals, 5 day deadline, 300s countdown, quiet 19:00-8:00
 console: you
 
@@ -94,7 +94,7 @@ Claude  18.35363.2 -> 18.57950.0  prompt (3 deferrals left, deadline 2026-12-14 
 Use `--app <ID>` (repeatable) to scope the plan to one app id or display name:
 
 ```sh
-patch-engine plan --app slack --app chrome \
+hammer-control plan --app slack --app chrome \
   --catalog catalog/catalog.json --catalog-key catalog/catalog.pub
 ```
 
@@ -102,7 +102,7 @@ patch-engine plan --app slack --app chrome \
 
 ```json
 {
-  "state": "/Users/you/Library/Application Support/patch-engine/state.json",
+  "state": "/Users/you/Library/Application Support/hammer-control/state.json",
   "user_mode": false,
   "policy": {
     "deferrals": 3,
@@ -170,7 +170,7 @@ State is stored atomically in `~/Library/Application Support/hammer-control-<edi
 | Check interval | 4 hours (managed profile: 1–24) |
 | Defer choices | 1 hour, 4 hours, tomorrow 08:00 |
 
-The managed profile overrides these values. See [Deferrals and policy](/patch-engine/concepts/policy/).
+The managed profile overrides these values. See [Deferrals and policy](/hammer-control/concepts/policy/).
 
 ### Testing overrides
 
@@ -178,15 +178,15 @@ Development helpers for debug builds, not deployment settings:
 
 | Variable | Effect |
 | --- | --- |
-| `PATCH_ENGINE_NOW_UNIX` | Treat this Unix timestamp as the local clock; use it to test the five-day deadline in minutes |
-| `PATCH_ENGINE_COUNTDOWN_SECONDS` | Shorten the countdown dialog timer |
+| `HAMMER_CONTROL_NOW_UNIX` | Treat this Unix timestamp as the local clock; use it to test the five-day deadline in minutes |
+| `HAMMER_CONTROL_COUNTDOWN_SECONDS` | Shorten the countdown dialog timer |
 
 ## `status`
 
 Prints the last run from `~/Library/Application Support/hammer-control-<edition>/state.json`. `--json` is the machine-readable form; the default is a short human summary. The Jamf Extension Attribute scripts in `packaging/ea/` use `--json`.
 
 ```console
-$ patch-engine status --json
+$ hammer-control status --json
 {
   "engine_version": "0.2.5",
   "last_run": 1700000000,
@@ -209,22 +209,22 @@ $ patch-engine status --json
 }
 ```
 
-`status` reads only the state file; it does not contact vendor URLs. A missing state file is reported as an empty run. The shape is documented in [Status JSON](/patch-engine/reference/status-json/).
+`status` reads only the state file; it does not contact vendor URLs. A missing state file is reported as an empty run. The shape is documented in [Status JSON](/hammer-control/reference/status-json/).
 
 ## `doctor`
 
 Checks the first-day pieces and prints a table or JSON. It exits `1` when any check is `fail`; warnings do not fail the command.
 
 ```console
-$ patch-engine doctor
-patch-engine doctor 0.2.5 (aarch64)
+$ hammer-control doctor
+hammer-control doctor 0.2.5 (aarch64)
   ok   platform     macOS 15.3 aarch64
   warn catalog key  no embedded key; pass --catalog-key for a signed manifest
   warn catalog      no catalog configured; pass --catalog or set catalog_url in the profile
   warn swiftDialog  not found; `run` prompts will fail, while check/plan/install still work
   ok   console user marios (uid 501)
   warn helper       not running; root installs need the helper pkg, or use --user-mode
-  ok   state        /Users/you/Library/Application Support/patch-engine/state.json (will be created on first run)
+  ok   state        /Users/you/Library/Application Support/hammer-control/state.json (will be created on first run)
   ok   profile      not installed; defaults apply
   ok   schedule     every 4h; last check never; next check due now
   ok   HOME         /Users/you
@@ -257,13 +257,13 @@ The checks are: platform, embedded or overridden catalog key, catalog load/verif
 Installs one catalog app. The app is matched by `id` or display name.
 
 ```console
-$ patch-engine install chrome --user-mode --dry-run
+$ hammer-control install chrome --user-mode --dry-run
 app: Google Chrome (chrome)
 download: https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg
 installer: Dmg
 team id: EQHXZ8M8AV
 sha256: not pinned
-staging: /Users/you/Library/Caches/patch-engine/downloads/chrome/chrome.dmg
+staging: /Users/you/Library/Caches/hammer-control/downloads/chrome/chrome.dmg
 destination: /Users/you/Applications/Google Chrome.app
 ```
 
@@ -278,8 +278,8 @@ A wrong Team ID or a SHA-256 mismatch is a hard error and leaves the existing ap
 For local development, sign the debug engine after building so the helper can recognise it:
 
 ```sh
-codesign --force --sign - --identifier com.helloworldpc.patch-engine \
-  target/debug/patch-engine
+codesign --force --sign - --identifier com.helloworldpc.hammer-control \
+  target/debug/hammer-control
 ```
 
 ## `defer`
@@ -289,10 +289,10 @@ deferrals stop at the configured cap and a deadline overrides a pending
 deferral.
 
 ```console
-$ patch-engine defer --for 4h
+$ hammer-control defer --for 4h
 deferred 2 update(s)
 
-$ patch-engine defer --app slack --for tomorrow
+$ hammer-control defer --app slack --for tomorrow
 deferred 1 update(s)
 ```
 
@@ -305,10 +305,10 @@ Publishes the local status snapshot to the organization configured by the
 managed profile.
 
 ```console
-$ patch-engine report
+$ hammer-control report
 reported 0190d3d2-4a0e-4f2a-9f4e-6a1f5a8b9c10 to https://api.hammercontrol.com/v1/ingest/patch
 
-$ patch-engine report --dry-run
+$ hammer-control report --dry-run
 { "report_id": "...", "module": "patch", ... }
 ```
 
@@ -319,7 +319,7 @@ The report is idempotent for one `report_id`; retries reuse it.
 ## `catalog keygen`
 
 ```console
-$ patch-engine catalog keygen --out keys
+$ hammer-control catalog keygen --out keys
 wrote keys/catalog.key
 wrote keys/catalog.pub
 ```
@@ -331,7 +331,7 @@ wrote keys/catalog.pub
 Compiles every `*.toml` in a directory into one manifest. With `--key`, the output is signed.
 
 ```console
-$ patch-engine catalog build catalog --out catalog.json --key keys/catalog.key
+$ hammer-control catalog build catalog --out catalog.json --key keys/catalog.key
 wrote catalog.json (15 apps, signed)
 ```
 
@@ -343,7 +343,7 @@ Checks catalog hygiene beyond the schema validation that `catalog build` and
 `catalog verify` already do.
 
 ```console
-$ patch-engine catalog lint catalog
+$ hammer-control catalog lint catalog
 catalog lint: 128 apps, 31 warnings, 0 errors
   warning aws-cli: install_path is outside /Applications
   warning claude: no pinned digest for any architecture
@@ -370,7 +370,7 @@ It checks:
 ## `catalog verify`
 
 ```console
-$ patch-engine catalog verify catalog.json --key keys/catalog.pub
+$ hammer-control catalog verify catalog.json --key keys/catalog.pub
 ok: 15 apps, schema version 1
 digest: sha256:c627828c8cff9c4cfd1b696522c7b8ee1f4156f0a81319d43bb2a0938b660c99
 short digest: sha256:c627828c8cff
@@ -386,10 +386,10 @@ change it.
 Writes the whole catalog as Markdown or JSON.
 
 ```console
-$ patch-engine catalog export --format markdown --out catalog.md
+$ hammer-control catalog export --format markdown --out catalog.md
 wrote catalog.md
 
-$ patch-engine catalog export --format json --catalog catalog/catalog.json
+$ hammer-control catalog export --format json --catalog catalog/catalog.json
 ```
 
 The report includes id, name, version when the URL pins one, install mode,
@@ -400,9 +400,9 @@ manager, Team ID, download URL, minimum OS and blocking processes.
 Compares two catalogs, or the current catalog with an earlier point in time.
 
 ```console
-$ patch-engine catalog diff --since yesterday --format markdown
-$ patch-engine catalog diff --from old-catalog.json --to catalog/catalog.json --format json
-$ patch-engine catalog diff --from https://example.com/catalog.json --to catalog/catalog.json
+$ hammer-control catalog diff --since yesterday --format markdown
+$ hammer-control catalog diff --from old-catalog.json --to catalog/catalog.json --format json
+$ hammer-control catalog diff --from https://example.com/catalog.json --to catalog/catalog.json
 ```
 
 `--since` accepts `yesterday`, `24h`, `7d`, an RFC 3339 timestamp or
@@ -441,6 +441,6 @@ Per-app run history is later polish. The helper still needs the `#16` end-to-end
 
 ## Next
 
-- [Catalog format](/patch-engine/reference/catalog-format/) for the entries.
-- [Environment variables](/patch-engine/reference/environment/) for every knob.
-- [Status JSON](/patch-engine/reference/status-json/) for the EA shape.
+- [Catalog format](/hammer-control/reference/catalog-format/) for the entries.
+- [Environment variables](/hammer-control/reference/environment/) for every knob.
+- [Status JSON](/hammer-control/reference/status-json/) for the EA shape.

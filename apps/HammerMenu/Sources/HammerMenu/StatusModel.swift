@@ -436,7 +436,7 @@ final class StatusModel: ObservableObject {
         let url = hammerURL.trimmingCharacters(in: .whitespacesAndNewlines)
 
         guard Config.isExecutable(path) else {
-            error = "Choose an executable patch-engine binary."
+            error = "Choose an executable hammer-control binary."
             return false
         }
 
@@ -451,7 +451,7 @@ final class StatusModel: ObservableObject {
 
         do {
             try Config.update([
-                "PATCH_ENGINE_BIN": path,
+                "HAMMER_CONTROL_BIN": path,
                 "HAMMER_URL": url,
             ])
         } catch {
@@ -581,12 +581,12 @@ final class StatusModel: ObservableObject {
     /// a self-serve Mac that has no managed profile.
     private var engineEnvironment: [String: String] {
         var environment = Config.dialogEnvironment
-        environment["PATCH_ENGINE_SUPPORT_DIR"] = Config.supportDirectory.path
-        environment["PATCH_ENGINE_LOG_DIR"] = Config.logsDirectory.path
-        environment["PATCH_ENGINE_HELPER_SOCKET"] = Config.helperSocketPath
+        environment["HAMMER_CONTROL_SUPPORT_DIR"] = Config.supportDirectory.path
+        environment["HAMMER_CONTROL_LOG_DIR"] = Config.logsDirectory.path
+        environment["HAMMER_CONTROL_HELPER_SOCKET"] = Config.helperSocketPath
 
         if let key = enrollment?.catalogPQPublicKey, !key.isEmpty {
-            environment["PATCH_ENGINE_CATALOG_PQ_PUBKEY"] = key
+            environment["HAMMER_CONTROL_CATALOG_PQ_PUBKEY"] = key
         }
 
         return environment
@@ -667,7 +667,7 @@ final class StatusModel: ObservableObject {
             installCatalogKeyForHelper(claim.catalogPQPublicKey)
 
             try Config.update([
-                "PATCH_ENGINE_BIN": Config.patchEngineBinary,
+                "HAMMER_CONTROL_BIN": Config.patchEngineBinary,
                 "HAMMER_URL": enrollment.dashboardURL,
             ])
 
@@ -710,7 +710,7 @@ final class StatusModel: ObservableObject {
         environment["HAMMER_INGEST_TOKEN"] = enrollment.ingestToken
 
         if let catalog = enrollment.catalogURL, !catalog.isEmpty {
-            environment["PATCH_ENGINE_CATALOG_URL"] = catalog
+            environment["HAMMER_CONTROL_CATALOG_URL"] = catalog
         }
 
         var arguments = ["report"]
@@ -914,7 +914,7 @@ final class StatusModel: ObservableObject {
     private func friendlyMessage(_ failure: ProcessRunnerError) -> String {
         switch failure {
         case .cannotRun:
-            return "patch-engine was not found at \(Config.patchEngineBinary). Choose the binary in Settings."
+            return "hammer-control was not found at \(Config.patchEngineBinary). Choose the binary in Settings."
         default:
             return failure.message
         }

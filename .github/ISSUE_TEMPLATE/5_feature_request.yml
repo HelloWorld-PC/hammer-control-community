@@ -6,17 +6,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea. Describe the job you're trying to do first; there may already be a way. The [documentation](https://helloworld-pc.github.io/patch-engine/) lists the current commands and flags.
+        Thanks for the idea. Describe the job you're trying to do first; there may already be a way. The [documentation](https://helloworld-pc.github.io/hammer-control-community/) lists the current commands and flags.
   - type: checkboxes
     id: preflight
     attributes:
       label: Before you open this
       options:
-        - label: "I searched [existing issues](https://github.com/HelloWorld-PC/patch-engine/issues?q=is%3Aissue) and this isn't one of them."
+        - label: "I searched [existing issues](https://github.com/HelloWorld-PC/hammer-control-community/issues?q=is%3Aissue) and this isn't one of them."
           required: true
-        - label: "I'm on the latest release (`patch-engine --version`), or I checked that the latest release still has this problem."
+        - label: "I'm on the latest release (`hammer-control --version`), or I checked that the latest release still has this problem."
           required: true
-        - label: "I checked `patch-engine --help` and the documentation for an existing flag or mode."
+        - label: "I checked `hammer-control --help` and the documentation for an existing flag or mode."
           required: true
   - type: textarea
     id: problem

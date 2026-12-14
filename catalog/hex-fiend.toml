@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "hex-editor"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hex-fiend.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/hex-fiend.png"
 logo_sha256 = "4726ff14f000eaef3c7a34519f4eecbc1bac9e96641ebfca39cb81032be58123"
 sha256_universal = "837041623a21eaae59b9b6c0bb7f75533938ab96580861ee7e276bb926e0e076"
 last_verified_at = "2026-12-13"

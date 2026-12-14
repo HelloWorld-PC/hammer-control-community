@@ -56,7 +56,7 @@ A tagged release publishes:
 | `HammerControl-<version>.pkg` | Versioned installer |
 | `HammerControl.pkg` | Stable download alias |
 | `HammerControl-latest.json` | Update manifest for the app |
-| `patch-engine-<tag>-macos-universal.tar.gz` | Engine archive for advanced users |
+| `hammer-control-<tag>-macos-universal.tar.gz` | Engine archive for advanced users |
 | `sbom.cdx.json`, `.sigstore`, `.intoto.jsonl` | Supply-chain evidence |
 
 Manifest shape:
@@ -66,7 +66,7 @@ Manifest shape:
   "version": "0.2.5",
   "min_macos": "13.0",
   "channel": "stable",
-  "pkg_url": "https://github.com/HelloWorld-PC/patch-engine/releases/download/v0.2.5/HammerControl.pkg",
+  "pkg_url": "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.2.5/HammerControl.pkg",
   "pkg_sha256": "<sha256>",
   "published_at": "2026-12-12T00:00:00Z",
   "notes": "## What's new ..."

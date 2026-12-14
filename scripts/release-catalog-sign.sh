@@ -20,8 +20,8 @@ if [ -n "${PQ_KEY:-}" ]; then
     exit 1
   fi
 
-  cargo run -q -p patch-engine -- catalog build catalog --out "$OUT" --pq-key "$PQ_KEY"
-  cargo run -q -p patch-engine -- catalog verify "$OUT" --pq-key "$PQ_PUB"
+  cargo run -q -p hammer-control -- catalog build catalog --out "$OUT" --pq-key "$PQ_KEY"
+  cargo run -q -p hammer-control -- catalog verify "$OUT" --pq-key "$PQ_PUB"
 else
   if [ -z "$KEY" ] || [ ! -f "$KEY" ]; then
     echo "missing private key, or set PQ_KEY" >&2
@@ -32,8 +32,8 @@ else
     exit 1
   fi
 
-  cargo run -q -p patch-engine -- catalog build catalog --out "$OUT" --key "$KEY"
-  cargo run -q -p patch-engine -- catalog verify "$OUT" --key "$PUB"
+  cargo run -q -p hammer-control -- catalog build catalog --out "$OUT" --key "$KEY"
+  cargo run -q -p hammer-control -- catalog verify "$OUT" --key "$PUB"
 fi
 
 echo
@@ -41,4 +41,4 @@ echo "signed release catalog: $OUT"
 shasum -a 256 "$OUT"
 echo
 echo "Publish it at the profile catalog_url, then verify a release binary with:"
-echo "  patch-engine catalog verify <downloaded-catalog.json> --key $PUB"
+echo "  hammer-control catalog verify <downloaded-catalog.json> --key $PUB"

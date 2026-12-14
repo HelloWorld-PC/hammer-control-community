@@ -17,7 +17,7 @@ tags = ["productivity", "storage", "cloud"]
 channel = "stable"
 pkg_receipt_id = "com.microsoft.OneDrive"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onedrive.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/onedrive.png"
 logo_sha256 = "a64e545e670f5b6fda72037dfe2b419e3abcd9a5565d2ab307ac740d05d1c37e"
 [download_url]
 universal = "https://oneclient.sfx.ms/Mac/Installers/26.228.1122.0003/universal/OneDrive.pkg"

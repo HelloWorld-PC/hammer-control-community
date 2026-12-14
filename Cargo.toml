@@ -8,13 +8,13 @@ edition = "2021"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
 authors = ["HelloWorld PC"]
-repository = "https://github.com/HelloWorld-PC/patch-engine"
-homepage = "https://helloworld-pc.github.io/patch-engine/"
+repository = "https://github.com/HelloWorld-PC/hammer-control-community"
+homepage = "https://helloworld-pc.github.io/hammer-control-community/"
 
 [workspace.dependencies]
-patch-engine-core = { path = "crates/core", version = "0.3.4" }
-patch-engine-macos = { path = "crates/adapter-macos", version = "0.3.4" }
-patch-engine-protocol = { path = "crates/protocol", version = "0.3.4" }
+hammer-control-core = { path = "crates/core", version = "0.3.4" }
+hammer-control-macos = { path = "crates/adapter-macos", version = "0.3.4" }
+hammer-control-protocol = { path = "crates/protocol", version = "0.3.4" }
 jiff = "1"
 clap = { version = "4", features = ["derive"] }
 ed25519-dalek = { version = "3", features = ["rand_core"] }

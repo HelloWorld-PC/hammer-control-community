@@ -1,11 +1,11 @@
 ---
 title: Jamf Now setup
-description: Connect APNs, enroll a Mac, and deliver the patch-engine profile and app with Jamf Now Blueprints.
+description: Connect APNs, enroll a Mac, and deliver the hammer-control profile and app with Jamf Now Blueprints.
 ---
 
 Jamf Now is the small-business MDM, not Jamf Pro. It has **Blueprints** instead of Configuration Profiles, and custom profiles and custom apps are added to a blueprint.
 
-This page is the Jamf Now path from an empty account to a Mac running `patch-engine plan`.
+This page is the Jamf Now path from an empty account to a Mac running `hammer-control plan`.
 
 :::tip[Verified]
 The APNs → enrollment → Default blueprint → profile path was verified on macOS: `doctor` reported 7 ok / 0 fail and `plan` loaded the release catalog from `catalog_url` with no flags.
@@ -20,7 +20,7 @@ APNs and device enrollment need only a **free Apple ID**. The paid Apple Develop
 - A Jamf Now account (the free plan supports up to three devices).
 - A shared organisational Apple ID, for example `mdm@yourcompany.com`. Use the same account for APNs and, later, the Developer Program.
 - A Mac you can enroll.
-- The release binary from [GitHub Releases](https://github.com/HelloWorld-PC/patch-engine/releases) for the CLI/profile test. The notarized pkg comes after `#33`.
+- The release binary from [GitHub Releases](https://github.com/HelloWorld-PC/hammer-control-community/releases) for the CLI/profile test. The notarized pkg comes after `#33`.
 
 ## 1. Create the shared Apple ID
 
@@ -54,13 +54,13 @@ The push certificate is free and must be renewed annually with the same Apple ID
 
 ## 4. Create the custom profile
 
-The engine reads `com.helloworldpc.patch-engine` from `/Library/Managed Preferences/com.helloworldpc.patch-engine.plist`. The profile sets the release catalog URL.
+The engine reads `com.helloworldpc.hammer-control` from `/Library/Managed Preferences/com.helloworldpc.hammer-control.plist`. The profile sets the release catalog URL.
 
 Create a `.mobileconfig` on your Mac:
 
 ```sh
 U1=$(uuidgen); U2=$(uuidgen)
-cat > /tmp/patch-engine.mobileconfig <<EOF
+cat > /tmp/hammer-control.mobileconfig <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -68,16 +68,16 @@ cat > /tmp/patch-engine.mobileconfig <<EOF
   <key>PayloadContent</key>
   <array>
     <dict>
-      <key>PayloadType</key><string>com.helloworldpc.patch-engine</string>
-      <key>PayloadIdentifier</key><string>com.helloworldpc.patch-engine.policy</string>
+      <key>PayloadType</key><string>com.helloworldpc.hammer-control</string>
+      <key>PayloadIdentifier</key><string>com.helloworldpc.hammer-control.policy</string>
       <key>PayloadUUID</key><string>$U1</string>
       <key>PayloadVersion</key><integer>1</integer>
       <key>catalog_url</key>
-      <string>https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json</string>
+      <string>https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json</string>
     </dict>
   </array>
-  <key>PayloadDisplayName</key><string>patch-engine policy</string>
-  <key>PayloadIdentifier</key><string>com.helloworldpc.patch-engine.profile</string>
+  <key>PayloadDisplayName</key><string>hammer-control policy</string>
+  <key>PayloadIdentifier</key><string>com.helloworldpc.hammer-control.profile</string>
   <key>PayloadType</key><string>Configuration</string>
   <key>PayloadUUID</key><string>$U2</string>
   <key>PayloadVersion</key><integer>1</integer>
@@ -86,12 +86,12 @@ cat > /tmp/patch-engine.mobileconfig <<EOF
 EOF
 ```
 
-You can add the policy keys from [Managed profile](/patch-engine/guides/profile/) to the same dictionary.
+You can add the policy keys from [Managed profile](/hammer-control/guides/profile/) to the same dictionary.
 
 ## 5. Create the Blueprint
 
 1. Open **Blueprints** and create a new blueprint (or edit the default).
-2. Add **Custom Profile** and upload `/tmp/patch-engine.mobileconfig`.
+2. Add **Custom Profile** and upload `/tmp/hammer-control.mobileconfig`.
 3. Add **Custom App** and upload the pkg once the signed/notarized release exists (`#33`). Until then, install the release binary manually for testing; Jamf Now may reject an unsigned pkg.
 4. Assign the blueprint to the Mac.
 5. Save.
@@ -101,11 +101,11 @@ The profile is delivered on the next check-in. You can force a check-in from the
 ## 6. Verify on the Mac
 
 ```sh
-ls -l "/Library/Managed Preferences/com.helloworldpc.patch-engine.plist"
-plutil -p "/Library/Managed Preferences/com.helloworldpc.patch-engine.plist"
+ls -l "/Library/Managed Preferences/com.helloworldpc.hammer-control.plist"
+plutil -p "/Library/Managed Preferences/com.helloworldpc.hammer-control.plist"
 
-/usr/local/bin/patch-engine doctor
-/usr/local/bin/patch-engine plan
+/usr/local/bin/hammer-control doctor
+/usr/local/bin/hammer-control plan
 ```
 
 `plan` without `--catalog` must use the profile URL and print the app table. `doctor` should show the profile as installed.
@@ -114,9 +114,9 @@ For a manual test without the pkg, use the release binary from the tarball:
 
 ```sh
 cd /tmp
-curl -LO https://github.com/HelloWorld-PC/patch-engine/releases/download/v0.2.5/patch-engine-v0.2.5-macos-universal.tar.gz
-tar xzf patch-engine-v0.2.5-macos-universal.tar.gz
-./patch-engine plan
+curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.2.5/hammer-control-v0.2.5-macos-universal.tar.gz
+tar xzf hammer-control-v0.2.5-macos-universal.tar.gz
+./hammer-control plan
 ```
 
 The release binary embeds the release catalog key, so it accepts the release-signed catalog.
@@ -139,7 +139,7 @@ Check **Apple Services → APNs** for a status or error. Complete the push-certi
 **The Mac does not appear under Devices.**
 The MDM profile was not installed or approved. Re-open the enrollment link and check **System Settings → General → Device Management**.
 
-**`/Library/Managed Preferences/com.helloworldpc.patch-engine.plist` is missing.**
+**`/Library/Managed Preferences/com.helloworldpc.hammer-control.plist` is missing.**
 The blueprint is not assigned, or the device has not checked in. Assign the blueprint and force a check-in.
 
 **`plan` says `catalog not found: catalog`.**
@@ -156,7 +156,7 @@ The pkg is not Developer ID signed/notarized yet. That is `#33`.
 
 ## Next
 
-- [Managed profile](/patch-engine/guides/profile/) for every policy key.
-- [No-root mode](/patch-engine/guides/no-root/) for the helper-free install path.
-- [Jamf deployment](/patch-engine/guides/jamf/) for the Jamf Pro path.
-- [Release key ceremony](/patch-engine/guides/release-key/) for the signed catalog.
+- [Managed profile](/hammer-control/guides/profile/) for every policy key.
+- [No-root mode](/hammer-control/guides/no-root/) for the helper-free install path.
+- [Jamf deployment](/hammer-control/guides/jamf/) for the Jamf Pro path.
+- [Release key ceremony](/hammer-control/guides/release-key/) for the signed catalog.

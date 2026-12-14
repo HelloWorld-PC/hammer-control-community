@@ -76,7 +76,7 @@ impl Manifest {
         match self.schema_version.cmp(&SCHEMA_VERSION) {
             Ordering::Equal => Ok(()),
             Ordering::Greater => Err(format!(
-                "catalog schema version {} is newer than this build supports ({}); upgrade patch-engine",
+                "catalog schema version {} is newer than this build supports ({}); upgrade hammer-control",
                 self.schema_version, SCHEMA_VERSION
             )
             .into()),
@@ -328,11 +328,11 @@ pub fn read_signed_manifest(path: &Path) -> Result<SignedManifest> {
 
 /// The public keys baked into this build.
 ///
-/// Set `PATCH_ENGINE_CATALOG_PUBKEY` to one or more hex-encoded public keys,
+/// Set `HAMMER_CONTROL_CATALOG_PUBKEY` to one or more hex-encoded public keys,
 /// separated by commas, newlines or whitespace, when building a release.
 /// `--catalog-key` in debug builds overrides this.
 pub fn embedded_public_keys() -> Result<Vec<VerifyingKey>> {
-    match option_env!("PATCH_ENGINE_CATALOG_PUBKEY") {
+    match option_env!("HAMMER_CONTROL_CATALOG_PUBKEY") {
         Some(value) => parse_public_keys(value),
         None => Ok(Vec::new()),
     }
@@ -340,7 +340,7 @@ pub fn embedded_public_keys() -> Result<Vec<VerifyingKey>> {
 
 /// ML-DSA public keys baked into this build, if any.
 pub fn embedded_pq_public_keys() -> Result<Vec<Vec<u8>>> {
-    match option_env!("PATCH_ENGINE_PQ_PUBKEY") {
+    match option_env!("HAMMER_CONTROL_PQ_PUBKEY") {
         Some(value) => parse_pq_public_keys(value),
         None => Ok(Vec::new()),
     }
@@ -360,7 +360,7 @@ pub fn managed_pq_public_keys() -> Result<Vec<Vec<u8>>> {
         const DOMAIN: &str = "com.helloworldpc.hammer-control.enterprise";
 
         let profile = PathBuf::from("/Library/Managed Preferences").join(format!("{DOMAIN}.plist"));
-        let enrollment = std::env::var_os("PATCH_ENGINE_CATALOG_KEY_FILE")
+        let enrollment = std::env::var_os("HAMMER_CONTROL_CATALOG_KEY_FILE")
             .map(PathBuf::from)
             .unwrap_or_else(|| {
                 PathBuf::from("/Library/Application Support/Hammer Control/catalog.pq.pub")
@@ -447,7 +447,7 @@ pub fn parse_public_keys(value: &str) -> Result<Vec<VerifyingKey>> {
     for part in value.split([',', '\n']) {
         for part in part.split_whitespace() {
             let key = decode_verifying_key(part)
-                .map_err(|e| format!("PATCH_ENGINE_CATALOG_PUBKEY: {e}"))?;
+                .map_err(|e| format!("HAMMER_CONTROL_CATALOG_PUBKEY: {e}"))?;
             keys.push(key);
         }
     }
@@ -629,7 +629,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "patch-engine-manifest-{name}-{}-{stamp}",
+            "hammer-control-manifest-{name}-{}-{stamp}",
             std::process::id()
         ))
     }

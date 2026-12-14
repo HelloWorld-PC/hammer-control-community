@@ -39,7 +39,7 @@ A stable per-Mac jitter of up to five minutes is added to the next check so a fl
 
 ## Fleet reporting
 
-`control_plane_url` and `ingest_token` let the `patch-engine report` agent send
+`control_plane_url` and `ingest_token` let the `hammer-control report` agent send
 the local status snapshot to the organization. The token should be scoped to the
 environment and the `patch` module. Both keys are read from the root-owned
 profile; do not put a production token in a user-writable file.
@@ -81,7 +81,7 @@ inventory.
 <string>hc_...</string>
 ```
 
-As a `.mobileconfig`, wrap the keys in a `PayloadContent` dictionary with `PayloadType` `com.helloworldpc.patch-engine` and a unique `PayloadIdentifier`.
+As a `.mobileconfig`, wrap the keys in a `PayloadContent` dictionary with `PayloadType` `com.helloworldpc.hammer-control` and a unique `PayloadIdentifier`.
 
 ## Blocked apps
 
@@ -119,10 +119,10 @@ Missing fields fall back to the global policy. Matching is case-insensitive by i
 
 ## Deploying with Jamf
 
-1. Create a **Configuration Profile** with a custom payload for `com.helloworldpc.patch-engine`.
+1. Create a **Configuration Profile** with a custom payload for `com.helloworldpc.hammer-control`.
 2. Scope it to the same computers as the pkg policy.
 3. Deliver the catalog at `catalog_url`, or let the pkg include a signed manifest.
-4. Run `patch-engine plan` once on a test Mac to confirm the profile is visible.
+4. Run `hammer-control plan` once on a test Mac to confirm the profile is visible.
 
 :::note[Local testing]
 The profile is read from the managed preferences path only. `defaults write` is not supported; use a real MDM profile or pass the flags explicitly for a local test.
@@ -130,6 +130,6 @@ The profile is read from the managed preferences path only. `defaults write` is 
 
 ## Next
 
-- [Deferrals and policy](/patch-engine/concepts/policy/) for what the values do.
-- [Jamf deployment](/patch-engine/guides/jamf/) for the pkg and Extension Attributes.
-- [CLI](/patch-engine/reference/cli/) for the flags that override the profile.
+- [Deferrals and policy](/hammer-control/concepts/policy/) for what the values do.
+- [Jamf deployment](/hammer-control/guides/jamf/) for the pkg and Extension Attributes.
+- [CLI](/hammer-control/reference/cli/) for the flags that override the profile.

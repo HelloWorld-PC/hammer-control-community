@@ -28,7 +28,7 @@ that module.
 
 ## 2. Build the managed profile
 
-Domain: `com.helloworldpc.patch-engine`.
+Domain: `com.helloworldpc.hammer-control`.
 
 ```xml
 <key>control_plane_url</key>
@@ -66,9 +66,9 @@ component. The report agent runs at login and every four hours.
 On the Mac:
 
 ```sh
-patch-engine doctor
-patch-engine report --dry-run
-patch-engine report
+hammer-control doctor
+hammer-control report --dry-run
+hammer-control report
 ```
 
 `--dry-run` prints the envelope without sending it. The real command prints the
@@ -90,8 +90,8 @@ In the menu bar app:
 ## 5. Test deferrals
 
 ```sh
-patch-engine defer --for 4h
-patch-engine defer --app slack --for tomorrow
+hammer-control defer --for 4h
+hammer-control defer --app slack --for tomorrow
 ```
 
 The menu bar Defer menu calls the same command. The policy cap and deadline are
@@ -110,7 +110,7 @@ still enforced by the engine.
   installed-app inventory.
 - Check network traffic with Little Snitch or `nettop` during one report.
 - Verify the pkg and app signatures with the commands in
-  [Verify a release](/patch-engine/getting-started/verify/).
+  [Verify a release](/hammer-control/getting-started/verify/).
 
 ## Troubleshooting
 
@@ -119,4 +119,4 @@ still enforced by the engine.
 | `control plane returned 401` | Token revoked or wrong environment |
 | `control plane returned 403` | Token lacks the ingest scope or is scoped to another module |
 | No asset in the web app | Look in the token's environment, then the Test environment |
-| Last report is stale | `launchctl print gui/$(id -u)/com.helloworldpc.patch-engine.report` |
+| Last report is stale | `launchctl print gui/$(id -u)/com.helloworldpc.hammer-control.report` |

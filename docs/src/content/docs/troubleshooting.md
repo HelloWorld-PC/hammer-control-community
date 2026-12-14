@@ -3,7 +3,7 @@ title: Troubleshooting
 description: "Fix the signature, swiftDialog, console-user, helper and state problems that cause most first-day failures."
 ---
 
-Start with `patch-engine doctor`, then `patch-engine plan --verbose` and `patch-engine status --json`. Most first-day failures are a missing catalog key, a missing swiftDialog or the helper not running.
+Start with `hammer-control doctor`, then `hammer-control plan --verbose` and `hammer-control status --json`. Most first-day failures are a missing catalog key, a missing swiftDialog or the helper not running.
 
 ## Catalog signature
 
@@ -12,8 +12,8 @@ catalog signature does not match any trusted key
 ```
 
 - Debug builds need `--catalog-key <public-key>` or an embedded key.
-- Release builds embed `PATCH_ENGINE_CATALOG_PUBKEY` at build time.
-- Check the file with `patch-engine catalog verify catalog/catalog.json --key catalog/catalog.pub`. The `catalog verify` command takes `--key`; `check`, `install`, `plan` and `run` take `--catalog-key`.
+- Release builds embed `HAMMER_CONTROL_CATALOG_PUBKEY` at build time.
+- Check the file with `hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub`. The `catalog verify` command takes `--key`; `check`, `install`, `plan` and `run` take `--catalog-key`.
 - A TOML directory is accepted only in debug builds.
 - After editing a TOML entry, re-sign with `scripts/resign-catalog.sh`; a stale `catalog.json` fails the drift check.
 
@@ -23,7 +23,7 @@ catalog signature does not match any trusted key
 swiftDialog not found
 ```
 
-Install swiftDialog at `/usr/local/bin/dialog` (or the `/Library/Application Support/Dialog/Dialog.app` bundle), or set `PATCH_ENGINE_DIALOG` to a bundled copy. The unified Hammer Control installer does the latter. `plan` does not need swiftDialog; `run` does when a prompt is due.
+Install swiftDialog at `/usr/local/bin/dialog` (or the `/Library/Application Support/Dialog/Dialog.app` bundle), or set `HAMMER_CONTROL_DIALOG` to a bundled copy. The unified Hammer Control installer does the latter. `plan` does not need swiftDialog; `run` does when a prompt is due.
 
 ## No console user
 
@@ -52,7 +52,7 @@ connection refused
 A malformed `state.json` is an error rather than a reset, so deferrals are not silently lost. Inspect or move the file:
 
 ```sh
-plutil -p "$HOME/Library/Application Support/patch-engine/state.json"
+plutil -p "$HOME/Library/Application Support/hammer-control/state.json"
 ```
 
 ## Jamf Extension Attributes are empty
@@ -64,18 +64,18 @@ plutil -p "$HOME/Library/Application Support/patch-engine/state.json"
 Check the state and the policy:
 
 ```sh
-patch-engine status --json
-patch-engine plan --verbose
+hammer-control status --json
+hammer-control plan --verbose
 ```
 
 If the deadline passed, `run` should be in `countdown`. If a blocking process keeps running, quit it or let the engine force-quit it after the wait.
 
 ## Debug logging
 
-`--verbose` logs to stderr. The engine also appends to `~/Library/Logs/hammer-control-<edition>/patch-engine.log.<date>`, with daily rotation and seven files kept; `PATCH_ENGINE_LOG_DIR` overrides the directory. launchd also keeps the agent's stderr in the unified log.
+`--verbose` logs to stderr. The engine also appends to `~/Library/Logs/hammer-control-<edition>/hammer-control.log.<date>`, with daily rotation and seven files kept; `HAMMER_CONTROL_LOG_DIR` overrides the directory. launchd also keeps the agent's stderr in the unified log.
 
 ## Docs or release verification
 
-- [Verify a release](/patch-engine/getting-started/verify/) for checksum, cosign, provenance and SBOM commands.
-- [Catalog trust](/patch-engine/concepts/catalog-trust/) for key and rotation problems.
-- [FAQ](/patch-engine/faq/) for scope questions.
+- [Verify a release](/hammer-control/getting-started/verify/) for checksum, cosign, provenance and SBOM commands.
+- [Catalog trust](/hammer-control/concepts/catalog-trust/) for key and rotation problems.
+- [FAQ](/hammer-control/faq/) for scope questions.

@@ -13,7 +13,7 @@ category = "browser"
 tags = ["browser", "ai"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/comet.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/comet.png"
 logo_sha256 = "236ffbdff37410dac830f4715e995b771a43d6f2b859788cbb9029ff6e907145"
 last_verified_at = "2026-12-13"
 [download_url]

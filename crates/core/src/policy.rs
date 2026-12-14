@@ -76,12 +76,12 @@ impl Default for PolicyConfig {
 impl PolicyConfig {
     /// Apply the debug-only countdown override on top of this policy.
     ///
-    /// `PATCH_ENGINE_COUNTDOWN_SECONDS` is intended for manual deadline tests;
+    /// `HAMMER_CONTROL_COUNTDOWN_SECONDS` is intended for manual deadline tests;
     /// it is compiled out of release builds and does not change the other
     /// policy values.
     pub fn with_env_overrides(mut self) -> Self {
         #[cfg(debug_assertions)]
-        if let Ok(raw) = std::env::var("PATCH_ENGINE_COUNTDOWN_SECONDS") {
+        if let Ok(raw) = std::env::var("HAMMER_CONTROL_COUNTDOWN_SECONDS") {
             if let Ok(seconds) = raw.trim().parse::<u64>() {
                 self.countdown_seconds = seconds.max(1);
             }

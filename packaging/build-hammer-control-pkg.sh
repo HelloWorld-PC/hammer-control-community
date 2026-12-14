@@ -9,8 +9,8 @@
 # Set FLAVOR instead of the second argument if you prefer.
 #
 # Optional:
-#   PATCH_ENGINE_BIN    path to the signed patch-engine binary
-#   PATCH_ENGINE_HELPER path to the signed patch-engine-helper binary
+#   HAMMER_CONTROL_BIN    path to the signed hammer-control binary
+#   HAMMER_CONTROL_HELPER path to the signed hammer-control-helper binary
 #   DIALOG_APP          path to a swiftDialog Dialog.app bundle
 #   UNIVERSAL=1         build the menu bar app for arm64 and x86_64
 #   CODESIGN_IDENTITY   Developer ID Application identity
@@ -53,8 +53,8 @@ PKG="$BUILD/HammerControl-$FLAVOR_TITLE-$VERSION.pkg"
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 
-ENGINE_BIN="${PATCH_ENGINE_BIN:-$ROOT_DIR/target/release/patch-engine}"
-HELPER_BIN="${PATCH_ENGINE_HELPER:-$ROOT_DIR/target/release/patch-engine-helper}"
+ENGINE_BIN="${HAMMER_CONTROL_BIN:-$ROOT_DIR/target/release/hammer-control}"
+HELPER_BIN="${HAMMER_CONTROL_HELPER:-$ROOT_DIR/target/release/hammer-control-helper}"
 DIALOG_APP="${DIALOG_APP:-/Library/Application Support/Dialog/Dialog.app}"
 
 # One namespace per edition: paths, launchd labels and engine state never
@@ -62,7 +62,7 @@ DIALOG_APP="${DIALOG_APP:-/Library/Application Support/Dialog/Dialog.app}"
 BASE_ID="$PKG_ID"
 SUPPORT_DIR="/Library/Application Support/Hammer Control $FLAVOR_TITLE"
 LIBEXEC_DIR="/usr/local/libexec/hammer-control-$FLAVOR"
-CLI_BIN="/usr/local/bin/patch-engine-$FLAVOR"
+CLI_BIN="/usr/local/bin/hammer-control-$FLAVOR"
 STATE_FOLDER="hammer-control-$FLAVOR"
 LOG_FOLDER="hammer-control-$FLAVOR"
 SOCKET_DIR="/var/run/hammer-control-$FLAVOR"
@@ -74,7 +74,7 @@ DIALOG_PATH="$SUPPORT_DIR/Dialog.app/Contents/MacOS/Dialog"
 for binary in "$ENGINE_BIN" "$HELPER_BIN"; do
     if [ ! -x "$binary" ]; then
         echo "missing executable: $binary" >&2
-        echo "run cargo build --release -p patch-engine -p patch-engine-helper first" >&2
+        echo "run cargo build --release -p hammer-control -p hammer-control-helper first" >&2
         exit 1
     fi
 done
@@ -82,7 +82,7 @@ done
 engine_version=$("$ENGINE_BIN" --version 2>/dev/null | awk '{print $2}')
 if [ "$engine_version" != "$VERSION" ]; then
     echo "engine version $engine_version does not match pkg version $VERSION" >&2
-    echo "rebuild patch-engine and patch-engine-helper for $VERSION" >&2
+    echo "rebuild hammer-control and hammer-control-helper for $VERSION" >&2
     exit 1
 fi
 
@@ -178,9 +178,9 @@ mkdir -p \
     "$STAGE$SUPPORT_DIR"
 
 ditto "$APP" "$STAGE/Applications/$APP_NAME.app"
-install -m 755 "$ENGINE_BIN" "$STAGE$LIBEXEC_DIR/patch-engine"
-install -m 755 "$HELPER_BIN" "$STAGE$LIBEXEC_DIR/patch-engine-helper"
-ln -s "$LIBEXEC_DIR/patch-engine" "$STAGE$CLI_BIN"
+install -m 755 "$ENGINE_BIN" "$STAGE$LIBEXEC_DIR/hammer-control"
+install -m 755 "$HELPER_BIN" "$STAGE$LIBEXEC_DIR/hammer-control-helper"
+ln -s "$LIBEXEC_DIR/hammer-control" "$STAGE$CLI_BIN"
 
 cat > "$STAGE/Library/LaunchDaemons/$BASE_ID.helper.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -191,17 +191,17 @@ cat > "$STAGE/Library/LaunchDaemons/$BASE_ID.helper.plist" <<PLIST
   <string>$BASE_ID.helper</string>
   <key>ProgramArguments</key>
   <array>
-    <string>$LIBEXEC_DIR/patch-engine-helper</string>
+    <string>$LIBEXEC_DIR/hammer-control-helper</string>
   </array>
   <key>EnvironmentVariables</key>
   <dict>
-    <key>PATCH_ENGINE_HELPER_SOCKET</key>
+    <key>HAMMER_CONTROL_HELPER_SOCKET</key>
     <string>$HELPER_SOCKET</string>
-    <key>PATCH_ENGINE_HELPER_STAGING</key>
+    <key>HAMMER_CONTROL_HELPER_STAGING</key>
     <string>$HELPER_STAGING</string>
-    <key>PATCH_ENGINE_HELPER_LOG</key>
+    <key>HAMMER_CONTROL_HELPER_LOG</key>
     <string>$HELPER_LOG</string>
-    <key>PATCH_ENGINE_CATALOG_KEY_FILE</key>
+    <key>HAMMER_CONTROL_CATALOG_KEY_FILE</key>
     <string>$SUPPORT_DIR/catalog.pq.pub</string>
   </dict>
   <key>RunAtLoad</key>
@@ -224,13 +224,13 @@ cat > "$STAGE/Library/LaunchAgents/$BASE_ID.agent.plist" <<PLIST
   </array>
   <key>EnvironmentVariables</key>
   <dict>
-    <key>PATCH_ENGINE_DIALOG</key>
+    <key>HAMMER_CONTROL_DIALOG</key>
     <string>$DIALOG_PATH</string>
-    <key>PATCH_ENGINE_STATE_FOLDER</key>
+    <key>HAMMER_CONTROL_STATE_FOLDER</key>
     <string>$STATE_FOLDER</string>
-    <key>PATCH_ENGINE_LOG_FOLDER</key>
+    <key>HAMMER_CONTROL_LOG_FOLDER</key>
     <string>$LOG_FOLDER</string>
-    <key>PATCH_ENGINE_HELPER_SOCKET</key>
+    <key>HAMMER_CONTROL_HELPER_SOCKET</key>
     <string>$HELPER_SOCKET</string>
   </dict>
   <key>RunAtLoad</key>
@@ -259,11 +259,11 @@ cat > "$STAGE/Library/LaunchAgents/$BASE_ID.report.plist" <<PLIST
   </array>
   <key>EnvironmentVariables</key>
   <dict>
-    <key>PATCH_ENGINE_STATE_FOLDER</key>
+    <key>HAMMER_CONTROL_STATE_FOLDER</key>
     <string>$STATE_FOLDER</string>
-    <key>PATCH_ENGINE_LOG_FOLDER</key>
+    <key>HAMMER_CONTROL_LOG_FOLDER</key>
     <string>$LOG_FOLDER</string>
-    <key>PATCH_ENGINE_HELPER_SOCKET</key>
+    <key>HAMMER_CONTROL_HELPER_SOCKET</key>
     <string>$HELPER_SOCKET</string>
   </dict>
   <key>RunAtLoad</key>
@@ -282,10 +282,10 @@ ditto "$DIALOG_APP" "$STAGE$SUPPORT_DIR/Dialog.app"
 cp "$ROOT_DIR/packaging/THIRD_PARTY_NOTICES.md" "$STAGE$SUPPORT_DIR/THIRD_PARTY_NOTICES.md"
 printf '%s\n' "$VERSION" > "$STAGE$SUPPORT_DIR/VERSION"
 
-for binary in "$STAGE$LIBEXEC_DIR/patch-engine" "$STAGE$LIBEXEC_DIR/patch-engine-helper"; do
+for binary in "$STAGE$LIBEXEC_DIR/hammer-control" "$STAGE$LIBEXEC_DIR/hammer-control-helper"; do
     case "$(basename "$binary")" in
-        patch-engine-helper) identifier="$BASE_ID.helper" ;;
-        *) identifier="com.helloworldpc.patch-engine" ;;
+        hammer-control-helper) identifier="$BASE_ID.helper" ;;
+        *) identifier="com.helloworldpc.hammer-control" ;;
     esac
 
     if [ -n "${CODESIGN_IDENTITY:-}" ]; then

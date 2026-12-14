@@ -3,8 +3,8 @@
 use std::collections::{BTreeMap, HashSet};
 use std::path::PathBuf;
 
-use patch_engine_core::check::{CheckRow, CheckStatus};
-use patch_engine_core::{App, PolicyConfig, PolicyOverride, Result};
+use hammer_control_core::check::{CheckRow, CheckStatus};
+use hammer_control_core::{App, PolicyConfig, PolicyOverride, Result};
 
 /// Managed profile domain.
 pub const DOMAIN: &str = "com.helloworldpc.hammer-control.enterprise";
@@ -592,7 +592,7 @@ mod tests {
             installed: Some("1.0".into()),
             latest: Some("2.0".into()),
             status: CheckStatus::Update,
-            install_mode: patch_engine_core::InstallMode::Install,
+            install_mode: hammer_control_core::InstallMode::Install,
             managed_by: None,
             error: None,
         }];

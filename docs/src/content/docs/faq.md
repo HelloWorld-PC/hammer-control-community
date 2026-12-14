@@ -3,9 +3,9 @@ title: FAQ
 description: "Common questions about root, Jamf, catalogs, offline use, privacy and scope."
 ---
 
-## Does patch-engine need root?
+## Does hammer-control need root?
 
-No. The engine runs as the user. Only `patch-engine-helper` runs as root, and only for installs into `/Applications` or pkg installers. `--user-mode` needs no helper at all.
+No. The engine runs as the user. Only `hammer-control-helper` runs as root, and only for installs into `/Applications` or pkg installers. `--user-mode` needs no helper at all.
 
 ## Does it require Jamf?
 
@@ -33,7 +33,7 @@ The engine contacts the vendor version endpoints declared in the catalog and the
 
 ## What data leaves the Mac?
 
-The version requests themselves, plus whatever a vendor's endpoint normally sees (IP address, user agent). There is no separate patch-engine service.
+The version requests themselves, plus whatever a vendor's endpoint normally sees (IP address, user agent). There is no separate hammer-control service.
 
 ## Why does a pkg app show as "not installed" in user mode?
 
@@ -41,7 +41,7 @@ Pkg installers need the root helper. User mode downloads and verifies them, then
 
 ## How do I add an app?
 
-Add a TOML entry under `catalog/`, rebuild and sign the manifest, and open a PR. [Catalog format](/patch-engine/reference/catalog-format/) has every field, and [Catalog signing](/patch-engine/guides/signing/) has the commands.
+Add a TOML entry under `catalog/`, rebuild and sign the manifest, and open a PR. [Catalog format](/hammer-control/reference/catalog-format/) has every field, and [Catalog signing](/hammer-control/guides/signing/) has the commands.
 
 ## Can I pin a version?
 
@@ -49,7 +49,7 @@ Set `version_source` to `fixed_url` and point it at a versioned artifact. Most e
 
 ## Is the release signed?
 
-The archive has a checksum, a cosign keyless signature and build provenance. It does **not** have a Developer ID signature or a notarized pkg yet. [Verify a release](/patch-engine/getting-started/verify/) and [Security model](/patch-engine/concepts/security-model/) cover the difference.
+The archive has a checksum, a cosign keyless signature and build provenance. It does **not** have a Developer ID signature or a notarized pkg yet. [Verify a release](/hammer-control/getting-started/verify/) and [Security model](/hammer-control/concepts/security-model/) cover the difference.
 
 ## Does it work on Linux or Windows?
 
@@ -57,4 +57,4 @@ The core is OS-agnostic, but the supported adapter today is macOS. Windows and L
 
 ## How do I report a security issue?
 
-Use GitHub's [private vulnerability reporting](https://github.com/HelloWorld-PC/patch-engine/security/advisories/new). Do not open a public issue.
+Use GitHub's [private vulnerability reporting](https://github.com/HelloWorld-PC/hammer-control-community/security/advisories/new). Do not open a public issue.

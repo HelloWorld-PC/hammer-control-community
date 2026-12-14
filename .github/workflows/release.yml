@@ -19,14 +19,14 @@ jobs:
           persist-credentials: false
       - name: Check the release catalog key
         env:
-          PQ_KEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
+          PQ_KEY: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
         run: |
           if [ -z "$PQ_KEY" ]; then
-            echo "::error::PATCH_ENGINE_PQ_PUBKEY is not set. Refusing to release."
+            echo "::error::HAMMER_CONTROL_PQ_PUBKEY is not set. Refusing to release."
             exit 1
           fi
           if [ ${#PQ_KEY} -ne 3904 ]; then
-            echo "::error::PATCH_ENGINE_PQ_PUBKEY must be 1952 bytes of hex."
+            echo "::error::HAMMER_CONTROL_PQ_PUBKEY must be 1952 bytes of hex."
             exit 1
           fi
 
@@ -50,7 +50,7 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
-          for crate in patch-engine-protocol patch-engine-core patch-engine-macos patch-engine-helper patch-engine; do
+          for crate in hammer-control-protocol hammer-control-core hammer-control-macos hammer-control-helper hammer-control; do
             cargo publish --locked -p "$crate"
           done
 
@@ -75,41 +75,41 @@ jobs:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
       - name: Check the release catalog key
         env:
-          PQ_KEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
+          PQ_KEY: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
         run: |
           if [ -z "$PQ_KEY" ]; then
-            echo "::error::PATCH_ENGINE_PQ_PUBKEY is not set. Refusing to build."
+            echo "::error::HAMMER_CONTROL_PQ_PUBKEY is not set. Refusing to build."
             exit 1
           fi
       - name: Build universal binaries
         env:
-          PATCH_ENGINE_PQ_PUBKEY: ${{ vars.PATCH_ENGINE_PQ_PUBKEY }}
+          HAMMER_CONTROL_PQ_PUBKEY: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
           # The helper only gets a Team ID when signing is enabled, so a
           # half-configured release cannot ship a helper that expects one.
-          PATCH_ENGINE_TEAM_ID: ${{ vars.PATCH_ENGINE_PKG_SIGNING == 'true' && vars.PATCH_ENGINE_TEAM_ID || '' }}
+          HAMMER_CONTROL_TEAM_ID: ${{ vars.HAMMER_CONTROL_PKG_SIGNING == 'true' && vars.HAMMER_CONTROL_TEAM_ID || '' }}
         run: |
-          if [ -z "${PATCH_ENGINE_PQ_PUBKEY:-}" ]; then
-            echo "::error::PATCH_ENGINE_PQ_PUBKEY is not set."
+          if [ -z "${HAMMER_CONTROL_PQ_PUBKEY:-}" ]; then
+            echo "::error::HAMMER_CONTROL_PQ_PUBKEY is not set."
             exit 1
           fi
-          export PATCH_ENGINE_PQ_PUBKEY
-          if [ -z "${PATCH_ENGINE_TEAM_ID:-}" ]; then
-            unset PATCH_ENGINE_TEAM_ID
+          export HAMMER_CONTROL_PQ_PUBKEY
+          if [ -z "${HAMMER_CONTROL_TEAM_ID:-}" ]; then
+            unset HAMMER_CONTROL_TEAM_ID
           fi
           for target in aarch64-apple-darwin x86_64-apple-darwin; do
-            cargo build --release --locked --target "$target" -p patch-engine -p patch-engine-helper
+            cargo build --release --locked --target "$target" -p hammer-control -p hammer-control-helper
           done
           mkdir dist
-          for bin in patch-engine patch-engine-helper; do
+          for bin in hammer-control hammer-control-helper; do
             lipo -create -output "dist/$bin" \
               "target/aarch64-apple-darwin/release/$bin" \
               "target/x86_64-apple-darwin/release/$bin"
           done
       - name: Import the Developer ID Application certificate
-        if: vars.PATCH_ENGINE_PKG_SIGNING == 'true'
+        if: vars.HAMMER_CONTROL_PKG_SIGNING == 'true'
         env:
-          P12: ${{ secrets.PATCH_ENGINE_DEVELOPER_ID_APPLICATION_P12 }}
-          P12_PASSWORD: ${{ secrets.PATCH_ENGINE_DEVELOPER_ID_APPLICATION_PASSWORD }}
+          P12: ${{ secrets.HAMMER_CONTROL_DEVELOPER_ID_APPLICATION_P12 }}
+          P12_PASSWORD: ${{ secrets.HAMMER_CONTROL_DEVELOPER_ID_APPLICATION_PASSWORD }}
         run: |
           set -euo pipefail
           keychain="$RUNNER_TEMP/build.keychain-db"
@@ -124,33 +124,33 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain"
           security list-keychains -d user -s "$keychain"
       - name: Sign the universal binaries
-        if: vars.PATCH_ENGINE_PKG_SIGNING == 'true'
+        if: vars.HAMMER_CONTROL_PKG_SIGNING == 'true'
         env:
-          IDENTITY: ${{ vars.PATCH_ENGINE_DEVELOPER_ID_APPLICATION }}
+          IDENTITY: ${{ vars.HAMMER_CONTROL_DEVELOPER_ID_APPLICATION }}
         run: |
           set -euo pipefail
           codesign --force --options runtime --timestamp \
             --sign "$IDENTITY" \
-            --identifier com.helloworldpc.patch-engine dist/patch-engine
+            --identifier com.helloworldpc.hammer-control dist/hammer-control
           codesign --force --options runtime --timestamp \
             --sign "$IDENTITY" \
-            --identifier com.helloworldpc.patch-engine.helper dist/patch-engine-helper
-          codesign --verify --strict --verbose=2 dist/patch-engine
-          codesign --verify --strict --verbose=2 dist/patch-engine-helper
+            --identifier com.helloworldpc.hammer-control.helper dist/hammer-control-helper
+          codesign --verify --strict --verbose=2 dist/hammer-control
+          codesign --verify --strict --verbose=2 dist/hammer-control-helper
       - name: Package the archive
-        run: tar -czf "patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz" -C dist .
+        run: tar -czf "hammer-control-${GITHUB_REF_NAME}-macos-universal.tar.gz" -C dist .
       - name: Generate SBOM
         run: |
           cargo install cargo-cyclonedx --version 0.5.10 --locked
           cargo cyclonedx --format json --spec-version 1.6 --all \
             --manifest-path crates/cli/Cargo.toml \
-            --override-filename patch-engine-sbom
-          mv crates/cli/patch-engine-sbom.json sbom.cdx.json
-          rm -f crates/*/patch-engine-sbom.json
+            --override-filename hammer-control-sbom
+          mv crates/cli/hammer-control-sbom.json sbom.cdx.json
+          rm -f crates/*/hammer-control-sbom.json
       - name: Checksums
         id: checksum
         run: |
-          archive="patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz"
+          archive="hammer-control-${GITHUB_REF_NAME}-macos-universal.tar.gz"
           shasum -a 256 "$archive" > "$archive.sha256"
           echo "sha=$(shasum -a 256 "$archive" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
       - name: Attest build provenance
@@ -158,8 +158,8 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
-            patch-engine-${{ github.ref_name }}-macos-universal.tar.gz
-            patch-engine-${{ github.ref_name }}-macos-universal.tar.gz.sha256
+            hammer-control-${{ github.ref_name }}-macos-universal.tar.gz
+            hammer-control-${{ github.ref_name }}-macos-universal.tar.gz.sha256
             sbom.cdx.json
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
@@ -168,13 +168,13 @@ jobs:
       - name: Sign the archive
         run: |
           cosign sign-blob --yes \
-            --bundle "patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz.sigstore" \
-            "patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz"
+            --bundle "hammer-control-${GITHUB_REF_NAME}-macos-universal.tar.gz.sigstore" \
+            "hammer-control-${GITHUB_REF_NAME}-macos-universal.tar.gz"
       - name: Extract the in-toto statement
         env:
           ATTESTATION: ${{ steps.attest.outputs.bundle-path }}
         run: |
-          python3 - "$ATTESTATION" "patch-engine-${GITHUB_REF_NAME}-macos-universal.intoto.jsonl" <<'PY'
+          python3 - "$ATTESTATION" "hammer-control-${GITHUB_REF_NAME}-macos-universal.intoto.jsonl" <<'PY'
           import json
           import sys
 
@@ -188,15 +188,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           assets=(
-            "patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz"
-            "patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz.sha256"
-            "patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz.sigstore"
-            "patch-engine-${GITHUB_REF_NAME}-macos-universal.intoto.jsonl"
+            "hammer-control-${GITHUB_REF_NAME}-macos-universal.tar.gz"
+            "hammer-control-${GITHUB_REF_NAME}-macos-universal.tar.gz.sha256"
+            "hammer-control-${GITHUB_REF_NAME}-macos-universal.tar.gz.sigstore"
+            "hammer-control-${GITHUB_REF_NAME}-macos-universal.intoto.jsonl"
             "sbom.cdx.json"
           )
           gh release create "$GITHUB_REF_NAME" --generate-notes "${assets[@]}"
       - name: Remove the signing keychain
-        if: always() && vars.PATCH_ENGINE_PKG_SIGNING == 'true'
+        if: always() && vars.HAMMER_CONTROL_PKG_SIGNING == 'true'
         run: |
           if [ -n "${KEYCHAIN:-}" ]; then
             security delete-keychain "$KEYCHAIN" || true
@@ -205,7 +205,7 @@ jobs:
   pkg:
     name: Signed and notarized pkg
     needs: macos
-    if: vars.PATCH_ENGINE_PKG_SIGNING == 'true'
+    if: vars.HAMMER_CONTROL_PKG_SIGNING == 'true'
     environment: release
     runs-on: macos-latest
     permissions:
@@ -221,7 +221,7 @@ jobs:
           EXPECTED_SHA: ${{ needs.macos.outputs.archive_sha }}
         run: |
           set -euo pipefail
-          archive="patch-engine-${GITHUB_REF_NAME}-macos-universal.tar.gz"
+          archive="hammer-control-${GITHUB_REF_NAME}-macos-universal.tar.gz"
           gh release download "$GITHUB_REF_NAME" --pattern "$archive" --dir "$RUNNER_TEMP"
           actual=$(shasum -a 256 "$RUNNER_TEMP/$archive" | awk '{print $1}')
           if [ -z "$EXPECTED_SHA" ] || [ "$actual" != "$EXPECTED_SHA" ]; then
@@ -231,11 +231,11 @@ jobs:
           gh attestation verify "$RUNNER_TEMP/$archive" --repo "$GITHUB_REPOSITORY"
           mkdir -p target/release
           tar xzf "$RUNNER_TEMP/$archive" -C target/release
-          chmod +x target/release/patch-engine target/release/patch-engine-helper
+          chmod +x target/release/hammer-control target/release/hammer-control-helper
       - name: Import the Developer ID Installer certificate
         env:
-          P12: ${{ secrets.PATCH_ENGINE_INSTALLER_P12 }}
-          P12_PASSWORD: ${{ secrets.PATCH_ENGINE_INSTALLER_P12_PASSWORD }}
+          P12: ${{ secrets.HAMMER_CONTROL_INSTALLER_P12 }}
+          P12_PASSWORD: ${{ secrets.HAMMER_CONTROL_INSTALLER_P12_PASSWORD }}
         run: |
           set -euo pipefail
           keychain="$RUNNER_TEMP/installer.keychain-db"
@@ -251,8 +251,8 @@ jobs:
           security list-keychains -d user -s "$keychain"
       - name: Import the Developer ID Application certificate
         env:
-          P12: ${{ secrets.PATCH_ENGINE_DEVELOPER_ID_APPLICATION_P12 }}
-          P12_PASSWORD: ${{ secrets.PATCH_ENGINE_DEVELOPER_ID_APPLICATION_PASSWORD }}
+          P12: ${{ secrets.HAMMER_CONTROL_DEVELOPER_ID_APPLICATION_P12 }}
+          P12_PASSWORD: ${{ secrets.HAMMER_CONTROL_DEVELOPER_ID_APPLICATION_PASSWORD }}
         run: |
           set -euo pipefail
           echo "$P12" | base64 --decode > "$RUNNER_TEMP/application.p12"
@@ -261,13 +261,13 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN" >/dev/null
       - name: Create the notarization profile
         env:
-          KEY_P8: ${{ secrets.PATCH_ENGINE_NOTARY_KEY_P8 }}
-          KEY_ID: ${{ secrets.PATCH_ENGINE_NOTARY_KEY_ID }}
-          ISSUER_ID: ${{ secrets.PATCH_ENGINE_NOTARY_ISSUER_ID }}
+          KEY_P8: ${{ secrets.HAMMER_CONTROL_NOTARY_KEY_P8 }}
+          KEY_ID: ${{ secrets.HAMMER_CONTROL_NOTARY_KEY_ID }}
+          ISSUER_ID: ${{ secrets.HAMMER_CONTROL_NOTARY_ISSUER_ID }}
         run: |
           set -euo pipefail
           echo "$KEY_P8" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
-          xcrun notarytool store-credentials "patch-engine-notary" \
+          xcrun notarytool store-credentials "hammer-control-notary" \
             --key "$RUNNER_TEMP/AuthKey.p8" \
             --key-id "$KEY_ID" \
             --issuer "$ISSUER_ID"
@@ -290,9 +290,9 @@ jobs:
           codesign --verify --deep --strict "$RUNNER_TEMP/Dialog.app"
       - name: Build, sign and notarize Hammer Control
         env:
-          CODESIGN_IDENTITY: ${{ vars.PATCH_ENGINE_DEVELOPER_ID_APPLICATION }}
-          INSTALLER_IDENTITY: ${{ vars.PATCH_ENGINE_INSTALLER_IDENTITY }}
-          NOTARY_PROFILE: patch-engine-notary
+          CODESIGN_IDENTITY: ${{ vars.HAMMER_CONTROL_DEVELOPER_ID_APPLICATION }}
+          INSTALLER_IDENTITY: ${{ vars.HAMMER_CONTROL_INSTALLER_IDENTITY }}
+          NOTARY_PROFILE: hammer-control-notary
           DIALOG_APP: ${{ runner.temp }}/Dialog.app
           UNIVERSAL: "1"
           FLAVOR: community
@@ -337,18 +337,18 @@ jobs:
             > build/HammerControl-latest.json
       - name: Sign the update manifest
         env:
-          PQ_KEY: ${{ secrets.PATCH_ENGINE_PQ_KEY }}
+          PQ_KEY: ${{ secrets.HAMMER_CONTROL_PQ_KEY }}
         run: |
           set -euo pipefail
           if [ -z "$PQ_KEY" ]; then
-            echo "::error::PATCH_ENGINE_PQ_KEY is not set."
+            echo "::error::HAMMER_CONTROL_PQ_KEY is not set."
             exit 1
           fi
           umask 077
           pq="$RUNNER_TEMP/update-manifest-pq.key"
           printf '%s' "$PQ_KEY" > "$pq"
           trap 'rm -f "$pq"' EXIT
-          ./target/release/patch-engine pq sign \
+          ./target/release/hammer-control pq sign \
             --key "$pq" \
             --file build/HammerControl-latest.json \
             --out build/HammerControl-latest.json.sig.mldsa

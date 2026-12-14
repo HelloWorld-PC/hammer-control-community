@@ -1,4 +1,4 @@
-//! OS-agnostic core of patch-engine.
+//! OS-agnostic core of hammer-control.
 
 pub mod catalog;
 pub mod check;

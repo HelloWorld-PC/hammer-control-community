@@ -32,7 +32,7 @@ pub trait FleetReporter {
 - `ReportContext` — report ID, collected-at time and `AssetIdentity`
 - `StatusReport` — pending updates, deferrals, managed apps, app history and recent runs
 
-`NoopFleetReporter` discards the report for builds that do not need a fleet. `patch-engine report` builds the envelope directly and uses the managed profile.
+`NoopFleetReporter` discards the report for builds that do not need a fleet. `hammer-control report` builds the envelope directly and uses the managed profile.
 
 ### Asset identity
 
@@ -48,7 +48,7 @@ pub struct AssetIdentity {
 
 `hash_machine_id` hashes a hardware identifier with SHA-256. The raw serial or hardware UUID never leaves the Mac in `machine_id`.
 
-On macOS, `patch-engine-macos::machine_identity()` reads the platform serial, hostname and OS version and returns an `AssetIdentity`. It falls back to `system_profiler` when `ioreg` does not expose the serial.
+On macOS, `hammer-control-macos::machine_identity()` reads the platform serial, hostname and OS version and returns an `AssetIdentity`. It falls back to `system_profiler` when `ioreg` does not expose the serial.
 
 ### Report context
 
@@ -98,9 +98,9 @@ The control plane deduplicates on `(organization, module, report_id)`.
 
 ## Privacy
 
-`patch-engine report` builds the envelope and posts it to
+`hammer-control report` builds the envelope and posts it to
 `<control_plane_url>/v1/ingest/patch` with the profile's `ingest_token`.
-`patch-engine report --dry-run` prints the envelope without sending it. The
+`hammer-control report --dry-run` prints the envelope without sending it. The
 report agent runs at login and every four hours when the profile configures a
 control plane.
 

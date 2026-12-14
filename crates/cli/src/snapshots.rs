@@ -5,7 +5,7 @@
 
 use std::path::{Path, PathBuf};
 
-use patch_engine_core::{Manifest, Result};
+use hammer_control_core::{Manifest, Result};
 use serde::{Deserialize, Serialize};
 
 const LIMIT: usize = 30;
@@ -30,9 +30,9 @@ pub fn find_at_or_before(at: i64) -> Result<Option<Snapshot>> {
     find_in(&dir()?, at)
 }
 
-/// Snapshot directory, honouring `PATCH_ENGINE_CACHE_DIR`.
+/// Snapshot directory, honouring `HAMMER_CONTROL_CACHE_DIR`.
 pub fn dir() -> Result<PathBuf> {
-    if let Some(dir) = std::env::var_os("PATCH_ENGINE_CACHE_DIR") {
+    if let Some(dir) = std::env::var_os("HAMMER_CONTROL_CACHE_DIR") {
         return Ok(PathBuf::from(dir).join("catalog"));
     }
 
@@ -43,19 +43,19 @@ pub fn dir() -> Result<PathBuf> {
             .ok_or("HOME is not set; cannot resolve the snapshot directory")?;
         Ok(PathBuf::from(home)
             .join("Library/Caches")
-            .join(patch_engine_macos::system::state_folder())
+            .join(hammer_control_macos::system::state_folder())
             .join("catalog"))
     }
 
     #[cfg(not(target_os = "macos"))]
     {
         if let Some(cache) = std::env::var_os("XDG_CACHE_HOME").filter(|value| !value.is_empty()) {
-            return Ok(PathBuf::from(cache).join("patch-engine/catalog"));
+            return Ok(PathBuf::from(cache).join("hammer-control/catalog"));
         }
         let home = std::env::var_os("HOME")
             .filter(|value| !value.is_empty())
             .ok_or("HOME is not set; cannot resolve the snapshot directory")?;
-        Ok(PathBuf::from(home).join(".cache/patch-engine/catalog"))
+        Ok(PathBuf::from(home).join(".cache/hammer-control/catalog"))
     }
 }
 
@@ -153,7 +153,7 @@ fn prune(dir: &Path, now: i64) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use patch_engine_core::catalog::{App, DownloadUrls, InstallerType, VersionSource};
+    use hammer_control_core::catalog::{App, DownloadUrls, InstallerType, VersionSource};
 
     use super::*;
 
@@ -163,7 +163,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "patch-engine-snapshots-{name}-{}-{stamp}",
+            "hammer-control-snapshots-{name}-{}-{stamp}",
             std::process::id()
         ))
     }

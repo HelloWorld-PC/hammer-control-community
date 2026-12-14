@@ -36,7 +36,7 @@ enum PreviewData {
           "last_report": 1765500000,
           "last_report_error": null,
           "catalog": {
-            "source": "https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json",
+            "source": "https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json",
             "digest": "sha256:0f75bfbb888ddb83a104e138bfcb72a8800e4991126aac482adc552f3fb21e4c",
             "schema_version": 2,
             "loaded_at": 1765499000

@@ -17,7 +17,7 @@ channel = "stable"
 pkg_receipt_id = "com.microsoft.teams2"
 relaunch_apps = ["Microsoft Teams"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-teams.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/microsoft-teams.png"
 logo_sha256 = "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
 [download_url]
 universal = "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg"

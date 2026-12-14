@@ -14,7 +14,7 @@ struct SetupView: View {
                 VStack(spacing: 10) {
                     BrandMark(size: 44)
 
-                    Text("Connect patch-engine")
+                    Text("Connect hammer-control")
                         .font(.system(size: 18, weight: .semibold))
 
                     Text("Hammer Control reads local status and runs updates. Install the open engine once, then choose its binary here.")
@@ -51,7 +51,7 @@ struct SetupView: View {
                     Button {
                         chooseEngine()
                     } label: {
-                        Label("Choose patch-engine…", systemImage: "folder")
+                        Label("Choose hammer-control…", systemImage: "folder")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
@@ -122,7 +122,7 @@ struct SetupView: View {
         NSApp.activate(ignoringOtherApps: true)
 
         let panel = NSOpenPanel()
-        panel.title = "Choose patch-engine"
+        panel.title = "Choose hammer-control"
         panel.prompt = "Choose"
         panel.canChooseFiles = true
         panel.canChooseDirectories = false

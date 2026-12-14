@@ -1,6 +1,6 @@
 ---
 title: Local development
-description: "Build, test, lint, fuzz and preview the docs for patch-engine."
+description: "Build, test, lint, fuzz and preview the docs for hammer-control."
 ---
 
 ## Layout
@@ -11,7 +11,7 @@ description: "Build, test, lint, fuzz and preview the docs for patch-engine."
 | `crates/protocol` | Report and status types |
 | `crates/adapter-macos` | macOS install, signature, dialog and process helpers |
 | `crates/helper` | Root helper |
-| `crates/cli` | `patch-engine` binary |
+| `crates/cli` | `hammer-control` binary |
 | `catalog/` | TOML entries and the signed manifest |
 | `packaging/` | pkg build, launchd plists, Extension Attribute scripts |
 | `scripts/` | Release build, catalog refresh and re-sign |
@@ -32,7 +32,7 @@ The CI matrix runs the same on Ubuntu and macOS, plus a universal macOS build an
 ## Run against the development catalog
 
 ```sh
-cargo run -p patch-engine -- check \
+cargo run -p hammer-control -- check \
   --catalog catalog/catalog.json \
   --catalog-key catalog/catalog.pub
 ```
@@ -40,7 +40,7 @@ cargo run -p patch-engine -- check \
 Or, for a debug build only, point at the TOML directory:
 
 ```sh
-cargo run -p patch-engine -- check --catalog catalog
+cargo run -p hammer-control -- check --catalog catalog
 ```
 
 ## Test overrides
@@ -49,10 +49,10 @@ Debug builds honour:
 
 | Variable | Effect |
 | --- | --- |
-| `PATCH_ENGINE_NOW_UNIX` | Set the local clock to this Unix timestamp |
-| `PATCH_ENGINE_COUNTDOWN_SECONDS` | Shorten the countdown |
+| `HAMMER_CONTROL_NOW_UNIX` | Set the local clock to this Unix timestamp |
+| `HAMMER_CONTROL_COUNTDOWN_SECONDS` | Shorten the countdown |
 
-They are compiled out of release builds. `PATCH_ENGINE_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/patch-engine/reference/environment/).
+They are compiled out of release builds. `HAMMER_CONTROL_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/hammer-control/reference/environment/).
 
 ## Fuzzing
 
@@ -90,10 +90,10 @@ The release path is:
 5. The release workflow publishes the crates, builds the universal archive, signs it with cosign, attaches provenance and the SBOM, and creates the GitHub release.
 6. Move the floating `vX.Y` tag if the release is on that line.
 
-[Verify a release](/patch-engine/getting-started/verify/) has the consumer-side commands.
+[Verify a release](/hammer-control/getting-started/verify/) has the consumer-side commands.
 
 ## Next
 
-- [Architecture](/patch-engine/reference/architecture/) for the module details.
-- [Catalog format](/patch-engine/reference/catalog-format/) to add an app.
-- [Contributing](https://github.com/HelloWorld-PC/patch-engine/blob/main/CONTRIBUTING.md) for the process.
+- [Architecture](/hammer-control/reference/architecture/) for the module details.
+- [Catalog format](/hammer-control/reference/catalog-format/) to add an app.
+- [Contributing](https://github.com/HelloWorld-PC/hammer-control-community/blob/main/CONTRIBUTING.md) for the process.

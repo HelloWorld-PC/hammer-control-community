@@ -14,7 +14,7 @@ tags = ["developer-tools", "r", "statistics"]
 channel = "stable"
 sha256_universal = "8af768450f9f38586bf48958d348b41ffc4f3d42c9d225cb6d4f2b8e8b986135"
 last_verified_at = "2026-12-13"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rstudio.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/rstudio.png"
 logo_sha256 = "6e327e6b6ce2f8e020241cfdd2ac167bacfcca48ff2eb7aea33cf4c25e35400a"
 [download_url]
 universal = "https://download1.rstudio.org/electron/macos/RStudio-2026.11.0-203.dmg"

@@ -15,7 +15,7 @@ tags = ["browser", "chromium"]
 channel = "stable"
 relaunch_apps = ["Arc"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/arc.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/arc.png"
 logo_sha256 = "58fb9ba4ed3289e1653ed9c0312d62156afb4470386046a60c462c0e8b47543e"
 [download_url]
 universal = "https://releases.arc.net/release/Arc-1.177.0-92859.zip"

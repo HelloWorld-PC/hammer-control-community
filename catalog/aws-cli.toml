@@ -15,7 +15,7 @@ homepage_url = "https://aws.amazon.com/cli/"
 category = "developer_tool"
 tags = ["developer-tools", "cli", "cloud"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aws-cli.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/aws-cli.png"
 logo_sha256 = "ba6c717570b3fb056ebe00c0616b59f0e19735b203fc33ae4e8434e4f3b53134"
 [download_url]
 universal = "https://awscli.amazonaws.com/AWSCLIV2.pkg"

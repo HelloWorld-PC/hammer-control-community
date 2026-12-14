@@ -7,27 +7,27 @@ A repeatable demo for a fleet evaluation. It is read-only until the optional ins
 
 ## Before you start
 
-- The release binary from [GitHub Releases](https://github.com/HelloWorld-PC/patch-engine/releases) (it embeds the release catalog key).
+- The release binary from [GitHub Releases](https://github.com/HelloWorld-PC/hammer-control-community/releases) (it embeds the release catalog key).
 - A Mac with the release catalog reachable.
 - Nothing in `/Applications` is touched; installs go to `~/Applications`.
 
 ```sh
 TAG=v0.2.5
 mkdir -p /tmp/pe-demo && cd /tmp/pe-demo
-curl -LO "https://github.com/HelloWorld-PC/patch-engine/releases/download/${TAG}/patch-engine-${TAG}-macos-universal.tar.gz"
-tar xzf "patch-engine-${TAG}-macos-universal.tar.gz"
+curl -LO "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}/hammer-control-${TAG}-macos-universal.tar.gz"
+tar xzf "hammer-control-${TAG}-macos-universal.tar.gz"
 ```
 
 The script `scripts/pilot-demo.sh` runs the same flow:
 
 ```sh
-BIN=/tmp/pe-demo/patch-engine scripts/pilot-demo.sh
+BIN=/tmp/pe-demo/hammer-control scripts/pilot-demo.sh
 ```
 
 ## 1. Environment
 
 ```sh
-./patch-engine doctor
+./hammer-control doctor
 ```
 
 Show the table. The expected warnings on a fresh Mac are swiftDialog, the helper and the unsigned release identifier; there should be **0 fail**.
@@ -35,8 +35,8 @@ Show the table. The expected warnings on a fresh Mac are swiftDialog, the helper
 ## 2. Signed catalog and check
 
 ```sh
-./patch-engine check \
-  --catalog https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json \
+./hammer-control check \
+  --catalog https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json \
   --json
 ```
 
@@ -49,8 +49,8 @@ Point out:
 ## 3. Machine-readable plan
 
 ```sh
-./patch-engine plan --app firefox --json \
-  --catalog https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json
+./hammer-control plan --app firefox --json \
+  --catalog https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json
 ```
 
 Point out the per-app action (`install_silently`, `prompt`, `deferred`, `skip_quiet_hours`, `countdown`), the policy block and the console user.
@@ -58,8 +58,8 @@ Point out the per-app action (`install_silently`, `prompt`, `deferred`, `skip_qu
 ## 4. Dry-run install
 
 ```sh
-./patch-engine install firefox --user-mode --dry-run \
-  --catalog https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json
+./hammer-control install firefox --user-mode --dry-run \
+  --catalog https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json
 ```
 
 Show the download URL, installer type, Team ID, staging path and `~/Applications` destination. Nothing is downloaded.
@@ -67,21 +67,21 @@ Show the download URL, installer type, Team ID, staging path and `~/Applications
 ## 5. Optional real install
 
 ```sh
-./patch-engine install firefox --user-mode \
-  --catalog https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json
+./hammer-control install firefox --user-mode \
+  --catalog https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json
 ```
 
 This installs Firefox into `~/Applications`, verifies the signature and Team ID, and never asks for root. Then:
 
 ```sh
-./patch-engine check --user-mode \
-  --catalog https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json | grep -i firefox
+./hammer-control check --user-mode \
+  --catalog https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json | grep -i firefox
 ```
 
 ## 6. State and history
 
 ```sh
-./patch-engine status --json
+./hammer-control status --json
 ```
 
 Show `pending_updates`, `recent_runs` and the bounded history. This is the same file the Jamf Extension Attributes read.
@@ -91,7 +91,7 @@ Show `pending_updates`, `recent_runs` and the bounded history. This is the same 
 If you have the development catalog, show that a release binary rejects it:
 
 ```sh
-./patch-engine check --catalog /path/to/development/catalog/catalog.json
+./hammer-control check --catalog /path/to/development/catalog/catalog.json
 ```
 
 Expected: `catalog signature does not match any trusted key`.
@@ -99,8 +99,8 @@ Expected: `catalog signature does not match any trusted key`.
 Then show the release catalog is accepted:
 
 ```sh
-./patch-engine check \
-  --catalog https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/catalog.json
+./hammer-control check \
+  --catalog https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/catalog.json
 ```
 
 ## Checklist
@@ -115,7 +115,7 @@ Then show the release catalog is accepted:
 
 ## Next
 
-- [Jamf Now setup](/patch-engine/guides/jamf-now/) for the managed profile.
-- [No-root mode](/patch-engine/guides/no-root/) for the helper-free path.
-- [Data boundary](/patch-engine/concepts/data-boundary/) for the network story.
-- [Status JSON](/patch-engine/reference/status-json/) for the EA shape.
+- [Jamf Now setup](/hammer-control/guides/jamf-now/) for the managed profile.
+- [No-root mode](/hammer-control/guides/no-root/) for the helper-free path.
+- [Data boundary](/hammer-control/concepts/data-boundary/) for the network story.
+- [Status JSON](/hammer-control/reference/status-json/) for the EA shape.

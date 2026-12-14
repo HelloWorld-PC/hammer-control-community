@@ -1,6 +1,6 @@
 ---
 title: Data boundary
-description: Every network request patch-engine makes, and what it never sends.
+description: Every network request hammer-control makes, and what it never sends.
 ---
 
 The open build has no account and no default backend. Every request it makes is declared by the catalog, configured by the profile, or started by you.
@@ -23,7 +23,7 @@ There is no vendor telemetry, analytics, crash reporting, licence check, account
 A standard HTTPS request to the catalog or vendor host:
 
 - the host and path from the catalog,
-- the user agent `patch-engine/<version>`,
+- the user agent `hammer-control/<version>`,
 - normal HTTP headers and the source IP.
 
 Vendor requests do **not** send the app inventory, installed versions, user name,
@@ -63,9 +63,9 @@ The daily catalog refresh runs in GitHub Actions, not on the fleet. The Mac only
 ## How to verify
 
 ```sh
-patch-engine catalog verify catalog/catalog.json --key catalog/catalog.pub
-patch-engine plan --verbose
-patch-engine report --dry-run
+hammer-control catalog verify catalog/catalog.json --key catalog/catalog.pub
+hammer-control plan --verbose
+hammer-control report --dry-run
 ```
 
 `report --dry-run` prints the fleet envelope without sending it. With no
@@ -75,7 +75,7 @@ control plane configured, the report command exits without sending anything.
 
 ## Next
 
-- [Security model](/patch-engine/concepts/security-model/) for the privilege boundary.
-- [Connect to your organization](/patch-engine/guides/organization/) for reporting setup.
-- [Catalog trust](/patch-engine/concepts/catalog-trust/) for the signed catalog.
-- [No-root mode](/patch-engine/guides/no-root/) for the helper-free path.
+- [Security model](/hammer-control/concepts/security-model/) for the privilege boundary.
+- [Connect to your organization](/hammer-control/guides/organization/) for reporting setup.
+- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the signed catalog.
+- [No-root mode](/hammer-control/guides/no-root/) for the helper-free path.

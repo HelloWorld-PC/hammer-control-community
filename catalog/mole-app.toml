@@ -13,7 +13,7 @@ category = "utility"
 tags = ["utility", "cleanup"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mole-app.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/mole-app.png"
 logo_sha256 = "76eaf579c3100ab4ede08be3d75cf2f2e1a849c193ca21e8b7935a169d0844d4"
 last_verified_at = "2026-12-13"
 [download_url]

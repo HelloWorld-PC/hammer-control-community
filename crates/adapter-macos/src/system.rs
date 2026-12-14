@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use patch_engine_core::Result;
+use hammer_control_core::Result;
 
 /// The user currently logged in at the console.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -13,12 +13,12 @@ pub struct ConsoleUser {
 }
 
 /// Edition folder inside Application Support. The installers set
-/// `PATCH_ENGINE_STATE_FOLDER` so Community and Enterprise never share state.
+/// `HAMMER_CONTROL_STATE_FOLDER` so Community and Enterprise never share state.
 pub fn state_folder() -> String {
-    std::env::var("PATCH_ENGINE_STATE_FOLDER")
+    std::env::var("HAMMER_CONTROL_STATE_FOLDER")
         .ok()
         .or_else(|| edition_from_exe().map(|edition| format!("hammer-control-{edition}")))
-        .unwrap_or_else(|| "patch-engine".to_string())
+        .unwrap_or_else(|| "hammer-control".to_string())
 }
 
 /// Infer the edition from the installed engine path.
@@ -37,7 +37,7 @@ pub fn edition_from_exe() -> Option<&'static str> {
 
 /// Directory for the engine's user state.
 pub fn support_dir() -> Result<PathBuf> {
-    if let Some(dir) = std::env::var_os("PATCH_ENGINE_SUPPORT_DIR") {
+    if let Some(dir) = std::env::var_os("HAMMER_CONTROL_SUPPORT_DIR") {
         return Ok(PathBuf::from(dir));
     }
 

@@ -13,5 +13,5 @@ the user for update decisions without a separate installation.
 
 The bundled app is installed at
 `/Library/Application Support/Hammer Control Community` or `... Enterprise` and is used only by the
-`patch-engine` LaunchAgent and the menu bar app. It is not registered as a
+`hammer-control` LaunchAgent and the menu bar app. It is not registered as a
 separate user-facing application.

@@ -16,7 +16,7 @@ category = "developer_tool"
 tags = ["developer-tools", "xcode"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xcodes-app.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/xcodes-app.png"
 logo_sha256 = "3c6005701fe987a9f62864b4134462d02d59862aec584e382bcfef2e5a8478fc"
 [download_url]
 universal = "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip"

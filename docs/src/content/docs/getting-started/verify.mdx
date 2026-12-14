@@ -1,27 +1,27 @@
 ---
 title: Verify a release
-description: "Check the checksum, the cosign signature, the build provenance and the SBOM of a patch-engine release."
+description: "Check the checksum, the cosign signature, the build provenance and the SBOM of a hammer-control release."
 ---
 
 import { TabItem, Tabs } from '@astrojs/starlight/components';
 
-Every patch-engine release attaches four kinds of evidence:
+Every hammer-control release attaches four kinds of evidence:
 
 | Asset | What it proves |
 | --- | --- |
-| `patch-engine-v0.2.5-macos-universal.tar.gz.sha256` | The archive is the bytes that were published |
-| `patch-engine-v0.2.5-macos-universal.tar.gz.sigstore` | A cosign keyless signature over the archive, bound to the release workflow |
-| `patch-engine-v0.2.5-macos-universal.intoto.jsonl` | SLSA build provenance for the archive |
+| `hammer-control-v0.2.5-macos-universal.tar.gz.sha256` | The archive is the bytes that were published |
+| `hammer-control-v0.2.5-macos-universal.tar.gz.sigstore` | A cosign keyless signature over the archive, bound to the release workflow |
+| `hammer-control-v0.2.5-macos-universal.intoto.jsonl` | SLSA build provenance for the archive |
 | `sbom.cdx.json` | A CycloneDX software bill of materials |
 
 Set the tag once:
 
 ```sh
 TAG=v0.2.5
-BASE="https://github.com/HelloWorld-PC/patch-engine/releases/download/${TAG}"
-ARCHIVE="patch-engine-${TAG}-macos-universal.tar.gz"
+BASE="https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}"
+ARCHIVE="hammer-control-${TAG}-macos-universal.tar.gz"
 for f in "$ARCHIVE" "$ARCHIVE.sha256" "$ARCHIVE.sigstore" \
-         "patch-engine-${TAG}-macos-universal.intoto.jsonl" "sbom.cdx.json"; do
+         "hammer-control-${TAG}-macos-universal.intoto.jsonl" "sbom.cdx.json"; do
   curl -LO "${BASE}/${f}"
 done
 ```
@@ -36,7 +36,7 @@ done
     ```sh
     cosign verify-blob "$ARCHIVE" \
       --bundle "${ARCHIVE}.sigstore" \
-      --certificate-identity-regexp '^https://github.com/HelloWorld-PC/patch-engine/.github/workflows/release.yml@refs/tags/v' \
+      --certificate-identity-regexp '^https://github.com/HelloWorld-PC/hammer-control-community/.github/workflows/release.yml@refs/tags/v' \
       --certificate-oidc-issuer https://token.actions.githubusercontent.com
     ```
 
@@ -45,15 +45,15 @@ done
   <TabItem label="Provenance">
     ```sh
     gh attestation verify "$ARCHIVE" \
-      --bundle "patch-engine-${TAG}-macos-universal.intoto.jsonl" \
-      --repo HelloWorld-PC/patch-engine
+      --bundle "hammer-control-${TAG}-macos-universal.intoto.jsonl" \
+      --repo HelloWorld-PC/hammer-control-community
     ```
 
     This verifies the in-toto statement and the archive digest. You can also inspect the statement directly:
 
     ```sh
     jq '.dsseEnvelope.payload | @base64d | fromjson' \
-      "patch-engine-${TAG}-macos-universal.intoto.jsonl"
+      "hammer-control-${TAG}-macos-universal.intoto.jsonl"
     ```
   </TabItem>
   <TabItem label="SBOM">
@@ -66,7 +66,7 @@ done
 ## What the signature does and does not mean
 
 - It proves **which workflow and ref built the bytes**. It does not prove the code is free of bugs.
-- It does not replace a Developer ID signature or notarization. Those are still on the roadmap; see [Security model](/patch-engine/concepts/security-model/).
+- It does not replace a Developer ID signature or notarization. Those are still on the roadmap; see [Security model](/hammer-control/concepts/security-model/).
 - The `.sha256` file alone is not a signature. Use the cosign bundle or the provenance for authenticity.
 
 ## Older releases
@@ -75,5 +75,5 @@ done
 
 ## Next
 
-- [Install](/patch-engine/getting-started/install/) the archive and the helper.
-- [Catalog trust](/patch-engine/concepts/catalog-trust/) for the separate catalog signing key.
+- [Install](/hammer-control/getting-started/install/) the archive and the helper.
+- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the separate catalog signing key.

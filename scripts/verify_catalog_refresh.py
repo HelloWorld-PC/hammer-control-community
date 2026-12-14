@@ -24,7 +24,7 @@ from typing import Any, Callable
 
 DEFAULT_BASE_REF = "HEAD"
 DEFAULT_HEAD = "catalog/catalog.json"
-USER_AGENT = "patch-engine-catalog-gate/1"
+USER_AGENT = "hammer-control-catalog-gate/1"
 VERSION_RE = re.compile(r"(\d+\.\d+(?:\.\d+)*)")
 
 # Fields that may change during a routine refresh.

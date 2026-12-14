@@ -18,7 +18,7 @@ category = "security_agent"
 tags = ["security", "password-manager"]
 channel = "stable"
 relaunch_apps = ["KeePassXC"]
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keepassxc.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/keepassxc.png"
 logo_sha256 = "49cdd040d9e05e65726bb601d98729eb4374c4e685b11291b10c574777ff89ea"
 [download_url]
 arm64 = "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg"

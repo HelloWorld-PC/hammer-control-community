@@ -5,7 +5,7 @@ final class ConfigTests: XCTestCase {
     func test_parse_ignores_comments_and_unquotes_values() {
         let text = """
         # managed by hand
-        PATCH_ENGINE_BIN="/opt/homebrew/bin/patch-engine"
+        HAMMER_CONTROL_BIN="/opt/homebrew/bin/hammer-control"
         HAMMER_URL=https://app.hammercontrol.com
         OTHER_KEY=keep-me
 
@@ -14,7 +14,7 @@ final class ConfigTests: XCTestCase {
 
         let values = Config.parse(text)
 
-        XCTAssertEqual(values["PATCH_ENGINE_BIN"], "/opt/homebrew/bin/patch-engine")
+        XCTAssertEqual(values["HAMMER_CONTROL_BIN"], "/opt/homebrew/bin/hammer-control")
         XCTAssertEqual(values["HAMMER_URL"], "https://app.hammercontrol.com")
         XCTAssertEqual(values["OTHER_KEY"], "keep-me")
     }
@@ -22,7 +22,7 @@ final class ConfigTests: XCTestCase {
     func test_update_preserves_comments_and_unrelated_keys() {
         let existing = """
         # local overrides
-        PATCH_ENGINE_BIN=/usr/local/bin/patch-engine
+        HAMMER_CONTROL_BIN=/usr/local/bin/hammer-control
         HAMMER_URL=https://old.example.com
         CUSTOM=value
         """
@@ -30,14 +30,14 @@ final class ConfigTests: XCTestCase {
         let updated = Config.updatedLines(
             existing: existing,
             updates: [
-                "PATCH_ENGINE_BIN": "/opt/homebrew/bin/patch-engine",
+                "HAMMER_CONTROL_BIN": "/opt/homebrew/bin/hammer-control",
                 "HAMMER_URL": "",
             ]
         )
 
         XCTAssertTrue(updated.contains("# local overrides"))
         XCTAssertTrue(updated.contains("CUSTOM=value"))
-        XCTAssertTrue(updated.contains("PATCH_ENGINE_BIN=/opt/homebrew/bin/patch-engine"))
+        XCTAssertTrue(updated.contains("HAMMER_CONTROL_BIN=/opt/homebrew/bin/hammer-control"))
         XCTAssertFalse(updated.contains("HAMMER_URL="))
     }
 

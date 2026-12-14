@@ -46,7 +46,7 @@ for old entries.
 Every entry also needs a logo tile:
 
 ```toml
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/<id>.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/<id>.png"
 logo_sha256 = "…64 hex…"
 ```
 
@@ -65,10 +65,10 @@ reliable. `eol_date` stays empty until a vendor lifecycle date is curated.
 ## Verify before opening a PR
 
 ```bash
-patch-engine catalog lint catalog
-patch-engine catalog build catalog --out /tmp/catalog.json
-patch-engine catalog verify /tmp/catalog.json --key catalog/catalog.pub
-patch-engine catalog export --format markdown
+hammer-control catalog lint catalog
+hammer-control catalog build catalog --out /tmp/catalog.json
+hammer-control catalog verify /tmp/catalog.json --key catalog/catalog.pub
+hammer-control catalog export --format markdown
 ```
 
 `catalog lint` reports warnings for entries that are valid but weakly pinned.
@@ -78,7 +78,7 @@ Errors block the build. The warnings include a missing pinned digest, a missing
 ## What the nightly job does
 
 The `catalog refresh` workflow runs at `00:17 UTC` every day. It first runs
-`patch-engine check` over the signed catalog, then:
+`hammer-control check` over the signed catalog, then:
 
 - refreshes Python, Node, Cursor, Sublime, draw.io and Homebrew-backed URLs,
 - writes `sha256_arm64`, `sha256_x86_64` and `sha256_universal` when the Homebrew

@@ -1,5 +1,5 @@
 [package]
-name = "patch-engine"
+name = "hammer-control"
 description = "Keep Mac apps up to date from Jamf, with a swiftDialog prompt"
 version.workspace = true
 edition.workspace = true
@@ -10,8 +10,8 @@ repository.workspace = true
 homepage.workspace = true
 
 [dependencies]
-patch-engine-core.workspace = true
-patch-engine-protocol.workspace = true
+hammer-control-core.workspace = true
+hammer-control-protocol.workspace = true
 clap.workspace = true
 jiff.workspace = true
 tokio.workspace = true
@@ -22,7 +22,7 @@ serde_json.workspace = true
 base64.workspace = true
 
 [target.'cfg(target_os = "macos")'.dependencies]
-patch-engine-macos.workspace = true
+hammer-control-macos.workspace = true
 plist.workspace = true
 reqwest.workspace = true
 tracing-appender.workspace = true

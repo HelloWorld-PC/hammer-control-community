@@ -1,8 +1,8 @@
 use std::path::PathBuf;
 
-use patch_engine_core::catalog::{load_dir, InstallerType};
-use patch_engine_core::manifest::{read_signed_manifest, read_verifying_key, Manifest};
-use patch_engine_core::App;
+use hammer_control_core::catalog::{load_dir, InstallerType};
+use hammer_control_core::manifest::{read_signed_manifest, read_verifying_key, Manifest};
+use hammer_control_core::App;
 
 fn catalog_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../catalog")

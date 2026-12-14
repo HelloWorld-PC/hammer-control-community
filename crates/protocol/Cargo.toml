@@ -1,6 +1,6 @@
 [package]
-name = "patch-engine-protocol"
-description = "Report format shared by the patch-engine agent and dashboards"
+name = "hammer-control-protocol"
+description = "Report format shared by the hammer-control agent and dashboards"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

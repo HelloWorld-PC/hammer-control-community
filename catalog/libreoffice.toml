@@ -14,7 +14,7 @@ homepage_url = "https://www.libreoffice.org/"
 category = "productivity"
 tags = ["productivity", "office", "documents"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libreoffice.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/libreoffice.png"
 logo_sha256 = "5a65062b1518c0e0e9a04ca363140ae13d87f9ca0ca3c4943a3d20e53e473bd8"
 [download_url]
 arm64 = "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg"

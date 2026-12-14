@@ -9,13 +9,13 @@ public enum Config {
         public static let editionTitle = "Community"
     #endif
 
-    public static let defaultEnginePath = "/usr/local/bin/patch-engine-\(editionKey)"
+    public static let defaultEnginePath = "/usr/local/bin/hammer-control-\(editionKey)"
 
     public static let engineCandidates = [
         defaultEnginePath,
-        "/usr/local/bin/patch-engine",
-        "/opt/homebrew/bin/patch-engine",
-        "/usr/bin/patch-engine",
+        "/usr/local/bin/hammer-control",
+        "/opt/homebrew/bin/hammer-control",
+        "/usr/bin/hammer-control",
     ]
 
     public static var supportDirectory: URL {
@@ -53,7 +53,7 @@ public enum Config {
     }
 
     public static var configuredEnginePath: String? {
-        guard let value = values["PATCH_ENGINE_BIN"] else {
+        guard let value = values["HAMMER_CONTROL_BIN"] else {
             return nil
         }
 
@@ -105,7 +105,7 @@ public enum Config {
             return [:]
         }
 
-        return ["PATCH_ENGINE_DIALOG": dialogPath]
+        return ["HAMMER_CONTROL_DIALOG": dialogPath]
     }
 
     public static func detectedEnginePath() -> String? {

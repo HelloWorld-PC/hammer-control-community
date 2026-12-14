@@ -1,9 +1,9 @@
 ---
 title: Catalog coverage
-description: How an IT app matrix maps to patch-engine classes, and how to add apps without overpromising.
+description: How an IT app matrix maps to hammer-control classes, and how to add apps without overpromising.
 ---
 
-A fleet app matrix has more than "approved" and "not approved". patch-engine models each row as one of a small number of classes. The public catalog is a reference; the real matrix belongs in a private coverage file.
+A fleet app matrix has more than "approved" and "not approved". hammer-control models each row as one of a small number of classes. The public catalog is a reference; the real matrix belongs in a private coverage file.
 
 ## Classes
 
@@ -66,7 +66,7 @@ An entry needs:
 - a version source (`vendor_json`, `sparkle_feed`, `redirect_header` or `fixed_url`),
 - blocking processes and optional SHA-256.
 
-Then sign the catalog and test on a Mac. See [Catalog format](/patch-engine/reference/catalog-format/) and [Private catalog](/patch-engine/guides/private-catalog/).
+Then sign the catalog and test on a Mac. See [Catalog format](/hammer-control/reference/catalog-format/) and [Private catalog](/hammer-control/guides/private-catalog/).
 
 ## 4. Apply the policy
 
@@ -78,7 +78,7 @@ Then sign the catalog and test on a Mac. See [Catalog format](/patch-engine/refe
 
 Device/team scoping itself stays in Jamf smart groups and blueprints; the engine enforces the app-level policy.
 
-## What patch-engine will not do
+## What hammer-control will not do
 
 - Install App Store/VPP apps or Safari extensions.
 - Activate or license Adobe/Creative Cloud or other licensed software.
@@ -90,7 +90,7 @@ Being explicit about these is part of outperforming a restrictive service: the p
 
 ## Next
 
-- [Private catalog](/patch-engine/guides/private-catalog/) for internal apps.
-- [Jamf Now setup](/patch-engine/guides/jamf-now/) for the managed profile.
-- [Data boundary](/patch-engine/concepts/data-boundary/) for the network story.
-- [Catalog format](/patch-engine/reference/catalog-format/) for the fields.
+- [Private catalog](/hammer-control/guides/private-catalog/) for internal apps.
+- [Jamf Now setup](/hammer-control/guides/jamf-now/) for the managed profile.
+- [Data boundary](/hammer-control/concepts/data-boundary/) for the network story.
+- [Catalog format](/hammer-control/reference/catalog-format/) for the fields.

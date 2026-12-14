@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 LOGOS = CATALOG / "logos"
 BASE_URL = (
-    "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/"
+    "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/"
     "catalog/logos"
 )
 SIZE = 256

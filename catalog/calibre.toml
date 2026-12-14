@@ -14,7 +14,7 @@ homepage_url = "https://calibre-ebook.com/"
 category = "utility"
 tags = ["utility", "ebooks"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/calibre.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/calibre.png"
 logo_sha256 = "1c61b8e159dd08e1c4b724fd3b2ed54869a596bb04581f4d9fa1539b95663970"
 [download_url]
 universal = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg"

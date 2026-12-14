@@ -16,7 +16,7 @@ tags = ["utility", "audio", "media"]
 channel = "stable"
 relaunch_apps = ["Spotify"]
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/spotify.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/spotify.png"
 logo_sha256 = "f1dec68565e33f41b1fd7afde38f68ed590eef34c90b3e1bf6617a01c024fe10"
 [download_url]
 arm64 = "https://download.scdn.co/SpotifyARM64.dmg"

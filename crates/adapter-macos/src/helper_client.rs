@@ -2,17 +2,16 @@
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::os::unix::net::UnixStream;
-use std::path::PathBuf;
 use std::time::Duration;
 
-use patch_engine_core::Result;
-use patch_engine_protocol::helper::{InstallRequest, InstallResponse};
+use hammer_control_core::Result;
+use hammer_control_protocol::helper::{InstallRequest, InstallResponse};
 
-pub const DEFAULT_SOCKET: &str = "/var/run/patch-engine/helper.sock";
+pub const DEFAULT_SOCKET: &str = "/var/run/hammer-control/helper.sock";
 
 /// The helper socket for the installed edition.
 pub fn socket_path() -> std::path::PathBuf {
-    if let Some(path) = std::env::var_os("PATCH_ENGINE_HELPER_SOCKET") {
+    if let Some(path) = std::env::var_os("HAMMER_CONTROL_HELPER_SOCKET") {
         return std::path::PathBuf::from(path);
     }
 

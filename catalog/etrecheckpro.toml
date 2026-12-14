@@ -12,7 +12,7 @@ homepage_url = "https://etrecheck.com/"
 category = "utility"
 tags = ["utility"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/etrecheckpro.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/etrecheckpro.png"
 logo_sha256 = "ac38ed3e5581cfe7e80ffe2a9c1ae54fbbd856544f91961444dbd2977939f179"
 last_verified_at = "2026-12-13"
 [download_url]

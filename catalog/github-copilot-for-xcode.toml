@@ -12,7 +12,7 @@ category = "developer_tool"
 tags = ["developer-tools", "ai", "xcode"]
 channel = "stable"
 
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/github-copilot-for-xcode.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/github-copilot-for-xcode.png"
 logo_sha256 = "de3171ef8ec0019c04a46ce5702383833b78d07b8dd1594234a70e1d06b646fe"
 sha256_universal = "df0210a4fede845f0ad8f53be610675eeb81155b3667f3e365a1c068f3122939"
 last_verified_at = "2026-12-13"

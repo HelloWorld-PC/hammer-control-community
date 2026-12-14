@@ -14,7 +14,7 @@ homepage_url = "https://www.blender.org/"
 category = "productivity"
 tags = ["productivity", "3d", "media"]
 channel = "stable"
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/blender.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/blender.png"
 logo_sha256 = "f35a5829c354ff630a596407652390a9d2ec31d6657a65190884237a8a61e5ee"
 [download_url]
 arm64 = "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg"

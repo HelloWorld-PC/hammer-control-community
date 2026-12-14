@@ -115,7 +115,7 @@ struct ContentView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This runs patch-engine with your current policy. Some installs may require a restart.")
+            Text("This runs hammer-control with your current policy. Some installs may require a restart.")
         }
         .sheet(item: $selectedUpdate) { update in
             AppDetailView(model: model, update: update)
@@ -171,7 +171,7 @@ struct ContentView: View {
         }
 
         if model.needsSetup {
-            return "patch-engine not found"
+            return "hammer-control not found"
         }
 
         if model.error != nil {
@@ -534,7 +534,7 @@ struct ContentView: View {
         let count = model.status?.pendingCount ?? 0
 
         if count == 0 {
-            return "Run patch-engine?"
+            return "Run hammer-control?"
         }
 
         return "Install \(Format.count(count, "update"))?"

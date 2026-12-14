@@ -2,14 +2,14 @@
 
 use std::path::{Path, PathBuf};
 
-use patch_engine_core::{manifest, Result};
-use patch_engine_protocol::{CatalogStatus, ScheduleStatus};
+use hammer_control_core::{manifest, Result};
+use hammer_control_protocol::{CatalogStatus, ScheduleStatus};
 
 #[cfg(target_os = "macos")]
 use std::process::Command;
 
 #[cfg(target_os = "macos")]
-use patch_engine_core::{policy, State};
+use hammer_control_core::{policy, State};
 
 #[cfg(target_os = "macos")]
 use crate::schedule::Schedule;
@@ -133,7 +133,7 @@ fn report(
 
 fn print_human(checks: &[Check]) {
     println!(
-        "patch-engine doctor {} ({})",
+        "hammer-control doctor {} ({})",
         env!("CARGO_PKG_VERSION"),
         std::env::consts::ARCH
     );
@@ -222,7 +222,7 @@ fn catalog_key_check(override_key: Option<&Path>) -> Check {
         ),
         Ok(_) => Check::fail(
             "catalog key",
-            "no embedded key; rebuild with PATCH_ENGINE_PQ_PUBKEY",
+            "no embedded key; rebuild with HAMMER_CONTROL_PQ_PUBKEY",
         ),
         Err(error) => Check::fail("catalog key", error.to_string()),
     }
@@ -269,7 +269,7 @@ async fn catalog_check(
                 digest: loaded.digest.clone(),
                 generated_at: loaded.generated_at.clone(),
                 schema_version: loaded.manifest.schema_version,
-                loaded_at: patch_engine_core::clock::now().timestamp().as_second(),
+                loaded_at: hammer_control_core::clock::now().timestamp().as_second(),
             };
             (
                 Check::ok(
@@ -324,17 +324,17 @@ fn configured_catalog(cli: Option<&str>) -> Option<String> {
 
 #[cfg(target_os = "macos")]
 fn dialog_check() -> Check {
-    if let Some(path) = std::env::var_os("PATCH_ENGINE_DIALOG") {
+    if let Some(path) = std::env::var_os("HAMMER_CONTROL_DIALOG") {
         return if Path::new(&path).is_file() {
             Check::ok(
                 "swiftDialog",
-                format!("PATCH_ENGINE_DIALOG={}", path.to_string_lossy()),
+                format!("HAMMER_CONTROL_DIALOG={}", path.to_string_lossy()),
             )
         } else {
             Check::fail(
                 "swiftDialog",
                 format!(
-                    "PATCH_ENGINE_DIALOG={} is not a file",
+                    "HAMMER_CONTROL_DIALOG={} is not a file",
                     path.to_string_lossy()
                 ),
             )
@@ -361,7 +361,7 @@ fn dialog_check() -> Check {
 
 #[cfg(target_os = "macos")]
 fn console_check() -> Check {
-    match patch_engine_macos::console_user() {
+    match hammer_control_macos::console_user() {
         Ok(Some(user)) => Check::ok("console user", format!("{} (uid {})", user.name, user.uid)),
         Ok(None) => Check::warn(
             "console user",
@@ -378,9 +378,9 @@ fn console_check() -> Check {
 
 #[cfg(target_os = "macos")]
 fn helper_check(user_mode: bool) -> Check {
-    const HELPER_LABEL: &str = "com.helloworldpc.patch-engine.helper";
-    const HELPER_SOCKET: &str = "/var/run/patch-engine/helper.sock";
-    let socket = std::env::var_os("PATCH_ENGINE_HELPER_SOCKET")
+    const HELPER_LABEL: &str = "com.helloworldpc.hammer-control.helper";
+    const HELPER_SOCKET: &str = "/var/run/hammer-control/helper.sock";
+    let socket = std::env::var_os("HAMMER_CONTROL_HELPER_SOCKET")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(HELPER_SOCKET));
     let socket_ok = socket.exists();
@@ -428,7 +428,7 @@ fn helper_check(_user_mode: bool) -> Check {
 
 #[cfg(target_os = "macos")]
 fn state_check() -> Check {
-    match patch_engine_macos::state_path() {
+    match hammer_control_macos::state_path() {
         Ok(path) => {
             if !path.exists() {
                 return Check::ok(
@@ -450,7 +450,7 @@ fn state_check() -> Check {
     match std::env::var_os("HOME") {
         Some(home) => {
             let path =
-                PathBuf::from(home).join("Library/Application Support/patch-engine/state.json");
+                PathBuf::from(home).join("Library/Application Support/hammer-control/state.json");
             Check::ok("state", path.display().to_string())
         }
         None => Check::fail("state", "HOME is not set"),
@@ -497,11 +497,11 @@ fn schedule_check() -> (Check, Option<ScheduleStatus>) {
         Ok(profile) => profile,
         Err(error) => return (Check::fail("schedule", error.to_string()), None),
     };
-    let state = match patch_engine_macos::state_path().and_then(|path| State::load(&path)) {
+    let state = match hammer_control_macos::state_path().and_then(|path| State::load(&path)) {
         Ok(state) => state,
         Err(error) => return (Check::fail("schedule", error.to_string()), None),
     };
-    let now = patch_engine_core::clock::now().timestamp().as_second();
+    let now = hammer_control_core::clock::now().timestamp().as_second();
     let schedule = Schedule::current(&profile, &state, now);
     let last = schedule
         .last_check
@@ -537,7 +537,7 @@ fn home_check() -> Check {
 
 #[cfg(target_os = "macos")]
 fn signature_check() -> Check {
-    const ENGINE_IDENTIFIER: &str = "com.helloworldpc.patch-engine";
+    const ENGINE_IDENTIFIER: &str = "com.helloworldpc.hammer-control";
     let executable = match std::env::current_exe() {
         Ok(path) => path,
         Err(error) => return Check::warn("signature", format!("current_exe: {error}")),
@@ -651,10 +651,10 @@ mod tests {
     #[cfg(target_os = "macos")]
     #[test]
     fn parses_codesign_identifier() {
-        let output = "Executable=/usr/local/bin/patch-engine\nIdentifier=com.helloworldpc.patch-engine\nTeamIdentifier=not set\n";
+        let output = "Executable=/usr/local/bin/hammer-control\nIdentifier=com.helloworldpc.hammer-control\nTeamIdentifier=not set\n";
         assert_eq!(
             codesign_identifier(output),
-            Some("com.helloworldpc.patch-engine")
+            Some("com.helloworldpc.hammer-control")
         );
         assert_eq!(codesign_identifier("TeamIdentifier=not set\n"), None);
     }

@@ -29,7 +29,7 @@ enum UpdateChecker {
         #endif
 
         return URL(
-            string: "https://github.com/HelloWorld-PC/patch-engine/releases/latest/download/HammerControl-latest.json"
+            string: "https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/HammerControl-latest.json"
         )!
     }
 
@@ -105,7 +105,7 @@ enum UpdateChecker {
             }
         }
         let releaseURL = URL(string: payload.releaseURL ?? "")
-            ?? URL(string: "https://github.com/HelloWorld-PC/patch-engine/releases")!
+            ?? URL(string: "https://github.com/HelloWorld-PC/hammer-control-community/releases")!
 
         return ReleaseInfo(
             version: payload.version,
@@ -176,7 +176,7 @@ enum UpdateChecker {
     }
 
     private static func githubRelease() async throws -> ReleaseInfo {
-        guard let url = URL(string: "https://api.github.com/repos/HelloWorld-PC/patch-engine/releases/latest") else {
+        guard let url = URL(string: "https://api.github.com/repos/HelloWorld-PC/hammer-control-community/releases/latest") else {
             throw UpdateCheckError(message: "The release URL is invalid.")
         }
 

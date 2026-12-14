@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use patch_engine_core::{DeferChoice, Result};
+use hammer_control_core::{DeferChoice, Result};
 use serde_json::{json, Value};
 
 /// One pending app shown in a prompt.
@@ -272,12 +272,12 @@ fn dialog_dir() -> Result<PathBuf> {
 
 fn dialog_binary() -> Result<PathBuf> {
     // A bundled deployment can point at its own signed swiftDialog copy.
-    if let Some(path) = std::env::var_os("PATCH_ENGINE_DIALOG") {
+    if let Some(path) = std::env::var_os("HAMMER_CONTROL_DIALOG") {
         let path = PathBuf::from(path);
         if path.is_file() {
             return Ok(path);
         }
-        return Err(format!("PATCH_ENGINE_DIALOG={}: not a file", path.display()).into());
+        return Err(format!("HAMMER_CONTROL_DIALOG={}: not a file", path.display()).into());
     }
     for candidate in [
         "/usr/local/bin/dialog",
@@ -289,7 +289,7 @@ fn dialog_binary() -> Result<PathBuf> {
         }
     }
     Err(
-        "swiftDialog not found; install it at /usr/local/bin/dialog or set PATCH_ENGINE_DIALOG"
+        "swiftDialog not found; install it at /usr/local/bin/dialog or set HAMMER_CONTROL_DIALOG"
             .into(),
     )
 }

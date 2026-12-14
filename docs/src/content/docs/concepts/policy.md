@@ -1,6 +1,6 @@
 ---
 title: Deferrals and policy
-description: "How patch-engine decides when to prompt, defer, count down and install, and how the managed profile changes the defaults."
+description: "How hammer-control decides when to prompt, defer, count down and install, and how the managed profile changes the defaults."
 ---
 
 `run` is not a blunt "install everything" job. It decides per app, then per run:
@@ -24,7 +24,7 @@ description: "How patch-engine decides when to prompt, defer, count down and ins
 | Quiet hours | 19:00–08:00 local |
 | Defer choices | 1 hour, 4 hours, tomorrow 08:00 |
 
-The managed profile overrides these values, and can override them per app; see [Managed profile](/patch-engine/guides/profile/).
+The managed profile overrides these values, and can override them per app; see [Managed profile](/hammer-control/guides/profile/).
 
 ## Per-app overrides
 
@@ -40,7 +40,7 @@ This is how a browser can be forced sooner than a creative app, or a licensed to
 4. `defer_until` is stored as a Unix timestamp. `plan` and `run` skip the app until then.
 5. After three deferrals, or once the deadline passes, the update becomes mandatory: a countdown dialog runs and then the update proceeds.
 
-The countdown is clamped so it cannot be shorter than one second. A debug build can shorten it with `PATCH_ENGINE_COUNTDOWN_SECONDS`.
+The countdown is clamped so it cannot be shorter than one second. A debug build can shorten it with `HAMMER_CONTROL_COUNTDOWN_SECONDS`.
 
 ## Quiet hours
 
@@ -59,7 +59,7 @@ The macOS adapter makes a best-effort check for Focus mode and a presentation ho
 
 ## State
 
-State lives at `~/Library/Application Support/patch-engine/state.json` and is written atomically. A malformed file is an error, so a failed write cannot silently lose deferrals.
+State lives at `~/Library/Application Support/hammer-control/state.json` and is written atomically. A malformed file is an error, so a failed write cannot silently lose deferrals.
 
 The state stores, per app:
 
@@ -76,13 +76,13 @@ These are development helpers for debug builds, not deployment settings:
 
 | Variable | Effect |
 | --- | --- |
-| `PATCH_ENGINE_NOW_UNIX` | Treat this Unix timestamp as the local clock; use it to test the five-day deadline in minutes |
-| `PATCH_ENGINE_COUNTDOWN_SECONDS` | Shorten the countdown dialog timer |
+| `HAMMER_CONTROL_NOW_UNIX` | Treat this Unix timestamp as the local clock; use it to test the five-day deadline in minutes |
+| `HAMMER_CONTROL_COUNTDOWN_SECONDS` | Shorten the countdown dialog timer |
 
-They are compiled out of release builds. `PATCH_ENGINE_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/patch-engine/reference/environment/).
+They are compiled out of release builds. `HAMMER_CONTROL_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/hammer-control/reference/environment/).
 
 ## Next
 
-- [Managed profile](/patch-engine/guides/profile/) for the deployment values.
-- [CLI reference](/patch-engine/reference/cli/#patch-engine-run) for the command flags.
-- [Troubleshooting](/patch-engine/troubleshooting/) when a prompt does not appear.
+- [Managed profile](/hammer-control/guides/profile/) for the deployment values.
+- [CLI reference](/hammer-control/reference/cli/#hammer-control-run) for the command flags.
+- [Troubleshooting](/hammer-control/troubleshooting/) when a prompt does not appear.

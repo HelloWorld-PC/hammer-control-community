@@ -129,7 +129,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "patch-engine-download-{name}-{}-{stamp}",
+            "hammer-control-download-{name}-{}-{stamp}",
             std::process::id()
         ))
     }

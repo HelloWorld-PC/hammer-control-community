@@ -116,11 +116,11 @@ struct SettingsView: View {
 
             Card {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("patch-engine binary")
+                    Text("hammer-control binary")
                         .font(.system(size: 11, weight: .medium))
 
                     HStack(spacing: 6) {
-                        TextField("/usr/local/bin/patch-engine", text: $enginePath)
+                        TextField("/usr/local/bin/hammer-control", text: $enginePath)
                             .textFieldStyle(.roundedBorder)
                             .font(.system(size: 11, design: .monospaced))
 
@@ -493,7 +493,7 @@ struct SettingsView: View {
         NSApp.activate(ignoringOtherApps: true)
 
         let panel = NSOpenPanel()
-        panel.title = "Choose patch-engine"
+        panel.title = "Choose hammer-control"
         panel.prompt = "Choose"
         panel.canChooseFiles = true
         panel.canChooseDirectories = false

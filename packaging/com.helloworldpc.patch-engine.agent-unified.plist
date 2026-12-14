@@ -3,15 +3,15 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.helloworldpc.patch-engine.agent</string>
+  <string>com.helloworldpc.hammer-control.agent</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/usr/local/bin/patch-engine</string>
+    <string>/usr/local/bin/hammer-control</string>
     <string>run</string>
   </array>
   <key>EnvironmentVariables</key>
   <dict>
-    <key>PATCH_ENGINE_DIALOG</key>
+    <key>HAMMER_CONTROL_DIALOG</key>
     <string>/Library/Application Support/Hammer Control/Dialog.app/Contents/MacOS/Dialog</string>
   </dict>
   <key>RunAtLoad</key>

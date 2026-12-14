@@ -33,7 +33,7 @@ LOGOS = CATALOG / "logos"
 SOURCES = ROOT / "scripts" / "logo-sources.json"
 APPICON = ROOT / "scripts" / "appicon.swift"
 NORMALIZE = ROOT / "scripts" / "normalize_logo.swift"
-WORK = Path.home() / "Library/Caches/patch-engine/logo-work"
+WORK = Path.home() / "Library/Caches/hammer-control/logo-work"
 
 VENDOR_LOGOS = {
     "adobe-acrobat-reader": (

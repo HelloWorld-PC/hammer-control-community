@@ -3,8 +3,8 @@
 //! The LaunchAgent ticks once an hour. `run` exits before any catalog or vendor
 //! request when the last successful check is newer than the managed interval.
 
-use patch_engine_core::State;
-use patch_engine_protocol::ScheduleStatus;
+use hammer_control_core::State;
+use hammer_control_protocol::ScheduleStatus;
 
 use crate::profile::Profile;
 
@@ -54,7 +54,7 @@ impl Schedule {
 
 /// A stable per-Mac offset so a fleet does not hit the catalog on the same second.
 fn machine_jitter_seconds() -> i64 {
-    let seed = patch_engine_macos::machine_identity()
+    let seed = hammer_control_macos::machine_identity()
         .map(|identity| {
             format!(
                 "{}:{}",
@@ -62,12 +62,12 @@ fn machine_jitter_seconds() -> i64 {
                 identity.serial.unwrap_or_default()
             )
         })
-        .unwrap_or_else(|_| "patch-engine".into());
+        .unwrap_or_else(|_| "hammer-control".into());
     jitter_seconds_for(&seed)
 }
 
 fn jitter_seconds_for(seed: &str) -> i64 {
-    let digest = patch_engine_core::download::sha256_hex(seed.as_bytes());
+    let digest = hammer_control_core::download::sha256_hex(seed.as_bytes());
     let value = u32::from_str_radix(&digest[..8], 16).unwrap_or(0);
     i64::from(value % MAX_JITTER_SECONDS as u32)
 }

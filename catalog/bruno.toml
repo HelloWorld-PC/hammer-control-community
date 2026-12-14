@@ -14,7 +14,7 @@ category = "developer_tool"
 tags = ["developer-tools", "api", "http"]
 channel = "stable"
 self_updating = true
-logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bruno.png"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/hammer-control-community/main/catalog/logos/bruno.png"
 logo_sha256 = "43eef2af53e481f3492310cc9402af8988ba30333cdca27eb63eef55c8a99d0e"
 [download_url]
 arm64 = "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_arm64_mac.dmg"

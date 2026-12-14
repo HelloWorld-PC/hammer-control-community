@@ -50,7 +50,7 @@ struct OverviewView: View {
                     EmptyStateView(
                         icon: "hourglass",
                         title: "Checking status",
-                        message: "Reading the local patch-engine state."
+                        message: "Reading the local hammer-control state."
                     )
                 } else {
                     setupPrompt
@@ -66,7 +66,7 @@ struct OverviewView: View {
         VStack(alignment: .leading, spacing: 10) {
             EmptyStateView(
                 icon: "wrench.and.screwdriver",
-                title: "Connect patch-engine",
+                title: "Connect hammer-control",
                 message: "The menu reads local status, so the engine must be installed on this Mac."
             )
 

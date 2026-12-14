@@ -1,0 +1,24 @@
+id = "easydict"
+name = "Easydict"
+bundle_id = "com.izual.Easydict"
+install_path = "/Applications/Easydict.app"
+installer_type = "dmg"
+expected_team_id = "45Z6V4YD5U"
+
+vendor = "Tisfeng"
+homepage_url = "https://github.com/tisfeng/Easydict/"
+category = "productivity"
+tags = ["productivity", "translation", "dictionary"]
+channel = "stable"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/easydict.png"
+logo_sha256 = "627b6558bef6fccf6f774b0737eb1c5f10849dee0b68f4431c14a4b17e2827ea"
+sha256_universal = "d5c8096d429d08387a75c27b1adf644193c7bb640baf0fb20e9d183d770d0aba"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://github.com/tisfeng/Easydict/releases/download/2.28.1/Easydict.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/easydict.json"
+json_pointer = "/version"

@@ -288,6 +288,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "affinity",
+        "name": "Affinity",
+        "bundle_id": "com.canva.affinity",
+        "install_path": "/Applications/Affinity.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/affinity.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Affinity%20Store%205004.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "5HD2ARTBFS",
+        "sha256_universal": "91fb16eadeea616831da95dcd7093cae4ce81d979640e5588a01cdd8c462025f",
+        "blocking_processes": [],
+        "vendor": "Canva",
+        "homepage_url": "https://www.affinity.studio/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/affinity.png",
+        "logo_sha256": "f980de3e4a5cb56bb145f293fc5e635eac4255fa8273a75fbcb9334ade981d74",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "design"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "affinity-designer",
         "name": "Affinity Designer 2",
         "bundle_id": "com.seriflabs.affinitydesigner2",
@@ -3209,6 +3239,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "dbx",
+        "name": "DBX",
+        "bundle_id": "com.dbx.app",
+        "install_path": "/Applications/DBX.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/dbx.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.dmg",
+          "x86_64": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "TVDM965TDL",
+        "sha256_arm64": "78e375b87833558ae09e4e62683514545fd35251e9393a225173b2dfc8b7adcb",
+        "sha256_x86_64": "3904b71effd4f748a315fbd5be593b31b4d07f8e0c1f4beaed2a113784bdd8d3",
+        "blocking_processes": [],
+        "vendor": "t8y2",
+        "homepage_url": "https://dbxio.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dbx.png",
+        "logo_sha256": "6b6e92a98535054234abfbb5628b3b5f79a36ff0a2f6609dfd527b10a3c5a00b",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "deepl",
         "name": "DeepL",
         "bundle_id": "com.linguee.DeepLCopyTranslator",
@@ -3603,6 +3664,36 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "com.duosecurity.duo-device-health",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "easydict",
+        "name": "Easydict",
+        "bundle_id": "com.izual.Easydict",
+        "install_path": "/Applications/Easydict.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/easydict.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/tisfeng/Easydict/releases/download/2.28.1/Easydict.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "45Z6V4YD5U",
+        "sha256_universal": "d5c8096d429d08387a75c27b1adf644193c7bb640baf0fb20e9d183d770d0aba",
+        "blocking_processes": [],
+        "vendor": "Tisfeng",
+        "homepage_url": "https://github.com/tisfeng/Easydict/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/easydict.png",
+        "logo_sha256": "627b6558bef6fccf6f774b0737eb1c5f10849dee0b68f4431c14a4b17e2827ea",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "translation",
+          "dictionary"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -5632,6 +5723,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "jellyfin",
+        "name": "Jellyfin Server",
+        "bundle_id": "Jellyfin.Server",
+        "install_path": "/Applications/Jellyfin.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/jellyfin.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://repo.jellyfin.org/files/server/macos/stable/v12.4/arm64/jellyfin_12.4-arm64.dmg",
+          "x86_64": "https://repo.jellyfin.org/files/server/macos/stable/v12.4/amd64/jellyfin_12.4-amd64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "6YC6EAV7ES",
+        "sha256_arm64": "504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d",
+        "sha256_x86_64": "333d73eb745b5545168e05d8c79141b53c0693fd5df33add1d1afaf0d8c2a8b8",
+        "blocking_processes": [],
+        "vendor": "Jellyfin",
+        "homepage_url": "https://jellyfin.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jellyfin.png",
+        "logo_sha256": "3f0957586f73416509d6e7a5c566b0c6885c2441ae261955fbef7f9fb42a3597",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "media-server"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "jetbrains-air",
         "name": "JetBrains Air",
         "bundle_id": "com.jetbrains.air",
@@ -6621,6 +6743,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "mac-mouse-fix",
+        "name": "Mac Mouse Fix",
+        "bundle_id": "com.nuebling.mac-mouse-fix",
+        "install_path": "/Applications/Mac Mouse Fix.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mac-mouse-fix.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/noah-nuebling/mac-mouse-fix/releases/download/3.1.0/MacMouseFixApp.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "LM5Z78756B",
+        "sha256_universal": "afee98a91e86b287cc28c652fddefeeb02e17573af0e666d1ffa542f1025308f",
+        "blocking_processes": [],
+        "vendor": "Noah Nuebling",
+        "homepage_url": "https://macmousefix.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mac-mouse-fix.png",
+        "logo_sha256": "3abb3a8fb8a3c2c70356272c9da206a86fe1368d32c986bbe7061d0fdd7710cc",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mouse"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "maccy",
         "name": "Maccy",
         "bundle_id": "org.p0deje.Maccy",
@@ -6650,6 +6801,35 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "macpacker",
+        "name": "MacPacker",
+        "bundle_id": "com.sarensx.MacPacker",
+        "install_path": "/Applications/MacPacker.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/macpacker.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/sarensw/MacPacker/releases/download/v1.4.0/MacPacker_v1.4.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "ZJ2TSMMJWF",
+        "sha256_universal": "3427070585a3aa1d63d42a06f6b4be2da134c30a30c974d379c7cabc039c7014",
+        "blocking_processes": [],
+        "vendor": "sarensw",
+        "homepage_url": "https://macpacker.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macpacker.png",
+        "logo_sha256": "5a5321d52e15ab8c9896be79d651b161e7f0747d484ad10953a44374a035faf3",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "archive"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -6766,6 +6946,37 @@
         "category": "utility",
         "tags": [
           "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "macwhisper",
+        "name": "MacWhisper",
+        "bundle_id": "com.goodsnooze.MacWhisper",
+        "install_path": "/Applications/MacWhisper.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/macwhisper.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://cdn.macwhisper.com/macwhisper/MacWhisper-1630.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "8Q7TMPA46J",
+        "sha256_universal": "944322dbd403a579015d5a4b2367420445e9389ee1ca100f513f0b34ec98d0db",
+        "blocking_processes": [],
+        "vendor": "Goodsnooze",
+        "homepage_url": "https://goodsnooze.gumroad.com/l/macwhisper",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macwhisper.png",
+        "logo_sha256": "af3bfb89cd1917bad31ddb24af9d227912bff8b61a78c1dc3ffb1ae4bdd49f3c",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "transcription",
+          "ai"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -8257,6 +8468,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "paseo",
+        "name": "Paseo",
+        "bundle_id": "sh.paseo.desktop",
+        "install_path": "/Applications/Paseo.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/paseo.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/getpaseo/paseo/releases/download/v0.21.2/Paseo-0.21.2-arm64.dmg",
+          "x86_64": "https://github.com/getpaseo/paseo/releases/download/v0.21.2/Paseo-0.21.2-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "99ZMJMKU9Y",
+        "sha256_arm64": "8cf6b5e6b6f193f0c84872af0ab489f6a4d81886ce5c2a2ee83e1ea3a89c7ef4",
+        "sha256_x86_64": "7f748c8d364804e34aac339b9b9fa83b1710ee5556a82aabb1b0b87e029859db",
+        "blocking_processes": [],
+        "vendor": "Paseo",
+        "homepage_url": "https://paseo.sh/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/paseo.png",
+        "logo_sha256": "1c7e75cda7a4ada0cccb25f9cc8b9f5f913f81cc7a7777b165d726d06cde3c15",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "notes"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "pdf-expert",
         "name": "PDF Expert",
         "bundle_id": "com.readdle.PDFExpert-Mac",
@@ -9216,6 +9458,37 @@
           "utility",
           "quicklook",
           "markdown"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "r-app",
+        "name": "R",
+        "bundle_id": "org.R-project.R",
+        "install_path": "/Applications/R.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/r-app.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/base/R-4.6.2-arm64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "VZLD955F6P",
+        "sha256_arm64": "a678b4db1fcd71b1b1cc58edcfa4a8d36ee012a02659dde9eab9366e93571157",
+        "blocking_processes": [],
+        "vendor": "R Foundation",
+        "homepage_url": "https://www.r-project.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/r-app.png",
+        "logo_sha256": "b63b44115e017adf30f04af630df039b9f88fdeb68b1f1d04a02104c8c3f5dc7",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "statistics",
+          "r"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -12021,6 +12294,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "wailbrew",
+        "name": "WailBrew",
+        "bundle_id": "io.github.wickenico.wailbrew",
+        "install_path": "/Applications/WailBrew.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/wailbrew.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/wickenico/WailBrew/releases/download/v0.15.5/wailbrew-v0.15.5.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "2MC8SWF35Z",
+        "sha256_universal": "4cdaf85912c2dd382dd5e002b9e6a0281c6e1c1362a6e9f176e61255c358f8e1",
+        "blocking_processes": [],
+        "vendor": "wickenico",
+        "homepage_url": "https://github.com/wickenico/WailBrew",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wailbrew.png",
+        "logo_sha256": "7e7ca493cfee14ea2f935c19bcbc4e4f942fc466665732d30280107f61c4368c",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "homebrew"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "warp",
         "name": "Warp",
         "bundle_id": "dev.warp.Warp-Stable",
@@ -12860,6 +13162,6 @@
       }
     ]
   },
-  "signature": "b2e884d9e887925e433777471a891b2dbf85bc1b569c04c0a4a65d66416212189d1f7776efb44ef98db564bc99e4083abc4fc931bbc2a5a648beba1c07d00207",
-  "generated_at": "2026-12-14T09:14:50.869324Z"
+  "signature": "37d06b64058015aa38430b81d68dc57fc9259305d5f1951c56f2dc350926a257804f2205a02e9277c94d4afa842e7a97eb7f83b2e8a0b1ad2e015a0ba7356e08",
+  "generated_at": "2026-12-14T11:56:19.215665Z"
 }

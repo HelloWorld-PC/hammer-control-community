@@ -1,0 +1,26 @@
+# Generated from Installomator label "numi" and Homebrew cask "numi".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "numi"
+name = "Numi"
+bundle_id = "com.dmitrynikolaev.numi"
+install_path = "/Applications/Numi.app"
+installer_type = "dmg"
+expected_team_id = "4BT8G3UCSZ"
+
+vendor = "Numi"
+homepage_url = "https://numi.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/numi.png"
+logo_sha256 = "071f839e902601a886926dbb18d5f9d445c2204695054fc7fae53bffad699b8a"
+sha256_universal = "f6fb2d60ae58cfce066ec409c24d69a4fe13dca1faa61ed0e147e0631f74c264"
+last_verified_at = "2026-12-13"
+[download_url]
+universal = "https://cdn.numi.app/updates/3.35.743/Numi.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/numi.json"
+json_pointer = "/version"

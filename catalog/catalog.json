@@ -916,6 +916,38 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "buzz",
+        "name": "Buzz",
+        "bundle_id": "com.chidiwilliams.buzz",
+        "install_path": "/Applications/Buzz.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/buzz.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-ARM64.dmg",
+          "x86_64": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-X64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "G2V69FA555",
+        "sha256_arm64": "db705058144c859e15d410e11a2b7a4b6faeb6994aab8e8101bd0bb5a05a06a8",
+        "sha256_x86_64": "14de05e47eabcf8a183baa2890b11eb2cde2369bfff992fd1375a8f051491e8d",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/chidiwilliams/buzz",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/buzz.png",
+        "logo_sha256": "62a7902b8bf51ad3e3eb2c601573906cd8056a2b1a686191c3352463950ba7cd",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "caffeine",
         "name": "Caffeine",
         "bundle_id": "com.intelliscapesolutions.caffeine",
@@ -1060,6 +1092,37 @@
           "editing"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "carbon-copy-cloner",
+        "name": "Carbon Copy Cloner",
+        "bundle_id": "com.bombich.ccc",
+        "install_path": "/Applications/Carbon Copy Cloner.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/carbon-copy-cloner.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://files.bombich.com/ccc-7.2.3.8491.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "L4F2DED5Q7",
+        "sha256_universal": "5faef598fb9166c70b3990287b5f7ee962f90868b53dcfe61c63079ef329303c",
+        "blocking_processes": [],
+        "vendor": "Bombich",
+        "homepage_url": "https://bombich.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/carbon-copy-cloner.png",
+        "logo_sha256": "82fbe68ca8b7ec4b48e43e163a1e4af6f6f4d02b7d9e6dfe331621b7990ba9ff",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "backup"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -2119,6 +2182,64 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "emdash",
+        "name": "Emdash",
+        "bundle_id": "com.emdash.stable",
+        "install_path": "/Applications/Emdash.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/emdash.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-arm64.dmg",
+          "x86_64": "https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2AZ6648627",
+        "sha256_arm64": "a6f5828383a135fd5198937ba4f8f7d802369efde9ad21d0d99dd37815680af7",
+        "sha256_x86_64": "94e2f2526eca838c5162c093b1571f6180e98dff9418787be94fbb24bfd8bebb",
+        "blocking_processes": [],
+        "vendor": "Emdash",
+        "homepage_url": "https://www.emdash.sh/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/emdash.png",
+        "logo_sha256": "82766c74723c0524fae4771cedc3705ac2e22e24a3c6ea93deab31800c1f7be3",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "ente-auth",
+        "name": "Ente Auth",
+        "bundle_id": "io.ente.auth.mac",
+        "install_path": "/Applications/Ente Auth.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ente-auth.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/ente/ente/releases/download/auth-v4.4.27/ente-auth-v4.4.27.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "6Z68YJY9Q2",
+        "sha256_universal": "9c05d588b612d697f50d5b54cce1677cfac3c38a9aa32910279f68cd81f6c718",
+        "blocking_processes": [],
+        "vendor": "Ente",
+        "homepage_url": "https://ente.com/auth/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ente-auth.png",
+        "logo_sha256": "4f80f7eecd59f29309258301e64ee2d16f8b3fac442c535f47c2085d5792a584",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "epic-games",
         "name": "Epic Games Launcher",
         "bundle_id": "com.epicgames.EpicGamesLauncher",
@@ -2910,6 +3031,37 @@
         "category": "utility",
         "tags": [
           "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "hyper",
+        "name": "Hyper",
+        "bundle_id": "co.zeit.hyper",
+        "install_path": "/Applications/Hyper.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hyper.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/vercel/hyper/releases/download/v3.4.1/Hyper-3.4.1-mac-arm64.zip",
+          "x86_64": "https://github.com/vercel/hyper/releases/download/v3.4.1/Hyper-3.4.1-mac-x64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "JW6Y669B67",
+        "sha256_arm64": "7d2440fdd93fde4101e603fe2de46732b54292a868ad17dbcb55288e6f8430a8",
+        "sha256_x86_64": "aa6ab73fdc60f60d428eb0247b270f958e58709249077b5102c7ab24aff19683",
+        "blocking_processes": [],
+        "vendor": "Hyper",
+        "homepage_url": "https://hyper.is/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hyper.png",
+        "logo_sha256": "683792411d447ac52d8de66f14a681f6a9d26307833857d9afda44871bd647ae",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -4594,6 +4746,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "numi",
+        "name": "Numi",
+        "bundle_id": "com.dmitrynikolaev.numi",
+        "install_path": "/Applications/Numi.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/numi.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cdn.numi.app/updates/3.35.743/Numi.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4BT8G3UCSZ",
+        "sha256_universal": "f6fb2d60ae58cfce066ec409c24d69a4fe13dca1faa61ed0e147e0631f74c264",
+        "blocking_processes": [],
+        "vendor": "Numi",
+        "homepage_url": "https://numi.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/numi.png",
+        "logo_sha256": "071f839e902601a886926dbb18d5f9d445c2204695054fc7fae53bffad699b8a",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "obs",
         "name": "OBS",
         "bundle_id": "com.obsproject.obs-studio",
@@ -5111,6 +5292,38 @@
           "developer-tools",
           "containers",
           "virtualization"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "popsql",
+        "name": "PopSQL",
+        "bundle_id": "org.electron.popsql",
+        "install_path": "/Applications/PopSQL.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/popsql.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-1.0.135-arm64.dmg",
+          "x86_64": "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-1.0.135.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4TFVQY839W",
+        "sha256_arm64": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
+        "sha256_x86_64": "d6ab634d6d6af2f2e3a6715b31498b506fe5610ffd8e294cd28d47f3bf761782",
+        "blocking_processes": [],
+        "vendor": "Popsql",
+        "homepage_url": "https://popsql.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/popsql.png",
+        "logo_sha256": "16567efd4ebc8a79d30427d1d5a8bd283ed0963e8bfe18d23310368aefc3d0af",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -6673,6 +6886,39 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "tidal",
+        "name": "TIDAL",
+        "bundle_id": "com.tidal.desktop",
+        "install_path": "/Applications/TIDAL.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tidal.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://download.tidal.com/desktop/mac/TIDAL.arm64.2.48.0.zip",
+          "x86_64": "https://download.tidal.com/desktop/mac/TIDAL.x64.2.48.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "GK2243L7KB",
+        "sha256_arm64": "771fdb0f007d11685228212f04afe9ac03ce6a1bbc02df41cf00864191354103",
+        "sha256_x86_64": "552d1d2d2884bc88642570b30ed2034f384f6479d5e3472a2a5f52f687c135df",
+        "blocking_processes": [],
+        "vendor": "Tidal",
+        "homepage_url": "https://support.tidal.com/hc/en-us",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tidal.png",
+        "logo_sha256": "cdd427c47be40be50e51675da2a1a18536a90b0bfb3504d4bb987cdd5f71c958",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video",
+          "audio"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "tigervnc",
         "name": "TigerVNC",
         "bundle_id": "com.tigervnc.tigervnc",
@@ -6987,6 +7233,37 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "virtualbuddy",
+        "name": "VirtualBuddy",
+        "bundle_id": "codes.rambo.VirtualBuddy",
+        "install_path": "/Applications/VirtualBuddy.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/virtualbuddy.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/insidegui/VirtualBuddy/releases/download/2.2.1/VirtualBuddy_v2.2.1-430.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "8C7439RJLG",
+        "sha256_universal": "16fac6dddbb012548911c0a6807a882e8df5b5b4897a218923b108aaa333fc63",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/insidegui/VirtualBuddy",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/virtualbuddy.png",
+        "logo_sha256": "49e75f0f7f89cc8e4ce0788ff6ee5b5749536bca6e7cf4bb0c3af47891f43d00",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "virtualization"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "vlc",
         "name": "VLC",
         "bundle_id": "org.videolan.vlc",
@@ -7162,6 +7439,38 @@
         "relaunch_apps": [
           "Warp"
         ],
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "weasis",
+        "name": "Weasis",
+        "bundle_id": "org.weasis.launcher",
+        "install_path": "/Applications/Weasis.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/weasis.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/nroduit/Weasis/releases/download/v4.8.1/Weasis-4.8.1-aarch64.pkg",
+          "x86_64": "https://github.com/nroduit/Weasis/releases/download/v4.8.1/Weasis-4.8.1-x86-64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "T52M998N47",
+        "sha256_arm64": "2e9425de62acb63cf2447f8aa9a022cbeadbd415d6869060800099b9dfd551be",
+        "sha256_x86_64": "025c68bb92059751de50b3521bdc51ee6355ff6d7600c651717f153a50f0270f",
+        "blocking_processes": [],
+        "vendor": "Weasis",
+        "homepage_url": "https://weasis.org/en/index.html",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/weasis.png",
+        "logo_sha256": "c2483e06c573232ab917ce88f2f1d88026ff72a1dfa06b9a2c0ddb0911c9c801",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "image-editing"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-13"
       },
       {
@@ -7670,6 +7979,6 @@
       }
     ]
   },
-  "signature": "3c1c7e1979c2b4e7364824661d86efec386568b53e49635cc4de4e1d5ab8a400829719d237e17ce6fbd780a341788f15eaeac2bc65d838d8e8386c18cdcf140c",
-  "generated_at": "2026-12-14T00:35:30.367225Z"
+  "signature": "c652c6e25438e1dfaf80fe981f8ee725e0b38bd9689a06f2c462a6c215af8038709f3a5fbb236efeea5ab6efcf87db634d71d2221fa547e3660c1a684757340e",
+  "generated_at": "2026-12-14T00:41:06.022597Z"
 }

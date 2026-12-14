@@ -139,6 +139,11 @@
     "source": "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_arm64_mac.dmg",
     "sha256": "43eef2af53e481f3492310cc9402af8988ba30333cdca27eb63eef55c8a99d0e"
   },
+  "buzz": {
+    "kind": "installer",
+    "source": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-ARM64.dmg",
+    "sha256": "62a7902b8bf51ad3e3eb2c601573906cd8056a2b1a686191c3352463950ba7cd"
+  },
   "caffeine": {
     "kind": "installer",
     "source": "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg",
@@ -163,6 +168,11 @@
     "kind": "installer",
     "source": "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/packages/CapCut_9_9_0_4841_capcutpc_0_creatortool_nosandbox.dmg",
     "sha256": "feca77ec8a4bfca0948e97773e88874faa68b66b655d8bc241eb8cf1614cbdcf"
+  },
+  "carbon-copy-cloner": {
+    "kind": "installer",
+    "source": "https://files.bombich.com/ccc-7.2.3.8491.zip",
+    "sha256": "82fbe68ca8b7ec4b48e43e163a1e4af6f6f4d02b7d9e6dfe331621b7990ba9ff"
   },
   "chatgpt": {
     "kind": "installer",
@@ -324,6 +334,16 @@
     "source": "https://packages.element.io/desktop/update/macos/Element-1.12.36-universal-mac.zip",
     "sha256": "8b6e8d25e3b7389241de390651d451861575c4181acf9cb526092ba1dad09584"
   },
+  "emdash": {
+    "kind": "installer",
+    "source": "https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-arm64.dmg",
+    "sha256": "82766c74723c0524fae4771cedc3705ac2e22e24a3c6ea93deab31800c1f7be3"
+  },
+  "ente-auth": {
+    "kind": "installer",
+    "source": "https://github.com/ente/ente/releases/download/auth-v4.4.27/ente-auth-v4.4.27.dmg",
+    "sha256": "4f80f7eecd59f29309258301e64ee2d16f8b3fac442c535f47c2085d5792a584"
+  },
   "epic-games": {
     "kind": "installer",
     "source": "https://epicgames-download1.akamaized.net/Builds/UnrealEngineLauncher/Installers/Mac/EpicInstaller-20.3.3.dmg",
@@ -448,6 +468,11 @@
     "kind": "installer",
     "source": "https://github.com/macmade/Hot/releases/download/1.9.4/Hot.zip",
     "sha256": "bace804ba101de405416735321d1858c3169f16e0ba0df35b7d676a78fc727f2"
+  },
+  "hyper": {
+    "kind": "installer",
+    "source": "https://github.com/vercel/hyper/releases/download/v3.4.1/Hyper-3.4.1-mac-arm64.zip",
+    "sha256": "683792411d447ac52d8de66f14a681f6a9d26307833857d9afda44871bd647ae"
   },
   "ice": {
     "kind": "installer",
@@ -714,6 +739,11 @@
     "source": "https://github.com/macadmins/nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg",
     "sha256": "ce08627a2c0d21a24014de121743a5dfa611b46ec4fc3c2d6f3c515fed758536"
   },
+  "numi": {
+    "kind": "installer",
+    "source": "https://cdn.numi.app/updates/3.35.743/Numi.dmg",
+    "sha256": "071f839e902601a886926dbb18d5f9d445c2204695054fc7fae53bffad699b8a"
+  },
   "obs": {
     "kind": "installer",
     "source": "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg",
@@ -793,6 +823,11 @@
     "kind": "installer",
     "source": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
     "sha256": "141a8091bff92ab29cfce09db2d69c9142231aaaf74e8d0648e9a6347f4540df"
+  },
+  "popsql": {
+    "kind": "installer",
+    "source": "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-1.0.135-arm64.dmg",
+    "sha256": "16567efd4ebc8a79d30427d1d5a8bd283ed0963e8bfe18d23310368aefc3d0af"
   },
   "porting-kit": {
     "kind": "installer",
@@ -1039,6 +1074,11 @@
     "source": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
     "sha256": "1b10a6a9e8dabce9a1c82cebc58ef8aa10ed185c77c82d69d1f1b6e89adc63b4"
   },
+  "tidal": {
+    "kind": "installer",
+    "source": "https://download.tidal.com/desktop/mac/TIDAL.arm64.2.48.0.zip",
+    "sha256": "cdd427c47be40be50e51675da2a1a18536a90b0bfb3504d4bb987cdd5f71c958"
+  },
   "tigervnc": {
     "kind": "installer",
     "source": "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg",
@@ -1089,6 +1129,11 @@
     "source": "https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22-175245-macOSArm64.dmg",
     "sha256": "399f49e86cc41072dfba0a479605c832941faa4d1073342e0e294dc437e41047"
   },
+  "virtualbuddy": {
+    "kind": "installer",
+    "source": "https://github.com/insidegui/VirtualBuddy/releases/download/2.2.1/VirtualBuddy_v2.2.1-430.dmg",
+    "sha256": "49e75f0f7f89cc8e4ce0788ff6ee5b5749536bca6e7cf4bb0c3af47891f43d00"
+  },
   "vlc": {
     "kind": "installer",
     "source": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
@@ -1113,6 +1158,11 @@
     "kind": "installer",
     "source": "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg",
     "sha256": "3543ca8f42ca08f2df98634782992a01364db5264ed21a816ee55c85a7377c5c"
+  },
+  "weasis": {
+    "kind": "installer",
+    "source": "https://github.com/nroduit/Weasis/releases/download/v4.8.1/Weasis-4.8.1-aarch64.pkg",
+    "sha256": "c2483e06c573232ab917ce88f2f1d88026ff72a1dfa06b9a2c0ddb0911c9c801"
   },
   "webex": {
     "kind": "installer",

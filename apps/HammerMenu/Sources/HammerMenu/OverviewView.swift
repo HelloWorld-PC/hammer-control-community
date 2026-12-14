@@ -230,14 +230,7 @@ struct OverviewView: View {
 
     private func updateRow(_ update: PendingUpdate) -> some View {
         HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Brand.forge.opacity(0.10))
-                .frame(width: 28, height: 28)
-                .overlay(
-                    Image(systemName: "app.dashed")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Brand.forge)
-                )
+            AppIconView(url: update.logoUrl, size: 28, fallback: "app.dashed")
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(update.app)

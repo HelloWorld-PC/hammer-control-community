@@ -592,6 +592,7 @@ mod tests {
         let mut rows = vec![CheckRow {
             app_id: app.id.clone(),
             app_name: app.name.clone(),
+            logo_url: None,
             installed: Some("1.0".into()),
             latest: Some("2.0".into()),
             status: CheckStatus::Update,

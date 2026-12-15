@@ -19,6 +19,7 @@ struct UtilitiesView: View {
         case category(String)
         case largeFiles
         case deviceHealth
+        case uninstaller
     }
 
     var body: some View {
@@ -41,6 +42,8 @@ struct UtilitiesView: View {
                             EmptyView()
                         case .deviceHealth:
                             DeviceHealthView(model: model, onBack: { route = .home })
+                        case .uninstaller:
+                            UninstallerView(model: model, onBack: { route = .home })
                         }
                     }
                     .frame(maxWidth: 720, alignment: .leading)
@@ -142,6 +145,19 @@ struct UtilitiesView: View {
                 actionIcon: "heart.text.square"
             ) {
                 route = .deviceHealth
+            }
+
+            UtilityCard(
+                icon: "trash.slash",
+                title: "Uninstaller",
+                badge: "Apps and leftovers",
+                badgeTone: .red,
+                detail:
+                    "Remove an app and the caches, preferences and support files it leaves behind. Review every item first.",
+                action: "Open uninstaller",
+                actionIcon: "trash.slash"
+            ) {
+                route = .uninstaller
             }
 
             Text("Files are removed permanently, not moved to the Trash. Nothing leaves this Mac.")

@@ -1,0 +1,24 @@
+id = "splashtop-streamer"
+name = "Splashtop Streamer"
+bundle_id = "com.splashtop.Splashtop-Streamer"
+install_path = "/Applications/Splashtop Streamer.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "CPQQ3AW49Y"
+
+vendor = "Splashtop"
+homepage_url = "https://www.splashtop.com/downloads"
+category = "utility"
+tags = ["utility", "remote-desktop"]
+channel = "stable"
+
+sha256_universal = "bde3c94222fd72ee35501b383af32e091c504606c53c07e7912d9cab0a3018f7"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/splashtop-streamer.png"
+logo_sha256 = "51659141deac3471edc8653c38c63ff6942cf936a7ec8aafb8529dbfb27b229a"
+[download_url]
+universal = "https://d17kmd0va0f0mp.cloudfront.net/mac/Splashtop_Streamer_Mac_INSTALLER_v3.8.6.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/splashtop-streamer.json"
+json_pointer = "/version"

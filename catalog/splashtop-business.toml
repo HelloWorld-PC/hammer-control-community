@@ -1,0 +1,24 @@
+id = "splashtop-business"
+name = "Splashtop Business"
+bundle_id = "com.splashtop.stb.macosx"
+install_path = "/Applications/Splashtop Business.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "CPQQ3AW49Y"
+
+vendor = "Splashtop"
+homepage_url = "https://www.splashtop.com/business"
+category = "utility"
+tags = ["utility", "remote-desktop"]
+channel = "stable"
+
+sha256_universal = "580c25996ea6ad7a8592a8ca09fa5a1662359eb69c948dd27eb084eeefea6868"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/splashtop-business.png"
+logo_sha256 = "f73fb4f64500d30d35ee906f388a3ac49464d0dc90d567d9541918723e3f4416"
+[download_url]
+universal = "https://d17kmd0va0f0mp.cloudfront.net/macclient/STB/Splashtop_Business_Mac_INSTALLER_v3.8.6.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/splashtop-business.json"
+json_pointer = "/version"

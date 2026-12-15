@@ -1,8 +1,18 @@
 {
+  "010-editor": {
+    "kind": "installer",
+    "source": "https://download.sweetscape.com/010EditorMacARM64Installer17.0.3.dmg",
+    "sha256": "ab63eb4aa919e4019402544edb511b45ee82226a07fbf6d8f3b2b3cc8cfe2a2f"
+  },
   "1password": {
     "kind": "installer",
     "source": "https://downloads.1password.com/mac/1Password.pkg",
     "sha256": "95cd3cb2bc9619a4e338515832ad94237ebb689c1736022c3ae90710d37739a4"
+  },
+  "8x8-work": {
+    "kind": "installer",
+    "source": "https://work-desktop-assets.8x8.com/prod-publish/ga/work-arm64-dmg-v8.38.5-1.dmg",
+    "sha256": "3b32abeac85bb9c5b9db0e414dd8ec690aa397ca0fb4fed225096b13a4eaed45"
   },
   "a-better-finder-attributes": {
     "kind": "installer",
@@ -108,6 +118,11 @@
     "kind": "installer",
     "source": "https://static.airtable.com/download/macos/Airtable-1.7.4.dmg",
     "sha256": "c10a1bc42317272bc7dadab0681c0610c595b066bbbd6696e461e27e56d5aefb"
+  },
+  "airtame": {
+    "kind": "installer",
+    "source": "https://downloads-cdn.airtame.com/app/latest/mac/Airtame-4.16.1.dmg",
+    "sha256": "e4502799c33124810d280ca123238b6876d3b774dc7b7c9ba887a963f5733ccd"
   },
   "aldente": {
     "kind": "installer",
@@ -369,6 +384,11 @@
     "source": "https://github.com/IvanMathy/Boop/releases/download/1.4.0/Boop.zip",
     "sha256": "1edd65d327e56557ab78db2e2875f3591b662a915170a995b9c2cf298d731a10"
   },
+  "box-drive": {
+    "kind": "installer",
+    "source": "https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.56.271.pkg",
+    "sha256": "45e0eb73314bfa042e8b63cb4b767132dc0f742f37355b5a5ffcab858fc85e9f"
+  },
   "brave": {
     "kind": "installer",
     "source": "https://referrals.brave.com/latest/Brave-Browser.dmg",
@@ -484,6 +504,11 @@
     "source": "https://downloads.econtechnologies.com/CS4_Download.dmg",
     "sha256": "e44f380f9ef5f1c347d6c0cf8ce6ee2d5873c9857216aaea79e5936fd2ed3d96"
   },
+  "cisco-jabber": {
+    "kind": "installer",
+    "source": "https://binaries.webex.com/jabberclientmac/20260917083054/Install_Cisco-Jabber-Mac.pkg",
+    "sha256": "7154dd793790dd6e997ccf846411fe8afbda2b7d6d6ac66c4a19aa1374464148"
+  },
   "citrix-workspace": {
     "kind": "installer",
     "source": "https://downloadplugins.citrix.com/ReceiverUpdates/Prod/Receiver/Mac/CitrixWorkspaceAppUniversal26.11.0.27.pkg",
@@ -538,6 +563,11 @@
     "kind": "installer",
     "source": "https://files.lowtechguys.com/releases/Clop-3.8.7.dmg",
     "sha256": "9f4ff8df1989a4651e024ce57974846174e437b5eb19604fd39ba507a74782fb"
+  },
+  "cloudflare-warp": {
+    "kind": "installer",
+    "source": "https://downloads.cloudflareclient.com/v1/download/macos/version/2026.9.3927.0",
+    "sha256": "d135a8d73c8fc1aeb70e43a7cc745f5c279f0ef323ca90b36bcf6a0667a19405"
   },
   "cmake": {
     "kind": "installer",
@@ -678,6 +708,11 @@
     "kind": "installer",
     "source": "https://github.com/DevToys-app/DevToys/releases/download/v2.0.9.0/devtoys_osx_arm64.zip",
     "sha256": "b9cb6b372855a584d866c1469e99a7eb909fc7d3ca227939f3c6edfd8a6e45ff"
+  },
+  "dialpad": {
+    "kind": "installer",
+    "source": "https://download.dialpad.com/osx/arm64/dialpad.pkg",
+    "sha256": "5eef05d9ed46f1970be7f298d2c44bed30e5a0e2e4664d651cadabc30a566c06"
   },
   "discord": {
     "kind": "installer",
@@ -853,6 +888,11 @@
     "kind": "installer",
     "source": "https://github.com/meetfranz/franz-6/releases/download/v6.12.1/Franz-arm64.dmg",
     "sha256": "3b87f8cebb758e5a94b386391a6c717955e47506f124b67a332e0758e3fcc5c0"
+  },
+  "front": {
+    "kind": "installer",
+    "source": "https://dl.frontapp.com/desktop/builds/3.82.4/Front-3.82.4-arm64.zip",
+    "sha256": "d046c855285fc4e56cb2e6d46a0e9de614677de503b03ac7e29185a3f49ead3c"
   },
   "gather": {
     "kind": "installer",
@@ -2074,6 +2114,11 @@
     "source": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1-aarch64.dmg",
     "sha256": "b388ac336076994354daaaa3537b790e5deaa0221e76cb0bc9b6766ccf9e37bf"
   },
+  "ringcentral": {
+    "kind": "installer",
+    "source": "https://app.ringcentral.com/download/RingCentral-arm64.pkg",
+    "sha256": "648f721e401e2ff813ca8202e75389f933e44d1887af8caa223a3a55c2b74b4f"
+  },
   "rocket-chat": {
     "kind": "installer",
     "source": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.5/rocketchat-4.19.5-mac.dmg",
@@ -2214,6 +2259,11 @@
     "source": "https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-macos-universal.dmg",
     "sha256": "6e7bb703f5dde3a4a53800800700f36240dae1ce6f2fd55a45a90805f8d4dcdf"
   },
+  "sonos": {
+    "kind": "installer",
+    "source": "https://update-software.sonos.com/software/vHbjDs9q4X/Sonos_90.0-82050.dmg",
+    "sha256": "1a0e866f0c5875a7d35805732bb77de79aacb6ef9b03409323d7d07d246fe6d9"
+  },
   "soundsource": {
     "kind": "installer",
     "source": "https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip",
@@ -2233,6 +2283,16 @@
     "kind": "installer",
     "source": "https://downloads.sparkmailapp.com/Spark3/mac/dist/3.33.3.141967/Spark.zip",
     "sha256": "2cf3a43d61bd54ea78cbdcf18e951dfc8f312e7247afc46c022f7f01093259ce"
+  },
+  "splashtop-business": {
+    "kind": "installer",
+    "source": "https://d17kmd0va0f0mp.cloudfront.net/macclient/STB/Splashtop_Business_Mac_INSTALLER_v3.8.6.0.dmg",
+    "sha256": "f73fb4f64500d30d35ee906f388a3ac49464d0dc90d567d9541918723e3f4416"
+  },
+  "splashtop-streamer": {
+    "kind": "installer",
+    "source": "https://d17kmd0va0f0mp.cloudfront.net/mac/Splashtop_Streamer_Mac_INSTALLER_v3.8.6.3.dmg",
+    "sha256": "51659141deac3471edc8653c38c63ff6942cf936a7ec8aafb8529dbfb27b229a"
   },
   "spotify": {
     "kind": "installer",
@@ -2569,6 +2629,11 @@
     "source": "https://download.viber.com/desktop/mac/online/Viber.dmg",
     "sha256": "a3a313de337fb97e9198fefa58aaa1d6e313ee8f7aa9ef0070f9968562a2d1d7"
   },
+  "vimcal": {
+    "kind": "installer",
+    "source": "https://vimcal-m1.s3.amazonaws.com/Vimcal-1.0.48-arm64.dmg",
+    "sha256": "7e659ffabc2bbdc0602243a471e13cf0df658841165f22d10f0bdaa5e8f049df"
+  },
   "virtualbox": {
     "kind": "installer",
     "source": "https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22-175245-macOSArm64.dmg",
@@ -2613,6 +2678,11 @@
     "kind": "installer",
     "source": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip",
     "sha256": "951b6f5d7f5946c1251c3f96e4d7306b02e6afcbbdb14f0986ceb42ba8e95cfd"
+  },
+  "vyprvpn": {
+    "kind": "installer",
+    "source": "https://downloads.vyprvpn.com/downloads/vyprvpn/desktop/mac/production/6.0.4.11438/VyprVPN_v6.0.4.11438.dmg",
+    "sha256": "8512882b6b4b3e1ac0fee002b86c5c8e8f1c40809a67ad33b7fbcdc8b219d9a2"
   },
   "vysor": {
     "kind": "installer",

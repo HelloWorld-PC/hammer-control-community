@@ -1,0 +1,24 @@
+id = "box-drive"
+name = "Box Drive"
+bundle_id = "com.box.desktop"
+install_path = "/Applications/Box Drive.app"
+installer_type = "pkg"
+expected_team_id = "M683GB7CPW"
+
+vendor = "Box"
+homepage_url = "https://www.box.com/drive"
+category = "utility"
+tags = ["utility", "cloud-storage"]
+channel = "stable"
+
+sha256_universal = "d4223d66bbcbb367d35ce43e4f27dc0ba2669364482b1f73f7296c8c93df7247"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/box-drive.png"
+logo_sha256 = "45e0eb73314bfa042e8b63cb4b767132dc0f742f37355b5a5ffcab858fc85e9f"
+[download_url]
+universal = "https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.56.271.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/box-drive.json"
+json_pointer = "/version"

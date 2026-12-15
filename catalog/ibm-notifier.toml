@@ -1,0 +1,25 @@
+id = "ibm-notifier"
+name = "IBM Notifier"
+bundle_id = "com.ibm.cio.notifier"
+install_path = "/Applications/IBM Notifier.app"
+installer_type = "zip"
+expected_team_id = "PETKK2G752"
+
+vendor = "IBM"
+homepage_url = "https://github.com/IBM/mac-ibm-notifications"
+category = "utility"
+tags = ["utility", "notifications", "mdm"]
+channel = "stable"
+
+sha256_universal = "27eebdca2301aea50c9a2a8610b1a8c11c59245883be39fde9ec9c3d894ef4de"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ibm-notifier.png"
+logo_sha256 = "45702be4d99b88259efda76638a293ab07f74868b34a613d11de0cac505b0e88"
+[download_url]
+universal = "https://github.com/IBM/mac-ibm-notifications/releases/download/v-3.2.4-b-136/IBM.Notifier.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ibm-notifier.json"
+json_pointer = "/version"
+leading_version = true

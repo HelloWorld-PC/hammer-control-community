@@ -48,6 +48,7 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "2BUA8C4S2C",
+        "sha256_universal": "9f3e67b9573249891d314c8ae47147b542fda1fbad25072be0d42d08f19d26a8",
         "blocking_processes": [
           "1Password",
           "1Password Extension Helper",
@@ -147,6 +148,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "7Y9KW4ND8W",
+        "sha256_universal": "5bcf670732acceecab4a5b1a03a7a35017a8b7f1de092edb5b455a5837e3bb72",
         "blocking_processes": [],
         "vendor": "Publicspace",
         "homepage_url": "https://www.publicspace.net/ABetterFinderRename/",
@@ -370,7 +372,7 @@
         "homepage_url": "https://www.adobe.com/acrobat/pdf-reader.html",
         "support_url": "https://helpx.adobe.com/acrobat.html",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-acrobat-reader.png",
-        "logo_sha256": "701afdf8edad459c2ead5d00a50f8d958b2690855b0edff4f47bf9d8757b1976",
+        "logo_sha256": "ba27403c4381eee7f9bc21ecf8fe4ff7b38cc5649226f192f785d98bb9824a57",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -1099,6 +1101,8 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "BVL93LPC7F",
+        "sha256_arm64": "d56a3b64f25daec7f4d4d41b42c14087e90244949ec520bfbd7defcb2faa143d",
+        "sha256_x86_64": "3a99ddf50cc6594adf783a5f1b241fd8491295a2a719d61fec4ab1a1c59191d9",
         "blocking_processes": [],
         "vendor": "Ankerwork",
         "homepage_url": "https://us.ankerwork.com/pages/download-software",
@@ -1223,6 +1227,7 @@
         "installer_type": "dmg",
         "install_mode": "update_only",
         "expected_team_id": "KHRWM533LU",
+        "sha256_universal": "9a78613aa69626b3e586624b9e10aa681ea8cf407bb4e9a7d64f5e8b77fd14c7",
         "blocking_processes": [
           "AnyDesk"
         ],
@@ -1254,6 +1259,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "35S2NMU3G4",
+        "sha256_universal": "3a39688e6a0f94aba8a3192ba3ec945cf1cc84bd2adba9359feef3681c71cc7c",
         "blocking_processes": [],
         "vendor": "Mintplex Labs",
         "homepage_url": "https://anythingllm.com/",
@@ -1533,6 +1539,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "KHEMQ2FD9E",
+        "sha256_universal": "b2bf1d2d40300b056825b2ca7023b447d4436d30088cd08293311faad59da77c",
         "blocking_processes": [],
         "vendor": "Trankynam",
         "homepage_url": "https://www.trankynam.com/atext/",
@@ -1595,6 +1602,7 @@
         },
         "installer_type": "zip",
         "expected_team_id": "7266XEXAPM",
+        "sha256_universal": "6855bbca21e31239cafb10277ab9c2726d91cb1e81681ec6f9bdcdf9451d31a9",
         "blocking_processes": [],
         "vendor": "Rogue Amoeba",
         "homepage_url": "https://rogueamoeba.com/audiohijack/",
@@ -1659,11 +1667,12 @@
           "/usr/local/bin/aws",
           "--version"
         ],
+        "sha256_universal": "5044a0baa0a079b12519e75e5c3d52fdb90ca259a1c4d33777ae7889180c941c",
         "blocking_processes": [],
         "vendor": "Amazon Web Services",
         "homepage_url": "https://aws.amazon.com/cli/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aws-cli.png",
-        "logo_sha256": "ba6c717570b3fb056ebe00c0616b59f0e19735b203fc33ae4e8434e4f3b53134",
+        "logo_sha256": "e5ac9bf0d9abeb4d233c8fe1da5005c07e9bf9d09ee2bb1a141011c83c1f98be",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -2453,6 +2462,7 @@
         "installer_type": "dmg",
         "expected_team_id": "KL8N8XSYF4",
         "installed_version_key": "bundle",
+        "sha256_universal": "d44cd8b2459440271b53c8db8f01e68a20aa71c7ff6c5125c7c95b5d604a46d2",
         "blocking_processes": [
           "Brave Browser"
         ],
@@ -3021,6 +3031,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "2DC432GLL2",
+        "sha256_universal": "a94117fb34627229baafe3e8b7b45467c5aee7861b4cd795a5be8d547b1ff7b4",
         "blocking_processes": [],
         "vendor": "Chatgpt",
         "homepage_url": "https://chatgpt.com/",
@@ -3051,6 +3062,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "H34A3H2Y54",
+        "sha256_universal": "c4f5f5d5dd24d07fde85e6f697d0e5ce85e5e7511b00b8c6dd839dee4ff16a78",
         "blocking_processes": [],
         "vendor": "Chatwork",
         "homepage_url": "https://www.chatwork.com/",
@@ -3112,6 +3124,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "EQHXZ8M8AV",
+        "sha256_universal": "6a061f8d62883d5a57366fa40be27493c03d0060aa4bf0371f581a4c3cae135d",
         "blocking_processes": [
           "Google Chrome"
         ],
@@ -3148,6 +3161,7 @@
         },
         "installer_type": "pkg_in_dmg",
         "expected_team_id": "9U697UM7YX",
+        "sha256_universal": "686c6452debc28da75b49b25268d6d9d50e876d80714c045c679453852f3b7bc",
         "blocking_processes": [],
         "vendor": "Econtechnologies",
         "homepage_url": "https://www.econtechnologies.com/",
@@ -3745,6 +3759,8 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "7S8W4W365S",
+        "sha256_arm64": "c875f22005c116eb3f324af30a580821cb6da0502e3ec40d395ee7f34f90e7ae",
+        "sha256_x86_64": "c875f22005c116eb3f324af30a580821cb6da0502e3ec40d395ee7f34f90e7ae",
         "blocking_processes": [],
         "vendor": "Perplexity",
         "homepage_url": "https://www.perplexity.ai/comet",
@@ -3927,6 +3943,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "VDXQ22DGB9",
+        "sha256_universal": "08d563b56dd05bfa73973b032d0a3a87e66c8410c187789ec2b6afc4dd5197e6",
         "blocking_processes": [
           "Cursor",
           "Grok Build"
@@ -4000,6 +4017,7 @@
         },
         "installer_type": "zip",
         "expected_team_id": "4CBU3JHV97",
+        "sha256_universal": "ef3f087bfe74e5939a54fd58d2c01480432af953f36ec99fcbdb80f2550dcdc8",
         "blocking_processes": [],
         "vendor": "Software Ambience",
         "homepage_url": "https://daisydiskapp.com/",
@@ -4465,6 +4483,8 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "9V29MQSZ9M",
+        "sha256_arm64": "cff252cf2051ac1be41b9ce61203e1cbf00d0a9e8a78f74f04887b66e29e07e7",
+        "sha256_x86_64": "a82cb8b1b6088eb6537f0186833c4d8a530bd02f770b235c602ea949d3d1c9fe",
         "blocking_processes": [],
         "vendor": "Dialpad",
         "homepage_url": "https://dialpad.com/download",
@@ -4725,6 +4745,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "UZEUFB4N53",
+        "sha256_universal": "d946eaad93ab51250d02a53e8fc521c700e974977166f7fe7184b94afc40fb18",
         "blocking_processes": [
           "draw.io"
         ],
@@ -5251,6 +5272,7 @@
         },
         "installer_type": "zip",
         "expected_team_id": "U87NE528LC",
+        "sha256_universal": "9f507379073777d7269a05a88fea39079fb6322a2164bf1120f3f5da0fb2df9d",
         "blocking_processes": [],
         "vendor": "Etrecheck",
         "homepage_url": "https://etrecheck.com/",
@@ -5464,6 +5486,7 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "43AQ936H96",
+        "sha256_universal": "2027b2a7c8045bac605d787a09176d0d777458cc7a7018d702442b4f1cc42adc",
         "blocking_processes": [
           "firefox"
         ],
@@ -5997,6 +6020,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "EQHXZ8M8AV",
+        "sha256_universal": "b2af924406750a4b9ae7e633dcf2d3839940e7bc08e8f34e828420d5bf88a9c5",
         "blocking_processes": [],
         "vendor": "Google",
         "homepage_url": "https://ads.google.com/home/tools/ads-editor/",
@@ -6028,6 +6052,7 @@
         },
         "installer_type": "pkg_in_dmg",
         "expected_team_id": "EQHXZ8M8AV",
+        "sha256_universal": "89e918044e3060ce26b42d029f5c998a22f0dbd75ce64d0f60dc6873a15b4092",
         "blocking_processes": [
           "Google Docs",
           "Google Drive",
@@ -6064,6 +6089,7 @@
         },
         "installer_type": "pkg_in_dmg",
         "expected_team_id": "EQHXZ8M8AV",
+        "sha256_x86_64": "305170915f08c664c0392e385d9b5b86f07a7429f32e080f5f3f6b6aa8925280",
         "blocking_processes": [],
         "vendor": "Google",
         "homepage_url": "https://www.google.com/earth/",
@@ -6095,6 +6121,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "EQHXZ8M8AV",
+        "sha256_arm64": "57632d127f70e740dc6d94cd3814388b297c54290bc9b1d75474f909ab9c16dd",
         "blocking_processes": [
           "Gemini"
         ],
@@ -6127,6 +6154,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "KHEMQ2FD9E",
+        "sha256_universal": "c3be5eb6ad582674489fee63b45bfd97b34bd5501f4c766616a818a002138c18",
         "blocking_processes": [],
         "vendor": "Trankynam",
         "homepage_url": "https://www.trankynam.com/gotv/",
@@ -6249,6 +6277,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "W8F64X92K3",
+        "sha256_universal": "4ef1ee23374ea4433842d449692ad7b065f1be6518bbbb5561fa2ddd5752f1a5",
         "blocking_processes": [
           "Grammarly Desktop",
           "Grammarly"
@@ -6768,6 +6797,7 @@
         },
         "installer_type": "zip",
         "expected_team_id": "6HB5Y2QTA3",
+        "sha256_universal": "249007a8a1f69729e0c3276353aa1e5c4dc9fb33902a6088753ccf50c4adf366",
         "blocking_processes": [],
         "vendor": "Hp",
         "homepage_url": "https://support.hp.com/",
@@ -6796,6 +6826,7 @@
         },
         "installer_type": "zip",
         "expected_team_id": "6HB5Y2QTA3",
+        "sha256_universal": "20a4688a841be5b4dbfb746df2b9f36c6b10e212855cd5171292d57a61698ebc",
         "blocking_processes": [],
         "vendor": "Hp",
         "homepage_url": "https://support.hp.com/",
@@ -7195,6 +7226,8 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "2ZEFAR8TH3",
+        "sha256_arm64": "89d8c21ea4022bb97f491cb8bec23e4df2290bd9cebb41591b2ca6e946f26d30",
+        "sha256_x86_64": "652f448ad40200a44246ddb79f37a659858bb0d5334f161970633e0384748947",
         "blocking_processes": [
           "idea",
           "IntelliJ IDEA"
@@ -7262,6 +7295,7 @@
         "installer_type": "zip",
         "install_mode": "update_only",
         "expected_team_id": "Y93TK974AT",
+        "sha256_universal": "e477dc76606a6181697652ead6f3ce977e716b878165ac1aa945cc470b9ce25d",
         "blocking_processes": [],
         "vendor": "Bjango",
         "homepage_url": "https://bjango.com/mac/istatmenus/",
@@ -7390,6 +7424,8 @@
         "installer_type": "pkg",
         "expected_team_id": "JCDTMS22B4",
         "installed_version_key": "java",
+        "sha256_arm64": "efaa8da42730b7128a0876bfffa9402e329ad54c66395a2ab34daacedb069321",
+        "sha256_x86_64": "a6d77735ff6bcac4b3c5a44607de34cb40a895f4085caeb8eb3dd0449787e7ea",
         "blocking_processes": [
           "java"
         ],
@@ -7424,6 +7460,8 @@
         "installer_type": "pkg",
         "expected_team_id": "JCDTMS22B4",
         "installed_version_key": "java",
+        "sha256_arm64": "c44bf75f0ac5df11ee521a654bb5a0ee076afd443a1dc6ba44f1d9e45cfe6a32",
+        "sha256_x86_64": "18c3ecee6bd4bc7aedfb4be196e303d337b951a3e8b0d62a4b4cd4e52aa0b995",
         "blocking_processes": [
           "java"
         ],
@@ -7459,6 +7497,7 @@
         "install_mode": "update_only",
         "expected_team_id": "JCDTMS22B4",
         "installed_version_key": "java8",
+        "sha256_universal": "afca9c2f9e8f235cdb14a917dadee1ca244e2fb64672de4a1f4dec541fdd2e60",
         "blocking_processes": [
           "java"
         ],
@@ -7900,6 +7939,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "234QNB7GCA",
+        "sha256_universal": "3b1f4402abd4f83dfb98cdbe90d8efa18de4c1bc45862ee6e0f32bc8f87d69a2",
         "blocking_processes": [],
         "vendor": "Keepersecurity",
         "homepage_url": "https://keepersecurity.com/",
@@ -7992,6 +8032,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "99229SGT5K",
+        "sha256_arm64": "0a71652de53f04886251879bb51a548c9584d10aec759b228991b34548b7d738",
         "blocking_processes": [],
         "vendor": "Keybase",
         "homepage_url": "https://keybase.io/",
@@ -8782,6 +8823,7 @@
         },
         "installer_type": "zip",
         "expected_team_id": "7266XEXAPM",
+        "sha256_universal": "21bb54d23327181a1572c93794354167f7c517a80e21e8b6d72599104e74ac62",
         "blocking_processes": [],
         "vendor": "Rogue Amoeba",
         "homepage_url": "https://rogueamoeba.com/loopback/",
@@ -9815,6 +9857,8 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "M3GM7MFY7U",
+        "sha256_arm64": "dede0270e9e03249d33b97be2a06dcd488a896deb7a1f5cbc55aaaf8ca6e0a8b",
+        "sha256_x86_64": "45fc3eac0907522fb6f67242ba85711d3b49a7ec980f48c067114d004ff46464",
         "blocking_processes": [],
         "vendor": "Miro",
         "homepage_url": "https://miro.com/",
@@ -9995,6 +10039,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "5EH69Y5X38",
+        "sha256_universal": "75d8471b103dfc912ac4cbf661082df6b47ddf6ac24e2ac82a738bf5d5006d0e",
         "blocking_processes": [],
         "vendor": "Mole",
         "homepage_url": "https://mole.fit/",
@@ -10364,6 +10409,8 @@
         },
         "installer_type": "zip",
         "expected_team_id": "83K5EG6Z9V",
+        "sha256_arm64": "62bf710123f37b460101a7ee0bf3fba3a884bf6ec0681467eae6b3d544f5dfbf",
+        "sha256_x86_64": "e2346cff3c53e6f4a174000dc2064fc75e94b4e73ab778e08263267a788d141e",
         "blocking_processes": [],
         "vendor": "Native Instruments",
         "homepage_url": "https://www.native-instruments.com/en/specials/native-access-2/",
@@ -10454,6 +10501,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "5QLDY8TU83",
+        "sha256_universal": "49d028c7f3a4a45eafa9dbc3d011cc5ec732acc329d5969d9ed20c1c7e99c9d5",
         "blocking_processes": [],
         "vendor": "Netspotapp",
         "homepage_url": "https://www.netspotapp.com/",
@@ -10542,6 +10590,7 @@
         "installer_type": "pkg",
         "expected_team_id": "HX7739G8FX",
         "installed_version_key": "node",
+        "sha256_universal": "2fc13a2c6e32b393d0d088edfab3751c8fe965651c353108e2f788f984e563fb",
         "blocking_processes": [],
         "vendor": "OpenJS Foundation",
         "homepage_url": "https://nodejs.org/",
@@ -11663,6 +11712,7 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "Y9MY52XZDB",
+        "sha256_universal": "30aa280287255b8ecc38456a4edf5da1960b19f08ae4c8bd86e6a10a2ec92940",
         "blocking_processes": [
           "NONE"
         ],
@@ -11942,6 +11992,7 @@
         },
         "installer_type": "zip",
         "expected_team_id": "JXB6F3JSYT",
+        "sha256_universal": "c88b1be0df98d2fa45384d5e061761d8c992a210f3474fc31c0da103654a1bf3",
         "blocking_processes": [],
         "vendor": "Pingplotter",
         "homepage_url": "https://www.pingplotter.com/",
@@ -12716,6 +12767,7 @@
         "installer_type": "pkg",
         "expected_team_id": "BMM5U3QVKW",
         "installed_version_key": "python",
+        "sha256_universal": "ce89b7aaf6567e80fb08ff2e99626c5779ebf40cba81bcae477060a4b7eefbf9",
         "blocking_processes": [
           "Python",
           "IDLE",
@@ -12749,6 +12801,7 @@
         "installer_type": "pkg",
         "expected_team_id": "BMM5U3QVKW",
         "installed_version_key": "python",
+        "sha256_universal": "b3a4851cd0153c630116a22fd61ecf1821778960b518ac1a3c88e3e309c03b39",
         "blocking_processes": [
           "Python",
           "IDLE",
@@ -13332,6 +13385,7 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "M932RC5J66",
+        "sha256_universal": "eb8e5549f3e01227089cf53392d2cc71ab5e11d58cb2edeeff0dbb36dec2b936",
         "blocking_processes": [],
         "vendor": "RingCentral",
         "homepage_url": "https://www.ringcentral.com/download.html",
@@ -13547,6 +13601,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "W4QTL7X778",
+        "sha256_universal": "ac45cba5db88bf234061d591b48d518c1a65fa2bc3f57edad57a4fefe5abbac1",
         "blocking_processes": [],
         "vendor": "Literatureandlatte",
         "homepage_url": "https://www.literatureandlatte.com/scapple.php",
@@ -14042,6 +14097,7 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "BQR82RBBHL",
+        "sha256_universal": "ffb592ae60051a8347a42d54dde370db3da68840acd0fdb6f5721d5ad547c265",
         "blocking_processes": [
           "Slack"
         ],
@@ -14256,6 +14312,7 @@
         "installer_type": "zip",
         "install_mode": "update_only",
         "expected_team_id": "7266XEXAPM",
+        "sha256_universal": "92e7f7bea1930fa06c6a4340c3f346ef5495c81dc68701b40fa2cb8a4d079ea1",
         "blocking_processes": [],
         "vendor": "Rogue Amoeba",
         "homepage_url": "https://rogueamoeba.com/soundsource/",
@@ -14434,6 +14491,8 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "2FNC3A47ZF",
+        "sha256_arm64": "7283e964d979a95f4316d42a277b27168987dd3ce3f80e6348f6560219100a7f",
+        "sha256_x86_64": "16d0c0a551d565915ddcd124a2bb401c6cfadb0b427d39bde6aa9fa438471233",
         "blocking_processes": [],
         "vendor": "Spotify",
         "homepage_url": "https://www.spotify.com/",
@@ -15184,6 +15243,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "H7UGFBUGV6",
+        "sha256_universal": "24c87f3486e8ea1d6e7ef46873d15904c3a11dc6dfa53d797165399be55e0843",
         "blocking_processes": [],
         "vendor": "TeamViewer",
         "homepage_url": "https://www.teamviewer.com/",
@@ -15278,6 +15338,8 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "6KN952WR85",
+        "sha256_arm64": "db11fd2e91f5513ba4f26f1622702f7755ae3cf4c2fde91538979f940a979389",
+        "sha256_x86_64": "d77ab0a99b9947dd777650ab247b3e414c133555863cf96b402315db5665a8cf",
         "blocking_processes": [],
         "vendor": "Termius",
         "homepage_url": "https://www.termius.com/",
@@ -16525,6 +16587,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "86ZW9CB9ZQ",
+        "sha256_universal": "375817b3ff9b7274564caa9068a73a11a0127df9102971864abdf896de559cd9",
         "blocking_processes": [],
         "vendor": "Viber",
         "homepage_url": "https://www.viber.com/",
@@ -16799,11 +16862,11 @@
           "json_pointer": "/productVersion"
         },
         "download_url": {
-          "arm64": "https://update.code.visualstudio.com/latest/darwin-arm64/stable",
-          "x86_64": "https://update.code.visualstudio.com/latest/darwin-x64/stable"
+          "arm64": "https://update.code.visualstudio.com/latest/darwin-arm64/stable"
         },
         "installer_type": "zip",
         "expected_team_id": "UBF8T346G9",
+        "sha256_arm64": "8c989517a3b48e8e76e27265c82bfe37b4817919aa67d6303aa5a0e7531a6624",
         "blocking_processes": [
           "Code",
           "Visual Studio Code"
@@ -16997,6 +17060,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "2BBY89MBSN",
+        "sha256_universal": "727a732973121f3d23c1c766b73418e5290ac00672eb95201cfbf087799d0c94",
         "blocking_processes": [
           "Warp"
         ],
@@ -17065,6 +17129,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "GT6E3XD798",
+        "sha256_universal": "69a66540fb65c06cb0de37a7d3fb891ebc89dd5d1a6a6b413caf1168cb3da22c",
         "blocking_processes": [],
         "vendor": "Waves",
         "homepage_url": "https://www.waves.com/",
@@ -17155,6 +17220,8 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "DE8Y96K9QP",
+        "sha256_arm64": "b3f05160c3c382712a7217bf29d8370ec2fcdede1c63a14e513446ae151094cf",
+        "sha256_x86_64": "0e035533bc3ddf3a0ff8f704a66fb30131aacc3decbeb03b1daa8a1aa9c963b3",
         "blocking_processes": [
           "Webex"
         ],
@@ -17950,6 +18017,7 @@
         },
         "installer_type": "pkg",
         "expected_team_id": "BJ4HAAB9B3",
+        "sha256_universal": "f880af3051cdc08a89d94575227570fe2d7d7a155ca7632be7fe66598de8a089",
         "blocking_processes": [
           "zoom.us"
         ],
@@ -18037,6 +18105,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-15T16:36:10.245866Z",
-  "ml_dsa_65": "884ca351adc711cd3fd968ea62de3ec72359ef9193441f526c720d8c4298b05e2afd8a86380c8bd3763241d5d69d323b7c1c2c65307e283a223d1e0755643bffa26552d06c0a5346bc9a307e31718dce823bf8dc5921e389507c762b57d670b28e17a33682f5b88bced9d725e454770a3dd49693b8cc04bbc22de6b4e22c840bfa1df2d707e84f710e415e1a5d05c1f459711a541a41facc4668c49e2bb72ae1ba5dc7bd1da52e85d4552c71853e010fe353ba9776a221ffb97e361c918ff2174a6a36d007277d9e4696c837cba014de2204c65a8d54da68287b425b4a0075e8087d70873d71f68f72df9438972c37cec350c2bfcc87573aface5a6e725a289e2aa189658d2775770506c91870e588467663ef17c6cbf28e2f97d4cddc74d066c8274d2522d7e94a98660c2434b7788c652255b40540ebfeee8a0cfcef95352bf6a9742c54833c2e38a08e06724cc0428071e7d17b295e4f1c273a82006e63856b3eab2589d83ed57e7cbb1e44f36b50bfdba6a65b4aa6556fdd402c1227e20a120ed21d88c11c54169a2369ec245ee1c3f501cec8089b7dded0ca58ba3db7cdb9929fb335ffddd06a5eb1bee1ce7d7cd28f27fa8d4a50aea184e2700bd258d4ff110ecd208f62a38df34036dcc6b9d635fd1ab3dc0e247f6029f10414ae0352f5a6b425f8bd73d108e061820148c6ec16d79df383aa3e64d6c7b624f2eb458f51287dad7198fd51daa020d740e1cd077bfea578f69d8a0afd501063b5dc790d14ed81a79d1ea230c9bf5bc77a1418300739c12313f793323d202ba8d4f55170bdb187ddafde9de5d1c58eb61aed6aa9a3a51796b877e6aca78236d3479b40fb468aead433d160cc578944ee459285c9e2de827ba3dba5e8a24d13c455d5601b613c527378a3e56d7af2da7979a626e0d61566d92b0623979e64eedf6e187288f132b068c983b50ede1aa7e8c68ee913f39e30d3d627108e74f0fefa09fd15017841cf42e755442470305509f7635af4257aa4e8d683cc8cfebcb5336f6960f0c247adb1b468b94e1ad9959229e5b6cd20061202170a80b18137a260c7a1cc2d351c39e7d28c146090d5ca2d4ac5d834a73a01ec5a7e1b84869141d9e13f2eef28093dc73389dc0660827365199488a201174d3cba24b82d16c7851c7b910b7076a136994086113e525f5f590f7ba15251c8faa2a9f1a51681a5f5e60e278c8bd3edc3c6acc2b7135eb8080b05620a3b7b802055578627afb3d389bd15ed285a6148967d4d861bd693e18763c6c52286205beaf7221cf26796775b4aa4c49474dccf4239dcde86157026b6967f2b4c474df27a7fc4793d403e7a800ca1a0f4f608beb4ab485e1696bc6582999a65a02b7c57c37008c2badddc464f607b77fc2699a925c9783f624310acb1e06708c6a30f444f22b9b6c1cfd029d74e140d0f2cd182987ffc7a95a01f671f5737f026cfbf1e1ee20d8a5be6f8dfa5b24ac91860d280aa359e2c17307fad96e3586ccb0401eddcafb80af7d6b7588016723a33576f826c36d46142f2b3439dae3d6724e228632cf2b4a3b74b4bddce87d80297f2876a3dde351ca8a6c0026bb3c94d935d3c6015b03961a584dc75e12fd5d5bca1883710ba6e0689f5e11964a3e84073fae1a688f6012ad790d2cc4dd9dab08f72cb7ea3f4b70787ebcf56726655a2e2854c3b5da53b31cbf9b5a0e4d6e9f392bffd5ecdd213c542922a185ebf874c5b041452bfb4a682b1e1b284293c3547b3be5fc28876fe84e968888830d8ec29728e82f96d003b48018b0c3cbcce9216a8eb59e66eeb0513102c56b2e488e4ea40f0b92bcaebe0cc972aecc2466eb0388c4c14868518401862440a10e179a0b5a8d04a1d8acdf3e3b4f95033a3dd897c49ec6c1dc0f4c65f6d33e3def229c279cbd654001a72b742173d1f331e1b5be309e86ad9a88ca540a1c79578293a8a605c3a8153c0896873a58e08aa6ceb7eb571c90a501382f84745b0021a1d2013db51b09780c9b5ad461dc7d3825172e047e84a04532f18911d802fd74e47db2110d91477adfbae37af732d97443a3c599c73398a207dc736842ecfbffc3fac47047e89b87695201183f111c3c2d217c24ecf82f7d38813f890c77edb9ca8b2092b7d4cd4d7a02c5d5df022ca65fdf2dde2785e5f32549e7aff60ae1b23dc43b8ad5133716fc32302fe929e5aed6b10497cc321c5239c877e780980606f866166b2e88e25e12ba616e14340fe5880f19fab2517e0f9240b1c6fa7a2a3f9fdde54e0fcc1f5b0fef795e27c70df5981957d97ab8ba840b6ff4d33ac24d66595bcfb7b7b39202b47b51cdf2ed40e5b3497f308f04a301dab60d25be061c7a897896d0f2ad30bb18450b4ddf9c6fc8c0ff921d8e65bf63835dbb8bbaf5fa70fa3f02852001683a5f5b6b8fb19125f09754ade09d7af37e3d484591633e91dc949408df118050d9a4bc2473f5d62d19701a0ae60bcbdd58e93e12a8fea4c30ce6708d284086cc1c4b57798b1269b4a66c7c33d1a56785ae6409caff7c08cc2eaee5224e497b680e12fc16d7b3865c3907d1fb24f57a0551c312bd0f329247d4cec2ed1f6a41f73e93b8d93781c003018191457c620af1ea0832ce4518c6bc1bad0672ed852f572809616a23aba2f38fcdd05eb92ac98b4d70329fd3df982cdad9cba4376e536d23a5de03cb54dd9b3223bcdf00455922433746a1f622625121d5513639c7e2a60f6848491e5444d86b1bea6d21d344dbde1904e068a15f8ea3b1f8eaaa445a0cc1d8f1369d2cfe75c8f6bdbf22244ec546ec9a0fc6b1094eee5c2910749e2c279a85579183c7960998fbbece1e373629ab819cfc942be193c9c11f57c43f42a9518f85f7f5bb0c19964234b53de58ec66e6940d2bb5513b730e66abd0561ae50ef81ad5c2de9165df503887613d6b0701875c1509b03136030d5385e7a9fa1a3c805b4a6456d1061364613abb91dda74c0e89b72d31b79e4bc0a14f72f296fd87ed70630ca1c233c85629000ff5ca185c282c1752c990862556d3bd7db1a0f19167fa8c6d3fec97bce4552fdf0a044b31d4a52fd10f41302a8ed435c22267bed329dc491f6eaf486654c4ca6ef4aa77726f94dec2c72304fb55519622060255ab66758575dff16064c095e28026e6f733dd03b54114aaf7125bfe3a02fffe3e16f878578a54acf52a3551dc325d1879f4b079c4fa57d743fa8de56f0cfb2dbc946aed0f5ae77fe04099ff64f6bb26ca13cf86c200b31b73ca81a34742bcb8821d8d1c125397c38f9f9b55b7ddfa299cb4b658a1a7a499914646461f761253c00ca912e0e2e7d2dcf0e72e8bdae88628a8d5e00959001f7807e185f8f65678824d68226a9176c09380dab6e86e2c1d06f6ba15ceb2ec61d659624e37f0b953ca2695edea22fd2156e6ca2d012cb4a9d6fd7495f03841cd66289426ea55a54e8882231a65cc8a489018c6d636e6d1da7300db2f13da3236e883f74ccb6a73334c1cff1a99e968f7218bb87826165819140e2e2d702738762e8c3ebbd0b273380e960a9086cab4275691450b7d4eaee8529704fac7176f236d0392595fbb43c9fc4670a81856566fcfa159736bc6dc36667e66b4aee31ecf1ef51d4ff507ef92194bb0d82ebb8a23765f736dc385a19ec6840f7a76b8937e42b8ffa982b9c09626281d197d58d2bf42a8463e5941faf90cd31fb489894e90883354f768ba1a84f49f17d0843ae8d65cdde9a5c8c29fbcbbccd1ffdee545ff26da01ceca88876159e30a7c61a86102cb42eef81817281b56a9bfc89bb1d40f3a1ba6a5e3ce56bca480d6d43e4f0e7a78a569562c4a7c8ca9d8805c7168057975428b3b6eb8b96216c6be99b68c8294c84cf029760063e18ff910224928cd110c4984a7590f615e4aac0774c0b9924a3d60e7f88893fcad1260c032b728d73ba220db22624b262c287a8b9e7c159767c9e842ec917f2584ab3857be993baaa27a130d64a2355ac8582ee7b30197b402b5cb8358b0f2de6e8d3750ebcf7f75b4a46cfaba20ac95152ad036a91f3c437cc44ef607b215613a7c6fc20fb7f683174a029996923bf46c21538cec111e01c30b443284ca66bab902b2564d52ed6fd9a3a33e0580b045f255f40c0992f88962293a332930e5594739b188f3310a556e07be90a3a63da50a75c48ecbfb6b997f32775d99b2f5197c69c0e3fb9c690e5c7f45e204dadee28d8c7fdd657754e6fe31812af603f34c6c3b35fa4af5a23a9603bb2102fa0623a7a6cc9f11a97f1ce0fb05b392137d146215c6ede89f52f1bfc949237cb372974e39c3ec0e9d1120697c31aa7b874ad7da9a6e358b11d23f3333b4ba099a8ad526cbb0dce843f3afc36f253cae13144bb6f853dbdfd2785a362f60cd71570b20279c986409bd2e997c1a02d6972dc177f2d54fb01f2fb25f222d7e5cc49674649ecf631db34f5338aecf64ee7b598e795c3f55cf1c89e19194ebc4efe9e4d831568f9c15f76807e52a1fbf6e528ebc1eb55496fb01c1277091c2e2460a2778f84d737392ea0ef0ae19380ec25d9dc28512bdcdb1679097fce37c3f7803676fcc9fa531c472a4a6065e97adc0f1f40f3d5a65a6badee8fd20474db1cddcf01d656bd4000000000000000000000000000000000000000000000002050c151c20"
+  "generated_at": "2026-12-15T17:48:03.953776Z",
+  "ml_dsa_65": "8f4cb7bca9a7a2d23108a46f49b32e8d4a3b394faac4ce03909c36b28cac15806b46248c695113c908bf0197790e7896fdd4e15056d41153eda30cb0ab62ec119057365ef9683d99538c7b721ca41d3dcdd54857195764c5443333504bd5f9db76556a39967ea68b54f8290fef4f177d70def3bcfa09c5e5bc749b30f9be411627c90bb98c870d92b3734e81d7da9f336630d74c4afb3a5b9afc549f97e271eb26677536eafe398f0f659181bcfb8160c881d8c799a911eb950bd90793417243bfa61fc61d19c3c489827bbb334d25fa18d3d4592c8a8bda9aade7f4809397c5ab581f2889b12af3f92667d7973aa94a5f79683682c5190c3e43eec8583ccfc8e50956704d9556950d0da8c65aa4d21ed21c51c4996a75ee10dbb4a848277261ae175177b84608fa0a7508fb71987540fafc17decf62d094ef5e9c079d5cc6a0e3bf1324ad5edd667f111c3a61c22a52f708c43799097ba4cf473363916460d8b4df28c82ace7eaa081a24b6fd99d0c297d9aa63a89f3884f832947ed010745655a94d72a472df98c0863b9ba02fe7cc722076f0abba276e1a13d0f84959936cc13b7f3de8a97c99c154f904face62a4f5301db608eacbe0504ce53a8ce89385e9b4df63e6135af2c1aa46bf868a5976f4c7dd21af83ae14ebc2f1271165ed49f0b0c0969a74a56ba7a88931f5291d55f91a15ce198985032bc02e10d6336158cc69b310f9ce95cb0737182e62e87313aa9bbbdd9131737d97b23765234f35f4ebdef4c23b7ae073f33e3744c7614fde1d4f625ff3bacca3ed501538b2e14756acc6a5eb2500dd6ccdfc769e2e8227a0ed5d7352b85d35a278a16dbff066bc1e7bda3b1ef01f7dde15322f73ef744ffca92ba9e0a46f4d286486b775d67b040309c03ecced95d32b93ca2cf0bedf13c2fbbf9210bdbd8e2c15bac8dd3f9dbc793def2cfe54d3a745eb7e2a90c7b5dcf87a43acd4b68cbf542b59d8ad4957a0f5794fb96b4bcaefb4ef08529e49b77997b52223876381c7e9b8471cc5cae57212fb7fc6aa103488524640bbc3b1878b986f642fdd73d5a23dfac4d3b9818f4095a44739f5b3aec80c67add651f0c8e9cab334d5bb8385f1605c491a70b5ff41b1b14ce695b17d227d8b25d9a43d973caedfa3c339a91989410f88c173cf49458ac7a8721ec072a2cb30afac63d7bc80b50140e71e1773fa792ab741d59c5bb9f90187e53218e1baf9597e87d38d1735ddf25f65febd6dd28dee1e499bef900a62cc574c80613afbd38809da017d6678c3497d1dceeccf6457a23db3ae577cc6862e6bae65eecc0d00fc45e622239674780038f410f608c2ba763beb1ae89ae8f5fe7e1c062b8f26d3efa8276b40f4193858287d8822db4939ff06c582915680a5e0de1d8424d5474f79079cc143e6877b79a2ae92df549e7b64cce3a4aaedef374d98601abcab06ad7668801584240cc2d7e8bbfa01810fb98410976cd5d9bd6a96675434d55692d71de8b02632febc1838701680dcde9d796c98a812f166c60d07cb1bd4c8a94caa7993a6f9e7c63ddf640218103f9e840ec2616e1ac0586fe7ee890655f0794b5183304e51713f4bad478e63a0499f6481ca60f36ef9bc9b3c7cbba7baa0bce1046b9a42f34c6fcba57b7f87a8faf06c9590454afa3d4341c94eeb71dc5320e7f8468b6c1714d503a7a874dd26b0d0b8983eb4a46c21f13d042dad75fb3d3186b08d66484c813d4a3c19302d454e8dcaf7a93e0dfd6703bc5d09e77e1d23304ce03abb92fc4644ac1c53a804f8fa7bc65721d4d6468dd6226605e3eb3e4ab4faed47e8bd7827c790c5257c85d5e6beb1495c0cddf74e421aac8880f402e92a8ef937a23c7e73b9e29586254a3d2471a6d932fc7f7eceec0b5075c77b4ae9d5e8d97821c8db09148bdf243a25bb3df3a7d9fd1665004797d92ee11d0dd44289d079616f7d2c6171b7f9c152080ad668f8735a77837104afb41661bb320a0d369b4b9611e757f2a153bb2a622ba6939506045342677f4c7da54f3b285a8bd76e557bc0c74347d3c07439c67eed8cf55aa5f85018d83cf6a97cb1ba937774b088af2c3558ce4a5a2456ea090a75a1f3831966767329e5f46d19a63605bdf21480e7bf23f908df23999ecc428862e7690d5ead0a91ef9cc1d6622dcd243c54f0610310bdf069fd92a5e198ba1e68e5fadf80d6c7dd678f98c59d5a27de64baa95c53c1ce21a230ba58bd175f04606e5ea9f1fb1f6dddcff9120634e35f053b458b6815d6483a63f44a3d2725bb3bff66f483e07eca504bbe6a140f730ada62450f38a2657106ec0abd8be617205860c7a3b7fe81605a8d695cfba4c6d4dccf704d8c37372be07b0208d6293b444ae066c2073dde1e9cd3787d4bf865cf37d653e5c222bc7432a9a84413b605e2520d31a4e8c6483cf3f8350a0a6eb23c8dae9200fc5373ebfd0e75dcf3965ed204767b7d45798b40fda808f4ed60b1f93d624b7a895f621c75f03932182bba804476fcce4435a22cfb775b50e39ec7fb06f622d5949c2de3e1f77d4111ddbb069f2525ff8afcff1ae7495a0c1b2bb90e14d9e505f3c2e9d6b08fbfd3b7f91faaa8e62606dec6143908fc86cbda2375c7e6d81c59bf656138cbf6d3ce2102ffb2ce21e2c13b8f4c358a8ce95a53aa8b604585e3f59bfd75af181db15ece515f9fbd207c7bf253dce3696fadcad51164e02eaedc8bee786f1d9dc46287a0469c624ab43149502ec17091c56a52829414da33bc1dca53ff455468ef4b50447ff7927b24a427c9cc135e0cb80a2d0f7c34b261a5b9b88db93ddb8754965dc32ee8c233675a239d258b8976cad2a885db4ca96ba51388fb7b70fc42ebc7f83b2517bedceb47c751bc5a77923f3b8e63cfcfab511bd1e0d1d700d30b5b6bf9c39f88a506141ce45e8dd12048173f9f13561179911fb20d75362b8c002eaf9c279571e59d575f8cc62a6e218094138793659d5573dfd2aa2340b370986bef31c8448f16ce228d6675ee6323323cb78e05a03dde6c30e6afa04331a65f8b6ba782a9332023003dded69247d84f928d79d3ed9e87221d666aaf1d544d0dff61d870987414ed75888c01c9255a0360690b4fa9badc0d2cc1cf80dbe3c13c6d8510776f69878dd9ab46eb369c59b6e28cd2e3569687b0a741cb1d8d9a8c8439f8ece3e2ae465695f01d2679d0e2a421b709b7c5f5546c924b86e80e8f79bbf19ef4ed041443abb400eba462f58044829d22aebb6903b6f10cadaa7668cdf35ff7c3d9f5b9f09fc097c87a263a1ce6dd76c98751f8484fe264444cb1c622fe79d323104a85e93d978a08b0b3e1b3b8bb6681e9b8f1f4c308e2ac619c2b0ebc3ac7a0d237759b392dc7ddfcf213215a35b1027ad561feaf5c2ffcad81d31d98c35bb3ab9cc4663ae6b50b052f2291e3a2d3e945ab7837daaddfe06898020d73d8c1daabb6e842445466d03cb82f0f13c9db232756dfd0d64c50c5602786df463f82e20e831e8422d9076c8e89913bcb09e0eb8b8bb45cf346629de828d9c0dd7e097941edcf144cc1e35c4ca0e5201eefa97e7eaf52e4aaf53068ee4f33d8547bf338c9a893c52ae51a0f3f4e991ec13cf28434530edd30354b4418da538ec3cc3633bceae8d09fffd7434b2875d19cdf814ce20f502fafaa20d176f3a9c83a68385aae52cd3e547a625965314eb31b1447b468d98852707d75922998a5e8260b77e0462ba674203e5cbbcb87f43a7fba82637a2524d8cbcd04f8d8581f434878497b8574edcde6cc84f41a395e6876b5e7e1eb2a9aa41f7f95a16485a15dc5c47bd11b5fb0366d63a75741bf2a195072bdc909ba04287ea46b733b9f68610399ccc7394d21833141259c8e1cbb91c562f4ebdfeeeb2396551cf9ec7421b15cdbd481de1ea4914ebc18581202356d98bac8055a6980c15df97734b6e248320d4a773a613aafd2b441f50a0c7f1992d170859cca98aa8aebc8c196e957937ce1457660da24ce60bb8bcd6f7e6ccf8b3a8bfcaed1ae16f0c7a06263142ba7ae431370971045cd8f4cb62d008ae91a7983a49e58cdf0ed7c67c8d40f92812bf30e13fdce638a7bb50bcb3e8fd12aa46243c9c0cbbb0f626d59f98b561564f1b740dc006c57fa32d4d91296c2621e7ea3be30b63122992d5018f9ff59863d4f09d15b99523ed70531d053f065e4bb6e63883237563ccf102341e3ab9117460fe4e91ad46a2a442ad7d61aa47800f64442613d2ef1d7783164794cd6951250683095c682d1eaffc6e5dd450de9878985dc13e434a05df151382df402daa9f43818f23b64bc4961c29d1ec00e259d505c6c6773250b12efb9cb9c52706027f434780325e997b529e3e6bce3505adcdff0043fe7a371da135cfc77485ea3f24907f280868bd542b0a22cbffb02135ef9bce887ce022d066de1349bc9ac12128711363163fda6498586eb53c467572b70b0be4f8b4d5533f696c98e39ac8e556f3d0501a30b8815daa414624d769eb254dffa0f5be8c1199a0fbdf7333aba43f26cf6cc89a31c7a238973b7290f4a0d5342dbbc5aa25103be758520b7f6fe5b0b082d7c694098047c031b40b7fd0f4467687895a5dbf8033d6eafbd062f749295acb4dee625283c6c7077a837629ca2abb1d4d8000000000000000000000000050e131c232b"
 }

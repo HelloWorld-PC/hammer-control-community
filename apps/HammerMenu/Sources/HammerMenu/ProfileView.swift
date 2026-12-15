@@ -317,7 +317,8 @@ struct ProfileView: View {
             row("Kind", enrollment.environment.kind.capitalized)
             row("Control plane", enrollment.controlPlaneURL, copy: true)
             row("Dashboard", enrollment.dashboardURL, copy: true)
-            row("Report interval", "\(enrollment.reportIntervalHours) hours")
+            row("Report interval", "Every \(enrollment.reportIntervalMinutes ?? 5) minutes")
+            row("Check interval", "Every \(enrollment.checkIntervalHours) hours")
             row("Enrolled", Format.timestamp(iso: enrollment.enrolledAt))
         }
     }

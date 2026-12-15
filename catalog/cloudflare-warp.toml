@@ -1,0 +1,24 @@
+id = "cloudflare-warp"
+name = "Cloudflare WARP"
+bundle_id = "com.cloudflare.1dot1dot1dot1.macos"
+install_path = "/Applications/Cloudflare WARP.app"
+installer_type = "pkg"
+expected_team_id = "68WVV388M8"
+
+vendor = "Cloudflare"
+homepage_url = "https://cloudflarewarp.com/"
+category = "security_agent"
+tags = ["security", "vpn", "networking"]
+channel = "stable"
+
+sha256_universal = "6e5a3b00be447d5cf64c44ca967fcc522638e07405f38d86814c39eb0056e02d"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cloudflare-warp.png"
+logo_sha256 = "d135a8d73c8fc1aeb70e43a7cc745f5c279f0ef323ca90b36bcf6a0667a19405"
+[download_url]
+universal = "https://downloads.cloudflareclient.com/v1/download/macos/version/2026.9.3927.0"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cloudflare-warp.json"
+json_pointer = "/version"

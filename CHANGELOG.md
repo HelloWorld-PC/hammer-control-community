@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-16
+
+### Added
+
+- Utilities in Community and Enterprise: light and deep cleanup, a reclaimable projection, large files, device health, an uninstaller and startup items.
+- The agent executes approved fleet actions after a report. A Hammer Control update downloads the signed Enterprise package from the control plane, verifies its SHA-256 and installs it, then reports the result.
+
+### Fixed
+
+- The package is built unsigned and then signed with `productsign`. `productbuild --sign` waited forever for keychain access on the headless release runner because the installer certificate ACL only trusts `productsign`. This is the real cause of the stuck pkg jobs.
+
 ## [0.4.1] - 2026-12-16
 
 ### Added

@@ -1,0 +1,24 @@
+id = "copyclip"
+name = "CopyClip"
+bundle_id = "com.fiplab.copyclip2"
+install_path = "/Applications/CopyClip 2.app"
+installer_type = "zip"
+expected_team_id = "VM4H2VWS56"
+
+vendor = "Fiplab"
+homepage_url = "https://fiplab.com/apps/copyclip-for-mac"
+category = "utility"
+tags = ["utility", "clipboard"]
+channel = "stable"
+
+sha256_universal = "213ca52fe8251d412bd18737da00a4fec9b3502a1eb58759b6053692dcfe466f"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/copyclip.png"
+logo_sha256 = "ef1a1131ddb00125eff8b6164f3652b69950b96f1131819348dd2929f7999ecf"
+[download_url]
+universal = "https://fiplab.com/updates/copyclip2/CopyClip-2-3.994.6.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/copyclip.json"
+json_pointer = "/version"

@@ -370,17 +370,23 @@ cat > "$DIST" <<DIST_EOF
 </installer-gui-script>
 DIST_EOF
 
+productbuild --distribution "$DIST" --package-path "$BUILD" "$PRODUCT"
+
 if [ -n "${INSTALLER_IDENTITY:-}" ]; then
-    productbuild --distribution "$DIST" --package-path "$BUILD" \
-        --sign "$INSTALLER_IDENTITY" "$PRODUCT"
+    # productsign is the tool the installer certificate is imported for. Using
+    # productbuild --sign can wait forever for keychain access on a headless
+    # runner because the certificate ACL does not include productbuild.
+    productsign --sign "$INSTALLER_IDENTITY" "$PRODUCT" "$PKG"
+    rm -f "$PRODUCT"
 else
-    productbuild --distribution "$DIST" --package-path "$BUILD" "$PRODUCT"
+    mv "$PRODUCT" "$PKG"
 fi
-mv "$PRODUCT" "$PKG"
 
 if [ -n "${NOTARY_PROFILE:-}" ] && [ -n "${INSTALLER_IDENTITY:-}" ]; then
-    xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait
+    set -x
+    xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait --timeout 30m
     xcrun stapler staple "$PKG"
+    set +x
 fi
 
 echo "Built $APP ($FLAVOR)"

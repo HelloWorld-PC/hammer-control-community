@@ -359,6 +359,11 @@
     "source": "https://downloads.sourceforge.net/bibdesk/BibDesk/BibDesk-1.9.14/BibDesk-1.9.14.dmg",
     "sha256": "e01b01f4fb32faf3217b7cb695b462ac647c801b0b5982320d6254ebf024f2bf"
   },
+  "bilibili": {
+    "kind": "installer",
+    "source": "https://dl.hdslb.com/mobile/fixed/pc_electron_mac/bili_mac.dmg",
+    "sha256": "50c19f00937a196eea69ea46d898de006c827f59cae46459637daf73d5260ea1"
+  },
   "bitwarden": {
     "kind": "installer",
     "source": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg",
@@ -633,6 +638,11 @@
     "kind": "installer",
     "source": "https://download.todesktop.com/241012ess7yxs0e/Comfy%20Desktop%201.2.5%20-%20Build%202612089j3jd34zh-arm64-mac.zip",
     "sha256": "d97ae182d97e3730f18443b762d245b4f87756fc6df838184867d1c084d17303"
+  },
+  "copyclip": {
+    "kind": "installer",
+    "source": "https://fiplab.com/updates/copyclip2/CopyClip-2-3.994.6.zip",
+    "sha256": "ef1a1131ddb00125eff8b6164f3652b69950b96f1131819348dd2929f7999ecf"
   },
   "cork": {
     "kind": "installer",
@@ -909,6 +919,11 @@
     "source": "https://justgetflux.com/mac/Flux42.5.zip",
     "sha256": "5c036d6f7160227ec48aac44aa3509cc7133ff3c7ef3572f6cda09259ca76d76"
   },
+  "flycut": {
+    "kind": "installer",
+    "source": "https://github.com/TermiT/Flycut/releases/download/1.9.6/Flycut.1.9.6.zip",
+    "sha256": "7ed27b4eb36a94cf3c4bc65831b16093fc5cc0001fc8f37828e7460d027e8990"
+  },
   "fork": {
     "kind": "installer",
     "source": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg",
@@ -968,6 +983,11 @@
     "kind": "installer",
     "source": "https://desktop.githubusercontent.com/releases/4.0.0-0f104a18/GitHubDesktop-arm64.zip",
     "sha256": "26807cdb206923713311250639811bb06fb9ac0c2afda689065c51b0bccad966"
+  },
+  "gitify": {
+    "kind": "installer",
+    "source": "https://github.com/gitify-app/gitify/releases/download/v8.3.0/Gitify-8.3.0-universal-mac.zip",
+    "sha256": "9f37a89dea8c2c8869fc561da604f645cb41edf31c9599847588c1e360e7010b"
   },
   "gitkraken": {
     "kind": "installer",
@@ -1123,6 +1143,11 @@
     "kind": "installer",
     "source": "https://github.com/Homebrew/BrewUI/releases/download/v0.7.0/Homebrew-0.7.0.zip",
     "sha256": "41b59a70625ab1e6e71babb25b36ef9c61f6733d766deae0c58b98ba354ac6cf"
+  },
+  "hoppscotch": {
+    "kind": "installer",
+    "source": "https://github.com/hoppscotch/releases/releases/download/v26.11.1-0/Hoppscotch_mac_aarch64.dmg",
+    "sha256": "51568ce59afc6f692ab0ea893ed34b151ec5561c58cd9a92f2e0ffb6e8537cbc"
   },
   "hot": {
     "kind": "installer",
@@ -1753,6 +1778,11 @@
     "kind": "installer",
     "source": "https://na-update.native-instruments.com/arm64/Native-Access-arm64-mac-latest.zip",
     "sha256": "e4a05a2ecce6cb4bfdf3f63e1a191cb63e3687a9d8f908ed9d5e0d291ffdad72"
+  },
+  "neohtop": {
+    "kind": "installer",
+    "source": "https://github.com/Abdenasser/neohtop/releases/download/v1.3.0/silicon-NeoHtop_1.3.0_aarch64.dmg",
+    "sha256": "db014e308f23a2657b9a01917cf73ba076479b8d46f6bcd32ee43fdeaa868f86"
   },
   "neovide": {
     "kind": "installer",
@@ -2503,6 +2533,11 @@
     "kind": "installer",
     "source": "https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg",
     "sha256": "87dddea9f2d339b44ca1bd30a1084a44df301a5e80d507a3a43a402236a68f0c"
+  },
+  "swift-quit": {
+    "kind": "installer",
+    "source": "https://github.com/onebadidea/swiftquit/releases/download/v1.5/Swift.Quit.zip",
+    "sha256": "d901b6ca182ae9ddc01e6b7285ab9d78a3ffbdfc92c18ff0b7e98c679ce390f0"
   },
   "swiftbar": {
     "kind": "installer",

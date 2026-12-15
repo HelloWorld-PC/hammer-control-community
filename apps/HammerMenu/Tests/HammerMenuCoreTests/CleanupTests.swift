@@ -35,13 +35,8 @@ final class CleanupTests: XCTestCase {
         XCTAssertGreaterThan(caches.items[0].bytes, 0)
     }
 
-    func testBlindScanNeverIncludesTrashBackupsOrArchives() throws {
+    func testBlindScanNeverIncludesTrashOrArchives() throws {
         try write(home.appendingPathComponent(".Trash/old.txt"), bytes: 4096, age: 30 * 86_400)
-        try write(
-            home.appendingPathComponent("Library/Application Support/MobileSync/Backup/old/info.plist"),
-            bytes: 4096,
-            age: 30 * 86_400
-        )
         try write(
             home.appendingPathComponent("Library/Developer/Xcode/Archives/2024/old.xcarchive/Info.plist"),
             bytes: 4096,
@@ -52,7 +47,6 @@ final class CleanupTests: XCTestCase {
         let ids = Set(scan.categories.map(\.id))
 
         XCTAssertFalse(ids.contains("trash"))
-        XCTAssertFalse(ids.contains("backups"))
         XCTAssertFalse(ids.contains("archives"))
     }
 

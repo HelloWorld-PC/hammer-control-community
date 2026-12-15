@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-audition"
+name = "Adobe Audition"
+bundle_id = "com.adobe.Audition"
+install_path = "/Applications/Adobe Audition 2027/Adobe Audition.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "audio"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-audition.png"
+logo_sha256 = "68eb75abe6769d2098cc1ef8865e2151d2afa4bb02a28bd6d346b50ee3573f27"
+last_verified_at = "2026-12-15"

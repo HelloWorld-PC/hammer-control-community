@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-premiere-pro"
+name = "Adobe Premiere Pro"
+bundle_id = "com.adobe.PremierePro"
+install_path = "/Applications/Adobe Premiere Pro 2027/Adobe Premiere Pro.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "video"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-premiere-pro.png"
+logo_sha256 = "110887b67569c296a22fc5575d08d53fcded2df25de668b5c97b17407c6388bb"
+last_verified_at = "2026-12-15"

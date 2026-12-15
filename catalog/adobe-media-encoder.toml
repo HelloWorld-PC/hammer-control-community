@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-media-encoder"
+name = "Adobe Media Encoder"
+bundle_id = "com.adobe.mediaencoder"
+install_path = "/Applications/Adobe Media Encoder 2027/Adobe Media Encoder.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "video"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-media-encoder.png"
+logo_sha256 = "28bb099400f34138f6ed439f22744eb362944ca86f4997188da90a24e039dd12"
+last_verified_at = "2026-12-15"

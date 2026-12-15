@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-after-effects"
+name = "Adobe After Effects"
+bundle_id = "com.adobe.AfterEffects"
+install_path = "/Applications/Adobe After Effects 2027/Adobe After Effects.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "video", "motion"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-after-effects.png"
+logo_sha256 = "1ceaf7337bfc3714cf9fbc05900bc7763be5ba8e2b3240a5a6b645f5f107bbf7"
+last_verified_at = "2026-12-15"

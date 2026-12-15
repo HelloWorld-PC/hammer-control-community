@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-incopy"
+name = "Adobe InCopy"
+bundle_id = "com.adobe.InCopy"
+install_path = "/Applications/Adobe InCopy 2027/Adobe InCopy.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "publishing"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-incopy.png"
+logo_sha256 = "d957cf645a46b06a4fe92ef0b85e458470d101a6c295903daf7a0c8009effa62"
+last_verified_at = "2026-12-15"

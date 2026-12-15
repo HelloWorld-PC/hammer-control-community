@@ -1,0 +1,24 @@
+id = "flycut"
+name = "Flycut"
+bundle_id = "com.generalarcade.flycut"
+install_path = "/Applications/Flycut.app"
+installer_type = "zip"
+expected_team_id = "S8JLSG5ES7"
+
+vendor = "Jonathan Krystian"
+homepage_url = "https://github.com/TermiT/Flycut"
+category = "utility"
+tags = ["utility", "clipboard"]
+channel = "stable"
+
+sha256_universal = "bc1a73b9cb4b4d316fa11572f43383f0f02fc7e6ba88bbed046cc1b074336862"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flycut.png"
+logo_sha256 = "7ed27b4eb36a94cf3c4bc65831b16093fc5cc0001fc8f37828e7460d027e8990"
+[download_url]
+universal = "https://github.com/TermiT/Flycut/releases/download/1.9.6/Flycut.1.9.6.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/flycut.json"
+json_pointer = "/version"

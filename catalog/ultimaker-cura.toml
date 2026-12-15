@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "ultimaker-cura"
 name = "Ultimaker Cura"
-bundle_id = "nl.ultimaker.cura.dmg"
+bundle_id = "nl.ultimaker.cura_UltiMaker_Cura"
 install_path = "/Applications/UltiMaker Cura.app"
 installer_type = "dmg"
 expected_team_id = "V4B3JXRRQS"

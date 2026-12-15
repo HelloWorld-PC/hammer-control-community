@@ -1,6 +1,6 @@
 id = "webex"
 name = "Webex"
-bundle_id = "com.cisco.webexmeetingsapp"
+bundle_id = "Cisco-Systems.Spark"
 install_path = "/Applications/Webex.app"
 installer_type = "dmg"
 expected_team_id = "DE8Y96K9QP"

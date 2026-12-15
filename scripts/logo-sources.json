@@ -2304,6 +2304,11 @@
     "source": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.38.0.zip",
     "sha256": "c799bebaca8dcb8181bff98d936db0d364d56051972b06229a87fc45ac3b55ea"
   },
+  "silhouette-studio": {
+    "kind": "installer",
+    "source": "https://d62nvtdcnsm38.cloudfront.net/files/softwares/ss/SS_V5.0.556.001_M6R.dmg",
+    "sha256": "992896476f516f2f63dd8175755b13f1e18e810ab7787734b82d9ea94fef1b6d"
+  },
   "sketch": {
     "kind": "installer",
     "source": "https://download.sketch.com/sketch-2026.4.2-238559.zip",
@@ -2497,6 +2502,11 @@
   "teamviewer": {
     "kind": "installer",
     "source": "https://dl.teamviewer.com/download/version_15x/update/15.84.8/TeamViewer.pkg",
+    "sha256": "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
+  },
+  "teamviewer-quickjoin": {
+    "kind": "installer",
+    "source": "https://download.teamviewer.com//download/version_15x/TeamViewerQJ.dmg",
     "sha256": "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
   },
   "teamviewer-quicksupport": {

@@ -1,0 +1,24 @@
+id = "silhouette-studio"
+name = "Silhouette Studio"
+bundle_id = "com.silhouettesoftware.Silhouette-Studio"
+install_path = "/Applications/Silhouette Studio.app"
+installer_type = "dmg"
+expected_team_id = "TAX3B9PB9G"
+
+vendor = "Silhouette America"
+homepage_url = "https://www.silhouetteamerica.com/silhouette-studio"
+category = "productivity"
+tags = ["productivity", "design", "cutting"]
+channel = "stable"
+
+sha256_universal = "9b405833851e3de961beb1b5859d3ef0c5840f48e521b87ce4ba1bbefdfc9cf6"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/silhouette-studio.png"
+logo_sha256 = "992896476f516f2f63dd8175755b13f1e18e810ab7787734b82d9ea94fef1b6d"
+[download_url]
+universal = "https://d62nvtdcnsm38.cloudfront.net/files/softwares/ss/SS_V5.0.556.001_M6R.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/silhouette-studio.json"
+json_pointer = "/version"

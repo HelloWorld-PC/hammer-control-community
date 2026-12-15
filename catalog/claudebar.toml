@@ -13,10 +13,10 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/claudebar.png"
 logo_sha256 = "044dd728d2019d84e5c0faf648a2ab01492a3472710fef0ec4eca5968704fedb"
-sha256_universal = "6523b685b24f331a83f5f4a530551258e779c9c43513dcac4587fea5a6ab4dfa"
-last_verified_at = "2026-12-13"
+sha256_universal = "d06882405ba2fd8203c301023a09d16ea10a08b4b5738f8cfd0bae40061be6ea"
+last_verified_at = "2026-12-15"
 [download_url]
-universal = "https://github.com/tddworks/ClaudeBar/releases/download/v0.5.38/ClaudeBar-0.5.38.dmg"
+universal = "https://github.com/tddworks/ClaudeBar/releases/download/v0.5.39/ClaudeBar-0.5.39.dmg"
 
 [version_source]
 type = "vendor_json"

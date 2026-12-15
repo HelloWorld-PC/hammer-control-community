@@ -14,12 +14,12 @@ tags = ["communication"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mattermost.png"
 logo_sha256 = "8328a0ecbb961f3cfca1c2cb5df3e8a2883535594be8a72fc39b1b5739827047"
-sha256_arm64 = "afd9e366aa667061f4bf93322d6fc0efdbd9f48cb7b5400612458ae5db46326b"
-sha256_x86_64 = "5ed554e5a7e5644f432139e583f2a49d0c73d26d74fbf8532828802a8b763a61"
-last_verified_at = "2026-12-13"
+sha256_arm64 = "723cb7a068ccf1a5d5c02bf62fa5e1d79c99bab7ab11ef4cffba682701712f02"
+sha256_x86_64 = "97ec4d5b36ae5a55c9de90e1f8a912b688e4411862dad283b56607e01caeefb1"
+last_verified_at = "2026-12-15"
 [download_url]
-arm64 = "https://releases.mattermost.com/desktop/6.4.1/mattermost-desktop-6.4.1-mac-arm64.zip"
-x86_64 = "https://releases.mattermost.com/desktop/6.4.1/mattermost-desktop-6.4.1-mac-x64.zip"
+arm64 = "https://releases.mattermost.com/desktop/6.4.2/mattermost-desktop-6.4.2-mac-arm64.zip"
+x86_64 = "https://releases.mattermost.com/desktop/6.4.2/mattermost-desktop-6.4.2-mac-x64.zip"
 
 [version_source]
 type = "vendor_json"

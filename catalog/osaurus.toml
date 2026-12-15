@@ -13,10 +13,10 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/osaurus.png"
 logo_sha256 = "f7e4e0aca9f06dac0ac9241c392e318ed4bb0f3ab73f2c2b5610e619cc9ea0be"
-sha256_universal = "e361c7b72bf6f03d6ccf69bfc909e166eed78e53e27fc795a94d5305dc39f648"
-last_verified_at = "2026-12-13"
+sha256_universal = "ae93e75cadca8a7580a5ab5297072f645d82b3cab60e12b3d0b7ffdce9499a9a"
+last_verified_at = "2026-12-15"
 [download_url]
-universal = "https://github.com/osaurus-ai/osaurus/releases/download/1.0.21/Osaurus-1.0.21.dmg"
+universal = "https://github.com/osaurus-ai/osaurus/releases/download/1.0.22/Osaurus-1.0.22.dmg"
 
 [version_source]
 type = "vendor_json"

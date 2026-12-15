@@ -1720,11 +1720,11 @@
           "leading_version": true
         },
         "download_url": {
-          "universal": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg"
+          "universal": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/Bambu_Studio_v02.09.02.65-20261207204539.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "T3UBR9Y3B2",
-        "sha256_universal": "bcd8bbec4b95e673badb156de56fe6a9d86987425a7cf7d89807771373a20213",
+        "sha256_universal": "9e7b79a3f78fa1513fc9521db5f8d38b8d96140660b318cdfe978df53e02f1c8",
         "blocking_processes": [],
         "vendor": "Bambu Lab",
         "homepage_url": "https://bambulab.com/en/download/studio",
@@ -1736,7 +1736,7 @@
           "3d-printing"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "bartender",
@@ -1995,11 +1995,11 @@
           "leading_version": true
         },
         "download_url": {
-          "universal": "https://folivora.ai/releases/btt6.1232-2026121002.zip"
+          "universal": "https://folivora.ai/releases/btt6.1235-2026121402.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "DAFVSXZ82P",
-        "sha256_universal": "7ed6776db4207bc8d31a13b7a019b41fdf1170b66a5d22c7bc6d8120a43d0c94",
+        "sha256_universal": "9da0b73115ced46c88c6ef4572cbea0e2126d8e084b4c8789ee611b31cac26d1",
         "blocking_processes": [],
         "vendor": "Folivora",
         "homepage_url": "https://folivora.ai/",
@@ -2013,7 +2013,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "betterzip",
@@ -2673,11 +2673,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/packages/CapCut_9_9_0_4841_capcutpc_0_creatortool_nosandbox.dmg"
+          "universal": "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/packages/CapCut_10_0_0_4893_capcutpc_0_creatortool_nosandbox.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "22MMUN2RN5",
-        "sha256_universal": "f83b2a0662f6b959aad2e4b7ac37a345568d7634ea0d9b099cfa2d8d6e4340cc",
+        "sha256_universal": "b4c871a6a587c34969d7f51fb5a502d9eb8d091350be17c73b74181cb5a0720f",
         "blocking_processes": [],
         "vendor": "ByteDance",
         "homepage_url": "https://www.capcut.com/",
@@ -2690,7 +2690,7 @@
           "editing"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "carbon-copy-cloner",
@@ -2734,11 +2734,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/farion1231/cc-switch/releases/download/v4.0.53/CC-Switch-v4.0.53-macOS.dmg"
+          "universal": "https://github.com/farion1231/cc-switch/releases/download/v4.0.55/CC-Switch-v4.0.55-macOS.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "R8UR22V2F9",
-        "sha256_universal": "3021e5b151516fc1e43d8b5f86e50d5ac20a6a483140ebd68cf3a3b91f352d08",
+        "sha256_universal": "762d6587256237513b75fb40b4dfa849d86b52528200eaf1d14e58729c27939e",
         "blocking_processes": [],
         "vendor": "CC Switch",
         "homepage_url": "https://github.com/farion1231/cc-switch",
@@ -2751,7 +2751,7 @@
           "claude-code"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "charles-proxy",
@@ -2827,13 +2827,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
-          "x86_64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1209.41427.zip"
+          "arm64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1212.21740.zip",
+          "x86_64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1212.21740.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "2DC432GLL2",
-        "sha256_arm64": "59bd34ec425dd37eec7e8f586c1c9bae3fc45bd97579d5da3043c1c6a77ba411",
-        "sha256_x86_64": "2149979d53046889eb717de7e1195c4388f5b9c11ee2ae791e7d37314cdb2203",
+        "sha256_arm64": "ffde48e78773064dd022d03b3e2403a935cad306ffc6437ca4a39e9385e28103",
+        "sha256_x86_64": "b366a0fd6b2b29175792d7abf426239c1d1a99f0aa6f886b90cf21c3f5a8b5ad",
         "blocking_processes": [
           "ChatGPT"
         ],
@@ -2852,7 +2852,7 @@
         "relaunch_apps": [
           "ChatGPT"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "chatgpt-atlas",
@@ -3156,11 +3156,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/tddworks/ClaudeBar/releases/download/v0.5.38/ClaudeBar-0.5.38.dmg"
+          "universal": "https://github.com/tddworks/ClaudeBar/releases/download/v0.5.39/ClaudeBar-0.5.39.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "Y5856NSDZU",
-        "sha256_universal": "6523b685b24f331a83f5f4a530551258e779c9c43513dcac4587fea5a6ab4dfa",
+        "sha256_universal": "d06882405ba2fd8203c301023a09d16ea10a08b4b5738f8cfd0bae40061be6ea",
         "blocking_processes": [],
         "vendor": "tddworks",
         "homepage_url": "https://github.com/tddworks/ClaudeBar",
@@ -3173,7 +3173,7 @@
           "claude"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "cleanmymac",
@@ -3282,13 +3282,13 @@
           "leading_version": true
         },
         "download_url": {
-          "arm64": "https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.452%20-%20Build%20261201b6psn2xzb-arm64.dmg",
-          "x86_64": "https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.452%20-%20Build%20261201b6psn2xzb-x64.dmg"
+          "arm64": "https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.484%20-%20Build%20261209ais40n9kx-arm64.dmg",
+          "x86_64": "https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.484%20-%20Build%20261209ais40n9kx-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "5RJWFAUGXQ",
-        "sha256_arm64": "2cbb8856c963052b6cb71104edf6382bb6f1dfa20a45fe06c67f4e40e259c783",
-        "sha256_x86_64": "cc1323554fb52231712ed342894d6c38ec9394b93c7a97a73bcd7341d0b73bd8",
+        "sha256_arm64": "1f894119e742d05a4a715a8c12cf9523319be19ffff52703dc5bfe53cad70115",
+        "sha256_x86_64": "47bdb128c758c7ce7b470e540d6ce860ae823458590a60123c0d5970d2b9c501",
         "blocking_processes": [],
         "vendor": "Clickup",
         "homepage_url": "https://clickup.com/",
@@ -3301,7 +3301,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "clion",
@@ -3376,11 +3376,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://files.lowtechguys.com/releases/Clop-3.8.7.dmg"
+          "universal": "https://files.lowtechguys.com/releases/Clop-3.8.8.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "RDDXV84A73",
-        "sha256_universal": "1f26922f4333f32b489f9a58c14c17cddd485da3aa2f8dedceb885b5318bbf39",
+        "sha256_universal": "4f9435655f15b393f43e64f5efab3359ba0d4fcc7d78c50642144a2190c3b86c",
         "blocking_processes": [],
         "vendor": "LowTechGuys",
         "homepage_url": "https://lowtechguys.com/clop/",
@@ -3393,7 +3393,7 @@
           "compression"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "cmake",
@@ -3743,7 +3743,7 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg"
+          "universal": "https://downloads.cursor.com/production/33714e40ca193af7d35bce37ea8f21bc8f26ec32/darwin/universal/GrokBuild-darwin-universal.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "VDXQ22DGB9",
@@ -3768,7 +3768,7 @@
         "relaunch_apps": [
           "Cursor"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "cyberduck",
@@ -4096,13 +4096,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.dmg",
-          "x86_64": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64.dmg"
+          "arm64": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_arm64.dmg",
+          "x86_64": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "TVDM965TDL",
-        "sha256_arm64": "78e375b87833558ae09e4e62683514545fd35251e9393a225173b2dfc8b7adcb",
-        "sha256_x86_64": "3904b71effd4f748a315fbd5be593b31b4d07f8e0c1f4beaed2a113784bdd8d3",
+        "sha256_arm64": "776672bd934986cce76a518def27430cce2ddde72f632d2f7268e27e4d7723fb",
+        "sha256_x86_64": "4dd83b541be6b25943e24cfac2dfeeeb6dc175d9becc848d70949234a6e74250",
         "blocking_processes": [],
         "vendor": "t8y2",
         "homepage_url": "https://dbxio.com/",
@@ -4114,7 +4114,7 @@
           "database"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "deepl",
@@ -4157,11 +4157,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.1-mac-arm64.zip"
+          "arm64": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.2-mac-arm64.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "NAN929V4UM",
-        "sha256_arm64": "e60cc97c9bf6499ac630c98e50a96b4440e9fa6096dbf36e4198a34376d2cd43",
+        "sha256_arm64": "d774c0f3ca10023d71c5d68071374a72dd675889760251b13b645a27d77da30d",
         "blocking_processes": [],
         "vendor": "DeepSeek",
         "homepage_url": "https://www.deepseek.com/harness/",
@@ -4174,7 +4174,7 @@
           "agent"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "deskpad",
@@ -4280,11 +4280,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg"
+          "universal": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.428/Discord.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "53Q6R32WPB",
-        "sha256_universal": "f1461087c93470f38c805d0c3c8af0398ab3f0320924d77b479ed3977239d706",
+        "sha256_universal": "92431823cde84657fbc8259e4c205b12473d72146134d00a06d111db5ad6cb0b",
         "blocking_processes": [],
         "vendor": "Discord",
         "homepage_url": "https://discord.com/",
@@ -4302,7 +4302,7 @@
         "relaunch_apps": [
           "Discord"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "discord-canary",
@@ -4315,11 +4315,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1660/DiscordCanary.dmg"
+          "universal": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1661/DiscordCanary.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "53Q6R32WPB",
-        "sha256_universal": "63f96c0f1fe88878a5f243ec295f1438f46e43ebbb5c38f16e3a84a6f5d2603c",
+        "sha256_universal": "ffa84628503584deabf8c28859bd6fd42119967cf8649dc1b1308670306a4e4b",
         "blocking_processes": [],
         "vendor": "Discord",
         "homepage_url": "https://canary.discord.com/",
@@ -4332,7 +4332,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "displaylink",
@@ -5346,13 +5346,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/meetfranz/franz-6/releases/download/v6.12.1/Franz-arm64.dmg",
-          "x86_64": "https://github.com/meetfranz/franz-6/releases/download/v6.12.1/Franz-x64.dmg"
+          "arm64": "https://github.com/meetfranz/franz-6/releases/download/v6.13.0/Franz-arm64.dmg",
+          "x86_64": "https://github.com/meetfranz/franz-6/releases/download/v6.13.0/Franz-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "TAC9P63ANZ",
-        "sha256_arm64": "70c0d7890fd6d1ba2554e06fbab2b33dff387bad507d8e1f24b12859d0c83bda",
-        "sha256_x86_64": "6167e119f7585e429b97c3422a72dc805381f46a07e80f00af1eb56c3e98bf37",
+        "sha256_arm64": "cab755c0f07ece1cc142cd2e4d967ac5dee05c0924fa43a733fac0bbda8534b4",
+        "sha256_x86_64": "6119edb2bc272930c4ae1ace83fc3b9636f4fe2ca6aeb436143ef8a94e3d8103",
         "blocking_processes": [],
         "vendor": "Meetfranz",
         "homepage_url": "https://meetfranz.com/",
@@ -5364,7 +5364,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "gather",
@@ -5965,8 +5965,8 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "published_at": "2026-12-09",
-        "last_verified_at": "2026-12-13"
+        "published_at": "2026-12-14",
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "grandperspective",
@@ -6008,11 +6008,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://dr2v7l5emb758.cloudfront.net/7.934.1/Granola-7.934.1-mac-universal.dmg"
+          "universal": "https://dr2v7l5emb758.cloudfront.net/7.934.2/Granola-7.934.2-mac-universal.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "QZ7DHHLN25",
-        "sha256_universal": "42cef608587cf0040e8f2a7ae76e6af63f502dc69361c05ba8c84649c9585c98",
+        "sha256_universal": "f6a1daac8657b490ec08afcd24e0bbe26544380f8ab00a3d2358af62a9b54e4f",
         "blocking_processes": [],
         "vendor": "Granola",
         "homepage_url": "https://www.granola.ai/",
@@ -6026,7 +6026,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "grok-bot",
@@ -7254,13 +7254,13 @@
           "leading_version": true
         },
         "download_url": {
-          "arm64": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg",
-          "x86_64": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010.dmg"
+          "arm64": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.1.90348-arm64.dmg",
+          "x86_64": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.1.90348.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "2ZEFAR8TH3",
-        "sha256_arm64": "03ec5a0ce108040c786aef44e5ec5f51b78dacd1b5153a7846af29bc72a582ab",
-        "sha256_x86_64": "31b7902354b520e0a8ea7be368c85e7abb807608f2ee255382d2035c7bdfed72",
+        "sha256_arm64": "d062487994410b3e822b3854a586e546166fdf8e82b0adb27d9eef1c0cf16100",
+        "sha256_x86_64": "8fdd26b40e58fa20d8b7f56167df148c9abf0e26957155a1024b40d7a8d17f9a",
         "blocking_processes": [],
         "vendor": "JetBrains",
         "homepage_url": "https://www.jetbrains.com/toolbox-app/",
@@ -7273,7 +7273,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "jitsi-meet",
@@ -7286,11 +7286,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg"
+          "universal": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "FC967L3QRG",
-        "sha256_universal": "e60b2a0af35f6e41868ea5d6b84fbc85de6739f894c4d901f71a33a9bd244a25",
+        "sha256_universal": "d1d7de98e804d19e544b8ed895045f85bddabca3e6e3fc9fc242f64d701ab63a",
         "blocking_processes": [],
         "vendor": "GitHub",
         "homepage_url": "https://github.com/jitsi/jitsi-meet-electron/",
@@ -7303,7 +7303,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "joplin",
@@ -8141,11 +8141,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://releases.linear.app/Linear-1.32.9-universal.dmg"
+          "universal": "https://releases.linear.app/Linear-1.32.10-universal.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "7VZ2S3V9RV",
-        "sha256_universal": "e68d7a425f298d69112a10f6ad64bea79b917befc0a365799065bd26aea20351",
+        "sha256_universal": "fa72d2d12aed675c5c03119fdba78d38c0db12068a22112c2556ae72f8b1dbb8",
         "blocking_processes": [
           "Linear",
           "Linear Helper"
@@ -8161,7 +8161,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "linearmouse",
@@ -8897,13 +8897,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6350/magpie-darwin-arm64.zip",
-          "x86_64": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6350/magpie-darwin-amd64.zip"
+          "arm64": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6450/magpie-darwin-arm64.zip",
+          "x86_64": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6450/magpie-darwin-amd64.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "LY7MVTUDZG",
-        "sha256_arm64": "3a2075f558da275005f8f442ab7e6022fd70c959054b2e1327e3b6663182d8e5",
-        "sha256_x86_64": "2fb6359bd861f1f2990ab264d7d61d27d3841aa07448c957c9bafdbc12a7a02c",
+        "sha256_arm64": "c70db2d4ec5dcd41f7d7ba70370ff988d540d552894ecff1b25ccf01ceaba27a",
+        "sha256_x86_64": "b02a992ee811762eaecc4ddf2f6814598676f7a70a1f389d9a00bf9aa025491d",
         "blocking_processes": [],
         "vendor": "Magpie",
         "homepage_url": "https://usemagpie.ai/",
@@ -8915,7 +8915,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "malwarebytes",
@@ -9015,13 +9015,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://releases.mattermost.com/desktop/6.4.1/mattermost-desktop-6.4.1-mac-arm64.zip",
-          "x86_64": "https://releases.mattermost.com/desktop/6.4.1/mattermost-desktop-6.4.1-mac-x64.zip"
+          "arm64": "https://releases.mattermost.com/desktop/6.4.2/mattermost-desktop-6.4.2-mac-arm64.zip",
+          "x86_64": "https://releases.mattermost.com/desktop/6.4.2/mattermost-desktop-6.4.2-mac-x64.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "UQ8HT4Q2XM",
-        "sha256_arm64": "afd9e366aa667061f4bf93322d6fc0efdbd9f48cb7b5400612458ae5db46326b",
-        "sha256_x86_64": "5ed554e5a7e5644f432139e583f2a49d0c73d26d74fbf8532828802a8b763a61",
+        "sha256_arm64": "723cb7a068ccf1a5d5c02bf62fa5e1d79c99bab7ab11ef4cffba682701712f02",
+        "sha256_x86_64": "97ec4d5b36ae5a55c9de90e1f8a912b688e4411862dad283b56607e01caeefb1",
         "blocking_processes": [],
         "vendor": "Mattermost",
         "homepage_url": "https://mattermost.com/",
@@ -9032,7 +9032,7 @@
           "communication"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "meetingbar",
@@ -9753,13 +9753,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-arm64.dmg",
-          "x86_64": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-x64.dmg"
+          "arm64": "https://github.com/agalwood/Motrix/releases/download/v2.6.0/Motrix-2.6.0-arm64.dmg",
+          "x86_64": "https://github.com/agalwood/Motrix/releases/download/v2.6.0/Motrix-2.6.0-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "7VMB56CA56",
-        "sha256_arm64": "48ce1359fc5386b0b15887609875eae30c881a8729b7682d18b1a7b30b9055aa",
-        "sha256_x86_64": "0141f5115d6e8e02286bca4fd09bae93b8fe68fe80505a302e8bcc791194b7d3",
+        "sha256_arm64": "7f0e45070bca742b02f2b7c1ba7ee0f807b1e371a64de98b6798083c2490846f",
+        "sha256_x86_64": "1bc67db8004636289b5c2bae61174a93580be9741d8528d2b39b4cc729dcbd19",
         "blocking_processes": [],
         "vendor": "Motrix",
         "homepage_url": "https://motrix.app/",
@@ -9771,7 +9771,7 @@
           "download-manager"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "mps",
@@ -10809,13 +10809,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/openchamber/openchamber/releases/download/v2.10.0/OpenChamber-2.10.0-mac-arm64.dmg",
-          "x86_64": "https://github.com/openchamber/openchamber/releases/download/v2.10.0/OpenChamber-2.10.0-mac-x64.dmg"
+          "arm64": "https://github.com/openchamber/openchamber/releases/download/v2.10.1/OpenChamber-2.10.1-mac-arm64.dmg",
+          "x86_64": "https://github.com/openchamber/openchamber/releases/download/v2.10.1/OpenChamber-2.10.1-mac-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "5J7WJGPA2Q",
-        "sha256_arm64": "37354708007d21e1bf8a1ec8ddeb75a93be93f50505590d65f2883a308d0b0c6",
-        "sha256_x86_64": "e138ace0c619e1d52ddd3ecc00e9f3605c48a1831a5541c956d935876773bfe9",
+        "sha256_arm64": "0f01745a4a0c24faee23dfbff23e375a949309e192308e3b8541ccc5722efbd9",
+        "sha256_x86_64": "1f76816e7efc0a5cf4fd69ebfd55a6080ee63ddcd283b09e7b94ce8bf2e7d19a",
         "blocking_processes": [],
         "vendor": "OpenChamber",
         "homepage_url": "https://openchamber.dev/",
@@ -10828,7 +10828,7 @@
           "agent"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "openclaw",
@@ -10841,11 +10841,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/openclaw/openclaw/releases/download/v2026.12.10/OpenClaw-2026.12.10.dmg"
+          "universal": "https://github.com/openclaw/openclaw/releases/download/v2026.12.11/OpenClaw-2026.12.11.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "FWJYW4S8P8",
-        "sha256_universal": "63c56bcea378794cd90fe6d435cd3cf9cad6e55094eebb43e4a95c50fc2659f1",
+        "sha256_universal": "e864734bb8b0409a602498d77ddbe5cb075589cbcd7822eb4c4864fc2ed5e78c",
         "blocking_processes": [],
         "vendor": "OpenClaw",
         "homepage_url": "https://openclaw.ai/",
@@ -10857,7 +10857,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "opencode",
@@ -11150,11 +11150,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/osaurus-ai/osaurus/releases/download/1.0.21/Osaurus-1.0.21.dmg"
+          "universal": "https://github.com/osaurus-ai/osaurus/releases/download/1.0.22/Osaurus-1.0.22.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "4W8QF9VR2F",
-        "sha256_universal": "e361c7b72bf6f03d6ccf69bfc909e166eed78e53e27fc795a94d5305dc39f648",
+        "sha256_universal": "ae93e75cadca8a7580a5ab5297072f645d82b3cab60e12b3d0b7ffdce9499a9a",
         "blocking_processes": [],
         "vendor": "Osaurus",
         "homepage_url": "https://osaurus.ai/",
@@ -11166,7 +11166,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "packages",
@@ -11238,11 +11238,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/ParetoSecurity/pareto-mac/releases/download/1.52.0/ParetoSecurity.dmg"
+          "universal": "https://github.com/ParetoSecurity/pareto-mac/releases/download/1.53.0/ParetoSecurity.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "PM784W7B8X",
-        "sha256_universal": "b494328fcb8f8feb6c20251add31eadda3e6736cf82617e59a5ac392f550ad4d",
+        "sha256_universal": "dedb5255b3049830ccbf1c1b45fd1554e937e0b50e2feac49e7d6f3c73d69616",
         "blocking_processes": [],
         "vendor": "Paretosecurity",
         "homepage_url": "https://paretosecurity.com/",
@@ -11254,7 +11254,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "parsec",
@@ -11300,13 +11300,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/getpaseo/paseo/releases/download/v0.21.2/Paseo-0.21.2-arm64.dmg",
-          "x86_64": "https://github.com/getpaseo/paseo/releases/download/v0.21.2/Paseo-0.21.2-x64.dmg"
+          "arm64": "https://github.com/getpaseo/paseo/releases/download/v0.21.3/Paseo-0.21.3-arm64.dmg",
+          "x86_64": "https://github.com/getpaseo/paseo/releases/download/v0.21.3/Paseo-0.21.3-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "99ZMJMKU9Y",
-        "sha256_arm64": "8cf6b5e6b6f193f0c84872af0ab489f6a4d81886ce5c2a2ee83e1ea3a89c7ef4",
-        "sha256_x86_64": "7f748c8d364804e34aac339b9b9fa83b1710ee5556a82aabb1b0b87e029859db",
+        "sha256_arm64": "8bfb51b25d899340875b4b927cb33629328a20c51ee0255453a3489b4cc2b859",
+        "sha256_x86_64": "47bc56bec4bb2bd09c841dca8d1c70d43c7a53021ea3a6848029f2b4679ef804",
         "blocking_processes": [],
         "vendor": "Paseo",
         "homepage_url": "https://paseo.sh/",
@@ -11318,7 +11318,7 @@
           "notes"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "pdf-expert",
@@ -11820,13 +11820,13 @@
           "json_pointer": "/changelog/0/name"
         },
         "download_url": {
-          "arm64": "https://dl.pstmn.io/download/version/12.40.4/osx_arm64",
-          "x86_64": "https://dl.pstmn.io/download/version/12.40.4/osx64"
+          "arm64": "https://dl.pstmn.io/download/version/12.41.0/osx_arm64",
+          "x86_64": "https://dl.pstmn.io/download/version/12.41.0/osx64"
         },
         "installer_type": "zip",
         "expected_team_id": "H7H8Q7M5CK",
-        "sha256_arm64": "f099ac32f0803709a3f1929a19d788778446bc499b8910edbf3a8d81fb1bd305",
-        "sha256_x86_64": "4869fbce02d2a8b8e37de1f4ed93b3e3dfa40ebff5eeed6912f6466e53dbd602",
+        "sha256_arm64": "4600ec1661dffe4b7fc3d08b7503c37699d12f7f171c75373247811666cf6726",
+        "sha256_x86_64": "551197eb56e9798a25b8d5558573e2a258bad4c14439ce469fa263aa69b67b8e",
         "blocking_processes": [
           "Postman"
         ],
@@ -11843,7 +11843,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "postman-agent",
@@ -12751,13 +12751,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.10.2/Redis-Insight-mac-arm64.dmg",
-          "x86_64": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.10.2/Redis-Insight-mac-x64.dmg"
+          "arm64": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.12.0/Redis-Insight-mac-arm64.dmg",
+          "x86_64": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.12.0/Redis-Insight-mac-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "UUK47G4BAZ",
-        "sha256_arm64": "0fd7a18c8c6ba4fe0985b0d30c21fd7b55facb41499dff1e7cf3d58a9cf5b743",
-        "sha256_x86_64": "771162bfbebe76b80eb324324dbcfa06ffe7f0c8c7a08ab9ea7d637f11bb94c1",
+        "sha256_arm64": "c468fe0049e4bc07b6332079d61c22c70235f49e721c75b6751498c1eab5f7ce",
+        "sha256_x86_64": "b7e3a87e149419aec449cf7085c7bf325f57e88354313d2e6ea85ed4f9423f1b",
         "blocking_processes": [],
         "vendor": "Redis",
         "homepage_url": "https://redis.io/insight/",
@@ -12771,7 +12771,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "reflector",
@@ -12905,11 +12905,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.5/rocketchat-4.19.5-mac.dmg"
+          "universal": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-mac.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "S6UPZG7ZR3",
-        "sha256_universal": "c09ef76d952017a2230c11cdcbbf72acd09025ccf810a6b9155a239e8af4fb6f",
+        "sha256_universal": "6490789c850525c6051b351b0257dee044dab0aa04399e2ddbb17c55eaf34b28",
         "blocking_processes": [
           "Rocket.Chat"
         ],
@@ -12924,7 +12924,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "royal-tsx",
@@ -13426,11 +13426,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://download.shapr3d.com/mac/Shapr3D-26.230.0.12636.dmg"
+          "universal": "https://download.shapr3d.com/mac/Shapr3D-26.231.0.12704.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "3S68S4FLA7",
-        "sha256_universal": "812dfab4877733afcd758d8897613c23932b1ad66dedd3b376b0362ca093c2dc",
+        "sha256_universal": "931c46b49ee68ddf70cb84473153df68f7a5cedc7bca0bdb887fc4274b8da346",
         "blocking_processes": [],
         "vendor": "Shapr3D",
         "homepage_url": "https://www.shapr3d.com/",
@@ -13443,7 +13443,7 @@
           "3d"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "shotcut",
@@ -13738,11 +13738,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-macos-universal.dmg"
+          "universal": "https://github.com/tangency-labs/solidcraft/releases/download/v0.64.0/solidcraft-0.64.0-macos-universal.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "G5QA5U5X2S",
-        "sha256_universal": "34b3871976d9f3fdcb3b225cfb4e33038f5dc020ae5693b268e6e9bf4145dbdb",
+        "sha256_universal": "b9bdcbe17f6b481494e4437ef77734c94e1f99aa196edd1eff50328498cdf77d",
         "blocking_processes": [],
         "vendor": "Tangency Labs",
         "homepage_url": "https://solidcraft.io/",
@@ -13755,7 +13755,7 @@
           "cad"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "soundsource",
@@ -14642,11 +14642,11 @@
           "leading_version": true
         },
         "download_url": {
-          "arm64": "https://updatecdn.meeting.qq.com/cos/41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405.publish.arm64.officialwebsite.dmg"
+          "arm64": "https://updatecdn.meeting.qq.com/cos/56832c6f3b6245f9827f9ca0c8c296ec/TencentMeeting_0300000000_3.50.0.440.publish.arm64.officialwebsite.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "88L2Q4487U",
-        "sha256_arm64": "8f07a7307f97987271e30524e090fe64fd00460687bd22b1e5dfdfcbd3f9eeb1",
+        "sha256_arm64": "02d6f05fb8e7ee9840fac12b01d3e4a85ddd07d07cedd6611934cab62c49438a",
         "blocking_processes": [],
         "vendor": "Tencent",
         "homepage_url": "https://meeting.tencent.com/",
@@ -14658,7 +14658,7 @@
           "video-conferencing"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "termius",
@@ -15404,11 +15404,11 @@
           "leading_version": true
         },
         "download_url": {
-          "universal": "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.0-2026-12-11-ec171bfbac.zip"
+          "universal": "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.1-2026-12-14-7641550973.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "DQYU7DR9Q7",
-        "sha256_universal": "ae1ee4de422ba60e56833fac1d90a4d2e8a8bdea0aa888589a9207101837f50f",
+        "sha256_universal": "92ff91ef1252c7fea6e6031fed5f28f57be868dea019ad3957b2387d63c19be4",
         "blocking_processes": [],
         "vendor": "Tuple",
         "homepage_url": "https://tuple.app/",
@@ -15422,7 +15422,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "twingate",
@@ -16658,11 +16658,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true"
+          "universal": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.27.1.14&extension=zip&configuration=Release&branch=master&is_buck=true"
         },
         "installer_type": "zip",
         "expected_team_id": "57T9237FN3",
-        "sha256_universal": "727369b9efeb41e4cc2daed74ec54c15219e4b34503692386da5c63557b3118c",
+        "sha256_universal": "55f6b26a7b04caa2ee6fe33d9ac5c19734ab22fa4251132765d2957cfce6c3ec",
         "blocking_processes": [],
         "vendor": "Meta",
         "homepage_url": "https://www.whatsapp.com/",
@@ -16679,7 +16679,7 @@
         "relaunch_apps": [
           "WhatsApp"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "whimsical",
@@ -16793,13 +16793,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30313/WPS_Office_12.1.30313(30313)_arm64.dmg",
-          "x86_64": "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30313/WPS_Office_12.1.30313(30313)_x64.dmg"
+          "arm64": "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30324/WPS_Office_12.1.30324(30324)_arm64.dmg",
+          "x86_64": "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30324/WPS_Office_12.1.30324(30324)_x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "YK4WKE5WAM",
-        "sha256_arm64": "64e68dd6e571a9538b66851061f15879d25e7198064add76b91acdd2c45645de",
-        "sha256_x86_64": "83f70b1c7d1b7c76ce73d0e06c1f50174acd03f0ba24aaf5e54581ffb6c3cd6b",
+        "sha256_arm64": "bcc843fdbd0193bfde4d4b9825cd92fa2537806798e6273e1a30bef5bd801c2b",
+        "sha256_x86_64": "2074faf3f99d6aafe8888a49403922c33ab12bb3e4d8c40ea18e8c41c99f351a",
         "blocking_processes": [],
         "vendor": "Kingsoft",
         "homepage_url": "https://mac.wps.cn/",
@@ -16811,7 +16811,7 @@
           "office"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-15"
       },
       {
         "id": "xattred",
@@ -17377,6 +17377,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-14T19:20:13.970443Z",
-  "ml_dsa_65": "ecacf0dd29f81590c575188a0df2d2ae2dd7e440016cf8bb120fb96c1ac6f3bb5de146e9ef2546a41ec578daa6d3b18b2273915af6e6cb18be1feff571088a292c90125dc37f9ba14fa6adb1bc345bf9e4107587dc82b4eac7f667cc3c8de3bd2d44be1720bb62bbb24f0578c344ebbc8d6a9b3ecadb0234daff53ac4faa16d7fa2d0daf04e68b7fcac1fd66f994b52eb5745d54b5b641320c82e61ab0378c5cc86c968739eb372001c0243ffdca3e221c8755264b96469c61cffd9162f266f82d46e90f679f0671ff26fe67d299f5602e2ca3195f20de83b65c1ce176608546cddf0cf49e608f570f1c8de2bca8ad154ed2554b5869c41a8caeb1233485498014adaf5cc57a2db7254571359d4ae8facf3d95cadbdfdf0eb747193a8cea6ca6f8cb4afb0cf243ea76ebe16f2f1b66dcf21392932ca76a8c96f20bc0d6cd940b94331fb08274e9a006a1092d70babe013754a90866dd3ba33141a99bfa6a582615772ba9df9d426e69323c82042a2be11d48977dd648233d7457557a6436fd84f5a93cc35297a3ca7567c5842843f7c2061bd0b3a7a260692a0d68490361982332d4134feee39d62b6844a9f1ef74eff8e61e1f92c9c41bd044a52a573df3ae835ff3310a1087fe64386b87d27ca413a6813832ed4195d238eb550e8c47ebc1052120b76a6e259fd7b8917813b1c4728e2fb6fa5db3b375cd12a2a8c94e3b9b01b31d2c0516f36c17eb98af381a647d72fdc61bf5d2fc3e1df0834218b4ad475f82acd511a783966bef9a75d857b90c333b5f6847b9845a94e04ef7174f84585a8263b9a062283400f8a72e0b61c0f0fdb934e73c8f84bd24cdff5e89dcf4e79014c13bd65e30a6555d02062e4c4fe2065731b022e2845af42dd71f580cf5781f3dd10d0d6bf1114a3eb448a08bd2e590f598b5df79dac1ae958fc0df781412e2919abaf470dcb9d23022c241dead064778108fdac494d85e1433a2679d4ca83280c9cfae88b096c1f500bc4ac805d4dd2eb9864dea4976599d3a98c0fbed2f79eb6fbe643ebc17185a254b9726b15a320168eb41334dbc95379d19d7a56946b05292ddfa6feb848c23418d496ab14d1e062c0f696932e33a96d6e678d4e1ff723a5846066b0576ce474c7b73d5ab83cca6eff40e042e555c853f0af55f9ca51d08e72c6796eae90e3ef6d0612ae430605d8c7751831fd7d4aeb0348fcf8c4b645d968ea448588637e806f3d712374583857cf54c87b2c9848ac98abf9d432a8972805369164a2fde4cebf7325596a09ff9787c4924c321ad3f26a16a2e1cb718c9d7b959a121dfec1bfcdc2b6d7ac99ae7b45f843a8c18e3bc28cefffbf687e3778e013abf19c0c6cf2ec1295209d3bf77fa7e3039c590a98b0cedfa948f9e91912531313f12d10ea5f3a17deaf18aae31e479e102335de3e023d622dfc87c93de9d236bc6fa9a84529cb6aa589c5807df8e946f2bbf9376289398c3deec29cdaa3e64e73180f7373aa94aa42e5939817146004400f8787230bd9a902ff3bb6892d977077a837972a7ebb136bc57d27a9a827a6f4d14c99f14775654acc8ed21139b959010872d7ad1012b6c560abbd2113d7589afd7373de2deab9e3b15e8bddf01e1ed6b611e22d2e798de094fa2db3ec4a6cb3cfb6e6b7ab8333745430c886d1853c4a6ee45901f3024279a8345f932dd0549f8f4afec603a177eaae7e6ee55425794cf60600dae08676ca86938a96d592fa3c533e69563252157ad748827bf0c6a9200e861058d6901b45f19aeff28a6e3a08371784586855fd12d89dd20de065728c06a6795b78ec65c6603bcc298ca5b6e81eb67089f68700521e6b426e00117833baee0883fcdf8b42a8437a8fc5ca581c1c1068e216758772206c369740d543db645529daa4c8b82dfa4cd5abfd20f47f877d5e0fd56f3524cfe28bc40f7f742d8c76b8d775cd58f0392191319a27b630fc0af7ce6095456645da848f4a411c8cc08a794d6c364d22b63577c69afc28e60c710df9ee94c6a656ddb236bde2815f499f5e58970a7dae84c694911141fe4e551d49964afda67117437880a9718ae99b3e3594301dd02e91acd270e33cd12f141f03bc32cd42cecad68ad2af3e0bfb9f9047340ebbdba77dca8c3ca8f7f5522504afb87798ed0cb23701d2be565f603d0e0073e31e7fed66ab57b1a2fd7b450395c02b45f645fbb25fde3cb90ce0757999badceb19aed2a27e1c5fcc9b161b1d164caf7d9810f5a70bad4d14fea8135704b758e0fe216d83584b475081fc2d18ad62870a281084359accb9671ea94e5a6847760b59ce5b469c2a2b42450059f1d98f2146ab0e8570239734a0e1582c851e234c20226029ba01fc2070647f21d6dd658073fef2b8674f3f6a46e78a0bd8e955e816c324632b4d266b4dfc06d31db7ef4a6efcb6b2e45a60bf6325aafcab48a76af0c569139b18248709bd08402695cfb4607486439d4ef2f0f56357c68f28351779f4acda5f77af5568d416782c746254ab53a3ebb4bf1da882dab9ff197184d0a5c8819ad6ec6f3bfd3b456f61f623c6727cdbce56f9a77d83c86c78fd4afb3258a5b631a0f12f269defb66e9efba3db55da27914a9cc8393af1d68c12be829123998c7985008f56cfeaf384fac28a3f901bbf155e827b25f4db59b5028ab2bfe60bb54702747122965528adee44d9e04a321b220d4e8ef2c7f4240b5e6c29b6cc76d2bb7737e6fbf689b38918ca52daddffdd54cec007df1471dc5b4305f1a98a57c414bde8b8e83dabe190be594f14650880800e43d3cc9a4fd4c43eb55b91075757f476b5bd7107f357cc896b3d3dcb6062b40e02e1c04475b6b7887b8e34d8c7456136813604d2dec5d6452d27d35496c86f3ef516f944b1bc728c429a6180eddf8ace53dbb97ef1d42f675a95ec4cf569344f914c881a413e1930dccad4e224c4ac393267d7b39dd0429668f23d96be482101d51a44d52df9848bfad1609a2a66b8916986084642b5f1196e5a1f14048a5de83f70a9474f2d45a15c605b87ba956934600dec08ba02990c4e0973fcac35531a1297e213bdde82c020bacc6cad34cabd21f839cfe980c462bc05c4764a2f72eba17b91fde9223be05e526dde590bbe073702de6e2f3e7ebee7aa7c6137f4619e684c6347b4b6bbd2c0dc1c5d161eb86a557d41dbe5b86d9e68e10220d0adcff18011a5c33294d4c3db1c66bd041cd8de267744a4d9be81a49d70191d15de7924462ec336a249b6eb5cccbaf58eadc6f070e7988fbfceac7a2ea5a1e36406870b33cf229fb7343c4edb93227fcc8fbf38043c1b7f3c7e3510c2edff1ea6b494564a83f96112f54398b0e8f57508b8fca1047aad553bb06e1fc08488eaa16825776f7353cc35162382a729380ff703fd9b443abd8cce55d79b3641f7e9d76075e71898ee48cd4152444ba0c75dffc256724096f9260e195fd7c66cc39ec9153419b346319adec66441d3107ee7e2eccf0d3123a507ac6e2089cb6f49b55b497cedc9d7b5c6e4e2eed04e1e134557d542896cc8791b996237d6fe2c15dff85d142ba2cc3748cdf01dc99c2aed874f4b77e2cc2ed0c23bc5aa55b03a92fda6f2cac6d256474dd0039ee08df918848f34cdc363f32fc127371a7bdcc5057fdf1890a6a23999d1b1b25b2740b158c997b5656c966a1625076ee8edf0bbf5aa59f5a90ce0629b61cc68226a2f21ef005a2bfeee44b9c52d51f388e2c26a7ae737d6fedbfa18ae7db6d6b737b2530bb8fe2158c63ef40a54c362a68081300d1649b02e7b28f12e62a871a908ecfb3d9e12f87a869f8dc04f51f453132d4c06a576be7b68f86c5dd7496ece6fda42f915135b20b7dc8e913c62f15213b0761722032cc9e4cab3393ea6aae1bd7e3b0f818efac8b2fed57eccb2be168e3f730fc8bad07eee7e9bd667cdf6bfb8a4304cf0d18f928d5cfbd6c97def9a23f985a1dc04cfa7a3a79b3fe504187ed4ced29f3b4c78e7c407a8b6b84b869b147665758f984af261c8e5ccdaf66c7142ae598a92a0bed9920297153bb0201bc602dc045d7c23fbd71aa94de16210ce660fbeb1ec271105f9fad55e14586e91068d0f090092078fbd1f144790281c2924bad365bd1ac9c5498b5f6617b0044b95d4a1edfc1f5eef83f0f2825b9fd443d868a207b1d498a3be67820821026ef30709b261f43874529c10cc9edfa0769a18b1f1733f9528c16d4e099b5da65ac4a3bf9ad0e6fbef34bc92fc42f5937d1d048b830f97eb34422b1190d71034ae18e2323adaa6abf47082af27a884dbfa93bfae6af5c0866662222ff51c30d3801d4d5f2f599469062fe824886af2ea1bf27fe77b35a22c4256c59e5b6b6259eb5496c8c56bd853fa0d4b3fd28f335283c28a586871f2ad30a8395783b579c892c947465725b09536ceb23c98db13d3b7fa29568ee2108951e5b1ae1e2ff60bcd6b905e227ad481875f37321827f6782df3b561c49d76e8f51253b5f018e52fe9bc66bf035a18d95469629b084353aca430bf87a879d93cb783eeb54ba3848f64561254bec52f84f7a2d972e64295a12538d87fc5e3ab58bd12a11faf1e2f354561739daab8c1c5d9e7081224353a3e6794aceb020812202327355c94bd041c3868849ebbcdd8f84e9b9c9fbdf3f400000000000d1417212b32"
+  "generated_at": "2026-12-15T00:50:04.66237559Z",
+  "ml_dsa_65": "ec2905fe6ca96bb44c68a396b6b42574ef7478aadb04241b5423a4f813c13988e951ec882d2b00928d48f12b8b4f77780791f7ba1f9ee6dab2a649e0e2b0e2ace957bdb7edbb29e545b6f82faa0200728f218af890d8aaf99c942d6a048a415fb91e5d720031fae2cce04bdb3b7c2753c77010ac7cd94e508399f71189a45dccb5257b13dd2d23da8453f7013d0486faa1acfcf5d106aebb5349a608bd85c349fe3b4a81cf3bcce7de16ed876c1c2e227b8598abd81aa36b6e41ded881340bbf611b9c339e3fa25b8b4ca71820b1adb2482da203ee3cb358c5fda9baee5e6f1372ec1303ed21054bd494a177ad41de62027a1f4eb6df478b7f72fd64285349964d37e56a74d48211d06fc4517abc50d9c01c14a5bd7bfbdd2a8002f782d65b5fcae3d5f569a5204a84000ef0501907d1403715834686d1c673dbff9355b8c8110509360e306cef0381878c785db5c1d609781b52c0ea035084c06b2089448e184decf658ca936e114b73b27693aec5d7198c38321ac9b60ee78e029a5e6982525dad423c3212859c0e61d24fe1bc0bb647264b34631375b904f7dcc02de867338d46c2dfaaa9d270dc47b2b7a796a616b4b213e840ef390223f8d9050dae156d35e5e67589eb4a4548d783a63a73e9d18d581996713b42392fbf91a32f9a99a6bf91b7ec8ca9e149a488de1f8a99d5fc3f8825517c57f599171e70a6f67f1c414c2a0149630a396a730f9363b2d44386b80fa4ee85a69828530f88c09d4bcc340f2885bb76e669b8869129576b488710b8501c6c34b678acfe4d0c54be6c0f60cd19134b217d71b7e19cde3762e0dc29afa87f2980562686a4748f991a5c2784261828d2554a392d55ade13b9780b16df1441622831d6d52f7f3218d61fe06216b26a3c2ac2c014e3ce9e45aafcc5b6af9677394334236f7e5e91cbb1287d45f56dd749c1e135bbd4e72d37b1c49c5e4f74fe4281ff7d943467f50e995d5be6ca5e82db07f54a1416ee2a82fa6f2b468d7c8716a8cb65a2212b2b5368079645cf17a63e10be4ef8d3edab109d372b38d2c36c4cf5f6b0ed728af0c62d895a0daf82059eb23d0bb7b67eced3649653b9ee39ba0c1fe5d8c030ac68d2eb402c73e71fb69c439b32e5f05cdf9bbe53723ecb37c2dceed9787456b7975fd43b8db15d5b5656a1bcce1df47e9a6d39c5681dd4c150842da60577f77113a38c5ce2380d956bda92103f7ca2dda09c716874cc748df37ab2e7990bf2ecb645f18a4eedda487176f2f20cac967b19c04cef4ce8ba3ccecde43f56ab2e9453bf66c9f0d091963ea8e4ef2ba54a96bd4020f366cf9520cb6a44d6df0c7875ddb6bf16bbbb2a4dd520383d5355484bc0d791d765715a9becdda2e314c6bd9b01f56508180194766ac3520eb9b326cdeab5fd5295670d0c4eda4fa7f211ffdc6bb347b942c77ff12246a2929d397e70cd2a2185254090f378f679324abb70027ec877839a93e63bdb8192fa1471d9ab300677a4462c00ff453c6b69c7fa84e954fe24ec897ed0b812a26bf2e4da3d5ae765c48013a8c5af97db9e1eeef27d7bdd5d049125291569c3242e15c1084c45d4d799ffe2d410b6aa80a8e07b4f87b5cb580cacc9acbfa00527c519ba734b84b5aa0264db31ffe2ac4569e47ddd8076748f31a03358290f4c0738cf5cf6f913ea89ecc475d28336d6baf9af3bad4ec1bc31e224897b987ec8ab1c29cb7d9bd9cf263b2a751715be5c3cab805fc828af46b8a6c212b33652526998f3c6bcfcd6c3233d0c08a3858bb6a65c47db6cc39e5e07f31eebbe5b3fdb795a306793c8d2919333f6f3d4cab8bbd2f559e89545c5cd6b18582fe71a578c361f654e3fac00d3a8bd41447fdeeb7324534463166eef2e6c4a6066aec0d5c663636a8bbec22015a81a20bea0643707a744aa6e28b47e5b3e9964c59df389334e403a7392f682cf067fe7f236c61b2af0bebbae553cce07e8356c902bc27be486f11bdbaa7bde6a7860aaa29e4bf32cdb6e671e2358b2c747902e240ea4acebb9eac21018227ba5a3b6932e5dbae45000bcbaf90b228318b28ce23fd43a1245ec5756081d44b59489a805185650aa0b36f30ff4210538727058cff7aeb7f1d39ae8c8c9978bb55f943bffea1844b325f0d049da06beabeab7df7398d7a73ad0655f22430d8b18b3fbee9b98b09d0c60af7fe9b685e5737aad9966ea9ab849a249f411191e56b45da82405fd350ca194e65c6639c786bb921abf7d4772f9b29e8a1db954a931cae4a4ebaee53207fc91e6d5c14ed82a7d66e576ee593a908d5cecd4e403fcc59fe1c4c18dde527221f31f5be35d1cce80f9b42c000b98e182e7b71c9e42447cbf729e943e9bfd3e51c15aeb276991442a2ca38aa2d80799a93940e68c7555fdc0d024452f7430837d755ad47c8be2777db5a4b0e7bf8f6e216fbfa3c026243ed322f24e8f1dab27d977241299d6df2bffa525d431b9bf12118a62c0aaa7b353601ca80c1e4615ecf18fdcbeaaf1cd0a7dd5dfc4106b8db1dfc57b5604e5c3a236921c6dc399c1a6270accca1c1dad05641ffc2e1ea325e7b52b3f6fb23e65a4c32a85ee6766f4d16c4641be69271a45b052abc493ae38c213bc265b0d5395a02685b1ae0754733491152852a390ab9cdf85123f4315e11ce76e1e6d23da3a088cc692e2ea0b8fc34735a3ef762d71f158a2eeda5e13c37f9e8c31037db94ff07ece12f0e8c0b12779a6d66303ae3edd7aabd703c6d90313f9e873190251ed1b6fb0c4093282cbc196cb26d5dbbab24d5c9a7cea1c3b2dd175937969c1f338820e3cd1b5932e5fb2d542c9d2678b91ca73ed79c49dc309adcb90db7142bbc1e31c3a8a8e901d86dcec4373b436550246555a6e6040f3e3a7b8207c3b122e6dcd6d90b7963b069017cb74e041139d5eb5c1f9e7c63646fe7ca7ba8255325ff321837f1b5a2cdc3ee6a3414d0b2187cf5be37f7aad82afe0afbdf35e98bf1e6c2c0ecd75368c47a90a9efd602528de199ef2aca87d0a1a9b911d62b0eca6610b8af5e0071983ebb788eb29928f6bd85c5b0d6e2db8d847cc9901f15439ba9286660b8672ebf733c6b5c944c0211d1ea87f0851047e273c7ebf79ff41a547d0280234a542f028f23662ec3521cb8ff2bfb9333aad82b2ec876cbec933936b3cff72044eb6924e18f60f185b99bc864027c9c465076cdc3e975927b5abf1c55f53f8e888d325d16ae54435ca7abea2e852c94c3a37c288df305ff7ff118587cd6624affda9ec89331e37ee70c4046bf122be9a7e63da64b1c18144131b88e7bd20e29cb8bfeb9b1efd51cb447bc37ba4e07e78031f0b8e54db85e898e054dde9654a1e48c896cb89b3973d6f129955d36fe55fa4a5c506dfe0c7eb7e030c1402cb67e0fa2dd5028b6e6537aef5e5b0c7942a8c46057f32d4324d2c4691803e3afecc17b32e0b48a9bc59a5b6d0041c281ddecd3e4f7f3051a5370821b17947caaba552202e2dc172863f0cdf03acf4783678254706d9ffeb84fd19699abb2a4fac11ab03ea95f22fe07f11d02e4f12455197dedb56cd16a9350f769378d110046f71fc5a630815b2b7704b52ce296b847ed29a9e285db66284a2903cdba8c0048fea00dd9683cf86a91c5b3bf20eea0571fab35d780d348f2693b4b4662a917b616f048d89144b5281962e757f3eeef385e6ae9fc5483a14c8e58f1ed39d369d73f86b99a4ec6ce7adbe00e1bd1b152c912735b95524964f20a04ccf1248e8fc800f2154b95047d8f02f774f077a3b9320409545952208880268a90982ee9b888ac0447e5f8c1c4f827c717f909a704398ea577c700d9b0732bab2bffd387fc9868b6454b37561ca1023b8c3c9c0a096bcbed393737933f37148e8a448bb53dfd8723162d6fb73e954fdf27819a85bac25a5bf977c97ae68ded804e083356770bc61e1023c1c7698473fd0bfdf096065614df4154d3c215b3533757ce9c34fec325507da29860de1ca2362b855b413c31438050f485e0aa43921e2d65113f327c0708b05110470b0336531849e3f0d79751285ee6cbe72bb13e5da17b6a0bfced3ea6c525fc757091d00e8e67db298f983bb9cb338e12db75d9bef17bd4f1dc1492e4001944153b19395caf14836b59505c09fc0549d0497f39f21249407076a8b1daa2e98b7887c184712d7ba186bea66bf4b23f9f7e9f7e56d89b783ab879fe6070c9e39e69607362244d321243a5058cee757223665edf74bde6ee2ba0e9efb26a4af9fc2a4b1cc52b7b3cf24c69a3ed96feb217c11f7e426b01c6d002bfba725de68fb714f165a5bfaeef2d3396e35c86830536a224e5f99f55f8e819966b11cdb5ec1b5e1fcfe1eaf7e1a490045b0f76559077b04aa20a23544e6a7b8acfc307eb45be173390de6f9f5b0e72a400a0daec411e1eaff8a2f1d9cc50f99cdf450d4449982ae5e63e7c2d6a076f4278c782f5b26cb84e3c62fd72dbde792a764df415420155c33cf8bb7451d5ff02dac5f196432e093d68fc0659f80b1f452b34bd075c683a2cfdde64d795d102bb9770ee212a33b409bf93f17dd357862eca00194cb919c218a6821a2d4652648ba9c3cbddf4133762d6de053c818a9fed0d2326505972cee2205283969bbdbee50bf40000000000000000000000000000000b10161e2628"
 }

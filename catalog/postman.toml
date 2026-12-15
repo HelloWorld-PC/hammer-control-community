@@ -6,9 +6,9 @@ installer_type = "zip"
 expected_team_id = "H7H8Q7M5CK"
 blocking_processes = ["Postman"]
 
-sha256_arm64 = "f099ac32f0803709a3f1929a19d788778446bc499b8910edbf3a8d81fb1bd305"
-sha256_x86_64 = "4869fbce02d2a8b8e37de1f4ed93b3e3dfa40ebff5eeed6912f6466e53dbd602"
-last_verified_at = "2026-12-13"
+sha256_arm64 = "4600ec1661dffe4b7fc3d08b7503c37699d12f7f171c75373247811666cf6726"
+sha256_x86_64 = "551197eb56e9798a25b8d5558573e2a258bad4c14439ce469fa263aa69b67b8e"
+last_verified_at = "2026-12-15"
 vendor = "Postman"
 homepage_url = "https://www.postman.com/"
 support_url = "https://support.postman.com/"
@@ -19,8 +19,8 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/postman.png"
 logo_sha256 = "31982998693702c0f90a831e9ca756a671d6819dd16ff6f7f57d058c0cf9d725"
 [download_url]
-arm64 = "https://dl.pstmn.io/download/version/12.40.4/osx_arm64"
-x86_64 = "https://dl.pstmn.io/download/version/12.40.4/osx64"
+arm64 = "https://dl.pstmn.io/download/version/12.41.0/osx_arm64"
+x86_64 = "https://dl.pstmn.io/download/version/12.41.0/osx64"
 
 [version_source]
 type = "vendor_json"

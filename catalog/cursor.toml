@@ -9,7 +9,7 @@ installer_type = "dmg"
 expected_team_id = "VDXQ22DGB9"
 blocking_processes = ["Cursor", "Grok Build"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-15"
 vendor = "Anysphere"
 homepage_url = "https://cursor.com/"
 support_url = "https://docs.cursor.com/"
@@ -22,7 +22,7 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cursor.png"
 logo_sha256 = "6b7079aa75f64143f6fd7fd1bf116c10eba26795be55e2865c7b0ee0e5ad652e"
 [download_url]
-universal = "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg"
+universal = "https://downloads.cursor.com/production/33714e40ca193af7d35bce37ea8f21bc8f26ec32/darwin/universal/GrokBuild-darwin-universal.dmg"
 
 [version_source]
 type = "vendor_json"

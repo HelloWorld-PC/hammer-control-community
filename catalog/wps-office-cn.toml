@@ -13,12 +13,12 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wps-office-cn.png"
 logo_sha256 = "9fcf45640ddbf86b1cc114e335ecac36a0cbffce521138a2ee054da6a4b672b6"
-sha256_arm64 = "64e68dd6e571a9538b66851061f15879d25e7198064add76b91acdd2c45645de"
-sha256_x86_64 = "83f70b1c7d1b7c76ce73d0e06c1f50174acd03f0ba24aaf5e54581ffb6c3cd6b"
-last_verified_at = "2026-12-13"
+sha256_arm64 = "bcc843fdbd0193bfde4d4b9825cd92fa2537806798e6273e1a30bef5bd801c2b"
+sha256_x86_64 = "2074faf3f99d6aafe8888a49403922c33ab12bb3e4d8c40ea18e8c41c99f351a"
+last_verified_at = "2026-12-15"
 [download_url]
-arm64 = "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30313/WPS_Office_12.1.30313(30313)_arm64.dmg"
-x86_64 = "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30313/WPS_Office_12.1.30313(30313)_x64.dmg"
+arm64 = "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30324/WPS_Office_12.1.30324(30324)_arm64.dmg"
+x86_64 = "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.30324/WPS_Office_12.1.30324(30324)_x64.dmg"
 
 [version_source]
 type = "vendor_json"

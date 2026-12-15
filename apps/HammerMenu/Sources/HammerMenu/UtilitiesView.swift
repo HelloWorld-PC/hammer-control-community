@@ -17,31 +17,38 @@ struct UtilitiesView: View {
         case blind
         case manual
         case category(String)
+        case largeFiles
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-                    switch route {
-                    case .home:
-                        home
-                    case .blind:
-                        blind
-                    case .manual:
-                        manual
-                    case .category(let id):
-                        categoryDetail(id)
+            if route == .largeFiles {
+                LargeFilesView(model: model, onBack: { route = .home })
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+                        switch route {
+                        case .home:
+                            home
+                        case .blind:
+                            blind
+                        case .manual:
+                            manual
+                        case .category(let id):
+                            categoryDetail(id)
+                        case .largeFiles:
+                            EmptyView()
+                        }
                     }
+                    .frame(maxWidth: 720, alignment: .leading)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, Layout.horizontal)
+                    .padding(.vertical, 12)
                 }
-                .frame(maxWidth: 720, alignment: .leading)
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, Layout.horizontal)
-                .padding(.vertical, 12)
-            }
 
-            if showsSelectionBar {
-                selectionBar
+                if showsSelectionBar {
+                    selectionBar
+                }
             }
         }
         .confirmationDialog(
@@ -106,6 +113,19 @@ struct UtilitiesView: View {
             ) {
                 route = .manual
                 cleanup.scan(preset: .manual)
+            }
+
+            UtilityCard(
+                icon: "doc.magnifyingglass",
+                title: "Large files",
+                badge: "Find the heavy hitters",
+                badgeTone: .blue,
+                detail:
+                    "Find the biggest files in your home folder, see what they are and remove the ones you no longer need.",
+                action: "Find large files",
+                actionIcon: "magnifyingglass"
+            ) {
+                route = .largeFiles
             }
 
             Text("Files are removed permanently, not moved to the Trash. Nothing leaves this Mac.")
@@ -875,7 +895,7 @@ private struct UtilityCard: View {
     }
 }
 
-private struct UtilityPrimaryButtonStyle: ButtonStyle {
+struct UtilityPrimaryButtonStyle: ButtonStyle {
     var compact = false
 
     @Environment(\.isEnabled) private var isEnabled
@@ -900,7 +920,7 @@ private struct UtilityPrimaryButtonStyle: ButtonStyle {
     }
 }
 
-private struct UtilitySecondaryButtonStyle: ButtonStyle {
+struct UtilitySecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 11, weight: .semibold))

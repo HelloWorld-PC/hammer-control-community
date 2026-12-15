@@ -231,6 +231,7 @@ mod tests {
                 memory: Some("16 GB".into()),
                 startup_disk: Some("Macintosh HD".into()),
                 posture: None,
+                health: None,
             },
             "2026-12-12T00:00:00Z",
         );

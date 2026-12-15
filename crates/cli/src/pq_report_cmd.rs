@@ -218,6 +218,7 @@ mod tests {
             memory: Some("16 GB".into()),
             startup_disk: Some("Macintosh HD".into()),
             posture: None,
+            health: None,
         };
         let mut report = serde_json::json!({
             "tool": "pq-doctor",

@@ -5,7 +5,9 @@
 
 use std::process::Command;
 
-use hammer_control_core::{hash_machine_id, AssetIdentity, Posture, Result};
+use hammer_control_core::{
+    hash_machine_id, AssetHealth, AssetIdentity, BatteryHealth, Posture, Result, StorageHealth,
+};
 
 /// Collect the identity for this Mac.
 pub fn machine_identity() -> Result<AssetIdentity> {
@@ -19,6 +21,7 @@ pub fn machine_identity() -> Result<AssetIdentity> {
         .ok_or("cannot read the hardware serial number")?;
 
     let posture = collect_posture();
+    let health = collect_health(&storage);
     let model_identifier = system_profiler_value(&hardware, "Model Identifier");
 
     Ok(AssetIdentity {
@@ -34,7 +37,105 @@ pub fn machine_identity() -> Result<AssetIdentity> {
         memory: system_profiler_value(&hardware, "Memory"),
         startup_disk: diskutil_value(&storage, "Volume Name"),
         posture: (!posture.is_empty()).then_some(posture),
+        health,
     })
+}
+
+fn collect_health(storage: &str) -> Option<AssetHealth> {
+    let battery = command_output("ioreg", &["-rn", "AppleSmartBattery"])
+        .and_then(|output| battery_health(&output));
+    let (total, free) = command_output("df", &["-k", "/"])
+        .and_then(|output| parse_df(&output))
+        .unwrap_or((None, None));
+    let smart = diskutil_value(storage, "SMART Status");
+
+    if battery.is_none() && total.is_none() && smart.is_none() {
+        return None;
+    }
+
+    Some(AssetHealth {
+        battery,
+        storage: Some(StorageHealth {
+            total_bytes: total,
+            free_bytes: free,
+            smart_status: smart,
+        }),
+    })
+}
+
+fn battery_health(output: &str) -> Option<BatteryHealth> {
+    let installed = ioreg_value(output, "BatteryInstalled")
+        .map(|value| value.eq_ignore_ascii_case("yes"))
+        .unwrap_or(true);
+
+    if !installed {
+        return None;
+    }
+
+    let cycle_count = ioreg_value(output, "CycleCount").and_then(|value| value.parse::<u32>().ok());
+    let design = ioreg_value(output, "DesignCapacity").and_then(|value| value.parse::<u64>().ok());
+    let nominal =
+        ioreg_value(output, "NominalChargeCapacity").and_then(|value| value.parse::<u64>().ok());
+    let max_capacity =
+        ioreg_value(output, "MaxCapacity").and_then(|value| value.parse::<u64>().ok());
+    let failure = ioreg_value(output, "PermanentFailureStatus")
+        .and_then(|value| value.parse::<u64>().ok())
+        .unwrap_or(0);
+
+    let percent = if let (Some(design), Some(nominal)) = (design, nominal) {
+        (design > 0).then(|| {
+            ((nominal as f64 / design as f64) * 100.0)
+                .round()
+                .clamp(0.0, 100.0) as u8
+        })
+    } else if let Some(max) = max_capacity {
+        if max <= 100 {
+            Some(max as u8)
+        } else if let Some(design) = design {
+            (design > 0).then(|| {
+                ((max as f64 / design as f64) * 100.0)
+                    .round()
+                    .clamp(0.0, 100.0) as u8
+            })
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+
+    let condition = ioreg_value(output, "Condition").or_else(|| {
+        if failure != 0 || percent.is_some_and(|value| value < 80) {
+            Some("Service recommended".to_string())
+        } else {
+            Some("Normal".to_string())
+        }
+    });
+
+    Some(BatteryHealth {
+        max_capacity_percent: percent,
+        cycle_count,
+        condition,
+    })
+}
+
+fn parse_df(output: &str) -> Option<(Option<u64>, Option<u64>)> {
+    let line = output.lines().find(|line| {
+        line.split_whitespace()
+            .next()
+            .is_some_and(|first| first.starts_with('/'))
+    })?;
+
+    let columns: Vec<&str> = line.split_whitespace().collect();
+
+    if columns.len() < 4 {
+        return None;
+    }
+
+    let total = columns[1].parse::<u64>().ok().map(|value| value * 1024);
+    let free = columns[3].parse::<u64>().ok().map(|value| value * 1024);
+
+    Some((total, free))
 }
 
 fn command_output(program: &str, args: &[&str]) -> Option<String> {
@@ -180,6 +281,34 @@ fn system_profiler_value(output: &str, key: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn parses_battery_health() {
+        let output = r#"
+            "BatteryInstalled" = Yes
+            "CycleCount" = 640
+            "DesignCapacity" = 5000
+            "NominalChargeCapacity" = 3600
+            "MaxCapacity" = 100
+            "PermanentFailureStatus" = 0
+        "#;
+
+        let battery = battery_health(output).expect("battery");
+
+        assert_eq!(battery.max_capacity_percent, Some(72));
+        assert_eq!(battery.cycle_count, Some(640));
+        assert_eq!(battery.condition.as_deref(), Some("Service recommended"));
+    }
+
+    #[test]
+    fn parses_df_capacity() {
+        let output = "Filesystem 1024-blocks Used Available Capacity iused ifree %iused Mounted on\n/dev/disk3s1s1 500000000 100000000 200000000 34% 0 0 0% /\n";
+
+        let (total, free) = parse_df(output).expect("df");
+
+        assert_eq!(total, Some(500_000_000 * 1024));
+        assert_eq!(free, Some(200_000_000 * 1024));
+    }
 
     #[test]
     fn parses_the_platform_serial() {

@@ -18,6 +18,7 @@ struct UtilitiesView: View {
         case manual
         case category(String)
         case largeFiles
+        case deviceHealth
     }
 
     var body: some View {
@@ -38,6 +39,8 @@ struct UtilitiesView: View {
                             categoryDetail(id)
                         case .largeFiles:
                             EmptyView()
+                        case .deviceHealth:
+                            DeviceHealthView(model: model, onBack: { route = .home })
                         }
                     }
                     .frame(maxWidth: 720, alignment: .leading)
@@ -126,6 +129,19 @@ struct UtilitiesView: View {
                 actionIcon: "magnifyingglass"
             ) {
                 route = .largeFiles
+            }
+
+            UtilityCard(
+                icon: "waveform.path.ecg",
+                title: "Device health",
+                badge: "Battery and storage",
+                badgeTone: .green,
+                detail:
+                    "See battery condition, cycle count, storage use and SMART status at a glance, then copy a report.",
+                action: "Check health",
+                actionIcon: "heart.text.square"
+            ) {
+                route = .deviceHealth
             }
 
             Text("Files are removed permanently, not moved to the Trash. Nothing leaves this Mac.")

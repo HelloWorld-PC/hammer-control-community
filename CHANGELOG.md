@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-16
+
+### Changed
+
+- The update window, release notes and changelog render Markdown headings, bullets and inline styles instead of raw text.
+- The update window uses forge orange for the release notes link, download button, progress bar, percentage and error message, with a soft glow and animated progress.
+
+### Fixed
+
+- Update failures show the real message instead of `HammerMenu.UpdateInstallError error 1`.
+
 ## [0.4.2] - 2026-12-16
 
 ### Added

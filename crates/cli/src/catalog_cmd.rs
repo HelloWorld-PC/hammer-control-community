@@ -567,7 +567,7 @@ mod tests {
         let apps = vec![app(r#"
             id = "broken"
             name = "Broken"
-            bundle_id = "broken"
+            bundle_id = "broken app"
             install_path = "/tmp/Broken.app"
             expected_team_id = "SHORT"
             blocking_processes = [""]

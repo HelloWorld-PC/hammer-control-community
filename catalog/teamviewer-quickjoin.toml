@@ -1,0 +1,26 @@
+id = "teamviewer-quickjoin"
+name = "TeamViewer QuickJoin"
+bundle_id = "com.teamviewer.TeamViewerQJ"
+install_path = "/Applications/TeamViewer QuickJoin.app"
+installer_type = "dmg"
+expected_team_id = "H7UGFBUGV6"
+
+vendor = "TeamViewer"
+homepage_url = "https://www.teamviewer.com/"
+category = "utility"
+tags = ["utility", "remote-desktop"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewer-quickjoin.png"
+logo_sha256 = "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
+
+sha256_universal = "7139f81ea018ea11581d2dff50222d34b8fc4aa396f87b84f0b7f9e1ddac7b26"
+
+[download_url]
+universal = "https://download.teamviewer.com//download/version_15x/TeamViewerQJ.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/teamviewer-quickjoin.json"
+json_pointer = "/version"

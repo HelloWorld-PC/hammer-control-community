@@ -11,10 +11,11 @@ category = "utility"
 tags = ["utility", "images", "viewer"]
 channel = "stable"
 
-sha256_universal = "942babe9035e4b186e06b72881589228a4d766adde208343ce7e381e16139c82"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xnview-mp.png"
 logo_sha256 = "401a4c51b864519604273e40e2c8408f1d8f73abf44faea50f83be2b54a24e6b"
+
+sha256_universal = "942babe9035e4b186e06b72881589228a4d766adde208343ce7e381e16139c82"
 [download_url]
 universal = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-1.12.3-mac.dmg"
 

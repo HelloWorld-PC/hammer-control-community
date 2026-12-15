@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macdown-3000.png"
 logo_sha256 = "7157d25e0ef5911b902251e6067aa236dcfc9bcedfc332b37d5beaa81ba0fc7c"
-sha256_universal = "9d24f5d9e84319893854819c8ff148a8933015fba1ab69a2e3b0480a5bff65b7"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "9d24f5d9e84319893854819c8ff148a8933015fba1ab69a2e3b0480a5bff65b7"
 [download_url]
 universal = "https://github.com/schuyler/macdown3000/releases/download/v3000.0.8/MacDown-3000.0.8.dmg"
 

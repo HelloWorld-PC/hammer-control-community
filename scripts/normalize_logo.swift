@@ -36,6 +36,14 @@ let rect = NSRect(
     width: width,
     height: height
 )
+// Vendor badges are square artwork; clip them to the macOS icon silhouette so
+// the catalog never shows a hard-edged square next to real app icons.
+if abs(width - height) <= 2 {
+    let radius = width * 0.2237
+    let shape = NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius)
+    shape.addClip()
+}
+
 image.draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1)
 canvas.unlockFocus()
 

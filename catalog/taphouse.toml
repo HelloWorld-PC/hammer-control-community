@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/taphouse.png"
 logo_sha256 = "41f888372d87f951b9768fe65ec889fd19e673c99922d1f54378b7c749c37411"
-sha256_universal = "99acb1e26a9eb80f761d9676a24c5f005e7aa7b9a9d9ef47b39fada2ee4f08a4"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "99acb1e26a9eb80f761d9676a24c5f005e7aa7b9a9d9ef47b39fada2ee4f08a4"
 [download_url]
 universal = "https://taphouse.multimodalsolutions.gr/downloads/Taphouse-1.5.9.4.dmg"
 

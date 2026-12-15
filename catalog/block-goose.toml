@@ -14,8 +14,9 @@ tags = ["developer-tools", "ai", "cli"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/block-goose.png"
 logo_sha256 = "0a6142f33a8ace66578c1e493d73b4208ce37dd56abd656da93c8018cb7c2a4d"
-sha256_universal = "bf00a2ef2b4be2e4285c9babea885fc94344dd2c761fdaeef65ffb1b59e10cd5"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "bf00a2ef2b4be2e4285c9babea885fc94344dd2c761fdaeef65ffb1b59e10cd5"
 [download_url]
 universal = "https://github.com/block/goose/releases/download/v1.63.0/Goose.zip"
 

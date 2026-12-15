@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kde-connect.png"
 logo_sha256 = "99332c11b1670fb7a515953e11e12bf1e55776899ecda3c74f4e1cc02e257d44"
-sha256_arm64 = "1c6328fca363af229b48b238717ab176747b06b57714e2bb968a041c38ced153"
 last_verified_at = "2026-12-13"
+
+sha256_arm64 = "1c6328fca363af229b48b238717ab176747b06b57714e2bb968a041c38ced153"
 [download_url]
 arm64 = "https://download.kde.org/stable/release-service/26.08.2/macos/kdeconnect-kde-macos-clang-arm64.dmg"
 

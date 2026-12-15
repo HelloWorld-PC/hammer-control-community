@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/plex-media-server.png"
 logo_sha256 = "4be7143a53c251279d9c96f6d8e0d0ff52419827230d267815f49dc23b8e618e"
-sha256_universal = "696a0ef5c971ac3212e178aa69a3bac6d9e1a038327afcc04a9c87654656f0d4"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "696a0ef5c971ac3212e178aa69a3bac6d9e1a038327afcc04a9c87654656f0d4"
 [download_url]
 universal = "https://downloads.plex.tv/plex-media-server-new/1.43.6.11212-fa660d0cd/macos/PlexMediaServer-1.43.6.11212-fa660d0cd-universal.zip"
 

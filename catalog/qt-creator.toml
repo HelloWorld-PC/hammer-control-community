@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qt-creator.png"
 logo_sha256 = "f78774337aa1959fd4cc94401e20fee7dd96ddb79da8e169907803311cd7b3c1"
-sha256_universal = "b049a1d5bb92c7728fad412979be48d14f4142ed57fa71ca2d1444015e598cb7"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "b049a1d5bb92c7728fad412979be48d14f4142ed57fa71ca2d1444015e598cb7"
 [download_url]
 universal = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/qt-creator-opensource-mac-universal-21.0.0.dmg"
 

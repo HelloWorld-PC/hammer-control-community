@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/plistedit-pro.png"
 logo_sha256 = "37d6a9a99bf2252b6459f49760282967b609f4eb454840cffa5e11232261c361"
-sha256_universal = "0ad2f7a4066945b5a67db0667e946748cc4f33858f786554779c54f1a6608c4e"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "0ad2f7a4066945b5a67db0667e946748cc4f33858f786554779c54f1a6608c4e"
 [download_url]
 universal = "https://www.fatcatsoftware.com/plisteditpro/downloads/PlistEditPro_1100.zip"
 

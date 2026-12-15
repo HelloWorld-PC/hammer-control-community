@@ -7,8 +7,6 @@ install_path = "/Applications/OpenCode.app"
 installer_type = "dmg"
 expected_team_id = "5NZ4Q7NXJ4"
 
-sha256_arm64 = "a0c5b7981a1b026d828ba0967e16af62df78311c4cb1ce20cd5206ee8972636c"
-sha256_x86_64 = "91c6dd6d422a39ce6c16aa3556edf70cdaf193c9fa8811c53a730cdc779eeffc"
 last_verified_at = "2026-12-13"
 vendor = "OpenCode"
 homepage_url = "https://opencode.ai/"
@@ -19,6 +17,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/opencode.png"
 logo_sha256 = "c123d8c44fe7753283d80ba134cf4802b040194431e0d4a4ad57b2be8a11924f"
+
+sha256_arm64 = "a0c5b7981a1b026d828ba0967e16af62df78311c4cb1ce20cd5206ee8972636c"
+sha256_x86_64 = "91c6dd6d422a39ce6c16aa3556edf70cdaf193c9fa8811c53a730cdc779eeffc"
 [download_url]
 arm64 = "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-arm64.dmg"
 x86_64 = "https://opencode.ai/files/bin/2.5.1/opencode-desktop-mac-x64.dmg"

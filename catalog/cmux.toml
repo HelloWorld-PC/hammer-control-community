@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cmux.png"
 logo_sha256 = "f84d9aef1d28ce821f7bd26ae01bd6ca473eb876184e3ab6ea0fe4e0dece7634"
-sha256_universal = "18e8848e19d4e08ff0aefb30f180fdb3eafb3f32f0b361394351a58e505d397f"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "18e8848e19d4e08ff0aefb30f180fdb3eafb3f32f0b361394351a58e505d397f"
 [download_url]
 universal = "https://github.com/manaflow-ai/cmux/releases/download/v0.65.2.2/cmux-macos.dmg"
 

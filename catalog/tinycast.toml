@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tinycast.png"
 logo_sha256 = "0ba6642cad52ed35e19def9a38944119976503fa9ec8f7e0406c14a0c17fe72a"
-sha256_universal = "50f7c2aebf694f812835c1f5d365c7ba4bf834661214e6b8dca4698be4e62dcc"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "50f7c2aebf694f812835c1f5d365c7ba4bf834661214e6b8dca4698be4e62dcc"
 [download_url]
 universal = "https://github.com/abue-ammar/tinycast/releases/download/v0.19.1/Tinycast-0.19.1.dmg"
 

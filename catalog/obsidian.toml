@@ -6,7 +6,6 @@ installer_type = "dmg"
 expected_team_id = "6JSW4SJWN9"
 blocking_processes = ["Obsidian"]
 
-sha256_universal = "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4"
 last_verified_at = "2026-12-13"
 vendor = "Obsidian"
 homepage_url = "https://obsidian.md/"
@@ -19,6 +18,8 @@ relaunch_apps = ["Obsidian"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/obsidian.png"
 logo_sha256 = "344f6b833b3960872d22f77fa9a9cf9d7abc037765c09ec7e48bca88bb73800a"
+
+sha256_universal = "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4"
 [download_url]
 universal = "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg"
 

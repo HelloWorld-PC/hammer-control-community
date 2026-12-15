@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ubersicht.png"
 logo_sha256 = "1b7612afc983cf60cfa86d451f5ca7e306e15246dc60a70e87a614ae571b0669"
-sha256_universal = "39db5e0abf03f6390992511c946c19b97a89f84ebe2ac87219ebf921fffb972b"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "39db5e0abf03f6390992511c946c19b97a89f84ebe2ac87219ebf921fffb972b"
 [download_url]
 universal = "https://tracesof.net/uebersicht/releases/Uebersicht-1.6.82.app.zip"
 

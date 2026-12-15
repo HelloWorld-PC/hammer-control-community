@@ -16,8 +16,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/duet.png"
 logo_sha256 = "24137e2e75a10b93923b98183c004170c8b7cddd4ee2e12770cac85e993e405e"
-sha256_universal = "2edcc20b4238f1490579595956c1e18dfd441d0e6abbb69c9cba788640e80ab9"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "2edcc20b4238f1490579595956c1e18dfd441d0e6abbb69c9cba788640e80ab9"
 [download_url]
 universal = "https://duetdownload.com/Mac/3_x/duet-dd-3-20-3-0.dmg"
 

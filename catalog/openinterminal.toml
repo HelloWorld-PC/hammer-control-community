@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openinterminal.png"
 logo_sha256 = "4ebb4b8e383cfb89040e50aaf60e102d8a8edcdf3506982e19703dc1c941e843"
-sha256_universal = "14df8720783492fb430237e221604ac332f1025b1d51019e230b796daa387765"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "14df8720783492fb430237e221604ac332f1025b1d51019e230b796daa387765"
 [download_url]
 universal = "https://github.com/Ji4n1ng/OpenInTerminal/releases/download/v2.3.9/OpenInTerminal.zip"
 

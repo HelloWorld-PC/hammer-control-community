@@ -13,10 +13,11 @@ category = "security_agent"
 tags = ["security", "vpn", "openvpn"]
 channel = "stable"
 self_updating = true
-sha256_universal = "8bb0f38b44c69a6c0ab4a3959d6091e5d3682af4019e99c4b79233fdc4ea7cdc"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tunnelblick.png"
 logo_sha256 = "b6c95e354d87b3418f28bc1e23d3f7b7485e917ddb3316508a9c49a3b32fa678"
+
+sha256_universal = "8bb0f38b44c69a6c0ab4a3959d6091e5d3682af4019e99c4b79233fdc4ea7cdc"
 [download_url]
 universal = "https://tunnelblick.net/iprelease/Tunnelblick_10.0.3_build_6610.dmg"
 

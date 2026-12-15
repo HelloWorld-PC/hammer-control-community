@@ -7,7 +7,6 @@ install_path = "/Applications/Xcodes.app"
 installer_type = "zip"
 expected_team_id = "ZU6GR6B2FY"
 
-sha256_universal = "a2d4f182560893ab2b554c09b1fe55e1e88fe6087ac3775717a3996bb8a2fe09"
 last_verified_at = "2026-12-13"
 vendor = "XcodesOrg"
 homepage_url = "https://github.com/XcodesOrg/XcodesApp"
@@ -18,6 +17,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xcodes-app.png"
 logo_sha256 = "3c6005701fe987a9f62864b4134462d02d59862aec584e382bcfef2e5a8478fc"
+
+sha256_universal = "a2d4f182560893ab2b554c09b1fe55e1e88fe6087ac3775717a3996bb8a2fe09"
 [download_url]
 universal = "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip"
 

@@ -15,9 +15,10 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hyper.png"
 logo_sha256 = "683792411d447ac52d8de66f14a681f6a9d26307833857d9afda44871bd647ae"
+last_verified_at = "2026-12-13"
+
 sha256_arm64 = "7d2440fdd93fde4101e603fe2de46732b54292a868ad17dbcb55288e6f8430a8"
 sha256_x86_64 = "aa6ab73fdc60f60d428eb0247b270f958e58709249077b5102c7ab24aff19683"
-last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/vercel/hyper/releases/download/v3.4.1/Hyper-3.4.1-mac-arm64.zip"
 x86_64 = "https://github.com/vercel/hyper/releases/download/v3.4.1/Hyper-3.4.1-mac-x64.zip"

@@ -14,6 +14,8 @@ channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/anythingllm.png"
 logo_sha256 = "320e6d3c3bd9bc1168751ca0957b400155ecc38c93d8e0069452cfcf32e41d95"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "3a39688e6a0f94aba8a3192ba3ec945cf1cc84bd2adba9359feef3681c71cc7c"
 [download_url]
 universal = "https://cdn.anythingllm.com/latest/AnythingLLMDesktop-Silicon.dmg"
 

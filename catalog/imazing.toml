@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/imazing.png"
 logo_sha256 = "b8247dee97ff3ba6fed194c4578fc613cc9475d0d5f0a3fb9990b688f8a64150"
-sha256_universal = "c5cbfca9e77c6b639468210cbaa2382bf1c030f15208f92f6fa8cb0e531642e0"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "c5cbfca9e77c6b639468210cbaa2382bf1c030f15208f92f6fa8cb0e531642e0"
 [download_url]
 universal = "https://downloads.imazing.com/mac/iMazing/3.7.0.25729/iMazing_3.7.0.25729.dmg"
 

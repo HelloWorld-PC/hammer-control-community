@@ -16,6 +16,8 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/a-better-finder-rename.png"
 logo_sha256 = "4750a547b197f8c62d68f257888ec50635ab10780b794b1848a6f65b143cefee"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "5bcf670732acceecab4a5b1a03a7a35017a8b7f1de092edb5b455a5837e3bb72"
 [download_url]
 universal = "https://www.publicspace.net/download/ABFRX12.dmg"
 

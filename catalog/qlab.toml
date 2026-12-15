@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qlab.png"
 logo_sha256 = "8ee17ebbb82b385ea858983a42e2f5cedfe1948c54d3c2209f4708d6e6b57bb1"
-sha256_universal = "0e3a2c894f03fdcd29588fa0ac3f632c061f304a83b56fc1971c167c57733a98"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "0e3a2c894f03fdcd29588fa0ac3f632c061f304a83b56fc1971c167c57733a98"
 [download_url]
 universal = "https://qlab.app/downloads/archive/QLab-5.6.5.zip"
 

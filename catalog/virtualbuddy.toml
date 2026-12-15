@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/virtualbuddy.png"
 logo_sha256 = "49e75f0f7f89cc8e4ce0788ff6ee5b5749536bca6e7cf4bb0c3af47891f43d00"
-sha256_universal = "16fac6dddbb012548911c0a6807a882e8df5b5b4897a218923b108aaa333fc63"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "16fac6dddbb012548911c0a6807a882e8df5b5b4897a218923b108aaa333fc63"
 [download_url]
 universal = "https://github.com/insidegui/VirtualBuddy/releases/download/2.2.1/VirtualBuddy_v2.2.1-430.dmg"
 

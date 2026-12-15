@@ -14,6 +14,8 @@ channel = "stable"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ringcentral.png"
 logo_sha256 = "648f721e401e2ff813ca8202e75389f933e44d1887af8caa223a3a55c2b74b4f"
+
+sha256_universal = "eb8e5549f3e01227089cf53392d2cc71ab5e11d58cb2edeeff0dbb36dec2b936"
 [download_url]
 universal = "https://app.ringcentral.com/download/RingCentral-arm64.pkg"
 

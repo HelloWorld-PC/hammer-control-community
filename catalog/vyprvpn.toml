@@ -11,10 +11,11 @@ category = "security_agent"
 tags = ["security", "vpn"]
 channel = "stable"
 
-sha256_universal = "11429f4c5f35a9ffa3086a1b7ee4b9740405e5fdbcd1b912dbbfcc8f54c0ef98"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vyprvpn.png"
 logo_sha256 = "8512882b6b4b3e1ac0fee002b86c5c8e8f1c40809a67ad33b7fbcdc8b219d9a2"
+
+sha256_universal = "11429f4c5f35a9ffa3086a1b7ee4b9740405e5fdbcd1b912dbbfcc8f54c0ef98"
 [download_url]
 universal = "https://downloads.vyprvpn.com/downloads/vyprvpn/desktop/mac/production/6.0.4.11438/VyprVPN_v6.0.4.11438.dmg"
 

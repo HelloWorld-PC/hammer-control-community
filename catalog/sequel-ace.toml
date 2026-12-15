@@ -7,7 +7,6 @@ install_path = "/Applications/Sequel Ace.app"
 installer_type = "zip"
 expected_team_id = "NKQ4HJ66PX"
 
-sha256_universal = "8337d0d45e631bb1850ba33eef596916e5dc99aeb58c623313e4b657482bc2fd"
 last_verified_at = "2026-12-13"
 vendor = "Sequel Ace"
 homepage_url = "https://github.com/Sequel-Ace/Sequel-Ace"
@@ -17,6 +16,8 @@ tags = ["developer-tools", "database", "mysql"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sequel-ace.png"
 logo_sha256 = "9fb79cf310a88fa6bd30a5de9fa3ef8dff3733f332e0f2e9b9fa8cc5a2516c6d"
+
+sha256_universal = "8337d0d45e631bb1850ba33eef596916e5dc99aeb58c623313e4b657482bc2fd"
 [download_url]
 universal = "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip"
 

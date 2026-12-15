@@ -44,7 +44,10 @@ struct Enrollment: Codable, Sendable {
     let catalogURL: String?
     /// ML-DSA-65 key for the environment catalog, from the enrollment claim.
     let catalogPQPublicKey: String?
-    let reportIntervalHours: Int
+    /// How often the agent checks the catalog for app updates.
+    let checkIntervalHours: Int
+    /// How often the agent sends a status report to the control plane.
+    let reportIntervalMinutes: Int?
     let enrolledAt: String
 
     enum CodingKeys: String, CodingKey {
@@ -56,7 +59,8 @@ struct Enrollment: Codable, Sendable {
         case ingestToken = "ingest_token"
         case catalogURL = "catalog_url"
         case catalogPQPublicKey = "catalog_pq_public_key"
-        case reportIntervalHours = "report_interval_hours"
+        case checkIntervalHours = "report_interval_hours"
+        case reportIntervalMinutes = "report_interval_minutes"
         case enrolledAt = "enrolled_at"
     }
 }

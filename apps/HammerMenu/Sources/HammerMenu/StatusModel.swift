@@ -902,7 +902,8 @@ final class StatusModel: ObservableObject {
                 ingestToken: claim.ingestToken,
                 catalogURL: claim.catalogURL,
                 catalogPQPublicKey: claim.catalogPQPublicKey,
-                reportIntervalHours: claim.reportIntervalHours,
+                checkIntervalHours: claim.checkIntervalHours,
+                reportIntervalMinutes: claim.reportIntervalMinutes,
                 enrolledAt: ISO8601DateFormatter().string(from: Date())
             )
 
@@ -984,7 +985,7 @@ final class StatusModel: ObservableObject {
             return
         }
 
-        let interval = TimeInterval(max(1, enrollment.reportIntervalHours) * 3_600)
+        let interval = TimeInterval(max(1, enrollment.reportIntervalMinutes ?? 5) * 60)
 
         if let last = UserDefaults.standard.object(forKey: lastEnrollmentReportKey) as? Date,
            Date().timeIntervalSince(last) < interval
@@ -1376,7 +1377,8 @@ private struct EnrollmentClaimResponse: Decodable {
     let catalogURL: String?
     let catalogPQPublicKey: String?
     let license: EnterpriseLicense
-    let reportIntervalHours: Int
+    let checkIntervalHours: Int
+    let reportIntervalMinutes: Int?
 
     enum CodingKeys: String, CodingKey {
         case organization
@@ -1388,7 +1390,8 @@ private struct EnrollmentClaimResponse: Decodable {
         case catalogURL = "catalog_url"
         case catalogPQPublicKey = "catalog_pq_public_key"
         case license
-        case reportIntervalHours = "report_interval_hours"
+        case checkIntervalHours = "report_interval_hours"
+        case reportIntervalMinutes = "report_interval_minutes"
     }
 }
 

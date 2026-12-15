@@ -71,6 +71,7 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
     posture.apps_current = Some(status.pending_updates.is_empty());
     identity.posture = (!posture.is_empty()).then_some(posture);
 
+    let machine_id = identity.machine_id.clone();
     let context = ReportContext::new(identity);
     let report_id = context.report_id.clone();
     let report = FleetReport::new(context, status);
@@ -135,7 +136,155 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
 
     println!("reported {report_id} to {endpoint}");
 
+    if let Err(error) = poll_actions(&base, &token, &machine_id, &client).await {
+        eprintln!("actions: {error}");
+    }
+
     Ok(())
+}
+
+#[cfg(target_os = "macos")]
+async fn poll_actions(
+    base: &str,
+    token: &str,
+    machine_id: &str,
+    client: &reqwest::Client,
+) -> Result<()> {
+    let endpoint = format!("{base}/v1/actions?machine_id={machine_id}");
+    let response = client
+        .get(&endpoint)
+        .bearer_auth(token.trim())
+        .send()
+        .await
+        .map_err(|e| format!("actions request: {e}"))?;
+
+    if !response.status().is_success() {
+        return Ok(());
+    }
+
+    let body: serde_json::Value = response
+        .json()
+        .await
+        .map_err(|e| format!("actions response: {e}"))?;
+    let actions = body["actions"].as_array().cloned().unwrap_or_default();
+
+    for action in actions {
+        let id = action["id"].as_str().unwrap_or_default();
+        let kind = action["kind"].as_str().unwrap_or_default();
+
+        if kind == "hammer.update" {
+            let _ = client
+                .post(format!("{base}/v1/actions/{id}/result"))
+                .bearer_auth(token.trim())
+                .json(&serde_json::json!({
+                    "machine_id": machine_id,
+                    "status": "running",
+                }))
+                .send()
+                .await;
+        }
+
+        let (status, result) = match kind {
+            "health.check" => (
+                "succeeded",
+                serde_json::json!({"message": "Health check recorded."}),
+            ),
+            "hammer.update" => match run_hammer_update(base, token).await {
+                Ok(message) => ("succeeded", serde_json::json!({"message": message})),
+                Err(error) => ("failed", serde_json::json!({"message": error.to_string()})),
+            },
+            other => (
+                "failed",
+                serde_json::json!({
+                    "message": format!("{other} is not supported by this agent yet.")
+                }),
+            ),
+        };
+
+        let _ = client
+            .post(format!("{base}/v1/actions/{id}/result"))
+            .bearer_auth(token.trim())
+            .json(&serde_json::json!({
+                "machine_id": machine_id,
+                "status": status,
+                "result": result,
+            }))
+            .send()
+            .await;
+    }
+
+    Ok(())
+}
+
+#[cfg(target_os = "macos")]
+async fn run_hammer_update(base: &str, token: &str) -> Result<String> {
+    use sha2::{Digest, Sha256};
+
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(300))
+        .user_agent(format!("hammer-control/{}", env!("CARGO_PKG_VERSION")))
+        .build()
+        .map_err(|e| format!("update client: {e}"))?;
+
+    let version: serde_json::Value = client
+        .get(format!("{base}/v1/downloads/macos/enterprise/version"))
+        .bearer_auth(token.trim())
+        .send()
+        .await
+        .map_err(|e| format!("version request: {e}"))?
+        .error_for_status()
+        .map_err(|e| format!("version response: {e}"))?
+        .json()
+        .await
+        .map_err(|e| format!("version body: {e}"))?;
+
+    let label = version["version"].as_str().unwrap_or("unknown");
+    let expected = version["sha256"]
+        .as_str()
+        .ok_or("the control plane did not return a checksum")?;
+
+    let bytes = client
+        .get(format!("{base}/v1/downloads/macos/enterprise"))
+        .bearer_auth(token.trim())
+        .send()
+        .await
+        .map_err(|e| format!("download request: {e}"))?
+        .error_for_status()
+        .map_err(|e| format!("download response: {e}"))?
+        .bytes()
+        .await
+        .map_err(|e| format!("download body: {e}"))?;
+
+    let digest = Sha256::digest(&bytes);
+    let digest = digest
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect::<String>();
+
+    if digest != expected.to_lowercase() {
+        return Err("the package checksum does not match".into());
+    }
+
+    let path = std::env::temp_dir().join(format!("HammerControl-{label}.pkg"));
+    std::fs::write(&path, &bytes).map_err(|e| format!("package write: {e}"))?;
+
+    let status = std::process::Command::new("/usr/sbin/installer")
+        .args([
+            "-pkg",
+            path.to_str().ok_or("invalid package path")?,
+            "-target",
+            "/",
+        ])
+        .status()
+        .map_err(|e| format!("installer: {e}"))?;
+
+    let _ = std::fs::remove_file(&path);
+
+    if !status.success() {
+        return Err("the installer did not finish successfully".into());
+    }
+
+    Ok(format!("Updated Hammer Control to {label}."))
 }
 
 /// Whether the configured report interval has elapsed.

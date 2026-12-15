@@ -20,6 +20,7 @@ struct UtilitiesView: View {
         case largeFiles
         case deviceHealth
         case uninstaller
+        case startupItems
     }
 
     var body: some View {
@@ -44,6 +45,8 @@ struct UtilitiesView: View {
                             DeviceHealthView(model: model, onBack: { route = .home })
                         case .uninstaller:
                             UninstallerView(model: model, onBack: { route = .home })
+                        case .startupItems:
+                            StartupItemsView(model: model, onBack: { route = .home })
                         }
                     }
                     .frame(maxWidth: 720, alignment: .leading)
@@ -158,6 +161,19 @@ struct UtilitiesView: View {
                 actionIcon: "trash.slash"
             ) {
                 route = .uninstaller
+            }
+
+            UtilityCard(
+                icon: "power",
+                title: "Startup items",
+                badge: "Agents and daemons",
+                badgeTone: .purple,
+                detail:
+                    "See what launches with your Mac and turn off user agents you no longer need.",
+                action: "Review startup items",
+                actionIcon: "list.bullet"
+            ) {
+                route = .startupItems
             }
 
             Text("Files are removed permanently, not moved to the Trash. Nothing leaves this Mac.")

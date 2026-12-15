@@ -1,0 +1,26 @@
+id = "front"
+name = "Front"
+bundle_id = "com.frontapp.Front"
+install_path = "/Applications/Front.app"
+installer_type = "zip"
+expected_team_id = "X549L7572J"
+
+vendor = "Front"
+homepage_url = "https://front.com/"
+category = "communication"
+tags = ["communication", "email", "shared-inbox"]
+channel = "stable"
+
+sha256_arm64 = "3426108da6448cca48cadccd6118bc673cafcf77650413af220556d43cdbf302"
+sha256_x86_64 = "00423238f789ba20bf07dc4d9064c24fd6349ecf2a6d0a3a815c873db52331b0"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/front.png"
+logo_sha256 = "d046c855285fc4e56cb2e6d46a0e9de614677de503b03ac7e29185a3f49ead3c"
+[download_url]
+arm64 = "https://dl.frontapp.com/desktop/builds/3.82.4/Front-3.82.4-arm64.zip"
+x86_64 = "https://dl.frontapp.com/desktop/builds/3.82.4/Front-3.82.4-x64.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/front.json"
+json_pointer = "/version"

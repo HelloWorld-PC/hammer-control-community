@@ -216,7 +216,7 @@ pub use dialog::{
 #[cfg(target_os = "macos")]
 pub use helper_client::install_via_helper;
 #[cfg(target_os = "macos")]
-pub use identity::machine_identity;
+pub use identity::{machine_identity, posture_snapshot};
 #[cfg(target_os = "macos")]
 pub use imp::*;
 #[cfg(target_os = "macos")]

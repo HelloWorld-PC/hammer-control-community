@@ -236,9 +236,18 @@ struct SettingsView: View {
                     )
                     .font(.system(size: 11))
 
-                    Text("Notifications require permission in System Settings.")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.tertiary)
+                    HStack(spacing: 4) {
+                        Text("Notifications require permission.")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.tertiary)
+
+                        Button("Open Notification Settings") {
+                            model.openNotificationSettings()
+                        }
+                        .buttonStyle(.plain)
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(Brand.forge)
+                    }
                 }
             }
         }

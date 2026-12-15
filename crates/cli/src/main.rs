@@ -9,6 +9,8 @@ mod logging;
 mod os;
 mod pq_cmd;
 #[cfg(target_os = "macos")]
+mod pq_report_cmd;
+#[cfg(target_os = "macos")]
 mod profile;
 mod report_cmd;
 mod run_cmd;
@@ -122,6 +124,8 @@ enum Command {
     },
     /// Report the local status to the configured Hammer Control organization
     Report,
+    /// Push a pq-doctor post-quantum report to the control plane
+    PqReport,
     /// Verify an enterprise license signature with ML-DSA-65
     LicenseVerify {
         /// Signed payload string, exactly as the issuer built it
@@ -199,6 +203,16 @@ async fn run(cli: Cli) -> Result<()> {
             }
         }
         Command::Report => report_cmd::run(cli.dry_run).await,
+        Command::PqReport => {
+            #[cfg(target_os = "macos")]
+            {
+                pq_report_cmd::run(cli.dry_run)
+            }
+            #[cfg(not(target_os = "macos"))]
+            {
+                Err("pq-report is macOS-only".into())
+            }
+        }
         Command::Plan { app, json } => {
             run_cmd::plan(
                 cli.catalog.as_deref(),

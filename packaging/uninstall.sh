@@ -111,6 +111,7 @@ esac
 if [ -n "$console_uid" ]; then
   try_run launchctl bootout "gui/$console_uid/$BASE_ID.agent"
   try_run launchctl bootout "gui/$console_uid/$BASE_ID.report"
+  try_run launchctl bootout "gui/$console_uid/$BASE_ID.pq-report"
   try_run launchctl asuser "$console_uid" sudo -u "$console_user" pkill -f "$APP/Contents/MacOS/HammerMenu"
 fi
 
@@ -118,6 +119,7 @@ try_run launchctl bootout system "$BASE_ID.helper"
 remove_path "/Library/LaunchDaemons/$BASE_ID.helper.plist"
 remove_path "/Library/LaunchAgents/$BASE_ID.agent.plist"
 remove_path "/Library/LaunchAgents/$BASE_ID.report.plist"
+remove_path "/Library/LaunchAgents/$BASE_ID.pq-report.plist"
 remove_path "$LIBEXEC/hammer-control-helper"
 remove_path "$LIBEXEC/hammer-control"
 remove_dir "$LIBEXEC"

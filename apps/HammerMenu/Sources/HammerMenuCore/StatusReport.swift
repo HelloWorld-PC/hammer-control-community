@@ -89,6 +89,28 @@ public struct AppHistory: Codable, Identifiable, Sendable {
     }
 }
 
+public struct PostureStatus: Codable, Sendable {
+    public let osCurrent: Bool
+    public let osInstalled: String
+    public let osUpdate: String?
+    public let appsCurrent: Bool
+    public let pendingApps: Int
+    public let filevault: Bool
+    public let firewall: Bool
+    public let sip: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case osCurrent = "os_current"
+        case osInstalled = "os_installed"
+        case osUpdate = "os_update"
+        case appsCurrent = "apps_current"
+        case pendingApps = "pending_apps"
+        case filevault
+        case firewall
+        case sip
+    }
+}
+
 public struct StatusReport: Codable, Sendable {
     public let engineVersion: String
     public let lastRun: Int?
@@ -105,6 +127,7 @@ public struct StatusReport: Codable, Sendable {
     public let managedApps: [ManagedApp]
     public let appHistory: [AppHistory]
     public let recentRuns: [RunSummary]
+    public let posture: PostureStatus?
 
     public var isUpToDate: Bool { pendingCount == 0 }
 
@@ -124,6 +147,7 @@ public struct StatusReport: Codable, Sendable {
         case managedApps = "managed_apps"
         case appHistory = "app_history"
         case recentRuns = "recent_runs"
+        case posture
     }
 
     public init(from decoder: Decoder) throws {
@@ -144,5 +168,6 @@ public struct StatusReport: Codable, Sendable {
         managedApps = try container.decodeIfPresent([ManagedApp].self, forKey: .managedApps) ?? []
         appHistory = try container.decodeIfPresent([AppHistory].self, forKey: .appHistory) ?? []
         recentRuns = try container.decodeIfPresent([RunSummary].self, forKey: .recentRuns) ?? []
+        posture = try container.decodeIfPresent(PostureStatus.self, forKey: .posture)
     }
 }

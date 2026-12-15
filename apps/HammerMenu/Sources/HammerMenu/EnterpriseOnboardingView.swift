@@ -196,7 +196,7 @@ struct EnterpriseOnboardingView: View {
             .disabled(model.enrollment == nil && !isLicensed)
 
             Button {
-                Task { await model.refreshNow() }
+                Task { await model.checkNow() }
             } label: {
                 Label("Check now", systemImage: "arrow.clockwise")
             }

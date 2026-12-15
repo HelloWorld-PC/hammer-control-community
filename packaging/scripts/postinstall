@@ -12,6 +12,14 @@ case "$console_user" in
     *)
         console_uid=$(id -u "$console_user" 2>/dev/null || true)
         if [ -n "$console_uid" ]; then
+            for job in agent report pq-report; do
+                plist="/Library/LaunchAgents/@BASE_ID@.$job.plist"
+                launchctl asuser "$console_uid" launchctl bootout \
+                    "gui/$console_uid/@BASE_ID@.$job" 2>/dev/null || true
+                launchctl asuser "$console_uid" launchctl bootstrap \
+                    "gui/$console_uid" "$plist" >/dev/null 2>&1 || true
+            done
+
             launchctl asuser "$console_uid" \
                 sudo -u "$console_user" open "/Applications/@APP_NAME@.app" \
                 >/dev/null 2>&1 || true

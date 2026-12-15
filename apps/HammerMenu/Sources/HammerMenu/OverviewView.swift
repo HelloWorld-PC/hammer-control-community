@@ -21,6 +21,11 @@ struct OverviewView: View {
                 if let status = model.status {
                     hero(status)
                     metrics(status)
+
+                    if status.posture != nil {
+                        PosturePanel(model: model, onShowUpdates: onShowUpdates)
+                    }
+
                     nextUp(status)
 
                     #if ENTERPRISE

@@ -275,7 +275,42 @@ cat > "$STAGE/Library/LaunchAgents/$BASE_ID.report.plist" <<PLIST
   <key>RunAtLoad</key>
   <true/>
   <key>StartInterval</key>
-  <integer>14400</integer>
+  <integer>300</integer>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>
+PLIST
+
+cat > "$STAGE/Library/LaunchAgents/$BASE_ID.pq-report.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>$BASE_ID.pq-report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$CLI_BIN</string>
+    <string>pq-report</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HAMMER_CONTROL_STATE_FOLDER</key>
+    <string>$STATE_FOLDER</string>
+    <key>HAMMER_CONTROL_LOG_FOLDER</key>
+    <string>$LOG_FOLDER</string>
+    <key>HAMMER_CONTROL_HELPER_SOCKET</key>
+    <string>$HELPER_SOCKET</string>
+    <key>HAMMER_CONTROL_EDITION</key>
+    <string>$FLAVOR</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>3600</integer>
   <key>LimitLoadToSessionType</key>
   <string>Aqua</string>
   <key>ProcessType</key>

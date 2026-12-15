@@ -61,7 +61,7 @@ struct EnterpriseWindowView: View {
     var body: some View {
         Group {
             if onboardingComplete {
-                ZStack {
+                ZStack(alignment: .top) {
                     PanelBackground()
 
                     HStack(spacing: 0) {
@@ -81,6 +81,15 @@ struct EnterpriseWindowView: View {
             }
         }
         .frame(minWidth: 960, minHeight: 640)
+        .overlay(alignment: .top) {
+            if let toast = model.toast {
+                ToastView(toast: toast, onDismiss: { model.dismissToast() })
+                    .padding(.top, 12)
+                    .padding(.horizontal, 12)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.3, dampingFraction: 0.86), value: model.toast)
         .onChange(of: model.openSettingsOnNextShow) { shouldOpen in
             if shouldOpen {
                 model.openSettingsOnNextShow = false

@@ -52,7 +52,7 @@ async fn run_macos(dry_run: bool) -> Result<()> {
         std::env::var("HAMMER_URL").ok(),
         std::env::var("HAMMER_INGEST_TOKEN").ok(),
     )?
-    else {
+    .or_else(enrollment_target) else {
         println!("fleet reporting is not configured");
         return Ok(());
     };
@@ -129,7 +129,7 @@ fn envelope(report: &FleetReport) -> serde_json::Value {
 }
 
 #[cfg(target_os = "macos")]
-fn normalize_base(raw: String) -> Result<String> {
+pub(crate) fn normalize_base(raw: String) -> Result<String> {
     let trimmed = raw.trim().trim_end_matches('/').to_string();
     let url = reqwest::Url::parse(&trimmed).map_err(|e| format!("control plane URL: {e}"))?;
 
@@ -142,10 +142,24 @@ fn normalize_base(raw: String) -> Result<String> {
     Ok(trimmed)
 }
 
+/// The app writes enrollment.json for a self-serve Mac. The LaunchAgents run
+/// without the app, so they read the same file before reporting.
+#[cfg(target_os = "macos")]
+pub(crate) fn enrollment_target() -> Option<(String, String)> {
+    let state = hammer_control_macos::state_path().ok()?;
+    let path = state.parent()?.join("enrollment.json");
+    let bytes = std::fs::read(path).ok()?;
+    let value: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
+    let url = value.get("control_plane_url")?.as_str()?.trim();
+    let token = value.get("ingest_token")?.as_str()?.trim();
+
+    (!url.is_empty() && !token.is_empty()).then(|| (url.to_string(), token.to_string()))
+}
+
 /// A managed profile must supply both values. Falling back to the environment
 /// for only one of them would let a local user redirect the profile token.
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-fn resolve_target(
+pub(crate) fn resolve_target(
     profile_url: Option<String>,
     profile_token: Option<String>,
     env_url: Option<String>,

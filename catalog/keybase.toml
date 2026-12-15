@@ -1,0 +1,24 @@
+id = "keybase"
+name = "Keybase"
+bundle_id = "keybase.Electron"
+install_path = "/Applications/Keybase.app"
+installer_type = "dmg"
+expected_team_id = "99229SGT5K"
+
+vendor = "Keybase"
+homepage_url = "https://keybase.io/"
+category = "communication"
+tags = ["communication", "encryption", "identity"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keybase.png"
+logo_sha256 = "f3939c218a8a9182ccb7563829dcee9ff74cba0c99ed600b9eba67ce7374ac16"
+[download_url]
+arm64 = "https://prerelease.keybase.io/Keybase-arm64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/keybase.json"
+json_pointer = "/version"
+leading_version = true

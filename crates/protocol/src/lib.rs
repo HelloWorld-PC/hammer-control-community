@@ -105,6 +105,19 @@ pub struct ScheduleStatus {
     pub next_check: Option<i64>,
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PostureStatus {
+    pub os_current: bool,
+    pub os_installed: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub os_update: Option<String>,
+    pub apps_current: bool,
+    pub pending_apps: u32,
+    pub filevault: bool,
+    pub firewall: bool,
+    pub sip: bool,
+}
+
 /// Snapshot read by the Jamf Extension Attributes.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatusReport {
@@ -132,6 +145,8 @@ pub struct StatusReport {
     pub app_history: Vec<AppHistory>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub recent_runs: Vec<RunSummary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub posture: Option<PostureStatus>,
 }
 
 #[cfg(test)]
@@ -177,6 +192,7 @@ mod tests {
             managed_apps: Vec::new(),
             app_history: Vec::new(),
             recent_runs: Vec::new(),
+            posture: None,
         };
         let json = serde_json::to_string(&report).unwrap();
         assert_eq!(serde_json::from_str::<StatusReport>(&json).unwrap(), report);

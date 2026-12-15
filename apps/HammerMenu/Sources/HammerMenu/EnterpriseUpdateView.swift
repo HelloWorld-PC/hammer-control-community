@@ -34,19 +34,25 @@ struct EnterpriseUpdateView: View {
                     Text("What's new")
                         .font(.system(size: 14, weight: .semibold))
 
-                    Text(
-                        release.notes?.isEmpty == false
-                            ? release.notes!
-                            : "A new Enterprise build is available."
-                    )
-                    .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                    ScrollView {
+                        MarkdownText(
+                            markdown: release.notes?.isEmpty == false
+                                ? release.notes!
+                                : "A new Enterprise build is available."
+                        )
+                    }
+                    .frame(maxHeight: 230)
                 }
 
                 if let url = release.releaseURL.flatMap(URL.init(string:)) {
-                    Link("Release notes", destination: url)
-                        .font(.system(size: 12))
+                    Link(destination: url) {
+                        HStack(spacing: 4) {
+                            Text("Release notes")
+                            Image(systemName: "arrow.up.right")
+                        }
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Brand.forge)
+                    }
                 }
             } else {
                 Text("The control plane has not returned a release yet.")
@@ -58,13 +64,42 @@ struct EnterpriseUpdateView: View {
 
             if model.installingUpdate, let progress = model.enterpriseUpdateProgress {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Downloading update (\(Int(progress * 100))%)")
-                        .font(.system(size: 12, weight: .medium))
+                    HStack(spacing: 8) {
+                        Text("Downloading update")
+                            .font(.system(size: 12, weight: .medium))
+
+                        Spacer()
+
+                        Text("\(Int(progress * 100))%")
+                            .font(.system(size: 12, weight: .semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(Brand.forge)
+                    }
 
                     ProgressView(value: progress)
+                        .tint(Brand.forge)
+                        .animation(.easeInOut(duration: 0.25), value: progress)
                 }
+            } else if let message = model.updateInstallMessage {
+                HStack(alignment: .top, spacing: 6) {
+                    Image(
+                        systemName: message.hasPrefix("Update failed")
+                            ? "exclamationmark.triangle.fill"
+                            : "checkmark.circle.fill"
+                    )
+                    .foregroundStyle(
+                        message.hasPrefix("Update failed") ? Brand.forge : .green
+                    )
+
+                    Text(message)
+                        .foregroundStyle(
+                            message.hasPrefix("Update failed") ? Brand.forge : .secondary
+                        )
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.system(size: 12))
             } else {
-                Text(model.updateInstallMessage ?? "A new version is available for download.")
+                Text("A new version is available for download.")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
@@ -75,12 +110,22 @@ struct EnterpriseUpdateView: View {
                 Button("Download update") {
                     model.downloadLatestEnterprise()
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(PrimaryActionButtonStyle())
                 .disabled(model.installingUpdate)
             }
         }
         .padding(24)
-        .frame(width: 720, height: 520)
+        .frame(width: 720, height: 560)
+        .overlay(alignment: .topTrailing) {
+            Circle()
+                .fill(Brand.forge.opacity(0.10))
+                .frame(width: 260, height: 260)
+                .blur(radius: 70)
+                .offset(x: 90, y: -100)
+                .allowsHitTesting(false)
+        }
+        .animation(.easeInOut(duration: 0.25), value: model.installingUpdate)
+        .animation(.easeInOut(duration: 0.25), value: model.updateInstallMessage)
     }
 
     private func metric(_ label: String, _ value: String) -> some View {

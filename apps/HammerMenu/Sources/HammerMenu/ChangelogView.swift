@@ -31,12 +31,8 @@ struct ChangelogView: View {
             DividerLine()
 
             ScrollView {
-                Text(ReleaseNotes.bundled)
-                    .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+                MarkdownText(markdown: ReleaseNotes.bundled)
                     .textSelection(.enabled)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, Layout.horizontal)
                     .padding(.vertical, 14)
             }

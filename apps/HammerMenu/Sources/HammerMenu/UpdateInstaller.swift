@@ -160,6 +160,10 @@ enum UpdateInstaller {
     }
 }
 
-struct UpdateInstallError: Error, Sendable {
+struct UpdateInstallError: Error, LocalizedError, Sendable {
     let message: String
+
+    var errorDescription: String? {
+        message
+    }
 }

@@ -26,6 +26,7 @@ public struct CleanupCategory: Identifiable, Sendable, Equatable {
     public let systemImage: String
     /// Blind cleanup may clear this category without asking.
     public let isBlindSafe: Bool
+    public let group: CleanupGroup
     public let items: [CleanupItem]
 
     public init(
@@ -34,6 +35,7 @@ public struct CleanupCategory: Identifiable, Sendable, Equatable {
         detail: String,
         systemImage: String,
         isBlindSafe: Bool,
+        group: CleanupGroup = .system,
         items: [CleanupItem]
     ) {
         self.id = id
@@ -41,6 +43,7 @@ public struct CleanupCategory: Identifiable, Sendable, Equatable {
         self.detail = detail
         self.systemImage = systemImage
         self.isBlindSafe = isBlindSafe
+        self.group = group
         self.items = items
     }
 
@@ -80,6 +83,23 @@ public struct CleanupResult: Sendable, Equatable {
         self.removedBytes = removedBytes
         self.removedCount = removedCount
         self.failedCount = failedCount
+    }
+}
+
+public enum CleanupGroup: String, Sendable, CaseIterable, Hashable {
+    case system
+    case developer
+    case trash
+
+    public var title: String {
+        switch self {
+        case .system:
+            return "System"
+        case .developer:
+            return "Developer"
+        case .trash:
+            return "Trash"
+        }
     }
 }
 
@@ -153,6 +173,7 @@ public struct CleanupScanner: Sendable {
                 detail: spec.detail,
                 systemImage: spec.systemImage,
                 isBlindSafe: spec.isBlindSafe,
+                group: spec.group,
                 items: sorted
             )
         }
@@ -221,6 +242,7 @@ public struct CleanupScanner: Sendable {
         let minimumAge: TimeInterval
         let excludes: Set<String>
         var kind: Kind = .children
+        var group: CleanupGroup = .system
     }
 
     private func specs(preset: CleanupPreset) -> [Spec] {
@@ -256,7 +278,8 @@ public struct CleanupScanner: Sendable {
                 isBlindSafe: true,
                 roots: [home.appendingPathComponent("Library/Developer/Xcode/DerivedData")],
                 minimumAge: 0,
-                excludes: []
+                excludes: [],
+                group: .developer
             ),
             Spec(
                 id: "package-caches",
@@ -274,7 +297,8 @@ public struct CleanupScanner: Sendable {
                     home.appendingPathComponent(".m2/repository"),
                 ],
                 minimumAge: 0,
-                excludes: []
+                excludes: [],
+                group: .developer
             ),
         ]
 
@@ -291,7 +315,8 @@ public struct CleanupScanner: Sendable {
                 isBlindSafe: false,
                 roots: [home.appendingPathComponent("Library/Developer/Xcode/iOS DeviceSupport")],
                 minimumAge: 0,
-                excludes: []
+                excludes: [],
+                group: .developer
             ),
             Spec(
                 id: "archives",
@@ -301,7 +326,8 @@ public struct CleanupScanner: Sendable {
                 isBlindSafe: false,
                 roots: [home.appendingPathComponent("Library/Developer/Xcode/Archives")],
                 minimumAge: 0,
-                excludes: []
+                excludes: [],
+                group: .developer
             ),
             Spec(
                 id: "simulator-devices",
@@ -312,7 +338,8 @@ public struct CleanupScanner: Sendable {
                 roots: [home.appendingPathComponent("Library/Developer/CoreSimulator/Devices")],
                 minimumAge: 0,
                 excludes: [],
-                kind: .simulatorDevices
+                kind: .simulatorDevices,
+                group: .developer
             ),
             Spec(
                 id: "simulator-runtimes",
@@ -322,7 +349,8 @@ public struct CleanupScanner: Sendable {
                 isBlindSafe: false,
                 roots: [home.appendingPathComponent("Library/Developer/CoreSimulator/Profiles/Runtimes")],
                 minimumAge: 0,
-                excludes: []
+                excludes: [],
+                group: .developer
             ),
             Spec(
                 id: "docker",
@@ -333,7 +361,8 @@ public struct CleanupScanner: Sendable {
                 roots: [home.appendingPathComponent("Library/Containers/com.docker.docker/Data/vms/0/data")],
                 minimumAge: 0,
                 excludes: [],
-                kind: .docker
+                kind: .docker,
+                group: .developer
             ),
             Spec(
                 id: "node-modules",
@@ -351,7 +380,8 @@ public struct CleanupScanner: Sendable {
                 ],
                 minimumAge: 0,
                 excludes: [],
-                kind: .nodeModules
+                kind: .nodeModules,
+                group: .developer
             ),
             Spec(
                 id: "trash",
@@ -361,7 +391,8 @@ public struct CleanupScanner: Sendable {
                 isBlindSafe: false,
                 roots: [home.appendingPathComponent(".Trash")],
                 minimumAge: 0,
-                excludes: []
+                excludes: [],
+                group: .trash
             ),
         ])
 

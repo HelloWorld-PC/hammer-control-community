@@ -187,12 +187,28 @@ struct UtilitiesView: View {
                         cleanup.scan(preset: .manual)
                     }
                 } else {
-                    VStack(spacing: 0) {
-                        ForEach(scan.categories) { category in
-                            manualRow(category)
+                    VStack(alignment: .leading, spacing: 14) {
+                        ForEach(CleanupGroup.allCases, id: \.self) { group in
+                            let categories = scan.categories.filter { $0.group == group }
+
+                            if !categories.isEmpty {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(group.title.uppercased())
+                                        .font(.system(size: 9, weight: .semibold))
+                                        .tracking(0.6)
+                                        .foregroundStyle(.tertiary)
+                                        .padding(.horizontal, 2)
+
+                                    VStack(spacing: 0) {
+                                        ForEach(categories) { category in
+                                            manualRow(category)
+                                        }
+                                    }
+                                    .background(cardBackground)
+                                }
+                            }
                         }
                     }
-                    .background(cardBackground)
 
                     Text("Trash is only removed when you select it.")
                         .font(.system(size: 10))

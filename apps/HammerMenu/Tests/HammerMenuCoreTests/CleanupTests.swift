@@ -186,6 +186,70 @@ final class CleanupTests: XCTestCase {
         XCTAssertTrue(caches.items.contains { $0.id.contains(".m2/repository") })
     }
 
+    func testManualCategoriesAreGrouped() throws {
+        try write(
+            home.appendingPathComponent("Library/Caches/com.example/cache.bin"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            home.appendingPathComponent("Development/app/node_modules/pkg/index.js"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(home.appendingPathComponent(".Trash/old.txt"), bytes: 4096, age: 0)
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+
+        XCTAssertEqual(scan.category("caches")?.group, .system)
+        XCTAssertEqual(scan.category("node-modules")?.group, .developer)
+        XCTAssertEqual(scan.category("trash")?.group, .trash)
+    }
+
+    func testManualCategoriesDoNotOverlap() throws {
+        let files = [
+            "Library/Caches/com.example/cache.bin",
+            "Library/Caches/Homebrew/downloads/bottle.tar.gz",
+            "Library/Logs/app.log",
+            "Library/Developer/Xcode/DerivedData/App/Build/file.o",
+            "Library/Developer/Xcode/Archives/2024/App.xcarchive/Info.plist",
+            "Library/Developer/Xcode/iOS DeviceSupport/17.2/Symbols/file",
+            "Library/Developer/CoreSimulator/Devices/UUID/data/disk.img",
+            "Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Info.plist",
+            "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw",
+            "Development/app/node_modules/pkg/index.js",
+            ".gradle/caches/modules/file.bin",
+            ".m2/repository/org/example/artifact.jar",
+            ".Trash/old.txt",
+        ]
+
+        for path in files {
+            try write(home.appendingPathComponent(path), bytes: 4096, age: 0)
+        }
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        var targets: [String] = []
+
+        for category in scan.categories {
+            for item in category.items {
+                for target in item.targets {
+                    let path = target.standardizedFileURL.path
+
+                    for existing in targets {
+                        XCTAssertFalse(
+                            path == existing
+                                || path.hasPrefix(existing + "/")
+                                || existing.hasPrefix(path + "/"),
+                            "\(category.id) overlaps \(existing)"
+                        )
+                    }
+
+                    targets.append(path)
+                }
+            }
+        }
+    }
+
     func testByteFormatting() {
         XCTAssertEqual(Format.bytes(0), "0 MB")
         XCTAssertFalse(Format.bytes(5_000_000).isEmpty)

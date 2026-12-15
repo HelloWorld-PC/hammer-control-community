@@ -54,6 +54,7 @@ final class StatusModel: ObservableObject {
     @Published var enrolling = false
     @Published var enrollmentError: String?
     @Published var checkingPosture = false
+    @Published var hasLoadedOnce = false
     @Published var toast: AppToast?
 
     private let notificationsKey = "HammerMenu.notificationsEnabled"
@@ -91,6 +92,7 @@ final class StatusModel: ObservableObject {
             doctorReport = PreviewData.doctor
             engineAvailable = true
             lastChecked = Date()
+            hasLoadedOnce = true
             return
         }
 
@@ -226,7 +228,10 @@ final class StatusModel: ObservableObject {
         refreshEdition()
         Task { await self.checkLicenseStatus() }
         loading = true
-        defer { loading = false }
+        defer {
+            loading = false
+            hasLoadedOnce = true
+        }
 
         let path = Config.patchEngineBinary
         enginePath = path

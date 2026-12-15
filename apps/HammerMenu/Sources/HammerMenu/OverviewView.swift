@@ -53,14 +53,14 @@ struct OverviewView: View {
                     if let lastError = status.lastError, !lastError.isEmpty {
                         engineIssue(lastError)
                     }
-                } else if model.loading {
-                    EmptyStateView(
-                        icon: "hourglass",
-                        title: "Checking status",
-                        message: "Reading the local hammer-control state."
-                    )
-                } else {
+                } else if model.loading || !model.hasLoadedOnce {
+                    loadingState
+                } else if let error = model.error, !error.isEmpty {
+                    errorState(error)
+                } else if !model.engineAvailable {
                     setupPrompt
+                } else {
+                    errorState("The engine did not return a status report.")
                 }
             }
             .padding(.horizontal, Layout.horizontal)
@@ -69,12 +69,83 @@ struct OverviewView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    private var loadingState: some View {
+        VStack(spacing: 14) {
+            ProgressView()
+                .controlSize(.large)
+
+            VStack(spacing: 4) {
+                Text("Reading this Mac")
+                    .font(.system(size: 16, weight: .semibold))
+
+                Text("Checking the engine, signed catalog, posture and app state. This can take a few seconds.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 360)
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                loadingStep("Engine", "Reading local status")
+                loadingStep("Catalog", "Verifying the signed manifest")
+                loadingStep("Posture", "Checking FileVault, firewall and SIP")
+            }
+            .padding(12)
+            .background(
+                Color.primary.opacity(0.035),
+                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+            )
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func loadingStep(_ title: String, _ detail: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "circle.fill")
+                .font(.system(size: 5))
+                .foregroundStyle(.tertiary)
+                .padding(.top, 5)
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title)
+                    .font(.system(size: 11, weight: .medium))
+
+                Text(detail)
+                    .font(.system(size: 9))
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func errorState(_ message: String) -> some View {
+        VStack(spacing: 10) {
+            EmptyStateView(
+                icon: "exclamationmark.triangle",
+                title: "Could not read this Mac",
+                message: message
+            )
+
+            HStack {
+                Button("Try again") {
+                    Task { await model.checkNow() }
+                }
+                .buttonStyle(PrimaryActionButtonStyle())
+                .controlSize(.regular)
+
+                Button("Open settings", action: onOpenSettings)
+                    .buttonStyle(.bordered)
+                    .controlSize(.regular)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
     private var setupPrompt: some View {
         VStack(alignment: .leading, spacing: 10) {
             EmptyStateView(
                 icon: "wrench.and.screwdriver",
-                title: "Connect hammer-control",
-                message: "The menu reads local status, so the engine must be installed on this Mac."
+                title: "Engine not found",
+                message: "Hammer Control could not find the local engine. Install the package or choose the binary in Settings."
             )
 
             HStack {

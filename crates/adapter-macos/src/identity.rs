@@ -12,12 +12,14 @@ pub fn machine_identity() -> Result<AssetIdentity> {
     let ioreg =
         command_output("ioreg", &["-rd1", "-c", "IOPlatformExpertDevice"]).unwrap_or_default();
     let hardware = command_output("system_profiler", &["SPHardwareDataType"]).unwrap_or_default();
+    let storage = command_output("diskutil", &["info", "/"]).unwrap_or_default();
 
     let serial = ioreg_value(&ioreg, "IOPlatformSerialNumber")
         .or_else(|| system_profiler_value(&hardware, "Serial Number (system)"))
         .ok_or("cannot read the hardware serial number")?;
 
     let posture = collect_posture();
+    let model_identifier = system_profiler_value(&hardware, "Model Identifier");
 
     Ok(AssetIdentity {
         machine_id: hash_machine_id(&serial),
@@ -25,6 +27,12 @@ pub fn machine_identity() -> Result<AssetIdentity> {
         os: os_version(),
         serial: Some(serial),
         model: system_profiler_value(&hardware, "Model Name"),
+        model_detail: model_identifier.as_deref().and_then(model_detail),
+        model_identifier,
+        chip: system_profiler_value(&hardware, "Chip")
+            .or_else(|| system_profiler_value(&hardware, "Processor Name")),
+        memory: system_profiler_value(&hardware, "Memory"),
+        startup_disk: diskutil_value(&storage, "Volume Name"),
         posture: (!posture.is_empty()).then_some(posture),
     })
 }
@@ -131,6 +139,35 @@ fn ioreg_value(output: &str, key: &str) -> Option<String> {
         let value = value.trim().trim_matches('"').trim();
         (!value.is_empty()).then(|| value.to_string())
     })
+}
+
+fn diskutil_value(output: &str, key: &str) -> Option<String> {
+    output.lines().find_map(|line| {
+        let (name, value) = line.split_once(':')?;
+
+        (name.trim() == key)
+            .then(|| value.trim().to_string())
+            .filter(|value| !value.is_empty())
+    })
+}
+
+fn model_detail(identifier: &str) -> Option<String> {
+    let detail = match identifier {
+        "MacBookPro18,3" | "MacBookPro18,4" => "14-inch, 2021",
+        "MacBookPro18,1" | "MacBookPro18,2" => "16-inch, 2021",
+        "MacBookPro17,1" => "13-inch, 2020",
+        "Mac14,2" | "Mac14,3" => "13-inch, 2022",
+        "Mac14,15" => "15-inch, 2023",
+        "Mac15,3" | "Mac15,4" | "Mac15,5" | "Mac15,6" | "Mac15,7" | "Mac15,8" | "Mac15,9"
+        | "Mac15,10" | "Mac15,11" => "14-inch, 2023",
+        "Mac15,12" | "Mac15,13" => "13-inch, 2024",
+        "Mac16,1" | "Mac16,2" | "Mac16,3" | "Mac16,5" | "Mac16,6" | "Mac16,7" | "Mac16,8" => {
+            "14-inch, 2024"
+        }
+        _ => return None,
+    };
+
+    Some(detail.into())
 }
 
 fn system_profiler_value(output: &str, key: &str) -> Option<String> {

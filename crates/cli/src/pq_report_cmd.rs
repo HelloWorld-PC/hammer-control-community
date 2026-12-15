@@ -187,6 +187,11 @@ mod tests {
             os: "macOS 27.2.1".into(),
             serial: Some("H52DT2XGHL".into()),
             model: Some("MacBook Pro".into()),
+            model_detail: Some("14-inch, 2021".into()),
+            model_identifier: Some("MacBookPro18,3".into()),
+            chip: Some("Apple M1 Pro".into()),
+            memory: Some("16 GB".into()),
+            startup_disk: Some("Macintosh HD".into()),
             posture: None,
         };
         let mut report = serde_json::json!({

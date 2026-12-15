@@ -52,6 +52,8 @@ pub fn run(dry_run: bool) -> Result<()> {
         return Err(format!("pq-doctor scan exited with {scan}").into());
     }
 
+    enrich_report(&local_report)?;
+
     let Some((base, token)) = target else {
         println!("saved local pq-doctor report to {}", local_report.display());
         return Ok(());
@@ -72,6 +74,48 @@ pub fn run(dry_run: bool) -> Result<()> {
     }
 
     println!("pushed {} to {endpoint}", local_report.display());
+
+    Ok(())
+}
+
+/// pq-doctor reports its own hash as `machine_id` and does not include the
+/// hardware serial. Add the agent identity so the control plane merges the PQ
+/// report into the same asset as the patch report instead of creating a
+/// duplicate.
+fn enrich_report(path: &Path) -> Result<()> {
+    let identity = hammer_control_macos::machine_identity()?;
+    let bytes =
+        std::fs::read(path).map_err(|error| format!("reading {}: {error}", path.display()))?;
+    let mut report: serde_json::Value = serde_json::from_slice(&bytes)
+        .map_err(|error| format!("parsing {}: {error}", path.display()))?;
+
+    apply_identity(&mut report, &identity)?;
+
+    let bytes = serde_json::to_vec_pretty(&report)?;
+    std::fs::write(path, bytes).map_err(|error| format!("writing {}: {error}", path.display()))?;
+
+    Ok(())
+}
+
+fn apply_identity(
+    report: &mut serde_json::Value,
+    identity: &hammer_control_core::AssetIdentity,
+) -> Result<()> {
+    let Some(object) = report.as_object_mut() else {
+        return Err("the pq-doctor report is not a JSON object".into());
+    };
+
+    object.insert("machine_id".into(), serde_json::json!(identity.machine_id));
+    object.insert("hostname".into(), serde_json::json!(identity.hostname));
+    object.insert("os".into(), serde_json::json!(identity.os));
+
+    if let Some(serial) = &identity.serial {
+        object.insert("serial".into(), serde_json::json!(serial));
+    }
+
+    if let Some(model) = &identity.model {
+        object.insert("model".into(), serde_json::json!(model));
+    }
 
     Ok(())
 }
@@ -134,6 +178,30 @@ fn is_executable(path: &Path) -> bool {
 mod tests {
     use super::*;
     use std::os::unix::fs::PermissionsExt;
+
+    #[test]
+    fn adds_the_agent_identity_to_a_pq_report() {
+        let identity = hammer_control_core::AssetIdentity {
+            machine_id: "sha256:agent".into(),
+            hostname: "warship".into(),
+            os: "macOS 27.2.1".into(),
+            serial: Some("H52DT2XGHL".into()),
+            model: Some("MacBook Pro".into()),
+            posture: None,
+        };
+        let mut report = serde_json::json!({
+            "tool": "pq-doctor",
+            "machine_id": "dda8260b",
+            "hostname": "warship",
+        });
+
+        apply_identity(&mut report, &identity).unwrap();
+
+        assert_eq!(report["machine_id"], "sha256:agent");
+        assert_eq!(report["serial"], "H52DT2XGHL");
+        assert_eq!(report["model"], "MacBook Pro");
+        assert_eq!(report["os"], "macOS 27.2.1");
+    }
 
     #[test]
     fn detects_an_executable_file() {

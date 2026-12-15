@@ -1,10 +1,10 @@
-# Hammer Control 0.4.2
+# Hammer Control 0.4.3
 
-### Added
+### Changed
 
-- Utilities in both editions: light and deep cleanup with a reclaimable projection, large files, device health, an uninstaller and startup items.
-- The agent executes approved fleet actions after a report. A Hammer Control update downloads the signed Enterprise package from the control plane, verifies its SHA-256 and installs it, then reports the result.
+- The update window, release notes and changelog render Markdown headings, bullets and inline styles instead of raw text.
+- The update window uses forge orange for the release notes link, download button, progress bar, percentage and error message, with a soft glow and animated progress.
 
 ### Fixed
 
-- The release package is now built unsigned and signed with `productsign`. `productbuild --sign` could wait forever for keychain access on the release runner. This fixes the stuck package builds.
+- Update failures show the real message instead of `HammerMenu.UpdateInstallError error 1`.

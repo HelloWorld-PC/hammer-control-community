@@ -5421,6 +5421,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "egnyte",
+        "name": "Egnyte",
+        "bundle_id": "com.egnyte.DesktopApp",
+        "install_path": "/Applications/Egnyte.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/egnyte.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://egnyte-cdn.egnyte.com/desktopapp/mac/en-us/1.23.1/Egnyte_1.23.1_2425.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "FELUD555VC",
+        "sha256_universal": "20eb3efbb8a11b53e5992c02074a9880a7ed7a7072a259c975926332fcc18d47",
+        "blocking_processes": [],
+        "vendor": "Egnyte",
+        "homepage_url": "https://www.egnyte.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/egnyte.png",
+        "logo_sha256": "1fb2132f6179a9831acece99072e8170255577aa33d1c1cdc0420532ee1f5f18",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "cloud-storage"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "elasticvue",
         "name": "elasticvue",
         "bundle_id": "com.elasticvue.app",
@@ -9302,6 +9332,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "logmein-client",
+        "name": "LogMeIn Client",
+        "bundle_id": "com.logmein.ignition",
+        "install_path": "/Applications/LogMeIn Client.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/logmein-client.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://secure.logmein.com/LogMeInClientMac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "GFNFVT632V",
+        "sha256_universal": "325e1b683afce4f10c035ab15539d63dc2435bd6bd31b65761e85aaa19be4899",
+        "blocking_processes": [],
+        "vendor": "LogMeIn",
+        "homepage_url": "https://www.logmein.com/pro",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/logmein-client.png",
+        "logo_sha256": "cae1d3c363e4676ab80a1ed4a8c7e11ce2b0448e95274136ce98b13e68263aab",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "logseq",
         "name": "Logseq",
         "bundle_id": "com.logseq.logseq",
@@ -11513,6 +11572,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "okta-advanced-server-access",
+        "name": "Okta Advanced Server Access",
+        "bundle_id": "com.scaleft.ScaleFT",
+        "install_path": "/Applications/ScaleFT.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/okta-advanced-server-access.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dist.scaleft.com/repos/macos/stable/all/macos-client/v1.118.1/ScaleFT-1.118.1.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "B7F62B65BN",
+        "sha256_universal": "46d87a1442d31f9d104d2b2e4c23e3b2f36a5ad4aa18e02c1a6f39b00cfaefec",
+        "blocking_processes": [],
+        "vendor": "Okta",
+        "homepage_url": "https://help.okta.com/asa/en-us/Content/Topics/Adv_Server_Access/docs/sft-osx.htm",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/okta-advanced-server-access.png",
+        "logo_sha256": "810c96ea1cd4c161e101300e733501b579a46ddfb3aa016d1e9df231971bd713",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "access"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "okta-verify",
         "name": "Okta Verify",
         "bundle_id": "com.okta.mobile",
@@ -12313,6 +12401,38 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "papers",
+        "name": "ReadCube Papers",
+        "bundle_id": "com.ReadCube.Papers",
+        "install_path": "/Applications/Papers.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/papers.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://update.readcube.com/desktop/updates/Papers_Setup_4.37.2395-arm64.zip",
+          "x86_64": "https://update.readcube.com/desktop/updates/Papers_Setup_4.37.2395-x64.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "FY6R4ETYH7",
+        "sha256_arm64": "f897a69ee2d983a8e737395230a2879c5580abfd658a7386963c7b9fc56b942e",
+        "sha256_x86_64": "888c302d335095f81e30843f59e081b3b90cd4e1e4b72dbc89f055ae2d548761",
+        "blocking_processes": [],
+        "vendor": "ReadCube",
+        "homepage_url": "https://www.readcube.com/home",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/papers.png",
+        "logo_sha256": "dbf9054c44ee5130d9812cfa38f9343da06bad3bea01d0dbefb25856953ca9a3",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "research",
+          "references"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -13768,6 +13888,35 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "rambox",
+        "name": "Rambox",
+        "bundle_id": "com.rambox",
+        "install_path": "/Applications/Rambox.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rambox.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/ramboxapp/download/releases/download/v3.2.0/Rambox-3.2.0-mac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "7F292FPD69",
+        "sha256_universal": "3ff54ac108b98aa8ff18988a245e00545076e410b075573664086723c36ac578",
+        "blocking_processes": [],
+        "vendor": "Rambox",
+        "homepage_url": "https://rambox.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rambox.png",
+        "logo_sha256": "e048a48af52435eb843f074506dbc6d7a5ca4e258d46b7297fa11fa7ab0209f5",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "messaging"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -19056,6 +19205,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-15T21:22:43.318655Z",
-  "ml_dsa_65": "d743d17fdca7508cf66ec44efe63f1421990bbdbf047a78032da526b94829a9362c104d497a86d9da9eb6d64e0337ab89352cddbcc23eaa5aca8e7d09fab6d00c13cba08dd8fd4d17ca83ec64229f4c9f9e540267a7ed0f13c59416683b1a3efa94e6f63b1b8beba56cb25834ce71491be2b8f68526b5fb981b66bc77d7e4cb2a300d8087da66ea8432a4af04a9f802af8a2fdd912066a3b3d155af78e7821619a4346eac7f4f330c5171315a66f2e98e352cb48e7c055947183fa07e20b4cba831026bad7d8721652a05aedf83f8b567606ca46b29de9fd834c07baf96c100b2e9633ddda806b64e118cd37b07b6db0c5209ba3a762cf5d709e86215bf36723e01954fa24c2a5b237f660c0243b079a2256b2c16c9c8ec79bd7e32542c49ad0f51d0202e8788528707e06452dac0a5803b7467999d7856dabec60f6f2766266d8683a99550f5732b0af571a88781eae30e4ba7f1da4a651eb2cf191269d41189a11de6300dc2d77c931e0c37ac1ba605c081e6730539fb15a3dcf54ff7170b7326eb2ad4fbcab5d64551e4e77191db43863bfe66f29a13af8166395d7b4758becc0f7b66811c9ae89174da84b96949050d56f451d7584602c65da04165c672c023abc0619656eb6f56e4c2b31bd282a30c6640be257f6103ad60fe4265a6c6a76b8173437ccddef64c757447328d4d596a44a5475bc915cf8237890bcf6d4d9ef856a753945dab6b3d1d117212a3f630a3ec9b7740a03423d3d3e40207f32a5d4bd89ae4d5fc5ae9e8e02b24e56384d5de509d5a489f2d8d69fc9406478e9eeee9a817e7a0198dbd5ee369c37f36cfe8375607231db5518f6dad0dce615181e77ef011d79948ce36489f75018516ddd54e67a5f66a3375ec7b2065ae2bc9a8ccedcb9dfccf3d67a122a6f75a9eb19f266ff14e13fb4455e773db2772ff30cc047e32a87d82378f169f948e050767c7f4b94743b16e0dfaf217e5b0672bef86c633ab7b73dbfe9c334b72f66f249efb974d4cf55ca924e3ad8886e3dc435e51b7cfd3fd6c544153d5b46b4c919d81478add3464d85ca33a3c6291d30a4e7a45f2c32b1b14cd4fdadcef9708097aebf92ff33b02bc135b12a434b0c5b75c09da03ef0376d56be8ba456eadc058721fd37f38354b98eab497813b883d62deb7702c76bb4e9bf8d28209b3d5db789842f3dc63ec3d62c713821d6849ed364bbc9f20475bbbb85d1df85db176da8df33238ac4f54cbc3ed72727ae798e2c4bd22fd65013bda95933534e8974f2b49efacb8f0c94d7e6fd1bd77fdf4516050571fad188a4717fcdcc5133c1ab678b4004894429e587e84e1d4d18fcec2de841910051b2f5d9d1176ec37ebcbf02e99233ba9d9ea948e7827fb3cbc6403b0589f63e37acd9133e6f7a69a36f9bd1fb479a2aac19a7461057bcef6de0045df948ec84d673de7f5f108334185b7e5e0fbe2e3b8e962e67c1c7113f2ef67299cf83d4bfac0578fe896c8ff4ef079dcd49c0d5f8a627495129cbc30418d13c750f4eeaf73b4f9042f05b08308924accbaee83f7fab1ee57d03c42911a34db924b1d6acec1b67b9d8b0976f77aed46cc8106408bfd98c10e72d91bfa814fafd704dbe790d9ab17f05283ca299471b19c825dbbf87f271fe6282f00fdb0ad1ac0c024a92ed41ed37d7a8e3916acd216d665bf6b966a91f02c7aa21ba953e74b3c798709ce27e6683f4133dd0dbd4bb04ae9ff57789b56a02d1c69e727bbcab2b92a950e9aaa4692b552bcd37eab9ce7d28f5269b9c34423a4465efb787da90622d85e75ecfb60719b47d56a6d6ceec235a7b30c0f6ba7f361d489b29149d0e0b1aff85430c4794ad385a5059d81181f48dfdc67922809be70e3f3bd90171941853d63b5959a50e497774c3ecbe35b8a42414b7b02ef09d38a48b0b0f1dddcc7d4dbb2b5cfd37fd973f18b829f4993d72808812d175b9ada4c5a393af6e5c18342c773ab803e4c779c4cf82f5dee39a1e154e76d9298d671094badf1b5007698b4b2ca358bab815c8eb7950681aab4e08ba9278b02b73901d325c9478ccc6f7ed26398789b5a29beaceba4ac545224a750bdd8995ccccd5987d994828c0f868cebd20e9aaed88f221799f47f049b264e0de2ba1bb5ee7865e3c6de4985535b912b7d0e9a953f6e81d533be2843ce38f6ccae7355d2f3537bee23a705796e1873e80f4e0fd6c35e7f15de908e88494499c4776657cf71297cd78a9b4b5c56e6ecaa7cd0e0c6ac6c294cd2d21525c2c019cb7f046bea591808cd0584f3a7e800f4643e54c26c9a3d0208092aa962a84f437c9d419e326d0ef3e3940332eac9bdf2d3719376e9d8a1421606a3b36254554891bd03f14940324f2bb58f172bd23ea880191df346e45bdef6de86e446e8598342f4f023dc6f78b69bfc5dd8d3a34e895fbed8cbfd1cc936ef4390f9340393799e2318ca2f65d88457c338a230f24cd72136fdef6dad6786eac20004baf84268bc7a3017bbd536cfbc2159e73111cee593b2b3a87486043ba2c77bea7aa073efe719673ee5181b248b17ac1bf1380a19f5ca56bf6fd623db463b90ad0cd259a4ca009175bd8e6e01d0a873887edabc957732f404ef787c51ad0b4cea7503d7bcfd4b2fb7537e86e683f67e191aba59aef6d15dc6d0516ff8b4de136d931c9664873ae8e991549621078620f03a44b82036f88de5589fa13aea90848f686f25ed16dec498c63e1cd0174558dd0175827d83e1493a5263e8c8ca2424209067981000b9d7992f72ec2fe0dba72d43acc4b3a47c459a70f9e2184df648820380e4f097d9ee6baf1e977d41d889222cbf2a52752cddf0096411d2b3946a3ae0b9ac77cc8700feb4cbc2f21bc36833b179ec884b3558dac1a3d6c5b6d4fce2d3d417c2ebf807e8eb8aeeeccb10f839d21c79d8ff635cbec18a669be0d9a9072d96a4b5ec5896e7bc098e4f0769c6df45b3d2090c1595dc5b72b7ca208f279e10663e55e261bb1a8451fecd4cc987a0f05ca08710758ae2f34c3efbdc51194fddade0a77f78bd6f6144453bcb20e46420d514e3fcb48163eb7f0d7c8a809ad2ddcaedb41b2e44be66e28cbdb21f1bc68b03f21b40aeaf1e42fbd3f777b4ca63ebccf16b0f73ba42bf3212504c2ccf7f06244fed6ff1db4969c83fffbd510db4489d05f6cd10f026d7b239aac1c48481094ec8c3601d33ba39301d6aa9f6a9a8bf61531099a145f3a43e62b30955e94d54114bc5879410fd875e0cd264b6f82940d0321dfb5dcbd5bdc5fa6a9e492df2bc52551e23ecce39e9c6406a7eb7afe8dfb8ac512885ad96b37805b11837f25a81018c6eec96b8b0b56e8d2f1cb7bf536637c5ad68865e146d0600595c7fd9ef3cafa86b496fc4cba3a95aea6cf269a137ffc42453b985ec98f0da89c1856b9d573f161cbf198c2b9b101dc109d9d197625c99f67c1465cc3098e1cdf5a0bdb9cdcd9953511d9fccfab2c3bf2294a04513e118eec8a7f70a05c5f495c643804a70ba0d6feab1c6d70c9043b5f32fa87cbddfebe1f125c41ea7eb969b35e8f7d4841d558a65af3d41dc1ca42e907f8d59f580aa989d9c068e33f58b18f2a7a4758e58caefd62dc63711beb0d4e968adfec1802af1124da4e6378efee5ce2d0a69457ea616ab215287c805e0ba75538c5436d0289cf4b815d75ff1ab61d4a4e3cfe944c1b530608e6ffb0fa3157f6cb3e5fc9d45780424570add4a9c77b4325dfc215b30923e1a033afca8b3ed8ad52eed2e40c64c1f3567568f82ca72791dd5542da59abd0b371cde7e04908e40ac2d7bb7c89fe56d6158ca90ce64b5bee91cb804a11e72a2430a1fc3f44ad2c64913aa228049dd9df28ab3f334499fe296d7ffa60bfe0c365fad3ac8d3aa23bb0b03c9c2c70f13c76522122ed0a78029a9c368bc4faa4facf1c6e2c1368f46aafb81997156fb626d4b5169caa1daa9359a48aae58627029341a54470089eea04ba64fdd7635ffe9070119c39311e2188b135705a412dde3b544475e9e09289326ecca1666ad6e3552da5dffc1d0e312dfaf07a71f2da7193be7a8cd0dce9355c92ba3a8878aa8e390f17fddd6cb47f4648d0c341169709056306f11cabf8203eb668e3c4ee08817315564ee4ce0eb1792ff1f821bed001c2dad1f77c432910bf9de191322cd6c273e0cb80391153087e5e4a982d112ec69203b7b2fa0eadda09d5d351fb0207600ab785c091d948b4b610be007adf03fe79020c573be00d56b8e12a44284205d5319a5a85816f7dbc2ad47c34c21a8e164e4703f44f00fc5e4145ea94a21d5548d925b6f97e0b4fe9e6ca4dc150725c94648c8471459e5cbcd4b44018a7b18e43ecc5e288872190f01cbb927fcca1b2c79a0adf4ce12cf59688505f2d64ed13a07ead597678787c5c54fe1c897ad1a2f1451d73dffda7ce6933ace2243b29286473d1f9afb20dad802a09f3a7ba81301fee2e17ae3c46a15ed873a90a6ba08dc857dc6bf80a5fdc39bc3ec54c192f18157f2570047860f063284f14dcbf3bfbdb3a3296bffaad56bcef3119c827b2581c8d2686db79e24af61e245e9afce63032aa4a32db7344b0e3e6be5f22f8cb3d70725274f617cc2233e7dac0c1d357f90c8f2034dcd00000000000000000000000000000000000000000000000000050910141b1e"
+  "generated_at": "2026-12-15T22:42:06.752549Z",
+  "ml_dsa_65": "bde590a26f02e240574d831bde4d4847258f45ba9b3af6b09ee7d1c46fefbff6b2754304af5c54181f0df76bf6d692b990e2f7e2ed5bf46ac07fb068077585cd3f7305aa4b99b1b48196c9466256863b849b76122419524c927e497a730b4076994fed2d4dc899058005c2a3fe782ba3e36eda642ebc84868806720b4bc1e68a28f457135a5f170da785099f5040b7d2bb4bf0c299e3244ca136a9c07bd0feb3c68d4562cf5bfd184b8f1f91cedc2e35607a4c4e422460b9c85528fd6809137aad66a2e660b404945dd4684b8a7639b183ac382d4acc828536459073ffcf079fc86c7e23cce1f27e955d350e90a2af97d78ee517e0d190565662a082d9495734fd6cd81efd690ac46cf43d80a4f2edc2bb74cf1344adc175d590638377fbdee9d03323e5475e05d0acd8018bc9bbb9e05327526ba870030211decc5b6561bd4828ac1b7db23706c9edf75fa23dc36cd4af61fcd8362f96904d4a144a501ac01444cf3a6c6ba6e00a725eded9d9933daec5d99e0a1f4022872179f8b7fa9e4eb2805e27d214e9ff95236da545c358ea7e0d32b473198a80cbd72d796a15abe1e729a5166f2a86b92abe83498424ed3ce60ef7e3e4f1ef8fe6951122a5ddac63276fae7c5fc92bfef7981166165987a68c51a5ffe7694082e4d5024f6b7b74cbf7ff773fa7fd41c736bd21a326b769905d2991a8dbf6a1a06bb56ab9af0d48fb1261aba3c9664e8cb138a9c699ee0eef304eba6509be4279071f002558e4e66b07a458a6934e35dff165ee56c0ca757b4a1d778c56af5ad545c72006eb63f516e8735896761d3c296b900a09340d94659cce6e16f955b7c32e98d2660d0573d89fcd2967907b8e672604fb221796d6d84bee60be704dd87a1aad3007b00b2279f78d8a76f5d9288859a15f6fb4e8a8b832630a99a40a99fa7779d42d25ad995e565a4aad27bdcd18202a3b47a30e01036045b8f40f3a8fda5cda023ee377e90dcba19cebd449370e191acb2af2e97af9b8eb555a92bd159a98ec7911f0d8daeacb3cd104470bbf232eecb3c63a1c2a8da7b33eb1b8b89d788145f0972a00adc79b7952930eda6eeac2f301b49a474830664f25b5a4c0c0d0c21a7cad7e16bab720b3ebae62a7d35c390c8cff81494292b0ff3305536378a7250117a9a8bdeee054dc94dad481263140317528e89b0c8e5063e648ac9cb7f6c9d537b8175b1b6ab481a8cb23f0e1cdaa7f949d924ebec39e2d1bd5b21e0c81986280cbf999e583e4405a98e6fc914a1abc141dd3080f0453e9a1726cd52b26c02cceb9d08a9d42c7b195fcec4335e59611941286c1fb2d99ac6cac4cc2ffc6f971eb71baeefd635371e9412919aef3958bcc8549ce596d472c6ae54adbca38037610e51e02456f94a7f56f0b4d652677fd468c3befde8096f9efa90d80ccce81c108e7f9a9533a1e9484e8cc0f87a42dcf20ac383e80a53da345a9923f9d094d4e21185edaf2d10feabce7446e519d3b91af7bcc25b898c5d7d97075a3a4706d4a1eda6b7fcd47f8ea6e86dc997d7f78d3986348f72a29ab7c3c0e1302f2111cf953514f6b1f751f079ee65a43fb12362d71574d935041108d85c428ab9a2338d57fb9f414e1f2b78e93b47043b5d698cf03e734da448fb126746d4c0b6be1d8100a00002db8631d8ae08c39af5a0e2c8ea6c3543baafad139c1448a5f607a8adb346c23144f1245dc0d6a84b78e0ebcb4d3e6aa20da479f13fcf5ee5ead1319c1f6ed8d8325d4b7dbd661ad84e2cd7094f6d34e94f37daea3d78acdcc8d20293f7d3fe872c877487a028322725dc2f38a4f957f64ca7db6a2b9ece22728fb2a7e8f187bd7efa0deabe7cb127c0ea8e8330c94be4c2ca3dd59965b39e8d54e7bd8932531ed72385b3dcf32e79125624390e3f42630ac6bdeeba5a68f243d50bb56f75170645ad3724294bda58c190760f0ab893947a5e71207b3ae1bf9705e4ffffc64bcfc630da1dfaf48946198048f1b16e8852904d589648e2506ed8258b344c974e66dabb599f34d680415f019822dd9488411145570dc9fd11d62ec2826fa5dea394a60ce98211481c7196fc1b38e7d33c33f5560f7bac5386317dc3db162b2aabc084a7ac892170a03b849abe05b0b4866091c4e9f90814b0c11380d35b073bba6b06e36bde32600193c8db2204fa009eb34324075e7c219fa649f3caa7f180e04525ea08b9f26a34cb3882cbf10d90202a4244908e96fc436941af503e62aa468bc7fffbab53147378f091717a12d651440d0b2d3568b9d98fa68114020b5c53542e1148a0435252f172c3cfa74c10b334231538a5704703240d0c614393b5ccbd04e3d08defd61b553dcaca88ab3fe8403d3c2878a94c8d9964d87c1ab40eb3b6d42f8a0fe1bddd1deefc08a9ebc5dda8ead7815515e4f38798fd7e5c56bf2ee997400fb7263a6097492422347cd483e723ee65e87879dc8e508dc8462b094510739f6f0ba368a5019496727e45630ced0e2c1fb947da7b4982b0ec82d179f4002150bf9273c1ca53ab4c043096ae655b2db364336da1ee6d525f3aadbc4a29c417c7ec98f5572c3d014b070de423722d59bd15a0805c04df3a1cba71175834296311043062faac9fbd5a219a6d55c0c984bed51c6494e4a100aac7be24d64bfe36761010945983b83cdeedd18e765892f8d501d08419211a3b6791f2290760fb3c0f50f292791c6af8d593ae7b45b8389680e794fefbf76f86eb1fbde04b9bffaf3e79a2a73933792f20fe7c34626d2643a440513906f2caa39922691b74d67c8351c885b63e9eb0a2b786c40d35d646166267707b7cbf483d8f0599421155ff7494ee0990c862a4c09180925d43e97ca1ce5d52f67b0b31d96533b7d8038de3f9731daf3abcaae2972a3391080ffce2d43b9e05d55ffe9402e119971105b9ad3140470e6d3986c73f9ac1a6da2d284170c7acf2859113157a4f3d48add140ee5e1a711ccebcaa97e4856556c9b33dbc06853b58765d7868d595252349436dcddc528d2b11e158c820c959b824570d572ce6a876db660cfc534931589e6d51989edf951c6876f1f7b06c4b9481411a7ca9e328fdc9c6cb701cde116aaef443ba139e8923d538de6b3070aea8506fff37f04d1b8c1dfbb988024a6b80d4070397de2c76932f34bcfc8f5791464f669938f2cbaab8bb12c67f84cce38f8a1f9907c5ad48eace5c707743d96fa6ed9d9991a2fcd2600af282cdca56cc5497803b89a128f4d3621992116ed0b0c2473000431c37218290a6da751af03c5f68fe7dceb81268f35480cdc9d6e442045e87bb31e91d6d34add74c0a365eb8be936b73a1edf33621401758d855ddb05b3f1eafa2e26219349b577525675115430895ed44fc11cf7406db0baeb914cac2a2633e7b37bd0f19aa55b496a20660ab46dee41a4ca3d2cc1cb790c85a0ba3fbbea83acc04c291e636f2a3c6ef0713c3f9304225ae2d9d06d4fc3a9948052b8ff6192722a1c51bae573fb1221f29f6c4d947e67654f06c53e7eb8cfb1e5cf40b372c2e3c5a035bff190b34c665763c4cbda0405b271105eda11b11c6295fe71b38a4f6670bbee25c06f350c9718b904718a45aa547a54c769a3b3b0d848e5df8227dc27f93bdd4c4446b353ca2e274eafb539590f053100f6438a0b2ec4e90b39e5253b35075f9a8ff60d584d5e8d8b6b1749e076d7de954974fb635abfe33521f76cdaa6d38a3e392f3eed26f9327484defe0cf63d3f59e58fd0ea31b29743832105f3aa117396fed99a821c1aa0f3b68c6845434d250237973072b44e4e7422d2b63eaaa1d292f7cb05acebb70d19a1a9aae05e9a71f22711c402b7282cfbfc3d04cc360a112407e2db204946a12a5da84dccc2c00441d0275587a88b294146294845d93397a783cbd13aab2499996ab2e15dd72eb5b7f24fe47fe18f67a8c192b6cb2271e6c2bb9ba021299a0c8cc29130f773a39dbc9466b32a5e1a9f043f407196c569ca136e8a82c242f279c0a62e2e14f734e7298952ebc534c0510aed1b2e0ffa747dc261c8413bc67d1abddf56d452c10904ea34823dbf688dbb289414badbb4e34a29dda52061838f18893dba17964dcbf8ead5a592afbcd19328b71b71c8c6c29400ceb8a2343fe80a3b28dca8bdf7237f90dc340ba439d2dae36cc5dba683c44b09e629b7eb087adda2b70e8e82fc440d821a373bc03dc6d1b9b651c00c9fa6d66767bab569cdf21fa1be9f31d0cba685231a54d3a1a688e9df018a553455a16ca573c5702767a60e1858e0852e2900f2e6d9feb25c6e0288dba0fd43cba10140e7d1f9720f76a2254c9dc906e1b2e15dea4b9a0a6e8255cdcdfde2a4a9cd2b45d20ed27b4ae3e982a59fc903a14046341392c49c4a98d6ac7df2ef0efb6de687f011a30c53e88142dd94a1ffe06de4e3825b6e6b6fcb9b6e055dd82b336bbe1c09a5961fe766d75aa2e362687cee8cb15543265f0b7f8525f3e3b4d6d54bd90673925a08e48ac8ad86fdb757532fac9353d1649f599b5276133876b60c5e9021b199ec0786123d7f36b0864165f16a10d05309211d94ad71f8e04c1458eed67d0e1d393c4165698f92f1386869c7fe32560b14173f4e64161a3a5767b0c5f1fc09323469c9ee000000000000000000000000000000000000090e10161f25"
 }

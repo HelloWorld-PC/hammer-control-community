@@ -799,6 +799,11 @@
     "source": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-java-2026-12-R-macosx-cocoa-aarch64.dmg&r=1",
     "sha256": "9cb8b582486234e565ab3fce174cbe9244a948f5cdc2d4b97825863693aa3de5"
   },
+  "egnyte": {
+    "kind": "installer",
+    "source": "https://egnyte-cdn.egnyte.com/desktopapp/mac/en-us/1.23.1/Egnyte_1.23.1_2425.dmg",
+    "sha256": "1fb2132f6179a9831acece99072e8170255577aa33d1c1cdc0420532ee1f5f18"
+  },
   "elasticvue": {
     "kind": "installer",
     "source": "https://github.com/cars10/elasticvue/releases/download/v2.0.1/elasticvue_2.0.1_aarch64.dmg",
@@ -1414,6 +1419,11 @@
     "source": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1.dmg",
     "sha256": "a59e2f96e13ef27de61f04e1f3db419ad27fb8df7d4e925f6d695b8b55e3d370"
   },
+  "logmein-client": {
+    "kind": "installer",
+    "source": "https://secure.logmein.com/LogMeInClientMac.dmg",
+    "sha256": "cae1d3c363e4676ab80a1ed4a8c7e11ce2b0448e95274136ce98b13e68263aab"
+  },
   "logseq": {
     "kind": "installer",
     "source": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
@@ -1774,6 +1784,11 @@
     "source": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
     "sha256": "344f6b833b3960872d22f77fa9a9cf9d7abc037765c09ec7e48bca88bb73800a"
   },
+  "okta-advanced-server-access": {
+    "kind": "installer",
+    "source": "https://dist.scaleft.com/repos/macos/stable/all/macos-client/v1.118.1/ScaleFT-1.118.1.pkg",
+    "sha256": "810c96ea1cd4c161e101300e733501b579a46ddfb3aa016d1e9df231971bd713"
+  },
   "okta-verify": {
     "kind": "installer",
     "source": "https://okta.okta.com/artifacts/OKTA_VERIFY_MACOS/9.75.2/OktaVerify-9.75.2-6725-87fbfe5.pkg",
@@ -1903,6 +1918,11 @@
     "kind": "installer",
     "source": "https://github.com/packagesdev/packages/releases/download/v1.2.11-GM/Packages.dmg",
     "sha256": "9e7fde480561a95838f303d23e8349791143b2351c579cf4ea145dbca3b796ec"
+  },
+  "papers": {
+    "kind": "installer",
+    "source": "https://update.readcube.com/desktop/updates/Papers_Setup_4.37.2395-arm64.zip",
+    "sha256": "dbf9054c44ee5130d9812cfa38f9343da06bad3bea01d0dbefb25856953ca9a3"
   },
   "parallels-desktop": {
     "kind": "installer",
@@ -2133,6 +2153,11 @@
     "kind": "installer",
     "source": "https://github.com/colinvkim/Radix/releases/download/v1.9.0/Radix.zip",
     "sha256": "d8fabaceb359e390818c88fa3fe14003f18f62657a76e49f67081d73c3788ec5"
+  },
+  "rambox": {
+    "kind": "installer",
+    "source": "https://github.com/ramboxapp/download/releases/download/v3.2.0/Rambox-3.2.0-mac.zip",
+    "sha256": "e048a48af52435eb843f074506dbc6d7a5ca4e258d46b7297fa11fa7ab0209f5"
   },
   "rancher": {
     "kind": "installer",

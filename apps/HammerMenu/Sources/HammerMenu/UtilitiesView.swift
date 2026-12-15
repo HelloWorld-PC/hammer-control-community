@@ -67,7 +67,7 @@ struct UtilitiesView: View {
                 Text("Utilities")
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
 
-                Text("Reclaim disk space without touching your files.")
+                Text("Start with a light, safe pass or go deep and thorough.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }
@@ -75,8 +75,10 @@ struct UtilitiesView: View {
             UtilityCard(
                 icon: "wand.and.stars",
                 title: "Blind cleanup",
+                badge: "Light and safe",
+                badgeTone: .green,
                 detail:
-                    "Clears app caches, logs, Xcode build data and package caches older than a week. Trash, archives and personal files stay untouched.",
+                    "A light, safe pass. Clears app caches, logs, Xcode build data and package caches older than a week. Trash, simulators, Docker, node_modules, archives and personal files stay untouched.",
                 action: "Scan and clean",
                 actionIcon: "sparkles"
             ) {
@@ -86,9 +88,11 @@ struct UtilitiesView: View {
 
             UtilityCard(
                 icon: "list.bullet.rectangle",
-                title: "Choose what to clean",
+                title: "Manual cleanup",
+                badge: "Deep and thorough",
+                badgeTone: Brand.forge,
                 detail:
-                    "Review every category, open it, and pick exactly what goes. Trash is only removed when you select it.",
+                    "A deeper, thorough pass. Open each category and pick exactly what goes, including simulators, Docker, node_modules, Xcode archives and Trash.",
                 action: "Open the list",
                 actionIcon: "chevron.right"
             ) {
@@ -111,7 +115,7 @@ struct UtilitiesView: View {
 
             pageHeader(
                 "Blind cleanup",
-                "Caches, logs and build leftovers older than a week."
+                "A light, safe pass over caches, logs and build leftovers older than a week."
             )
 
             if let result = cleanup.result {
@@ -152,7 +156,7 @@ struct UtilitiesView: View {
                     }
                     .buttonStyle(UtilityPrimaryButtonStyle())
 
-                    Text("Trash and personal files are never touched.")
+                    Text("Trash, simulators, Docker, node_modules, archives and personal files are never touched.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }
@@ -171,14 +175,14 @@ struct UtilitiesView: View {
             backButton("Utilities") { route = .home }
 
             pageHeader(
-                "Choose what to clean",
-                "Open a category to see what is inside before you select it."
+                "Manual cleanup",
+                "A deep, thorough pass. Open a category to see what is inside before you select it."
             )
 
             if let result = cleanup.result {
                 successCard(result, preset: .manual)
             } else if cleanup.scanning {
-                scanningCard("Measuring caches, logs, archives and Trash…")
+                scanningCard("Measuring every category, including simulators, Docker and node_modules…")
             } else if cleanup.cleaning {
                 cleaningCard
             } else if let scan = cleanup.scan {
@@ -210,7 +214,7 @@ struct UtilitiesView: View {
                         }
                     }
 
-                    Text("Trash is only removed when you select it.")
+                    Text("Simulators, Docker, node_modules, Xcode archives and Trash are only removed when you select them.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }
@@ -662,6 +666,8 @@ struct UtilitiesView: View {
 private struct UtilityCard: View {
     let icon: String
     let title: String
+    let badge: String
+    let badgeTone: Color
     let detail: String
     let action: String
     let actionIcon: String
@@ -676,9 +682,20 @@ private struct UtilityCard: View {
                     .frame(width: 42, height: 42)
                     .background(Brand.forge.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.system(size: 14, weight: .semibold))
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text(title)
+                            .font(.system(size: 14, weight: .semibold))
+
+                        Text(badge)
+                            .font(.system(size: 8, weight: .semibold))
+                            .textCase(.uppercase)
+                            .tracking(0.4)
+                            .foregroundStyle(badgeTone)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(badgeTone.opacity(0.12), in: Capsule())
+                    }
 
                     Text(detail)
                         .font(.system(size: 10))

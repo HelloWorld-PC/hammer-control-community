@@ -1,0 +1,25 @@
+id = "popclip"
+name = "PopClip"
+bundle_id = "com.pilotmoon.popclip"
+install_path = "/Applications/PopClip.app"
+installer_type = "zip"
+install_mode = "update_only"
+expected_team_id = "6W6K75YWQ9"
+
+vendor = "Pilotmoon"
+homepage_url = "https://www.popclip.app/"
+category = "utility"
+tags = ["utility", "text", "automation"]
+channel = "stable"
+
+sha256_universal = "dd8e039dd1048a81048ecaa4eafeae1b4ae08b9546ae4912c93b078da9629eaf"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/popclip.png"
+logo_sha256 = "7ba675659a854d38e676abef8c7b2bd33a1837a161c2817fb364059d7bc1158a"
+[download_url]
+universal = "https://pilotmoon.com/downloads/PopClip-2026.11.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/popclip.json"
+json_pointer = "/version"

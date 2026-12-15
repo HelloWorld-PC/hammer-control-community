@@ -500,7 +500,7 @@ dependencies = [
 
 [[package]]
 name = "hammer-control"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "base64 0.23.1",
  "clap",
@@ -522,7 +522,7 @@ dependencies = [
 
 [[package]]
 name = "hammer-control-core"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "ed25519-dalek",
  "getrandom 0.4.4",
@@ -540,7 +540,7 @@ dependencies = [
 
 [[package]]
 name = "hammer-control-helper"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "hammer-control-core",
  "hammer-control-macos",
@@ -552,7 +552,7 @@ dependencies = [
 
 [[package]]
 name = "hammer-control-macos"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "hammer-control-core",
  "hammer-control-protocol",
@@ -562,7 +562,7 @@ dependencies = [
 
 [[package]]
 name = "hammer-control-protocol"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "serde",
  "serde_json",

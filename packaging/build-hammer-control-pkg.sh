@@ -379,8 +379,10 @@ fi
 mv "$PRODUCT" "$PKG"
 
 if [ -n "${NOTARY_PROFILE:-}" ] && [ -n "${INSTALLER_IDENTITY:-}" ]; then
-    xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait
+    set -x
+    xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait --timeout 30m
     xcrun stapler staple "$PKG"
+    set +x
 fi
 
 echo "Built $APP ($FLAVOR)"

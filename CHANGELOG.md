@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-16
+
+### Added
+
+- The agent executes approved fleet actions after a report. It acknowledges `hammer.update` as running, downloads the signed Enterprise package from the control plane, verifies its SHA-256 and installs it, then reports the result. Health checks report success; cleanup and uninstall report that the agent does not support them yet.
+
+### Fixed
+
+- The package build now gives notarization a 30-minute timeout and logs the commands around it, so a stuck notarization fails with a useful log instead of hanging.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added

@@ -1,0 +1,26 @@
+id = "bilibili"
+name = "Bilibili"
+bundle_id = "com.bilibili.bilibiliPC"
+install_path = "/Applications/\u54d4\u54e9\u54d4\u54e9.app"
+installer_type = "dmg"
+expected_team_id = "746845GC96"
+
+vendor = "Bilibili"
+homepage_url = "https://app.bilibili.com/"
+category = "utility"
+tags = ["utility", "video", "streaming"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bilibili.png"
+logo_sha256 = "50c19f00937a196eea69ea46d898de006c827f59cae46459637daf73d5260ea1"
+
+sha256_universal = "b49a37c6cdda98c7ddfc4f9453cb6c36cc142f30d0915b56dba93178c7b326e1"
+
+[download_url]
+universal = "https://dl.hdslb.com/mobile/fixed/pc_electron_mac/bili_mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bilibili.json"
+json_pointer = "/version"

@@ -17,7 +17,7 @@ engine, the root helper and the installer pkg.
 | Fix, documentation or catalog-only change | Patch |
 
 The app, engine, helper and pkg always share the same version. A `HammerControl.pkg`
-built for `0.3.7` contains a `0.3.7` app and a `0.3.7` engine. The build script
+built for `0.3.8` contains a `0.3.8` app and a `0.3.8` engine. The build script
 refuses a mismatch.
 
 Separate schema versions cover data formats:
@@ -33,7 +33,7 @@ Separate schema versions cover data formats:
 `CHANGELOG.md` is the source of release notes. Every release has a section:
 
 ```markdown
-## [0.3.7] - 2026-12-12
+## [0.3.8] - 2026-12-12
 
 ### Added
 - One `HammerControl.pkg` installs the app, engine and helper.
@@ -65,10 +65,10 @@ Manifest shape:
 
 ```json
 {
-  "version": "0.3.7",
+  "version": "0.3.8",
   "min_macos": "13.0",
   "channel": "stable",
-  "pkg_url": "https://github.com/HelloWorld-PC/hammer-control-enterprise/releases/download/v0.3.7/HammerControl-Enterprise-0.3.7.pkg",
+  "pkg_url": "https://github.com/HelloWorld-PC/hammer-control-enterprise/releases/download/v0.3.8/HammerControl-Enterprise-0.3.8.pkg",
   "pkg_sha256": "<sha256>",
   "published_at": "2026-12-12T00:00:00Z",
   "notes": "## What's new ..."

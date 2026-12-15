@@ -80,7 +80,7 @@ Each entry:
 
 ```json
 {
-  "engine_version": "0.3.7",
+  "engine_version": "0.3.8",
   "last_run": 1700000000,
   "pending_updates": [
     {

@@ -4,7 +4,7 @@ description: "What runs as root, what the helper refuses, how the catalog is sig
 ---
 
 :::note[Status]
-hammer-control is at 0.3.7. The helper, the pkg, `run`, deferrals, `status --json`, fleet reporting, posture reporting and protected release catalog signing are implemented. Developer ID signing and notarization are complete.
+hammer-control is at 0.3.8. The helper, the pkg, `run`, deferrals, `status --json`, fleet reporting, posture reporting and protected release catalog signing are implemented. Developer ID signing and notarization are complete.
 :::
 
 ## Privilege boundary
@@ -88,7 +88,7 @@ The multi-key path is covered by the `release-catalog` CI job: a catalog signed 
 
 ## Helper validation
 
-Validated on a real Mac with the signed and notarized `0.3.7` pkg:
+Validated on a real Mac with the signed and notarized `0.3.8` pkg:
 
 | Check | Result |
 | --- | --- |
@@ -140,10 +140,10 @@ codesign --force --options runtime --timestamp \
   hammer-control hammer-control-helper
 # build the pkg with the signed binaries, then:
 productsign --sign "Developer ID Installer: <Your Org> (<TEAMID>)" \
-  hammer-control-0.3.7.pkg hammer-control-0.3.7-signed.pkg
-xcrun notarytool submit hammer-control-0.3.7-signed.pkg \
+  hammer-control-0.3.8.pkg hammer-control-0.3.8-signed.pkg
+xcrun notarytool submit hammer-control-0.3.8-signed.pkg \
   --keychain-profile <profile> --wait
-xcrun stapler staple hammer-control-0.3.7-signed.pkg
+xcrun stapler staple hammer-control-0.3.8-signed.pkg
 ```
 
 ## Reporting a vulnerability

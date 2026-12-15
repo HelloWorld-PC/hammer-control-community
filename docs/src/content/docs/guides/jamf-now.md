@@ -20,7 +20,7 @@ APNs and device enrollment need only a **free Apple ID**. The pkg is already Dev
 - A Jamf Now account (the free plan supports up to three devices).
 - A shared organisational Apple ID, for example `mdm@yourcompany.com`. Use the same account for APNs and, later, the Developer Program.
 - A Mac you can enroll.
-- The signed and notarized pkg from [GitHub Releases](https://github.com/HelloWorld-PC/hammer-control-community/releases).
+- The signed and notarized Enterprise pkg from the control plane, **Settings, Add a MacBook**.
 
 ## 1. Create the shared Apple ID
 
@@ -114,8 +114,8 @@ For a manual test without the pkg, use the release binary from the tarball:
 
 ```sh
 cd /tmp
-curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.3.7/hammer-control-v0.3.7-macos-universal.tar.gz
-tar xzf hammer-control-v0.3.7-macos-universal.tar.gz
+curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.3.8/hammer-control-v0.3.8-macos-universal.tar.gz
+tar xzf hammer-control-v0.3.8-macos-universal.tar.gz
 ./hammer-control plan
 ```
 
@@ -152,7 +152,7 @@ You are using the development catalog or a binary without the release key. Use t
 The release pkg is signed and notarized. Use `--user-mode` for dmg/zip apps when you do not want the helper.
 
 **The custom app upload is rejected or Gatekeeper blocks the pkg.**
-The pkg is Developer ID signed and notarized, so Jamf Now can upload and deploy it.
+The Enterprise pkg is Developer ID signed and notarized, so Jamf Now can upload and deploy it.
 
 ## Next
 

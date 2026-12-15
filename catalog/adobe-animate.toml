@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-animate"
+name = "Adobe Animate"
+bundle_id = "com.adobe.Animate"
+install_path = "/Applications/Adobe Animate 2027/Adobe Animate.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "animation"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-animate.png"
+logo_sha256 = "58c6f8016a8773d555c244bf4adbe61027feb44fb7bb1c975a125a7ca016f44d"
+last_verified_at = "2026-12-15"

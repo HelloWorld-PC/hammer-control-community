@@ -97,7 +97,7 @@ This is catalog data, not an MDM replacement: Jamf or another MDM still decides 
 Some apps are owned by another manager and must never be installed or updated by hammer-control:
 
 ```toml
-managed_by = "app_store"   # or "mdm" or "softwareupdate"
+managed_by = "app_store"   # or "mdm", "softwareupdate" or "creative_cloud"
 ```
 
 A managed entry can omit `version_source`, `download_url`, `installer_type` and `expected_team_id`:
@@ -119,7 +119,7 @@ managed_by = "app_store"
 | `install <app>` | Refuses with a clear manager error |
 | `status --json` | Lists it under `managed_apps`, not `pending_updates` |
 
-The engine will never install App Store/VPP apps, Safari extensions, system extensions or licensed software that needs MDM approval. An unknown `managed_by` value fails `catalog build` rather than silently becoming unmanaged.
+The engine will never install App Store/VPP apps, Adobe Creative Cloud apps, Safari extensions, system extensions or licensed software that needs MDM approval. `creative_cloud` entries carry the app identity for policy mapping while Adobe’s daemon owns install and update. An unknown `managed_by` value fails `catalog build` rather than silently becoming unmanaged.
 
 ## Logos
 

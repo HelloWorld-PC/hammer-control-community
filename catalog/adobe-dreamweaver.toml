@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-dreamweaver"
+name = "Adobe Dreamweaver"
+bundle_id = "com.adobe.Dreamweaver"
+install_path = "/Applications/Adobe Dreamweaver 2021/Adobe Dreamweaver.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "web"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-dreamweaver.png"
+logo_sha256 = "c2ffc7d047d9299f2f611e360b74763f6bd0ffeacf75554e68be28582ffe9fcc"
+last_verified_at = "2026-12-15"

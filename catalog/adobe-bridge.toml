@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-bridge"
+name = "Adobe Bridge"
+bundle_id = "com.adobe.Bridge"
+install_path = "/Applications/Adobe Bridge 2027/Adobe Bridge.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "assets"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-bridge.png"
+logo_sha256 = "ed0578e8776a6de83be15518d3c7a41f604da1a618c3839ca775460289c6ef28"
+last_verified_at = "2026-12-15"

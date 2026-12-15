@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-dimension"
+name = "Adobe Dimension"
+bundle_id = "com.adobe.Dimension"
+install_path = "/Applications/Adobe Dimension/Adobe Dimension.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "3d"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-dimension.png"
+logo_sha256 = "1a64ad4da9611cb616a162cfdd48ca34e608361aa54a4931fcef64daafb6d752"
+last_verified_at = "2026-12-15"

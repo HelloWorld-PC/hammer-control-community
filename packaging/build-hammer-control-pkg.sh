@@ -310,7 +310,7 @@ cat > "$STAGE/Library/LaunchAgents/$BASE_ID.pq-report.plist" <<PLIST
   <key>RunAtLoad</key>
   <true/>
   <key>StartInterval</key>
-  <integer>3600</integer>
+  <integer>60</integer>
   <key>LimitLoadToSessionType</key>
   <string>Aqua</string>
   <key>ProcessType</key>

@@ -157,6 +157,12 @@ pub struct State {
     /// Report cadence the control plane asked for, in minutes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub report_interval_minutes: Option<u32>,
+    /// Unix time of the last successful post-quantum report.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_pq_report: Option<i64>,
+    /// PQ report cadence the control plane asked for, in minutes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pq_report_interval_minutes: Option<u32>,
     /// The last successfully loaded catalog.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub catalog: Option<CatalogState>,

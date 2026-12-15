@@ -58,6 +58,21 @@ pub struct AssetIdentity {
     pub serial: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
+    /// Marketing model detail, such as `14-inch, 2021`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model_detail: Option<String>,
+    /// Hardware model identifier, such as `MacBookPro18,3`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model_identifier: Option<String>,
+    /// Processor or Apple silicon chip, such as `Apple M1 Pro`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chip: Option<String>,
+    /// Installed memory, such as `16 GB`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub memory: Option<String>,
+    /// Startup volume name, such as `Macintosh HD`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub startup_disk: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub posture: Option<Posture>,
 }
@@ -165,6 +180,11 @@ mod tests {
             os: "macOS 15.2".into(),
             serial: Some("H52DT2XGHL".into()),
             model: Some("MacBook Pro".into()),
+            model_detail: Some("14-inch, 2021".into()),
+            model_identifier: Some("MacBookPro18,3".into()),
+            chip: Some("Apple M1 Pro".into()),
+            memory: Some("16 GB".into()),
+            startup_disk: Some("Macintosh HD".into()),
             posture: None,
         }
     }

@@ -120,6 +120,13 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
         {
             state.report_interval_minutes = Some(minutes.clamp(1, 1440) as u32);
         }
+
+        if let Some(minutes) = value
+            .get("pq_report_interval_minutes")
+            .and_then(|value| value.as_u64())
+        {
+            state.pq_report_interval_minutes = Some(minutes.clamp(5, 1440) as u32);
+        }
     }
 
     state.last_report = Some(now_secs);
@@ -218,6 +225,11 @@ mod tests {
                 os: "macOS 15.2".into(),
                 serial: Some("C02TEST".into()),
                 model: Some("MacBook Pro".into()),
+                model_detail: Some("14-inch, 2021".into()),
+                model_identifier: Some("MacBookPro18,3".into()),
+                chip: Some("Apple M1 Pro".into()),
+                memory: Some("16 GB".into()),
+                startup_disk: Some("Macintosh HD".into()),
                 posture: None,
             },
             "2026-12-12T00:00:00Z",

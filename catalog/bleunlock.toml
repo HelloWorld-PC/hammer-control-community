@@ -1,0 +1,24 @@
+id = "bleunlock"
+name = "BLEUnlock"
+bundle_id = "jp.sone.BLEUnlock"
+install_path = "/Applications/BLEUnlock.app"
+installer_type = "zip"
+expected_team_id = "42LGPQYC7M"
+
+vendor = "ts1"
+homepage_url = "https://github.com/ts1/BLEUnlock"
+category = "utility"
+tags = ["utility", "bluetooth", "security"]
+channel = "stable"
+
+sha256_universal = "9ceddc874cf519efc7411c8340abab9e1ff8a4b5b252eff6ca32a94b8cafef5b"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bleunlock.png"
+logo_sha256 = "fe7598fca25d8ec4617272d0a0b9934551d81f1dc1c332cef883cf1c45c9a8c2"
+[download_url]
+universal = "https://github.com/ts1/BLEUnlock/releases/download/1.12.2/BLEUnlock-1.12.2.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bleunlock.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "bluesnooze"
+name = "Bluesnooze"
+bundle_id = "com.oliverpeate.Bluesnooze"
+install_path = "/Applications/Bluesnooze.app"
+installer_type = "zip"
+expected_team_id = "7X3FR535W8"
+
+vendor = "odlp"
+homepage_url = "https://github.com/odlp/bluesnooze"
+category = "utility"
+tags = ["utility", "bluetooth"]
+channel = "stable"
+
+sha256_universal = "075a8b7cf8f66d4f4002c62a1985a5d3fb043e3df09e7fd405e88ce24a96feb0"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bluesnooze.png"
+logo_sha256 = "7a959ecfec92cba1dca3dc854ea36f8185fa75affb41ed96d59a64e345662c68"
+[download_url]
+universal = "https://github.com/odlp/bluesnooze/releases/download/v1.2/Bluesnooze.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bluesnooze.json"
+json_pointer = "/version"

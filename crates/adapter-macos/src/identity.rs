@@ -104,16 +104,16 @@ fn software_update(output: Option<&str>) -> (bool, Option<String>) {
         return (false, None);
     };
 
-    let current = output.contains("No new software available");
     let update = output
         .lines()
-        .find_map(|line| line.trim().strip_prefix("Title:").map(str::trim))
-        .and_then(|rest| rest.split(',').next())
+        .filter_map(|line| line.trim().strip_prefix("Title:").map(str::trim))
+        .filter_map(|rest| rest.split(',').next())
         .map(str::trim)
-        .filter(|title| !title.is_empty())
+        .find(|title| title.to_lowercase().contains("macos"))
         .map(str::to_string);
 
-    (current, update)
+    // App updates such as Safari do not make the macOS version stale.
+    (update.is_none(), update)
 }
 
 fn collect_posture() -> Posture {
@@ -224,5 +224,25 @@ mod tests {
     fn ignores_missing_values() {
         assert!(ioreg_value("", "IOPlatformSerialNumber").is_none());
         assert!(system_profiler_value("      Model Name:\n", "Model Name").is_none());
+    }
+
+    #[test]
+    fn software_update_ignores_non_macos_titles() {
+        let output = "Software Update found the following new or updated software:\n* Label: Safari-18.2\n    Title: Safari, Version: 18.2, Size: 1, Recommended: YES,\n* Label: macOS Sequoia 15.2\n    Title: macOS Sequoia 15.2, Version: 15.2, Size: 2, Recommended: YES,";
+
+        let (current, update) = software_update(Some(output));
+
+        assert!(!current);
+        assert_eq!(update.as_deref(), Some("macOS Sequoia 15.2"));
+    }
+
+    #[test]
+    fn software_update_treats_only_app_updates_as_current_macos() {
+        let output = "Software Update found the following new or updated software:\n* Label: Safari-18.2\n    Title: Safari, Version: 18.2, Size: 1, Recommended: YES,";
+
+        let (current, update) = software_update(Some(output));
+
+        assert!(current);
+        assert_eq!(update, None);
     }
 }

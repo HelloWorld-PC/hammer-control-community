@@ -129,7 +129,10 @@ enum Command {
         force: bool,
     },
     /// Push a pq-doctor post-quantum report to the control plane
-    PqReport,
+    PqReport {
+        #[arg(long)]
+        force: bool,
+    },
     /// Verify an enterprise license signature with ML-DSA-65
     LicenseVerify {
         /// Signed payload string, exactly as the issuer built it
@@ -207,10 +210,10 @@ async fn run(cli: Cli) -> Result<()> {
             }
         }
         Command::Report { force } => report_cmd::run(cli.dry_run, force).await,
-        Command::PqReport => {
+        Command::PqReport { force } => {
             #[cfg(target_os = "macos")]
             {
-                pq_report_cmd::run(cli.dry_run)
+                pq_report_cmd::run(cli.dry_run, force)
             }
             #[cfg(not(target_os = "macos"))]
             {

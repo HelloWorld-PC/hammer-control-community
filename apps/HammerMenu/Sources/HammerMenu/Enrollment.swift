@@ -48,6 +48,8 @@ struct Enrollment: Codable, Sendable {
     let checkIntervalHours: Int
     /// How often the agent sends a status report to the control plane.
     let reportIntervalMinutes: Int?
+    /// How often the agent sends a post-quantum report to the control plane.
+    let pqReportIntervalMinutes: Int?
     let enrolledAt: String
 
     enum CodingKeys: String, CodingKey {
@@ -61,6 +63,7 @@ struct Enrollment: Codable, Sendable {
         case catalogPQPublicKey = "catalog_pq_public_key"
         case checkIntervalHours = "report_interval_hours"
         case reportIntervalMinutes = "report_interval_minutes"
+        case pqReportIntervalMinutes = "pq_report_interval_minutes"
         case enrolledAt = "enrolled_at"
     }
 }

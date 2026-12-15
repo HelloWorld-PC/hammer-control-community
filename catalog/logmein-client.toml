@@ -1,0 +1,26 @@
+id = "logmein-client"
+name = "LogMeIn Client"
+bundle_id = "com.logmein.ignition"
+install_path = "/Applications/LogMeIn Client.app"
+installer_type = "dmg"
+expected_team_id = "GFNFVT632V"
+
+vendor = "LogMeIn"
+homepage_url = "https://www.logmein.com/pro"
+category = "utility"
+tags = ["utility", "remote-desktop"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/logmein-client.png"
+logo_sha256 = "cae1d3c363e4676ab80a1ed4a8c7e11ce2b0448e95274136ce98b13e68263aab"
+
+sha256_universal = "325e1b683afce4f10c035ab15539d63dc2435bd6bd31b65761e85aaa19be4899"
+
+[download_url]
+universal = "https://secure.logmein.com/LogMeInClientMac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/logmein-client.json"
+json_pointer = "/version"

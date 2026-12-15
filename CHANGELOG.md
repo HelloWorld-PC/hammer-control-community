@@ -6,6 +6,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
+### Added
+
+- Utilities in Community and Enterprise with a reclaimable projection in GB and as a percentage of the disk.
+- Blind cleanup, the light and safe pass, clears app caches, logs, Xcode build data and package caches older than a week, including Homebrew, npm, Yarn, pip, Cargo, Gradle and Maven.
+- Manual cleanup, the deep and thorough pass, is grouped into System, Developer and Trash and includes simulator devices, simulator runtimes, Docker data, node_modules, Xcode archives, iOS device support and Trash.
+- Large files finds the biggest files in the home folder, shows a type breakdown and removes selected files with confirmation, progress and a toast.
+- Device health shows battery condition, maximum capacity, cycle count, temperature, storage use and SMART status, with a copyable report.
+- Uninstaller removes an app and its leftovers, with a review step and a running-app guard.
+- Startup items lists user agents, system agents, system daemons and Apple items, and disables user agents in place.
+
+### Fixed
+
+- Only a macOS update is treated as the OS target, so third-party app updates are no longer counted as OS updates.
+
 ## [0.3.7] - 2026-12-14
 
 ### Added

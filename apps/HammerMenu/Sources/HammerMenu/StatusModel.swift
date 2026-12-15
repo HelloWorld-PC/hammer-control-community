@@ -54,6 +54,8 @@ final class StatusModel: ObservableObject {
     @Published var enrolling = false
     @Published var enrollmentError: String?
     @Published var checkingPosture = false
+    @Published var pqReport: PqReport?
+    @Published var runningPqReport = false
     @Published var hasLoadedOnce = false
     @Published var toast: AppToast?
 
@@ -254,6 +256,7 @@ final class StatusModel: ObservableObject {
 
                 let previous = previousPendingCount
                 status = report
+                loadPqReport()
                 error = nil
                 lastChecked = Date()
                 previousPendingCount = report.pendingCount
@@ -1316,6 +1319,41 @@ final class StatusModel: ObservableObject {
 
     func quit() {
         NSApp.terminate(nil)
+    }
+
+    func runPqReport() async {
+        guard !isPreview, !runningPqReport else {
+            return
+        }
+
+        runningPqReport = true
+        defer { runningPqReport = false }
+
+        let result = await ProcessRunner.run(
+            executable: Config.patchEngineBinary,
+            arguments: ["pq-report"],
+            timeout: 300,
+            environment: engineEnvironment
+        )
+
+        switch result {
+        case .success:
+            loadPqReport()
+            actionMessage = "pq-doctor scan finished."
+        case .failure(let failure):
+            error = failure.message
+        }
+    }
+
+    private func loadPqReport() {
+        let url = Config.supportDirectory.appendingPathComponent("pq-report.json")
+
+        guard let data = try? Data(contentsOf: url) else {
+            pqReport = nil
+            return
+        }
+
+        pqReport = try? JSONDecoder().decode(PqReport.self, from: data)
     }
 
     private func friendlyMessage(_ failure: ProcessRunnerError) -> String {

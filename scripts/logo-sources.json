@@ -284,6 +284,11 @@
     "source": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-arm64.dmg",
     "sha256": "3c00a42ebda752b38a72254df0ca641acf66a0c6ec4f71abf742d930321a277d"
   },
+  "balsamiq-wireframes": {
+    "kind": "installer",
+    "source": "https://builds.balsamiq.com/bwd/Balsamiq%20Wireframes%204.8.6.dmg",
+    "sha256": "416e6e052bbe4fed0efa6f754d25c52fd8a788777c11ef132e64dde3db98e8e1"
+  },
   "bambu-studio": {
     "kind": "installer",
     "source": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg",
@@ -378,6 +383,11 @@
     "kind": "installer",
     "source": "https://bloomapp.club/downloads/bloom/Bloom-v1.6.1.dmg",
     "sha256": "9fa24ba995e10ffbadf20c55e6c4bddd3429fc226042ec126159f3b623a23472"
+  },
+  "bluej": {
+    "kind": "installer",
+    "source": "https://github.com/k-pet-group/BlueJ-Greenfoot/releases/download/BLUEJ-RELEASE-6.0.1/BlueJ-mac-aarch64-6.0.1.dmg",
+    "sha256": "5737629bb15bb295f2aadd51d121d9cff3818567a0fef29ab31508095c6855bc"
   },
   "boop": {
     "kind": "installer",
@@ -934,6 +944,11 @@
     "source": "https://api.gitkraken.dev/releases/production/darwin/arm64/12.7.1/GitKraken-v12.7.1.zip",
     "sha256": "0bbec5da1edf36a9c2d68be286555af390abbe3da574661a4fe0102a9540b369"
   },
+  "glean": {
+    "kind": "installer",
+    "source": "https://storage.googleapis.com/glean-downloads/glean-desktop-app/Glean-darwin-universal-1.2026.32221.zip",
+    "sha256": "d158bd5f6c7b15e07945f3a0fc006cb19c1c89714149c40641a2e70658d7b470"
+  },
   "gns3": {
     "kind": "installer",
     "source": "https://github.com/GNS3/gns3-gui/releases/download/v3.0.6/GNS3-3.0.6.dmg",
@@ -1003,6 +1018,11 @@
     "kind": "installer",
     "source": "https://dr2v7l5emb758.cloudfront.net/7.934.1/Granola-7.934.1-mac-universal.dmg",
     "sha256": "14b7bafb05b9e23a1c7f26e3354276ce6e185cd95405fad4335e07da7498abe3"
+  },
+  "greenfoot": {
+    "kind": "installer",
+    "source": "https://github.com/k-pet-group/BlueJ-Greenfoot/releases/download/GREENFOOT-RELEASE-4.0.0/Greenfoot-mac-aarch64-4.0.0.dmg",
+    "sha256": "ade69e94564865e1681705354108d44e483163f831bd238069b23dae4c77516b"
   },
   "grok-bot": {
     "kind": "installer",
@@ -1509,6 +1529,11 @@
     "source": "https://github.com/leits/MeetingBar/releases/download/v5.0.0/MeetingBar.dmg",
     "sha256": "c51a4ade25da682ba4f2241ae58712c818e8a184c84dc3276ffbbace708414b3"
   },
+  "mendeley-reference-manager": {
+    "kind": "installer",
+    "source": "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-2.154.0-universal.dmg",
+    "sha256": "8e37e8575007fd8d7a8a846154c1992c5d36766d38fb4bd30466f70d8957c507"
+  },
   "menumeters": {
     "kind": "installer",
     "source": "https://github.com/yujitach/MenuMeters/releases/download/2.1.7/MenuMeters_2.1.7.zip",
@@ -1829,6 +1854,11 @@
     "source": "https://github.com/robinebers/openusage/releases/download/v0.8.2/OpenUsage-0.8.2.dmg",
     "sha256": "e35eae92dee7b5a32eb2e403a2e655950b73cbbbb8efc44b039fcfeedf0e7e49"
   },
+  "openvpn-connect": {
+    "kind": "installer",
+    "source": "https://packages.openvpn.net/connect/v3/OpenVPN_Connect_3_9_1(6051)_arm64_Installer_signed.pkg",
+    "sha256": "6878b579e5c844ffffa949c73eecf9893af98f05aa616d79a65648149affc006"
+  },
   "opera": {
     "kind": "installer",
     "source": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg",
@@ -1888,6 +1918,11 @@
     "kind": "installer",
     "source": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-macos-universal.dmg",
     "sha256": "50dbf9330c1bd32e0a18b6facc3a31f50363a1b9bcef62d29f66cf4b42d89a12"
+  },
+  "perplexity": {
+    "kind": "installer",
+    "source": "https://macos-download.perplexity.ai/Perplexity.dmg",
+    "sha256": "706032a961bb1c8274d1c13f536f461f7f523e3fed0bf301e179612fb5bfa073"
   },
   "pgadmin4": {
     "kind": "installer",
@@ -2858,6 +2893,11 @@
     "kind": "installer",
     "source": "https://github.com/zen-browser/desktop/releases/download/1.26b/zen.macos-universal.dmg",
     "sha256": "53e10a33a30daafde788358087e63fd6bac8829788a3f15a975d87399a5c0ba1"
+  },
+  "zeplin": {
+    "kind": "installer",
+    "source": "https://pkg.zeplin.io/macos/latest/zeplin-darwin-universal.zip",
+    "sha256": "ba9e74e58b4f68807b38689fe1d6f89f91fa2573b8ba5d30fdf3bbd956ae94db"
   },
   "zerotier-one": {
     "kind": "installer",

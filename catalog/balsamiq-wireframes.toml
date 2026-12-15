@@ -1,0 +1,24 @@
+id = "balsamiq-wireframes"
+name = "Balsamiq Wireframes"
+bundle_id = "com.balsamiq.wireframes"
+install_path = "/Applications/Balsamiq Wireframes.app"
+installer_type = "dmg"
+expected_team_id = "3DPKD72KQ7"
+
+vendor = "Balsamiq"
+homepage_url = "https://balsamiq.com/"
+category = "productivity"
+tags = ["productivity", "design", "wireframes"]
+channel = "stable"
+
+sha256_universal = "3817553ac4801b3a245b55f1996870371cd3599a8c99f0054dd796bc09ceeca7"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/balsamiq-wireframes.png"
+logo_sha256 = "416e6e052bbe4fed0efa6f754d25c52fd8a788777c11ef132e64dde3db98e8e1"
+[download_url]
+universal = "https://builds.balsamiq.com/bwd/Balsamiq%20Wireframes%204.8.6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/balsamiq-wireframes.json"
+json_pointer = "/version"

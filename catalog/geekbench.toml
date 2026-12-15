@@ -1,0 +1,24 @@
+id = "geekbench"
+name = "Geekbench"
+bundle_id = "com.primatelabs.parkdale"
+install_path = "/Applications/Geekbench 7.app"
+installer_type = "zip"
+expected_team_id = "SRW94G4YYQ"
+
+vendor = "Primate Labs"
+homepage_url = "https://www.geekbench.com/"
+category = "utility"
+tags = ["utility", "benchmark"]
+channel = "stable"
+
+sha256_universal = "68e8e3821aa65f1b5d7e3b3e307c9f002c0f1efc02b3e62b96244a9e54bf1933"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/geekbench.png"
+logo_sha256 = "5bb34eee84574325dc38573e4dd4e08446c259619baee1965b81d7840d39336c"
+[download_url]
+universal = "https://cdn.geekbench.com/Geekbench-7.0.0-Mac.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/geekbench.json"
+json_pointer = "/version"

@@ -1,0 +1,27 @@
+id = "typeless"
+name = "Typeless"
+bundle_id = "now.typeless.desktop"
+install_path = "/Applications/Typeless.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "947QKAND4W"
+
+vendor = "Typeless"
+homepage_url = "https://typeless.com/"
+category = "productivity"
+tags = ["productivity", "dictation", "ai"]
+channel = "stable"
+
+sha256_arm64 = "7ee0623aac58ec9f714f57dffb5b54a307327709660fd716ef3825c8f6aab2bd"
+sha256_x86_64 = "de469b30ddccc98f519427587faebc0cea31f63437e25ec5d21f929b742ca78e"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/typeless.png"
+logo_sha256 = "eff4d3ac061fb8295386a08e0fb57bdc74bceef43f7ff31c0952f2fb43719dac"
+[download_url]
+arm64 = "https://typeless-static.com/desktop-release/Typeless-2.15.0-arm64.dmg"
+x86_64 = "https://typeless-static.com/desktop-release/Typeless-2.15.0-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/typeless.json"
+json_pointer = "/version"

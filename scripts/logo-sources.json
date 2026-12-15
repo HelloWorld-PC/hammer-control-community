@@ -374,6 +374,11 @@
     "source": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg",
     "sha256": "f35a5829c354ff630a596407652390a9d2ec31d6657a65190884237a8a61e5ee"
   },
+  "bleunlock": {
+    "kind": "installer",
+    "source": "https://github.com/ts1/BLEUnlock/releases/download/1.12.2/BLEUnlock-1.12.2.zip",
+    "sha256": "fe7598fca25d8ec4617272d0a0b9934551d81f1dc1c332cef883cf1c45c9a8c2"
+  },
   "blip": {
     "kind": "installer",
     "source": "https://f000.backblazeb2.com/file/push-mac/Blip-20261203141723.zip",
@@ -393,6 +398,11 @@
     "kind": "installer",
     "source": "https://github.com/k-pet-group/BlueJ-Greenfoot/releases/download/BLUEJ-RELEASE-6.0.1/BlueJ-mac-aarch64-6.0.1.dmg",
     "sha256": "5737629bb15bb295f2aadd51d121d9cff3818567a0fef29ab31508095c6855bc"
+  },
+  "bluesnooze": {
+    "kind": "installer",
+    "source": "https://github.com/odlp/bluesnooze/releases/download/v1.2/Bluesnooze.zip",
+    "sha256": "7a959ecfec92cba1dca3dc854ea36f8185fa75affb41ed96d59a64e345662c68"
   },
   "boop": {
     "kind": "installer",
@@ -418,6 +428,11 @@
     "kind": "installer",
     "source": "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_arm64_mac.dmg",
     "sha256": "43eef2af53e481f3492310cc9402af8988ba30333cdca27eb63eef55c8a99d0e"
+  },
+  "bunch": {
+    "kind": "installer",
+    "source": "https://cdn3.brettterpstra.com/updates/bunch/Bunch1.4.34205.dmg",
+    "sha256": "2e996c2b0fae4278cd1333a0582ca2d0846d8c59724f5db99e4ce02777725c75"
   },
   "buzz": {
     "kind": "installer",
@@ -924,6 +939,11 @@
     "source": "https://github.com/gathertown/gather-town-desktop-releases/releases/download/v1.44.2/Gather-1.44.2-arm64-mac.zip",
     "sha256": "592cb49ba17089b11acca7812bae0a85ea2a1fd6d5d29547bf74f002b43e3b76"
   },
+  "geekbench": {
+    "kind": "installer",
+    "source": "https://cdn.geekbench.com/Geekbench-7.0.0-Mac.zip",
+    "sha256": "5bb34eee84574325dc38573e4dd4e08446c259619baee1965b81d7840d39336c"
+  },
   "ghostty": {
     "kind": "installer",
     "source": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
@@ -1039,6 +1059,11 @@
     "source": "https://downloads.cursor.com/sand/stable/darwin-arm64/1.11.2/Grok_Bot_1.11.2.dmg",
     "sha256": "20defbd08a482404679f54b3fe13022df95e757e42667aa34ffd4db915ccc8a2"
   },
+  "gswitch": {
+    "kind": "installer",
+    "source": "https://github.com/CodySchrank/gSwitch/releases/download/1.9.7/gSwitch.zip",
+    "sha256": "41a89be4ccd60492b6492c3ac17efd3863e7b85c275084af56633c460f8bff7a"
+  },
   "hammerspoon": {
     "kind": "installer",
     "source": "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip",
@@ -1113,6 +1138,11 @@
     "kind": "installer",
     "source": "https://ftp.hp.com/pub/softlib/software12/HP_Quick_Start/osx/HP_Easy_Start.app.zip",
     "sha256": "6ebd6f7a7d2340702cba630bf31b03fe2360caa9047ed0a922006d450d221f8d"
+  },
+  "http-toolkit": {
+    "kind": "installer",
+    "source": "https://github.com/httptoolkit/httptoolkit-desktop/releases/download/v1.27.4/HttpToolkit-1.27.4-arm64.dmg",
+    "sha256": "7ff84ef8cc9fe8f1cb2389f8c460df9148c37a6ad971f3abb0c60c92a49f8e46"
   },
   "hyper": {
     "kind": "installer",
@@ -1269,6 +1299,11 @@
     "source": "https://github.com/wulkano/kap/releases/download/v3.6.0/Kap-3.6.0-arm64.dmg",
     "sha256": "c80c78bb0b4448415a6223c3ba730f79060fdd3bc8a4094d132fae3d457f3485"
   },
+  "kate": {
+    "kind": "installer",
+    "source": "https://cdn.kde.org/ci-builds/utilities/kate/release-26.12/macos-arm64/kate-release_26.12-13186-macos-clang-arm64.dmg",
+    "sha256": "1cb7d8913fbdb9115361d1172fa486de11e61819bbc483723ebd4b0c18d71be3"
+  },
   "kde-connect": {
     "kind": "installer",
     "source": "https://download.kde.org/stable/release-service/26.08.2/macos/kdeconnect-kde-macos-clang-arm64.dmg",
@@ -1278,6 +1313,11 @@
     "kind": "installer",
     "source": "https://cdn.download.kde.org/stable/kdenlive/26.08/macOS/kdenlive-26.08.3-arm64.dmg",
     "sha256": "760a55c316d48c8ae8d77474a65b2c3798f53847cc402a2ecf52c0da6cc52920"
+  },
+  "kdiff3": {
+    "kind": "installer",
+    "source": "https://download.kde.org/stable/kdiff3/kdiff3-1.12.6-macos-arm64.dmg",
+    "sha256": "0765d94c79420ea3d54758dd3f9da10f743538f1091d3bed3b89a8e00fc06c86"
   },
   "kdrive": {
     "kind": "installer",
@@ -2474,6 +2514,11 @@
     "source": "https://github.com/swiftDialog/swiftDialog/releases/download/v3.1.1/dialog-3.1.1-5000.pkg",
     "sha256": "de67370ad94a133f7d2ec77f5bd7a5718aeeddade82a0889d9d4e24c3909f039"
   },
+  "switchhosts": {
+    "kind": "installer",
+    "source": "https://github.com/oldj/SwitchHosts/releases/download/v5.0.3/SwitchHosts-5.0.3-mac-aarch64.dmg",
+    "sha256": "0ce9eced4efb3144b9d264124f8d440ebae8b2d41a3414b1dddbb6e441bd8688"
+  },
   "sync": {
     "kind": "installer",
     "source": "https://www10.sync.com/download/apple/Sync-2.2.66.dmg",
@@ -2683,6 +2728,11 @@
     "kind": "installer",
     "source": "https://dcdn.typefaceapp.com/Typeface-4.6.0-5413/Typeface-4.6.0-5413.dmg",
     "sha256": "70bce8e87c7b2ff28520845beab9a87b51c2c7d4b3a045cbc8958f92a51a19a7"
+  },
+  "typeless": {
+    "kind": "installer",
+    "source": "https://typeless-static.com/desktop-release/Typeless-2.15.0-arm64.dmg",
+    "sha256": "eff4d3ac061fb8295386a08e0fb57bdc74bceef43f7ff31c0952f2fb43719dac"
   },
   "typinator": {
     "kind": "installer",

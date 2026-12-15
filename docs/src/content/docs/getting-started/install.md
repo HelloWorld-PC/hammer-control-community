@@ -50,7 +50,7 @@ A GitHub release binary already embeds the release key and does not need the fla
 Every tagged release on [GitHub](https://github.com/HelloWorld-PC/hammer-control-community/releases) ships a macOS universal archive with both binaries:
 
 ```sh
-TAG=v0.2.5
+TAG=v0.3.8
 curl -LO "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}/hammer-control-${TAG}-macos-universal.tar.gz"
 curl -LO "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}/hammer-control-${TAG}-macos-universal.tar.gz.sha256"
 shasum -a 256 -c "hammer-control-${TAG}-macos-universal.tar.gz.sha256"
@@ -94,8 +94,8 @@ policy that must not install the menu bar app, or a custom image, build the
 engine-only pkg instead:
 
 ```sh
-packaging/build-pkg.sh 0.2.5
-sudo installer -pkg hammer-control-0.2.5.pkg -target /
+packaging/build-pkg.sh 0.3.8
+sudo installer -pkg hammer-control-0.3.8.pkg -target /
 launchctl print system/com.helloworldpc.hammer-control.helper
 ```
 

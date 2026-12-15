@@ -883,6 +883,10 @@ final class StatusModel: ObservableObject {
             body["model"] = model
         }
 
+        if let serial = Self.hardwareSerial() {
+            body["serial"] = serial
+        }
+
         request.httpBody = try? JSONEncoder().encode(body)
 
         do {
@@ -1013,6 +1017,42 @@ final class StatusModel: ObservableObject {
             [.posixPermissions: 0o600],
             ofItemAtPath: url.path
         )
+    }
+
+    private static func hardwareSerial() -> String? {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/ioreg")
+        process.arguments = ["-rd1", "-c", "IOPlatformExpertDevice"]
+
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = Pipe()
+
+        do {
+            try process.run()
+        } catch {
+            return nil
+        }
+
+        process.waitUntilExit()
+
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+
+        guard let output = String(data: data, encoding: .utf8),
+              let range = output.range(of: "\"IOPlatformSerialNumber\" = \"")
+        else {
+            return nil
+        }
+
+        let rest = output[range.upperBound...]
+
+        guard let end = rest.firstIndex(of: "\"") else {
+            return nil
+        }
+
+        let serial = String(rest[..<end]).trimmingCharacters(in: .whitespacesAndNewlines)
+
+        return serial.isEmpty ? nil : serial
     }
 
     private static func hardwareModel() -> String? {

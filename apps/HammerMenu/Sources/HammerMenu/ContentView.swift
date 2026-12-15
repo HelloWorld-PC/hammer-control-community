@@ -447,7 +447,7 @@ struct ContentView: View {
                 }
 
                 if model.allPendingDeferred, let next = model.nextDeferral {
-                    Text("Deferred \(Format.relative(next)).")
+                    Text("Deferred \(Format.timestamp(epoch: next)).")
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
                 }
@@ -493,7 +493,7 @@ struct ContentView: View {
                     .fill(model.error == nil ? Color.green : Color.orange)
                     .frame(width: 5, height: 5)
 
-                Text("Checked \(Format.relative(Int(lastChecked.timeIntervalSince1970)))")
+                Text("Checked \(Format.timestamp(lastChecked))")
                     .font(.system(size: 9))
                     .foregroundStyle(.tertiary)
             } else {

@@ -1,6 +1,48 @@
 import Foundation
 
 public enum Format {
+    private static let timestampFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_GB")
+        formatter.timeZone = .current
+        formatter.dateFormat = "d MMM yyyy, HH:mm zzz"
+        return formatter
+    }()
+
+    /// A stable, human timestamp such as `15 Dec 2026, 09:36 EET`.
+    public static func timestamp(_ date: Date) -> String {
+        timestampFormatter.string(from: date)
+    }
+
+    public static func timestamp(epoch: Int?) -> String {
+        guard let epoch else {
+            return "Never"
+        }
+
+        return timestamp(Date(timeIntervalSince1970: TimeInterval(epoch)))
+    }
+
+    public static func timestamp(iso: String?) -> String {
+        guard let iso, !iso.isEmpty else {
+            return "Not recorded"
+        }
+
+        let parser = ISO8601DateFormatter()
+        parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+
+        if let date = parser.date(from: iso) {
+            return timestamp(date)
+        }
+
+        parser.formatOptions = [.withInternetDateTime]
+
+        if let date = parser.date(from: iso) {
+            return timestamp(date)
+        }
+
+        return iso
+    }
+
     public static func relative(_ timestamp: Int?, now: Date = Date()) -> String {
         guard let timestamp else {
             return "Never"

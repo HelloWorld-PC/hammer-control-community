@@ -78,13 +78,13 @@ struct SetupView: View {
                     .buttonStyle(.bordered)
                     .controlSize(.regular)
 
-                    Button("Check again") {
-                        model.refresh()
-                    }
-                    .buttonStyle(.plain)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(Brand.forge)
-                    .disabled(model.loading)
+                    CheckNowButton(
+                        model: model,
+                        kind: .plain,
+                        size: .small,
+                        title: "Check again",
+                        action: { model.refresh() }
+                    )
                 }
                 .frame(maxWidth: 300)
 

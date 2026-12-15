@@ -8,12 +8,20 @@
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
-use hammer_control_core::Result;
+use hammer_control_core::{clock, Result, State};
 
 use crate::profile::Profile;
 
-pub fn run(dry_run: bool) -> Result<()> {
+pub fn run(dry_run: bool, force: bool) -> Result<()> {
     let profile = Profile::load()?;
+    let state_path = hammer_control_macos::state_path()?;
+    let mut state = State::load(&state_path)?;
+    let now = clock::now().timestamp().as_second();
+
+    if !force && !pq_report_is_due(state.last_pq_report, state.pq_report_interval_minutes, now) {
+        println!("pq report is not due yet");
+        return Ok(());
+    }
     let target = crate::report_cmd::resolve_target(
         profile.control_plane_url.clone(),
         profile.ingest_token.clone(),
@@ -73,9 +81,26 @@ pub fn run(dry_run: bool) -> Result<()> {
         return Err(format!("pq-doctor push exited with {push}").into());
     }
 
+    state.last_pq_report = Some(now);
+    state.save(&state_path)?;
+
     println!("pushed {} to {endpoint}", local_report.display());
 
     Ok(())
+}
+
+/// Whether the configured PQ report interval has elapsed.
+///
+/// A missing last report or interval means the agent should report, so a fresh
+/// install checks in immediately. The default is one hour.
+fn pq_report_is_due(last: Option<i64>, interval_minutes: Option<u32>, now: i64) -> bool {
+    let Some(last) = last else {
+        return true;
+    };
+
+    let interval = i64::from(interval_minutes.unwrap_or(60).clamp(5, 1440)) * 60;
+
+    now >= last + interval
 }
 
 /// pq-doctor reports its own hash as `machine_id` and does not include the
@@ -187,6 +212,11 @@ mod tests {
             os: "macOS 27.2.1".into(),
             serial: Some("H52DT2XGHL".into()),
             model: Some("MacBook Pro".into()),
+            model_detail: Some("14-inch, 2021".into()),
+            model_identifier: Some("MacBookPro18,3".into()),
+            chip: Some("Apple M1 Pro".into()),
+            memory: Some("16 GB".into()),
+            startup_disk: Some("Macintosh HD".into()),
             posture: None,
         };
         let mut report = serde_json::json!({
@@ -217,5 +247,30 @@ mod tests {
         assert!(!is_executable(&binary));
 
         let _ = std::fs::remove_dir_all(directory);
+    }
+
+    #[test]
+    fn a_missing_pq_report_is_due() {
+        assert!(pq_report_is_due(None, None, 1_000));
+    }
+
+    #[test]
+    fn waits_for_the_pq_interval() {
+        let last = 1_000;
+        let interval = Some(30);
+
+        assert!(!pq_report_is_due(Some(last), interval, last + 29 * 60));
+        assert!(pq_report_is_due(Some(last), interval, last + 30 * 60));
+    }
+
+    #[test]
+    fn the_pq_interval_defaults_to_one_hour_and_is_clamped() {
+        let last = 1_000;
+
+        assert!(!pq_report_is_due(Some(last), None, last + 59 * 60));
+        assert!(pq_report_is_due(Some(last), None, last + 60 * 60));
+
+        assert!(!pq_report_is_due(Some(last), Some(1), last + 4 * 60));
+        assert!(pq_report_is_due(Some(last), Some(1), last + 5 * 60));
     }
 }

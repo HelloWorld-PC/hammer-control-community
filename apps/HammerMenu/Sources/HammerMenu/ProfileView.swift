@@ -318,6 +318,10 @@ struct ProfileView: View {
             row("Control plane", enrollment.controlPlaneURL, copy: true)
             row("Dashboard", enrollment.dashboardURL, copy: true)
             row("Report interval", "Every \(enrollment.reportIntervalMinutes ?? 5) minutes")
+            row(
+                "PQ report interval",
+                "Every \(enrollment.pqReportIntervalMinutes ?? 60) minutes"
+            )
             row("Check interval", "Every \(enrollment.checkIntervalHours) hours")
             row("Enrolled", Format.timestamp(iso: enrollment.enrolledAt))
         }

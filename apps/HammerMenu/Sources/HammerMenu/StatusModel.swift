@@ -43,6 +43,9 @@ final class StatusModel: ObservableObject {
     @Published var updateCheckMessage: String?
     @Published var installingUpdate = false
     @Published var updateInstallMessage: String?
+    @Published var latestEnterpriseRelease: EnterpriseRelease?
+    @Published var enterpriseUpdateAvailable = false
+    @Published var enterpriseUpdateProgress: Double?
     /// Set by the menu bar context menu before the popover opens.
     @Published var openSettingsOnNextShow = false
     @Published var showOverviewOnNextShow = false
@@ -58,6 +61,7 @@ final class StatusModel: ObservableObject {
     @Published var runningPqReport = false
     @Published var hasLoadedOnce = false
     @Published var toast: AppToast?
+    private var downloadDelegate: DownloadProgressDelegate?
 
     private let notificationsKey = "HammerMenu.notificationsEnabled"
     private let autoCheckKey = "HammerMenu.autoCheckUpdates"
@@ -229,6 +233,7 @@ final class StatusModel: ObservableObject {
 
         refreshEdition()
         Task { await self.checkLicenseStatus() }
+        Task { await self.refreshEnterpriseRelease() }
         loading = true
         defer {
             loading = false
@@ -878,6 +883,10 @@ final class StatusModel: ObservableObject {
             body["model"] = model
         }
 
+        if let serial = Self.hardwareSerial() {
+            body["serial"] = serial
+        }
+
         request.httpBody = try? JSONEncoder().encode(body)
 
         do {
@@ -904,6 +913,7 @@ final class StatusModel: ObservableObject {
                 catalogPQPublicKey: claim.catalogPQPublicKey,
                 checkIntervalHours: claim.checkIntervalHours,
                 reportIntervalMinutes: claim.reportIntervalMinutes,
+                pqReportIntervalMinutes: claim.pqReportIntervalMinutes,
                 enrolledAt: ISO8601DateFormatter().string(from: Date())
             )
 
@@ -1009,6 +1019,42 @@ final class StatusModel: ObservableObject {
         )
     }
 
+    private static func hardwareSerial() -> String? {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/ioreg")
+        process.arguments = ["-rd1", "-c", "IOPlatformExpertDevice"]
+
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = Pipe()
+
+        do {
+            try process.run()
+        } catch {
+            return nil
+        }
+
+        process.waitUntilExit()
+
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+
+        guard let output = String(data: data, encoding: .utf8),
+              let range = output.range(of: "\"IOPlatformSerialNumber\" = \"")
+        else {
+            return nil
+        }
+
+        let rest = output[range.upperBound...]
+
+        guard let end = rest.firstIndex(of: "\"") else {
+            return nil
+        }
+
+        let serial = String(rest[..<end]).trimmingCharacters(in: .whitespacesAndNewlines)
+
+        return serial.isEmpty ? nil : serial
+    }
+
     private static func hardwareModel() -> String? {
         var size = 0
 
@@ -1068,6 +1114,39 @@ final class StatusModel: ObservableObject {
         refreshTask = nil
     }
 
+    func refreshEnterpriseRelease() async {
+        guard edition == .enterprise, let enrollment,
+              let base = URL(
+                  string: enrollment.controlPlaneURL.trimmingCharacters(in: .whitespacesAndNewlines)
+              )
+        else {
+            latestEnterpriseRelease = nil
+            enterpriseUpdateAvailable = false
+            return
+        }
+
+        var request = URLRequest(
+            url: base.appendingPathComponent("v1/downloads/macos/enterprise/version")
+        )
+        request.setValue("Bearer \(enrollment.ingestToken)", forHTTPHeaderField: "Authorization")
+        request.timeoutInterval = 20
+
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+                return
+            }
+
+            let release = try JSONDecoder().decode(EnterpriseRelease.self, from: data)
+            latestEnterpriseRelease = release
+            enterpriseUpdateAvailable =
+                VersionComparator.compare(release.version, Brand.version) == .orderedDescending
+        } catch {
+            // Keep the last known state when the control plane is unreachable.
+        }
+    }
+
     var enterpriseDownloadURL: URL? {
         let base = enrollment?.dashboardURL
             ?? Config.hammerURL?.absoluteString
@@ -1102,6 +1181,7 @@ final class StatusModel: ObservableObject {
         }
 
         let url = base.appendingPathComponent("v1/downloads/macos/enterprise")
+        enterpriseUpdateProgress = 0
 
         showToast(
             title: "Downloading Enterprise…",
@@ -1127,18 +1207,39 @@ final class StatusModel: ObservableObject {
     private func downloadEnterpriseUpdate(_ url: URL, token: String) async {
         installingUpdate = true
         updateInstallMessage = nil
-        defer { installingUpdate = false }
+        defer {
+            installingUpdate = false
+            downloadDelegate = nil
+        }
 
         do {
             var request = URLRequest(url: url)
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
             request.timeoutInterval = 120
 
-            let (temporary, response) = try await URLSession.shared.download(for: request)
+            let result = await withCheckedContinuation { continuation in
+                let delegate = DownloadProgressDelegate(
+                    onProgress: { [weak self] progress in
+                        Task { @MainActor in
+                            self?.enterpriseUpdateProgress = progress
+                        }
+                    },
+                    onFinish: { result in
+                        continuation.resume(returning: result)
+                    }
+                )
+
+                downloadDelegate = delegate
+                delegate.start(request)
+            }
+
+            let (temporary, response) = try result.get()
 
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
                 throw UpdateInstallError(message: "The Enterprise download failed.")
             }
+
+            enterpriseUpdateProgress = 1
 
             let version = http.value(forHTTPHeaderField: "X-Hammer-Version")?
                 .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1332,7 +1433,7 @@ final class StatusModel: ObservableObject {
 
         let result = await ProcessRunner.run(
             executable: Config.patchEngineBinary,
-            arguments: ["pq-report"],
+            arguments: ["pq-report", "--force"],
             timeout: 300,
             environment: engineEnvironment
         )
@@ -1367,6 +1468,24 @@ final class StatusModel: ObservableObject {
     }
 }
 
+struct EnterpriseRelease: Decodable, Identifiable, Sendable {
+    let version: String
+    let sha256: String?
+    let size: Int?
+    let notes: String?
+    let releaseURL: String?
+
+    var id: String { version }
+
+    enum CodingKeys: String, CodingKey {
+        case version
+        case sha256
+        case size
+        case notes
+        case releaseURL = "release_url"
+    }
+}
+
 private struct EnrollmentClaimResponse: Decodable {
     let organization: Enrollment.Organization
     let user: Enrollment.User?
@@ -1379,6 +1498,7 @@ private struct EnrollmentClaimResponse: Decodable {
     let license: EnterpriseLicense
     let checkIntervalHours: Int
     let reportIntervalMinutes: Int?
+    let pqReportIntervalMinutes: Int?
 
     enum CodingKeys: String, CodingKey {
         case organization
@@ -1392,6 +1512,7 @@ private struct EnrollmentClaimResponse: Decodable {
         case license
         case checkIntervalHours = "report_interval_hours"
         case reportIntervalMinutes = "report_interval_minutes"
+        case pqReportIntervalMinutes = "pq_report_interval_minutes"
     }
 }
 

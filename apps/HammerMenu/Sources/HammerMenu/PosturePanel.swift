@@ -397,7 +397,7 @@ private struct PqReportView: View {
                 Text("No pq-doctor report yet.")
                     .font(.system(size: 10, weight: .medium))
 
-                Text("Run Check now or wait for the hourly pq-report job. The report is written to \(reportURL.lastPathComponent).")
+                Text("Run Check now or wait for the scheduled pq-report job. The report is written to \(reportURL.lastPathComponent).")
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

@@ -1,9 +1,10 @@
-# Hammer Control 0.4.1
+# Hammer Control 0.4.2
 
 ### Added
 
-- The agent executes approved fleet actions after a report. A Hammer Control update downloads the signed Enterprise package from the control plane, verifies its SHA-256 and installs it, then reports the result. Health checks report success; cleanup and uninstall report that the agent does not support them yet.
+- Utilities in both editions: light and deep cleanup with a reclaimable projection, large files, device health, an uninstaller and startup items.
+- The agent executes approved fleet actions after a report. A Hammer Control update downloads the signed Enterprise package from the control plane, verifies its SHA-256 and installs it, then reports the result.
 
 ### Fixed
 
-- The package build gives notarization a 30-minute timeout and logs the commands around it, so a stuck notarization fails with a useful log instead of hanging.
+- The release package is now built unsigned and signed with `productsign`. `productbuild --sign` could wait forever for keychain access on the release runner. This fixes the stuck package builds.

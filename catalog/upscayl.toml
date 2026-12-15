@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "upscayl"
 name = "Upscayl"
-bundle_id = "org.upscayl.app"
+bundle_id = "org.upscayl.Upscayl"
 install_path = "/Applications/Upscayl.app"
 installer_type = "dmg"
 expected_team_id = "W2T4W74X87"

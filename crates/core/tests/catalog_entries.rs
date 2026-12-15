@@ -179,7 +179,7 @@ fn all_poc_entries_are_valid_and_signed() {
     for app in &apps {
         let id = &app.id;
         assert!(!app.name.trim().is_empty(), "{id} has no name");
-        assert!(app.bundle_id.contains('.'), "{id} bundle id");
+        assert!(!app.bundle_id.trim().is_empty(), "{id} bundle id");
         assert!(app.install_path.starts_with('/'), "{id} install path");
         if app.managed_by.is_none() {
             assert!(

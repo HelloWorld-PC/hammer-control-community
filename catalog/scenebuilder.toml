@@ -1,6 +1,6 @@
 id = "scenebuilder"
 name = "SceneBuilder"
-bundle_id = "com.oracle.javafx.scenebuilder"
+bundle_id = "com.gluonhq.scenebuilder"
 install_path = "/Applications/SceneBuilder.app"
 installer_type = "dmg"
 install_mode = "update_only"

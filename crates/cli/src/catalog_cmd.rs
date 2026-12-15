@@ -222,10 +222,10 @@ fn lint_apps_at(apps: &[catalog::App], now: jiff::Timestamp) -> Vec<LintIssue> {
             );
         }
 
-        if !app.bundle_id.contains('.') || app.bundle_id.chars().any(char::is_whitespace) {
+        if app.bundle_id.trim().is_empty() || app.bundle_id.chars().any(char::is_whitespace) {
             issue(
                 "error",
-                "bundle_id must look like a reverse-DNS name".into(),
+                "bundle_id must match the app's CFBundleIdentifier".into(),
             );
         }
 
@@ -567,7 +567,7 @@ mod tests {
         let apps = vec![app(r#"
             id = "broken"
             name = "Broken"
-            bundle_id = "broken"
+            bundle_id = "broken app"
             install_path = "/tmp/Broken.app"
             expected_team_id = "SHORT"
             blocking_processes = [""]

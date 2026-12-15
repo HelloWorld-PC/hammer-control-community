@@ -1,6 +1,6 @@
 id = "citrix-workspace"
 name = "Citrix Workspace"
-bundle_id = "com.citrix.Receiver"
+bundle_id = "com.citrix.receiver.nomas"
 install_path = "/Applications/Citrix Workspace.app"
 installer_type = "pkg"
 install_mode = "update_only"

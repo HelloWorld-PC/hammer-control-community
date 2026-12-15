@@ -1,0 +1,25 @@
+id = "filemaker-pro"
+name = "FileMaker Pro"
+bundle_id = "com.filemaker.client.pro12"
+install_path = "/Applications/FileMaker Pro.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "J6K4T76U7W"
+
+vendor = "Claris"
+homepage_url = "https://www.claris.com/filemaker/"
+category = "developer_tool"
+tags = ["developer-tools", "database"]
+channel = "stable"
+
+sha256_universal = "8254f67bc7bf081294877107ff4aa4c5c7adb6c5d157116f12db185ea03a7fed"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/filemaker-pro.png"
+logo_sha256 = "32acb337e5b9dedf5d19879252dde776c60d5a60f425a1e940d387e46daac685"
+[download_url]
+universal = "https://downloads.claris.com/esd/fmp_26.1.1.54.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/filemaker-pro.json"
+json_pointer = "/version"

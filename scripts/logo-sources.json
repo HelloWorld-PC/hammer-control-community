@@ -504,6 +504,11 @@
     "source": "https://downloads.econtechnologies.com/CS4_Download.dmg",
     "sha256": "e44f380f9ef5f1c347d6c0cf8ce6ee2d5873c9857216aaea79e5936fd2ed3d96"
   },
+  "cisco-jabber": {
+    "kind": "installer",
+    "source": "https://binaries.webex.com/jabberclientmac/20260917083054/Install_Cisco-Jabber-Mac.pkg",
+    "sha256": "7154dd793790dd6e997ccf846411fe8afbda2b7d6d6ac66c4a19aa1374464148"
+  },
   "citrix-workspace": {
     "kind": "installer",
     "source": "https://downloadplugins.citrix.com/ReceiverUpdates/Prod/Receiver/Mac/CitrixWorkspaceAppUniversal26.11.0.27.pkg",
@@ -2109,6 +2114,11 @@
     "source": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1-aarch64.dmg",
     "sha256": "b388ac336076994354daaaa3537b790e5deaa0221e76cb0bc9b6766ccf9e37bf"
   },
+  "ringcentral": {
+    "kind": "installer",
+    "source": "https://app.ringcentral.com/download/RingCentral-arm64.pkg",
+    "sha256": "648f721e401e2ff813ca8202e75389f933e44d1887af8caa223a3a55c2b74b4f"
+  },
   "rocket-chat": {
     "kind": "installer",
     "source": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.5/rocketchat-4.19.5-mac.dmg",
@@ -2619,6 +2629,11 @@
     "source": "https://download.viber.com/desktop/mac/online/Viber.dmg",
     "sha256": "a3a313de337fb97e9198fefa58aaa1d6e313ee8f7aa9ef0070f9968562a2d1d7"
   },
+  "vimcal": {
+    "kind": "installer",
+    "source": "https://vimcal-m1.s3.amazonaws.com/Vimcal-1.0.48-arm64.dmg",
+    "sha256": "7e659ffabc2bbdc0602243a471e13cf0df658841165f22d10f0bdaa5e8f049df"
+  },
   "virtualbox": {
     "kind": "installer",
     "source": "https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22-175245-macOSArm64.dmg",
@@ -2663,6 +2678,11 @@
     "kind": "installer",
     "source": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip",
     "sha256": "951b6f5d7f5946c1251c3f96e4d7306b02e6afcbbdb14f0986ceb42ba8e95cfd"
+  },
+  "vyprvpn": {
+    "kind": "installer",
+    "source": "https://downloads.vyprvpn.com/downloads/vyprvpn/desktop/mac/production/6.0.4.11438/VyprVPN_v6.0.4.11438.dmg",
+    "sha256": "8512882b6b4b3e1ac0fee002b86c5c8e8f1c40809a67ad33b7fbcdc8b219d9a2"
   },
   "vysor": {
     "kind": "installer",

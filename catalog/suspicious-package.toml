@@ -1,0 +1,24 @@
+id = "suspicious-package"
+name = "Suspicious Package"
+bundle_id = "com.mothersruin.SuspiciousPackageApp"
+install_path = "/Applications/Suspicious Package.app"
+installer_type = "dmg"
+expected_team_id = "936EB786NH"
+
+vendor = "Mothers Ruin"
+homepage_url = "https://www.mothersruin.com/software/SuspiciousPackage/"
+category = "developer_tool"
+tags = ["developer-tools", "security", "packages"]
+channel = "stable"
+
+sha256_universal = "cbe17b1a1c1d6137e8f36443622863773709d415c0aeec68e41b29ce3fad297f"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/suspicious-package.png"
+logo_sha256 = "161f7faf052f52af565209b58b0c3b166d1e5fed9b7eed9574294b178b5b4bf7"
+[download_url]
+universal = "https://www.mothersruin.com/software/archives/SuspiciousPackage-4.8.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/suspicious-package.json"
+json_pointer = "/version"

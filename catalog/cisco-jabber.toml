@@ -1,0 +1,24 @@
+id = "cisco-jabber"
+name = "Cisco Jabber"
+bundle_id = "com.cisco.Jabber"
+install_path = "/Applications/Cisco Jabber.app"
+installer_type = "pkg"
+expected_team_id = "DE8Y96K9QP"
+
+vendor = "Cisco"
+homepage_url = "https://www.webex.com/downloads/jabber.html"
+category = "communication"
+tags = ["communication", "chat", "voip"]
+channel = "stable"
+
+sha256_universal = "4324d47203e6c4375c9f22b9513248ff60d862bfcc0de146368b5920b2e95732"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cisco-jabber.png"
+logo_sha256 = "7154dd793790dd6e997ccf846411fe8afbda2b7d6d6ac66c4a19aa1374464148"
+[download_url]
+universal = "https://binaries.webex.com/jabberclientmac/20260917083054/Install_Cisco-Jabber-Mac.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cisco-jabber.json"
+json_pointer = "/version"

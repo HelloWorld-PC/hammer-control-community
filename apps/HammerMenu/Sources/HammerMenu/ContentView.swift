@@ -16,6 +16,7 @@ struct ContentView: View {
         case updates
         case activity
         case apps
+        case utilities
 
         var id: String { rawValue }
 
@@ -25,6 +26,7 @@ struct ContentView: View {
             case .updates: return "Updates"
             case .activity: return "Activity"
             case .apps: return "Apps"
+            case .utilities: return "Utilities"
             }
         }
     }
@@ -86,6 +88,15 @@ struct ContentView: View {
             }
         }
         .frame(width: Layout.width)
+        .overlay(alignment: .top) {
+            if let toast = model.toast {
+                ToastView(toast: toast, onDismiss: { model.dismissToast() })
+                    .padding(.top, 12)
+                    .padding(.horizontal, 12)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.3, dampingFraction: 0.86), value: model.toast)
         .animation(reduceMotion ? nil : Motion.route, value: route)
         .onAppear {
             if model.openSettingsOnNextShow {
@@ -364,6 +375,8 @@ struct ContentView: View {
             ActivityView(model: model)
         case .apps:
             AppsView(model: model)
+        case .utilities:
+            UtilitiesView(model: model)
         }
     }
 

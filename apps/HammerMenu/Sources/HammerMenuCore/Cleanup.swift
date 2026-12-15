@@ -1,0 +1,495 @@
+import Foundation
+
+/// A single row in the cleanup list. `targets` holds the exact files and
+/// folders that are removed when the row is cleaned, so a blind cleanup can
+/// take only the old files inside a cache folder and leave the rest alone.
+public struct CleanupItem: Identifiable, Sendable, Equatable {
+    public let id: String
+    public let title: String
+    public let url: URL
+    public let bytes: Int64
+    public let targets: [URL]
+
+    public init(id: String, title: String, url: URL, bytes: Int64, targets: [URL]) {
+        self.id = id
+        self.title = title
+        self.url = url
+        self.bytes = bytes
+        self.targets = targets
+    }
+}
+
+public struct CleanupCategory: Identifiable, Sendable, Equatable {
+    public let id: String
+    public let title: String
+    public let detail: String
+    public let systemImage: String
+    /// Blind cleanup may clear this category without asking.
+    public let isBlindSafe: Bool
+    public let items: [CleanupItem]
+
+    public init(
+        id: String,
+        title: String,
+        detail: String,
+        systemImage: String,
+        isBlindSafe: Bool,
+        items: [CleanupItem]
+    ) {
+        self.id = id
+        self.title = title
+        self.detail = detail
+        self.systemImage = systemImage
+        self.isBlindSafe = isBlindSafe
+        self.items = items
+    }
+
+    public var bytes: Int64 {
+        items.reduce(0) { $0 + $1.bytes }
+    }
+}
+
+public struct CleanupScan: Sendable, Equatable {
+    public let preset: CleanupPreset
+    public let categories: [CleanupCategory]
+
+    public init(preset: CleanupPreset, categories: [CleanupCategory]) {
+        self.preset = preset
+        self.categories = categories
+    }
+
+    public var bytes: Int64 {
+        categories.reduce(0) { $0 + $1.bytes }
+    }
+
+    public var itemCount: Int {
+        categories.reduce(0) { $0 + $1.items.count }
+    }
+
+    public func category(_ id: String) -> CleanupCategory? {
+        categories.first { $0.id == id }
+    }
+}
+
+public struct CleanupResult: Sendable, Equatable {
+    public let removedBytes: Int64
+    public let removedCount: Int
+    public let failedCount: Int
+
+    public init(removedBytes: Int64, removedCount: Int, failedCount: Int) {
+        self.removedBytes = removedBytes
+        self.removedCount = removedCount
+        self.failedCount = failedCount
+    }
+}
+
+public enum CleanupPreset: String, Sendable, CaseIterable {
+    /// Caches, logs and build leftovers only. Trash and personal files stay.
+    case blind
+    /// Everything, including Trash, iPhone backups and Xcode archives.
+    case manual
+}
+
+/// Finds reclaimable files under the user's home folder and removes them.
+/// Nothing outside the home folder is ever touched.
+public struct CleanupScanner: Sendable {
+    /// Files newer than this are left alone by the blind preset.
+    public static let blindMinimumAge: TimeInterval = 7 * 24 * 60 * 60
+
+    private let home: URL
+
+    public init(home: URL = FileManager.default.homeDirectoryForCurrentUser) {
+        self.home = home.standardizedFileURL
+    }
+
+    public func scan(preset: CleanupPreset) -> CleanupScan {
+        let now = Date()
+        let categories = specs(preset: preset).compactMap { spec -> CleanupCategory? in
+            let items = spec.roots
+                .flatMap { root in
+                    scanRoot(
+                        root,
+                        minimumAge: spec.minimumAge,
+                        excludes: spec.excludes,
+                        now: now
+                    )
+                }
+                .sorted { $0.bytes > $1.bytes }
+
+            guard !items.isEmpty else {
+                return nil
+            }
+
+            return CleanupCategory(
+                id: spec.id,
+                title: spec.title,
+                detail: spec.detail,
+                systemImage: spec.systemImage,
+                isBlindSafe: spec.isBlindSafe,
+                items: items
+            )
+        }
+
+        return CleanupScan(preset: preset, categories: categories)
+    }
+
+    public func clean(
+        _ items: [CleanupItem],
+        progress: (@Sendable (Double) -> Void)? = nil
+    ) -> CleanupResult {
+        let manager = FileManager.default
+        let total = max(items.reduce(0) { $0 + $1.bytes }, 1)
+        var removedBytes: Int64 = 0
+        var removedCount = 0
+        var failedCount = 0
+
+        for item in items {
+            for target in item.targets {
+                let url = target.standardizedFileURL
+
+                guard isInsideHome(url) else {
+                    failedCount += 1
+                    continue
+                }
+
+                let bytes = size(of: url)
+
+                do {
+                    try manager.removeItem(at: url)
+                    removedBytes += bytes
+                    removedCount += 1
+                } catch {
+                    failedCount += 1
+                }
+            }
+
+            progress?(min(1, Double(removedBytes) / Double(total)))
+        }
+
+        progress?(1)
+
+        return CleanupResult(
+            removedBytes: removedBytes,
+            removedCount: removedCount,
+            failedCount: failedCount
+        )
+    }
+
+    // MARK: - Categories
+
+    private struct Spec {
+        let id: String
+        let title: String
+        let detail: String
+        let systemImage: String
+        let isBlindSafe: Bool
+        let roots: [URL]
+        let minimumAge: TimeInterval
+        let excludes: Set<String>
+    }
+
+    private func specs(preset: CleanupPreset) -> [Spec] {
+        let blind = preset == .blind
+        let cacheAge = blind ? Self.blindMinimumAge : 0
+
+        var specs: [Spec] = [
+            Spec(
+                id: "caches",
+                title: "App caches",
+                detail: "Temporary files apps rebuild on their own.",
+                systemImage: "shippingbox",
+                isBlindSafe: true,
+                roots: [home.appendingPathComponent("Library/Caches")],
+                minimumAge: cacheAge,
+                excludes: ["Homebrew", "Yarn", "pip"]
+            ),
+            Spec(
+                id: "logs",
+                title: "Logs",
+                detail: "Old diagnostic logs from apps and helpers.",
+                systemImage: "doc.text",
+                isBlindSafe: true,
+                roots: [home.appendingPathComponent("Library/Logs")],
+                minimumAge: cacheAge,
+                excludes: []
+            ),
+            Spec(
+                id: "derived-data",
+                title: "Xcode build data",
+                detail: "DerivedData that Xcode rebuilds on demand.",
+                systemImage: "hammer",
+                isBlindSafe: true,
+                roots: [home.appendingPathComponent("Library/Developer/Xcode/DerivedData")],
+                minimumAge: 0,
+                excludes: []
+            ),
+            Spec(
+                id: "package-caches",
+                title: "Package caches",
+                detail: "Downloaded packages from Homebrew, npm, Yarn, pip and Cargo.",
+                systemImage: "shippingbox.and.arrow.backward",
+                isBlindSafe: true,
+                roots: [
+                    home.appendingPathComponent("Library/Caches/Homebrew"),
+                    home.appendingPathComponent("Library/Caches/Yarn"),
+                    home.appendingPathComponent("Library/Caches/pip"),
+                    home.appendingPathComponent(".npm/_cacache"),
+                    home.appendingPathComponent(".cargo/registry/cache"),
+                ],
+                minimumAge: 0,
+                excludes: []
+            ),
+        ]
+
+        guard !blind else {
+            return specs
+        }
+
+        specs.append(contentsOf: [
+            Spec(
+                id: "device-support",
+                title: "iOS device support",
+                detail: "Debug symbols for iOS versions you may no longer use.",
+                systemImage: "iphone",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent("Library/Developer/Xcode/iOS DeviceSupport")],
+                minimumAge: 0,
+                excludes: []
+            ),
+            Spec(
+                id: "archives",
+                title: "Xcode archives",
+                detail: "Past builds kept for export and symbolication.",
+                systemImage: "archivebox",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent("Library/Developer/Xcode/Archives")],
+                minimumAge: 0,
+                excludes: []
+            ),
+            Spec(
+                id: "backups",
+                title: "iPhone backups",
+                detail: "Local device backups stored on this Mac.",
+                systemImage: "externaldrive",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent("Library/Application Support/MobileSync/Backup")],
+                minimumAge: 0,
+                excludes: []
+            ),
+            Spec(
+                id: "trash",
+                title: "Trash",
+                detail: "Items already in the Trash. Emptying it is permanent.",
+                systemImage: "trash",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent(".Trash")],
+                minimumAge: 0,
+                excludes: []
+            ),
+        ])
+
+        return specs
+    }
+
+    // MARK: - Scanning
+
+    private func scanRoot(
+        _ root: URL,
+        minimumAge: TimeInterval,
+        excludes: Set<String>,
+        now: Date
+    ) -> [CleanupItem] {
+        let manager = FileManager.default
+
+        guard let children = try? manager.contentsOfDirectory(
+            at: root,
+            includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey],
+            options: []
+        ) else {
+            return []
+        }
+
+        var items: [CleanupItem] = []
+
+        for child in children {
+            let name = child.lastPathComponent
+
+            guard !excludes.contains(name) else {
+                continue
+            }
+
+            let values = try? child.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+
+            guard values?.isSymbolicLink != true else {
+                continue
+            }
+
+            if values?.isDirectory == true {
+                if minimumAge > 0 {
+                    let cutoff = now.addingTimeInterval(-minimumAge)
+                    let targets = files(in: child, olderThan: cutoff)
+                    let bytes = targets.reduce(Int64(0)) { $0 + size(of: $1) }
+
+                    guard !targets.isEmpty, bytes > 0 else {
+                        continue
+                    }
+
+                    items.append(
+                        CleanupItem(
+                            id: child.path,
+                            title: name,
+                            url: child,
+                            bytes: bytes,
+                            targets: targets
+                        )
+                    )
+                } else {
+                    let bytes = size(of: child)
+
+                    guard bytes > 0 else {
+                        continue
+                    }
+
+                    items.append(
+                        CleanupItem(
+                            id: child.path,
+                            title: name,
+                            url: child,
+                            bytes: bytes,
+                            targets: [child]
+                        )
+                    )
+                }
+            } else {
+                let modified = (try? child.resourceValues(forKeys: [.contentModificationDateKey]))
+                    .flatMap(\.contentModificationDate) ?? .distantPast
+
+                guard now.timeIntervalSince(modified) >= minimumAge else {
+                    continue
+                }
+
+                let bytes = size(of: child)
+
+                guard bytes > 0 else {
+                    continue
+                }
+
+                items.append(
+                    CleanupItem(
+                        id: child.path,
+                        title: name,
+                        url: child,
+                        bytes: bytes,
+                        targets: [child]
+                    )
+                )
+            }
+        }
+
+        return items
+    }
+
+    private func files(in directory: URL, olderThan cutoff: Date) -> [URL] {
+        let keys: [URLResourceKey] = [
+            .isRegularFileKey,
+            .isSymbolicLinkKey,
+            .contentModificationDateKey,
+        ]
+
+        guard let enumerator = FileManager.default.enumerator(
+            at: directory,
+            includingPropertiesForKeys: keys,
+            options: [],
+            errorHandler: { _, _ in true }
+        ) else {
+            return []
+        }
+
+        var result: [URL] = []
+
+        for case let url as URL in enumerator {
+            guard let values = try? url.resourceValues(forKeys: Set(keys)) else {
+                continue
+            }
+
+            guard values.isSymbolicLink != true, values.isRegularFile == true else {
+                continue
+            }
+
+            if let modified = values.contentModificationDate, modified > cutoff {
+                continue
+            }
+
+            result.append(url)
+        }
+
+        return result
+    }
+
+    private func size(of url: URL) -> Int64 {
+        let values = try? url.resourceValues(forKeys: [
+            .isDirectoryKey,
+            .totalFileAllocatedSizeKey,
+            .fileSizeKey,
+        ])
+
+        if values?.isDirectory == true {
+            return allocatedSize(of: url)
+        }
+
+        if let allocated = values?.totalFileAllocatedSize {
+            return Int64(allocated)
+        }
+
+        if let size = values?.fileSize {
+            return Int64(size)
+        }
+
+        return 0
+    }
+
+    private func allocatedSize(of directory: URL) -> Int64 {
+        let keys: [URLResourceKey] = [
+            .isRegularFileKey,
+            .isSymbolicLinkKey,
+            .totalFileAllocatedSizeKey,
+            .fileSizeKey,
+        ]
+
+        guard let enumerator = FileManager.default.enumerator(
+            at: directory,
+            includingPropertiesForKeys: keys,
+            options: [],
+            errorHandler: { _, _ in true }
+        ) else {
+            return 0
+        }
+
+        var total: Int64 = 0
+
+        for case let url as URL in enumerator {
+            guard let values = try? url.resourceValues(forKeys: Set(keys)) else {
+                continue
+            }
+
+            guard values.isSymbolicLink != true, values.isRegularFile == true else {
+                continue
+            }
+
+            if let allocated = values.totalFileAllocatedSize {
+                total += Int64(allocated)
+            } else if let size = values.fileSize {
+                total += Int64(size)
+            }
+        }
+
+        return total
+    }
+
+    private func isInsideHome(_ url: URL) -> Bool {
+        let path = url.path
+        let homePath = home.path
+
+        return path != homePath && path.hasPrefix(homePath + "/")
+    }
+}

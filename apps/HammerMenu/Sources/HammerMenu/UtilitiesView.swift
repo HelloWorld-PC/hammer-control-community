@@ -1,0 +1,806 @@
+import HammerMenuCore
+import SwiftUI
+
+/// Disk cleanup for both editions. Blind cleanup clears caches, logs and build
+/// leftovers without asking. The manual list lets the person open each
+/// category and choose exactly what goes, including the Trash.
+struct UtilitiesView: View {
+    @ObservedObject var model: StatusModel
+
+    @StateObject private var cleanup = CleanupModel()
+    @State private var route: Route = .home
+    @State private var confirmManual = false
+
+    enum Route: Equatable {
+        case home
+        case blind
+        case manual
+        case category(String)
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+                    switch route {
+                    case .home:
+                        home
+                    case .blind:
+                        blind
+                    case .manual:
+                        manual
+                    case .category(let id):
+                        categoryDetail(id)
+                    }
+                }
+                .frame(maxWidth: 720, alignment: .leading)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, Layout.horizontal)
+                .padding(.vertical, 12)
+            }
+
+            if showsSelectionBar {
+                selectionBar
+            }
+        }
+        .confirmationDialog(
+            "Clean the selected items?",
+            isPresented: $confirmManual,
+            titleVisibility: .visible
+        ) {
+            Button("Clean \(Format.bytes(selectedBytes))", role: .destructive) {
+                cleanSelected()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(
+                "\(Format.count(selectedItems.count, "item")) will be removed permanently. Nothing is moved to the Trash."
+            )
+        }
+    }
+
+    // MARK: - Home
+
+    private var home: some View {
+        VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Utilities")
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+
+                Text("Reclaim disk space without touching your files.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+
+            UtilityCard(
+                icon: "wand.and.stars",
+                title: "Blind cleanup",
+                detail:
+                    "Clears app caches, logs, Xcode build data and package caches older than a week. Trash, backups and personal files stay untouched.",
+                action: "Scan and clean",
+                actionIcon: "sparkles"
+            ) {
+                route = .blind
+                cleanup.scan(preset: .blind)
+            }
+
+            UtilityCard(
+                icon: "list.bullet.rectangle",
+                title: "Choose what to clean",
+                detail:
+                    "Review every category, open it, and pick exactly what goes. Trash and iPhone backups are only removed when you select them.",
+                action: "Open the list",
+                actionIcon: "chevron.right"
+            ) {
+                route = .manual
+                cleanup.scan(preset: .manual)
+            }
+
+            Text("Files are removed permanently, not moved to the Trash. Nothing leaves this Mac.")
+                .font(.system(size: 10))
+                .foregroundStyle(.tertiary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    // MARK: - Blind
+
+    private var blind: some View {
+        VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+            backButton("Utilities") { route = .home }
+
+            pageHeader(
+                "Blind cleanup",
+                "Caches, logs and build leftovers older than a week."
+            )
+
+            if let result = cleanup.result {
+                successCard(result, preset: .blind)
+            } else if cleanup.scanning {
+                scanningCard("Scanning caches, logs and build data…")
+            } else if cleanup.cleaning {
+                cleaningCard
+            } else if let scan = cleanup.scan {
+                if scan.bytes == 0 {
+                    emptyCard("Nothing to clean", "Every cache and log is already tidy.") {
+                        cleanup.scan(preset: .blind)
+                    }
+                } else {
+                    totalCard(
+                        bytes: scan.bytes,
+                        caption: "ready to reclaim",
+                        detail:
+                            "\(Format.count(scan.itemCount, "item")) across \(Format.count(scan.categories.count, "category", "categories"))"
+                    )
+
+                    VStack(spacing: 0) {
+                        ForEach(scan.categories) { category in
+                            categoryRow(category)
+                        }
+                    }
+                    .background(cardBackground)
+
+                    Button {
+                        cleanup.clean(
+                            items: scan.categories.flatMap(\.items),
+                            preset: .blind
+                        ) { result in
+                            toast(result, preset: .blind)
+                        }
+                    } label: {
+                        Label("Clean \(Format.bytes(scan.bytes))", systemImage: "sparkles")
+                    }
+                    .buttonStyle(UtilityPrimaryButtonStyle())
+
+                    Text("Trash and personal files are never touched.")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                }
+            } else {
+                emptyCard("Ready when you are", "Scan to see what can be cleared.") {
+                    cleanup.scan(preset: .blind)
+                }
+            }
+        }
+    }
+
+    // MARK: - Manual
+
+    private var manual: some View {
+        VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+            backButton("Utilities") { route = .home }
+
+            pageHeader(
+                "Choose what to clean",
+                "Open a category to see what is inside before you select it."
+            )
+
+            if let result = cleanup.result {
+                successCard(result, preset: .manual)
+            } else if cleanup.scanning {
+                scanningCard("Measuring caches, logs, backups and Trash…")
+            } else if cleanup.cleaning {
+                cleaningCard
+            } else if let scan = cleanup.scan {
+                if scan.categories.isEmpty {
+                    emptyCard("Nothing to clean", "No reclaimable files were found.") {
+                        cleanup.scan(preset: .manual)
+                    }
+                } else {
+                    VStack(spacing: 0) {
+                        ForEach(scan.categories) { category in
+                            manualRow(category)
+                        }
+                    }
+                    .background(cardBackground)
+
+                    Text("Trash and iPhone backups are only removed when you select them.")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                }
+            } else {
+                emptyCard("Ready when you are", "Scan to see every category.") {
+                    cleanup.scan(preset: .manual)
+                }
+            }
+        }
+    }
+
+    // MARK: - Category detail
+
+    private func categoryDetail(_ id: String) -> some View {
+        VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+            backButton("Choose what to clean") { route = .manual }
+
+            if let category = cleanup.scan?.category(id) {
+                pageHeader(category.title, category.detail)
+
+                HStack(spacing: 8) {
+                    Text("\(Format.count(category.items.count, "item")) · \(Format.bytes(category.bytes))")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.secondary)
+
+                    Spacer()
+
+                    Button(isCategorySelected(category) ? "Clear all" : "Select all") {
+                        toggleCategory(category)
+                    }
+                    .buttonStyle(.plain)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Brand.forge)
+                }
+
+                VStack(spacing: 0) {
+                    ForEach(category.items) { item in
+                        itemRow(item)
+                    }
+                }
+                .background(cardBackground)
+            } else {
+                emptyCard("Category not found", "Scan again to refresh the list.") {
+                    route = .manual
+                }
+            }
+        }
+    }
+
+    // MARK: - Rows and cards
+
+    private func categoryRow(_ category: CleanupCategory) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: category.systemImage)
+                .font(.system(size: 12))
+                .foregroundStyle(Brand.forge)
+                .frame(width: 18)
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(category.title)
+                    .font(.system(size: 12, weight: .medium))
+
+                Text(Format.count(category.items.count, "item"))
+                    .font(.system(size: 10))
+                    .foregroundStyle(.tertiary)
+            }
+
+            Spacer()
+
+            Text(Format.bytes(category.bytes))
+                .font(.system(size: 11, weight: .semibold))
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .overlay(alignment: .bottom) {
+            Divider().opacity(0.5)
+        }
+    }
+
+    private func manualRow(_ category: CleanupCategory) -> some View {
+        HStack(spacing: 10) {
+            Button {
+                toggleCategory(category)
+            } label: {
+                Image(
+                    systemName: isCategorySelected(category)
+                        ? "checkmark.circle.fill"
+                        : "circle"
+                )
+                .font(.system(size: 15))
+                .foregroundStyle(
+                    isCategorySelected(category) ? Brand.forge : Color.secondary.opacity(0.5)
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                isCategorySelected(category)
+                    ? "Deselect \(category.title)"
+                    : "Select \(category.title)"
+            )
+
+            Button {
+                route = .category(category.id)
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: category.systemImage)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Brand.forge)
+                        .frame(width: 18)
+
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(category.title)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(.primary)
+
+                        Text(category.detail)
+                            .font(.system(size: 10))
+                            .foregroundStyle(.tertiary)
+                            .lineLimit(1)
+                    }
+
+                    Spacer()
+
+                    Text(Format.bytes(category.bytes))
+                        .font(.system(size: 11, weight: .semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .overlay(alignment: .bottom) {
+            Divider().opacity(0.5)
+        }
+    }
+
+    private func itemRow(_ item: CleanupItem) -> some View {
+        HStack(spacing: 10) {
+            Button {
+                toggleItem(item)
+            } label: {
+                Image(
+                    systemName: cleanup.selected.contains(item.id)
+                        ? "checkmark.circle.fill"
+                        : "circle"
+                )
+                .font(.system(size: 15))
+                .foregroundStyle(
+                    cleanup.selected.contains(item.id) ? Brand.forge : Color.secondary.opacity(0.5)
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                cleanup.selected.contains(item.id) ? "Deselect \(item.title)" : "Select \(item.title)"
+            )
+
+            Text(item.title)
+                .font(.system(size: 11))
+                .lineLimit(1)
+                .truncationMode(.middle)
+
+            Spacer(minLength: 8)
+
+            Text(Format.bytes(item.bytes))
+                .font(.system(size: 10, weight: .medium))
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .overlay(alignment: .bottom) {
+            Divider().opacity(0.4)
+        }
+    }
+
+    private func totalCard(bytes: Int64, caption: String, detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(Format.bytes(bytes))
+                .font(.system(size: 30, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(Brand.forge)
+
+            Text(caption)
+                .font(.system(size: 12, weight: .medium))
+
+            Text(detail)
+                .font(.system(size: 10))
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardBackground)
+    }
+
+    private func scanningCard(_ message: String) -> some View {
+        HStack(spacing: 10) {
+            ProgressView()
+                .controlSize(.small)
+
+            Text(message)
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardBackground)
+    }
+
+    private var cleaningCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                ProgressView()
+                    .controlSize(.small)
+
+                Text("Cleaning…")
+                    .font(.system(size: 12, weight: .medium))
+
+                Spacer()
+
+                Text("\(Int(cleanup.progress * 100))%")
+                    .font(.system(size: 12, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(Brand.forge)
+            }
+
+            ProgressView(value: cleanup.progress)
+                .tint(Brand.forge)
+
+            Text("Keep this window open until it finishes.")
+                .font(.system(size: 10))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(14)
+        .background(cardBackground)
+    }
+
+    private func successCard(_ result: CleanupResult, preset: CleanupPreset) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 22))
+                    .foregroundStyle(.green)
+
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Freed \(Format.bytes(result.removedBytes))")
+                        .font(.system(size: 15, weight: .semibold))
+
+                    Text(
+                        result.failedCount > 0
+                            ? "\(Format.count(result.removedCount, "item")) removed, \(result.failedCount) could not be removed."
+                            : "\(Format.count(result.removedCount, "item")) removed."
+                    )
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
+                }
+            }
+
+            Button {
+                cleanup.scan(preset: preset)
+            } label: {
+                Label("Scan again", systemImage: "arrow.clockwise")
+            }
+            .buttonStyle(UtilitySecondaryButtonStyle())
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardBackground)
+    }
+
+    private func emptyCard(_ title: String, _ detail: String, action: @escaping () -> Void)
+        -> some View
+    {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title)
+                .font(.system(size: 14, weight: .semibold))
+
+            Text(detail)
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+
+            Button(action: action) {
+                Label("Scan again", systemImage: "arrow.clockwise")
+            }
+            .buttonStyle(UtilitySecondaryButtonStyle())
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardBackground)
+    }
+
+    private var selectionBar: some View {
+        VStack(spacing: 0) {
+            DividerLine()
+
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(Format.count(selectedItems.count, "item")) selected")
+                        .font(.system(size: 11, weight: .medium))
+
+                    Text(Format.bytes(selectedBytes))
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
+
+                Spacer()
+
+                Button {
+                    confirmManual = true
+                } label: {
+                    Label("Clean selected", systemImage: "trash")
+                }
+                .buttonStyle(UtilityPrimaryButtonStyle(compact: true))
+                .disabled(selectedItems.isEmpty || cleanup.cleaning)
+                .frame(width: 170)
+            }
+            .padding(.horizontal, Layout.horizontal)
+            .padding(.vertical, 10)
+        }
+        .background(.bar)
+    }
+
+    // MARK: - Helpers
+
+    private var showsSelectionBar: Bool {
+        guard case .manual = route else {
+            if case .category = route {
+                return true
+            }
+
+            return false
+        }
+
+        return cleanup.scan != nil && cleanup.result == nil && !cleanup.scanning
+    }
+
+    private var selectedItems: [CleanupItem] {
+        guard let scan = cleanup.scan else {
+            return []
+        }
+
+        return scan.categories
+            .flatMap(\.items)
+            .filter { cleanup.selected.contains($0.id) }
+    }
+
+    private var selectedBytes: Int64 {
+        selectedItems.reduce(0) { $0 + $1.bytes }
+    }
+
+    private func isCategorySelected(_ category: CleanupCategory) -> Bool {
+        !category.items.isEmpty && category.items.allSatisfy { cleanup.selected.contains($0.id) }
+    }
+
+    private func toggleCategory(_ category: CleanupCategory) {
+        if isCategorySelected(category) {
+            category.items.forEach { cleanup.selected.remove($0.id) }
+        } else {
+            category.items.forEach { cleanup.selected.insert($0.id) }
+        }
+    }
+
+    private func toggleItem(_ item: CleanupItem) {
+        if cleanup.selected.contains(item.id) {
+            cleanup.selected.remove(item.id)
+        } else {
+            cleanup.selected.insert(item.id)
+        }
+    }
+
+    private func cleanSelected() {
+        let items = selectedItems
+
+        guard !items.isEmpty else {
+            return
+        }
+
+        cleanup.clean(items: items, preset: .manual) { result in
+            toast(result, preset: .manual)
+        }
+    }
+
+    private func toast(_ result: CleanupResult, preset: CleanupPreset) {
+        let detail: String
+
+        if result.failedCount > 0 {
+            detail = "\(result.failedCount) items could not be removed."
+        } else if preset == .blind {
+            detail = "Caches, logs and build data are cleared."
+        } else {
+            detail = "The selected items are gone."
+        }
+
+        model.showToast(
+            title: "Freed \(Format.bytes(result.removedBytes))",
+            detail: detail,
+            kind: result.removedCount > 0 ? .success : .error
+        )
+    }
+
+    private func backButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 4) {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 9, weight: .bold))
+
+                Text(title)
+                    .font(.system(size: 11, weight: .medium))
+            }
+            .foregroundStyle(Brand.forge)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func pageHeader(_ title: String, _ detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title)
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
+
+            Text(detail)
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var cardBackground: some View {
+        RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .fill(Color.primary.opacity(0.04))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.07), lineWidth: 0.8)
+            )
+    }
+}
+
+// MARK: - Cards and buttons
+
+private struct UtilityCard: View {
+    let icon: String
+    let title: String
+    let detail: String
+    let action: String
+    let actionIcon: String
+    let onAction: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .font(.system(size: 17, weight: .medium))
+                    .foregroundStyle(Brand.forge)
+                    .frame(width: 42, height: 42)
+                    .background(Brand.forge.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.system(size: 14, weight: .semibold))
+
+                    Text(detail)
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
+            Button(action: onAction) {
+                Label(action, systemImage: actionIcon)
+            }
+            .buttonStyle(UtilityPrimaryButtonStyle())
+        }
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.primary.opacity(0.04))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.07), lineWidth: 0.8)
+                )
+        )
+    }
+}
+
+private struct UtilityPrimaryButtonStyle: ButtonStyle {
+    var compact = false
+
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: compact ? 11 : 12, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, compact ? 7 : 9)
+            .padding(.horizontal, 12)
+            .background(
+                LinearGradient(
+                    colors: [Brand.forge, Brand.forgeDeep],
+                    startPoint: .top,
+                    endPoint: .bottom
+                ),
+                in: RoundedRectangle(cornerRadius: 9, style: .continuous)
+            )
+            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.4)
+            .scaleEffect(configuration.isPressed ? 0.99 : 1)
+    }
+}
+
+private struct UtilitySecondaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(Brand.forge)
+            .padding(.vertical, 6)
+            .padding(.horizontal, 10)
+            .background(Brand.forge.opacity(configuration.isPressed ? 0.18 : 0.10), in: Capsule())
+    }
+}
+
+// MARK: - Model
+
+@MainActor
+final class CleanupModel: ObservableObject {
+    @Published private(set) var scan: CleanupScan?
+    @Published private(set) var scanning = false
+    @Published private(set) var cleaning = false
+    @Published private(set) var progress: Double = 0
+    @Published private(set) var result: CleanupResult?
+    @Published var selected: Set<String> = []
+
+    private let scanner = CleanupScanner()
+    private var scanTask: Task<Void, Never>?
+    private var cleanTask: Task<Void, Never>?
+
+    func scan(preset: CleanupPreset) {
+        scanTask?.cancel()
+        scanning = true
+        cleaning = false
+        result = nil
+        progress = 0
+        let scanner = self.scanner
+
+        scanTask = Task { [weak self] in
+            let scan = await Task.detached(priority: .userInitiated) {
+                scanner.scan(preset: preset)
+            }.value
+
+            guard !Task.isCancelled, let self else {
+                return
+            }
+
+            self.scan = scan
+            self.selected = Set(
+                scan.categories
+                    .filter(\.isBlindSafe)
+                    .flatMap { $0.items.map(\.id) }
+            )
+            self.scanning = false
+        }
+    }
+
+    func clean(
+        items: [CleanupItem],
+        preset: CleanupPreset,
+        onFinish: @escaping (CleanupResult) -> Void
+    ) {
+        guard !items.isEmpty, !cleaning else {
+            return
+        }
+
+        cleanTask?.cancel()
+        cleaning = true
+        progress = 0
+        result = nil
+        let scanner = self.scanner
+        let progressHandler: @Sendable (Double) -> Void = { [weak self] value in
+            Task { @MainActor in
+                self?.progress = value
+            }
+        }
+
+        cleanTask = Task { [weak self] in
+            let result = await Task.detached(priority: .userInitiated) {
+                scanner.clean(items, progress: progressHandler)
+            }.value
+
+            guard let self else {
+                return
+            }
+
+            self.cleaning = false
+            self.progress = 1
+            self.result = result
+            self.scan = nil
+            self.selected = []
+            onFinish(result)
+        }
+    }
+}

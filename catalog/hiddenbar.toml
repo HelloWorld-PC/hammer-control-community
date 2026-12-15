@@ -7,7 +7,6 @@ install_path = "/Applications/Hidden Bar.app"
 installer_type = "zip"
 expected_team_id = "W777S7V8TN"
 
-sha256_universal = "3aeacbeacdcc52b6095da6084d1c7f7c4df2e0c6d09421ff3ebbc0b4717c7d09"
 last_verified_at = "2026-12-13"
 vendor = "Console Labs"
 homepage_url = "https://github.com/consolelabs/hidden/"
@@ -17,6 +16,8 @@ tags = ["utility", "menu-bar"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hiddenbar.png"
 logo_sha256 = "584c814d2b4dd86dc8a9b29abfd72d62e6d083587f49b4c8c3e4adc1361bedda"
+
+sha256_universal = "3aeacbeacdcc52b6095da6084d1c7f7c4df2e0c6d09421ff3ebbc0b4717c7d09"
 [download_url]
 universal = "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip"
 

@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/viscosity.png"
 logo_sha256 = "e909f79d66880b8124b3210b6df9fce99546175e28bcee6b82be4d8fff8fc61e"
-sha256_universal = "04babd968d35c9ebd1066fe7786454443ccf734a72777b8f91cafc0efb4866ef"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "04babd968d35c9ebd1066fe7786454443ccf734a72777b8f91cafc0efb4866ef"
 [download_url]
 universal = "https://swupdate.sparklabs.com/download/mac/release/viscosity/Viscosity%201.13.3.dmg"
 

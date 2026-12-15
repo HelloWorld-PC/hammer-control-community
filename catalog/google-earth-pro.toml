@@ -14,6 +14,8 @@ channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-earth-pro.png"
 logo_sha256 = "a6b5acc3d57493d3c001371458fd15b77971b6a589f94d107a29cb490a907d7d"
 last_verified_at = "2026-12-13"
+
+sha256_x86_64 = "305170915f08c664c0392e385d9b5b86f07a7429f32e080f5f3f6b6aa8925280"
 [download_url]
 x86_64 = "https://dl.google.com/dl/earth/client/advanced/current/googleearthpromac-intel-7.3.7.dmg"
 

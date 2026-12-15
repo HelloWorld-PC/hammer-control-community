@@ -16,6 +16,7 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/handbrake-app.png"
 logo_sha256 = "424762dbf31e8060898375908745830d597d4237504dcbf5c4697d3fe5b1aeb6"
 last_verified_at = "2026-12-13"
+
 sha256_universal = "4afe27aaa77a7bbb0dcda1a335d96a5f53649f2649fb84de6982ffecc35de9d7"
 [download_url]
 universal = "https://handbrake.fr/rotation.php?file=HandBrake-1.11.2.dmg&update=true"

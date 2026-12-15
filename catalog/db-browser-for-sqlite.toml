@@ -7,7 +7,6 @@ install_path = "/Applications/DB Browser for SQLite.app"
 installer_type = "dmg"
 expected_team_id = "C34AV33YLK"
 
-sha256_universal = "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e"
 last_verified_at = "2026-12-13"
 vendor = "SQLiteBrowser"
 homepage_url = "https://sqlitebrowser.org/"
@@ -16,6 +15,8 @@ tags = ["developer-tools", "database", "sqlite"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/db-browser-for-sqlite.png"
 logo_sha256 = "3c703993eecb8fde0006f67df85f1df6ffb5039ead5cfb83450bd5156949ae4c"
+
+sha256_universal = "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e"
 [download_url]
 universal = "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1.dmg"
 

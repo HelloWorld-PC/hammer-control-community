@@ -11,10 +11,11 @@ category = "utility"
 tags = ["utility", "audio"]
 channel = "stable"
 
-sha256_universal = "5da3db3feec9f2b46dbe9c06d9c36dbca5e14aa79081247fb1ddd3d94f921189"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sonos.png"
 logo_sha256 = "1a0e866f0c5875a7d35805732bb77de79aacb6ef9b03409323d7d07d246fe6d9"
+
+sha256_universal = "5da3db3feec9f2b46dbe9c06d9c36dbca5e14aa79081247fb1ddd3d94f921189"
 [download_url]
 universal = "https://update-software.sonos.com/software/vHbjDs9q4X/Sonos_90.0-82050.dmg"
 

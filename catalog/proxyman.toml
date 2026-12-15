@@ -13,10 +13,11 @@ category = "developer_tool"
 tags = ["developer-tools", "http", "debugging"]
 channel = "stable"
 self_updating = true
-sha256_universal = "d1b2aa2813db5f204787c37cf563b08ad86bfe670f6993f6659edf341a21154d"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proxyman.png"
 logo_sha256 = "95111931fa133bb7776d30a6e3cadb08dc2cf6caa7c8ee648236ec6a0f9efb51"
+
+sha256_universal = "d1b2aa2813db5f204787c37cf563b08ad86bfe670f6993f6659edf341a21154d"
 [download_url]
 universal = "https://download.proxyman.com/260700/Proxyman_26.7.0.dmg"
 

@@ -16,6 +16,8 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/atext.png"
 logo_sha256 = "1849f7bcab4cb1bcf0f4a685da97c833ca114c63cd2ba82046f5982271415ad0"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "b2bf1d2d40300b056825b2ca7023b447d4436d30088cd08293311faad59da77c"
 [download_url]
 universal = "https://www.trankynam.com/atext/downloads/aText.dmg"
 

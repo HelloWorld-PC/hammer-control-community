@@ -7,7 +7,6 @@ install_mode = "update_only"
 expected_team_id = "6EPAF2X3PR"
 blocking_processes = ["Audacity"]
 
-sha256_arm64 = "fd462da6204cbf9758b44c7ce1c29d5fe5cab4f31ba308d33c125f1b170401c3"
 last_verified_at = "2026-12-13"
 vendor = "Audacity Team"
 homepage_url = "https://www.audacityteam.org/"
@@ -17,6 +16,8 @@ tags = ["productivity", "audio", "media"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/audacity.png"
 logo_sha256 = "8d88f676e9fdd85e39abcab054d8e92933e01ce0fd4c10317394c07646fe2e44"
+
+sha256_arm64 = "fd462da6204cbf9758b44c7ce1c29d5fe5cab4f31ba308d33c125f1b170401c3"
 [download_url]
 arm64 = "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg"
 

@@ -13,9 +13,10 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/magpie.png"
 logo_sha256 = "0e4bcd5dc30963afec567461fa5c58b43fb795bfca0fb735362f4513512edd1a"
+last_verified_at = "2026-12-13"
+
 sha256_arm64 = "3a2075f558da275005f8f442ab7e6022fd70c959054b2e1327e3b6663182d8e5"
 sha256_x86_64 = "2fb6359bd861f1f2990ab264d7d61d27d3841aa07448c957c9bafdbc12a7a02c"
-last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6350/magpie-darwin-arm64.zip"
 x86_64 = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6350/magpie-darwin-amd64.zip"

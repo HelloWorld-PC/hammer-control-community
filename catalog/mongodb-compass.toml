@@ -7,8 +7,6 @@ install_path = "/Applications/MongoDB Compass.app"
 installer_type = "dmg"
 expected_team_id = "4XWMY46275"
 
-sha256_arm64 = "c270ec7d8f8bc960fa750469d5d6dccf2cf08ac4161b07604741b653a0c97819"
-sha256_x86_64 = "b766ed9a3d5f5d7e86bc5eb5e67cdb93d24c6cc9671a4594e1b6b5e6014fa5c6"
 last_verified_at = "2026-12-13"
 vendor = "MongoDB"
 homepage_url = "https://www.mongodb.com/products/compass"
@@ -18,6 +16,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mongodb-compass.png"
 logo_sha256 = "0cd46785d2f6ef6108bef8289cf861752cfc61b9dc68c7cde1af5fe172326579"
+
+sha256_arm64 = "c270ec7d8f8bc960fa750469d5d6dccf2cf08ac4161b07604741b653a0c97819"
+sha256_x86_64 = "b766ed9a3d5f5d7e86bc5eb5e67cdb93d24c6cc9671a4594e1b6b5e6014fa5c6"
 [download_url]
 arm64 = "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-arm64.dmg"
 x86_64 = "https://downloads.mongodb.com/compass/mongodb-compass-1.53.4-darwin-x64.dmg"

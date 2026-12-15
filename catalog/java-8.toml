@@ -19,6 +19,8 @@ tags = ["developer-tools", "runtime", "jdk"]
 channel = "lts"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/java-8.png"
 logo_sha256 = "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+
+sha256_universal = "afca9c2f9e8f235cdb14a917dadee1ca244e2fb64672de4a1f4dec541fdd2e60"
 [download_url]
 universal = "https://api.adoptium.net/v3/installer/latest/8/ga/mac/x64/jdk/hotspot/normal/eclipse"
 

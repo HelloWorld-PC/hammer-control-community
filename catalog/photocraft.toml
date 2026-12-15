@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/photocraft.png"
 logo_sha256 = "c566634451ba4a32df2a3d7f2553989340ab118731918864262e355964ee10f2"
-sha256_universal = "27374a348493300059273cac4b8f62ddc2d732b946b90bec42820eb6f80f2117"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "27374a348493300059273cac4b8f62ddc2d732b946b90bec42820eb6f80f2117"
 [download_url]
 universal = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-macos-universal.dmg"
 

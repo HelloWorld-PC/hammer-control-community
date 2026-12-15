@@ -7,7 +7,6 @@ expected_team_id = "Z6D26JE4Y4"
 installed_version_key = "bundle"
 blocking_processes = ["Sublime Text"]
 
-sha256_universal = "a0263f36660f13981bb25b05e968681429ce5f67134876cd9032ffa82e1904d5"
 last_verified_at = "2026-12-13"
 vendor = "Sublime HQ"
 homepage_url = "https://www.sublimetext.com/"
@@ -17,6 +16,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sublime-text.png"
 logo_sha256 = "04fe254def3873fd091ef2fa46f9bcddd1394d1728b892a07965990bdb563f1f"
+
+sha256_universal = "a0263f36660f13981bb25b05e968681429ce5f67134876cd9032ffa82e1904d5"
 [download_url]
 universal = "https://download.sublimetext.com/sublime_text_build_4215_mac.zip"
 

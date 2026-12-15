@@ -16,6 +16,8 @@ tags = ["remote-access", "remote-desktop"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/anydesk.png"
 logo_sha256 = "add4da35153292f15bab14a08bcbe365de3332f984267231201ad06e5551e3ae"
+
+sha256_universal = "9a78613aa69626b3e586624b9e10aa681ea8cf407bb4e9a7d64f5e8b77fd14c7"
 [download_url]
 universal = "https://download.anydesk.com/anydesk.dmg"
 

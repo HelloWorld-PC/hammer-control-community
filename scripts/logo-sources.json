@@ -57,7 +57,7 @@
   "adobe-acrobat-reader": {
     "kind": "vendor",
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/Adobe_Acrobat_Reader_icon_%282020%29.svg",
-    "sha256": "701afdf8edad459c2ead5d00a50f8d958b2690855b0edff4f47bf9d8757b1976"
+    "sha256": "ba27403c4381eee7f9bc21ecf8fe4ff7b38cc5649226f192f785d98bb9824a57"
   },
   "aegisub": {
     "kind": "installer",
@@ -262,7 +262,7 @@
   "aws-cli": {
     "kind": "vendor",
     "source": "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
-    "sha256": "ba6c717570b3fb056ebe00c0616b59f0e19735b203fc33ae4e8434e4f3b53134"
+    "sha256": "e5ac9bf0d9abeb4d233c8fe1da5005c07e9bf9d09ee2bb1a141011c83c1f98be"
   },
   "aws-vpn-client": {
     "kind": "installer",

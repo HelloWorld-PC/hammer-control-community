@@ -16,6 +16,8 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scapple.png"
 logo_sha256 = "54546330e035a65bb4e13879bca5c798438b0e402c4149a6fb62ab8fa796fd9b"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "ac45cba5db88bf234061d591b48d518c1a65fa2bc3f57edad57a4fefe5abbac1"
 [download_url]
 universal = "https://scrivener.s3.amazonaws.com/Scapple.dmg"
 

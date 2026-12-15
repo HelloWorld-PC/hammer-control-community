@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/basecamp.png"
 logo_sha256 = "bbe7ec87533aeffec1c41c95729f5cf6cd6891b4353a1aa41a56bb2a5a723e59"
-sha256_universal = "b9cb6b22d23327b9c866059383030effee261866c8918f64ead2d3c3029303fd"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "b9cb6b22d23327b9c866059383030effee261866c8918f64ead2d3c3029303fd"
 [download_url]
 universal = "https://basecamp.com/desktop/Basecamp-5.2.5-mac.zip"
 

@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omniwm.png"
 logo_sha256 = "5df2b692ab9073c4b7cae9b257618ae6ce97c2da9c0d823c0b2fc44e86f4193b"
-sha256_universal = "7fb1dbc89e8184593eeaeed463661953bb9a4361aafcabeafbd0778b9219242e"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "7fb1dbc89e8184593eeaeed463661953bb9a4361aafcabeafbd0778b9219242e"
 [download_url]
 universal = "https://github.com/OmniNull/OmniWM/releases/download/v0.9.5/OmniWM-v0.9.5.zip"
 

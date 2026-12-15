@@ -6,7 +6,6 @@ installer_type = "dmg"
 expected_team_id = "9HWK5273G4"
 blocking_processes = ["Typora"]
 
-sha256_universal = "734b0186d671b2de087d39c1d72235c1f46022376f54d90999579e2effa963f1"
 last_verified_at = "2026-12-13"
 vendor = "Typora"
 homepage_url = "https://typora.io/"
@@ -16,6 +15,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/typora.png"
 logo_sha256 = "9d7d45e96d1109102a10d1aef34974d208a82b479f076372142081b5610e13e0"
+
+sha256_universal = "734b0186d671b2de087d39c1d72235c1f46022376f54d90999579e2effa963f1"
 [download_url]
 universal = "https://downloads.typora.io/mac/Typora-1.14.18.dmg"
 

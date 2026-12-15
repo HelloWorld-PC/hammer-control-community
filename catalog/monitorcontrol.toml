@@ -7,7 +7,6 @@ install_path = "/Applications/MonitorControl.app"
 installer_type = "dmg"
 expected_team_id = "299YSU96J7"
 
-sha256_universal = "e058da598b92f6ca674f4398c0b6fa49b3b5567ccfddccf6c6a5b23c5c625612"
 last_verified_at = "2026-12-13"
 vendor = "MonitorControl"
 homepage_url = "https://github.com/MonitorControl/MonitorControl"
@@ -18,6 +17,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/monitorcontrol.png"
 logo_sha256 = "e42cc9f203a7d4f5b1d37fe48501338c19e90be10333bbffffde985d0dbdca0f"
+
+sha256_universal = "e058da598b92f6ca674f4398c0b6fa49b3b5567ccfddccf6c6a5b23c5c625612"
 [download_url]
 universal = "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg"
 

@@ -11,11 +11,12 @@ category = "developer_tool"
 tags = ["developer-tools", "creative-coding"]
 channel = "stable"
 
-sha256_arm64 = "6c77d5e4849f56d9d4ea38555b8aff94eb12f84ddffb1cc783d99f79e8ea2d8f"
-sha256_x86_64 = "33db1018bbea4bc56232c0d1a01b4f0cab97222f96e9604341d3eecbaecda055"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/processing.png"
 logo_sha256 = "2ee3a8d558efc1bd33e5e1352ee6bc675b73bfebd0d66d9b09f6648dca74a30d"
+
+sha256_arm64 = "6c77d5e4849f56d9d4ea38555b8aff94eb12f84ddffb1cc783d99f79e8ea2d8f"
+sha256_x86_64 = "33db1018bbea4bc56232c0d1a01b4f0cab97222f96e9604341d3eecbaecda055"
 [download_url]
 arm64 = "https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-macos-aarch64.dmg"
 x86_64 = "https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-macos-x64.dmg"

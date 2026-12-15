@@ -11,10 +11,11 @@ category = "security_agent"
 tags = ["security", "vpn", "privacy"]
 channel = "stable"
 
-sha256_x86_64 = "fb68f3818ee32ceb8a8d83988cbbd86a063e55bb93fbbc81cc67cfb28be5d2bb"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amneziavpn.png"
 logo_sha256 = "6c1a9dbe043209d095d505ab0286df0bf17f09872465666ea786a3c376200bcc"
+
+sha256_x86_64 = "fb68f3818ee32ceb8a8d83988cbbd86a063e55bb93fbbc81cc67cfb28be5d2bb"
 [download_url]
 x86_64 = "https://github.com/amnezia-vpn/amnezia-client/releases/download/5.1.1.10/AmneziaVPN_5.1.1.10_macos_x64.pkg"
 

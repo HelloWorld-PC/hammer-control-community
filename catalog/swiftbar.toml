@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swiftbar.png"
 logo_sha256 = "5e47ff2253eff566fbad8ca15a3fc03f80a132ce3b880eb6f1ed0a79693c2798"
-sha256_universal = "fcdec490782d6587046304044951c63de49ac422fc63892a6fab2dd7bc70c0cd"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "fcdec490782d6587046304044951c63de49ac422fc63892a6fab2dd7bc70c0cd"
 [download_url]
 universal = "https://github.com/swiftbar/SwiftBar/releases/download/v2.1.1/SwiftBar.v2.1.1.b597.zip"
 

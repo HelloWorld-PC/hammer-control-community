@@ -14,8 +14,9 @@ tags = ["developer-tools", "git", "audio"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bitwig-studio.png"
 logo_sha256 = "4508ccffa3751d2b6e37aa1eb0e0b4fed8b94300c74bed6c974fb149b4898552"
-sha256_universal = "e7d3a971cac3446774bcde8bba8074f92861ac6f14eb0189b55ecd8ff3624a8e"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "e7d3a971cac3446774bcde8bba8074f92861ac6f14eb0189b55ecd8ff3624a8e"
 [download_url]
 universal = "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.10/installer_mac"
 

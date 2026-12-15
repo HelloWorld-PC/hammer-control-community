@@ -6,7 +6,6 @@ installer_type = "pkg"
 expected_team_id = "T4SK8ZXCXG"
 blocking_processes = ["Nudge"]
 
-sha256_universal = "361ef3210b109100dbe4993be0acf7d54090645bb877c02f3b1cf105df3e1c2c"
 last_verified_at = "2026-12-13"
 vendor = "Mac Admins"
 homepage_url = "https://github.com/macadmins/nudge"
@@ -17,6 +16,8 @@ channel = "stable"
 pkg_receipt_id = "com.github.macadmins.Nudge"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nudge.png"
 logo_sha256 = "ce08627a2c0d21a24014de121743a5dfa611b46ec4fc3c2d6f3c515fed758536"
+
+sha256_universal = "361ef3210b109100dbe4993be0acf7d54090645bb877c02f3b1cf105df3e1c2c"
 [download_url]
 universal = "https://github.com/macadmins/nudge/releases/download/v2.1.4.81863/Nudge-2.1.4.81863.pkg"
 

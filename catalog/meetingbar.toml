@@ -14,8 +14,9 @@ tags = ["communication"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meetingbar.png"
 logo_sha256 = "c51a4ade25da682ba4f2241ae58712c818e8a184c84dc3276ffbbace708414b3"
-sha256_universal = "26d4759f73f429c2aa93d225704bf85cdde8b1c035c12aadeb63d4dddbdae1e4"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "26d4759f73f429c2aa93d225704bf85cdde8b1c035c12aadeb63d4dddbdae1e4"
 [download_url]
 universal = "https://github.com/leits/MeetingBar/releases/download/v5.0.0/MeetingBar.dmg"
 

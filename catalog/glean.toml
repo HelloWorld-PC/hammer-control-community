@@ -1,0 +1,24 @@
+id = "glean"
+name = "Glean"
+bundle_id = "com.glean.desktop"
+install_path = "/Applications/Glean.app"
+installer_type = "zip"
+expected_team_id = "877XN49FUQ"
+
+vendor = "Glean"
+homepage_url = "https://www.glean.com/glean-for-desktop"
+category = "productivity"
+tags = ["productivity", "search", "ai"]
+channel = "stable"
+
+sha256_universal = "0f5e734d6ac3c4ff1ca5df504d667ceff9f5039e8b16b4ed53c52383b66516dd"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/glean.png"
+logo_sha256 = "d158bd5f6c7b15e07945f3a0fc006cb19c1c89714149c40641a2e70658d7b470"
+[download_url]
+universal = "https://storage.googleapis.com/glean-downloads/glean-desktop-app/Glean-darwin-universal-1.2026.32221.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/glean.json"
+json_pointer = "/version"

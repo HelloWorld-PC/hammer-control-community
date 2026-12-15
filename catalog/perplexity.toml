@@ -1,0 +1,26 @@
+id = "perplexity"
+name = "Perplexity"
+bundle_id = "ai.perplexity.macv3"
+install_path = "/Applications/Perplexity.app"
+installer_type = "dmg"
+expected_team_id = "7S8W4W365S"
+
+vendor = "Perplexity AI"
+homepage_url = "https://www.perplexity.ai/personal-computer"
+category = "productivity"
+tags = ["productivity", "ai", "search"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/perplexity.png"
+logo_sha256 = "706032a961bb1c8274d1c13f536f461f7f523e3fed0bf301e179612fb5bfa073"
+
+sha256_universal = "16a1426c41062563472dd4ecbca9a4582e31b1cd281ddeb471aef4a60b59df98"
+
+[download_url]
+universal = "https://macos-download.perplexity.ai/Perplexity.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/perplexity.json"
+json_pointer = "/version"

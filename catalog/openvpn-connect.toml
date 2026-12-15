@@ -1,0 +1,27 @@
+id = "openvpn-connect"
+name = "OpenVPN Connect"
+bundle_id = "org.openvpn.client.app"
+install_path = "/Applications/OpenVPN Connect.app"
+installer_type = "pkg"
+expected_team_id = "ACV7L3WCD8"
+
+vendor = "OpenVPN"
+homepage_url = "https://openvpn.net/client/"
+category = "security_agent"
+tags = ["security", "vpn"]
+channel = "stable"
+
+sha256_arm64 = "b10a33cb868d0ad5ff62460928a1c77f740d23450289c92c86358133b20baee7"
+sha256_x86_64 = "256389440844ad408ab8da380118ccee6fbf1dee744fd1bad842089c22891ea3"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openvpn-connect.png"
+logo_sha256 = "6878b579e5c844ffffa949c73eecf9893af98f05aa616d79a65648149affc006"
+[download_url]
+arm64 = "https://packages.openvpn.net/connect/v3/OpenVPN_Connect_3_9_1(6051)_arm64_Installer_signed.pkg"
+x86_64 = "https://packages.openvpn.net/connect/v3/OpenVPN_Connect_3_9_1(6051)_x86_64_Installer_signed.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/openvpn-connect.json"
+json_pointer = "/version"
+leading_version = true

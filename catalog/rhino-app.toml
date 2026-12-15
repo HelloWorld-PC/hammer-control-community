@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rhino-app.png"
 logo_sha256 = "62dbd29058b588d089ef036b2d954b69a003e40ad23d1a27711c7325f6306fc9"
-sha256_universal = "72e1556822cf93c75519ea67ba523d83f56c6544b267b565e1ed1040f477025d"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "72e1556822cf93c75519ea67ba523d83f56c6544b267b565e1ed1040f477025d"
 [download_url]
 universal = "https://files.mcneel.com/rhino/8/mac/releases/rhino_8.38.26343.13002.dmg"
 

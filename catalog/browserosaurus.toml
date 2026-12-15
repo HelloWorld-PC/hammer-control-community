@@ -6,7 +6,6 @@ installer_type = "zip"
 expected_team_id = "Z89KPMLTFR"
 blocking_processes = ["Browserosaurus"]
 
-sha256_arm64 = "f90072dd87c8f8966d5c038a1f4c6a9f1c3d61fe088e8ac6499b7e400e994566"
 last_verified_at = "2026-12-13"
 vendor = "Browserosaurus"
 homepage_url = "https://github.com/will-stone/browserosaurus"
@@ -17,6 +16,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/browserosaurus.png"
 logo_sha256 = "23be356bddd2abeede36de3e618e8d706532763b56b1457e091e6b4ff61e1aa3"
+
+sha256_arm64 = "f90072dd87c8f8966d5c038a1f4c6a9f1c3d61fe088e8ac6499b7e400e994566"
 [download_url]
 arm64 = "https://github.com/will-stone/browserosaurus/releases/download/v20.12.0/Browserosaurus-darwin-arm64-20.12.0.zip"
 

@@ -14,8 +14,9 @@ tags = ["utility", "mouse", "scrolling"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/unnaturalscrollwheels.png"
 logo_sha256 = "4c7e19cb4275a04bb09194f498d857cf6d93ff19c4b7fc94509e2331ae48fdd9"
-sha256_universal = "b75c3e5ebb13f94053e593d33f4e1019327d7cb60342214beae65aab7843eb88"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "b75c3e5ebb13f94053e593d33f4e1019327d7cb60342214beae65aab7843eb88"
 [download_url]
 universal = "https://github.com/ther0n/UnnaturalScrollWheels/releases/download/1.4.2/UnnaturalScrollWheels-1.4.2.dmg"
 

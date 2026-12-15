@@ -7,7 +7,6 @@ install_path = "/Applications/Shottr.app"
 installer_type = "dmg"
 expected_team_id = "2Y683PRQWN"
 
-sha256_universal = "2294be936928096f328fae2f82583c765cf5352c28b6942eabaed1cbf61369b4"
 last_verified_at = "2026-12-13"
 vendor = "Shottr"
 homepage_url = "https://shottr.cc/"
@@ -17,6 +16,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/shottr.png"
 logo_sha256 = "0e7ae96b8d15567d6ea3a6800ee282121493f14f50d053c1b1dc410e45014b2e"
+
+sha256_universal = "2294be936928096f328fae2f82583c765cf5352c28b6942eabaed1cbf61369b4"
 [download_url]
 universal = "https://shottr.cc/dl/Shottr-1.10.0b.dmg"
 

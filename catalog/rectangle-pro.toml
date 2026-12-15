@@ -14,8 +14,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rectangle-pro.png"
 logo_sha256 = "623e789d70e48283813aedfc5bd82a7a2177397447b0e77ce0a7e2936ce10d9f"
-sha256_universal = "21f701de397caa43749cf4b659fd4280ccd1f0a813d0575736fee02c393f986e"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "21f701de397caa43749cf4b659fd4280ccd1f0a813d0575736fee02c393f986e"
 [download_url]
 universal = "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%203.106.dmg"
 

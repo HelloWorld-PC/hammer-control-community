@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sfm.png"
 logo_sha256 = "154f32c08725ff6c68b2841025fcbc75e4bca26b435e00afea716304146fe89a"
-sha256_universal = "29f472e685fc05d031066bf1df8dcdde46837ce69cc3da8ead99bef4b5eb86a5"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "29f472e685fc05d031066bf1df8dcdde46837ce69cc3da8ead99bef4b5eb86a5"
 [download_url]
 universal = "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/SFM-1.14.9-Universal.pkg"
 

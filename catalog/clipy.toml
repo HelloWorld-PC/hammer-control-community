@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clipy.png"
 logo_sha256 = "df00f6effb699330a8ad7c1e88d1fd46acadb662a7f302c7715e910bc83c340f"
-sha256_universal = "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2"
 [download_url]
 universal = "https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg"
 

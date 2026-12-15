@@ -14,8 +14,9 @@ tags = ["utility", "video", "editing"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/capcut.png"
 logo_sha256 = "feca77ec8a4bfca0948e97773e88874faa68b66b655d8bc241eb8cf1614cbdcf"
-sha256_universal = "f83b2a0662f6b959aad2e4b7ac37a345568d7634ea0d9b099cfa2d8d6e4340cc"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "f83b2a0662f6b959aad2e4b7ac37a345568d7634ea0d9b099cfa2d8d6e4340cc"
 [download_url]
 universal = "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/packages/CapCut_9_9_0_4841_capcutpc_0_creatortool_nosandbox.dmg"
 

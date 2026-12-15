@@ -11,10 +11,11 @@ category = "productivity"
 tags = ["productivity", "calendar"]
 channel = "stable"
 
-sha256_arm64 = "f77489563c93c56a98c78040b85883690711efb17b58c654291f4a6e06f64fe7"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vimcal.png"
 logo_sha256 = "7e659ffabc2bbdc0602243a471e13cf0df658841165f22d10f0bdaa5e8f049df"
+
+sha256_arm64 = "f77489563c93c56a98c78040b85883690711efb17b58c654291f4a6e06f64fe7"
 [download_url]
 arm64 = "https://vimcal-m1.s3.amazonaws.com/Vimcal-1.0.48-arm64.dmg"
 

@@ -16,6 +16,8 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/waves-central.png"
 logo_sha256 = "476adbb24686f87cf01b22976a157a9b7c8cce21702163611cffa178b7bc54ce"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "69a66540fb65c06cb0de37a7d3fb891ebc89dd5d1a6a6b413caf1168cb3da22c"
 [download_url]
 universal = "https://cf-installers.waves.com/WavesCentral/Install_Waves_Central.dmg"
 

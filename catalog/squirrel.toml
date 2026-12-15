@@ -14,8 +14,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/squirrel.png"
 logo_sha256 = "47ae9f3c7528c587e63db88a5cf7616ab33eb2d265063eac7d9f1c52f553c46b"
-sha256_universal = "614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287"
 [download_url]
 universal = "https://github.com/rime/squirrel/releases/download/1.1.2/Squirrel-1.1.2.pkg"
 

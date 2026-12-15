@@ -7,7 +7,6 @@ install_path = "/Applications/Bitwarden.app"
 installer_type = "dmg"
 expected_team_id = "LTZ2PFU5D6"
 
-sha256_universal = "102234b4408734c88aa42a2e9b7eb32f90ea02c3384b1a449a5c34872218b731"
 last_verified_at = "2026-12-13"
 vendor = "Bitwarden"
 homepage_url = "https://bitwarden.com/"
@@ -19,6 +18,8 @@ relaunch_apps = ["Bitwarden"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bitwarden.png"
 logo_sha256 = "33eecbcb704bbca35c0d4db865abdf5f1d72b33a587f0ac54fa76137a62f9ea8"
+
+sha256_universal = "102234b4408734c88aa42a2e9b7eb32f90ea02c3384b1a449a5c34872218b731"
 [download_url]
 universal = "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg"
 

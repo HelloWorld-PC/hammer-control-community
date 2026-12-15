@@ -12,10 +12,11 @@ category = "utility"
 tags = ["utility", "subscription", "app-store"]
 channel = "stable"
 
-sha256_universal = "4deaaf3200c3e821a2f9479c665bd648c9a8e4ec04e7374e63b1331a317d51e2"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/setapp.png"
 logo_sha256 = "9dff8f80ac4f358d6530bc22044b042f8b06a58d00aa21788df5665d0967de0d"
+
+sha256_universal = "4deaaf3200c3e821a2f9479c665bd648c9a8e4ec04e7374e63b1331a317d51e2"
 [download_url]
 universal = "https://dl.devmate.com/com.setapp.DesktopClient/169/1796933560/Setapp-169.zip"
 

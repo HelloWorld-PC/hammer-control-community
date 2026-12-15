@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jitsi-meet.png"
 logo_sha256 = "41a356c3a59536b9c6faa171cac1ffa420597fba41d62edf5fb888a220720f1b"
-sha256_universal = "e60b2a0af35f6e41868ea5d6b84fbc85de6739f894c4d901f71a33a9bd244a25"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "e60b2a0af35f6e41868ea5d6b84fbc85de6739f894c4d901f71a33a9bd244a25"
 [download_url]
 universal = "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg"
 

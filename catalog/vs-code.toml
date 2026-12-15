@@ -18,9 +18,11 @@ relaunch_apps = ["Visual Studio Code"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vs-code.png"
 logo_sha256 = "3e0d8669183c65b86c78f3f096bbe36858e1b81d6fe734725483b58688dcdb92"
+
+sha256_arm64 = "8c989517a3b48e8e76e27265c82bfe37b4817919aa67d6303aa5a0e7531a6624"
 [download_url]
 arm64 = "https://update.code.visualstudio.com/latest/darwin-arm64/stable"
-x86_64 = "https://update.code.visualstudio.com/latest/darwin-x64/stable"
+# Intel builds are no longer published at the latest endpoint (404).
 
 [version_source]
 type = "vendor_json"

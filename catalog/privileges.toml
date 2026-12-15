@@ -7,7 +7,6 @@ install_mode = "update_only"
 expected_team_id = "7R5ZEU67FQ"
 blocking_processes = ["Privileges"]
 
-sha256_universal = "9677eb4c035368bea3fcc26a10fe7e5044920c9fcba750760ae20ec8f2c49009"
 last_verified_at = "2026-12-13"
 vendor = "SAP"
 homepage_url = "https://github.com/SAP/macOS-enterprise-privileges"
@@ -17,6 +16,8 @@ channel = "stable"
 pkg_receipt_id = "corp.sap.privileges.pkg"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/privileges.png"
 logo_sha256 = "38e9271e0c9bea79645a191bd1ee6070bed8a6dbbc31abe298df75636b9cfe73"
+
+sha256_universal = "9677eb4c035368bea3fcc26a10fe7e5044920c9fcba750760ae20ec8f2c49009"
 [download_url]
 universal = "https://github.com/SAP/macOS-enterprise-privileges/releases/download/2.6.0/Privileges_2.6.0.pkg"
 

@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kitty.png"
 logo_sha256 = "b732f68f405f996aca14453b4575b24f83771501424f1f2d16840494b03ce733"
-sha256_universal = "7a1c492103d7e5ff825351bdda1833bdf6f95d33da9e1ae22e52f61cc5ec013e"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "7a1c492103d7e5ff825351bdda1833bdf6f95d33da9e1ae22e52f61cc5ec013e"
 [download_url]
 universal = "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1.dmg"
 

@@ -6,7 +6,6 @@ installer_type = "pkg_in_dmg"
 expected_team_id = "JQ525L2MZD"
 blocking_processes = ["AdobeReader", "Adobe Acrobat Reader"]
 
-sha256_universal = "54cc3df604d716e369342237c2132d2f230d6dae675607bf52268c87af090bc3"
 last_verified_at = "2026-12-13"
 vendor = "Adobe"
 homepage_url = "https://www.adobe.com/acrobat/pdf-reader.html"
@@ -16,7 +15,9 @@ tags = ["productivity", "pdf"]
 channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-acrobat-reader.png"
-logo_sha256 = "701afdf8edad459c2ead5d00a50f8d958b2690855b0edff4f47bf9d8757b1976"
+logo_sha256 = "ba27403c4381eee7f9bc21ecf8fe4ff7b38cc5649226f192f785d98bb9824a57"
+
+sha256_universal = "54cc3df604d716e369342237c2132d2f230d6dae675607bf52268c87af090bc3"
 [download_url]
 universal = "https://ardownload2.adobe.com/pub/adobe/reader/mac/AcrobatDC/2600322210/AcroRdrDC_2600322210_MUI.dmg"
 

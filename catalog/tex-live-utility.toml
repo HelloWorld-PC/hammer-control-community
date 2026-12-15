@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tex-live-utility.png"
 logo_sha256 = "b87f267c42c9aea57d27c6b3cba600adfcaae72dc519137332217fa93ac003c6"
-sha256_universal = "ddc70b940298ffcb919ce6f2c1467c5b17d2f54de62f143535441f93dd5a6e35"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "ddc70b940298ffcb919ce6f2c1467c5b17d2f54de62f143535441f93dd5a6e35"
 [download_url]
 universal = "https://github.com/amaxwell/tlutility/releases/download/1.58/TeX.Live.Utility.app-1.58.zip"
 

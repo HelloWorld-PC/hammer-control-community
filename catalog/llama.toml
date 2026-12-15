@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/llama.png"
 logo_sha256 = "b6c2d9d345744a36b992f0519d1df570197dbc06f03089fe608c6c4874f40e72"
-sha256_universal = "1a58d49029c6ce9f35cd563c677a0dbf0fd1e13d1932c5c816d0a0765ac0bc71"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "1a58d49029c6ce9f35cd563c677a0dbf0fd1e13d1932c5c816d0a0765ac0bc71"
 [download_url]
 universal = "https://github.com/ggml-org/Llama-macOS/releases/download/0.51.1/Llama.dmg"
 

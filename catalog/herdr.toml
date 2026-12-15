@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/herdr.png"
 logo_sha256 = "34c317225a6c882f4d5346dfcd10f8affb09e4ba2457de45d97437a006e7c005"
-sha256_universal = "17e78cceb526a57f7f29292fe08fd6479d716ae81e46cd4022c59cafd4045c41"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "17e78cceb526a57f7f29292fe08fd6479d716ae81e46cd4022c59cafd4045c41"
 [download_url]
 universal = "https://releases.herdr.dev/app/0.1.21/Herdr.dmg"
 

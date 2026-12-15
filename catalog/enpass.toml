@@ -15,8 +15,9 @@ channel = "stable"
 pkg_receipt_id = "in.sinew.Enpass-Desktop.App"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/enpass.png"
 logo_sha256 = "c7a293d96a63839fb25d93c7fb932886db00ba1ad16821f4b5bfcb6d459ef6f4"
-sha256_universal = "b3f4f96a925bf874132135b517a160db6d2281ea53fb2f8af95a7aeb86597d92"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "b3f4f96a925bf874132135b517a160db6d2281ea53fb2f8af95a7aeb86597d92"
 [download_url]
 universal = "https://dl.enpass.io/stable/mac/package/6.12.8.2837/Enpass.pkg"
 

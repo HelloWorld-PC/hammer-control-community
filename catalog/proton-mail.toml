@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proton-mail.png"
 logo_sha256 = "0e40f02a4297d2f78c071f3ecc4859ae9357894f986322ebaf998425f7ac996b"
-sha256_universal = "9e6926d6dc6c6caa5404fb4b4e98d94a12ba32b2201b33e938ef46f8bb40bee9"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "9e6926d6dc6c6caa5404fb4b4e98d94a12ba32b2201b33e938ef46f8bb40bee9"
 [download_url]
 universal = "https://proton.me/download/mail/macos/1.16.1/ProtonMail-desktop.dmg"
 

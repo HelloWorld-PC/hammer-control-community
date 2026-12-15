@@ -16,11 +16,14 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-gemini.png"
 logo_sha256 = "39524bb72e5b7c61a85c903d95f4581b84d6add62898b04a37cf0bc553b8a5b4"
+
+sha256_arm64 = "57632d127f70e740dc6d94cd3814388b297c54290bc9b1d75474f909ab9c16dd"
 [download_url]
 arm64 = "https://dl.google.com/release2/j33ro/release/Gemini.dmg"
 
 # Google's update endpoint is queried with an arm64/macOS 26 request body,
 # matching this app's Apple-silicon-only support.
+
 [version_source]
 type = "vendor_json"
 url = "https://update.googleapis.com/service/update2/json"

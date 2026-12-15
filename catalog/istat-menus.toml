@@ -15,6 +15,8 @@ channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/istat-menus.png"
 logo_sha256 = "69039e627dfce1a67ef8959d3a7e1a1e754aa013f2196d0ad19ff6c106073700"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "e477dc76606a6181697652ead6f3ce977e716b878165ac1aa945cc470b9ce25d"
 [download_url]
 universal = "https://cdn.istatmenus.app/files/istatmenus7/versions/iStatMenus7.50.3.zip"
 

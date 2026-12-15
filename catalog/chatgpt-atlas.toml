@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chatgpt-atlas.png"
 logo_sha256 = "ab75785ee60ab19f47cee4192bcb3c25285a5d07e0bcb84b246802680798a72e"
-sha256_universal = "894b60a1276c65dd220984db647963e6245e06e2211fb3c61b944f6e1a013435"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "894b60a1276c65dd220984db647963e6245e06e2211fb3c61b944f6e1a013435"
 [download_url]
 universal = "https://persistent.oaistatic.com/atlas/public/ChatGPT_Atlas_Desktop_public_1.2026.189.1_20260724200710000.dmg"
 

@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mac-mouse-fix.png"
 logo_sha256 = "3abb3a8fb8a3c2c70356272c9da206a86fe1368d32c986bbe7061d0fdd7710cc"
-sha256_universal = "afee98a91e86b287cc28c652fddefeeb02e17573af0e666d1ffa542f1025308f"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "afee98a91e86b287cc28c652fddefeeb02e17573af0e666d1ffa542f1025308f"
 [download_url]
 universal = "https://github.com/noah-nuebling/mac-mouse-fix/releases/download/3.1.0/MacMouseFixApp.zip"
 

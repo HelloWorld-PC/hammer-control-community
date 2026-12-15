@@ -7,7 +7,6 @@ install_mode = "update_only"
 expected_team_id = "AFJU4P8ZV4"
 blocking_processes = ["CleanShot X"]
 
-sha256_universal = "81f85cd85f4deccc1edf2f9172a85b31f9c62e69811887139cf84cbdb41544ad"
 last_verified_at = "2026-12-13"
 vendor = "MakeTheWeb"
 homepage_url = "https://cleanshot.com/"
@@ -17,6 +16,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cleanshot-x.png"
 logo_sha256 = "8a8fe2c87f532a5e1a808e7f68dd238e9855897eb08450bb32fdc5e6accf1a91"
+
+sha256_universal = "81f85cd85f4deccc1edf2f9172a85b31f9c62e69811887139cf84cbdb41544ad"
 [download_url]
 universal = "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg"
 

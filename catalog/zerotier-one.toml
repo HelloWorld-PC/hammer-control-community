@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zerotier-one.png"
 logo_sha256 = "05fe3ef96e3acb56bd9b455c6250902c1b94c39ef8304a2b3491da7840a55302"
-sha256_universal = "13b5054c0b51e337970e83da6f32bd245a70a5dd92421b08dadbefcaadf2f37f"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "13b5054c0b51e337970e83da6f32bd245a70a5dd92421b08dadbefcaadf2f37f"
 [download_url]
 universal = "https://download.zerotier.com/RELEASES/1.16.2/dist/ZeroTier%20One.pkg"
 

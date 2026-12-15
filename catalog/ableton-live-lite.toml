@@ -16,8 +16,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ableton-live-lite.png"
 logo_sha256 = "1b6c4669e2eaafaf461b69b9ed090e715582f351fb9feb39c67baeeb2c03c7c0"
-sha256_universal = "a1c65a8bb710840150dec168e97eab8c78d4367a49138fa10f80bc36700f4fba"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "a1c65a8bb710840150dec168e97eab8c78d4367a49138fa10f80bc36700f4fba"
 [download_url]
 universal = "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_lite_12.4.17_universal.dmg"
 

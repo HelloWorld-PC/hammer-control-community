@@ -17,8 +17,9 @@ self_updating = true
 pkg_receipt_id = "com.ninxsoft.pkg.mist"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mist.png"
 logo_sha256 = "c6b42d7767ef9a78677414b4151b0a02ef093251335f18b700a6b54d6d4e4e39"
-sha256_universal = "12715f8906ac9d0ede6f0665e703c323bdfcc99e54c8fae3a4ad8c516374483f"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "12715f8906ac9d0ede6f0665e703c323bdfcc99e54c8fae3a4ad8c516374483f"
 [download_url]
 universal = "https://github.com/ninxsoft/Mist/releases/download/v0.40/Mist.0.40.pkg"
 

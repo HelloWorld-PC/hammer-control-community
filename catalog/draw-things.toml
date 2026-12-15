@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/draw-things.png"
 logo_sha256 = "752fde4ffe9bdf826a5bcee2cd92842fa9d803de102fb3c6be043935fd792f3a"
-sha256_universal = "5b18d53906bf29c7c6c98949e57c23f91af35a2e503def92b37620968e7a7ea0"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "5b18d53906bf29c7c6c98949e57c23f91af35a2e503def92b37620968e7a7ea0"
 [download_url]
 universal = "https://static.drawthings.ai/DrawThings-26.1123.0-5b18d539.zip"
 

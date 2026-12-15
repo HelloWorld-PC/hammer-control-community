@@ -7,7 +7,6 @@ install_path = "/Applications/Caffeine.app"
 installer_type = "dmg"
 expected_team_id = "YD6LEYT6WZ"
 
-sha256_universal = "1ad34c3299a0c866873c4feb432c3e11186375adb6f43c5f481ae9d46d06d723"
 last_verified_at = "2026-12-13"
 vendor = "IntelliScape Solutions"
 homepage_url = "https://intelliscapesolutions.com/apps/caffeine"
@@ -16,6 +15,8 @@ tags = ["utility", "power-management"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/caffeine.png"
 logo_sha256 = "da33372dd31b97b22ae2ab780db0aa4e2b14ad9e44d803e9435b79b50c401f25"
+
+sha256_universal = "1ad34c3299a0c866873c4feb432c3e11186375adb6f43c5f481ae9d46d06d723"
 [download_url]
 universal = "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg"
 

@@ -7,8 +7,6 @@ install_path = "/Applications/Signal.app"
 installer_type = "zip"
 expected_team_id = "U68MSDN6DR"
 
-sha256_arm64 = "694929420245d91055318a9a49f863ffa7c13414b196ef2a3c587c148a5c5736"
-sha256_x86_64 = "d305625a9fff3dc89a7e84142d7e7383e2e6917cc565809b98c1fc4e775844f9"
 last_verified_at = "2026-12-13"
 vendor = "Signal Foundation"
 homepage_url = "https://signal.org/"
@@ -20,6 +18,9 @@ relaunch_apps = ["Signal"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/signal.png"
 logo_sha256 = "c799bebaca8dcb8181bff98d936db0d364d56051972b06229a87fc45ac3b55ea"
+
+sha256_arm64 = "694929420245d91055318a9a49f863ffa7c13414b196ef2a3c587c148a5c5736"
+sha256_x86_64 = "d305625a9fff3dc89a7e84142d7e7383e2e6917cc565809b98c1fc4e775844f9"
 [download_url]
 arm64 = "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.38.0.zip"
 x86_64 = "https://updates.signal.org/desktop/signal-desktop-mac-x64-8.38.0.zip"

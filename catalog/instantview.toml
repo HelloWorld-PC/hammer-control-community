@@ -16,8 +16,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/instantview.png"
 logo_sha256 = "5f417917846ccecebe25536369f46792c25d728c576ce7a037545c128f7e0d8d"
-sha256_universal = "968cd5ca428ad5e754425c3134acbf1b230a8ec41a5de47d5d5a1abbbd81c218"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "968cd5ca428ad5e754425c3134acbf1b230a8ec41a5de47d5d5a1abbbd81c218"
 [download_url]
 universal = "https://www.siliconmotion.com/downloads/macOS_InstantView_V3.24R0004.dmg"
 

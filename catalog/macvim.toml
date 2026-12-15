@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macvim.png"
 logo_sha256 = "ad7e5cc6f2e6186eb11969013aed1dce59e807a4b4560f25b590c9228a117691"
-sha256_universal = "9e980b758b3855deb8dca78b05335c85bfd3592a79d5d52ce104b3f20ed4f6e8"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "9e980b758b3855deb8dca78b05335c85bfd3592a79d5d52ce104b3f20ed4f6e8"
 [download_url]
 universal = "https://github.com/macvim-dev/macvim/releases/download/release-184/MacVim.dmg"
 

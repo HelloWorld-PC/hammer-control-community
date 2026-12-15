@@ -15,9 +15,10 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/phoenix-code.png"
 logo_sha256 = "aa0c50de334c09237b297abf01009161fcfadaa0078f5779607d27aa311bd623"
+last_verified_at = "2026-12-13"
+
 sha256_arm64 = "911abf90c1d1972c54d4fa010af691e6c05354f942b495719392a2413129299e"
 sha256_x86_64 = "531843aa53127001ea0e8fc2825e79342ad300e9e42bb990ae09a283aad20428"
-last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/phcode-dev/phoenix-desktop/releases/download/prod-app-v5.5.11/Phoenix.Code_5.5.11_aarch64.dmg"
 x86_64 = "https://github.com/phcode-dev/phoenix-desktop/releases/download/prod-app-v5.5.11/Phoenix.Code_5.5.11_x64.dmg"

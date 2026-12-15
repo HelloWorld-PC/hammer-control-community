@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bibdesk.png"
 logo_sha256 = "e01b01f4fb32faf3217b7cb695b462ac647c801b0b5982320d6254ebf024f2bf"
-sha256_universal = "4914bf0b282fbb492e414a49c87611270d60b21907237b314b458bb84657353f"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "4914bf0b282fbb492e414a49c87611270d60b21907237b314b458bb84657353f"
 [download_url]
 universal = "https://downloads.sourceforge.net/bibdesk/BibDesk/BibDesk-1.9.14/BibDesk-1.9.14.dmg"
 

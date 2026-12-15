@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rapidapi.png"
 logo_sha256 = "2dde42de3aa347bef141caca2e9d70f866f0b457084b9ed3f3a38e7ddb7d05ad"
-sha256_universal = "d5447b2e3ff87dd870608be55a3b28f2d1833bed2c1fc5e48b2b173768baffbf"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "d5447b2e3ff87dd870608be55a3b28f2d1833bed2c1fc5e48b2b173768baffbf"
 [download_url]
 universal = "https://cdn-builds.paw.cloud/paw/RapidAPI-4.5.5.zip"
 

@@ -14,6 +14,9 @@ channel = "stable"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dialpad.png"
 logo_sha256 = "5eef05d9ed46f1970be7f298d2c44bed30e5a0e2e4664d651cadabc30a566c06"
+
+sha256_arm64 = "cff252cf2051ac1be41b9ce61203e1cbf00d0a9e8a78f74f04887b66e29e07e7"
+sha256_x86_64 = "a82cb8b1b6088eb6537f0186833c4d8a530bd02f770b235c602ea949d3d1c9fe"
 [download_url]
 arm64 = "https://download.dialpad.com/osx/arm64/dialpad.pkg"
 x86_64 = "https://download.dialpad.com/osx/x64/dialpad.pkg"

@@ -9,15 +9,15 @@ Every hammer-control release attaches four kinds of evidence:
 
 | Asset | What it proves |
 | --- | --- |
-| `hammer-control-v0.2.5-macos-universal.tar.gz.sha256` | The archive is the bytes that were published |
-| `hammer-control-v0.2.5-macos-universal.tar.gz.sigstore` | A cosign keyless signature over the archive, bound to the release workflow |
-| `hammer-control-v0.2.5-macos-universal.intoto.jsonl` | SLSA build provenance for the archive |
+| `hammer-control-v0.3.8-macos-universal.tar.gz.sha256` | The archive is the bytes that were published |
+| `hammer-control-v0.3.8-macos-universal.tar.gz.sigstore` | A cosign keyless signature over the archive, bound to the release workflow |
+| `hammer-control-v0.3.8-macos-universal.intoto.jsonl` | SLSA build provenance for the archive |
 | `sbom.cdx.json` | A CycloneDX software bill of materials |
 
 Set the tag once:
 
 ```sh
-TAG=v0.2.5
+TAG=v0.3.8
 BASE="https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}"
 ARCHIVE="hammer-control-${TAG}-macos-universal.tar.gz"
 for f in "$ARCHIVE" "$ARCHIVE.sha256" "$ARCHIVE.sigstore" \

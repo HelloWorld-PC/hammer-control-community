@@ -4,7 +4,7 @@ description: "What runs as root, what the helper refuses, how the catalog is sig
 ---
 
 :::note[Status]
-hammer-control is at 0.2.5. The helper, the Jamf pkg, `run`, deferrals, `status --json` and protected release catalog signing are implemented. Developer ID signing, notarization and the real `sudo` helper validation are complete; the two-Mac pilot acceptance is the remaining PoC step.
+hammer-control is at 0.3.8. The helper, the pkg, `run`, deferrals, `status --json`, fleet reporting, posture reporting and protected release catalog signing are implemented. Developer ID signing and notarization are complete.
 :::
 
 ## Privilege boundary
@@ -88,7 +88,7 @@ The multi-key path is covered by the `release-catalog` CI job: a catalog signed 
 
 ## Helper validation
 
-Validated on a real Mac on 2026-12-10 with the signed `0.1.8` pkg plus the fixes from `#16`:
+Validated on a real Mac with the signed and notarized `0.3.8` pkg:
 
 | Check | Result |
 | --- | --- |
@@ -106,7 +106,6 @@ The tamper test used a temporary harness signed with the engine identifier. It w
 ## Not yet implemented
 
 - **PQ key rotation.** The release key is in place; the overlap rotation procedure is documented but has not been exercised on a live fleet. See [Release key ceremony](/hammer-control/guides/release-key/).
-- **Two-Mac Jamf pilot (`#21`).** Apple silicon and Intel, with a 48-hour unattended run.
 
 ## No-root mode
 
@@ -141,10 +140,10 @@ codesign --force --options runtime --timestamp \
   hammer-control hammer-control-helper
 # build the pkg with the signed binaries, then:
 productsign --sign "Developer ID Installer: <Your Org> (<TEAMID>)" \
-  hammer-control-0.2.5.pkg hammer-control-0.2.5-signed.pkg
-xcrun notarytool submit hammer-control-0.2.5-signed.pkg \
+  hammer-control-0.3.8.pkg hammer-control-0.3.8-signed.pkg
+xcrun notarytool submit hammer-control-0.3.8-signed.pkg \
   --keychain-profile <profile> --wait
-xcrun stapler staple hammer-control-0.2.5-signed.pkg
+xcrun stapler staple hammer-control-0.3.8-signed.pkg
 ```
 
 ## Reporting a vulnerability

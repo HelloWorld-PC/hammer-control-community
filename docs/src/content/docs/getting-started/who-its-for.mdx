@@ -11,7 +11,7 @@ hammer-control is for teams that already use Jamf (or another MDM) to manage Mac
 
 <CardGrid>
   <Card title="You run a Jamf fleet" icon="setting">
-    You want one policy, one catalog and a status feed you can turn into Extension Attributes. You dislike per-app scripts that each solve prompting, deferrals and signature checks differently.
+    You want one policy, one catalog and a status feed you can turn into Extension Attributes or send to the control plane. You dislike per-app scripts that each solve prompting, deferrals and signature checks differently.
   </Card>
   <Card title="You own the security review" icon="lock">
     You need to show what runs as root, what the trust root is, and why an unsigned or tampered catalog is refused. Every privileged path is documented.
@@ -37,15 +37,15 @@ hammer-control is for teams that already use Jamf (or another MDM) to manage Mac
 - **Not a Jamf replacement.** It does not enrol Macs, scope policies or replace inventory. It is a payload and an Extension Attribute source.
 - **Not a Mac App Store updater.** Apple system apps and MAS apps are out of scope. Safari updates with macOS.
 - **Not a universal package manager.** It manages the apps in its catalog, through the vendor's own installer. Homebrew and nvm installs are separate installs and are reported as not installed, never overwritten.
-- **Not signed and notarized yet.** Release binaries are checksummed, signed with cosign and carry provenance, but they do not have a Developer ID signature or a notarized pkg. [Security model](/hammer-control/concepts/security-model/) is explicit about this.
+- **Signed and notarized.** Release binaries are checksummed, signed with cosign and carry provenance. The macOS pkg is Developer ID signed and notarized. [Security model](/hammer-control/concepts/security-model/) is explicit about what runs as root.
 
 ## Prerequisites
 
 | You need | Why |
 | --- | --- |
-| macOS 15 or newer | The adapters use current `codesign`, `pkgutil`, `spctl` and `launchctl` behaviour |
+| macOS 13 or newer | The app and adapters use current `codesign`, `pkgutil`, `spctl` and `launchctl` behaviour |
 | [swiftDialog](https://github.com/swiftDialog/swiftDialog) at `/usr/local/bin/dialog` | Only `run` needs it when a prompt is due; `check`, `plan`, `status` and `install` do not |
-| Jamf Pro (recommended) | To deliver the pkg and the managed profile, and to collect Extension Attributes |
+| Jamf Pro, Jamf Now or the Hammer Control control plane | To deliver the pkg and the managed profile, and to collect Extension Attributes or reports |
 | Rust 1.88+ | Only when building from source or from crates.io |
 
 ## Next

@@ -1,0 +1,130 @@
+import Foundation
+import XCTest
+
+@testable import HammerMenuCore
+
+final class CleanupTests: XCTestCase {
+    private var home: URL!
+
+    override func setUpWithError() throws {
+        home = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cleanup-tests-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        if let home {
+            try? FileManager.default.removeItem(at: home)
+        }
+    }
+
+    func testBlindScanTakesOldCacheFilesAndLeavesRecentOnes() throws {
+        let oldCache = home.appendingPathComponent("Library/Caches/com.example.old")
+        let newCache = home.appendingPathComponent("Library/Caches/com.example.new")
+        try write(oldCache.appendingPathComponent("old.bin"), bytes: 8192, age: 30 * 86_400)
+        try write(oldCache.appendingPathComponent("fresh.bin"), bytes: 8192, age: 3_600)
+        try write(newCache.appendingPathComponent("fresh.bin"), bytes: 8192, age: 3_600)
+
+        let scan = CleanupScanner(home: home).scan(preset: .blind)
+        let caches = try XCTUnwrap(scan.category("caches"))
+
+        XCTAssertEqual(caches.items.count, 1)
+        XCTAssertEqual(caches.items[0].title, "com.example.old")
+        XCTAssertEqual(caches.items[0].targets.count, 1)
+        XCTAssertEqual(caches.items[0].targets[0].lastPathComponent, "old.bin")
+        XCTAssertGreaterThan(caches.items[0].bytes, 0)
+    }
+
+    func testBlindScanNeverIncludesTrashBackupsOrArchives() throws {
+        try write(home.appendingPathComponent(".Trash/old.txt"), bytes: 4096, age: 30 * 86_400)
+        try write(
+            home.appendingPathComponent("Library/Application Support/MobileSync/Backup/old/info.plist"),
+            bytes: 4096,
+            age: 30 * 86_400
+        )
+        try write(
+            home.appendingPathComponent("Library/Developer/Xcode/Archives/2024/old.xcarchive/Info.plist"),
+            bytes: 4096,
+            age: 30 * 86_400
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .blind)
+        let ids = Set(scan.categories.map(\.id))
+
+        XCTAssertFalse(ids.contains("trash"))
+        XCTAssertFalse(ids.contains("backups"))
+        XCTAssertFalse(ids.contains("archives"))
+    }
+
+    func testManualScanIncludesTrashAndRecentFiles() throws {
+        try write(home.appendingPathComponent(".Trash/old.txt"), bytes: 4096, age: 30 * 86_400)
+        try write(
+            home.appendingPathComponent("Library/Caches/com.example.new/fresh.bin"),
+            bytes: 4096,
+            age: 3_600
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let trash = try XCTUnwrap(scan.category("trash"))
+        let caches = try XCTUnwrap(scan.category("caches"))
+
+        XCTAssertEqual(trash.items.map(\.title), ["old.txt"])
+        XCTAssertEqual(caches.items.map(\.title), ["com.example.new"])
+    }
+
+    func testCleaningRemovesOnlyTheScannedTargets() throws {
+        let cache = home.appendingPathComponent("Library/Caches/com.example.old")
+        let oldFile = cache.appendingPathComponent("old.bin")
+        let freshFile = cache.appendingPathComponent("fresh.bin")
+        try write(oldFile, bytes: 8192, age: 30 * 86_400)
+        try write(freshFile, bytes: 8192, age: 3_600)
+
+        let scanner = CleanupScanner(home: home)
+        let item = try XCTUnwrap(scanner.scan(preset: .blind).category("caches")?.items.first)
+        let result = scanner.clean([item])
+
+        XCTAssertFalse(FileManager.default.fileExists(atPath: oldFile.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: freshFile.path))
+        XCTAssertEqual(result.removedCount, 1)
+        XCTAssertEqual(result.failedCount, 0)
+        XCTAssertGreaterThan(result.removedBytes, 0)
+    }
+
+    func testCleaningRefusesPathsOutsideTheHomeFolder() throws {
+        let outside = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cleanup-outside-\(UUID().uuidString).txt")
+        try Data(repeating: 1, count: 32).write(to: outside)
+        defer { try? FileManager.default.removeItem(at: outside) }
+
+        let item = CleanupItem(
+            id: outside.path,
+            title: outside.lastPathComponent,
+            url: outside,
+            bytes: 32,
+            targets: [outside]
+        )
+
+        let result = CleanupScanner(home: home).clean([item])
+
+        XCTAssertTrue(FileManager.default.fileExists(atPath: outside.path))
+        XCTAssertEqual(result.removedCount, 0)
+        XCTAssertEqual(result.failedCount, 1)
+    }
+
+    func testByteFormatting() {
+        XCTAssertEqual(Format.bytes(0), "0 MB")
+        XCTAssertFalse(Format.bytes(5_000_000).isEmpty)
+    }
+
+    private func write(_ url: URL, bytes: Int, age: TimeInterval) throws {
+        try FileManager.default.createDirectory(
+            at: url.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try Data(repeating: 7, count: bytes).write(to: url)
+        try FileManager.default.setAttributes(
+            [.modificationDate: Date().addingTimeInterval(-age)],
+            ofItemAtPath: url.path
+        )
+    }
+}

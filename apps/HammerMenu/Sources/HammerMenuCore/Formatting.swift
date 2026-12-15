@@ -100,6 +100,20 @@ public enum Format {
         return String(value.prefix(12)) + "…"
     }
 
+    public static func bytes(_ value: Int64) -> String {
+        guard value > 0 else {
+            return "0 MB"
+        }
+
+        let formatter = ByteCountFormatter()
+        formatter.allowedUnits = [.useKB, .useMB, .useGB]
+        formatter.countStyle = .file
+        formatter.includesUnit = true
+        formatter.isAdaptive = true
+
+        return formatter.string(fromByteCount: value)
+    }
+
     public static func elapsed(since start: Date, now: Date = Date()) -> String {
         let seconds = max(0, Int(now.timeIntervalSince(start)))
         let minutes = seconds / 60

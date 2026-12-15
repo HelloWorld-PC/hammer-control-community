@@ -105,6 +105,87 @@ final class CleanupTests: XCTestCase {
         XCTAssertEqual(result.failedCount, 1)
     }
 
+    func testManualScanFindsNodeModulesUnderDevelopment() throws {
+        try write(
+            home.appendingPathComponent("Development/my-app/node_modules/left-pad/index.js"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            home.appendingPathComponent("Development/my-app/src/index.js"),
+            bytes: 1024,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let modules = try XCTUnwrap(scan.category("node-modules"))
+
+        XCTAssertEqual(modules.items.count, 1)
+        XCTAssertEqual(modules.items[0].title, "my-app/node_modules")
+        XCTAssertGreaterThan(modules.items[0].bytes, 0)
+    }
+
+    func testManualScanFindsSimulatorDevicesRuntimesAndDocker() throws {
+        let device = home.appendingPathComponent("Library/Developer/CoreSimulator/Devices/ABC-123")
+        try FileManager.default.createDirectory(at: device, withIntermediateDirectories: true)
+        let plist: [String: Any] = [
+            "name": "iPhone 15",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-17-2",
+        ]
+        let data = try PropertyListSerialization.data(
+            fromPropertyList: plist,
+            format: .xml,
+            options: 0
+        )
+        try data.write(to: device.appendingPathComponent("device.plist"))
+        try write(device.appendingPathComponent("data/disk.img"), bytes: 8192, age: 0)
+
+        try write(
+            home.appendingPathComponent(
+                "Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Info.plist"
+            ),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            home.appendingPathComponent(
+                "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw"
+            ),
+            bytes: 16384,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+
+        let devices = try XCTUnwrap(scan.category("simulator-devices"))
+        XCTAssertEqual(devices.items.first?.title, "iPhone 15 · iOS 17 2")
+
+        let runtimes = try XCTUnwrap(scan.category("simulator-runtimes"))
+        XCTAssertEqual(runtimes.items.first?.title, "iOS 17.2.simruntime")
+
+        let docker = try XCTUnwrap(scan.category("docker"))
+        XCTAssertEqual(docker.items.first?.title, "Docker disk image")
+    }
+
+    func testPackageCachesIncludeGradleAndMaven() throws {
+        try write(
+            home.appendingPathComponent(".gradle/caches/modules/file.bin"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            home.appendingPathComponent(".m2/repository/org/example/artifact.jar"),
+            bytes: 4096,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .blind)
+        let caches = try XCTUnwrap(scan.category("package-caches"))
+
+        XCTAssertTrue(caches.items.contains { $0.id.contains(".gradle/caches") })
+        XCTAssertTrue(caches.items.contains { $0.id.contains(".m2/repository") })
+    }
+
     func testByteFormatting() {
         XCTAssertEqual(Format.bytes(0), "0 MB")
         XCTAssertFalse(Format.bytes(5_000_000).isEmpty)

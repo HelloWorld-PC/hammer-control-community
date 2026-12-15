@@ -43,6 +43,9 @@ final class StatusModel: ObservableObject {
     @Published var updateCheckMessage: String?
     @Published var installingUpdate = false
     @Published var updateInstallMessage: String?
+    @Published var latestEnterpriseRelease: EnterpriseRelease?
+    @Published var enterpriseUpdateAvailable = false
+    @Published var enterpriseUpdateProgress: Double?
     /// Set by the menu bar context menu before the popover opens.
     @Published var openSettingsOnNextShow = false
     @Published var showOverviewOnNextShow = false
@@ -58,6 +61,7 @@ final class StatusModel: ObservableObject {
     @Published var runningPqReport = false
     @Published var hasLoadedOnce = false
     @Published var toast: AppToast?
+    private var downloadDelegate: DownloadProgressDelegate?
 
     private let notificationsKey = "HammerMenu.notificationsEnabled"
     private let autoCheckKey = "HammerMenu.autoCheckUpdates"
@@ -229,6 +233,7 @@ final class StatusModel: ObservableObject {
 
         refreshEdition()
         Task { await self.checkLicenseStatus() }
+        Task { await self.refreshEnterpriseRelease() }
         loading = true
         defer {
             loading = false
@@ -1069,6 +1074,39 @@ final class StatusModel: ObservableObject {
         refreshTask = nil
     }
 
+    func refreshEnterpriseRelease() async {
+        guard edition == .enterprise, let enrollment,
+              let base = URL(
+                  string: enrollment.controlPlaneURL.trimmingCharacters(in: .whitespacesAndNewlines)
+              )
+        else {
+            latestEnterpriseRelease = nil
+            enterpriseUpdateAvailable = false
+            return
+        }
+
+        var request = URLRequest(
+            url: base.appendingPathComponent("v1/downloads/macos/enterprise/version")
+        )
+        request.setValue("Bearer \(enrollment.ingestToken)", forHTTPHeaderField: "Authorization")
+        request.timeoutInterval = 20
+
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+                return
+            }
+
+            let release = try JSONDecoder().decode(EnterpriseRelease.self, from: data)
+            latestEnterpriseRelease = release
+            enterpriseUpdateAvailable =
+                VersionComparator.compare(release.version, Brand.version) == .orderedDescending
+        } catch {
+            // Keep the last known state when the control plane is unreachable.
+        }
+    }
+
     var enterpriseDownloadURL: URL? {
         let base = enrollment?.dashboardURL
             ?? Config.hammerURL?.absoluteString
@@ -1103,6 +1141,7 @@ final class StatusModel: ObservableObject {
         }
 
         let url = base.appendingPathComponent("v1/downloads/macos/enterprise")
+        enterpriseUpdateProgress = 0
 
         showToast(
             title: "Downloading Enterprise…",
@@ -1128,18 +1167,39 @@ final class StatusModel: ObservableObject {
     private func downloadEnterpriseUpdate(_ url: URL, token: String) async {
         installingUpdate = true
         updateInstallMessage = nil
-        defer { installingUpdate = false }
+        defer {
+            installingUpdate = false
+            downloadDelegate = nil
+        }
 
         do {
             var request = URLRequest(url: url)
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
             request.timeoutInterval = 120
 
-            let (temporary, response) = try await URLSession.shared.download(for: request)
+            let result = await withCheckedContinuation { continuation in
+                let delegate = DownloadProgressDelegate(
+                    onProgress: { [weak self] progress in
+                        Task { @MainActor in
+                            self?.enterpriseUpdateProgress = progress
+                        }
+                    },
+                    onFinish: { result in
+                        continuation.resume(returning: result)
+                    }
+                )
+
+                downloadDelegate = delegate
+                delegate.start(request)
+            }
+
+            let (temporary, response) = try result.get()
 
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
                 throw UpdateInstallError(message: "The Enterprise download failed.")
             }
+
+            enterpriseUpdateProgress = 1
 
             let version = http.value(forHTTPHeaderField: "X-Hammer-Version")?
                 .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1365,6 +1425,24 @@ final class StatusModel: ObservableObject {
         default:
             return failure.message
         }
+    }
+}
+
+struct EnterpriseRelease: Decodable, Identifiable, Sendable {
+    let version: String
+    let sha256: String?
+    let size: Int?
+    let notes: String?
+    let releaseURL: String?
+
+    var id: String { version }
+
+    enum CodingKeys: String, CodingKey {
+        case version
+        case sha256
+        case size
+        case notes
+        case releaseURL = "release_url"
     }
 }
 

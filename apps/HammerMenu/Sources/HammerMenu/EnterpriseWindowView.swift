@@ -9,6 +9,7 @@ struct EnterpriseWindowView: View {
     @State private var section: Section = .overview
     @State private var selectedUpdate: PendingUpdate?
     @State private var showRunConfirmation = false
+    @State private var showEnterpriseUpdate = false
 
     enum Section: String, CaseIterable, Identifiable {
         case overview
@@ -104,6 +105,9 @@ struct EnterpriseWindowView: View {
         }
         .sheet(item: $selectedUpdate) { update in
             AppDetailView(model: model, update: update)
+        }
+        .sheet(isPresented: $showEnterpriseUpdate) {
+            EnterpriseUpdateView(model: model)
         }
         .onAppear {
             model.refresh()
@@ -217,21 +221,34 @@ struct EnterpriseWindowView: View {
 
                     Spacer()
 
-                    Button {
-                        model.downloadLatestEnterprise()
-                    } label: {
-                        Image(systemName: "arrow.triangle.2.circlepath")
+                    if model.enterpriseUpdateAvailable || model.installingUpdate {
+                        Button {
+                            showEnterpriseUpdate = true
+                        } label: {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                                .font(.system(size: 10, weight: .medium))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Brand.forge)
+                        .help("Update available")
+                        .disabled(model.installingUpdate)
+                    } else {
+                        Image(systemName: "checkmark.circle")
                             .font(.system(size: 10, weight: .medium))
+                            .foregroundStyle(.tertiary)
+                            .help("You are on the latest Enterprise version")
                     }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Brand.forge)
-                    .help("Download the latest Enterprise package")
-                    .disabled(model.installingUpdate)
                 }
 
-                Text("Update from your control plane")
-                    .font(.system(size: 9))
-                    .foregroundStyle(.tertiary)
+                Text(
+                    model.installingUpdate
+                        ? "Downloading update"
+                        : (model.enterpriseUpdateAvailable
+                            ? "Update available"
+                            : "Up to date with your control plane")
+                )
+                .font(.system(size: 9))
+                .foregroundStyle(.tertiary)
 
                 if case .licensed(let license) = model.licenseState {
                     Text("Expires \(Format.timestamp(iso: license.expiresAt))")

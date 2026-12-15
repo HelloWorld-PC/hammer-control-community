@@ -1,11 +1,15 @@
-# Hammer Control 0.3.5
+# Hammer Control 0.3.8
+
+### Added
+
+- Native Posture panel in both editions. It shows the installed and target macOS, FileVault, firewall and SIP, with direct links to the macOS settings and a Check now action.
+- Hourly pq-doctor reports owned by the package. Community keeps a local report; Enterprise pushes the signed report to the control plane.
+- Enterprise in-app toasts and system notifications for checks, Enterprise downloads and update runs.
+- MacBook handoff link. An administrator creates a single-use setup link; the Mac user installs and enrolls without a Hammer Control account.
+- Devices can be filtered by posture issue, and each device timeline records posture changes such as Firewall Fail to Pass.
+- The OS current posture card shows the latest target macOS and the distribution of installed versions.
 
 ### Changed
 
-- Catalog signing, catalog verification and update-manifest signing are ML-DSA-65 only. The `catalog keygen`, `catalog build --key`, `catalog verify --key` and `catalog sign-manifest` paths are removed in favour of `pq keygen`, `catalog build --pq-key`, `catalog verify --pq-key` and `pq sign`.
-- The development catalog is signed with ML-DSA-65, and CI builds and verifies with throwaway PQ keys.
-- The enterprise license verifier accepts ML-DSA-65 only. The temporary Ed25519 fallback is removed.
-- The root helper accepts only an ML-DSA-65 catalog signature. The Ed25519 request field is removed.
-- The engine selects its managed profile domain and support folder from the running edition, so Community never reads Enterprise policy.
-- Licenses and evidence packs are ML-DSA-65 only in the control plane.
-- The managed profile guide documents both edition domains, and the catalog docs no longer describe an Ed25519 manifest.
+- Add a MacBook explains the download path for members and the handoff path for administrators.
+- Jamf Now setup now follows Open Enrollment and Automated Device Enrollment instead of a CSV import.

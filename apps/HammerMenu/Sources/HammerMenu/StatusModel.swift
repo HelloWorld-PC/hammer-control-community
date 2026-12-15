@@ -199,6 +199,13 @@ final class StatusModel: ObservableObject {
     }
 
     func checkNow() async {
+        showToast(
+            title: "Checking…",
+            detail: "Sending a fresh report.",
+            kind: .progress,
+            duration: nil
+        )
+        await reportEnrollment()
         await refreshNow(userInitiated: true)
     }
 

@@ -2638,6 +2638,36 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "bilibili",
+        "name": "Bilibili",
+        "bundle_id": "com.bilibili.bilibiliPC",
+        "install_path": "/Applications/哔哩哔哩.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bilibili.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.hdslb.com/mobile/fixed/pc_electron_mac/bili_mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "746845GC96",
+        "sha256_universal": "b49a37c6cdda98c7ddfc4f9453cb6c36cc142f30d0915b56dba93178c7b326e1",
+        "blocking_processes": [],
+        "vendor": "Bilibili",
+        "homepage_url": "https://app.bilibili.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bilibili.png",
+        "logo_sha256": "50c19f00937a196eea69ea46d898de006c827f59cae46459637daf73d5260ea1",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "video",
+          "streaming"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "bitwarden",
         "name": "Bitwarden",
         "bundle_id": "com.bitwarden.desktop",
@@ -4358,6 +4388,35 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "copyclip",
+        "name": "CopyClip",
+        "bundle_id": "com.fiplab.copyclip2",
+        "install_path": "/Applications/CopyClip 2.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/copyclip.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://fiplab.com/updates/copyclip2/CopyClip-2-3.994.6.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "VM4H2VWS56",
+        "sha256_universal": "213ca52fe8251d412bd18737da00a4fec9b3502a1eb58759b6053692dcfe466f",
+        "blocking_processes": [],
+        "vendor": "Fiplab",
+        "homepage_url": "https://fiplab.com/apps/copyclip-for-mac",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/copyclip.png",
+        "logo_sha256": "ef1a1131ddb00125eff8b6164f3652b69950b96f1131819348dd2929f7999ecf",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "clipboard"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -6121,6 +6180,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "flycut",
+        "name": "Flycut",
+        "bundle_id": "com.generalarcade.flycut",
+        "install_path": "/Applications/Flycut.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/flycut.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/TermiT/Flycut/releases/download/1.9.6/Flycut.1.9.6.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "S8JLSG5ES7",
+        "sha256_universal": "bc1a73b9cb4b4d316fa11572f43383f0f02fc7e6ba88bbed046cc1b074336862",
+        "blocking_processes": [],
+        "vendor": "Jonathan Krystian",
+        "homepage_url": "https://github.com/TermiT/Flycut",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flycut.png",
+        "logo_sha256": "7ed27b4eb36a94cf3c4bc65831b16093fc5cc0001fc8f37828e7460d027e8990",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "clipboard"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "fork",
         "name": "Fork",
         "bundle_id": "com.DanPristupov.Fork",
@@ -6490,6 +6578,36 @@
         "tags": [
           "developer-tools",
           "git"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "gitify",
+        "name": "Gitify",
+        "bundle_id": "com.electron.gitify",
+        "install_path": "/Applications/Gitify.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/gitify.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/gitify-app/gitify/releases/download/v8.3.0/Gitify-8.3.0-universal-mac.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "5KD23H9729",
+        "sha256_universal": "e6d6dd6cdbf09050a414e108658b067cdf42dfacaad774d9625599fb03e8aead",
+        "blocking_processes": [],
+        "vendor": "Gitify",
+        "homepage_url": "https://github.com/gitify-app/gitify",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gitify.png",
+        "logo_sha256": "9f37a89dea8c2c8869fc561da604f645cb41edf31c9599847588c1e360e7010b",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git",
+          "notifications"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -7451,6 +7569,38 @@
         "tags": [
           "developer-tools",
           "package-manager"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "hoppscotch",
+        "name": "Hoppscotch",
+        "bundle_id": "io.hoppscotch.desktop",
+        "install_path": "/Applications/Hoppscotch.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hoppscotch.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/hoppscotch/releases/releases/download/v26.11.1-0/Hoppscotch_mac_aarch64.dmg",
+          "x86_64": "https://github.com/hoppscotch/releases/releases/download/v26.11.1-0/Hoppscotch_mac_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "XBK86CMQGZ",
+        "sha256_arm64": "527420312273685b7c0b9b0abeb14ada695cf1b28ceed3ab85f28cfc8c6c6ac6",
+        "sha256_x86_64": "97db4984d6b403edc7834121c50940044d688e46289e4117b1ab8e629d6de77f",
+        "blocking_processes": [],
+        "vendor": "Hoppscotch",
+        "homepage_url": "https://hoppscotch.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hoppscotch.png",
+        "logo_sha256": "51568ce59afc6f692ab0ea893ed34b151ec5561c58cd9a92f2e0ffb6e8537cbc",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "http",
+          "api"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-13"
@@ -11368,6 +11518,37 @@
         ],
         "channel": "stable",
         "self_updating": true,
+        "last_verified_at": "2026-12-13"
+      },
+      {
+        "id": "neohtop",
+        "name": "NeoHtop",
+        "bundle_id": "com.neohtop.dev",
+        "install_path": "/Applications/NeoHtop.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/neohtop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/Abdenasser/neohtop/releases/download/v1.3.0/silicon-NeoHtop_1.3.0_aarch64.dmg",
+          "x86_64": "https://github.com/Abdenasser/neohtop/releases/download/v1.3.0/intel-NeoHtop_1.3.0_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "785JV74B9Y",
+        "sha256_arm64": "f631f1cd7aea3d6536ea790bf8bd75ddbcbb1461bbff1851e129db6d50487c53",
+        "sha256_x86_64": "9fb2f50ec27ae8835f9b56739a13000cd28aaf8ed6d85e01cff6abb585ebe9c6",
+        "blocking_processes": [],
+        "vendor": "NeoHtop",
+        "homepage_url": "https://abdenasser.github.io/neohtop/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/neohtop.png",
+        "logo_sha256": "db014e308f23a2657b9a01917cf73ba076479b8d46f6bcd32ee43fdeaa868f86",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "system-monitor"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-13"
       },
       {
@@ -16105,6 +16286,35 @@
         "last_verified_at": "2026-12-13"
       },
       {
+        "id": "swift-quit",
+        "name": "Swift Quit",
+        "bundle_id": "onebadidea.Swift-Quit",
+        "install_path": "/Applications/Swift Quit.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/swift-quit.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/onebadidea/swiftquit/releases/download/v1.5/Swift.Quit.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "M4FH9KS7W7",
+        "sha256_universal": "a4e467cb13a14dcff3ca4047179ba3b16119f458cd6ae2467810f3f5b9c74efb",
+        "blocking_processes": [],
+        "vendor": "Swift Quit",
+        "homepage_url": "https://github.com/onebadidea/swiftquit",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swift-quit.png",
+        "logo_sha256": "d901b6ca182ae9ddc01e6b7285ab9d78a3ffbdfc92c18ff0b7e98c679ce390f0",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apps"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-13"
+      },
+      {
         "id": "swiftbar",
         "name": "SwiftBar",
         "bundle_id": "com.ameba.SwiftBar",
@@ -19510,6 +19720,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-15T23:01:59.566818Z",
-  "ml_dsa_65": "8c7208ebc45362e400a72e373e7d9f9abe683733a8860d1f1953d5259b9297348ac68ffc84b76343957c30e1aa00765d450ac8b8fbd70bb61094bc181a7304fef8e4d1338bfc7afb149b4c9202a019625f84cbe12144103581926fceaee500e367c894fb460f6835c41876e3e76d1ad2f7b152e05afad0f8d1305c54bacac1bcbf4619544b140021ac5b9a2527e93c1406c34b12f18ed68d9f1ed9439ad5a70835e8fbb28036572fe862c999cecc84a08d13b288cefd2980babf4649e39f79270e2d8ebabed1c835521aeaa1e00080adcbf6f8b2698403a1900bcbfe9ba95411107e44803ee4952fcd570ae10d479c791aaae67d6dbeb607956cc675e7188e33124ae5d51ce18b74c40aafe4657a071f1dd42832f70390fa41bec17c93ab8c526aed924f77a89e5d4a9f9c45c6f82ecbf42c064d45d1fb49a71de7c4e11f6fe008e7f87574a628b34830419fcb5612315d9b6c4e740c7a28a6194976e65bc2674334aff3a695e9c7b226b945f12e2f249ce9ca0ca7780f64f56a0a092cb9aa096f1ebd13880d1df5a5076e9155983217656f148131fc0249dde4d8f42a99e02bbc973f7dc1643bf288b6bce97161a5aaf5fdef1fa4912a34336d8fb2e87adc3f848ba28dfd7d02d81ee8143579081d750232cab1d607f5231fd542752a4c75c0ac972834c8306cde8fe9164b8f9f33da503d0ed37bc4621344062a530ec3108388d6007eed881b049c2208366a37d36726dedefc53a408fd8139ce98703f31586e979ea44b92c7313d249f10290efa2079c78bdbbdd4f8cd553da980d9f7fffba87d34ce7fcc5b81495a00f6d21309a1d47a9f84ffc0868832f8b1a658c0448c54c0055994259a2f49a1965c44d39565cbee63990ef0a1722c6810744e8970ce4dcf653861c7ea4f1875c88cc23f223f4ed7ffefab9de7ae862b6ac9c16dae782069173d5a2b08a42f9c3de50419dc8b3d544ccf34e22396dde8b2b00f0752155941d4b1f6d64adeb4d4016b21c259fc61e6f26112d1d1d9801db2722d773587d8ad0f589f6eb04d5c89c8c8f8439f935a4b1a39e6155f3d537ef9fd7bc029f889f9f61285a17802678dcf325ca5a9c4678b43230ca8f2d969395604fb44f59cb1f3e25879b3a16ce9e51ad86b31cea2edf5c96618067df0917e97b1189c73756627ef97520409657efcef0039bc5544dbcfb385a796126e729cb8522729ba1cefe43498d226964db483c10b6111a7c3ec444a442288d5e0733b6dc61d17c0ad1e44d65403452f8442ee76d6b356906b2f9b83ec7cc422fdb0b984ae344e953e2e513c8c6dea44445cde7f1c02aea92fc337454906d0b25e6ed42d92e69305033c1d974e174fef406af2cc117a289cda36d765fa8e54bd781cb1eb2c0c2e5cdf9277ab1407bdb3f20018aa2d57da4548d29d15889fa525aad3c9a766536ef7fa8416417d43eeceff66c7fdc876f03b5b464b5e6b0990f8ab312c2389b92e2250d667760aa537dbfdfb9a2783a0b10a662b01e21c634831c25b7386fc435ea504f9b1b0cd24f289c81e866667fba0fc41a17ea4358eead4afc98bf0a572788138cbad14358cea6d382d68081f6ddbf456ed01f6dbd342455d01d36300b354e04aa15a7dbdc7840638658c80e2eeb30e6b7cac1b36e6bac1aaf26f9fb7839e93e0c82322b7abb2f22488ef78d1dbcdfde97114540bc69865382b87f80397c71e21e3a6308c39e914f7ce41d0360bbb0cf020a3223a37fa8532bf8bb1c1efdf0574d43adba24ac90d5f82f8d23459902cf1aaac88c4a89b9d9f5b22347f39f206bd25011ec959965e941a05c39279a130d65fb803ea6674cfc52e6f1e020ded4f4f4743e68b35517bb93e00f0bba58a6c0460e815556a52a38ea5ce4fec51a43b3414c71413dcab514ca69d42c9a0132697d148d3e389231076d9b019172a9665acea2877a9df482686b8f3a6edbc45f2190fd6d80f58f164b2fb017eac5b3ab48ecc7b4b7a8f1f26333b499c1dd02aa177cb2af0094e7953a55983b5f5d4cfc6f818eb4be4c5e6d846f17072691f7dc9ef1b70dd4c07d2db4197266e7b118dee64ea28e5b580725ea444f07b6dd629befecf36e9631d5a4c08bc08e0358da5803f4921e2c457a1e3e48ae2e0b693de4290b3fda32901bd6c3bd2f4de7253d7716f0266c1847d0cd5cf427a5c14a08db7741ef196fffabd13bbe696523c9adcc4d308c968941395d0464ad4ca1b742a22fc024eb34ef9da4705e84ec089368c2ec009e450ded0c5dd53ab2c415a974108b8f1c5519633577f29ae52ff2aac516033d3668a1e31cac33ac43a615cde6ced60bfc383e8417c7548487cadce1d495e53be1c2b63fd9af9f61bee9f4a9157519f36c3fd544bd93384ad1e3e35aa919f93b0e6827943795dc781e84b669816287a672f91f05e9275367528e624912947677dd658288051aeabd0c7e18023d401959641c4b1720e3b61bea33ed17bac4ab2ab05f4ceba8f11fdcc9d31458550f6745f1d7087dd857878d79818afd5ff3ac5e11acfba66d233fc37aaeb007dccb4799e11b1c891b30895e2f01ff8df2d93c1322efba237531c0c5825a979ec9d2b16309b00e84299eec6a422ac1ac45111b86a9d414622c05a64a738b39d1175f8a70e5fd90aa804e231a717e82d30a80fae8c666623a540a7ea6ca26137253e9dd1a77284e102eb7efa3d0a190165959738643120584342815a9fa35f69f2870b46442da07ef5ff5f96ed10e00babce48a41e78b18245ebfd2b7c9ce00b0413291ea3b78b23b9174b4c68544a4248bbdbb4764e1315b9a40fc5c865967a8fc3c71554e5cc43e7c65a44784cbdf866c51b799ae075e9d1e4cfdeb74bb12442667f2604e40f9dd8a0b0367871c1c1bf9851343bdd6e28e5f4aabd6cae4ccb64d3a706dd9e7bd6baf11282d79b005ebd692a6236eac7924defb061293e79116ade834846befad3dd7896bece3aa27b520d5a2a4b86dbc2e902d6fe66106d638ac60413937b680fa3284bae4c63eca143004052727ca9912eabf1355026f88691c45832f01d5db0888f920890921d723456d281946405136d8b2bf79df28ac09d60b000f98f66d81578312a26b231dfd26b90adb049b7ffdc5e6863e570749957e25c4cea0788df4b8ab56dcef0c869d2929286e63bc3721f149add21b8b36b6c239fe56a01366800e260162d1e60ace364ecbf17ebc4cb0694f582cd95d695f7ad6186d83c1be0bb5c296606f218b08fb235befae4b50bf6d477dcd8da41653dcc509862bea01cfd1ee1a361b3aefec01d206528b6af019c580493e29e59b51e5bd7087db12fc541118dc847523f26feb035ff29e0f54ad51dfa3d1ade43b8cae37468bfa6cd66115cad9a925f81f9fd24ff6ebfd1f51c7a77628ec5f1089c0d423b2d5e23455bcc6dfcb1bd243d4f53b4e295ee2c4514e11d68294853c8cd058adbd513fd1217a04ea9f6cb31d51c598302a7591c5ebacbdefdddb261c333d9eb41cc34a745b43221f670e00b74b5910d4e9a147f8ea52af4c65c9f8de05e37ebb3695e3605cb1899562bfe0f3c74370e2a40ce40f90026a2363fd8f43bef1407b0f5eccbe438684631e1f9ba8827e76da5d33d7268e143285167df572e99f0c8ff0e2bc536996f0622315700e9d7771b83a61b758053ea1feaceee02b1d44a9c86f497c1979d566b8c0cf03e6dea0a1794ea236574a41f2f4124d9e74977b9191ba033939fe1965f0c9e7d3419046e20e4ca91554e7d3347ade650121cafd34e3cf965421a18a06e07577db50e733ee2985e74e214a70a1671e19d885a87837ee5cfa636251c106fb48eeac614ebd071f26d10b6e37e1ea4179425b51e9a114ad8fc8a22bff860cf11b228d6304dc556bebde50f457e05e885680bc09714044eea510232071522520174ed9fab3e591190d12afd68a590ca6318bf42d7ac587d3eed3b691fb86e7d41b940a67c942e42b0c2139b1099b6c091b03c71654450c0416ac1e213cfce6a3c95ba20cd5445da7950ffa98af2c9d9a8cd906f9174243916a544c623f379d6b547e7ac6c9ef3eb5abd5d03fbd654782d076325c8910e64f5833797eb29b391cc30421827e2d1fe8d30691457b8bffcdf04d4c5cc05b935d1630ed9b5b7d212c681f4b54a2726feba7259fca031876783a50c4e3e9b8dadd44fceb9e9493338934d304e9ca9672f6d4ebead15fad553aeb92529cae5030e458b885cb84e23f42cd191c6fa750230f0435909b992c202bc1a5d0fe8fdb72a728edbba4bdf2a3fd8a124106727c62fb97b9579f4fab76e6c1aef3fc47b79fbb5617ef804cb79a0e1e35522ecbb8e82f83c6012bd79c767cc50d62fe7b001de242631ed07ac48dbcb8c696219bec12fea278930c43cf26e7d53b46e9bde877bc1a64b1949441cdbf763d2af0df016f4cc52144c258ede9d2c62ec4ec4d355690a5cf7d8c5c5935440122d6443d3fbc518ff529776dc8cee9c5726619ebf607e092601ba9ed21b6d7d35b0687d8bc391330a54c5f9ca118cb35c324773a7a71bf7e15c880b13412499f536f4a75bdcf79407580abc786d9d053f1e613edde471b23f287c88aaccdb1e9496acb4dde41529303a69d2ea327e95a4cee11cb0c61f6b7292c9fa0000000000000000000000000000000000000000060d141a1d23"
+  "generated_at": "2026-12-15T23:30:39.216812Z",
+  "ml_dsa_65": "d07c3b1aebb4a5599ed338b7b3fa8e9baaad86c97d55d5418c59983ae2193759958013fc3eb4310eb5f37f5f2dae90a5cd692c0d585f6168695372e7fdb59051dd5fc40564830af3c9fcb6296771fcec93e905550fc60cd8bcb0a12bfdc00f0362cfd22f5e513a461eedaf88a54cf882b108e692a7d8dff034dfe27230d55bae1d258e998de44c83429b7e172ded1efd8f18e93d251761fe451b1987b595ee557d48ae29d9b0af1515aabe21dfbb50704363723b03fc3fca6236eb64b6b683fefe19562be55bf0c3453db01c1c50863ad6aeb943d4175da6a1b17e6a7accccf0fc59d265759032803c9956c9e7efdfee9e20a3d5c03d3266973e4ae4cf4df2dbb0f2fa0c589bc79805973b8a203f49e7bb6abd05847ef48c8da68af459c603ac1fdf28d91c7de15e53fe885a57ec24ce50ced9e9b0842d9be59f8e0e4935f6782f3a3843267928b5a9a52de4cf2c278185e92729f07fa5c7b7ad00057257d9bb03ab3b3533b02b2b1fa54523403ed048bdadb0a8d57adbbaa9cbb2658bb22d941c2bfb0af7a713f7467dd516d4fcf1311ad311c72029ec98c774b13a11b8ee6f9a7f2436070425dc161b1c72b9b7867b6e50aab8b34dfe565f8e9d22bc48f6c0eae43358914284180b301eba25253def2737e4e70c6e9130e5c3ccb09b7d1ac3570c0beeaf9234d25bb028bdef1a975a0653dad9cbc9185f6fae74e7cabfc0a3d17362b1865f65c66d38ccf3d133879e4f8fa8232d9a6953f9eeef7162bb20b8e8ae3e48d61ec1af885a6bd212447803bc6deeeb4f9c53922fbe77896e569c3379f7ad6beefde3c83aab8089250d37becf2756da20cff8ce07503b6bfea6862422b91cd1577b6e416a8aabf3480cc91715ab01f0a64209ee83960de3fe89eff33c2cbbc0c872cb1fbc53618522ca747a8207bd065656bf8c1d63c52d84c3d3ef42c5b030e44214a321ae2984e52c7c5fbce9810b222b9ea86fd465a69a5578635ac68a9dcceb562b89966119f6c2a20d93be97fc5a705299e573950af78ffb1693ebca09a9b226fcf13db01d1d688dbba837e21c08b3d6dee1c9ef84ed0190e90e4096296550980c57e54b87a37652027d5e3dd2124958e9e9bcf9e823947931d553ee3782451c867975e2dc84cac1796481f319924da94668933378d7c17eb1162266df135a247408acb9d3d1579621f6c47a27be6486991a35ae5c418a6d53536988b78f9947b12659d94a19905cbcb9daac814abb1488f6a24e83846630d7d3bb67cc79c6d7609ac542ce100d5dd245f95eb4788c83f5442109b9916b1d4abb1dead6795e2e54921037de91a0fa5c361852d92c62aebf83c789cd11088024b872f3897936b729ee46c32a70389f2eb6b48d83aa8dab0e2fd5338400c5c989ffe5a3ecb0fe76dfc19825e2dfd949b8dd6c30a77e86fa395f8db25edabce5dd7bc177a6457fed16049f79bccd00f8ed94c4897cce1c6d9b703dd53b63f65e753cc3444b6413ec29636a5a514b55def36510a6e580d188993c6e2e31e029b7ecb1908083703410bd7aa7f6b94d9f92618d4571b32e63da72c93e4d72b111bd08888ae000ca6f3e02aa35e22242329d3408ef23f53e3fbf3ced027262bd14cf05bb7f3d4872eb96960e0a325d7797e18b59ecc89cd77ae694c16d9935f796042e9f5a3c45fd8510d24210a74850c670142751aff257be8410331acf8273b8bcf2007e6bec0fc53682eeced93b4a66c4451b995eb26dff0716d14d4be54923670c32caa25e7b1b4127d68ee96c2dd6c6418b4dd9242231b5b4201f1c7748ed28fbb897800083810df789382fa56b106a3e7475219bea971504b2256c065fda766ae074b0884703ead549e9fcf89a75494c738818b5ac5ef45048eed88b9eee304efd580decd648526508e38e6424b62cfac641dd65867c71e2c7fce8b99cc6466bb4114b3c1aabe4dc555cd3028cdec6b3a037411cbcf4ba3212c0dc9bac8e7053620ab17c54feeb1bc8df2d0f0e027f076224b3dd2ec29d2214d0bb6012d85fbf4dc77f6c5b50471461d71cea7239830375b80d0d66ec5f76fd7e69f1fe1d061433b701a74bb8ab3ab02f1c5cd3c2b861b2a4eaeadffe1ff6dd8c177e4bf8acf4ac663af507da29a8e3af3f8aabee37a003c617d3d6303a17010c1cea2bcbefa09752d84e2870c2af38b2ee465774d7a4c9837d05bd800a0a99463a83479ea59f691462b7acb7067bc14fff98e434c166d5cb137a41b69cdb24adebd580b64e2415ba1d67e18097b8a16b3cec807744f9f7b4375f482a7aa973451045ed8e2ff370702895bdc1265582774b2b861c5c8442c810bd7bb137715ffa681442817364df36cf6b8c6f22ab0ef7fa07a37c472807a02ce2f206a07d4323235164d1925b0ae4520190035a8e9a711195684897852172767481a53dee5ba5db3937917e50eb2cb02aa485439ad697dd10f16e790f6a76ae315a525e824077f6a4c5ee6b202274a49e5d67f9aca23883d2f3ef6ebe5a41ed1f79394523af3b2e2acac0750aae572e6bb59a7d3e5ede07ce079d866f18f15e6a16a7d96be95e0401d9bc0fdaac37a63c7e466f19fc9f688a5c8eb57f4ebe9229dfb31e8166dcbfad1c244febecc39d750b471201a2fab6ab613ade6cacf64e0c8767e8af50c98c997e52e513b75d652f5fdd5054da695f99b73c4230bd2c19901f01d3e653885cb8bad0193d6ad6f7d517c9f50cc85f573b1772fd0d83d2dd2def4f5461f75a96eae40c03d2b4fe45c2b148f798c91edb18e2bde5c2e5ce2df4d30a76e0fb291c870de671305fb057df7001146ccae5faa71f47b5fb81e28e7e9bf93092ae6512cd2818c999c2949ba348857aef5f87f5c25b5af1b4db00cc14a16d8f8786daf581549cc4fe4fcfd33f06bd2d1c661254e2e367ea8d73b58fef8573f149b535e6b679a9b4685d31c89885b893a1019e08aa4fb2b2fb7b5a8fbf66b2030a4caa738cbac60e22f28998486b0a9dc1435e4432f7eb95aa7bd5b90a440449fe51a20621325fc5b1895c3463ef42ab03d169767e9a093d20e1e478fa9987501b90d2c6dba1744d63883334837189f84895bde39cf7c8b730dbeb02ad3f84a389bad7dfbf4a64493fd485f0f6a575033c39a2e80e9382b2220b9eaa15264eed9a98e9e0134b5d01d069065e2a725c442c28f742a1a5dfacd8f46921a0600a95ea1859dfbd66383fe646b4c7a7c41675083f7864c6bd5c825c73e216a74b6a774a3723b73e8c31678ef677751b04722b7a5499bf69cd9fbbe10aba9021ac99abf57c1f88440844e8a6ecb74681b56d34999334fee9e48eb3af36ff0a78c51dbb8d9ff257992709903f37ecdfbe8a02127dd9f36b1b9961b404f6b832b5c341bc853e26467148a22475e48b19f7ecbce94916529202f92bb3e0c88f671b478a08caa577a79b57013f09323ed0c99c195819eb12d7daa57f794c6205140964b1d94eda4205a9f9876f564d77416663644f980328bc469dec08ac207109f4444b9e6491a2008b6225eb99dea74579a7a391928d7f5db49926d111949c514225edddafb84c4ed7cbbcb2042a3efd06b80c0d023deba68fd5532ea303da0ab3b630da010506a1f2b794c6f7a72be977ef551e6351ceea55bd10c5b879e8cdf5bb42b06f3e87bd1a3857005662c457c2684a860857ef66ab34a9155c98b73d87bd4eda918b9a29c7494294d9233e26f227d6b4aae32b9a4e1eb0c10023511e29435e67b4e8d29c7317fd2c8fe47ac6231150920ffaca66ee58f542604cbd6baf082a536de0d1f017af1462eed047a0420f33565f22cf28d5206d4d3fdc025fa191719710f1a0172cd393b2a38de99622364ee00dd934a1a4ddc0d9db2c551ba19cbf3483b41842e0c74a8989726c8874d1ecca70e1a7d8bc34a7557af13b353bb2765021aba4270fe1e71f1257ce888974484c7e53013b65bc4339c8e9dad4ea7803a42ecd64edc88de7f437664bee966efaced13aa88139c6d6008dafee508053e049fd2f75691ac2cf7e93b2e5893719ef698740b388b2744624049bafaf5247364a575473503ee4bf114c2ffc7d5c7b2aa408b4184f336b624f2f23c0963e22bdc539fad7c5d737692543ee6660fc6cd253a57f8bb73c53d8def17ca81de7f9c073900e02632efc92b7554c51b9bd11944b15226e971c3b4015e80d55bc01c1e6b5adb1269124ae1ad2362c9a50114c563c4fca08b963601d507c7658d1f0b54ace73d28db64e611fe8046bb1532f2250e0070a2da1180ebcb344e2ad14a111b74d3bda9943492d05c6505a0bc4a2247b0ca2a8625d32694c003f1fcdccfed2540d10ac39898037759b971c92d569267439c81f4af4d216de6a4ac876a5729066ad1daec70e4feac44c7962241a6065f672bd9290030e1d87212ff98b356655129ddf4fe973efd46dbd6038651ff7921a306db570110394bc3607ecfe7c6ae97dd82ade5c8176a685523686cc88646077ffe2276783446033211066fe841de8b11da6b65f12bac1369d9cabc98fd60c41aac7cad845489b984ebb287a0fb060f0fba8ab0a700276aafcdcec8321e28bd4c0d1bcf14ba46615683a485d6694c6ea3c77a9adf6bb072193abdee6edee0007092739bec3d9f11d6c7188b0e5ef00000000000000000000000000000000000000060b0c141d24"
 }

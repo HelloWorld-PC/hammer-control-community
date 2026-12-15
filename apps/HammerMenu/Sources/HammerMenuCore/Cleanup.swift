@@ -86,6 +86,30 @@ public struct CleanupResult: Sendable, Equatable {
     }
 }
 
+public struct DiskSpace: Sendable, Equatable {
+    public let totalBytes: Int64
+    public let freeBytes: Int64
+
+    public init(totalBytes: Int64, freeBytes: Int64) {
+        self.totalBytes = totalBytes
+        self.freeBytes = freeBytes
+    }
+
+    public static func current() -> DiskSpace? {
+        guard
+            let values = try? FileManager.default.attributesOfFileSystem(
+                forPath: NSHomeDirectory()
+            ),
+            let total = values[.systemSize] as? NSNumber,
+            let free = values[.systemFreeSize] as? NSNumber
+        else {
+            return nil
+        }
+
+        return DiskSpace(totalBytes: total.int64Value, freeBytes: free.int64Value)
+    }
+}
+
 public enum CleanupGroup: String, Sendable, CaseIterable, Hashable {
     case system
     case developer

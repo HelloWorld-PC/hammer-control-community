@@ -250,6 +250,13 @@ final class CleanupTests: XCTestCase {
         }
     }
 
+    func testDiskSpaceReportsCapacity() throws {
+        let space = try XCTUnwrap(DiskSpace.current())
+
+        XCTAssertGreaterThan(space.totalBytes, 0)
+        XCTAssertGreaterThanOrEqual(space.freeBytes, 0)
+    }
+
     func testByteFormatting() {
         XCTAssertEqual(Format.bytes(0), "0 MB")
         XCTAssertFalse(Format.bytes(5_000_000).isEmpty)

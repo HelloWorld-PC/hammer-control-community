@@ -1,3 +1,4 @@
+import Foundation
 import HammerMenuCore
 import SwiftUI
 
@@ -57,6 +58,11 @@ struct UtilitiesView: View {
                 "\(Format.count(selectedItems.count, "item")) will be removed permanently. Nothing is moved to the Trash."
             )
         }
+        .onAppear {
+            if cleanup.projection == nil, !cleanup.projecting {
+                cleanup.project()
+            }
+        }
     }
 
     // MARK: - Home
@@ -71,6 +77,8 @@ struct UtilitiesView: View {
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }
+
+            projectionCard
 
             UtilityCard(
                 icon: "wand.and.stars",
@@ -262,6 +270,152 @@ struct UtilitiesView: View {
                 }
             }
         }
+    }
+
+    private var projectionCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Text("Reclaimable")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
+
+                Spacer()
+
+                if cleanup.projecting {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Button {
+                        cleanup.project()
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.system(size: 10, weight: .semibold))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.secondary)
+                    .help("Measure again")
+                }
+            }
+
+            if let projection = cleanup.projection {
+                if projection.deepBytes == 0 {
+                    Text("Nothing to clean")
+                        .font(.system(size: 22, weight: .semibold, design: .rounded))
+                } else {
+                    Text(Format.bytes(projection.deepBytes))
+                        .font(.system(size: 30, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(Brand.forge)
+                }
+
+                Text(projectionCaption(projection))
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
+
+                projectionBar(projection)
+
+                VStack(spacing: 6) {
+                    projectionRow(
+                        title: "Light and safe",
+                        tone: .green,
+                        bytes: projection.lightBytes,
+                        total: projection.diskTotalBytes
+                    )
+
+                    projectionRow(
+                        title: "Deep and thorough",
+                        tone: Brand.forge,
+                        bytes: projection.deepBytes,
+                        total: projection.diskTotalBytes
+                    )
+                }
+            } else if cleanup.projecting {
+                Text("Measuring caches, logs and developer leftovers…")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("Measure how much this Mac can reclaim.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardBackground)
+    }
+
+    private func projectionCaption(_ projection: CleanupProjection) -> String {
+        guard let total = projection.diskTotalBytes, total > 0 else {
+            return "Up to \(Format.bytes(projection.deepBytes)) can be reclaimed."
+        }
+
+        return "Up to \(percent(projection.deepBytes, total)) of your \(Format.bytes(total)) disk."
+    }
+
+    private func projectionBar(_ projection: CleanupProjection) -> some View {
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            let total = max(projection.diskTotalBytes ?? projection.deepBytes, 1)
+            let deepWidth = max(3, width * min(1, Double(projection.deepBytes) / Double(total)))
+            let lightWidth = max(2, width * min(1, Double(projection.lightBytes) / Double(total)))
+
+            ZStack(alignment: .leading) {
+                Capsule()
+                    .fill(Color.primary.opacity(0.08))
+
+                Capsule()
+                    .fill(Brand.forge)
+                    .frame(width: deepWidth)
+
+                Capsule()
+                    .fill(.green)
+                    .frame(width: min(lightWidth, deepWidth))
+            }
+        }
+        .frame(height: 6)
+    }
+
+    private func projectionRow(
+        title: String,
+        tone: Color,
+        bytes: Int64,
+        total: Int64?
+    ) -> some View {
+        HStack(spacing: 8) {
+            Circle()
+                .fill(tone)
+                .frame(width: 6, height: 6)
+
+            Text(title)
+                .font(.system(size: 10, weight: .medium))
+
+            Spacer()
+
+            Text(Format.bytes(bytes))
+                .font(.system(size: 10, weight: .semibold))
+                .monospacedDigit()
+
+            if let total, total > 0 {
+                Text(percent(bytes, total))
+                    .font(.system(size: 9))
+                    .monospacedDigit()
+                    .foregroundStyle(.tertiary)
+            }
+        }
+    }
+
+    private func percent(_ bytes: Int64, _ total: Int64) -> String {
+        guard total > 0 else {
+            return "0%"
+        }
+
+        let value = Double(bytes) / Double(total) * 100
+
+        if value > 0, value < 0.1 {
+            return "<0.1%"
+        }
+
+        return String(format: "%.1f%%", value)
     }
 
     // MARK: - Rows and cards
@@ -759,6 +913,12 @@ private struct UtilitySecondaryButtonStyle: ButtonStyle {
 
 // MARK: - Model
 
+struct CleanupProjection: Equatable {
+    let lightBytes: Int64
+    let deepBytes: Int64
+    let diskTotalBytes: Int64?
+}
+
 @MainActor
 final class CleanupModel: ObservableObject {
     @Published private(set) var scan: CleanupScan?
@@ -766,11 +926,42 @@ final class CleanupModel: ObservableObject {
     @Published private(set) var cleaning = false
     @Published private(set) var progress: Double = 0
     @Published private(set) var result: CleanupResult?
+    @Published private(set) var projection: CleanupProjection?
+    @Published private(set) var projecting = false
     @Published var selected: Set<String> = []
 
     private let scanner = CleanupScanner()
     private var scanTask: Task<Void, Never>?
     private var cleanTask: Task<Void, Never>?
+
+    func project() {
+        guard !projecting else {
+            return
+        }
+
+        projecting = true
+        let scanner = self.scanner
+
+        Task { [weak self] in
+            let result = await Task.detached(priority: .utility) {
+                (
+                    scanner.scan(preset: .blind).bytes,
+                    scanner.scan(preset: .manual).bytes
+                )
+            }.value
+
+            guard let self else {
+                return
+            }
+
+            self.projection = CleanupProjection(
+                lightBytes: result.0,
+                deepBytes: result.1,
+                diskTotalBytes: DiskSpace.current()?.totalBytes
+            )
+            self.projecting = false
+        }
+    }
 
     func scan(preset: CleanupPreset) {
         scanTask?.cancel()
@@ -833,6 +1024,7 @@ final class CleanupModel: ObservableObject {
             self.result = result
             self.scan = nil
             self.selected = []
+            self.project()
             onFinish(result)
         }
     }

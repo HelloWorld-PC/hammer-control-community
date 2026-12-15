@@ -904,6 +904,7 @@ final class StatusModel: ObservableObject {
                 catalogPQPublicKey: claim.catalogPQPublicKey,
                 checkIntervalHours: claim.checkIntervalHours,
                 reportIntervalMinutes: claim.reportIntervalMinutes,
+                pqReportIntervalMinutes: claim.pqReportIntervalMinutes,
                 enrolledAt: ISO8601DateFormatter().string(from: Date())
             )
 
@@ -1332,7 +1333,7 @@ final class StatusModel: ObservableObject {
 
         let result = await ProcessRunner.run(
             executable: Config.patchEngineBinary,
-            arguments: ["pq-report"],
+            arguments: ["pq-report", "--force"],
             timeout: 300,
             environment: engineEnvironment
         )
@@ -1379,6 +1380,7 @@ private struct EnrollmentClaimResponse: Decodable {
     let license: EnterpriseLicense
     let checkIntervalHours: Int
     let reportIntervalMinutes: Int?
+    let pqReportIntervalMinutes: Int?
 
     enum CodingKeys: String, CodingKey {
         case organization
@@ -1392,6 +1394,7 @@ private struct EnrollmentClaimResponse: Decodable {
         case license
         case checkIntervalHours = "report_interval_hours"
         case reportIntervalMinutes = "report_interval_minutes"
+        case pqReportIntervalMinutes = "pq_report_interval_minutes"
     }
 }
 

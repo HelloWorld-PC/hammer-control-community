@@ -120,6 +120,13 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
         {
             state.report_interval_minutes = Some(minutes.clamp(1, 1440) as u32);
         }
+
+        if let Some(minutes) = value
+            .get("pq_report_interval_minutes")
+            .and_then(|value| value.as_u64())
+        {
+            state.pq_report_interval_minutes = Some(minutes.clamp(5, 1440) as u32);
+        }
     }
 
     state.last_report = Some(now_secs);

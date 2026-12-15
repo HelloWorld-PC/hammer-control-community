@@ -217,6 +217,7 @@ async fn run(cli: Cli) -> Result<()> {
             }
             #[cfg(not(target_os = "macos"))]
             {
+                let _ = force;
                 Err("pq-report is macOS-only".into())
             }
         }

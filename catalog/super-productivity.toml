@@ -1,0 +1,26 @@
+id = "super-productivity"
+name = "Super Productivity"
+bundle_id = "com.super-productivity.app"
+install_path = "/Applications/Super Productivity.app"
+installer_type = "dmg"
+expected_team_id = "363FAFK383"
+
+vendor = "Super Productivity"
+homepage_url = "https://super-productivity.com/"
+category = "productivity"
+tags = ["productivity", "tasks", "time-tracking"]
+channel = "stable"
+
+sha256_arm64 = "40141028ad844ecf24836584bfcad7595b99bec3e4db174f8b062cc7db50103d"
+sha256_x86_64 = "e940309c55d3a9ccbfcc1821249862aff2142d20fe4882229bfd12a360c8f884"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/super-productivity.png"
+logo_sha256 = "86982f59f3b9bb1ddbce394903551604fd3a0cc05713122f2924ab3afbeb559e"
+[download_url]
+arm64 = "https://github.com/super-productivity/super-productivity/releases/download/v20.3.2/superProductivity-arm64.dmg"
+x86_64 = "https://github.com/super-productivity/super-productivity/releases/download/v20.3.2/superProductivity-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/super-productivity.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "purge"
+name = "Purge"
+bundle_id = "io.getpurge.app"
+install_path = "/Applications/Purge.app"
+installer_type = "dmg"
+expected_team_id = "BX83ZBV95B"
+
+vendor = "Jithin Sabu"
+homepage_url = "https://purgemac.com/"
+category = "utility"
+tags = ["utility", "cache", "cleanup"]
+channel = "stable"
+
+sha256_universal = "1a5b240afbb325e7966a3db8676778497f1c8b5d82397b323d6810b08d42bf1b"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/purge.png"
+logo_sha256 = "7c9fd37765abb11b4d2e66888ca09eb0c6dc6b41ee52d71c0a5d3d637c344132"
+[download_url]
+universal = "https://github.com/jithin-sabu/purge-app/releases/download/v1.21.1/Purgev1.21.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/purge.json"
+json_pointer = "/version"

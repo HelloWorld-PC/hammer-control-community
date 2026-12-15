@@ -374,6 +374,11 @@
     "source": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg",
     "sha256": "f35a5829c354ff630a596407652390a9d2ec31d6657a65190884237a8a61e5ee"
   },
+  "blip": {
+    "kind": "installer",
+    "source": "https://f000.backblazeb2.com/file/push-mac/Blip-20261203141723.zip",
+    "sha256": "af46f137128ce781d8eae7856d1339864abf29c3344428f013af8bfb9dc95d55"
+  },
   "block-goose": {
     "kind": "installer",
     "source": "https://github.com/block/goose/releases/download/v1.63.0/Goose.zip",
@@ -1189,6 +1194,11 @@
     "source": "https://itsycal.s3.amazonaws.com/Itsycal-0.29.0.zip",
     "sha256": "beedf486aca43ecee8ff8c1eaaf5a2f9a715b15cd762c35dd1a59fcf51321fdc"
   },
+  "jan": {
+    "kind": "installer",
+    "source": "https://github.com/janhq/jan/releases/download/v0.8.8/jan-mac-universal-0.8.8.zip",
+    "sha256": "b0a250d2f11e6ae8b16b031ffd100987dcee00fc57584c290523d7b90f1bb43a"
+  },
   "jasp": {
     "kind": "installer",
     "source": "https://github.com/jasp-stats/jasp-desktop/releases/download/v0.99.0/JASP-0.99.0.0-macOS-arm64.dmg",
@@ -1659,6 +1669,11 @@
     "source": "https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-macos-aarch64.dmg",
     "sha256": "370c0afe8423bc6e2a593506b251a17ffdb68abb4fffb797ac3c06c180a96d02"
   },
+  "mqttx": {
+    "kind": "installer",
+    "source": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-1.13.3-arm64.dmg",
+    "sha256": "f2c4cff3b60874d9da487b00c50a8bf1b712372fe0a2e18acf2a15beb1025b6e"
+  },
   "mullvad-browser": {
     "kind": "installer",
     "source": "https://cdn.mullvad.net/browser/16.0.4/mullvad-browser-macos-16.0.4.dmg",
@@ -1994,6 +2009,11 @@
     "source": "https://github.com/PostgresApp/PostgresApp/releases/download/v3.0/Postgres-3.0-14-15-16-17-18-19.dmg",
     "sha256": "5352fd9a83ed945a839fdece1cfa2af788e907754e859f54cf5a96b06a72c7c8"
   },
+  "postico": {
+    "kind": "installer",
+    "source": "https://downloads.eggerapps.at/postico/postico-9817.dmg",
+    "sha256": "6cf51f61d99cb47203412ca3682d0057592e8a634165fcd1d05d73b0107035e5"
+  },
   "postman": {
     "kind": "installer",
     "source": "https://dl.pstmn.io/download/version/12.40.4/osx_arm64",
@@ -2058,6 +2078,11 @@
     "kind": "installer",
     "source": "https://github.com/pulsar-edit/pulsar/releases/download/v1.133.1/Silicon.Mac.Pulsar-1.133.1-arm64.dmg",
     "sha256": "4b4a597b9647569a431d95082a056242f5b2f64c7c77934d98b3614c5c9f695d"
+  },
+  "purge": {
+    "kind": "installer",
+    "source": "https://github.com/jithin-sabu/purge-app/releases/download/v1.21.1/Purgev1.21.1.dmg",
+    "sha256": "7c9fd37765abb11b4d2e66888ca09eb0c6dc6b41ee52d71c0a5d3d637c344132"
   },
   "pycharm": {
     "kind": "installer",
@@ -2394,6 +2419,11 @@
     "source": "https://supacode.sh/download/v0.11.11/supacode.dmg",
     "sha256": "b8a0eb8e7d9f32f0819c3e3bc41700925e6dc79d77d53b5a5974744dba63f197"
   },
+  "super-productivity": {
+    "kind": "installer",
+    "source": "https://github.com/super-productivity/super-productivity/releases/download/v20.3.2/superProductivity-arm64.dmg",
+    "sha256": "86982f59f3b9bb1ddbce394903551604fd3a0cc05713122f2924ab3afbeb559e"
+  },
   "supercollider": {
     "kind": "installer",
     "source": "https://github.com/supercollider/supercollider/releases/download/Version-3.14.1/SuperCollider-3.14.1-macOS-universal.dmg",
@@ -2403,6 +2433,11 @@
     "kind": "installer",
     "source": "https://builds.superwhisper.com/v3.2.2/superwhisper.zip",
     "sha256": "14a1d00035c59afc9c8d1a1110006f642f5f572e5025fb438e96f74d89a7859e"
+  },
+  "surfshark": {
+    "kind": "installer",
+    "source": "https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg",
+    "sha256": "87dddea9f2d339b44ca1bd30a1084a44df301a5e80d507a3a43a402236a68f0c"
   },
   "swiftbar": {
     "kind": "installer",

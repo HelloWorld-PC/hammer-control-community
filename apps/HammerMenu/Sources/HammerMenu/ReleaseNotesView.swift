@@ -36,12 +36,8 @@ struct ReleaseNotesView: View {
             DividerLine()
 
             ScrollView {
-                Text(notes)
-                    .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+                MarkdownText(markdown: notes)
                     .textSelection(.enabled)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, Layout.horizontal)
                     .padding(.vertical, 14)
             }

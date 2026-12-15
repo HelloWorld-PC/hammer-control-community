@@ -105,8 +105,11 @@ public struct CleanupScanner: Sendable {
     public func scan(preset: CleanupPreset) -> CleanupScan {
         let now = Date()
         let categories = specs(preset: preset).compactMap { spec -> CleanupCategory? in
-            let items = spec.roots
-                .flatMap { root in
+            let items: [CleanupItem]
+
+            switch spec.kind {
+            case .children:
+                items = spec.roots.flatMap { root in
                     scanRoot(
                         root,
                         minimumAge: spec.minimumAge,
@@ -114,9 +117,33 @@ public struct CleanupScanner: Sendable {
                         now: now
                     )
                 }
-                .sorted { $0.bytes > $1.bytes }
+            case .simulatorDevices:
+                items = spec.roots.flatMap { root in
+                    scanRoot(
+                        root,
+                        minimumAge: 0,
+                        excludes: [],
+                        now: now,
+                        title: simulatorTitle
+                    )
+                }
+            case .docker:
+                items = spec.roots.flatMap { root in
+                    scanRoot(
+                        root,
+                        minimumAge: 0,
+                        excludes: [],
+                        now: now,
+                        title: dockerTitle
+                    )
+                }
+            case .nodeModules:
+                items = scanNodeModules(roots: spec.roots)
+            }
 
-            guard !items.isEmpty else {
+            let sorted = items.sorted { $0.bytes > $1.bytes }
+
+            guard !sorted.isEmpty else {
                 return nil
             }
 
@@ -126,7 +153,7 @@ public struct CleanupScanner: Sendable {
                 detail: spec.detail,
                 systemImage: spec.systemImage,
                 isBlindSafe: spec.isBlindSafe,
-                items: items
+                items: sorted
             )
         }
 
@@ -177,6 +204,13 @@ public struct CleanupScanner: Sendable {
 
     // MARK: - Categories
 
+    private enum Kind {
+        case children
+        case nodeModules
+        case simulatorDevices
+        case docker
+    }
+
     private struct Spec {
         let id: String
         let title: String
@@ -186,6 +220,7 @@ public struct CleanupScanner: Sendable {
         let roots: [URL]
         let minimumAge: TimeInterval
         let excludes: Set<String>
+        var kind: Kind = .children
     }
 
     private func specs(preset: CleanupPreset) -> [Spec] {
@@ -226,7 +261,7 @@ public struct CleanupScanner: Sendable {
             Spec(
                 id: "package-caches",
                 title: "Package caches",
-                detail: "Downloaded packages from Homebrew, npm, Yarn, pip and Cargo.",
+                detail: "Downloaded packages from Homebrew, npm, Yarn, pip, Cargo, Gradle and Maven.",
                 systemImage: "shippingbox.and.arrow.backward",
                 isBlindSafe: true,
                 roots: [
@@ -235,6 +270,8 @@ public struct CleanupScanner: Sendable {
                     home.appendingPathComponent("Library/Caches/pip"),
                     home.appendingPathComponent(".npm/_cacache"),
                     home.appendingPathComponent(".cargo/registry/cache"),
+                    home.appendingPathComponent(".gradle/caches"),
+                    home.appendingPathComponent(".m2/repository"),
                 ],
                 minimumAge: 0,
                 excludes: []
@@ -267,6 +304,56 @@ public struct CleanupScanner: Sendable {
                 excludes: []
             ),
             Spec(
+                id: "simulator-devices",
+                title: "Simulator devices",
+                detail: "Simulator devices and their data. Xcode recreates them when needed.",
+                systemImage: "iphone.gen3",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent("Library/Developer/CoreSimulator/Devices")],
+                minimumAge: 0,
+                excludes: [],
+                kind: .simulatorDevices
+            ),
+            Spec(
+                id: "simulator-runtimes",
+                title: "Simulator runtimes",
+                detail: "Downloaded simulator runtimes. Xcode can download them again.",
+                systemImage: "square.stack.3d.up",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent("Library/Developer/CoreSimulator/Profiles/Runtimes")],
+                minimumAge: 0,
+                excludes: []
+            ),
+            Spec(
+                id: "docker",
+                title: "Docker data",
+                detail: "Every Docker image, container and volume. Docker recreates the disk image on next start.",
+                systemImage: "shippingbox.fill",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent("Library/Containers/com.docker.docker/Data/vms/0/data")],
+                minimumAge: 0,
+                excludes: [],
+                kind: .docker
+            ),
+            Spec(
+                id: "node-modules",
+                title: "node_modules",
+                detail: "Dependencies inside your projects. npm, yarn or pnpm installs them again.",
+                systemImage: "curlybraces",
+                isBlindSafe: false,
+                roots: [
+                    home.appendingPathComponent("Development"),
+                    home.appendingPathComponent("Developer"),
+                    home.appendingPathComponent("Projects"),
+                    home.appendingPathComponent("Code"),
+                    home.appendingPathComponent("src"),
+                    home.appendingPathComponent("dev"),
+                ],
+                minimumAge: 0,
+                excludes: [],
+                kind: .nodeModules
+            ),
+            Spec(
                 id: "trash",
                 title: "Trash",
                 detail: "Items already in the Trash. Emptying it is permanent.",
@@ -287,7 +374,8 @@ public struct CleanupScanner: Sendable {
         _ root: URL,
         minimumAge: TimeInterval,
         excludes: Set<String>,
-        now: Date
+        now: Date,
+        title: (URL) -> String = { $0.lastPathComponent }
     ) -> [CleanupItem] {
         let manager = FileManager.default
 
@@ -327,7 +415,7 @@ public struct CleanupScanner: Sendable {
                     items.append(
                         CleanupItem(
                             id: child.path,
-                            title: name,
+                            title: title(child),
                             url: child,
                             bytes: bytes,
                             targets: targets
@@ -343,7 +431,7 @@ public struct CleanupScanner: Sendable {
                     items.append(
                         CleanupItem(
                             id: child.path,
-                            title: name,
+                            title: title(child),
                             url: child,
                             bytes: bytes,
                             targets: [child]
@@ -367,7 +455,7 @@ public struct CleanupScanner: Sendable {
                 items.append(
                     CleanupItem(
                         id: child.path,
-                        title: name,
+                        title: title(child),
                         url: child,
                         bytes: bytes,
                         targets: [child]
@@ -377,6 +465,97 @@ public struct CleanupScanner: Sendable {
         }
 
         return items
+    }
+
+    private func scanNodeModules(roots: [URL], maxDepth: Int = 6) -> [CleanupItem] {
+        let manager = FileManager.default
+        var items: [CleanupItem] = []
+
+        for root in roots {
+            guard manager.fileExists(atPath: root.path) else {
+                continue
+            }
+
+            guard let enumerator = manager.enumerator(
+                at: root,
+                includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey],
+                options: [.skipsHiddenFiles],
+                errorHandler: { _, _ in true }
+            ) else {
+                continue
+            }
+
+            for case let url as URL in enumerator {
+                let depth = url.pathComponents.count - root.pathComponents.count
+
+                if depth > maxDepth {
+                    enumerator.skipDescendants()
+                    continue
+                }
+
+                let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+
+                guard values?.isSymbolicLink != true, values?.isDirectory == true else {
+                    continue
+                }
+
+                guard url.lastPathComponent == "node_modules" else {
+                    continue
+                }
+
+                enumerator.skipDescendants()
+
+                let bytes = allocatedSize(of: url)
+
+                guard bytes > 0 else {
+                    continue
+                }
+
+                let project = url.deletingLastPathComponent().lastPathComponent
+
+                items.append(
+                    CleanupItem(
+                        id: url.path,
+                        title: "\(project)/node_modules",
+                        url: url,
+                        bytes: bytes,
+                        targets: [url]
+                    )
+                )
+            }
+        }
+
+        return items
+    }
+
+    private func simulatorTitle(_ url: URL) -> String {
+        let plist = url.appendingPathComponent("device.plist")
+
+        guard
+            let data = try? Data(contentsOf: plist),
+            let values = try? PropertyListSerialization.propertyList(
+                from: data,
+                options: [],
+                format: nil
+            ) as? [String: Any]
+        else {
+            return url.lastPathComponent
+        }
+
+        let name = values["name"] as? String ?? url.lastPathComponent
+        let runtime = (values["runtime"] as? String)
+            .flatMap { $0.split(separator: ".").last.map(String.init) }
+            .map { $0.replacingOccurrences(of: "-", with: " ") }
+
+        guard let runtime, !runtime.isEmpty else {
+            return name
+        }
+
+        return "\(name) · \(runtime)"
+    }
+
+    private func dockerTitle(_ url: URL) -> String {
+        url.lastPathComponent == "Docker.raw" ? "Docker disk image" : url.lastPathComponent
     }
 
     private func files(in directory: URL, olderThan cutoff: Date) -> [URL] {

@@ -7,8 +7,8 @@ import SwiftUI
 struct EnterpriseWindowView: View {
     @ObservedObject var model: StatusModel
     @State private var section: Section = .overview
-    @AppStorage("HammerControl.enterprise.onboardingComplete")
-    private var onboardingComplete = false
+    @State private var selectedUpdate: PendingUpdate?
+    @State private var showRunConfirmation = false
 
     enum Section: String, CaseIterable, Identifiable {
         case overview
@@ -59,25 +59,13 @@ struct EnterpriseWindowView: View {
     }
 
     var body: some View {
-        Group {
-            if onboardingComplete {
-                ZStack(alignment: .top) {
-                    PanelBackground()
+        ZStack(alignment: .top) {
+            PanelBackground()
 
-                    HStack(spacing: 0) {
-                        sidebar
-                        Divider()
-                        detail
-                    }
-                }
-            } else {
-                EnterpriseOnboardingView(
-                    model: model,
-                    onComplete: {
-                        onboardingComplete = true
-                        section = .profile
-                    }
-                )
+            HStack(spacing: 0) {
+                sidebar
+                Divider()
+                detail
             }
         }
         .frame(minWidth: 960, minHeight: 640)
@@ -102,22 +90,35 @@ struct EnterpriseWindowView: View {
                 section = .overview
             }
         }
+        .confirmationDialog(
+            runConfirmationTitle,
+            isPresented: $showRunConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Install now") {
+                model.runUpdate()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This runs hammer-control with your current policy. Some installs may require a restart.")
+        }
+        .sheet(item: $selectedUpdate) { update in
+            AppDetailView(model: model, update: update)
+        }
         .onAppear {
-            // A persisted completion flag must not open the full shell while
-            // the Mac still has no enrollment or license.
-            var hasAccess = model.enrollment != nil
-
-            if case .licensed = model.licenseState {
-                hasAccess = true
-            }
-
-            if !hasAccess {
-                onboardingComplete = false
-            }
-
             model.refresh()
             model.startAutoRefresh()
         }
+    }
+
+    private var runConfirmationTitle: String {
+        let count = model.status?.pendingCount ?? 0
+
+        if count == 0 {
+            return "Run hammer-control?"
+        }
+
+        return "Install \(Format.count(count, "update"))?"
     }
 
     private var sidebar: some View {
@@ -141,7 +142,15 @@ struct EnterpriseWindowView: View {
                     Text(status.isUpToDate ? "Everything is current" : "\(status.pendingCount) updates ready")
                         .font(.system(size: 9))
                         .foregroundStyle(.tertiary)
+
+                    if status.deferralsLeft > 0 {
+                        Text("\(status.deferralsLeft) deferrals left")
+                            .font(.system(size: 9))
+                            .foregroundStyle(.tertiary)
+                    }
                 }
+
+                CheckNowButton(model: model, kind: .plain, size: .small)
             }
             .padding(14)
 
@@ -225,7 +234,7 @@ struct EnterpriseWindowView: View {
                     .foregroundStyle(.tertiary)
 
                 if case .licensed(let license) = model.licenseState {
-                    Text("Expires \(license.expiresAt)")
+                    Text("Expires \(Format.timestamp(iso: license.expiresAt))")
                         .font(.system(size: 9))
                         .foregroundStyle(.tertiary)
                 }
@@ -239,14 +248,6 @@ struct EnterpriseWindowView: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(Brand.forge)
 
-                Button {
-                    onboardingComplete = false
-                } label: {
-                    Label("Setup check", systemImage: "checklist")
-                        .font(.system(size: 10, weight: .medium))
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(.secondary)
             }
             .padding(14)
         }
@@ -282,11 +283,14 @@ struct EnterpriseWindowView: View {
                 model: model,
                 onShowUpdates: { section = .updates },
                 onShowApps: { section = .apps },
-                onOpenSettings: { section = .settings }
+                onOpenSettings: { section = .settings },
+                onInstall: { showRunConfirmation = true }
             )
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .updates:
-            UpdatesView(model: model) { _ in }
+            UpdatesView(model: model) { update in
+                selectedUpdate = update
+            }
                 .frame(maxWidth: .infinity)
         case .activity:
             ActivityView(model: model)

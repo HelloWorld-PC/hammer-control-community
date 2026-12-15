@@ -30,7 +30,7 @@ struct ActivityView: View {
                             EmptyStateFact(
                                 icon: "checkmark.circle",
                                 label: "Last check",
-                                value: Format.relative(model.status?.lastCheck)
+                                value: Format.timestamp(epoch: model.status?.lastCheck)
                             ),
                             EmptyStateFact(
                                 icon: "shippingbox",
@@ -44,7 +44,8 @@ struct ActivityView: View {
                             ),
                         ],
                         actionTitle: "Check now",
-                        action: { Task { await model.checkNow() } }
+                        action: { Task { await model.checkNow() } },
+                        actionLoading: model.loading
                     )
                 }
             }
@@ -68,7 +69,7 @@ struct ActivityView: View {
 
                     Spacer()
 
-                    Text(Format.relative(run.at))
+                    Text(Format.timestamp(epoch: run.at))
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }
@@ -118,7 +119,7 @@ struct ActivityView: View {
 
                                         Spacer()
 
-                                        Text(Format.relative(entry.at))
+                                        Text(Format.timestamp(epoch: entry.at))
                                             .font(.system(size: 9))
                                             .foregroundStyle(.tertiary)
                                     }

@@ -18,15 +18,7 @@ struct ThisMacPanel: View {
 
                 Spacer()
 
-                Button {
-                    Task { await model.checkNow() }
-                } label: {
-                    Label("Check now", systemImage: "arrow.clockwise")
-                        .font(.system(size: 10, weight: .medium))
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(Brand.forge)
-                .disabled(model.loading)
+                CheckNowButton(model: model, kind: .plain, size: .small)
             }
 
             Card {
@@ -106,7 +98,7 @@ struct ThisMacPanel: View {
 
     private var reportDetail: String {
         if let last = model.status?.lastReport {
-            return "Last report \(Format.relative(last))"
+            return "Last report \(Format.timestamp(epoch: last))"
         }
 
         if let error = model.status?.lastReportError, !error.isEmpty {

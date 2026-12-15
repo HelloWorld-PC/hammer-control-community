@@ -5,12 +5,15 @@ import SwiftUI
 /// The connection and identity of this Mac, after onboarding.
 struct ProfileView: View {
     @ObservedObject var model: StatusModel
+    @State private var code = ""
+    @State private var showReconnect = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
                 header
                 workspace
+                connection
 
                 if let enrollment = model.enrollment {
                     organization(enrollment)
@@ -52,6 +55,105 @@ struct ProfileView: View {
 
             CheckNowButton(model: model, kind: .bordered, size: .small)
         }
+    }
+
+    private var connection: some View {
+        section("Connection") {
+            HStack(spacing: 8) {
+                Circle()
+                    .fill(connected ? Color.green : Color.orange)
+                    .frame(width: 6, height: 6)
+
+                Text(connected ? "Connected" : "Needs attention")
+                    .font(.system(size: 11, weight: .medium))
+
+                Spacer()
+
+                if let last = model.status?.lastReport {
+                    Text("Last report \(Format.timestamp(epoch: last))")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+
+            if let error = model.status?.lastReportError, !error.isEmpty {
+                Text(error)
+                    .font(.system(size: 10))
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if !connected || showReconnect {
+                Text("Paste a one-time code from Settings, Add a MacBook. The code expires in 60 seconds.")
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack(spacing: 8) {
+                    TextField("enr_...", text: $code)
+                        .textFieldStyle(.roundedBorder)
+                        .font(.system(size: 11, design: .monospaced))
+
+                    Button {
+                        Task {
+                            await model.claimEnrollment(code: code)
+
+                            if model.enrollmentError == nil {
+                                code = ""
+                                showReconnect = false
+                            }
+                        }
+                    } label: {
+                        if model.enrolling {
+                            ProgressView()
+                                .controlSize(.small)
+                        } else {
+                            Text("Connect")
+                        }
+                    }
+                    .buttonStyle(PrimaryActionButtonStyle())
+                    .controlSize(.small)
+                    .disabled(
+                        model.enrolling ||
+                            code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    )
+                }
+
+                if let error = model.enrollmentError {
+                    Text(error)
+                        .font(.system(size: 10))
+                        .foregroundStyle(.red)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                Button("Reconnect with a new code") {
+                    showReconnect = true
+                }
+                .buttonStyle(.plain)
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(Brand.forge)
+            }
+        }
+    }
+
+    private var connected: Bool {
+        guard model.enrollment != nil else {
+            return false
+        }
+
+        guard let error = model.status?.lastReportError, !error.isEmpty else {
+            return true
+        }
+
+        return !isAuthError(error)
+    }
+
+    private func isAuthError(_ message: String) -> Bool {
+        let lower = message.lowercased()
+
+        return lower.contains("401")
+            || lower.contains("unauthorized")
+            || lower.contains("invalid bearer token")
     }
 
     private var workspace: some View {

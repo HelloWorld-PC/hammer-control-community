@@ -1,0 +1,25 @@
+# The vendor ships the app inside a pkg inside a dmg; the pkg lives under a component path pkgutil can read.
+id = "santa"
+name = "Santa"
+bundle_id = "com.northpolesec.santa"
+install_path = "/Applications/Santa.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "ZMCG7MLDV9"
+
+vendor = "North Pole Security"
+homepage_url = "https://northpole.security/products/santa/"
+category = "security_agent"
+tags = ["security", "allowlisting"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/santa.png"
+logo_sha256 = "d1940ce45e4f711d816f00fd1dcbc9625377aa75336492ccb39e251d2fb946ed"
+last_verified_at = "2026-12-13"
+
+sha256_universal = "09903292ec9b61942ce8c610da203bf64a6eb84692ec3030b6138f310ac5272a"
+[download_url]
+universal = "https://github.com/northpolesec/santa/releases/download/2026.10/santa-2026.10.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/santa.json"
+json_pointer = "/version"

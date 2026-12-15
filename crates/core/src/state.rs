@@ -154,6 +154,9 @@ pub struct State {
     /// Last control plane report error.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_report_error: Option<String>,
+    /// Report cadence the control plane asked for, in minutes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub report_interval_minutes: Option<u32>,
     /// The last successfully loaded catalog.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub catalog: Option<CatalogState>,

@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "prusaslicer"
 name = "PrusaSlicer"
-bundle_id = "com.prusa3d.slic3r"
+bundle_id = "com.prusa3d.slic3r/" # vendor ships the trailing slash
 install_path = "/Applications/PrusaSlicer.app"
 installer_type = "dmg"
 expected_team_id = "DKPB65N43Z"

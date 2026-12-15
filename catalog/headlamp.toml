@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "headlamp"
 name = "Headlamp"
-bundle_id = "com.kinvolk.headlamp"
+bundle_id = "com.microsoft.Headlamp"
 install_path = "/Applications/Headlamp.app"
 installer_type = "dmg"
 expected_team_id = "5N2JF58U87"

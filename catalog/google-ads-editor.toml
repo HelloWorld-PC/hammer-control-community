@@ -2,7 +2,7 @@
 # Review the bundle ID, Team ID and install path against a signed build before merging.
 id = "google-ads-editor"
 name = "Google Ads Editor"
-bundle_id = "com.google.googleadseditor"
+bundle_id = "com.google.googleadseditorlauncher"
 install_path = "/Applications/Google Ads Editor.app"
 installer_type = "dmg"
 expected_team_id = "EQHXZ8M8AV"

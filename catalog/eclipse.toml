@@ -1,6 +1,6 @@
 id = "eclipse"
 name = "Eclipse IDE for Java Developers"
-bundle_id = "org.eclipse.platform.ide"
+bundle_id = "epp.package.java"
 install_path = "/Applications/Eclipse Java.app"
 installer_type = "dmg"
 expected_team_id = "JCDTMS22B4"

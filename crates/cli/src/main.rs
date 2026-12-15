@@ -123,7 +123,11 @@ enum Command {
         when: DeferWhen,
     },
     /// Report the local status to the configured Hammer Control organization
-    Report,
+    Report {
+        /// Send even when the configured interval has not elapsed
+        #[arg(long)]
+        force: bool,
+    },
     /// Push a pq-doctor post-quantum report to the control plane
     PqReport,
     /// Verify an enterprise license signature with ML-DSA-65
@@ -202,7 +206,7 @@ async fn run(cli: Cli) -> Result<()> {
                 Err("defer is macOS-only".into())
             }
         }
-        Command::Report => report_cmd::run(cli.dry_run).await,
+        Command::Report { force } => report_cmd::run(cli.dry_run, force).await,
         Command::PqReport => {
             #[cfg(target_os = "macos")]
             {

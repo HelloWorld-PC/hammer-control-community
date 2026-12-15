@@ -207,7 +207,7 @@ final class StatusModel: ObservableObject {
             kind: .progress,
             duration: nil
         )
-        await reportEnrollment()
+        await reportEnrollment(force: true)
         await refreshNow(userInitiated: true)
     }
 
@@ -444,7 +444,7 @@ final class StatusModel: ObservableObject {
         )
 
         await refreshNow()
-        await reportEnrollment()
+        await reportEnrollment(force: true)
         await refreshNow()
 
         guard let posture = status?.posture else {
@@ -914,7 +914,7 @@ final class StatusModel: ObservableObject {
             ])
 
             refreshEdition()
-            await reportEnrollment()
+            await reportEnrollment(force: true)
             await refreshNow()
         } catch {
             enrollmentError = error.localizedDescription
@@ -942,7 +942,7 @@ final class StatusModel: ObservableObject {
         }
     }
 
-    func reportEnrollment() async {
+    func reportEnrollment(force: Bool = false) async {
         guard capabilities.fleetReporting, case .licensed = licenseState, let enrollment else {
             return
         }
@@ -956,6 +956,10 @@ final class StatusModel: ObservableObject {
         }
 
         var arguments = ["report"]
+
+        if force {
+            arguments.append("--force")
+        }
 
         if let catalog = enrollment.catalogURL, !catalog.isEmpty {
             arguments += ["--catalog", catalog]

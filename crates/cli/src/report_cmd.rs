@@ -19,32 +19,26 @@ use crate::schedule::Schedule;
 #[cfg(target_os = "macos")]
 use crate::status_cmd;
 
-pub async fn run(dry_run: bool) -> Result<()> {
+pub async fn run(dry_run: bool, force: bool) -> Result<()> {
     #[cfg(not(target_os = "macos"))]
     {
-        let _ = dry_run;
+        let _ = (dry_run, force);
         Err("report is macOS-only".into())
     }
 
     #[cfg(target_os = "macos")]
     {
-        run_macos(dry_run).await
+        run_macos(dry_run, force).await
     }
 }
 
 #[cfg(target_os = "macos")]
-async fn run_macos(dry_run: bool) -> Result<()> {
+async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
     let profile = Profile::load()?;
     let state_path = hammer_control_macos::state_path()?;
     let mut state = State::load(&state_path)?;
     let now = clock::now();
-    let schedule = Schedule::current(&profile, &state, now.timestamp().as_second());
-    let status = status_cmd::build_report(
-        &state,
-        &profile.policy,
-        env!("CARGO_PKG_VERSION"),
-        schedule.status(),
-    );
+    let now_secs = now.timestamp().as_second();
 
     let Some((base, token)) = resolve_target(
         profile.control_plane_url.clone(),
@@ -58,6 +52,19 @@ async fn run_macos(dry_run: bool) -> Result<()> {
     };
 
     let base = normalize_base(base)?;
+
+    if !force && !report_is_due(state.last_report, state.report_interval_minutes, now_secs) {
+        println!("report is not due yet");
+        return Ok(());
+    }
+
+    let schedule = Schedule::current(&profile, &state, now_secs);
+    let status = status_cmd::build_report(
+        &state,
+        &profile.policy,
+        env!("CARGO_PKG_VERSION"),
+        schedule.status(),
+    );
 
     let mut identity = hammer_control_macos::machine_identity()?;
     let mut posture = identity.posture.unwrap_or_default();
@@ -105,13 +112,37 @@ async fn run_macos(dry_run: bool) -> Result<()> {
         return Err(message.into());
     }
 
-    state.last_report = Some(now.timestamp().as_second());
+    let body = response.text().await.unwrap_or_default();
+    if let Ok(value) = serde_json::from_str::<serde_json::Value>(&body) {
+        if let Some(minutes) = value
+            .get("report_interval_minutes")
+            .and_then(|value| value.as_u64())
+        {
+            state.report_interval_minutes = Some(minutes.clamp(1, 1440) as u32);
+        }
+    }
+
+    state.last_report = Some(now_secs);
     state.last_report_error = None;
     state.save(&state_path)?;
 
     println!("reported {report_id} to {endpoint}");
 
     Ok(())
+}
+
+/// Whether the configured report interval has elapsed.
+///
+/// A missing last report or interval means the agent should report, so a fresh
+/// install checks in immediately. The small tolerance covers launchd firing a
+/// few seconds early.
+#[cfg(target_os = "macos")]
+fn report_is_due(last_report: Option<i64>, interval_minutes: Option<u32>, now: i64) -> bool {
+    let (Some(last), Some(minutes)) = (last_report, interval_minutes) else {
+        return true;
+    };
+
+    now + 15 >= last + i64::from(minutes) * 60
 }
 
 #[cfg(target_os = "macos")]
@@ -204,6 +235,19 @@ mod tests {
         assert_eq!(envelope["asset"]["machine_id"], "sha256:test");
         assert_eq!(envelope["asset"]["serial"], "C02TEST");
         assert!(envelope["report_id"].as_str().is_some());
+    }
+
+    #[test]
+    fn a_fresh_install_reports_immediately() {
+        assert!(report_is_due(None, Some(5), 1_000));
+        assert!(report_is_due(Some(1_000), None, 1_000));
+    }
+
+    #[test]
+    fn the_interval_gates_the_next_report() {
+        assert!(!report_is_due(Some(1_000), Some(5), 1_000 + 5 * 60 - 20));
+        assert!(report_is_due(Some(1_000), Some(5), 1_000 + 5 * 60 - 10));
+        assert!(report_is_due(Some(1_000), Some(1), 1_000 + 60));
     }
 
     #[test]

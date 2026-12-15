@@ -1,3 +1,4 @@
+import Foundation
 import HammerMenuCore
 import SwiftUI
 
@@ -16,31 +17,47 @@ struct UtilitiesView: View {
         case blind
         case manual
         case category(String)
+        case largeFiles
+        case deviceHealth
+        case uninstaller
+        case startupItems
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-                    switch route {
-                    case .home:
-                        home
-                    case .blind:
-                        blind
-                    case .manual:
-                        manual
-                    case .category(let id):
-                        categoryDetail(id)
+            if route == .largeFiles {
+                LargeFilesView(model: model, onBack: { route = .home })
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+                        switch route {
+                        case .home:
+                            home
+                        case .blind:
+                            blind
+                        case .manual:
+                            manual
+                        case .category(let id):
+                            categoryDetail(id)
+                        case .largeFiles:
+                            EmptyView()
+                        case .deviceHealth:
+                            DeviceHealthView(model: model, onBack: { route = .home })
+                        case .uninstaller:
+                            UninstallerView(model: model, onBack: { route = .home })
+                        case .startupItems:
+                            StartupItemsView(model: model, onBack: { route = .home })
+                        }
                     }
+                    .frame(maxWidth: 720, alignment: .leading)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, Layout.horizontal)
+                    .padding(.vertical, 12)
                 }
-                .frame(maxWidth: 720, alignment: .leading)
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, Layout.horizontal)
-                .padding(.vertical, 12)
-            }
 
-            if showsSelectionBar {
-                selectionBar
+                if showsSelectionBar {
+                    selectionBar
+                }
             }
         }
         .confirmationDialog(
@@ -57,6 +74,11 @@ struct UtilitiesView: View {
                 "\(Format.count(selectedItems.count, "item")) will be removed permanently. Nothing is moved to the Trash."
             )
         }
+        .onAppear {
+            if cleanup.projection == nil, !cleanup.projecting {
+                cleanup.project()
+            }
+        }
     }
 
     // MARK: - Home
@@ -67,16 +89,20 @@ struct UtilitiesView: View {
                 Text("Utilities")
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
 
-                Text("Reclaim disk space without touching your files.")
+                Text("Start with a light, safe pass or go deep and thorough.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }
 
+            projectionCard
+
             UtilityCard(
                 icon: "wand.and.stars",
                 title: "Blind cleanup",
+                badge: "Light and safe",
+                badgeTone: .green,
                 detail:
-                    "Clears app caches, logs, Xcode build data and package caches older than a week. Trash, archives and personal files stay untouched.",
+                    "A light, safe pass. Clears app caches, logs, Xcode build data and package caches older than a week. Trash, simulators, Docker, node_modules, archives and personal files stay untouched.",
                 action: "Scan and clean",
                 actionIcon: "sparkles"
             ) {
@@ -86,14 +112,68 @@ struct UtilitiesView: View {
 
             UtilityCard(
                 icon: "list.bullet.rectangle",
-                title: "Choose what to clean",
+                title: "Manual cleanup",
+                badge: "Deep and thorough",
+                badgeTone: Brand.forge,
                 detail:
-                    "Review every category, open it, and pick exactly what goes. Trash is only removed when you select it.",
+                    "A deeper, thorough pass. Open each category and pick exactly what goes, including simulators, Docker, node_modules, Xcode archives and Trash.",
                 action: "Open the list",
                 actionIcon: "chevron.right"
             ) {
                 route = .manual
                 cleanup.scan(preset: .manual)
+            }
+
+            UtilityCard(
+                icon: "doc.magnifyingglass",
+                title: "Large files",
+                badge: "Find the heavy hitters",
+                badgeTone: .blue,
+                detail:
+                    "Find the biggest files in your home folder, see what they are and remove the ones you no longer need.",
+                action: "Find large files",
+                actionIcon: "magnifyingglass"
+            ) {
+                route = .largeFiles
+            }
+
+            UtilityCard(
+                icon: "waveform.path.ecg",
+                title: "Device health",
+                badge: "Battery and storage",
+                badgeTone: .green,
+                detail:
+                    "See battery condition, cycle count, storage use and SMART status at a glance, then copy a report.",
+                action: "Check health",
+                actionIcon: "heart.text.square"
+            ) {
+                route = .deviceHealth
+            }
+
+            UtilityCard(
+                icon: "trash.slash",
+                title: "Uninstaller",
+                badge: "Apps and leftovers",
+                badgeTone: .red,
+                detail:
+                    "Remove an app and the caches, preferences and support files it leaves behind. Review every item first.",
+                action: "Open uninstaller",
+                actionIcon: "trash.slash"
+            ) {
+                route = .uninstaller
+            }
+
+            UtilityCard(
+                icon: "power",
+                title: "Startup items",
+                badge: "Agents and daemons",
+                badgeTone: .purple,
+                detail:
+                    "See what launches with your Mac and turn off user agents you no longer need.",
+                action: "Review startup items",
+                actionIcon: "list.bullet"
+            ) {
+                route = .startupItems
             }
 
             Text("Files are removed permanently, not moved to the Trash. Nothing leaves this Mac.")
@@ -111,7 +191,7 @@ struct UtilitiesView: View {
 
             pageHeader(
                 "Blind cleanup",
-                "Caches, logs and build leftovers older than a week."
+                "A light, safe pass over caches, logs and build leftovers older than a week."
             )
 
             if let result = cleanup.result {
@@ -152,7 +232,7 @@ struct UtilitiesView: View {
                     }
                     .buttonStyle(UtilityPrimaryButtonStyle())
 
-                    Text("Trash and personal files are never touched.")
+                    Text("Trash, simulators, Docker, node_modules, archives and personal files are never touched.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }
@@ -171,14 +251,14 @@ struct UtilitiesView: View {
             backButton("Utilities") { route = .home }
 
             pageHeader(
-                "Choose what to clean",
-                "Open a category to see what is inside before you select it."
+                "Manual cleanup",
+                "A deep, thorough pass. Open a category to see what is inside before you select it."
             )
 
             if let result = cleanup.result {
                 successCard(result, preset: .manual)
             } else if cleanup.scanning {
-                scanningCard("Measuring caches, logs, archives and Trash…")
+                scanningCard("Measuring every category, including simulators, Docker and node_modules…")
             } else if cleanup.cleaning {
                 cleaningCard
             } else if let scan = cleanup.scan {
@@ -187,14 +267,30 @@ struct UtilitiesView: View {
                         cleanup.scan(preset: .manual)
                     }
                 } else {
-                    VStack(spacing: 0) {
-                        ForEach(scan.categories) { category in
-                            manualRow(category)
+                    VStack(alignment: .leading, spacing: 14) {
+                        ForEach(CleanupGroup.allCases, id: \.self) { group in
+                            let categories = scan.categories.filter { $0.group == group }
+
+                            if !categories.isEmpty {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(group.title.uppercased())
+                                        .font(.system(size: 9, weight: .semibold))
+                                        .tracking(0.6)
+                                        .foregroundStyle(.tertiary)
+                                        .padding(.horizontal, 2)
+
+                                    VStack(spacing: 0) {
+                                        ForEach(categories) { category in
+                                            manualRow(category)
+                                        }
+                                    }
+                                    .background(cardBackground)
+                                }
+                            }
                         }
                     }
-                    .background(cardBackground)
 
-                    Text("Trash is only removed when you select it.")
+                    Text("Simulators, Docker, node_modules, Xcode archives and Trash are only removed when you select them.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }
@@ -242,6 +338,152 @@ struct UtilitiesView: View {
                 }
             }
         }
+    }
+
+    private var projectionCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Text("Reclaimable")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
+
+                Spacer()
+
+                if cleanup.projecting {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Button {
+                        cleanup.project()
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.system(size: 10, weight: .semibold))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.secondary)
+                    .help("Measure again")
+                }
+            }
+
+            if let projection = cleanup.projection {
+                if projection.deepBytes == 0 {
+                    Text("Nothing to clean")
+                        .font(.system(size: 22, weight: .semibold, design: .rounded))
+                } else {
+                    Text(Format.bytes(projection.deepBytes))
+                        .font(.system(size: 30, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(Brand.forge)
+                }
+
+                Text(projectionCaption(projection))
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
+
+                projectionBar(projection)
+
+                VStack(spacing: 6) {
+                    projectionRow(
+                        title: "Light and safe",
+                        tone: .green,
+                        bytes: projection.lightBytes,
+                        total: projection.diskTotalBytes
+                    )
+
+                    projectionRow(
+                        title: "Deep and thorough",
+                        tone: Brand.forge,
+                        bytes: projection.deepBytes,
+                        total: projection.diskTotalBytes
+                    )
+                }
+            } else if cleanup.projecting {
+                Text("Measuring caches, logs and developer leftovers…")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("Measure how much this Mac can reclaim.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardBackground)
+    }
+
+    private func projectionCaption(_ projection: CleanupProjection) -> String {
+        guard let total = projection.diskTotalBytes, total > 0 else {
+            return "Up to \(Format.bytes(projection.deepBytes)) can be reclaimed."
+        }
+
+        return "Up to \(percent(projection.deepBytes, total)) of your \(Format.bytes(total)) disk."
+    }
+
+    private func projectionBar(_ projection: CleanupProjection) -> some View {
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            let total = max(projection.diskTotalBytes ?? projection.deepBytes, 1)
+            let deepWidth = max(3, width * min(1, Double(projection.deepBytes) / Double(total)))
+            let lightWidth = max(2, width * min(1, Double(projection.lightBytes) / Double(total)))
+
+            ZStack(alignment: .leading) {
+                Capsule()
+                    .fill(Color.primary.opacity(0.08))
+
+                Capsule()
+                    .fill(Brand.forge)
+                    .frame(width: deepWidth)
+
+                Capsule()
+                    .fill(.green)
+                    .frame(width: min(lightWidth, deepWidth))
+            }
+        }
+        .frame(height: 6)
+    }
+
+    private func projectionRow(
+        title: String,
+        tone: Color,
+        bytes: Int64,
+        total: Int64?
+    ) -> some View {
+        HStack(spacing: 8) {
+            Circle()
+                .fill(tone)
+                .frame(width: 6, height: 6)
+
+            Text(title)
+                .font(.system(size: 10, weight: .medium))
+
+            Spacer()
+
+            Text(Format.bytes(bytes))
+                .font(.system(size: 10, weight: .semibold))
+                .monospacedDigit()
+
+            if let total, total > 0 {
+                Text(percent(bytes, total))
+                    .font(.system(size: 9))
+                    .monospacedDigit()
+                    .foregroundStyle(.tertiary)
+            }
+        }
+    }
+
+    private func percent(_ bytes: Int64, _ total: Int64) -> String {
+        guard total > 0 else {
+            return "0%"
+        }
+
+        let value = Double(bytes) / Double(total) * 100
+
+        if value > 0, value < 0.1 {
+            return "<0.1%"
+        }
+
+        return String(format: "%.1f%%", value)
     }
 
     // MARK: - Rows and cards
@@ -646,6 +888,8 @@ struct UtilitiesView: View {
 private struct UtilityCard: View {
     let icon: String
     let title: String
+    let badge: String
+    let badgeTone: Color
     let detail: String
     let action: String
     let actionIcon: String
@@ -660,9 +904,20 @@ private struct UtilityCard: View {
                     .frame(width: 42, height: 42)
                     .background(Brand.forge.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.system(size: 14, weight: .semibold))
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text(title)
+                            .font(.system(size: 14, weight: .semibold))
+
+                        Text(badge)
+                            .font(.system(size: 8, weight: .semibold))
+                            .textCase(.uppercase)
+                            .tracking(0.4)
+                            .foregroundStyle(badgeTone)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(badgeTone.opacity(0.12), in: Capsule())
+                    }
 
                     Text(detail)
                         .font(.system(size: 10))
@@ -688,7 +943,7 @@ private struct UtilityCard: View {
     }
 }
 
-private struct UtilityPrimaryButtonStyle: ButtonStyle {
+struct UtilityPrimaryButtonStyle: ButtonStyle {
     var compact = false
 
     @Environment(\.isEnabled) private var isEnabled
@@ -713,7 +968,7 @@ private struct UtilityPrimaryButtonStyle: ButtonStyle {
     }
 }
 
-private struct UtilitySecondaryButtonStyle: ButtonStyle {
+struct UtilitySecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 11, weight: .semibold))
@@ -726,6 +981,12 @@ private struct UtilitySecondaryButtonStyle: ButtonStyle {
 
 // MARK: - Model
 
+struct CleanupProjection: Equatable {
+    let lightBytes: Int64
+    let deepBytes: Int64
+    let diskTotalBytes: Int64?
+}
+
 @MainActor
 final class CleanupModel: ObservableObject {
     @Published private(set) var scan: CleanupScan?
@@ -733,11 +994,42 @@ final class CleanupModel: ObservableObject {
     @Published private(set) var cleaning = false
     @Published private(set) var progress: Double = 0
     @Published private(set) var result: CleanupResult?
+    @Published private(set) var projection: CleanupProjection?
+    @Published private(set) var projecting = false
     @Published var selected: Set<String> = []
 
     private let scanner = CleanupScanner()
     private var scanTask: Task<Void, Never>?
     private var cleanTask: Task<Void, Never>?
+
+    func project() {
+        guard !projecting else {
+            return
+        }
+
+        projecting = true
+        let scanner = self.scanner
+
+        Task { [weak self] in
+            let result = await Task.detached(priority: .utility) {
+                (
+                    scanner.scan(preset: .blind).bytes,
+                    scanner.scan(preset: .manual).bytes
+                )
+            }.value
+
+            guard let self else {
+                return
+            }
+
+            self.projection = CleanupProjection(
+                lightBytes: result.0,
+                deepBytes: result.1,
+                diskTotalBytes: DiskSpace.current()?.totalBytes
+            )
+            self.projecting = false
+        }
+    }
 
     func scan(preset: CleanupPreset) {
         scanTask?.cancel()
@@ -800,6 +1092,7 @@ final class CleanupModel: ObservableObject {
             self.result = result
             self.scan = nil
             self.selected = []
+            self.project()
             onFinish(result)
         }
     }

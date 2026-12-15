@@ -75,6 +75,37 @@ pub struct AssetIdentity {
     pub startup_disk: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub posture: Option<Posture>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub health: Option<AssetHealth>,
+}
+
+/// Battery and storage health reported with the hardware identity.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub struct AssetHealth {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub battery: Option<BatteryHealth>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storage: Option<StorageHealth>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BatteryHealth {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_capacity_percent: Option<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cycle_count: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub condition: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StorageHealth {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub total_bytes: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub free_bytes: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub smart_status: Option<String>,
 }
 
 /// Collection metadata for one fleet report.
@@ -186,6 +217,7 @@ mod tests {
             memory: Some("16 GB".into()),
             startup_disk: Some("Macintosh HD".into()),
             posture: None,
+            health: None,
         }
     }
 

@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-illustrator"
+name = "Adobe Illustrator"
+bundle_id = "com.adobe.illustrator"
+install_path = "/Applications/Adobe Illustrator 2027/Adobe Illustrator.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "design"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-illustrator.png"
+logo_sha256 = "646d12e69cb22e971e4afda86b4edfababc5b46f9fadf3bbc554398ea9c51b9b"
+last_verified_at = "2026-12-15"

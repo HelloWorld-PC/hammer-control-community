@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-lightroom-classic"
+name = "Adobe Lightroom Classic"
+bundle_id = "com.adobe.LightroomClassic"
+install_path = "/Applications/Adobe Lightroom Classic/Adobe Lightroom Classic.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "photo"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-lightroom-classic.png"
+logo_sha256 = "0030e9c930588add0003c4c5b57371d27b8d3c06e3ddcff66dc9baa65e362c2e"
+last_verified_at = "2026-12-15"

@@ -1,0 +1,15 @@
+# Adobe Creative Cloud installs and updates this app; the catalog carries its identity for policy mapping.
+id = "adobe-xd"
+name = "Adobe XD"
+bundle_id = "com.adobe.xd"
+install_path = "/Applications/Adobe XD/Adobe XD.app"
+managed_by = "creative_cloud"
+
+vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
+category = "productivity"
+tags = ["productivity", "creative-cloud", "design", "prototyping"]
+channel = "stable"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-xd.png"
+logo_sha256 = "b2f3ee3e0e06b2ef109afb0ea7731b53e354ece63d0438f59f2f980913c0663d"
+last_verified_at = "2026-12-15"

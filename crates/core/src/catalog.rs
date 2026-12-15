@@ -333,6 +333,8 @@ pub enum ManagedBy {
     Mdm,
     AppStore,
     Softwareupdate,
+    /// Adobe Creative Cloud owns install and update for this app.
+    CreativeCloud,
 }
 
 impl ManagedBy {
@@ -341,6 +343,7 @@ impl ManagedBy {
             Self::Mdm => "mdm",
             Self::AppStore => "app_store",
             Self::Softwareupdate => "softwareupdate",
+            Self::CreativeCloud => "creative_cloud",
         }
     }
 }

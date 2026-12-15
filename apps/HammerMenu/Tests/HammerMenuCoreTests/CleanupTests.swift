@@ -105,6 +105,158 @@ final class CleanupTests: XCTestCase {
         XCTAssertEqual(result.failedCount, 1)
     }
 
+    func testManualScanFindsNodeModulesUnderDevelopment() throws {
+        try write(
+            home.appendingPathComponent("Development/my-app/node_modules/left-pad/index.js"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            home.appendingPathComponent("Development/my-app/src/index.js"),
+            bytes: 1024,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let modules = try XCTUnwrap(scan.category("node-modules"))
+
+        XCTAssertEqual(modules.items.count, 1)
+        XCTAssertEqual(modules.items[0].title, "my-app/node_modules")
+        XCTAssertGreaterThan(modules.items[0].bytes, 0)
+    }
+
+    func testManualScanFindsSimulatorDevicesRuntimesAndDocker() throws {
+        let device = home.appendingPathComponent("Library/Developer/CoreSimulator/Devices/ABC-123")
+        try FileManager.default.createDirectory(at: device, withIntermediateDirectories: true)
+        let plist: [String: Any] = [
+            "name": "iPhone 15",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-17-2",
+        ]
+        let data = try PropertyListSerialization.data(
+            fromPropertyList: plist,
+            format: .xml,
+            options: 0
+        )
+        try data.write(to: device.appendingPathComponent("device.plist"))
+        try write(device.appendingPathComponent("data/disk.img"), bytes: 8192, age: 0)
+
+        try write(
+            home.appendingPathComponent(
+                "Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Info.plist"
+            ),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            home.appendingPathComponent(
+                "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw"
+            ),
+            bytes: 16384,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+
+        let devices = try XCTUnwrap(scan.category("simulator-devices"))
+        XCTAssertEqual(devices.items.first?.title, "iPhone 15 · iOS 17 2")
+
+        let runtimes = try XCTUnwrap(scan.category("simulator-runtimes"))
+        XCTAssertEqual(runtimes.items.first?.title, "iOS 17.2.simruntime")
+
+        let docker = try XCTUnwrap(scan.category("docker"))
+        XCTAssertEqual(docker.items.first?.title, "Docker disk image")
+    }
+
+    func testPackageCachesIncludeGradleAndMaven() throws {
+        try write(
+            home.appendingPathComponent(".gradle/caches/modules/file.bin"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            home.appendingPathComponent(".m2/repository/org/example/artifact.jar"),
+            bytes: 4096,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .blind)
+        let caches = try XCTUnwrap(scan.category("package-caches"))
+
+        XCTAssertTrue(caches.items.contains { $0.id.contains(".gradle/caches") })
+        XCTAssertTrue(caches.items.contains { $0.id.contains(".m2/repository") })
+    }
+
+    func testManualCategoriesAreGrouped() throws {
+        try write(
+            home.appendingPathComponent("Library/Caches/com.example/cache.bin"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            home.appendingPathComponent("Development/app/node_modules/pkg/index.js"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(home.appendingPathComponent(".Trash/old.txt"), bytes: 4096, age: 0)
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+
+        XCTAssertEqual(scan.category("caches")?.group, .system)
+        XCTAssertEqual(scan.category("node-modules")?.group, .developer)
+        XCTAssertEqual(scan.category("trash")?.group, .trash)
+    }
+
+    func testManualCategoriesDoNotOverlap() throws {
+        let files = [
+            "Library/Caches/com.example/cache.bin",
+            "Library/Caches/Homebrew/downloads/bottle.tar.gz",
+            "Library/Logs/app.log",
+            "Library/Developer/Xcode/DerivedData/App/Build/file.o",
+            "Library/Developer/Xcode/Archives/2024/App.xcarchive/Info.plist",
+            "Library/Developer/Xcode/iOS DeviceSupport/17.2/Symbols/file",
+            "Library/Developer/CoreSimulator/Devices/UUID/data/disk.img",
+            "Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime/Contents/Info.plist",
+            "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw",
+            "Development/app/node_modules/pkg/index.js",
+            ".gradle/caches/modules/file.bin",
+            ".m2/repository/org/example/artifact.jar",
+            ".Trash/old.txt",
+        ]
+
+        for path in files {
+            try write(home.appendingPathComponent(path), bytes: 4096, age: 0)
+        }
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        var targets: [String] = []
+
+        for category in scan.categories {
+            for item in category.items {
+                for target in item.targets {
+                    let path = target.standardizedFileURL.path
+
+                    for existing in targets {
+                        XCTAssertFalse(
+                            path == existing
+                                || path.hasPrefix(existing + "/")
+                                || existing.hasPrefix(path + "/"),
+                            "\(category.id) overlaps \(existing)"
+                        )
+                    }
+
+                    targets.append(path)
+                }
+            }
+        }
+    }
+
+    func testDiskSpaceReportsCapacity() throws {
+        let space = try XCTUnwrap(DiskSpace.current())
+
+        XCTAssertGreaterThan(space.totalBytes, 0)
+        XCTAssertGreaterThanOrEqual(space.freeBytes, 0)
+    }
+
     func testByteFormatting() {
         XCTAssertEqual(Format.bytes(0), "0 MB")
         XCTAssertFalse(Format.bytes(5_000_000).isEmpty)

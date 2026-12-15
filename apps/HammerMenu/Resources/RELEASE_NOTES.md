@@ -1,15 +1,25 @@
-# Hammer Control 0.3.8
+# Hammer Control 0.4.0
 
-### Added
+### Utilities
 
-- Native Posture panel in both editions. It shows the installed and target macOS, FileVault, firewall and SIP, with direct links to the macOS settings and a Check now action.
-- Hourly pq-doctor reports owned by the package. Community keeps a local report; Enterprise pushes the signed report to the control plane.
-- Enterprise in-app toasts and system notifications for checks, Enterprise downloads and update runs.
-- MacBook handoff link. An administrator creates a single-use setup link; the Mac user installs and enrolls without a Hammer Control account.
-- Devices can be filtered by posture issue, and each device timeline records posture changes such as Firewall Fail to Pass.
-- The OS current posture card shows the latest target macOS and the distribution of installed versions.
+- A new Utilities tab in both editions, with a reclaimable projection in GB and as a percentage of the disk.
+- Blind cleanup is the light, safe pass. It clears app caches, logs, Xcode build data and package caches older than a week, including Homebrew, npm, Yarn, pip, Cargo, Gradle and Maven. Trash, simulators, Docker, node_modules, archives and personal files stay untouched.
+- Manual cleanup is the deep, thorough pass. The list is grouped into System, Developer and Trash and includes simulator devices, simulator runtimes, Docker data, node_modules, Xcode archives, iOS device support and Trash. Every category opens to show its items before anything is removed.
+- Large files finds the biggest files in the home folder, shows a type breakdown, and removes the ones you select with a confirmation, progress and a toast.
+- Device health shows battery condition, maximum capacity, cycle count, temperature, storage use and SMART status as colour-coded rings, with a one-click Copy report.
+- Uninstaller removes an app and its leftovers in Application Support, Caches, Preferences, Saved State, Logs, Containers, HTTP storage, WebKit, Cookies, Application Scripts and LaunchAgents. Running apps must be quit first.
+- Startup items lists user agents, system agents, system daemons and Apple items, and lets you disable user agents in place.
 
-### Changed
+### Fixed
 
-- Add a MacBook explains the download path for members and the handoff path for administrators.
-- Jamf Now setup now follows Open Enrollment and Automated Device Enrollment instead of a CSV import.
+- Only a macOS update is treated as the OS target, so third-party app updates are no longer counted as OS updates.
+
+### Also in Community 0.4.0
+
+- A MacBook handoff link can be bound to one Mac by serial, so only that Mac can claim it.
+- The agent reports the chip, memory, startup disk, model detail and macOS version.
+- Onboarding is a single connect screen with no sidebar. Explore without connecting opens the full app.
+- Release notes render as Markdown, and closing the Enterprise window keeps the app running in the Dock.
+- Enterprise shows the update window with download and install progress, and Profile has a reconnect panel.
+- The agent honours the managed report and PQ intervals from the control plane and keeps report and check intervals separate.
+- Posture shows the full PQ report with fleet prevalence.

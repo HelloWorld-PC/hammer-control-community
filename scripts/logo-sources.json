@@ -884,6 +884,11 @@
     "source": "https://download.binarynights.com/ForkLift/ForkLift4.7.8.zip",
     "sha256": "02308a49f01d705f9c8dbe12954262587cefed3fceb2d3d681d801cd24ddfad4"
   },
+  "foxit-pdf-editor": {
+    "kind": "installer",
+    "source": "https://cdn01.foxitsoftware.com/pub/foxit/editor/desktop/mac/14.0.9/FoxitPDFEditor1409.L10N.Setup.pkg",
+    "sha256": "63b1a1b777d86d4485e33fd8baa2164b1c6198e4a66d0ce5106c77a73b1be584"
+  },
   "franz": {
     "kind": "installer",
     "source": "https://github.com/meetfranz/franz-6/releases/download/v6.12.1/Franz-arm64.dmg",
@@ -1083,6 +1088,16 @@
     "kind": "installer",
     "source": "https://github.com/vercel/hyper/releases/download/v3.4.1/Hyper-3.4.1-mac-arm64.zip",
     "sha256": "683792411d447ac52d8de66f14a681f6a9d26307833857d9afda44871bd647ae"
+  },
+  "ibm-aspera-connect": {
+    "kind": "installer",
+    "source": "https://delivery04-mul.dhe.ibm.com/sar/CMA/OSA/0csnb/0/ibm-aspera-connect_4.2.13.820_macOS_arm64.pkg",
+    "sha256": "df977db3b0262833b8f57c37b046855565a713fee48f5bbc59c0fc7d92b5a292"
+  },
+  "ibm-notifier": {
+    "kind": "installer",
+    "source": "https://github.com/IBM/mac-ibm-notifications/releases/download/v-3.2.4-b-136/IBM.Notifier.zip",
+    "sha256": "45702be4d99b88259efda76638a293ab07f74868b34a613d11de0cac505b0e88"
   },
   "ice": {
     "kind": "installer",
@@ -1503,6 +1518,11 @@
     "kind": "installer",
     "source": "https://github.com/microsoft/AzureStorageExplorer/releases/download/v1.47.1/StorageExplorer-darwin-arm64.zip",
     "sha256": "f02bea705f7ffbb7cd7020992e27f50833fac75e8da9b38fad1c23993d7b1e8e"
+  },
+  "microsoft-copilot": {
+    "kind": "installer",
+    "source": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/a2ed5996-22a2-4652-9598-5fa86c4dd25c/Copilot-159.0.4402.55.pkg",
+    "sha256": "e33366e9c2311bbeb1eb13448fd26bae0999c6d8e4a17ed34622342fe828a8c1"
   },
   "microsoft-edge": {
     "kind": "installer",
@@ -2378,6 +2398,11 @@
     "kind": "installer",
     "source": "https://downloads.tableau.com/esdalt/2026.3.2/TableauDesktop-2026-3-2-arm64.dmg",
     "sha256": "7f1c4bbf8cf86c052d937f4c764452271be47369b4e257e0dfeac42699dee08a"
+  },
+  "tableau-reader": {
+    "kind": "installer",
+    "source": "https://downloads.tableau.com/esdalt/2026.3.2/TableauReader-2026-3-2-arm64.pkg",
+    "sha256": "a1ed263c7ff998e5ba495d437918bc86e12585bf87a56a88f6f4685aa20d474a"
   },
   "tableplus": {
     "kind": "installer",

@@ -1,0 +1,24 @@
+id = "foxit-pdf-editor"
+name = "Foxit PDF Editor"
+bundle_id = "com.foxit-software.Foxit.PDF.Editor"
+install_path = "/Applications/Foxit PDF Editor.app"
+installer_type = "pkg"
+expected_team_id = "8GN47HTP75"
+
+vendor = "Foxit Software"
+homepage_url = "https://www.foxit.com/pdf-editor/"
+category = "productivity"
+tags = ["productivity", "pdf"]
+channel = "stable"
+
+sha256_universal = "b69de014795feb579932468b838c8b8ea355968a9b4ecd2597322d0ec7a13981"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/foxit-pdf-editor.png"
+logo_sha256 = "63b1a1b777d86d4485e33fd8baa2164b1c6198e4a66d0ce5106c77a73b1be584"
+[download_url]
+universal = "https://cdn01.foxitsoftware.com/pub/foxit/editor/desktop/mac/14.0.9/FoxitPDFEditor1409.L10N.Setup.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/foxit-pdf-editor.json"
+json_pointer = "/version"

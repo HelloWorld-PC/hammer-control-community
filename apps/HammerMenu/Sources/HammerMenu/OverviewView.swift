@@ -7,6 +7,7 @@ struct OverviewView: View {
     let onShowUpdates: () -> Void
     let onShowApps: () -> Void
     let onOpenSettings: () -> Void
+    var onInstall: (() -> Void)? = nil
 
     var body: some View {
         ScrollView {
@@ -176,7 +177,7 @@ struct OverviewView: View {
         let detail = upToDate
             ? "No pending app updates."
             : (deferred && model.nextDeferral != nil
-                ? "Next attempt \(Format.relative(model.nextDeferral))"
+                ? "Next attempt \(Format.timestamp(epoch: model.nextDeferral))"
                 : names(status))
 
         return HStack(alignment: .center, spacing: 14) {
@@ -200,13 +201,40 @@ struct OverviewView: View {
                     .lineLimit(2)
 
                 if let lastCheck = status.lastCheck {
-                    Text("Last check \(Format.relative(lastCheck))")
+                    Text("Last check \(Format.timestamp(epoch: lastCheck))")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }
             }
 
             Spacer(minLength: 0)
+
+            if !upToDate, let onInstall {
+                HStack(spacing: 6) {
+                    Button("Install now", action: onInstall)
+                        .buttonStyle(PrimaryActionButtonStyle())
+                        .controlSize(.small)
+
+                    Menu {
+                        ForEach(DeferPeriod.allCases) { period in
+                            Button("Defer \(period.label)") {
+                                model.deferUpdates(period: period)
+                            }
+                        }
+                    } label: {
+                        Label("Defer", systemImage: "clock")
+                            .font(.system(size: 10, weight: .medium))
+                    }
+                    .menuStyle(.borderlessButton)
+                    .controlSize(.small)
+                    .disabled(
+                        model.running ||
+                            model.deferring ||
+                            model.allPendingDeferred ||
+                            (status.deferralsLeft) == 0
+                    )
+                }
+            }
         }
         .padding(14)
         .background(
@@ -249,7 +277,7 @@ struct OverviewView: View {
             return "Not set"
         }
 
-        return Format.relative(next)
+        return Format.timestamp(epoch: next)
     }
 
     private func intervalLabel(_ status: StatusReport) -> String {
@@ -358,7 +386,7 @@ struct OverviewView: View {
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
 
-                        Text("Loaded \(Format.relative(catalog.loadedAt))")
+                        Text("Loaded \(Format.timestamp(epoch: catalog.loadedAt))")
                             .font(.system(size: 10))
                             .foregroundStyle(.tertiary)
                     }
@@ -405,7 +433,7 @@ struct OverviewView: View {
 
                             Spacer()
 
-                            Text(Format.relative(run.at))
+                            Text(Format.timestamp(epoch: run.at))
                                 .font(.system(size: 10))
                                 .foregroundStyle(.tertiary)
                         }
@@ -456,7 +484,7 @@ struct OverviewView: View {
 
                             Spacer()
 
-                            Text(Format.relative(lastReport))
+                            Text(Format.timestamp(epoch: lastReport))
                                 .font(.system(size: 10))
                                 .foregroundStyle(.primary)
                         }

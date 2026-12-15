@@ -1,0 +1,26 @@
+id = "8x8-work"
+name = "8x8 Work"
+bundle_id = "com.electron.8x8---virtual-office"
+install_path = "/Applications/8x8 Work.app"
+installer_type = "dmg"
+expected_team_id = "FC967L3QRG"
+
+vendor = "8x8"
+homepage_url = "https://docs.8x8.com/8x8WebHelp/8x8-work-for-desktop/Content/workd/about-the-app.htm"
+category = "communication"
+tags = ["communication", "voip"]
+channel = "stable"
+
+sha256_arm64 = "d4e4f48b8e2435fae53791efd6470a60513fbf904238bd18c1cee93c45eb2b1a"
+sha256_x86_64 = "8547534f528df8c48523a167678ba8cf23047e0f3a560ec0925a13d96c840230"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/8x8-work.png"
+logo_sha256 = "3b32abeac85bb9c5b9db0e414dd8ec690aa397ca0fb4fed225096b13a4eaed45"
+[download_url]
+arm64 = "https://work-desktop-assets.8x8.com/prod-publish/ga/work-arm64-dmg-v8.38.5-1.dmg"
+x86_64 = "https://work-desktop-assets.8x8.com/prod-publish/ga/work-dmg-v8.38.5-1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/8x8-work.json"
+json_pointer = "/version"

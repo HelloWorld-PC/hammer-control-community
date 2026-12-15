@@ -1,0 +1,24 @@
+id = "airtame"
+name = "Airtame"
+bundle_id = "com.airtame.airtame-application"
+install_path = "/Applications/Airtame.app"
+installer_type = "dmg"
+expected_team_id = "4TPSP88HN2"
+
+vendor = "Airtame"
+homepage_url = "https://airtame.com/"
+category = "utility"
+tags = ["utility", "screen-sharing"]
+channel = "stable"
+
+sha256_universal = "02dd90b93ea11de5c413d0ce5d4e96766f64695141f3edff714f42bff2bed8a1"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/airtame.png"
+logo_sha256 = "e4502799c33124810d280ca123238b6876d3b774dc7b7c9ba887a963f5733ccd"
+[download_url]
+universal = "https://downloads-cdn.airtame.com/app/latest/mac/Airtame-4.16.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/airtame.json"
+json_pointer = "/version"

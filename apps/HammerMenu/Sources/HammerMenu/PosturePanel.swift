@@ -38,20 +38,12 @@ struct PosturePanel: View {
                     )
                 }
 
-                Button {
-                    Task { await model.checkPostureNow() }
-                } label: {
-                    if model.checkingPosture {
-                        ProgressView()
-                            .controlSize(.small)
-                    } else {
-                        Label("Check now", systemImage: "arrow.clockwise")
-                            .font(.system(size: 10, weight: .medium))
-                    }
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(Brand.forge)
-                .disabled(model.checkingPosture || model.loading)
+                CheckNowButton(
+                    model: model,
+                    kind: .plain,
+                    size: .small,
+                    action: { await model.checkPostureNow() }
+                )
             }
 
             Card {
@@ -241,7 +233,7 @@ struct PosturePanel: View {
             return "Not checked yet"
         }
 
-        return "Checked \(Format.relative(Int(date.timeIntervalSince1970)))"
+        return "Checked \(Format.timestamp(date))"
     }
 
     private func openSettings(_ candidates: [String]) {

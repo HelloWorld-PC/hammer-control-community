@@ -103,7 +103,7 @@ struct AppDetailView: View {
 
                         Spacer()
 
-                        Text(Format.relative(until))
+                        Text(Format.timestamp(epoch: until))
                             .font(.system(size: 11))
                             .foregroundStyle(.primary)
                     }
@@ -188,7 +188,7 @@ struct AppDetailView: View {
             }
 
             if deferred, let until = update.deferUntil {
-                Text("Deferred \(Format.relative(until)).")
+                Text("Deferred until \(Format.timestamp(epoch: until)).")
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
             } else if update.deferralsLeft == 0 {
@@ -228,7 +228,7 @@ struct AppDetailView: View {
 
                                 Spacer()
 
-                                Text(Format.relative(entry.at))
+                                Text(Format.timestamp(epoch: entry.at))
                                     .font(.system(size: 9))
                                     .foregroundStyle(.tertiary)
                             }
@@ -260,7 +260,7 @@ struct AppDetailView: View {
         Installed: \(Format.version(update.installedVersion))
         Approved: \(Format.version(update.latestVersion))
         Deferrals left: \(update.deferralsLeft)
-        Deferred until: \(update.deferUntil.map { ISO8601DateFormatter().string(from: Date(timeIntervalSince1970: TimeInterval($0))) } ?? "not deferred")
+        Deferred until: \(update.deferUntil.map { Format.timestamp(epoch: $0) } ?? "not deferred")
         """
 
         let pasteboard = NSPasteboard.general

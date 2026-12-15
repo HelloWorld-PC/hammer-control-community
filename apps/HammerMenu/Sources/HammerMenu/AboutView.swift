@@ -162,8 +162,8 @@ struct AboutView: View {
 
             DividerLine()
 
-            licenseRow("Issued", license.issuedAt)
-            licenseRow("Expires", license.expiresAt)
+            licenseRow("Issued", Format.timestamp(iso: license.issuedAt))
+            licenseRow("Expires", Format.timestamp(iso: license.expiresAt))
             licenseRow("Features", "\(license.features.count) enabled")
         }
         .padding(12)

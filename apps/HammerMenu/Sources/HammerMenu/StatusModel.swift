@@ -1251,7 +1251,7 @@ final class StatusModel: ObservableObject {
             "Engine: \(Config.patchEngineBinary)",
             "Control plane: \(Config.hammerURL?.absoluteString ?? "not set")",
             "Config: \(Config.reportConfigURL.path)",
-            "Last checked: \(lastChecked.map { ISO8601DateFormatter().string(from: $0) } ?? "never")",
+            "Last checked: \(lastChecked.map { Format.timestamp($0) } ?? "never")",
         ]
 
         if let status {

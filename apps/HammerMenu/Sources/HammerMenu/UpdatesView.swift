@@ -19,25 +19,40 @@ struct UpdatesView: View {
                     }
 
                     ForEach(filtered(status.pendingUpdates)) { update in
-                        Button {
-                            onSelect(update)
-                        } label: {
-                            row(update)
-                                .hoverHighlight()
-                        }
-                        .buttonStyle(.plain)
-                        .contextMenu {
-                            ForEach(DeferPeriod.allCases) { period in
-                                Button("Defer \(period.label)") {
-                                    model.deferUpdates(appId: update.appId, period: period)
-                                }
-                                .disabled(
-                                    model.running ||
-                                        model.deferring ||
-                                        update.deferralsLeft == 0 ||
-                                        deferred(update)
-                                )
+                        HStack(spacing: 4) {
+                            Button {
+                                onSelect(update)
+                            } label: {
+                                row(update)
+                                    .hoverHighlight()
                             }
+                            .buttonStyle(.plain)
+
+                            Menu {
+                                ForEach(DeferPeriod.allCases) { period in
+                                    Button("Defer \(period.label)") {
+                                        model.deferUpdates(appId: update.appId, period: period)
+                                    }
+                                    .disabled(
+                                        model.running ||
+                                            model.deferring ||
+                                            update.deferralsLeft == 0 ||
+                                            deferred(update)
+                                    )
+                                }
+                            } label: {
+                                Image(systemName: "clock.arrow.circlepath")
+                                    .font(.system(size: 11, weight: .medium))
+                                    .frame(width: 24, height: 24)
+                            }
+                            .menuStyle(.borderlessButton)
+                            .help("Defer this update")
+                            .disabled(
+                                model.running ||
+                                    model.deferring ||
+                                    update.deferralsLeft == 0 ||
+                                    deferred(update)
+                            )
                         }
                     }
 
@@ -57,7 +72,7 @@ struct UpdatesView: View {
                             EmptyStateFact(
                                 icon: "clock",
                                 label: "Next check",
-                                value: Format.relative(model.status?.nextCheck)
+                                value: Format.timestamp(epoch: model.status?.nextCheck)
                             ),
                             EmptyStateFact(
                                 icon: "arrow.triangle.2.circlepath",
@@ -71,7 +86,8 @@ struct UpdatesView: View {
                             ),
                         ],
                         actionTitle: "Check now",
-                        action: { Task { await model.checkNow() } }
+                        action: { Task { await model.checkNow() } },
+                        actionLoading: model.loading
                     )
                 }
             }
@@ -152,7 +168,7 @@ struct UpdatesView: View {
                 .monospacedDigit()
 
                 if let until = update.deferUntil {
-                    Text("Deferred \(Format.relative(until))")
+                    Text("Deferred \(Format.timestamp(epoch: until))")
                         .font(.system(size: 9))
                         .foregroundStyle(.tertiary)
                 }

@@ -288,6 +288,7 @@ struct EmptyStatePanel: View {
     var facts: [EmptyStateFact] = []
     var actionTitle: String?
     var action: (() -> Void)?
+    var actionLoading = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
@@ -364,12 +365,20 @@ struct EmptyStatePanel: View {
 
             if let actionTitle, let action {
                 Button(action: action) {
-                    Text(actionTitle)
-                        .font(.system(size: 11, weight: .medium))
-                        .padding(.horizontal, 6)
+                    HStack(spacing: 6) {
+                        if actionLoading {
+                            ProgressView()
+                                .controlSize(.small)
+                        }
+
+                        Text(actionLoading ? "Checking…" : actionTitle)
+                            .font(.system(size: 11, weight: .medium))
+                    }
+                    .padding(.horizontal, 6)
                 }
                 .buttonStyle(PrimaryActionButtonStyle())
                 .controlSize(.small)
+                .disabled(actionLoading)
             }
         }
         .frame(maxWidth: .infinity)

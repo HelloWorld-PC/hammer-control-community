@@ -86,7 +86,7 @@ public struct CleanupResult: Sendable, Equatable {
 public enum CleanupPreset: String, Sendable, CaseIterable {
     /// Caches, logs and build leftovers only. Trash and personal files stay.
     case blind
-    /// Everything, including Trash, iPhone backups and Xcode archives.
+    /// Everything, including Trash and Xcode archives.
     case manual
 }
 
@@ -263,16 +263,6 @@ public struct CleanupScanner: Sendable {
                 systemImage: "archivebox",
                 isBlindSafe: false,
                 roots: [home.appendingPathComponent("Library/Developer/Xcode/Archives")],
-                minimumAge: 0,
-                excludes: []
-            ),
-            Spec(
-                id: "backups",
-                title: "iPhone backups",
-                detail: "Local device backups stored on this Mac.",
-                systemImage: "externaldrive",
-                isBlindSafe: false,
-                roots: [home.appendingPathComponent("Library/Application Support/MobileSync/Backup")],
                 minimumAge: 0,
                 excludes: []
             ),

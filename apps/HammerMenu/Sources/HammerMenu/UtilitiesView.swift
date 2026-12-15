@@ -76,7 +76,7 @@ struct UtilitiesView: View {
                 icon: "wand.and.stars",
                 title: "Blind cleanup",
                 detail:
-                    "Clears app caches, logs, Xcode build data and package caches older than a week. Trash, backups and personal files stay untouched.",
+                    "Clears app caches, logs, Xcode build data and package caches older than a week. Trash, archives and personal files stay untouched.",
                 action: "Scan and clean",
                 actionIcon: "sparkles"
             ) {
@@ -88,7 +88,7 @@ struct UtilitiesView: View {
                 icon: "list.bullet.rectangle",
                 title: "Choose what to clean",
                 detail:
-                    "Review every category, open it, and pick exactly what goes. Trash and iPhone backups are only removed when you select them.",
+                    "Review every category, open it, and pick exactly what goes. Trash is only removed when you select it.",
                 action: "Open the list",
                 actionIcon: "chevron.right"
             ) {
@@ -178,7 +178,7 @@ struct UtilitiesView: View {
             if let result = cleanup.result {
                 successCard(result, preset: .manual)
             } else if cleanup.scanning {
-                scanningCard("Measuring caches, logs, backups and Trash…")
+                scanningCard("Measuring caches, logs, archives and Trash…")
             } else if cleanup.cleaning {
                 cleaningCard
             } else if let scan = cleanup.scan {
@@ -194,7 +194,7 @@ struct UtilitiesView: View {
                     }
                     .background(cardBackground)
 
-                    Text("Trash and iPhone backups are only removed when you select them.")
+                    Text("Trash is only removed when you select it.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }

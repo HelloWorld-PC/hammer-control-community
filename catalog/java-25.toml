@@ -18,6 +18,9 @@ tags = ["developer-tools", "runtime", "jdk"]
 channel = "lts"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/java-25.png"
 logo_sha256 = "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+
+sha256_arm64 = "c44bf75f0ac5df11ee521a654bb5a0ee076afd443a1dc6ba44f1d9e45cfe6a32"
+sha256_x86_64 = "18c3ecee6bd4bc7aedfb4be196e303d337b951a3e8b0d62a4b4cd4e52aa0b995"
 [download_url]
 arm64 = "https://api.adoptium.net/v3/installer/latest/25/ga/mac/aarch64/jdk/hotspot/normal/eclipse"
 x86_64 = "https://api.adoptium.net/v3/installer/latest/25/ga/mac/x64/jdk/hotspot/normal/eclipse"

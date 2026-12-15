@@ -13,9 +13,10 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zap.png"
 logo_sha256 = "558c6a00397e06eacb3ef1a22bea0894c762fb3f6b94168fc2b347745c0853c9"
+last_verified_at = "2026-12-13"
+
 sha256_arm64 = "0a5828978d422b50b3c7b6a1c605a149d7c72b7019b4a1390a68ab8757f387b8"
 sha256_x86_64 = "c46cee2800a1889f955acc6fb699a94ebed7e1ab2ec064510487d316162226c0"
-last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_aarch64.dmg"
 x86_64 = "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1.dmg"

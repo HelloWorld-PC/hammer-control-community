@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proton-mail-bridge.png"
 logo_sha256 = "5d230de8b8902d279863dcd66fbaa0ebfcc137b61892eee5643a157664208b0a"
-sha256_universal = "e9d9a0edf7fc9cd6cd42d518bfebafa5c2b5657f39b54637d1f4cd85b0a45c61"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "e9d9a0edf7fc9cd6cd42d518bfebafa5c2b5657f39b54637d1f4cd85b0a45c61"
 [download_url]
 universal = "https://github.com/ProtonMail/proton-bridge/releases/download/v3.27.2/Bridge-Installer.dmg"
 

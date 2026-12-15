@@ -14,8 +14,9 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ente-auth.png"
 logo_sha256 = "4f80f7eecd59f29309258301e64ee2d16f8b3fac442c535f47c2085d5792a584"
-sha256_universal = "9c05d588b612d697f50d5b54cce1677cfac3c38a9aa32910279f68cd81f6c718"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "9c05d588b612d697f50d5b54cce1677cfac3c38a9aa32910279f68cd81f6c718"
 [download_url]
 universal = "https://github.com/ente/ente/releases/download/auth-v4.4.27/ente-auth-v4.4.27.dmg"
 

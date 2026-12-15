@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/platypus.png"
 logo_sha256 = "baf89222ac2e07c52af827e2757480a598f6b67df8f2d6376e0271a2297376c1"
-sha256_universal = "2fad132e717e6543b41e5e7aeb357e8846baf8c9f3b3cb2919dc0f5eec3de415"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "2fad132e717e6543b41e5e7aeb357e8846baf8c9f3b3cb2919dc0f5eec3de415"
 [download_url]
 universal = "https://sveinbjorn.org/files/software/platypus/platypus5.5.0.zip"
 

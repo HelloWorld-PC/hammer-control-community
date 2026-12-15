@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/loop.png"
 logo_sha256 = "88fdc659997a6addf281e780fb1f8c16cf820a7a4621b85abcb402a240dd1a6f"
-sha256_universal = "514e97faab3843cdfb8b1859b91333704639a1a2ce580e4f684d75efe007d386"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "514e97faab3843cdfb8b1859b91333704639a1a2ce580e4f684d75efe007d386"
 [download_url]
 universal = "https://github.com/MrKai77/Loop/releases/download/1.4.2/Loop.zip"
 

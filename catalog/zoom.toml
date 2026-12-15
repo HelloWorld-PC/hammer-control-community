@@ -18,6 +18,8 @@ relaunch_apps = ["Zoom"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoom.png"
 logo_sha256 = "97f241831e052e54a78e69c6abc71181219b0a003155068ee546b6d38812201b"
+
+sha256_universal = "f880af3051cdc08a89d94575227570fe2d7d7a155ca7632be7fe66598de8a089"
 [download_url]
 universal = "https://zoom.us/client/latest/ZoomInstallerIT.pkg"
 

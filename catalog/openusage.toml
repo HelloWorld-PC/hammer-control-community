@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openusage.png"
 logo_sha256 = "e35eae92dee7b5a32eb2e403a2e655950b73cbbbb8efc44b039fcfeedf0e7e49"
-sha256_universal = "8992f3033bd542b5554898d9eae02b31e40bdc72c59cd093a885df2b41f1e3d6"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "8992f3033bd542b5554898d9eae02b31e40bdc72c59cd093a885df2b41f1e3d6"
 [download_url]
 universal = "https://github.com/robinebers/openusage/releases/download/v0.8.2/OpenUsage-0.8.2.dmg"
 

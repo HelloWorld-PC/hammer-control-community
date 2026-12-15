@@ -7,7 +7,6 @@ install_path = "/Applications/Thunderbird.app"
 installer_type = "dmg"
 expected_team_id = "43AQ936H96"
 
-sha256_universal = "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832"
 last_verified_at = "2026-12-13"
 vendor = "MZLA Technologies"
 homepage_url = "https://www.thunderbird.net/en-US/"
@@ -17,6 +16,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thunderbird.png"
 logo_sha256 = "1b10a6a9e8dabce9a1c82cebc58ef8aa10ed185c77c82d69d1f1b6e89adc63b4"
+
+sha256_universal = "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832"
 [download_url]
 universal = "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg"
 

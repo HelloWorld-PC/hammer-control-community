@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/quicklook-video.png"
 logo_sha256 = "3034d2acceeb3af7d73c43d10a18fa4d9543ae5732019e750cb568d89778aad9"
-sha256_universal = "a90cf4c46b225d5e37ecd9f3387b6ac117989e94660c870dff14d1aa0060bca8"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "a90cf4c46b225d5e37ecd9f3387b6ac117989e94660c870dff14d1aa0060bca8"
 [download_url]
 universal = "https://github.com/Marginal/QuickLookVideo/releases/download/rel-314/QLVideo_314.dmg"
 

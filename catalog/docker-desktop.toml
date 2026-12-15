@@ -7,8 +7,6 @@ install_mode = "update_only"
 expected_team_id = "9BNSXJN65R"
 blocking_processes = ["Docker Desktop", "Docker"]
 
-sha256_arm64 = "c9a34fff8702323ded38d525421d4f3e95530413f7ce540f975d1713193f4567"
-sha256_x86_64 = "8d1ae815ade25846b8d886bd5925b1552543cb74866a54062c29dee0588e8a65"
 last_verified_at = "2026-12-13"
 vendor = "Docker"
 homepage_url = "https://www.docker.com/products/docker-desktop"
@@ -21,6 +19,9 @@ relaunch_apps = ["Docker"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/docker-desktop.png"
 logo_sha256 = "0042c780b89fcde278d75e79cbc1920b593f4d6f3e2d74ac6e19607c2ab97af8"
+
+sha256_arm64 = "c9a34fff8702323ded38d525421d4f3e95530413f7ce540f975d1713193f4567"
+sha256_x86_64 = "8d1ae815ade25846b8d886bd5925b1552543cb74866a54062c29dee0588e8a65"
 [download_url]
 arm64 = "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg"
 x86_64 = "https://desktop.docker.com/mac/main/amd64/247973/Docker.dmg"

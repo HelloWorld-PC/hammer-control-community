@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macpacker.png"
 logo_sha256 = "5a5321d52e15ab8c9896be79d651b161e7f0747d484ad10953a44374a035faf3"
-sha256_universal = "3427070585a3aa1d63d42a06f6b4be2da134c30a30c974d379c7cabc039c7014"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "3427070585a3aa1d63d42a06f6b4be2da134c30a30c974d379c7cabc039c7014"
 [download_url]
 universal = "https://github.com/sarensw/MacPacker/releases/download/v1.4.0/MacPacker_v1.4.0.zip"
 

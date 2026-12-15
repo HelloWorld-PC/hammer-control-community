@@ -7,7 +7,6 @@ install_mode = "update_only"
 expected_team_id = "73YQY62QM3"
 blocking_processes = ["DisplayLink Manager"]
 
-sha256_universal = "e03be516a4046a735acf7d378276b155bd565259db83cbcfcf7352a8d686060a"
 last_verified_at = "2026-12-13"
 vendor = "Synaptics"
 homepage_url = "https://www.synaptics.com/products/displaylink-graphics"
@@ -17,6 +16,8 @@ channel = "stable"
 requires_restart = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/displaylink.png"
 logo_sha256 = "5e9cb8d25f8c37fdf3c088467b9e4bfda700239fa12114d8ab8907611e8745f6"
+
+sha256_universal = "e03be516a4046a735acf7d378276b155bd565259db83cbcfcf7352a8d686060a"
 [download_url]
 universal = "https://www.synaptics.com/sites/default/files/exe_files/2026-12/DisplayLink%20Manager%20Graphics%20Connectivity18-EXE.pkg"
 

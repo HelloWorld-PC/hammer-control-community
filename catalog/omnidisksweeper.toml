@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnidisksweeper.png"
 logo_sha256 = "9373e5ce437ae633d5904e9d8d84a3904d6eb5d74080baafec10ad86920b5b85"
-sha256_universal = "cea5153769290a17c11c58696ac9e32423e4128cec6565ef9a9b5f2c73b0df5c"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "cea5153769290a17c11c58696ac9e32423e4128cec6565ef9a9b5f2c73b0df5c"
 [download_url]
 universal = "https://downloads.omnigroup.com/software/macOS/11/OmniDiskSweeper-1.16.dmg"
 

@@ -15,9 +15,10 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mockoon.png"
 logo_sha256 = "9c80bb59c7b081b525996778835dad5746f15376aec6c31a37103690c2cc945b"
+last_verified_at = "2026-12-13"
+
 sha256_arm64 = "0f1a41b56d7b67474854c2f65fed638f6975a84535db469225da84aa3dadad8f"
 sha256_x86_64 = "affa5fa2ff309d499d0ef684ca404d81fe64dca07afda597dec1ae3a3c392312"
-last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon.setup.9.11.0.arm64.dmg"
 x86_64 = "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon.setup.9.11.0.x64.dmg"

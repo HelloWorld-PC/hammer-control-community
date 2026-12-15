@@ -6,7 +6,6 @@ installer_type = "dmg"
 expected_team_id = "WDNLXAD4W8"
 blocking_processes = ["UTM"]
 
-sha256_universal = "1a76ddcf61ab424a5ae1d1b68a16a9b2e84b748716afce905ee77740d8e86127"
 last_verified_at = "2026-12-13"
 vendor = "UTM"
 homepage_url = "https://mac.getutm.app/"
@@ -15,6 +14,8 @@ tags = ["developer-tools", "virtualization"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/utm.png"
 logo_sha256 = "bc299e6de6ad42ad6085730bcee3d058605b95e096fcc5816a85a0f994af7e18"
+
+sha256_universal = "1a76ddcf61ab424a5ae1d1b68a16a9b2e84b748716afce905ee77740d8e86127"
 [download_url]
 universal = "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.dmg"
 

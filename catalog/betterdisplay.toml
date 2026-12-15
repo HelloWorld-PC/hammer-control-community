@@ -7,7 +7,6 @@ install_path = "/Applications/BetterDisplay.app"
 installer_type = "dmg"
 expected_team_id = "299YSU96J7"
 
-sha256_universal = "1fc9a4b5d6622e93e3cecfffb37d7389c44e05d4c55a4872d62051b1db1c4030"
 last_verified_at = "2026-12-14"
 vendor = "BetterDisplay"
 homepage_url = "https://betterdisplay.pro/"
@@ -17,6 +16,8 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/betterdisplay.png"
 logo_sha256 = "abe9dfbd4c847a1b6ff9166da1c54cf1bad1666ce84eb317ab4382ba9e77a55f"
+
+sha256_universal = "1fc9a4b5d6622e93e3cecfffb37d7389c44e05d4c55a4872d62051b1db1c4030"
 [download_url]
 universal = "https://github.com/waydabber/BetterDisplay/releases/download/v5.4.1/BetterDisplay-v5.4.1.dmg"
 

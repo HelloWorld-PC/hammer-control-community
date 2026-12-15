@@ -11,10 +11,11 @@ category = "utility"
 tags = ["utility", "usb", "diagnostics"]
 channel = "stable"
 
-sha256_universal = "7a018941f6588da240bb34a98cce4f2ec98a16c9521d57c142c816a09fd5d418"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/whatcable.png"
 logo_sha256 = "d86a29bf367d78e0bf3f45f2bb2dbd9632f3fd52a79acfd77b8905c884724091"
+
+sha256_universal = "7a018941f6588da240bb34a98cce4f2ec98a16c9521d57c142c816a09fd5d418"
 [download_url]
 universal = "https://github.com/darrylmorley/whatcable/releases/download/v1.5.1/WhatCable.zip"
 

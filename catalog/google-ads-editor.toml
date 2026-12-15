@@ -16,6 +16,8 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-ads-editor.png"
 logo_sha256 = "1ed53281e808b846c126fc96fa1974a27f60bed9efedfc0999a85d26ebbb0d9c"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "b2af924406750a4b9ae7e633dcf2d3839940e7bc08e8f34e828420d5bf88a9c5"
 [download_url]
 universal = "https://dl.google.com/adwords_editor/Google_AdWords_Editor.dmg"
 

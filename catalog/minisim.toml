@@ -14,8 +14,9 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/minisim.png"
 logo_sha256 = "d904639517b3e4aee472c322e28c2db01cc264b0c02aec5345bef8aa7c0011c9"
-sha256_universal = "b6af5775f0afb1b3c12a438fc35c1f4207a87341fbd39e256e6d3fbfa5aca64d"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "b6af5775f0afb1b3c12a438fc35c1f4207a87341fbd39e256e6d3fbfa5aca64d"
 [download_url]
 universal = "https://github.com/okwasniewski/MiniSim/releases/download/v0.10.0/MiniSim.app.zip"
 

@@ -14,6 +14,9 @@ channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/miro.png"
 logo_sha256 = "3037c423534a950ad92590a6e05fad6260237d6a68f4d89383c7cabb34c01c75"
 last_verified_at = "2026-12-13"
+
+sha256_arm64 = "dede0270e9e03249d33b97be2a06dcd488a896deb7a1f5cbc55aaaf8ca6e0a8b"
+sha256_x86_64 = "45fc3eac0907522fb6f67242ba85711d3b49a7ec980f48c067114d004ff46464"
 [download_url]
 arm64 = "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg"
 x86_64 = "https://desktop.miro.com/platforms/darwin/Install-Miro.dmg"

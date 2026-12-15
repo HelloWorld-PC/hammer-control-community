@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lunar.png"
 logo_sha256 = "e4e9223e21a9e264e80f44937e601a12f93e630ab85fffe01a9f942dd4b09909"
-sha256_universal = "2fd0961e4d58ad95ee5529f2c6e05d6999cd3fb2d511b77d3cbcbfbdbb74d686"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "2fd0961e4d58ad95ee5529f2c6e05d6999cd3fb2d511b77d3cbcbfbdbb74d686"
 [download_url]
 universal = "https://files.lunar.fyi/releases/Lunar-6.11.3.dmg"
 

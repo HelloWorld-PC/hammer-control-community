@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macpass.png"
 logo_sha256 = "2059d8b7d88f5ebdbf9baf62cc209f573fd16ca600ee9b0606979df6b0eb09bc"
-sha256_universal = "1e130f5322329ee75ed39c921ed4ea366101cd4bfb5c495d15735db90b961a73"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "1e130f5322329ee75ed39c921ed4ea366101cd4bfb5c495d15735db90b961a73"
 [download_url]
 universal = "https://github.com/MacPass/MacPass/releases/download/0.8.2/MacPass-0.8.2.zip"
 

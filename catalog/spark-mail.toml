@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/spark-mail.png"
 logo_sha256 = "2cf3a43d61bd54ea78cbdcf18e951dfc8f312e7247afc46c022f7f01093259ce"
-sha256_universal = "c2a131fbf4d4a4172fab1e9078955a22917ff514f2655d990184a155f1311c88"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "c2a131fbf4d4a4172fab1e9078955a22917ff514f2655d990184a155f1311c88"
 [download_url]
 universal = "https://downloads.sparkmailapp.com/Spark3/mac/dist/3.33.3.141967/Spark.zip"
 

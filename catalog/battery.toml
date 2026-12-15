@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/battery.png"
 logo_sha256 = "c361673a93862fb0c230e25a2b014b86b3bdb6307da4e954a5a840dc4e1a4e06"
-sha256_arm64 = "4510a3c3fc772f57a1a7fa595604002458120b55b83364edb98b762d4e19ab14"
 last_verified_at = "2026-12-13"
+
+sha256_arm64 = "4510a3c3fc772f57a1a7fa595604002458120b55b83364edb98b762d4e19ab14"
 [download_url]
 arm64 = "https://github.com/actuallymentor/battery/releases/download/v1.4.0/battery-1.4.0-mac-arm64.zip"
 

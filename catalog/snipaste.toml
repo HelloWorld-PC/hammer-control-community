@@ -13,8 +13,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/snipaste.png"
 logo_sha256 = "4fd7077ccfc1b43bb1829527c796f7102eb81fb065c693c913a7ceb4f2b45916"
-sha256_universal = "a2287838889e7b1734a65d952bae5ef7f479bdc163d0c31be91859bca120fd3e"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "a2287838889e7b1734a65d952bae5ef7f479bdc163d0c31be91859bca120fd3e"
 [download_url]
 universal = "https://download.snipaste.com/archives/Snipaste-2.11.3.dmg"
 

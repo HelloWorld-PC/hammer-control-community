@@ -11,11 +11,12 @@ category = "developer_tool"
 tags = ["developer-tools", "editor"]
 channel = "stable"
 
-sha256_arm64 = "2e245da9818d523b74055cf954cbd291e7c54fcd3a504d476f85cbf80f163a7a"
-sha256_x86_64 = "844a7b5f6b3a6938857cd5dc7b4c6bffb220b1a95cb467a3d9b85be8e74ff4a9"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/010-editor.png"
 logo_sha256 = "ab63eb4aa919e4019402544edb511b45ee82226a07fbf6d8f3b2b3cc8cfe2a2f"
+
+sha256_arm64 = "2e245da9818d523b74055cf954cbd291e7c54fcd3a504d476f85cbf80f163a7a"
+sha256_x86_64 = "844a7b5f6b3a6938857cd5dc7b4c6bffb220b1a95cb467a3d9b85be8e74ff4a9"
 [download_url]
 arm64 = "https://download.sweetscape.com/010EditorMacARM64Installer17.0.3.dmg"
 x86_64 = "https://download.sweetscape.com/010EditorMac64Installer17.0.3.dmg"

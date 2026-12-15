@@ -20,6 +20,8 @@ relaunch_apps = ["Warp"]
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/warp.png"
 logo_sha256 = "3543ca8f42ca08f2df98634782992a01364db5264ed21a816ee55c85a7377c5c"
+
+sha256_universal = "727a732973121f3d23c1c766b73418e5290ac00672eb95201cfbf087799d0c94"
 [download_url]
 universal = "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg"
 

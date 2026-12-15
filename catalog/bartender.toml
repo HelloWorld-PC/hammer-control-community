@@ -14,8 +14,9 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bartender.png"
 logo_sha256 = "8192eef73728857a051ed972afcde8dc87e32a14734d2952f93913b85acd3652"
-sha256_universal = "e71e44ddc419a442096fa4206bef70cd91069c19ccd98f89ed81eb45d7ea15e7"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "e71e44ddc419a442096fa4206bef70cd91069c19ccd98f89ed81eb45d7ea15e7"
 [download_url]
 universal = "https://downloads.macbartender.com/Bartender7/updates/7-3-0/Bartender%207.zip"
 

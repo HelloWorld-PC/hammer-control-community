@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bezel.png"
 logo_sha256 = "fe9e4ef4ea2cd057da07ef44cfd5da74fd522ba422028e05ea1a7cd833f975c1"
-sha256_universal = "614fad7ba57aec2e59b36c14e3838980f5c264b3d7e557c9f4bf08900d3a010c"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "614fad7ba57aec2e59b36c14e3838980f5c264b3d7e557c9f4bf08900d3a010c"
 [download_url]
 universal = "https://download.nonstrict.eu/bezel/Bezel-5.6.0.zip"
 

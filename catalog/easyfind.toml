@@ -14,8 +14,9 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/easyfind.png"
 logo_sha256 = "3fefab44cb60b9729dd23d785d026bed412259f26f576dbe17aeb6c5fa35c748"
-sha256_universal = "4cc13fc5ff8eec0a217e4058078caf7bb6af3bf332a09a779738613790731a11"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "4cc13fc5ff8eec0a217e4058078caf7bb6af3bf332a09a779738613790731a11"
 [download_url]
 universal = "https://download.devontechnologies.com/download/freeware/easyfind/6.0/EasyFind.app.zip"
 

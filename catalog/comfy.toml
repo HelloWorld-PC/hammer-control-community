@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/comfy.png"
 logo_sha256 = "d97ae182d97e3730f18443b762d245b4f87756fc6df838184867d1c084d17303"
-sha256_arm64 = "cf71766e330726093951013d32e5d8c5466e0b3587b9999cd36ad6b0f250c0ba"
 last_verified_at = "2026-12-13"
+
+sha256_arm64 = "cf71766e330726093951013d32e5d8c5466e0b3587b9999cd36ad6b0f250c0ba"
 [download_url]
 arm64 = "https://download.todesktop.com/241012ess7yxs0e/Comfy%20Desktop%201.2.5%20-%20Build%202612089j3jd34zh-arm64-mac.zip"
 

@@ -14,9 +14,10 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jasp.png"
 logo_sha256 = "a8e09dd1ae952ba5bf3884a5f1f3d756bce4c7b1ae072d930f65040b5ab1f246"
+last_verified_at = "2026-12-13"
+
 sha256_arm64 = "f67c1279c40440ee94860382866fc5681756d08c3338d95f52d87faff3a0afec"
 sha256_x86_64 = "b78dc537bfcc26d068efe0f25a1737429208bb28f6a3c568aacc8d13878866d2"
-last_verified_at = "2026-12-13"
 [download_url]
 arm64 = "https://github.com/jasp-stats/jasp-desktop/releases/download/v0.99.0/JASP-0.99.0.0-macOS-arm64.dmg"
 x86_64 = "https://github.com/jasp-stats/jasp-desktop/releases/download/v0.99.0/JASP-0.99.0.0-macOS-x86_64.dmg"

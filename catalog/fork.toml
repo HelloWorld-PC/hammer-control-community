@@ -15,8 +15,9 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fork.png"
 logo_sha256 = "582d3106f023c62ca634ee28adb83bd4f5900d16cde6d2055809c60b1b767eeb"
-sha256_universal = "7eb22a27a11f017d5b3ffac4650ac1eb47162bf851ff43e4425e913303222571"
 last_verified_at = "2026-12-13"
+
+sha256_universal = "7eb22a27a11f017d5b3ffac4650ac1eb47162bf851ff43e4425e913303222571"
 [download_url]
 universal = "https://cdn.fork.dev/mac/Fork-2.70.2.dmg"
 

@@ -11,10 +11,11 @@ category = "productivity"
 tags = ["productivity", "finance", "trading"]
 channel = "stable"
 
-sha256_universal = "cdad82143590dcdf82efcd9e7f0cb4c994d331cb3bc76c7a96362910d02d3c23"
 last_verified_at = "2026-12-13"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tradingview.png"
 logo_sha256 = "e3a0d628faa6cb6f3bdf7039ec6c6d187c59ba2e260580bac61268e2c75e789b"
+
+sha256_universal = "cdad82143590dcdf82efcd9e7f0cb4c994d331cb3bc76c7a96362910d02d3c23"
 [download_url]
 universal = "https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg"
 

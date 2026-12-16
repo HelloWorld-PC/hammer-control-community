@@ -10,6 +10,7 @@ struct EnterpriseWindowView: View {
     @State private var selectedUpdate: PendingUpdate?
     @State private var showRunConfirmation = false
     @State private var showEnterpriseUpdate = false
+    @State private var checkingRelease = false
 
     enum Section: String, CaseIterable, Identifiable {
         case overview
@@ -128,6 +129,51 @@ struct EnterpriseWindowView: View {
         return "Install \(Format.count(count, "update"))?"
     }
 
+    private var releaseStatus: String {
+        if model.installingUpdate {
+            return "Downloading update"
+        }
+
+        if checkingRelease {
+            return "Checking for a new version…"
+        }
+
+        if model.enterpriseUpdateAvailable, let release = model.latestEnterpriseRelease {
+            return "Update to v\(release.version)"
+        }
+
+        return "You are up to date"
+    }
+
+    private func checkForRelease() {
+        guard !checkingRelease, !model.installingUpdate else {
+            return
+        }
+
+        checkingRelease = true
+
+        Task {
+            await model.refreshEnterpriseRelease()
+            checkingRelease = false
+
+            if let release = model.latestEnterpriseRelease,
+               VersionComparator.compare(release.version, Brand.version) == .orderedDescending
+            {
+                model.showToast(
+                    title: "Update available",
+                    detail: "v\(release.version) is ready to download.",
+                    kind: .info
+                )
+            } else {
+                model.showToast(
+                    title: "You are up to date",
+                    detail: "v\(Brand.version) is the latest version.",
+                    kind: .success
+                )
+            }
+        }
+    }
+
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 8) {
@@ -228,36 +274,53 @@ struct EnterpriseWindowView: View {
                         .monospacedDigit()
                         .foregroundStyle(.tertiary)
 
+                    if model.enterpriseUpdateAvailable,
+                       let release = model.latestEnterpriseRelease
+                    {
+                        Image(systemName: "arrow.right")
+                            .font(.system(size: 8, weight: .semibold))
+                            .foregroundStyle(.tertiary)
+
+                        Text("v\(release.version)")
+                            .font(.system(size: 9, weight: .semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(Brand.forge)
+                    }
+
                     Spacer()
 
-                    if model.enterpriseUpdateAvailable || model.installingUpdate {
-                        Button {
+                    Button {
+                        if model.enterpriseUpdateAvailable || model.installingUpdate {
                             showEnterpriseUpdate = true
-                        } label: {
+                        } else {
+                            checkForRelease()
+                        }
+                    } label: {
+                        if checkingRelease {
+                            ProgressView()
+                                .controlSize(.mini)
+                        } else {
                             Image(systemName: "arrow.triangle.2.circlepath")
                                 .font(.system(size: 10, weight: .medium))
                         }
-                        .buttonStyle(.plain)
-                        .foregroundStyle(Brand.forge)
-                        .help("Update available")
-                        .disabled(model.installingUpdate)
-                    } else {
-                        Image(systemName: "checkmark.circle")
-                            .font(.system(size: 10, weight: .medium))
-                            .foregroundStyle(.tertiary)
-                            .help("You are on the latest Enterprise version")
                     }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(
+                        model.enterpriseUpdateAvailable ? Brand.forge : Color.secondary
+                    )
+                    .help(
+                        model.enterpriseUpdateAvailable
+                            ? "Update to v\(model.latestEnterpriseRelease?.version ?? "the latest version")"
+                            : "Check for a new version"
+                    )
+                    .disabled(model.installingUpdate || checkingRelease)
                 }
 
-                Text(
-                    model.installingUpdate
-                        ? "Downloading update"
-                        : (model.enterpriseUpdateAvailable
-                            ? "Update available"
-                            : "You are up to date")
-                )
-                .font(.system(size: 9))
-                .foregroundStyle(.tertiary)
+                Text(releaseStatus)
+                    .font(.system(size: 9))
+                    .foregroundStyle(
+                        model.enterpriseUpdateAvailable ? Brand.forge : Color.secondary
+                    )
             }
             .padding(14)
         }

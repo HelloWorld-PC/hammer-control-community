@@ -1,0 +1,27 @@
+id = "folx"
+name = "Folx"
+bundle_id = "com.eltima.Folx3"
+install_path = "/Applications/Folx.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "XS85JU6YZ3"
+
+vendor = "Eltima"
+homepage_url = "https://mac.eltima.com/download-manager.html"
+category = "utility"
+tags = ["utility", "download-manager"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/folx.png"
+logo_sha256 = "d4308594a83028d931add7947a7fb5db56bb99f1c8f034809c931f39e9119c27"
+
+sha256_universal = "5533458b2d767aeb043b2676ad710f6d9236de8d1a9dc02994114c30cf6f02be"
+
+[download_url]
+universal = "https://cdn.electronic.us/products/folx/mac/download/downloader_mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/folx.json"
+json_pointer = "/version"

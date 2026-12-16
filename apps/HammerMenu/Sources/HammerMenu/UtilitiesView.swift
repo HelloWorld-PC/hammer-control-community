@@ -563,22 +563,16 @@ struct UtilitiesView: View {
             Button {
                 toggleCategory(category)
             } label: {
-                Image(
-                    systemName: isCategorySelected(category)
-                        ? "checkmark.circle.fill"
-                        : "circle"
-                )
-                .font(.system(size: 15))
-                .foregroundStyle(
-                    isCategorySelected(category) ? Brand.forge : Color.secondary.opacity(0.5)
-                )
+                Image(systemName: categorySelectionSymbol(category))
+                    .font(.system(size: 15))
+                    .foregroundStyle(
+                        isCategorySelected(category) || isCategoryPartiallySelected(category)
+                            ? Brand.forge
+                            : Color.secondary.opacity(0.5)
+                    )
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(
-                isCategorySelected(category)
-                    ? "Deselect \(category.title)"
-                    : "Select \(category.title)"
-            )
+            .accessibilityLabel(categorySelectionLabel(category))
 
             Button {
                 categoryReturn = .manual
@@ -849,6 +843,36 @@ struct UtilitiesView: View {
 
     private var selectedBytes: Int64 {
         selectedItems.reduce(0) { $0 + $1.bytes }
+    }
+
+    private func isCategoryPartiallySelected(_ category: CleanupCategory) -> Bool {
+        let selected = category.items.filter { cleanup.selected.contains($0.id) }.count
+
+        return selected > 0 && selected < category.items.count
+    }
+
+    private func categorySelectionSymbol(_ category: CleanupCategory) -> String {
+        if isCategorySelected(category) {
+            return "checkmark.circle.fill"
+        }
+
+        if isCategoryPartiallySelected(category) {
+            return "minus.circle.fill"
+        }
+
+        return "circle"
+    }
+
+    private func categorySelectionLabel(_ category: CleanupCategory) -> String {
+        if isCategorySelected(category) {
+            return "Deselect \(category.title)"
+        }
+
+        if isCategoryPartiallySelected(category) {
+            return "Select all of \(category.title), partially selected"
+        }
+
+        return "Select \(category.title)"
     }
 
     private func isCategorySelected(_ category: CleanupCategory) -> Bool {

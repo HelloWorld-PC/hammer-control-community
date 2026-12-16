@@ -271,12 +271,12 @@ struct ProfileView: View {
     }
 
     private var organizationName: String {
-        if let enrollment = model.enrollment {
-            return enrollment.organization.name
-        }
-
         if case .licensed(let license) = model.licenseState {
             return license.organization
+        }
+
+        if let enrollment = model.enrollment {
+            return enrollment.organization.name
         }
 
         return "Not connected"
@@ -296,7 +296,7 @@ struct ProfileView: View {
 
     private func organization(_ enrollment: Enrollment) -> some View {
         section("Organization and user") {
-            row("Organization", enrollment.organization.name)
+            row("Organization", organizationName)
             row("Organization ID", enrollment.organization.publicId, copy: true)
 
             if let user = enrollment.user {

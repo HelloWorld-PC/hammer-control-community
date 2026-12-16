@@ -756,12 +756,45 @@ final class StatusModel: ObservableObject {
             try? Self.writeLicense(verified)
             UserDefaults.standard.set(false, forKey: licenseRevokedKey)
             refreshEdition()
+            syncEnrollmentOrganizationName()
         case 401, 403:
             UserDefaults.standard.set(true, forKey: licenseRevokedKey)
             refreshEdition()
         default:
             break
         }
+    }
+
+    /// The enrollment file is a snapshot from claim time. When the signed
+    /// license carries a newer organization name, keep the file in step.
+    private func syncEnrollmentOrganizationName() {
+        guard case .licensed(let license) = licenseState,
+              let enrollment,
+              enrollment.organization.name != license.organization
+        else {
+            return
+        }
+
+        let updated = Enrollment(
+            organization: Enrollment.Organization(
+                name: license.organization,
+                publicId: enrollment.organization.publicId
+            ),
+            user: enrollment.user,
+            environment: enrollment.environment,
+            controlPlaneURL: enrollment.controlPlaneURL,
+            dashboardURL: enrollment.dashboardURL,
+            ingestToken: enrollment.ingestToken,
+            catalogURL: enrollment.catalogURL,
+            catalogPQPublicKey: enrollment.catalogPQPublicKey,
+            checkIntervalHours: enrollment.checkIntervalHours,
+            reportIntervalMinutes: enrollment.reportIntervalMinutes,
+            pqReportIntervalMinutes: enrollment.pqReportIntervalMinutes,
+            enrolledAt: enrollment.enrolledAt
+        )
+
+        try? EnrollmentStore.save(updated)
+        self.enrollment = updated
     }
 
     func refreshLaunchAtLogin() {

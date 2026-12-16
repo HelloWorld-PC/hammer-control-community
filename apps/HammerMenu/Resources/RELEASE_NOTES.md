@@ -1,10 +1,5 @@
-# Hammer Control 0.4.3
-
-### Changed
-
-- The update window, release notes and changelog render Markdown headings, bullets and inline styles instead of raw text.
-- The update window uses forge orange for the release notes link, download button, progress bar, percentage and error message, with a soft glow and animated progress.
+# Hammer Control 0.4.4
 
 ### Fixed
 
-- Update failures show the real message instead of `HammerMenu.UpdateInstallError error 1`.
+- The updater reads the version from a product archive's `Distribution` file and falls back to the nested component package. The Enterprise package has no top-level `PackageInfo`, so the version check failed and the update stopped with a generic error.

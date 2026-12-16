@@ -259,15 +259,6 @@ struct EnterpriseWindowView: View {
                         .foregroundStyle(.tertiary)
                 }
 
-                Button {
-                    model.openHammerControl()
-                } label: {
-                    Label("Open dashboard", systemImage: "safari")
-                        .font(.system(size: 10, weight: .medium))
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(Brand.forge)
-
             }
             .padding(14)
         }

@@ -41,6 +41,8 @@ public struct DockerResource: Identifiable, Sendable, Equatable {
     public let kind: DockerResourceKind
     public let isRunning: Bool
     public let isDangling: Bool
+    public let project: String?
+    public let service: String?
 
     public init(
         id: String,
@@ -49,7 +51,9 @@ public struct DockerResource: Identifiable, Sendable, Equatable {
         bytes: Int64,
         kind: DockerResourceKind,
         isRunning: Bool = false,
-        isDangling: Bool = false
+        isDangling: Bool = false,
+        project: String? = nil,
+        service: String? = nil
     ) {
         self.id = id
         self.title = title
@@ -58,6 +62,50 @@ public struct DockerResource: Identifiable, Sendable, Equatable {
         self.kind = kind
         self.isRunning = isRunning
         self.isDangling = isDangling
+        self.project = project
+        self.service = service
+    }
+
+    public var projectName: String {
+        if kind == .buildCache {
+            return "Build cache"
+        }
+
+        return project ?? "Standalone"
+    }
+
+    /// Build cache is removed with a single prune, so every cache row shares
+    /// one id and one removal command.
+    public var isSelectable: Bool {
+        !isRunning
+    }
+}
+
+public struct DockerProject: Identifiable, Sendable, Equatable {
+    public let id: String
+    public let name: String
+    public let resources: [DockerResource]
+
+    public init(name: String, resources: [DockerResource]) {
+        self.id = name
+        self.name = name
+        self.resources = resources
+    }
+
+    public var bytes: Int64 {
+        resources.reduce(0) { $0 + $1.bytes }
+    }
+
+    public var runningCount: Int {
+        resources.filter { $0.isRunning }.count
+    }
+
+    public var containsOnlyBuildCache: Bool {
+        resources.allSatisfy { $0.kind == .buildCache }
+    }
+
+    public func count(of kind: DockerResourceKind) -> Int {
+        resources.filter { $0.kind == kind }.count
     }
 }
 
@@ -76,14 +124,42 @@ public struct DockerScan: Sendable, Equatable {
         resources.reduce(0) { $0 + $1.bytes }
     }
 
+    public var runningCount: Int {
+        resources.filter { $0.isRunning }.count
+    }
+
     public func resources(for kind: DockerResourceKind) -> [DockerResource] {
         resources.filter { $0.kind == kind }
+    }
+
+    /// Groups everything by its Compose project so the view can show what each
+    /// project owns. Build cache has no project and lands in its own group.
+    public var projects: [DockerProject] {
+        let grouped = Dictionary(grouping: resources) { $0.projectName }
+
+        return grouped
+            .map { DockerProject(name: $0.key, resources: $0.value) }
+            .sorted { lhs, rhs in
+                if lhs.containsOnlyBuildCache != rhs.containsOnlyBuildCache {
+                    return !lhs.containsOnlyBuildCache
+                }
+
+                if lhs.runningCount != rhs.runningCount {
+                    return lhs.runningCount > rhs.runningCount
+                }
+
+                if lhs.bytes != rhs.bytes {
+                    return lhs.bytes > rhs.bytes
+                }
+
+                return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+            }
     }
 }
 
 /// Reads the real Docker inventory through the CLI, so the cleanup view can
-/// show images, containers, volumes and build cache instead of one opaque
-/// Docker.raw file. It only removes resources that the user selects.
+/// show images, containers, volumes and build cache grouped by project. It only
+/// removes resources that the user selects.
 public struct DockerScanner: Sendable {
     public init() {}
 
@@ -100,21 +176,47 @@ public struct DockerScanner: Sendable {
             )
         }
 
-        let summary = Self.run(["system", "df", "--format", "{{json .}}"])
-        let images = Self.run(["image", "ls", "--format", "{{json .}}"])
-        let containers = Self.run(["ps", "-a", "--format", "{{json .}}"])
-        let volumes = Self.run(["volume", "ls", "--format", "{{json .}}"])
+        let summary = Self.run(["system", "df", "-v", "--format", "{{json .}}"])
 
-        let resources = Self.imageResources(from: Self.lines(images.stdout))
-            + Self.containerResources(from: Self.lines(containers.stdout))
-            + Self.volumeResources(from: Self.lines(volumes.stdout))
-            + Self.summaryResources(from: Self.lines(summary.stdout))
+        guard summary.status == 0 else {
+            let message = summary.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
 
-        return DockerScan(
-            available: true,
-            resources: resources.sorted { $0.bytes > $1.bytes },
-            error: nil
+            return DockerScan(
+                available: false,
+                resources: [],
+                error: message.isEmpty ? "Docker could not report its disk usage." : message
+            )
+        }
+
+        let imageIDs = Self.run(["image", "ls", "-q"])
+            .stdout
+            .split(separator: "\n")
+            .map(String.init)
+
+        var projects: [String: String] = [:]
+        var services: [String: String] = [:]
+
+        if !imageIDs.isEmpty {
+            let inspect = Self.run(
+                ["image", "inspect"]
+                    + imageIDs
+                    + ["--format", "{{.Id}}|{{index .Config.Labels \"com.docker.compose.project\"}}|{{index .Config.Labels \"com.docker.compose.service\"}}"],
+                timeout: 60
+            )
+
+            let maps = Self.imageInspectMap(from: inspect.stdout)
+            projects = maps.projects
+            services = maps.services
+        }
+
+        let resources = Self.resources(
+            fromSystemDF: summary.stdout,
+            imageProjects: projects,
+            imageServices: services
         )
+        .sorted { $0.bytes > $1.bytes }
+
+        return DockerScan(available: true, resources: resources, error: nil)
     }
 
     public func clean(
@@ -136,7 +238,7 @@ public struct DockerScanner: Sendable {
             case .container:
                 result = Self.run(["rm", resource.id])
             case .volume:
-                result = Self.run(["volume", "rm", resource.title])
+                result = Self.run(["volume", "rm", resource.id])
             case .buildCache:
                 if prunedBuildCache {
                     continue
@@ -168,8 +270,14 @@ public struct DockerScanner: Sendable {
     // MARK: - Parsing
 
     public static func bytes(from size: String) -> Int64 {
-        let first = size.split(separator: " ").first.map(String.init) ?? size
-        let value = first.replacingOccurrences(of: ",", with: "").uppercased()
+        let value = size
+            .replacingOccurrences(of: ",", with: "")
+            .uppercased()
+            .trimmingCharacters(in: .whitespaces)
+
+        guard let first = value.split(separator: " ").first else {
+            return 0
+        }
 
         let units: [(String, Double)] = [
             ("TB", 1_000_000_000_000),
@@ -180,8 +288,8 @@ public struct DockerScanner: Sendable {
         ]
 
         for (suffix, multiplier) in units {
-            if value.hasSuffix(suffix),
-               let number = Double(value.dropLast(suffix.count)) {
+            if first.hasSuffix(suffix),
+               let number = Double(first.dropLast(suffix.count)) {
                 return Int64(number * multiplier)
             }
         }
@@ -189,26 +297,42 @@ public struct DockerScanner: Sendable {
         return 0
     }
 
-    public static func imageResources(from jsonLines: [String]) -> [DockerResource] {
+    /// `docker system df -v` reports images, containers, volumes and build
+    /// cache in one document, including the Compose labels on containers and
+    /// volumes. Images carry no labels there, so their project comes from the
+    /// image inspect map when one is supplied.
+    public static func resources(
+        fromSystemDF output: String,
+        imageProjects: [String: String] = [:],
+        imageServices: [String: String] = [:]
+    ) -> [DockerResource] {
+        guard let data = output.data(using: .utf8),
+              let document = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return []
+        }
+
+        let images = (document["Images"] as? [[String: Any]] ?? [])
+            .compactMap { imageResource(from: $0, projects: imageProjects, services: imageServices) }
+        let containers = (document["Containers"] as? [[String: Any]] ?? [])
+            .compactMap(containerResource(from:))
+        let volumes = (document["Volumes"] as? [[String: Any]] ?? [])
+            .compactMap(volumeResource(from:))
+        let cache = buildCacheResources(from: document["BuildCache"] as? [[String: Any]] ?? [])
+
+        return images + containers + volumes + cache
+    }
+
+    public static func imageResources(
+        from jsonLines: [String],
+        projects: [String: String] = [:],
+        services: [String: String] = [:]
+    ) -> [DockerResource] {
         jsonLines.compactMap { line in
             guard let object = json(line) else {
                 return nil
             }
 
-            let id = object["ID"] as? String ?? ""
-            let repository = object["Repository"] as? String ?? "<none>"
-            let tag = object["Tag"] as? String ?? "<none>"
-            let created = object["CreatedSince"] as? String ?? ""
-            let dangling = repository == "<none>"
-
-            return DockerResource(
-                id: id,
-                title: dangling ? (id.isEmpty ? "Dangling image" : id) : "\(repository):\(tag)",
-                subtitle: "Image · \(created.isEmpty ? "created recently" : created)",
-                bytes: bytes(from: object["Size"] as? String ?? "0B"),
-                kind: .image,
-                isDangling: dangling
-            )
+            return imageResource(from: object, projects: projects, services: services)
         }
     }
 
@@ -218,21 +342,7 @@ public struct DockerScanner: Sendable {
                 return nil
             }
 
-            let id = object["ID"] as? String ?? ""
-            let names = object["Names"] as? String ?? id
-            let image = object["Image"] as? String ?? ""
-            let state = object["State"] as? String ?? ""
-            let status = object["Status"] as? String ?? ""
-            let running = state.lowercased() == "running"
-
-            return DockerResource(
-                id: id,
-                title: names.isEmpty ? id : names,
-                subtitle: "Container · \(image) · \(status)",
-                bytes: bytes(from: object["Size"] as? String ?? "0B"),
-                kind: .container,
-                isRunning: running
-            )
+            return containerResource(from: object)
         }
     }
 
@@ -242,58 +352,209 @@ public struct DockerScanner: Sendable {
                 return nil
             }
 
-            let name = object["Name"] as? String ?? ""
-            let driver = object["Driver"] as? String ?? "local"
-            let size = object["Size"] as? String
-
-            return DockerResource(
-                id: name,
-                title: name,
-                subtitle: "Volume · \(driver)\(size == nil ? " · size unavailable" : "")",
-                bytes: size.map { bytes(from: $0) } ?? 0,
-                kind: .volume
-            )
+            return volumeResource(from: object)
         }
     }
 
     public static func summaryResources(from jsonLines: [String]) -> [DockerResource] {
-        jsonLines.compactMap { line in
-            guard let object = json(line) else {
-                return nil
+        let objects = jsonLines
+            .compactMap(json)
+            .filter { object in
+                guard let type = object["Type"] as? String else {
+                    return true
+                }
+
+                return type.lowercased().contains("build")
             }
 
-            let type = (object["Type"] as? String ?? "").lowercased()
+        return buildCacheResources(from: objects)
+    }
 
-            guard type.contains("build") else {
-                return nil
+    public static func inspectProjects(from output: String) -> [String: String] {
+        inspectLabels(from: output, project: true)
+    }
+
+    public static func inspectServices(from output: String) -> [String: String] {
+        inspectLabels(from: output, project: false)
+    }
+
+    /// Parses the `docker image inspect` format `id|project|service` lines.
+    public static func imageInspectMap(from output: String) -> (
+        projects: [String: String],
+        services: [String: String]
+    ) {
+        var projects: [String: String] = [:]
+        var services: [String: String] = [:]
+
+        for line in output.split(separator: "\n").map(String.init) {
+            let parts = line.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+
+            guard parts.count >= 3 else {
+                continue
             }
 
-            let reclaimable = object["Reclaimable"] as? String
-                ?? object["Size"] as? String
-                ?? "0B"
+            let id = parts[0]
+            let project = clean(parts[1])
+            let service = clean(parts[2])
 
-            return DockerResource(
+            if let project {
+                projects[id] = project
+            }
+
+            if let service {
+                services[id] = service
+            }
+        }
+
+        return (projects, services)
+    }
+
+    private static func inspectLabels(from output: String, project: Bool) -> [String: String] {
+        let map = imageInspectMap(from: output)
+
+        return project ? map.projects : map.services
+    }
+
+    private static func imageResource(
+        from object: [String: Any],
+        projects: [String: String],
+        services: [String: String]
+    ) -> DockerResource? {
+        let id = object["ID"] as? String ?? ""
+
+        guard !id.isEmpty else {
+            return nil
+        }
+
+        let repository = object["Repository"] as? String ?? "<none>"
+        let tag = object["Tag"] as? String ?? "<none>"
+        let created = object["CreatedSince"] as? String ?? ""
+        let dangling = repository == "<none>" || repository.isEmpty
+        let project = projects[id] ?? projects[shortID(id)]
+        let service = services[id] ?? services[shortID(id)]
+
+        return DockerResource(
+            id: id,
+            title: dangling ? shortID(id) : "\(repository):\(tag)",
+            subtitle: dangling
+                ? "Dangling image · \(created.isEmpty ? "created recently" : created)"
+                : "\(created.isEmpty ? "Image" : created)",
+            bytes: bytes(from: object["Size"] as? String ?? "0B"),
+            kind: .image,
+            isDangling: dangling,
+            project: project,
+            service: service
+        )
+    }
+
+    private static func containerResource(from object: [String: Any]) -> DockerResource? {
+        let id = object["ID"] as? String ?? ""
+
+        guard !id.isEmpty else {
+            return nil
+        }
+
+        let names = object["Names"] as? String ?? ""
+        let image = object["Image"] as? String ?? ""
+        let state = object["State"] as? String ?? ""
+        let status = object["Status"] as? String ?? ""
+        let running = state.lowercased() == "running"
+        let labels = labels(from: object["Labels"] as? String)
+        let project = labels["com.docker.compose.project"]
+        let service = labels["com.docker.compose.service"]
+        let descriptor = [service, image]
+            .compactMap { $0 }
+            .filter { !$0.isEmpty }
+            .joined(separator: " · ")
+
+        return DockerResource(
+            id: shortID(id),
+            title: names.isEmpty ? shortID(id) : names,
+            subtitle: "\(descriptor.isEmpty ? "Container" : descriptor) · \(status.isEmpty ? state : status)",
+            bytes: bytes(from: object["Size"] as? String ?? "0B"),
+            kind: .container,
+            isRunning: running,
+            project: project,
+            service: service
+        )
+    }
+
+    private static func volumeResource(from object: [String: Any]) -> DockerResource? {
+        let name = object["Name"] as? String ?? ""
+
+        guard !name.isEmpty else {
+            return nil
+        }
+
+        let driver = object["Driver"] as? String ?? "local"
+        let size = object["Size"] as? String
+        let labels = labels(from: object["Labels"] as? String)
+        let project = labels["com.docker.compose.project"]
+        let links = object["Links"] as? String ?? "0"
+        let detail = "Volume · \(driver) · \(links) container\(links == "1" ? "" : "s")"
+
+        return DockerResource(
+            id: name,
+            title: name,
+            subtitle: detail,
+            bytes: size.map { bytes(from: $0) } ?? 0,
+            kind: .volume,
+            project: project
+        )
+    }
+
+    private static func buildCacheResources(from objects: [[String: Any]]) -> [DockerResource] {
+        let reclaimable = objects.filter { ($0["InUse"] as? String)?.lowercased() != "true" }
+        let bytes = reclaimable.reduce(Int64(0)) { total, object in
+            total + self.bytes(from: object["Size"] as? String ?? "0B")
+        }
+        let inUse = objects.count - reclaimable.count
+
+        guard !objects.isEmpty else {
+            return []
+        }
+
+        return [
+            DockerResource(
                 id: "docker-build-cache",
                 title: "Build cache",
-                subtitle: "Reclaimable build layers",
-                bytes: bytes(from: reclaimable),
+                subtitle: "\(reclaimable.count) reclaimable record\(reclaimable.count == 1 ? "" : "s") · \(inUse) in use",
+                bytes: bytes,
                 kind: .buildCache
-            )
+            ),
+        ]
+    }
+
+    private static func labels(from value: String?) -> [String: String] {
+        guard let value, !value.isEmpty else {
+            return [:]
         }
+
+        var labels: [String: String] = [:]
+
+        for pair in value.split(separator: ",") {
+            let parts = pair.split(separator: "=", maxSplits: 1)
+
+            if parts.count == 2 {
+                labels[String(parts[0])] = String(parts[1])
+            }
+        }
+
+        return labels
     }
 
-    // MARK: - Process
+    private static func clean(_ value: String) -> String? {
+        let trimmed = value.trimmingCharacters(in: .whitespaces)
 
-    private struct CommandResult {
-        let status: Int32
-        let stdout: String
-        let stderr: String
+        guard !trimmed.isEmpty, trimmed != "<no value>", trimmed != "<none>" else {
+            return nil
+        }
+
+        return trimmed
     }
 
-    private static func lines(_ output: String) -> [String] {
-        output.split(separator: "\n")
-            .map(String.init)
-            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+    private static func shortID(_ id: String) -> String {
+        String(id.replacingOccurrences(of: "sha256:", with: "").prefix(12)).lowercased()
     }
 
     private static func json(_ line: String) -> [String: Any]? {
@@ -302,6 +563,14 @@ public struct DockerScanner: Sendable {
         }
 
         return try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+    }
+
+    // MARK: - Process
+
+    private struct CommandResult {
+        let status: Int32
+        let stdout: String
+        let stderr: String
     }
 
     private static func dockerPath() -> String {

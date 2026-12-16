@@ -1,0 +1,24 @@
+id = "mouseless"
+name = "Mouseless"
+bundle_id = "net.sonuscape.mouseless"
+install_path = "/Applications/Mouseless.app"
+installer_type = "dmg"
+expected_team_id = "RY5H5A2266"
+
+vendor = "Mouseless"
+homepage_url = "https://mouseless.click/"
+category = "utility"
+tags = ["utility", "mouse", "keyboard"]
+channel = "stable"
+
+sha256_universal = "1e3fb57febaff24f3a62e81ac14b0351167d95fcd2e446bfc688100f4b77d8b0"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mouseless.png"
+logo_sha256 = "9ec594c6dad5717dda784fade03e9256814d9346bcbc0a9dd1fc7d2f2c88d5c9"
+[download_url]
+universal = "https://github.com/cymian/mouseless/releases/download/v1.1.0/mouseless-installer_v1.1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mouseless.json"
+json_pointer = "/version"

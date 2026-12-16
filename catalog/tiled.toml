@@ -1,0 +1,24 @@
+id = "tiled"
+name = "Tiled"
+bundle_id = "org.mapeditor.Tiled"
+install_path = "/Applications/Tiled.app"
+installer_type = "zip"
+expected_team_id = "QL3K47J68L"
+
+vendor = "Tiled"
+homepage_url = "https://www.mapeditor.org/"
+category = "developer_tool"
+tags = ["developer-tools", "games", "maps"]
+channel = "stable"
+
+sha256_universal = "75712ec3a892701a9b2b7a12e44d636a1dbbe4caa6bb8bba729e697bd8a80433"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tiled.png"
+logo_sha256 = "0523f957d931d95a972b0dfb5fc35b376917543ca34cc48673627d07c13fdef2"
+[download_url]
+universal = "https://github.com/mapeditor/tiled/releases/download/v1.12.2/Tiled-1.12.2_macOS-13+.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tiled.json"
+json_pointer = "/version"

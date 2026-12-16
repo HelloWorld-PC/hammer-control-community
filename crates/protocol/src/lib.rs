@@ -118,6 +118,23 @@ pub struct PostureStatus {
     pub sip: bool,
 }
 
+/// One app the agent knows about, with the manager that owns it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AppSummary {
+    pub app: String,
+    pub app_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logo_url: Option<String>,
+    /// `hammer`, `jamf`, `app_store`, `softwareupdate` or another manager.
+    pub manager: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub installed_version: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub latest_version: Option<String>,
+    /// `up_to_date`, `update_available`, `not_installed` or `failed`.
+    pub status: String,
+}
+
 /// Snapshot read by the Jamf Extension Attributes.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatusReport {
@@ -139,6 +156,8 @@ pub struct StatusReport {
     pub last_check: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub next_check: Option<i64>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub apps: Vec<AppSummary>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub managed_apps: Vec<ManagedApp>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -189,6 +208,15 @@ mod tests {
             effective_interval_hours: 4,
             last_check: None,
             next_check: None,
+            apps: vec![AppSummary {
+                app: "Slack".into(),
+                app_id: "slack".into(),
+                logo_url: None,
+                manager: "hammer".into(),
+                installed_version: Some("4.0.0".into()),
+                latest_version: Some("4.1.0".into()),
+                status: "update_available".into(),
+            }],
             managed_apps: Vec::new(),
             app_history: Vec::new(),
             recent_runs: Vec::new(),

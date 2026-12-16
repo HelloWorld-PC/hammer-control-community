@@ -390,6 +390,97 @@ final class CleanupTests: XCTestCase {
         XCTAssertEqual(result.failedCount, 0)
     }
 
+    func testManualScanKeepsTheDefaultAndNewestNodeVersions() throws {
+        for version in ["v18.18.0", "v20.11.1", "v20.20.2", "v22.22.2"] {
+            try write(
+                home.appendingPathComponent(".nvm/versions/node/\(version)/bin/node"),
+                bytes: 4096,
+                age: 0
+            )
+        }
+        try FileManager.default.createDirectory(
+            at: home.appendingPathComponent(".nvm/alias"),
+            withIntermediateDirectories: true
+        )
+        try "20".write(
+            to: home.appendingPathComponent(".nvm/alias/default"),
+            atomically: true,
+            encoding: .utf8
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let category = try XCTUnwrap(scan.category("node-versions"))
+
+        XCTAssertEqual(category.items.map(\.title), ["Node 18.18.0"])
+    }
+
+    func testManualScanKeepsChannelsAndNewestRustToolchain() throws {
+        for toolchain in [
+            "1.85-aarch64-apple-darwin",
+            "1.88.0-aarch64-apple-darwin",
+            "nightly-aarch64-apple-darwin",
+            "stable-aarch64-apple-darwin",
+        ] {
+            try write(
+                home.appendingPathComponent(".rustup/toolchains/\(toolchain)/bin/rustc"),
+                bytes: 4096,
+                age: 0
+            )
+        }
+        try FileManager.default.createDirectory(
+            at: home.appendingPathComponent(".rustup"),
+            withIntermediateDirectories: true
+        )
+        try "default_toolchain = \"stable-aarch64-apple-darwin\"\n".write(
+            to: home.appendingPathComponent(".rustup/settings.toml"),
+            atomically: true,
+            encoding: .utf8
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let category = try XCTUnwrap(scan.category("rust-toolchains"))
+
+        XCTAssertEqual(category.items.map(\.title), ["Rust 1.85"])
+    }
+
+    func testManualScanFindsLargePodcastDownloadsOnly() throws {
+        let podcasts = home.appendingPathComponent(
+            "Library/Group Containers/243LU875E5.groups.com.apple.podcasts"
+        )
+        try write(
+            podcasts.appendingPathComponent("Library/Cache/Assets/episode.mp3"),
+            bytes: 12_000_000,
+            age: 0
+        )
+        try write(
+            podcasts.appendingPathComponent("Library/Cache/Assets/preview.m4a"),
+            bytes: 1_000_000,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let category = try XCTUnwrap(scan.category("podcast-downloads"))
+        let titles = category.items.map(\.title)
+
+        XCTAssertEqual(titles.count, 1)
+        XCTAssertTrue(titles[0].hasSuffix("episode.mp3"))
+    }
+
+    func testManualScanFindsClaudeSandbox() throws {
+        try write(
+            home.appendingPathComponent(
+                "Library/Application Support/Claude/vm_bundles/claudevm.bundle/disk.img"
+            ),
+            bytes: 8192,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let category = try XCTUnwrap(scan.category("claude-vm"))
+
+        XCTAssertEqual(category.items.map(\.title), ["claudevm.bundle"])
+    }
+
     func testDiskSpaceReportsCapacity() throws {
         let space = try XCTUnwrap(DiskSpace.current())
 

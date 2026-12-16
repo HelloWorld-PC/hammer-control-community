@@ -202,6 +202,12 @@ public struct CleanupScanner: Sendable {
                 items = scanRustTargets(roots: spec.roots)
             case .jetbrainsOld:
                 items = spec.roots.flatMap(scanJetBrainsInstalls)
+            case .nodeVersions:
+                items = spec.roots.flatMap(scanNodeVersions)
+            case .rustToolchains:
+                items = spec.roots.flatMap(scanRustToolchains)
+            case .podcastDownloads:
+                items = spec.roots.flatMap(scanPodcastDownloads)
             }
 
             let sorted = items.sorted { $0.bytes > $1.bytes }
@@ -276,6 +282,9 @@ public struct CleanupScanner: Sendable {
         case agedChildren
         case rustTargets
         case jetbrainsOld
+        case nodeVersions
+        case rustToolchains
+        case podcastDownloads
     }
 
     private struct Spec {
@@ -341,6 +350,9 @@ public struct CleanupScanner: Sendable {
                     home.appendingPathComponent(".cargo/registry/cache"),
                     home.appendingPathComponent(".gradle/caches"),
                     home.appendingPathComponent(".m2/repository"),
+                    home.appendingPathComponent(".nvm/.cache"),
+                    home.appendingPathComponent(".rustup/downloads"),
+                    home.appendingPathComponent(".rustup/tmp"),
                 ],
                 minimumAge: 0,
                 excludes: [],
@@ -475,6 +487,60 @@ public struct CleanupScanner: Sendable {
                 excludes: [],
                 kind: .jetbrainsOld,
                 group: .developer
+            ),
+            Spec(
+                id: "claude-vm",
+                title: "Claude sandbox",
+                detail: "Claude's local VM bundle. Claude downloads it again when it needs the sandbox.",
+                systemImage: "sparkles",
+                isBlindSafe: false,
+                roots: [
+                    home.appendingPathComponent("Library/Application Support/Claude/vm_bundles"),
+                ],
+                minimumAge: 0,
+                excludes: ["warm"],
+                group: .developer
+            ),
+            Spec(
+                id: "node-versions",
+                title: "Old Node versions",
+                detail: "Node versions other than your nvm default and the newest installed one.",
+                systemImage: "curlybraces",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent(".nvm/versions/node")],
+                minimumAge: 0,
+                excludes: [],
+                kind: .nodeVersions,
+                group: .developer
+            ),
+            Spec(
+                id: "rust-toolchains",
+                title: "Old Rust toolchains",
+                detail: "Rust toolchains other than your default, the release channels and the newest version.",
+                systemImage: "hammer",
+                isBlindSafe: false,
+                roots: [home.appendingPathComponent(".rustup/toolchains")],
+                minimumAge: 0,
+                excludes: [],
+                kind: .rustToolchains,
+                group: .developer
+            ),
+            Spec(
+                id: "podcast-downloads",
+                title: "Podcast downloads",
+                detail: "Downloaded podcast episodes. Podcasts downloads them again when you play an episode.",
+                systemImage: "waveform",
+                isBlindSafe: false,
+                roots: [
+                    home.appendingPathComponent(
+                        "Library/Group Containers/243LU875E5.groups.com.apple.podcasts"
+                    ),
+                    home.appendingPathComponent("Library/Containers/com.apple.podcasts/Data"),
+                ],
+                minimumAge: 0,
+                excludes: [],
+                kind: .podcastDownloads,
+                group: .system
             ),
             Spec(
                 id: "trash",
@@ -874,14 +940,22 @@ public struct CleanupScanner: Sendable {
     }
 
     private func isOlderVersion(_ lhs: String, than rhs: String) -> Bool {
-        let left = lhs.split(separator: ".").map { Int($0) ?? 0 }
-        let right = rhs.split(separator: ".").map { Int($0) ?? 0 }
+        let left = versionParts(lhs)
+        let right = versionParts(rhs)
 
         for (a, b) in zip(left, right) where a != b {
             return a < b
         }
 
         return left.count < right.count
+    }
+
+    private func versionParts(_ value: String) -> [Int] {
+        let cleaned = value.hasPrefix("v") ? String(value.dropFirst()) : value
+
+        return cleaned.split(separator: ".").map { part in
+            Int(part.prefix { $0.isNumber }) ?? 0
+        }
     }
 
     private func jetBrainsDisplayName(_ name: String) -> String {
@@ -906,6 +980,217 @@ public struct CleanupScanner: Sendable {
         }
 
         return name.prefix(1).uppercased() + String(name.dropFirst())
+    }
+
+    /// Keep the nvm default alias and the newest installed version. Every
+    /// other version is listed for manual removal.
+    private func scanNodeVersions(_ root: URL) -> [CleanupItem] {
+        let manager = FileManager.default
+
+        guard let entries = try? manager.contentsOfDirectory(
+            at: root,
+            includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey],
+            options: [.skipsHiddenFiles]
+        ) else {
+            return []
+        }
+
+        let versions = entries.filter { entry in
+            let values = try? entry.resourceValues(
+                forKeys: [.isDirectoryKey, .isSymbolicLinkKey]
+            )
+
+            return values?.isDirectory == true
+                && values?.isSymbolicLink != true
+                && entry.lastPathComponent.hasPrefix("v")
+        }
+
+        guard versions.count > 1 else {
+            return []
+        }
+
+        let names = versions.map(\.lastPathComponent)
+        var keep = Set<String>()
+
+        if let newest = names.max(by: { isOlderVersion($0, than: $1) }) {
+            keep.insert(newest)
+        }
+
+        let aliasURL = home.appendingPathComponent(".nvm/alias/default")
+        let alias = (try? String(contentsOf: aliasURL, encoding: .utf8))?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+
+        if !alias.isEmpty, !alias.contains("/") {
+            let normalized = alias.hasPrefix("v") ? String(alias.dropFirst()) : alias
+
+            for name in names {
+                let version = name.dropFirst()
+
+                if version == normalized || version.hasPrefix(normalized + ".") {
+                    keep.insert(name)
+                }
+            }
+        }
+
+        return versions.compactMap { version in
+            let name = version.lastPathComponent
+
+            guard !keep.contains(name) else {
+                return nil
+            }
+
+            let bytes = allocatedSize(of: version)
+
+            guard bytes > 0 else {
+                return nil
+            }
+
+            return CleanupItem(
+                id: version.path,
+                title: "Node \(name.dropFirst())",
+                url: version,
+                bytes: bytes,
+                targets: [version]
+            )
+        }
+    }
+
+    /// Keep the default toolchain, the release channels and the newest numeric
+    /// toolchain. Other pinned versions are listed for manual removal.
+    private func scanRustToolchains(_ root: URL) -> [CleanupItem] {
+        let manager = FileManager.default
+
+        guard let entries = try? manager.contentsOfDirectory(
+            at: root,
+            includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey],
+            options: [.skipsHiddenFiles]
+        ) else {
+            return []
+        }
+
+        let toolchains = entries.filter { entry in
+            let values = try? entry.resourceValues(
+                forKeys: [.isDirectoryKey, .isSymbolicLinkKey]
+            )
+
+            return values?.isDirectory == true && values?.isSymbolicLink != true
+        }
+
+        guard toolchains.count > 1 else {
+            return []
+        }
+
+        let names = toolchains.map(\.lastPathComponent)
+        var keep = Set<String>()
+
+        let settingsURL = home.appendingPathComponent(".rustup/settings.toml")
+        let settings = (try? String(contentsOf: settingsURL, encoding: .utf8)) ?? ""
+        let defaultToolchain = settings
+            .split(separator: "\n")
+            .first { $0.hasPrefix("default_toolchain") }?
+            .split(separator: "\"")
+            .dropFirst()
+            .first
+            .map(String.init)
+
+        if let defaultToolchain {
+            keep.insert(defaultToolchain)
+        }
+
+        for name in names where name.hasPrefix("stable")
+            || name.hasPrefix("beta")
+            || name.hasPrefix("nightly")
+        {
+            keep.insert(name)
+        }
+
+        let numeric = names.filter { (versionParts($0).first ?? 0) > 0 }
+
+        if let newest = numeric.max(by: { isOlderVersion($0, than: $1) }) {
+            keep.insert(newest)
+        }
+
+        return toolchains.compactMap { toolchain in
+            let name = toolchain.lastPathComponent
+
+            guard !keep.contains(name) else {
+                return nil
+            }
+
+            let bytes = allocatedSize(of: toolchain)
+
+            guard bytes > 0 else {
+                return nil
+            }
+
+            let parts = versionParts(name)
+            let title = parts.count >= 2 ? "Rust \(parts[0]).\(parts[1])" : "Rust \(name)"
+
+            return CleanupItem(
+                id: toolchain.path,
+                title: title,
+                url: toolchain,
+                bytes: bytes,
+                targets: [toolchain]
+            )
+        }
+    }
+
+    /// Podcasts keeps downloaded episodes inside its group container. Only
+    /// media files are listed, never the library database or subscriptions.
+    private func scanPodcastDownloads(_ root: URL) -> [CleanupItem] {
+        let manager = FileManager.default
+        let extensions: Set<String> = ["mp3", "m4a", "aac", "aiff", "wav", "mp4"]
+        let minimumBytes: Int64 = 10 * 1_000_000
+
+        guard manager.fileExists(atPath: root.path) else {
+            return []
+        }
+
+        guard let enumerator = manager.enumerator(
+            at: root,
+            includingPropertiesForKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey],
+            options: [.skipsHiddenFiles],
+            errorHandler: { _, _ in true }
+        ) else {
+            return []
+        }
+
+        var items: [CleanupItem] = []
+
+        for case let url as URL in enumerator {
+            guard extensions.contains(url.pathExtension.lowercased()) else {
+                continue
+            }
+
+            let values = try? url.resourceValues(
+                forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey]
+            )
+
+            guard values?.isRegularFile == true, values?.isSymbolicLink != true else {
+                continue
+            }
+
+            let bytes = Int64(values?.fileSize ?? 0)
+
+            guard bytes >= minimumBytes else {
+                continue
+            }
+
+            let relative = url.path.replacingOccurrences(of: root.path + "/", with: "")
+
+            items.append(
+                CleanupItem(
+                    id: url.path,
+                    title: relative,
+                    url: url,
+                    bytes: bytes,
+                    targets: [url]
+                )
+            )
+        }
+
+        return items
     }
 
     private func simulatorTitle(_ url: URL) -> String {

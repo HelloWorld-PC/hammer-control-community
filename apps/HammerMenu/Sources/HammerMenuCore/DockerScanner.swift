@@ -1,10 +1,15 @@
 import Foundation
 
+private final class DockerDataBox: @unchecked Sendable {
+    var data = Data()
+}
+
 public enum DockerResourceKind: String, Sendable, CaseIterable {
     case image
     case container
     case volume
     case buildCache
+    case diskImage
 
     public var title: String {
         switch self {
@@ -16,6 +21,8 @@ public enum DockerResourceKind: String, Sendable, CaseIterable {
             return "Volumes"
         case .buildCache:
             return "Build cache"
+        case .diskImage:
+            return "Disk image"
         }
     }
 
@@ -29,6 +36,8 @@ public enum DockerResourceKind: String, Sendable, CaseIterable {
             return "externaldrive"
         case .buildCache:
             return "hammer"
+        case .diskImage:
+            return "externaldrive.fill"
         }
     }
 }
@@ -71,6 +80,10 @@ public struct DockerResource: Identifiable, Sendable, Equatable {
             return "Build cache"
         }
 
+        if kind == .diskImage {
+            return "Docker disk image"
+        }
+
         return project ?? "Standalone"
     }
 
@@ -102,6 +115,10 @@ public struct DockerProject: Identifiable, Sendable, Equatable {
 
     public var containsOnlyBuildCache: Bool {
         resources.allSatisfy { $0.kind == .buildCache }
+    }
+
+    public var containsOnlyDiskImage: Bool {
+        resources.allSatisfy { $0.kind == .diskImage }
     }
 
     public func count(of kind: DockerResourceKind) -> Int {
@@ -171,7 +188,7 @@ public struct DockerScanner: Sendable {
 
             return DockerScan(
                 available: false,
-                resources: [],
+                resources: [Self.diskImageResource()].compactMap { $0 },
                 error: message.isEmpty ? "Docker is not running." : message
             )
         }
@@ -230,6 +247,21 @@ public struct DockerScanner: Sendable {
         var prunedBuildCache = false
 
         for resource in resources {
+            if resource.kind == .diskImage {
+                let url = URL(fileURLWithPath: resource.id)
+
+                if Self.isDockerDiskImage(url),
+                   (try? FileManager.default.removeItem(at: url)) != nil {
+                    removedBytes += resource.bytes
+                    removedCount += 1
+                } else {
+                    failedCount += 1
+                }
+
+                progress?(min(1, Double(removedBytes) / Double(total)))
+                continue
+            }
+
             let result: CommandResult
 
             switch resource.kind {
@@ -246,6 +278,8 @@ public struct DockerScanner: Sendable {
 
                 prunedBuildCache = true
                 result = Self.run(["builder", "prune", "-f"])
+            case .diskImage:
+                continue
             }
 
             if result.status == 0 {
@@ -588,6 +622,41 @@ public struct DockerScanner: Sendable {
         return "/usr/bin/env"
     }
 
+    private static func diskImageResource() -> DockerResource? {
+        let home = FileManager.default.homeDirectoryForCurrentUser
+        let candidates = [
+            home.appendingPathComponent("Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw"),
+            home.appendingPathComponent("Library/Containers/com.docker.docker/Data/vms/0/Docker.raw"),
+            home.appendingPathComponent("Library/Containers/com.docker.docker/Data/Docker.raw"),
+        ]
+
+        for url in candidates where FileManager.default.fileExists(atPath: url.path) {
+            let values = try? url.resourceValues(
+                forKeys: [.totalFileAllocatedSizeKey, .fileSizeKey]
+            )
+            let bytes = Int64(values?.totalFileAllocatedSize ?? values?.fileSize ?? 0)
+
+            guard bytes > 0 else {
+                continue
+            }
+
+            return DockerResource(
+                id: url.path,
+                title: "Docker.raw",
+                subtitle: "Docker Desktop is not running. Removing this deletes every image, container and volume.",
+                bytes: bytes,
+                kind: .diskImage
+            )
+        }
+
+        return nil
+    }
+
+    private static func isDockerDiskImage(_ url: URL) -> Bool {
+        url.lastPathComponent == "Docker.raw"
+            && url.path.contains("/Library/Containers/com.docker.docker/Data/")
+    }
+
     private static func run(_ arguments: [String], timeout: TimeInterval = 45) -> CommandResult {
         let process = Process()
         let docker = dockerPath()
@@ -619,17 +688,32 @@ public struct DockerScanner: Sendable {
         }
 
         DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: watchdog)
+
+        // Read both pipes while the child runs. Waiting first deadlocks as soon
+        // as Docker writes more than one pipe buffer, which `system df -v` does
+        // on a real machine.
+        let group = DispatchGroup()
+        let outBox = DockerDataBox()
+        let errBox = DockerDataBox()
+
+        group.enter()
+        DispatchQueue.global().async {
+            outBox.data = stdout.fileHandleForReading.readDataToEndOfFile()
+            group.leave()
+        }
+
+        group.enter()
+        DispatchQueue.global().async {
+            errBox.data = stderr.fileHandleForReading.readDataToEndOfFile()
+            group.leave()
+        }
+
         process.waitUntilExit()
         watchdog.cancel()
+        _ = group.wait(timeout: .now() + 10)
 
-        let output = String(
-            data: stdout.fileHandleForReading.readDataToEndOfFile(),
-            encoding: .utf8
-        ) ?? ""
-        let error = String(
-            data: stderr.fileHandleForReading.readDataToEndOfFile(),
-            encoding: .utf8
-        ) ?? ""
+        let output = String(data: outBox.data, encoding: .utf8) ?? ""
+        let error = String(data: errBox.data, encoding: .utf8) ?? ""
 
         return CommandResult(
             status: process.terminationStatus,

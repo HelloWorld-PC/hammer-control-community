@@ -356,8 +356,8 @@ struct UtilitiesView: View {
                 }
 
                 VStack(spacing: 0) {
-                    ForEach(category.items) { item in
-                        itemRow(item)
+                    ForEach(Array(category.items.enumerated()), id: \.element.id) { index, item in
+                        itemRow(item, isLast: index == category.items.count - 1)
                     }
                 }
                 .background(cardBackground)
@@ -620,7 +620,7 @@ struct UtilitiesView: View {
         }
     }
 
-    private func itemRow(_ item: CleanupItem) -> some View {
+    private func itemRow(_ item: CleanupItem, isLast: Bool) -> some View {
         HStack(spacing: 10) {
             Button {
                 toggleItem(item)
@@ -640,10 +640,25 @@ struct UtilitiesView: View {
                 cleanup.selected.contains(item.id) ? "Deselect \(item.title)" : "Select \(item.title)"
             )
 
-            Text(item.title)
-                .font(.system(size: 11))
-                .lineLimit(1)
-                .truncationMode(.middle)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(item.title)
+                    .font(.system(size: 11))
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+
+                if let note = item.note {
+                    HStack(spacing: 3) {
+                        Image(systemName: "checkmark.shield.fill")
+                            .font(.system(size: 8, weight: .semibold))
+
+                        Text(note)
+                            .font(.system(size: 9))
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                    }
+                    .foregroundStyle(.green)
+                }
+            }
 
             Spacer(minLength: 8)
 
@@ -655,7 +670,9 @@ struct UtilitiesView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
         .overlay(alignment: .bottom) {
-            Divider().opacity(0.4)
+            if !isLast {
+                Divider().opacity(0.4)
+            }
         }
     }
 

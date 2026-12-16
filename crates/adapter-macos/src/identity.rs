@@ -44,6 +44,9 @@ pub fn machine_identity() -> Result<AssetIdentity> {
 fn collect_health(storage: &str) -> Option<AssetHealth> {
     let battery = command_output("ioreg", &["-rn", "AppleSmartBattery"])
         .and_then(|output| battery_health(&output));
+    let profiler = command_output("system_profiler", &["SPPowerDataType"])
+        .and_then(|output| profiler_battery(&output));
+    let battery = merge_battery(battery, profiler);
     let (total, free) = command_output("df", &["-k", "/"])
         .and_then(|output| parse_df(&output))
         .unwrap_or((None, None));
@@ -61,6 +64,42 @@ fn collect_health(storage: &str) -> Option<AssetHealth> {
             smart_status: smart,
         }),
     })
+}
+
+/// system_profiler carries the real Maximum Capacity on Apple silicon, where
+/// ioreg only exposes MaxCapacity = 100.
+fn profiler_battery(output: &str) -> Option<BatteryHealth> {
+    let cycle_count =
+        system_profiler_value(output, "Cycle Count").and_then(|value| value.parse::<u32>().ok());
+    let max_capacity_percent = system_profiler_value(output, "Maximum Capacity")
+        .and_then(|value| value.trim_end_matches('%').trim().parse::<u8>().ok());
+    let condition = system_profiler_value(output, "Condition");
+
+    if cycle_count.is_none() && max_capacity_percent.is_none() && condition.is_none() {
+        return None;
+    }
+
+    Some(BatteryHealth {
+        max_capacity_percent,
+        cycle_count,
+        condition,
+    })
+}
+
+fn merge_battery(
+    base: Option<BatteryHealth>,
+    profiler: Option<BatteryHealth>,
+) -> Option<BatteryHealth> {
+    match (base, profiler) {
+        (Some(mut base), Some(profiler)) => {
+            base.max_capacity_percent = profiler.max_capacity_percent.or(base.max_capacity_percent);
+            base.cycle_count = profiler.cycle_count.or(base.cycle_count);
+            base.condition = profiler.condition.or(base.condition);
+            Some(base)
+        }
+        (None, Some(profiler)) => Some(profiler),
+        (base, None) => base,
+    }
 }
 
 fn battery_health(output: &str) -> Option<BatteryHealth> {
@@ -234,9 +273,12 @@ fn collect_posture() -> Posture {
 fn ioreg_value(output: &str, key: &str) -> Option<String> {
     output.lines().find_map(|line| {
         let (name, value) = line.split_once('=')?;
-        if name.trim().trim_matches('"') != key {
+        let name = name.trim().trim_start_matches('|').trim().trim_matches('"');
+
+        if name != key {
             return None;
         }
+
         let value = value.trim().trim_matches('"').trim();
         (!value.is_empty()).then(|| value.to_string())
     })
@@ -298,6 +340,50 @@ mod tests {
         assert_eq!(battery.max_capacity_percent, Some(72));
         assert_eq!(battery.cycle_count, Some(640));
         assert_eq!(battery.condition.as_deref(), Some("Service recommended"));
+    }
+
+    #[test]
+    fn parses_ioreg_lines_with_the_tree_prefix() {
+        let output = r#"
+            |   "BatteryInstalled" = Yes
+            |   "CycleCount" = 371
+            |   "MaxCapacity" = 100
+        "#;
+
+        assert_eq!(
+            ioreg_value(output, "BatteryInstalled").as_deref(),
+            Some("Yes")
+        );
+        assert_eq!(ioreg_value(output, "CycleCount").as_deref(), Some("371"));
+    }
+
+    #[test]
+    fn system_profiler_values_override_the_iokit_fallback() {
+        let profiler = profiler_battery(
+            r#"
+                      Cycle Count: 371
+                      Condition: Normal
+                      Maximum Capacity: 83%
+            "#,
+        )
+        .expect("profiler");
+
+        assert_eq!(profiler.max_capacity_percent, Some(83));
+        assert_eq!(profiler.cycle_count, Some(371));
+        assert_eq!(profiler.condition.as_deref(), Some("Normal"));
+
+        let merged = merge_battery(
+            Some(BatteryHealth {
+                max_capacity_percent: Some(100),
+                cycle_count: Some(1),
+                condition: Some("Normal".into()),
+            }),
+            Some(profiler),
+        )
+        .expect("merged");
+
+        assert_eq!(merged.max_capacity_percent, Some(83));
+        assert_eq!(merged.cycle_count, Some(371));
     }
 
     #[test]

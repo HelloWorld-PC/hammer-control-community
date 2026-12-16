@@ -104,9 +104,10 @@ Fleet actions queue work from the web app instead of reaching into the Mac. Open
 fetches approved, due actions after its next report and reports each result back.
 Only the asset that owns an action can update it.
 
-Destructive actions such as deep cleanup, uninstall and the Hammer Control
-update require approval. The list shows queued, approved, running and finished
-actions with their result and audit trail.
+Only the Hammer Control update is destructive today and waits for approval.
+Cleanup and uninstall actions will appear once the agent can run them. The list
+shows queued, approved, running and finished actions with their result and audit
+trail.
 
 ## 7. Security checks
 

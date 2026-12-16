@@ -88,10 +88,28 @@ public struct LargeFileScan: Sendable, Equatable {
 /// hidden folders or package bundles.
 public struct LargeFileScanner: Sendable {
     public static let thresholds: [Int64] = [
-        500 * 1024 * 1024,
+        512 * 1024 * 1024,
         1024 * 1024 * 1024,
+        2 * 1024 * 1024 * 1024,
         5 * 1024 * 1024 * 1024,
     ]
+
+    /// The picker labels use the exact binary sizes, not the decimal
+    /// ByteCountFormatter output, so 1 GB reads as 1 GB and not 1.07 GB.
+    public static func thresholdLabel(_ bytes: Int64) -> String {
+        switch bytes {
+        case 512 * 1024 * 1024:
+            return "512 MB"
+        case 1024 * 1024 * 1024:
+            return "1 GB"
+        case 2 * 1024 * 1024 * 1024:
+            return "2 GB"
+        case 5 * 1024 * 1024 * 1024:
+            return "5 GB"
+        default:
+            return Format.bytes(bytes)
+        }
+    }
 
     private let home: URL
 

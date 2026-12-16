@@ -18,6 +18,14 @@ final class LargeFilesTests: XCTestCase {
         }
     }
 
+    func testThresholdLabelsUseBinarySizes() {
+        XCTAssertEqual(LargeFileScanner.thresholds.count, 4)
+        XCTAssertEqual(LargeFileScanner.thresholdLabel(512 * 1024 * 1024), "512 MB")
+        XCTAssertEqual(LargeFileScanner.thresholdLabel(1024 * 1024 * 1024), "1 GB")
+        XCTAssertEqual(LargeFileScanner.thresholdLabel(2 * 1024 * 1024 * 1024), "2 GB")
+        XCTAssertEqual(LargeFileScanner.thresholdLabel(5 * 1024 * 1024 * 1024), "5 GB")
+    }
+
     func testScanFindsOnlyFilesAboveTheThresholdOutsideCleanupFolders() throws {
         try write(home.appendingPathComponent("Downloads/movie.mov"), bytes: 2 * 1024 * 1024)
         try write(home.appendingPathComponent("Downloads/notes.txt"), bytes: 1024)

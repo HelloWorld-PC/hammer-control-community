@@ -126,11 +126,11 @@ struct HelpView: View {
             )
             disclosure(
                 "Which persona am I on?",
-                "Open the Choose your persona guide. Local Mac needs no account and no control plane. A managed fleet has a control plane URL and an ingest token in the managed profile. Ask your administrator which persona your Mac uses."
+                "Open the Choose your persona guide. A local Mac needs no account. A managed Mac joins your organization automatically; ask your administrator if you need a setup link."
             )
             disclosure(
                 "What data leaves this Mac",
-                "The app reads local engine state. If your organization configures fleet reporting, the engine sends a status snapshot to the control plane. The Dashboard button opens the web app in your browser. Automatic update checks contact GitHub at most once a day and can be turned off in Settings; manual checks always run when you ask."
+                "The app reads local engine state. If your organization manages this Mac, it sends a status report on schedule and when you choose Send a report. Automatic update checks contact GitHub at most once a day and can be turned off in Settings; manual checks always run when you ask."
             )
         }
     }

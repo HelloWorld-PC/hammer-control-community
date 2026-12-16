@@ -55,7 +55,7 @@ struct EnterpriseUpdateView: View {
                     }
                 }
             } else {
-                Text("The control plane has not returned a release yet.")
+                Text("No release is available yet.")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }

@@ -216,16 +216,6 @@ struct ContentView: View {
         .disabled(model.loading)
         .keyboardShortcut("r", modifiers: .command)
 
-        #if ENTERPRISE
-            if model.capabilities.controlPlane {
-                Button {
-                    model.openHammerControl()
-                } label: {
-                    Label("Open dashboard", systemImage: "safari")
-                }
-            }
-        #endif
-
         Divider()
 
         Button {
@@ -434,18 +424,6 @@ struct ContentView: View {
                     )
 
                     deferMenu
-
-                    #if ENTERPRISE
-                        if model.capabilities.controlPlane {
-                            Button {
-                                model.openHammerControl()
-                            } label: {
-                                Label("Dashboard", systemImage: "safari")
-                            }
-                            .buttonStyle(.bordered)
-                            .controlSize(.regular)
-                        }
-                    #endif
 
                     Button {
                         model.openLogs()

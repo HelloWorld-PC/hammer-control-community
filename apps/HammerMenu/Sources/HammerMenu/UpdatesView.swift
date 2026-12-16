@@ -66,8 +66,8 @@ struct UpdatesView: View {
                 } else {
                     EmptyStatePanel(
                         icon: "checkmark.seal.fill",
-                        title: "Fleet is up to date",
-                        message: "No managed app is waiting for an update. The next managed check runs on schedule.",
+                        title: "You're up to date",
+                        message: "Nothing is waiting for an update. The next check runs on schedule.",
                         facts: [
                             EmptyStateFact(
                                 icon: "clock",
@@ -80,9 +80,9 @@ struct UpdatesView: View {
                                 value: "\(model.status?.deferralsLeft ?? 0) left"
                             ),
                             EmptyStateFact(
-                                icon: "shippingbox",
-                                label: "Catalog",
-                                value: model.status?.catalog == nil ? "Not loaded" : "Signed"
+                                icon: "square.grid.2x2",
+                                label: "Managed apps",
+                                value: "\(model.status?.managedApps.count ?? 0)"
                             ),
                         ],
                         actionTitle: "Check now",

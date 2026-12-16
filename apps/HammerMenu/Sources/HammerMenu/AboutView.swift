@@ -66,7 +66,7 @@ struct AboutView: View {
 
                     Text(
                         edition == .enterprise
-                            ? "Fleet patching, exposure and signed evidence for this Mac and your control plane."
+                            ? "Updates, health and security for this Mac, managed by your organization."
                             : "The local menu for the open patch engine. Status, updates and diagnostics stay on this Mac."
                     )
                     .font(.system(size: 11))

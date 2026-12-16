@@ -1170,10 +1170,10 @@ final class StatusModel: ObservableObject {
         }
 
         guard let base = URL(string: enrollment.controlPlaneURL.trimmingCharacters(in: .whitespacesAndNewlines)) else {
-            error = "The control plane URL is not configured."
+            error = "Your organization connection is not configured."
             showToast(
                 title: "Download failed",
-                detail: "The control plane URL is not configured.",
+                detail: "Your organization connection is not configured.",
                 kind: .error,
                 duration: 6
             )
@@ -1197,7 +1197,7 @@ final class StatusModel: ObservableObject {
 
     private func openEnterpriseDownloadPage() {
         guard let url = enterpriseDownloadURL else {
-            error = "The control plane URL is not configured."
+            error = "Your organization connection is not configured."
             return
         }
 

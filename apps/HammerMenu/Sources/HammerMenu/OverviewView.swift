@@ -44,10 +44,6 @@ struct OverviewView: View {
                     }
 
                     #if ENTERPRISE
-                        if model.capabilities.controlPlane {
-                            controlPlane(status)
-                        }
-
                         ThisMacPanel(model: model)
                     #endif
 
@@ -172,7 +168,7 @@ struct OverviewView: View {
             ? "checkmark.seal.fill"
             : (deferred ? "clock.fill" : "arrow.down.circle.fill")
         let title = upToDate
-            ? (model.edition == .community ? "Everything is up to date" : "Fleet is up to date")
+            ? "Everything is up to date"
             : (deferred ? "Updates are deferred" : "Updates are ready")
         let detail = upToDate
             ? "No pending app updates."
@@ -365,52 +361,27 @@ struct OverviewView: View {
     @ViewBuilder
     private func fleet(_ status: StatusReport) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            SectionHeader(title: "Fleet", actionTitle: "View all", action: onShowApps)
+            SectionHeader(
+                title: "Managed apps",
+                actionTitle: "View all",
+                action: onShowApps
+            )
 
             Card {
-                VStack(alignment: .leading, spacing: 9) {
-                    if let catalog = status.catalog {
-                        HStack(alignment: .firstTextBaseline) {
-                            Label("Catalog", systemImage: "shippingbox")
-                                .font(.system(size: 11, weight: .medium))
+                HStack(spacing: 8) {
+                    Image(systemName: "checkmark.shield")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(Brand.forge)
 
-                            Spacer()
+                    Text(Format.count(status.managedApps.count, "app"))
+                        .font(.system(size: 11, weight: .medium))
 
-                            Text("Schema \(catalog.schemaVersion)")
-                                .font(.system(size: 10))
-                                .foregroundStyle(.tertiary)
-                        }
+                    Spacer()
 
-                        Text(catalogLabel(catalog))
-                            .font(.system(size: 10))
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-
-                        Text("Loaded \(Format.timestamp(epoch: catalog.loadedAt))")
-                            .font(.system(size: 10))
-                            .foregroundStyle(.tertiary)
-                    }
-
-                    if !status.managedApps.isEmpty {
-                        if status.catalog != nil {
-                            DividerLine()
-                        }
-
-                        HStack {
-                            Label(
-                                "\(Format.count(status.managedApps.count, "managed app"))",
-                                systemImage: "checkmark.shield"
-                            )
-                            .font(.system(size: 11, weight: .medium))
-
-                            Spacer()
-
-                            Text(managerSummary(status.managedApps))
-                                .font(.system(size: 10))
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                    }
+                    Text(managerSummary(status.managedApps))
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
             }
         }
@@ -464,69 +435,6 @@ struct OverviewView: View {
         }
     }
 
-    #if ENTERPRISE
-    private func controlPlane(_ status: StatusReport) -> some View {
-        VStack(alignment: .leading, spacing: 7) {
-            SectionHeader(title: "Fleet")
-
-            Card {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Fleet status, evidence and audit history live in the Hammer Control web app. The local menu works without an account.")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    if let lastReport = status.lastReport {
-                        HStack {
-                            Text("Last report")
-                                .font(.system(size: 10))
-                                .foregroundStyle(.secondary)
-
-                            Spacer()
-
-                            Text(Format.timestamp(epoch: lastReport))
-                                .font(.system(size: 10))
-                                .foregroundStyle(.primary)
-                        }
-                    } else {
-                        Text("Fleet reporting is not configured by your organization.")
-                            .font(.system(size: 10))
-                            .foregroundStyle(.tertiary)
-                    }
-
-                    if let error = status.lastReportError, !error.isEmpty {
-                        Text("Last report failed: \(error)")
-                            .font(.system(size: 10))
-                            .foregroundStyle(.orange)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-
-                    HStack(spacing: 8) {
-                        Button("Open dashboard") {
-                            model.openHammerControl()
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-
-                        Button("Open evidence") {
-                            if let base = Config.hammerURL {
-                                model.open(base.appendingPathComponent("modules/evidence"))
-                            } else {
-                                onOpenSettings()
-                            }
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-
-                        Spacer()
-                    }
-                }
-            }
-        }
-    }
-
-    #endif
-
     private func engineIssue(_ message: String) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             SectionHeader(title: "Engine reported")
@@ -550,14 +458,6 @@ struct OverviewView: View {
 
     private func versionLine(_ update: PendingUpdate) -> String {
         "\(Format.version(update.installedVersion)) → \(Format.version(update.latestVersion))"
-    }
-
-    private func catalogLabel(_ catalog: CatalogStatus) -> String {
-        guard let url = URL(string: catalog.source), let host = url.host else {
-            return "Local signed catalog"
-        }
-
-        return host == "github.com" ? "Signed release catalog" : host
     }
 
     private func managerSummary(_ apps: [ManagedApp]) -> String {

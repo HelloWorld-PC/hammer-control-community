@@ -31,7 +31,7 @@ struct EnterpriseWindowView: View {
             case .activity: return "Activity"
             case .apps: return "Apps"
             case .utilities: return "Utilities"
-            case .profile: return "Profile"
+            case .profile: return "This Mac"
             case .settings: return "Settings"
             case .changelog: return "Changelog"
             case .about: return "About"
@@ -54,7 +54,7 @@ struct EnterpriseWindowView: View {
             case .activity: return "clock.arrow.circlepath"
             case .apps: return "square.grid.2x2"
             case .utilities: return "sparkles"
-            case .profile: return "person.crop.circle"
+            case .profile: return "laptopcomputer"
             case .settings: return "gearshape"
             case .changelog: return "list.bullet.rectangle"
             case .about: return "info.circle"
@@ -157,7 +157,13 @@ struct EnterpriseWindowView: View {
                     }
                 }
 
-                CheckNowButton(model: model, kind: .plain, size: .small)
+                CheckNowButton(
+                    model: model,
+                    kind: .plain,
+                    size: .small,
+                    title: "Send a report",
+                    busyTitle: "Sending…"
+                )
             }
             .padding(14)
 
@@ -248,17 +254,10 @@ struct EnterpriseWindowView: View {
                         ? "Downloading update"
                         : (model.enterpriseUpdateAvailable
                             ? "Update available"
-                            : "Up to date with your control plane")
+                            : "You are up to date")
                 )
                 .font(.system(size: 9))
                 .foregroundStyle(.tertiary)
-
-                if case .licensed(let license) = model.licenseState {
-                    Text("Expires \(Format.timestamp(iso: license.expiresAt))")
-                        .font(.system(size: 9))
-                        .foregroundStyle(.tertiary)
-                }
-
             }
             .padding(14)
         }

@@ -96,84 +96,86 @@ struct UtilitiesView: View {
 
             projectionCard
 
-            UtilityCard(
-                icon: "wand.and.stars",
-                title: "Blind cleanup",
-                badge: "Light and safe",
-                badgeTone: .green,
-                detail:
-                    "A light, safe pass. Clears app caches, logs, Xcode build data and package caches older than a week. Trash, simulators, Docker, node_modules, archives and personal files stay untouched.",
-                action: "Scan and clean",
-                actionIcon: "sparkles"
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 170), spacing: 12)],
+                spacing: 12
             ) {
-                route = .blind
-                cleanup.scan(preset: .blind)
-            }
+                UtilityTile(
+                    eyebrow: "Cleanup",
+                    headline: cleanup.projection.map { Format.bytes($0.lightBytes) } ?? "Light cleanup",
+                    detail: "of junk to clean",
+                    icon: "wand.and.stars",
+                    colors: [Brand.forge, Brand.forgeDeep]
+                ) {
+                    route = .blind
+                    cleanup.scan(preset: .blind)
+                }
 
-            UtilityCard(
-                icon: "list.bullet.rectangle",
-                title: "Manual cleanup",
-                badge: "Deep and thorough",
-                badgeTone: Brand.forge,
-                detail:
-                    "A deeper, thorough pass. Open each category and pick exactly what goes, including simulators, Docker, node_modules, Xcode archives and Trash.",
-                action: "Open the list",
-                actionIcon: "chevron.right"
-            ) {
-                route = .manual
-                cleanup.scan(preset: .manual)
-            }
+                UtilityTile(
+                    eyebrow: "Deep clean",
+                    headline: cleanup.projection.map { Format.bytes($0.deepBytes) } ?? "Deep cleanup",
+                    detail: "with a thorough pass",
+                    icon: "list.bullet.rectangle",
+                    colors: [
+                        Color(red: 0.72, green: 0.18, blue: 0.05),
+                        Brand.forgeDeep,
+                    ]
+                ) {
+                    route = .manual
+                    cleanup.scan(preset: .manual)
+                }
 
-            UtilityCard(
-                icon: "doc.magnifyingglass",
-                title: "Large files",
-                badge: "Find the heavy hitters",
-                badgeTone: .blue,
-                detail:
-                    "Find the biggest files in your home folder, see what they are and remove the ones you no longer need.",
-                action: "Find large files",
-                actionIcon: "magnifyingglass"
-            ) {
-                route = .largeFiles
-            }
+                UtilityTile(
+                    eyebrow: "Large files",
+                    headline: "Find files",
+                    detail: "over 512 MB",
+                    icon: "doc.text.magnifyingglass",
+                    colors: [
+                        Color(red: 0.16, green: 0.42, blue: 0.82),
+                        Color(red: 0.07, green: 0.20, blue: 0.52),
+                    ]
+                ) {
+                    route = .largeFiles
+                }
 
-            UtilityCard(
-                icon: "waveform.path.ecg",
-                title: "Device health",
-                badge: "Battery and storage",
-                badgeTone: .green,
-                detail:
-                    "See battery condition, cycle count, storage use and SMART status at a glance, then copy a report.",
-                action: "Check health",
-                actionIcon: "heart.text.square"
-            ) {
-                route = .deviceHealth
-            }
+                UtilityTile(
+                    eyebrow: "Health",
+                    headline: "Check health",
+                    detail: "battery and storage",
+                    icon: "waveform.path.ecg",
+                    colors: [
+                        Color(red: 0.10, green: 0.52, blue: 0.34),
+                        Color(red: 0.03, green: 0.28, blue: 0.20),
+                    ]
+                ) {
+                    route = .deviceHealth
+                }
 
-            UtilityCard(
-                icon: "trash.slash",
-                title: "Uninstaller",
-                badge: "Apps and leftovers",
-                badgeTone: .red,
-                detail:
-                    "Remove an app and the caches, preferences and support files it leaves behind. Review every item first.",
-                action: "Open uninstaller",
-                actionIcon: "trash.slash"
-            ) {
-                route = .uninstaller
-            }
+                UtilityTile(
+                    eyebrow: "Uninstaller",
+                    headline: "Review apps",
+                    detail: "and their leftovers",
+                    icon: "trash.slash",
+                    colors: [
+                        Color(red: 0.72, green: 0.12, blue: 0.22),
+                        Color(red: 0.38, green: 0.04, blue: 0.12),
+                    ]
+                ) {
+                    route = .uninstaller
+                }
 
-            UtilityCard(
-                icon: "power",
-                title: "Startup items",
-                badge: "Agents and daemons",
-                badgeTone: .purple,
-                detail:
-                    "See what launches with your Mac and turn off user agents you no longer need.",
-                action: "Review startup items",
-                actionIcon: "list.bullet"
-            ) {
-                route = .startupItems
+                UtilityTile(
+                    eyebrow: "Startup",
+                    headline: "Review agents",
+                    detail: "that launch at login",
+                    icon: "power",
+                    colors: [
+                        Color(red: 0.42, green: 0.22, blue: 0.72),
+                        Color(red: 0.20, green: 0.08, blue: 0.38),
+                    ]
+                ) {
+                    route = .startupItems
+                }
             }
 
             Text("Files are removed permanently, not moved to the Trash. Nothing leaves this Mac.")
@@ -885,61 +887,62 @@ struct UtilitiesView: View {
 
 // MARK: - Cards and buttons
 
-private struct UtilityCard: View {
-    let icon: String
-    let title: String
-    let badge: String
-    let badgeTone: Color
+private struct UtilityTile: View {
+    let eyebrow: String
+    let headline: String
     let detail: String
-    let action: String
-    let actionIcon: String
-    let onAction: () -> Void
+    let icon: String
+    let colors: [Color]
+    let action: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(eyebrow)
+                    .font(.system(size: 9, weight: .semibold))
+                    .textCase(.uppercase)
+                    .tracking(0.6)
+                    .foregroundStyle(.white.opacity(0.72))
+
+                Spacer(minLength: 6)
+
+                Text(headline)
+                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+
+                Text(detail)
+                    .font(.system(size: 10))
+                    .foregroundStyle(.white.opacity(0.78))
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(14)
+            .padding(.trailing, 34)
+            .frame(maxWidth: .infinity, minHeight: 150, alignment: .leading)
+            .background(
+                LinearGradient(
+                    colors: colors,
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                ),
+                in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+            )
+            .overlay(alignment: .bottomTrailing) {
                 Image(systemName: icon)
-                    .font(.system(size: 17, weight: .medium))
-                    .foregroundStyle(Brand.forge)
-                    .frame(width: 42, height: 42)
-                    .background(Brand.forge.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
-
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 6) {
-                        Text(title)
-                            .font(.system(size: 14, weight: .semibold))
-
-                        Text(badge)
-                            .font(.system(size: 8, weight: .semibold))
-                            .textCase(.uppercase)
-                            .tracking(0.4)
-                            .foregroundStyle(badgeTone)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(badgeTone.opacity(0.12), in: Capsule())
-                    }
-
-                    Text(detail)
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                    .font(.system(size: 78, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.16))
+                    .offset(x: 14, y: 18)
             }
-
-            Button(action: onAction) {
-                Label(action, systemImage: actionIcon)
-            }
-            .buttonStyle(UtilityPrimaryButtonStyle())
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(.white.opacity(0.10), lineWidth: 0.8)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color.primary.opacity(0.04))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.07), lineWidth: 0.8)
-                )
-        )
+        .buttonStyle(.plain)
     }
 }
 

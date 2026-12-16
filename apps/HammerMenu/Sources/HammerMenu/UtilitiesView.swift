@@ -27,6 +27,8 @@ struct UtilitiesView: View {
         VStack(spacing: 0) {
             if route == .largeFiles {
                 LargeFilesView(model: model, onBack: { route = .home })
+            } else if case .category(let id) = route, id == "docker" {
+                DockerView(model: model, onBack: { route = .manual })
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: Layout.sectionSpacing) {

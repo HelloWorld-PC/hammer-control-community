@@ -1,0 +1,24 @@
+id = "siliconscope"
+name = "SiliconScope"
+bundle_id = "ai.calidalab.SiliconScope"
+install_path = "/Applications/SiliconScope.app"
+installer_type = "dmg"
+expected_team_id = "8677QL77VJ"
+
+vendor = "SiliconScope"
+homepage_url = "https://siliconscope.calidalab.ai/"
+category = "utility"
+tags = ["utility", "system-monitor"]
+channel = "stable"
+
+sha256_universal = "d06d629bc51516c09ebd678315b6e85f7cbbc83556b5ad910d009c32e9f3dc19"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/siliconscope.png"
+logo_sha256 = "1fcafa8cd8036a2d9f52c9f148bb73380393b9c5f441737fbb1bfdedf9d7345a"
+[download_url]
+universal = "https://github.com/kennss/SiliconScope/releases/download/v4.9.6/SiliconScope-4.9.6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/siliconscope.json"
+json_pointer = "/version"

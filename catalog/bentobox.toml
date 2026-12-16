@@ -1,0 +1,24 @@
+id = "bentobox"
+name = "BentoBox"
+bundle_id = "org.friendlyventures.BentoBox"
+install_path = "/Applications/BentoBox.app"
+installer_type = "zip"
+expected_team_id = "W2M45J7495"
+
+vendor = "BentoBox"
+homepage_url = "https://bentoboxapp.com/"
+category = "utility"
+tags = ["utility", "window-management"]
+channel = "stable"
+
+sha256_universal = "5b20a9de002709184a711b691eb7258c12d694486fa675655d4a24f7d32f3858"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bentobox.png"
+logo_sha256 = "c5e7dd1ef9e0e822bb65217f9046aaa8c709cee3c923abdc37d871335b1082d6"
+[download_url]
+universal = "https://releases.bentobox.friendlyventures.org/1.1.13/bentobox-macos-universal.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bentobox.json"
+json_pointer = "/version"

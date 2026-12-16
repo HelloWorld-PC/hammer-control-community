@@ -1,0 +1,24 @@
+id = "sentinel"
+name = "Sentinel"
+bundle_id = "com.alienator88.Sentinel"
+install_path = "/Applications/Sentinel.app"
+installer_type = "zip"
+expected_team_id = "BK8443AXLU"
+
+vendor = "Alienator"
+homepage_url = "https://itsalin.com/appInfo/?id=sentinel"
+category = "utility"
+tags = ["utility", "apps", "safety"]
+channel = "stable"
+
+sha256_universal = "fd329451f8d747b4af065036219d75893e6a98c6f3c33b48e3e766a0caa762eb"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sentinel.png"
+logo_sha256 = "467d4aabd652f8a7ad347b06e282a3ee793e15a738b529ff845963563928e79e"
+[download_url]
+universal = "https://github.com/alienator88/Sentinel/releases/download/3.1.4/Sentinel.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/alienator88-sentinel.json"
+json_pointer = "/version"

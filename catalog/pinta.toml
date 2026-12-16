@@ -1,0 +1,26 @@
+id = "pinta"
+name = "Pinta"
+bundle_id = "com.ximian.pinta"
+install_path = "/Applications/Pinta.app"
+installer_type = "dmg"
+expected_team_id = "D5G6C56TBH"
+
+vendor = "Pinta"
+homepage_url = "https://www.pinta-project.com/"
+category = "productivity"
+tags = ["productivity", "images", "editor"]
+channel = "stable"
+
+sha256_arm64 = "daad4b3550e7d5f27928ccb9ca99392aa46a5ef71cfd54ce72c0b7a810f4f993"
+sha256_x86_64 = "2f386c0d77008b1beab5153d877d5dd750f52e866621ef1ee734143f052b9f83"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pinta.png"
+logo_sha256 = "db43cf7bda7c119bd94e24001731a5b87f5ebdc91fb7a4a2270dae309680e155"
+[download_url]
+arm64 = "https://github.com/PintaProject/Pinta/releases/download/3.1.2/Pinta-macos-arm64.dmg"
+x86_64 = "https://github.com/PintaProject/Pinta/releases/download/3.1.2/Pinta-macos-x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pinta.json"
+json_pointer = "/version"

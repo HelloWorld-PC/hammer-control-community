@@ -1,0 +1,24 @@
+id = "halloy"
+name = "Halloy"
+bundle_id = "org.squidowl.halloy"
+install_path = "/Applications/Halloy.app"
+installer_type = "dmg"
+expected_team_id = "HNFK32UW56"
+
+vendor = "Halloy"
+homepage_url = "https://halloy.chat/"
+category = "communication"
+tags = ["communication", "irc"]
+channel = "stable"
+
+sha256_universal = "ed68eff66295ae1fa950eca112a5c4221b632154e501a4960c7cf4cfa4e8e093"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/halloy.png"
+logo_sha256 = "12b4c2b52cc0583b3ede67e3f7e49100ceb8e1c9ed89bf4b1fc8d5c115ef382f"
+[download_url]
+universal = "https://github.com/squidowl/halloy/releases/download/2026.10.1/halloy.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/halloy.json"
+json_pointer = "/version"

@@ -1,0 +1,26 @@
+id = "naps2"
+name = "NAPS2"
+bundle_id = "com.naps2.desktop"
+install_path = "/Applications/NAPS2.app"
+installer_type = "pkg"
+expected_team_id = "2P9Q2K3XM9"
+
+vendor = "NAPS2"
+homepage_url = "https://www.naps2.com/"
+category = "utility"
+tags = ["utility", "scanner"]
+channel = "stable"
+
+sha256_arm64 = "94c53d010c674dd3bfbfecfcb8af8a2cf6b6206196954dcd5181d47446f0e601"
+sha256_x86_64 = "359facbc26b65d18b0ad9f9d1367eb8c18319ba4d8a9acaeb2b9da6171aa35b2"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/naps2.png"
+logo_sha256 = "d246736facc91a64933bf82bfbc0ebcbda60465c11fad014eb669bc24513bed5"
+[download_url]
+arm64 = "https://github.com/cyanfish/naps2/releases/download/v8.6.1/naps2-8.6.1-mac-arm64.pkg"
+x86_64 = "https://github.com/cyanfish/naps2/releases/download/v8.6.1/naps2-8.6.1-mac-x64.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/naps2.json"
+json_pointer = "/version"

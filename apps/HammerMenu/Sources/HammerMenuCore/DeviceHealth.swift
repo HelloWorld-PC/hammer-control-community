@@ -66,7 +66,93 @@ public struct BatteryHealth: Sendable, Equatable {
             return nil
         }
 
-        return from(properties: properties)
+        guard let health = from(properties: properties) else {
+            return nil
+        }
+
+        let profiler = systemProfilerValues()
+
+        return BatteryHealth(
+            isPresent: health.isPresent,
+            cycleCount: profiler.cycleCount ?? health.cycleCount,
+            designCapacity: health.designCapacity,
+            maxCapacity: health.maxCapacity,
+            currentCapacity: health.currentCapacity,
+            maxCapacityPercent: profiler.maximumCapacity ?? health.maxCapacityPercent,
+            temperatureCelsius: health.temperatureCelsius,
+            isCharging: health.isCharging,
+            isPluggedIn: health.isPluggedIn,
+            isFullyCharged: health.isFullyCharged,
+            condition: profiler.condition ?? health.condition
+        )
+    }
+
+    /// Apple silicon does not expose DesignCapacity or NominalChargeCapacity in
+    /// AppleSmartBattery, so IOKit's MaxCapacity is just 100. system_profiler
+    /// carries the real Maximum Capacity percentage.
+    private static func systemProfilerValues() -> (
+        cycleCount: Int?,
+        maximumCapacity: Int?,
+        condition: String?
+    ) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/system_profiler")
+        process.arguments = ["SPPowerDataType"]
+
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = FileHandle.nullDevice
+
+        do {
+            try process.run()
+        } catch {
+            return (nil, nil, nil)
+        }
+
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+
+        guard process.terminationStatus == 0,
+              let text = String(data: data, encoding: .utf8)
+        else {
+            return (nil, nil, nil)
+        }
+
+        return parseSystemProfiler(text)
+    }
+
+    static func parseSystemProfiler(_ text: String) -> (
+        cycleCount: Int?,
+        maximumCapacity: Int?,
+        condition: String?
+    ) {
+        var cycleCount: Int?
+        var maximumCapacity: Int?
+        var condition: String?
+
+        for line in text.split(separator: "\n") {
+            let parts = line.split(separator: ":", maxSplits: 1)
+
+            guard parts.count == 2 else {
+                continue
+            }
+
+            let key = parts[0].trimmingCharacters(in: .whitespaces)
+            let value = parts[1].trimmingCharacters(in: .whitespaces)
+
+            switch key {
+            case "Cycle Count":
+                cycleCount = Int(value)
+            case "Maximum Capacity":
+                maximumCapacity = Int(value.replacingOccurrences(of: "%", with: ""))
+            case "Condition":
+                condition = value
+            default:
+                break
+            }
+        }
+
+        return (cycleCount, maximumCapacity, condition)
     }
 
     public static func from(properties: [String: Any]) -> BatteryHealth? {

@@ -47,6 +47,20 @@ final class DeviceHealthTests: XCTestCase {
         XCTAssertNil(BatteryHealth.from(properties: ["BatteryInstalled": false]))
     }
 
+    func testSystemProfilerValuesProvideMaximumCapacity() {
+        let values = BatteryHealth.parseSystemProfiler(
+            """
+                      Cycle Count: 371
+                      Condition: Normal
+                      Maximum Capacity: 83%
+            """
+        )
+
+        XCTAssertEqual(values.cycleCount, 371)
+        XCTAssertEqual(values.maximumCapacity, 83)
+        XCTAssertEqual(values.condition, "Normal")
+    }
+
     func testStorageHealthParsesDiskutilInfo() {
         let storage = StorageHealth.from(
             plist: [

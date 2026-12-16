@@ -124,6 +124,11 @@
     "source": "https://downloads-cdn.airtame.com/app/latest/mac/Airtame-4.16.1.dmg",
     "sha256": "e4502799c33124810d280ca123238b6876d3b774dc7b7c9ba887a963f5733ccd"
   },
+  "alcove": {
+    "kind": "installer",
+    "source": "https://download.tryalcove.com/Alcove.dmg",
+    "sha256": "81d6172f10069664c74df602a8056b9dad9e7e9abbc1dd5a1fd0fe9bde417615"
+  },
   "aldente": {
     "kind": "installer",
     "source": "https://apphousekitchen.com/aldente/AlDente1.40.3.dmg",
@@ -1114,6 +1119,11 @@
     "source": "https://github.com/CodySchrank/gSwitch/releases/download/1.9.7/gSwitch.zip",
     "sha256": "41a89be4ccd60492b6492c3ac17efd3863e7b85c275084af56633c460f8bff7a"
   },
+  "halloy": {
+    "kind": "installer",
+    "source": "https://github.com/squidowl/halloy/releases/download/2026.10.1/halloy.dmg",
+    "sha256": "12b4c2b52cc0583b3ede67e3f7e49100ceb8e1c9ed89bf4b1fc8d5c115ef382f"
+  },
   "hammerspoon": {
     "kind": "installer",
     "source": "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip",
@@ -1443,6 +1453,11 @@
     "kind": "installer",
     "source": "https://github.com/objective-see/KnockKnock/releases/download/v4.1.0/KnockKnock_4.1.0.zip",
     "sha256": "453bf5740092b69e2999f493694bcc39a21cc00f58a9a966c9ddded6b972caf4"
+  },
+  "kopiaui": {
+    "kind": "installer",
+    "source": "https://github.com/kopia/kopia/releases/download/v0.23.1/KopiaUI-0.23.1-arm64.dmg",
+    "sha256": "9e90c44b6aa97129f837063ae78a3474e4cb01f59adfdb35be5d6bee8498fbfb"
   },
   "krita": {
     "kind": "installer",
@@ -1814,6 +1829,11 @@
     "source": "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg",
     "sha256": "7cd30d67145a11b30e5320d60036127486964f08f29ef565efb53c5b6da8c5d7"
   },
+  "naps2": {
+    "kind": "installer",
+    "source": "https://github.com/cyanfish/naps2/releases/download/v8.6.1/naps2-8.6.1-mac-arm64.pkg",
+    "sha256": "d246736facc91a64933bf82bfbc0ebcbda60465c11fad014eb669bc24513bed5"
+  },
   "native-access": {
     "kind": "installer",
     "source": "https://na-update.native-instruments.com/arm64/Native-Access-arm64-mac-latest.zip",
@@ -2104,6 +2124,16 @@
     "source": "https://www.pingplotter.com/downloads/pingplotter_osx.zip",
     "sha256": "db7d53499560eb32cae1b95f1344464ee181021c9db95d3f1db8b79cb060a005"
   },
+  "pinta": {
+    "kind": "installer",
+    "source": "https://github.com/PintaProject/Pinta/releases/download/3.1.2/Pinta-macos-arm64.dmg",
+    "sha256": "db43cf7bda7c119bd94e24001731a5b87f5ebdc91fb7a4a2270dae309680e155"
+  },
+  "pixpin": {
+    "kind": "installer",
+    "source": "https://down.pixpin.cn/PixPin_mac_3.6.7.0_uni.dmg",
+    "sha256": "fc81a4f983c679c770ec31d1a4e9dc96e01faa88cf54c92008f66a250fe099b4"
+  },
   "platypus": {
     "kind": "installer",
     "source": "https://sveinbjorn.org/files/software/platypus/platypus5.5.0.zip",
@@ -2258,6 +2288,11 @@
     "kind": "installer",
     "source": "https://github.com/sbarex/QLMarkdown/releases/download/1.5.7/QLMarkdown.zip",
     "sha256": "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a"
+  },
+  "qmk-toolbox": {
+    "kind": "installer",
+    "source": "https://github.com/qmk/qmk_toolbox/releases/download/0.3.4/QMK.Toolbox.app.zip",
+    "sha256": "58c078b6bc30fe35f3b2672918014fd8e85165e175aa2593659140b49334392b"
   },
   "qq-music": {
     "kind": "installer",
@@ -2488,6 +2523,11 @@
     "kind": "installer",
     "source": "https://download.techsmith.com/snagitmac/releases/2027.0.1/snagit.dmg",
     "sha256": "ed797c3501b6f96702a2ae2f7289670e2c87ceb2998290d7740bd23885c90e1d"
+  },
+  "snapzy": {
+    "kind": "installer",
+    "source": "https://github.com/duongductrong/Snapzy/releases/download/v2.3.2/Snapzy-v2.3.2.dmg",
+    "sha256": "b912f94ef0fe60993203acc9ea31f9bcb5f7845055765bd4a6a8f78c43c50b9a"
   },
   "snipaste": {
     "kind": "installer",

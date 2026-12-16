@@ -1,0 +1,26 @@
+id = "alcove"
+name = "Alcove"
+bundle_id = "com.henrikruscon.Alcove"
+install_path = "/Applications/Alcove.app"
+installer_type = "dmg"
+expected_team_id = "287NUTSP69"
+
+vendor = "Alcove"
+homepage_url = "https://tryalcove.com/"
+category = "utility"
+tags = ["utility", "notch", "display"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/alcove.png"
+logo_sha256 = "81d6172f10069664c74df602a8056b9dad9e7e9abbc1dd5a1fd0fe9bde417615"
+
+sha256_universal = "b45a87419fe375cd345744735dbaaa16ce7348f8ab116ec4f03da5848cf3960c"
+
+[download_url]
+universal = "https://download.tryalcove.com/Alcove.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/alcove.json"
+json_pointer = "/version"

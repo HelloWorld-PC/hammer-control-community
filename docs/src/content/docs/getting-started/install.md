@@ -8,13 +8,21 @@ description: "Install hammer-control from crates.io, from a signed release, or f
 For a normal Mac, download and install one package:
 
 ```sh
-curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/HammerControl.pkg
-sudo installer -pkg HammerControl.pkg -target /
+curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/HammerControl-Community.pkg
+sudo installer -pkg HammerControl-Community.pkg -target /
 ```
 
 That one install writes the menu bar app, the engine, the root helper, the
 helper daemon, the per-user agent and the private swiftDialog copy. The app
 opens in the menu bar; there is no second package and no engine path setup.
+
+:::note[Network access]
+Managed Macs must reach `api.hammercontrol.com` for reporting and Fleet Actions,
+and `app.hammercontrol.com` for the web app. Cloudflare WARP and other Zero Trust
+gateways need an explicit Allow policy for both hosts. A policy that blocks newly
+seen domains will keep blocking them until you add that rule. The app shows a
+clear error when a gateway returns a block page.
+:::
 
 Use the menu bar app for status, updates and diagnostics. The rest of this page
 covers the developer, CLI and headless paths.

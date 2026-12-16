@@ -108,7 +108,7 @@ struct DockerView: View {
                     .background(Color.blue.opacity(0.12), in: Capsule())
             }
 
-            Text("Images, containers, volumes and build cache, with what each one costs.")
+            Text("Images, containers, volumes and build cache, grouped by project.")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -117,14 +117,31 @@ struct DockerView: View {
 
     private func summaryCard(_ scan: DockerScan) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(Format.bytes(scan.bytes))
-                .font(.system(size: 30, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(Brand.forge)
+            HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(Format.bytes(scan.bytes))
+                        .font(.system(size: 30, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(Brand.forge)
 
-            Text("across \(Format.count(scan.resources.count, "Docker resource"))")
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
+                    Text("across \(Format.count(scan.projects.count, "project")) and \(Format.count(scan.resources.count, "resource"))")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 8)
+
+                Button {
+                    docker.toggleAll()
+                } label: {
+                    Text(docker.allSelectableSelected ? "Clear selection" : "Select all")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(Brand.forge)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(docker.selectableResources.isEmpty)
+            }
 
             HStack(spacing: 12) {
                 ForEach(DockerResourceKind.allCases, id: \.self) { kind in
@@ -149,28 +166,16 @@ struct DockerView: View {
     }
 
     private func sections(_ scan: DockerScan) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            ForEach(DockerResourceKind.allCases, id: \.self) { kind in
-                let resources = scan.resources(for: kind)
+        VStack(alignment: .leading, spacing: 16) {
+            ForEach(scan.projects) { project in
+                let expanded = !docker.collapsed.contains(project.id)
 
-                if !resources.isEmpty {
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack(spacing: 6) {
-                            Text(kind.title.uppercased())
-                                .font(.system(size: 9, weight: .semibold))
-                                .tracking(0.6)
-                                .foregroundStyle(.tertiary)
+                VStack(alignment: .leading, spacing: 6) {
+                    projectHeader(project, expanded: expanded)
 
-                            Spacer()
-
-                            Text(Format.count(resources.count, "item"))
-                                .font(.system(size: 9))
-                                .foregroundStyle(.tertiary)
-                        }
-                        .padding(.horizontal, 2)
-
+                    if expanded {
                         VStack(spacing: 0) {
-                            ForEach(resources) { resource in
+                            ForEach(project.resources) { resource in
                                 resourceRow(resource)
                             }
                         }
@@ -179,20 +184,108 @@ struct DockerView: View {
                 }
             }
 
-            Text("Volumes are not selected by default. They may contain data.")
+            Text("Volumes and build cache are not selected by default. Volumes may contain data.")
                 .font(.system(size: 10))
                 .foregroundStyle(.tertiary)
         }
+    }
+
+    private func projectHeader(_ project: DockerProject, expanded: Bool) -> some View {
+        HStack(spacing: 6) {
+            Button {
+                docker.toggleExpanded(project)
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(.tertiary)
+                        .rotationEffect(.degrees(expanded ? 90 : 0))
+
+                    Image(systemName: project.containsOnlyBuildCache ? "hammer" : "folder.fill")
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundStyle(project.containsOnlyBuildCache ? .brown : .secondary)
+
+                    Text(project.name)
+                        .font(.system(size: 11, weight: .semibold))
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+
+                    if project.runningCount > 0 {
+                        Text("\(project.runningCount) running")
+                            .font(.system(size: 8, weight: .semibold))
+                            .textCase(.uppercase)
+                            .foregroundStyle(.green)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 2)
+                            .background(Color.green.opacity(0.12), in: Capsule())
+                    }
+
+                    Spacer(minLength: 6)
+
+                    Text(projectCounts(project))
+                        .font(.system(size: 9))
+                        .foregroundStyle(.tertiary)
+
+                    Text(Format.bytes(project.bytes))
+                        .font(.system(size: 10, weight: .semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            Button {
+                docker.toggleProject(project)
+            } label: {
+                Image(systemName: docker.isFullySelected(project) ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 14))
+                    .foregroundStyle(
+                        docker.isFullySelected(project)
+                            ? Brand.forge
+                            : Color.secondary.opacity(0.5)
+                    )
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!project.resources.contains { $0.isSelectable })
+            .help("Select every resource in \(project.name)")
+        }
+        .padding(.horizontal, 2)
+    }
+
+    private func projectCounts(_ project: DockerProject) -> String {
+        let parts: [(DockerResourceKind, String)] = [
+            (.container, "container"),
+            (.image, "image"),
+            (.volume, "volume"),
+        ]
+
+        let labels = parts.compactMap { kind, singular -> String? in
+            let count = project.count(of: kind)
+
+            guard count > 0 else {
+                return nil
+            }
+
+            return "\(count) \(singular)\(count == 1 ? "" : "s")"
+        }
+
+        if labels.isEmpty, project.containsOnlyBuildCache {
+            return project.resources.first?.subtitle ?? ""
+        }
+
+        return labels.joined(separator: " · ")
     }
 
     private func resourceRow(_ resource: DockerResource) -> some View {
         let isSelected = docker.selected.contains(resource.id)
         let disabled = resource.isRunning
 
-        return HStack(spacing: 10) {
-            Button {
-                docker.toggle(resource)
-            } label: {
+        return Button {
+            docker.toggle(resource)
+        } label: {
+            HStack(spacing: 10) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 15))
                     .foregroundStyle(
@@ -200,54 +293,56 @@ struct DockerView: View {
                             ? Color.secondary.opacity(0.25)
                             : (isSelected ? Brand.forge : Color.secondary.opacity(0.5))
                     )
+
+                Image(systemName: resource.kind.systemImage)
+                    .font(.system(size: 12))
+                    .foregroundStyle(color(for: resource.kind))
+                    .frame(width: 28, height: 28)
+                    .background(
+                        color(for: resource.kind).opacity(0.12),
+                        in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    )
+
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(resource.title)
+                        .font(.system(size: 11, weight: .medium))
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+
+                    Text(resource.subtitle)
+                        .font(.system(size: 9))
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+
+                Spacer(minLength: 8)
+
+                if resource.isRunning {
+                    Text("Running")
+                        .font(.system(size: 8, weight: .semibold))
+                        .textCase(.uppercase)
+                        .foregroundStyle(.green)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 2)
+                        .background(Color.green.opacity(0.12), in: Capsule())
+                }
+
+                Text(resource.bytes > 0 ? Format.bytes(resource.bytes) : "Size unavailable")
+                    .font(.system(size: 10, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
             }
-            .buttonStyle(.plain)
-            .disabled(disabled)
-            .accessibilityLabel(
-                disabled
-                    ? "\(resource.title) is running and cannot be selected"
-                    : (isSelected ? "Deselect \(resource.title)" : "Select \(resource.title)")
-            )
-
-            Image(systemName: resource.kind.systemImage)
-                .font(.system(size: 12))
-                .foregroundStyle(color(for: resource.kind))
-                .frame(width: 28, height: 28)
-                .background(
-                    color(for: resource.kind).opacity(0.12),
-                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
-                )
-
-            VStack(alignment: .leading, spacing: 1) {
-                Text(resource.title)
-                    .font(.system(size: 11, weight: .medium))
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-
-                Text(resource.subtitle)
-                    .font(.system(size: 9))
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-            }
-
-            Spacer(minLength: 8)
-
-            if resource.isRunning {
-                Text("Running")
-                    .font(.system(size: 8, weight: .semibold))
-                    .textCase(.uppercase)
-                    .foregroundStyle(.green)
-                    .padding(.horizontal, 5)
-                    .padding(.vertical, 2)
-                    .background(Color.green.opacity(0.12), in: Capsule())
-            }
-
-            Text(resource.bytes > 0 ? Format.bytes(resource.bytes) : "Size unavailable")
-                .font(.system(size: 10, weight: .semibold))
-                .monospacedDigit()
-                .foregroundStyle(.secondary)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .background(isSelected ? Brand.forge.opacity(0.06) : Color.clear)
+        .accessibilityLabel(
+            disabled
+                ? "\(resource.title) is running and cannot be selected"
+                : (isSelected ? "Deselect \(resource.title)" : "Select \(resource.title)")
+        )
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .overlay(alignment: .bottom) {
@@ -455,6 +550,7 @@ final class DockerModel: ObservableObject {
     @Published private(set) var progress: Double = 0
     @Published private(set) var result: CleanupResult?
     @Published var selected: Set<String> = []
+    @Published var collapsed: Set<String> = []
 
     private let scanner = DockerScanner()
     private var scanTask: Task<Void, Never>?
@@ -466,6 +562,52 @@ final class DockerModel: ObservableObject {
 
     var selectedBytes: Int64 {
         selectedResources.reduce(0) { $0 + $1.bytes }
+    }
+
+    var selectableResources: [DockerResource] {
+        scan?.resources.filter(\.isSelectable) ?? []
+    }
+
+    var allSelectableSelected: Bool {
+        let resources = selectableResources
+
+        return !resources.isEmpty && resources.allSatisfy { selected.contains($0.id) }
+    }
+
+    func toggleExpanded(_ project: DockerProject) {
+        if collapsed.contains(project.id) {
+            collapsed.remove(project.id)
+        } else {
+            collapsed.insert(project.id)
+        }
+    }
+
+    func isFullySelected(_ project: DockerProject) -> Bool {
+        let resources = project.resources.filter(\.isSelectable)
+
+        return !resources.isEmpty && resources.allSatisfy { selected.contains($0.id) }
+    }
+
+    func toggleProject(_ project: DockerProject) {
+        let ids = project.resources.filter(\.isSelectable).map(\.id)
+
+        guard !ids.isEmpty else {
+            return
+        }
+
+        if ids.allSatisfy({ selected.contains($0) }) {
+            selected.subtract(ids)
+        } else {
+            selected.formUnion(ids)
+        }
+    }
+
+    func toggleAll() {
+        if allSelectableSelected {
+            selected = []
+        } else {
+            selected = Set(selectableResources.map(\.id))
+        }
     }
 
     func refresh() {
@@ -486,9 +628,11 @@ final class DockerModel: ObservableObject {
             }
 
             self.scan = scan
+            self.collapsed = []
             self.selected = Set(
                 scan.resources
-                    .filter { !$0.isRunning && $0.kind != .volume }
+                    .filter { $0.kind == .image || $0.kind == .container }
+                    .filter { !$0.isRunning }
                     .map(\.id)
             )
             self.loading = false

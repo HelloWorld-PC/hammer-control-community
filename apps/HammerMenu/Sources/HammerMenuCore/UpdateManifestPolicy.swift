@@ -78,6 +78,28 @@ public enum UpdateManifestPolicy {
         return validVersion(version) ? version : nil
     }
 
+    /// Read the version from a product archive's Distribution file. The
+    /// Enterprise package is a product archive, so it has no top-level
+    /// PackageInfo; the version lives on the pkg-ref element instead.
+    public static func packageVersion(fromDistribution xml: String) -> String? {
+        let pattern = "pkg-ref[^>]*\\sversion=\"([^\"]+)\""
+
+        guard let expression = try? NSRegularExpression(pattern: pattern),
+              let match = expression.firstMatch(
+                in: xml,
+                range: NSRange(xml.startIndex..<xml.endIndex, in: xml)
+              ),
+              match.numberOfRanges == 2,
+              let range = Range(match.range(at: 1), in: xml)
+        else {
+            return nil
+        }
+
+        let version = String(xml[range])
+
+        return validVersion(version) ? version : nil
+    }
+
     public static func editionMatches(_ edition: String?, expected: String) -> Bool {
         guard let edition, !edition.isEmpty else {
             return true

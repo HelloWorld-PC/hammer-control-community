@@ -126,11 +126,31 @@ enum UpdateInstaller {
 
         let info = expanded.appendingPathComponent("PackageInfo")
 
-        guard let xml = try? String(contentsOf: info, encoding: .utf8) else {
-            return nil
+        if let xml = try? String(contentsOf: info, encoding: .utf8) {
+            return UpdateManifestPolicy.packageVersion(fromPackageInfo: xml)
         }
 
-        return UpdateManifestPolicy.packageVersion(fromPackageInfo: xml)
+        let distribution = expanded.appendingPathComponent("Distribution")
+
+        if let xml = try? String(contentsOf: distribution, encoding: .utf8),
+           let version = UpdateManifestPolicy.packageVersion(fromDistribution: xml) {
+            return version
+        }
+
+        // A product archive keeps the component package in a nested .pkg.
+        if let children = try? FileManager.default.contentsOfDirectory(
+            at: expanded,
+            includingPropertiesForKeys: nil
+        ),
+            let component = children.first(where: { $0.pathExtension == "pkg" }),
+            let xml = try? String(
+                contentsOf: component.appendingPathComponent("PackageInfo"),
+                encoding: .utf8
+            ) {
+            return UpdateManifestPolicy.packageVersion(fromPackageInfo: xml)
+        }
+
+        return nil
     }
 
     private static func supports(_ minimum: String) -> Bool {
@@ -160,6 +180,10 @@ enum UpdateInstaller {
     }
 }
 
-struct UpdateInstallError: Error, Sendable {
+struct UpdateInstallError: Error, LocalizedError, Sendable {
     let message: String
+
+    var errorDescription: String? {
+        message
+    }
 }

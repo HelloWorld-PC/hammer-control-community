@@ -316,6 +316,80 @@ final class CleanupTests: XCTestCase {
         XCTAssertNil(scan.category("rust-targets"))
     }
 
+    func testManualScanKeepsTheNewestJetBrainsBuildPerChannel() throws {
+        let apps = home.appendingPathComponent(
+            "Library/Application Support/JetBrains/Toolbox/apps"
+        )
+
+        try write(
+            apps.appendingPathComponent("PhpStorm/ch-1/222.4459.28/PhpStorm.app/data.bin"),
+            bytes: 8192,
+            age: 0
+        )
+        try write(
+            apps.appendingPathComponent("PhpStorm/ch-1/222.4554.13/PhpStorm.app/data.bin"),
+            bytes: 8192,
+            age: 0
+        )
+        try write(
+            apps.appendingPathComponent("datagrip/ch-0/223.8214.62/DataGrip.app/data.bin"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            apps.appendingPathComponent("datagrip/ch-0/223.8617.3/DataGrip.app/data.bin"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            apps.appendingPathComponent("WebStorm/ch-1/222.4554.10/WebStorm.app/data.bin"),
+            bytes: 4096,
+            age: 0
+        )
+        try write(
+            apps.appendingPathComponent("Toolbox/self/2.4.1.30000/JetBrains Toolbox.app/data.bin"),
+            bytes: 2048,
+            age: 0
+        )
+        try write(
+            apps.appendingPathComponent("Toolbox/self/2.4.2.32922/JetBrains Toolbox.app/data.bin"),
+            bytes: 2048,
+            age: 0
+        )
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let category = try XCTUnwrap(scan.category("jetbrains-old"))
+        let titles = Set(category.items.map(\.title))
+
+        XCTAssertEqual(
+            titles,
+            ["PhpStorm 222.4459.28", "DataGrip 223.8214.62", "JetBrains Toolbox 2.4.1.30000"]
+        )
+        XCTAssertFalse(titles.contains("PhpStorm 222.4554.13"))
+        XCTAssertFalse(titles.contains("DataGrip 223.8617.3"))
+        XCTAssertFalse(titles.contains("WebStorm 222.4554.10"))
+    }
+
+    func testJetBrainsCleanupRemovesOnlyTheOldBuild() throws {
+        let apps = home.appendingPathComponent(
+            "Library/Application Support/JetBrains/Toolbox/apps"
+        )
+        let oldBuild = apps.appendingPathComponent("PhpStorm/ch-1/222.4459.28")
+        let newBuild = apps.appendingPathComponent("PhpStorm/ch-1/222.4554.13")
+
+        try write(oldBuild.appendingPathComponent("PhpStorm.app/data.bin"), bytes: 8192, age: 0)
+        try write(newBuild.appendingPathComponent("PhpStorm.app/data.bin"), bytes: 8192, age: 0)
+
+        let scanner = CleanupScanner(home: home)
+        let item = try XCTUnwrap(scanner.scan(preset: .manual).category("jetbrains-old")?.items.first)
+        let result = scanner.clean([item])
+
+        XCTAssertFalse(FileManager.default.fileExists(atPath: oldBuild.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: newBuild.path))
+        XCTAssertEqual(result.removedCount, 1)
+        XCTAssertEqual(result.failedCount, 0)
+    }
+
     func testDiskSpaceReportsCapacity() throws {
         let space = try XCTUnwrap(DiskSpace.current())
 

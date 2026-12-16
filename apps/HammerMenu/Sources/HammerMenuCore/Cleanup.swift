@@ -200,6 +200,8 @@ public struct CleanupScanner: Sendable {
                 }
             case .rustTargets:
                 items = scanRustTargets(roots: spec.roots)
+            case .jetbrainsOld:
+                items = spec.roots.flatMap(scanJetBrainsInstalls)
             }
 
             let sorted = items.sorted { $0.bytes > $1.bytes }
@@ -273,6 +275,7 @@ public struct CleanupScanner: Sendable {
         case docker
         case agedChildren
         case rustTargets
+        case jetbrainsOld
     }
 
     private struct Spec {
@@ -455,6 +458,22 @@ public struct CleanupScanner: Sendable {
                 minimumAge: 0,
                 excludes: [],
                 kind: .rustTargets,
+                group: .developer
+            ),
+            Spec(
+                id: "jetbrains-old",
+                title: "Old JetBrains IDEs",
+                detail: "Previous JetBrains Toolbox builds. The newest build of each product and channel stays.",
+                systemImage: "chevron.left.forwardslash.chevron.right",
+                isBlindSafe: false,
+                roots: [
+                    home.appendingPathComponent(
+                        "Library/Application Support/JetBrains/Toolbox/apps"
+                    ),
+                ],
+                minimumAge: 0,
+                excludes: [],
+                kind: .jetbrainsOld,
                 group: .developer
             ),
             Spec(
@@ -755,6 +774,138 @@ public struct CleanupScanner: Sendable {
         }
 
         return items
+    }
+
+    /// JetBrains Toolbox stores one folder per build under
+    /// `apps/<Product>/<channel>/<build>`. Keep the newest build in every
+    /// product and channel and list the older ones.
+    private func scanJetBrainsInstalls(_ root: URL) -> [CleanupItem] {
+        let manager = FileManager.default
+
+        guard let products = try? manager.contentsOfDirectory(
+            at: root,
+            includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey],
+            options: [.skipsHiddenFiles]
+        ) else {
+            return []
+        }
+
+        var items: [CleanupItem] = []
+
+        for product in products {
+            let values = try? product.resourceValues(
+                forKeys: [.isDirectoryKey, .isSymbolicLinkKey]
+            )
+
+            guard values?.isDirectory == true, values?.isSymbolicLink != true else {
+                continue
+            }
+
+            let name = product.lastPathComponent
+
+            if name == "Toolbox" {
+                items += oldJetBrainsBuilds(
+                    in: product.appendingPathComponent("self", isDirectory: true),
+                    product: "JetBrains Toolbox"
+                )
+                continue
+            }
+
+            guard let channels = try? manager.contentsOfDirectory(
+                at: product,
+                includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey],
+                options: [.skipsHiddenFiles]
+            ) else {
+                continue
+            }
+
+            let display = jetBrainsDisplayName(name)
+
+            for channel in channels where channel.lastPathComponent.hasPrefix("ch-") {
+                items += oldJetBrainsBuilds(in: channel, product: display)
+            }
+        }
+
+        return items
+    }
+
+    private func oldJetBrainsBuilds(in channel: URL, product: String) -> [CleanupItem] {
+        let manager = FileManager.default
+
+        guard let entries = try? manager.contentsOfDirectory(
+            at: channel,
+            includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey],
+            options: [.skipsHiddenFiles]
+        ) else {
+            return []
+        }
+
+        let builds = entries.filter { entry in
+            let values = try? entry.resourceValues(
+                forKeys: [.isDirectoryKey, .isSymbolicLinkKey]
+            )
+
+            return values?.isDirectory == true && values?.isSymbolicLink != true
+        }
+
+        guard builds.count > 1 else {
+            return []
+        }
+
+        let sorted = builds.sorted {
+            isOlderVersion($0.lastPathComponent, than: $1.lastPathComponent)
+        }
+
+        return sorted.dropLast().compactMap { build in
+            let bytes = allocatedSize(of: build)
+
+            guard bytes > 0 else {
+                return nil
+            }
+
+            return CleanupItem(
+                id: build.path,
+                title: "\(product) \(build.lastPathComponent)",
+                url: build,
+                bytes: bytes,
+                targets: [build]
+            )
+        }
+    }
+
+    private func isOlderVersion(_ lhs: String, than rhs: String) -> Bool {
+        let left = lhs.split(separator: ".").map { Int($0) ?? 0 }
+        let right = rhs.split(separator: ".").map { Int($0) ?? 0 }
+
+        for (a, b) in zip(left, right) where a != b {
+            return a < b
+        }
+
+        return left.count < right.count
+    }
+
+    private func jetBrainsDisplayName(_ name: String) -> String {
+        let names = [
+            "aqua": "Aqua",
+            "clion": "CLion",
+            "datagrip": "DataGrip",
+            "dataspell": "DataSpell",
+            "fleet": "Fleet",
+            "goland": "GoLand",
+            "intellij": "IntelliJ IDEA",
+            "phpstorm": "PhpStorm",
+            "pycharm": "PyCharm",
+            "rider": "Rider",
+            "rubymine": "RubyMine",
+            "rustrover": "RustRover",
+            "webstorm": "WebStorm",
+        ]
+
+        if let display = names[name.lowercased()] {
+            return display
+        }
+
+        return name.prefix(1).uppercased() + String(name.dropFirst())
     }
 
     private func simulatorTitle(_ url: URL) -> String {

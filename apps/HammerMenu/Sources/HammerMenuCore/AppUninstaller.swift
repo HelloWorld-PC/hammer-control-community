@@ -154,6 +154,12 @@ public struct AppUninstaller: Sendable {
         return sizes
     }
 
+    /// Measure one app bundle. The list calls this only for rows that are
+    /// visible, so opening the Uninstaller never waits for every app.
+    public func size(of app: InstalledApp) -> Int64 {
+        allocatedSize(of: app.url)
+    }
+
     public func plan(for app: InstalledApp) -> AppUninstallPlan {
         let roots: [(URL, String)] = [
             (home.appendingPathComponent("Library/Application Support"), "Application Support"),

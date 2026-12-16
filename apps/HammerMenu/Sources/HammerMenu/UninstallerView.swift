@@ -157,14 +157,14 @@ struct UninstallerView: View {
                 Spacer(minLength: 8)
 
                 VStack(alignment: .trailing, spacing: 1) {
-                    if apps.measuring, app.bytes == 0 {
+                    if let bytes = apps.size(for: app) {
+                        Text(Format.bytes(bytes))
+                            .font(.system(size: 10, weight: .semibold))
+                            .monospacedDigit()
+                    } else {
                         Text("Measuring…")
                             .font(.system(size: 9))
                             .foregroundStyle(.tertiary)
-                    } else {
-                        Text(Format.bytes(app.bytes))
-                            .font(.system(size: 10, weight: .semibold))
-                            .monospacedDigit()
                     }
 
                     if let version = app.version {
@@ -184,6 +184,9 @@ struct UninstallerView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .onAppear {
+            apps.measure(app)
+        }
         .overlay(alignment: .bottom) {
             Divider().opacity(0.4)
         }
@@ -247,7 +250,7 @@ struct UninstallerView: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    Text(Format.bytes(app.bytes))
+                    Text(apps.size(for: app).map(Format.bytes) ?? "Measuring…")
                         .font(.system(size: 9, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(Brand.forge)
@@ -583,7 +586,8 @@ struct UninstallerView: View {
 final class UninstallerModel: ObservableObject {
     @Published private(set) var apps: [InstalledApp] = []
     @Published private(set) var scanning = false
-    @Published private(set) var measuring = false
+    @Published private(set) var sizes: [String: Int64] = [:]
+    @Published private(set) var measuring: Set<String> = []
     @Published private(set) var planning = false
     @Published private(set) var plan: AppUninstallPlan?
     @Published private(set) var removing = false
@@ -612,7 +616,6 @@ final class UninstallerModel: ObservableObject {
     func scan() {
         scanTask?.cancel()
         scanning = true
-        measuring = false
         let uninstaller = self.uninstaller
 
         scanTask = Task { [weak self] in
@@ -626,28 +629,32 @@ final class UninstallerModel: ObservableObject {
 
             self.apps = apps
             self.scanning = false
-            self.measuring = true
+        }
+    }
 
-            let sizes = await Task.detached(priority: .userInitiated) {
-                await uninstaller.sizes(for: apps)
+    func size(for app: InstalledApp) -> Int64? {
+        sizes[app.id]
+    }
+
+    func measure(_ app: InstalledApp) {
+        guard sizes[app.id] == nil, !measuring.contains(app.id) else {
+            return
+        }
+
+        measuring.insert(app.id)
+        let uninstaller = self.uninstaller
+
+        Task { [weak self] in
+            let bytes = await Task.detached(priority: .utility) {
+                uninstaller.size(of: app)
             }.value
 
-            guard !Task.isCancelled else {
+            guard let self else {
                 return
             }
 
-            self.apps = self.apps.map { app in
-                InstalledApp(
-                    id: app.id,
-                    url: app.url,
-                    name: app.name,
-                    bundleID: app.bundleID,
-                    version: app.version,
-                    bytes: sizes[app.id] ?? app.bytes,
-                    isSystem: app.isSystem
-                )
-            }
-            self.measuring = false
+            self.sizes[app.id] = bytes
+            self.measuring.remove(app.id)
         }
     }
 
@@ -660,6 +667,7 @@ final class UninstallerModel: ObservableObject {
         selected = []
         let uninstaller = self.uninstaller
 
+        measure(app)
         refreshRunning(app)
 
         planTask = Task { [weak self] in

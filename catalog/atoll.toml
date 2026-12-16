@@ -1,0 +1,24 @@
+id = "atoll"
+name = "Atoll"
+bundle_id = "com.Ebullioscopic.Atoll"
+install_path = "/Applications/Atoll.app"
+installer_type = "dmg"
+expected_team_id = "9Y64TRM77N"
+
+vendor = "Atoll"
+homepage_url = "https://getatoll.app/"
+category = "utility"
+tags = ["utility", "dynamic-island"]
+channel = "stable"
+
+sha256_universal = "5325014340144d02db0ff4f1c667c9c3a2cfe84c872c4fc4847967233aeeab2b"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/atoll.png"
+logo_sha256 = "bebe0649a064f70d2a78a4fba710c9e8c13010e91d6216def7eefa240e2cde56"
+[download_url]
+universal = "https://github.com/Ebullioscopic/Atoll/releases/download/v3.1.0/Atoll-3.1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/atoll.json"
+json_pointer = "/version"

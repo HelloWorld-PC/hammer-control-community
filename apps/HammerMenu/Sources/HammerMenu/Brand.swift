@@ -33,7 +33,7 @@ enum Brand {
 
     static var tagline: String {
         #if ENTERPRISE
-            return "Fleet patching, exposure and evidence"
+            return "Updates and security for your Mac"
         #else
             return "Local Mac patching. Open source."
         #endif

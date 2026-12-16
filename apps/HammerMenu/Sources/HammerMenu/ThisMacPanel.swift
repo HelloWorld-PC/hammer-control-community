@@ -24,40 +24,9 @@ struct ThisMacPanel: View {
             Card {
                 VStack(alignment: .leading, spacing: 8) {
                     row("License", detail: licenseDetail, ready: isLicensed)
-                    row("Engine", detail: engineDetail, ready: model.engineAvailable)
-                    row("Control plane", detail: reportDetail, ready: model.status?.lastReport != nil)
+                    row("Reporting", detail: reportDetail, ready: model.status?.lastReport != nil)
                     row("Login item", detail: model.launchAtLogin ? "On" : "Off", ready: model.launchAtLogin)
                     row("Notifications", detail: model.notificationsEnabled ? "On" : "Off", ready: model.notificationsEnabled)
-
-                    DividerLine()
-
-                    HStack(alignment: .top, spacing: 8) {
-                        Image(systemName: catalogReady ? "checkmark.circle.fill" : "circle")
-                            .font(.system(size: 11))
-                            .foregroundStyle(catalogReady ? .green : .secondary)
-                            .padding(.top, 1)
-
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text("Catalog")
-                                .font(.system(size: 11, weight: .medium))
-
-                            if let digest = model.status?.catalog?.digest {
-                                HStack(alignment: .top, spacing: 6) {
-                                    Text(digest)
-                                        .font(.system(size: 9, design: .monospaced))
-                                        .foregroundStyle(.secondary)
-                                        .textSelection(.enabled)
-                                        .fixedSize(horizontal: false, vertical: true)
-
-                                    CopyValueButton(value: digest)
-                                }
-                            } else {
-                                Text("Not loaded")
-                                    .font(.system(size: 10))
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
                 }
             }
         }
@@ -71,10 +40,6 @@ struct ThisMacPanel: View {
         return false
     }
 
-    private var catalogReady: Bool {
-        model.status?.catalog != nil
-    }
-
     private var licenseDetail: String {
         switch model.licenseState {
         case .licensed(let license):
@@ -86,14 +51,6 @@ struct ThisMacPanel: View {
         case .community:
             return "Not licensed"
         }
-    }
-
-    private var engineDetail: String {
-        guard model.engineAvailable else {
-            return "Not found"
-        }
-
-        return model.engineVersion.map { "v\($0)" } ?? "Found"
     }
 
     private var reportDetail: String {

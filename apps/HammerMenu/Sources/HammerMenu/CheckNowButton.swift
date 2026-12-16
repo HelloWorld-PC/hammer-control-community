@@ -13,6 +13,7 @@ struct CheckNowButton: View {
     var kind: Kind = .bordered
     var size: ControlSize = .regular
     var title: String = "Check now"
+    var busyTitle: String = "Checking…"
     var action: (() async -> Void)?
 
     @State private var running = false
@@ -47,7 +48,7 @@ struct CheckNowButton: View {
                     Image(systemName: "arrow.clockwise")
                 }
 
-                Text(busy ? "Checking…" : title)
+                Text(busy ? busyTitle : title)
                     .font(.system(size: size == .small ? 10 : 12, weight: .medium))
             }
         }

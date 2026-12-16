@@ -9,7 +9,6 @@ struct SettingsView: View {
     let onOpenHelp: () -> Void
 
     @State private var enginePath = ""
-    @State private var hammerURL = ""
     @State private var saving = false
     @State private var showNotes = false
     @State private var notesVersion = Brand.version
@@ -47,12 +46,6 @@ struct SettingsView: View {
                     }
 
                     engineSection
-
-                    #if ENTERPRISE
-                        if model.capabilities.controlPlane {
-                            controlPlaneSection
-                        }
-                    #endif
 
                     startupSection
                     updatesSection
@@ -96,7 +89,6 @@ struct SettingsView: View {
         }
         .onAppear {
             enginePath = model.enginePath
-            hammerURL = Config.hammerURL?.absoluteString ?? ""
         }
         .sheet(isPresented: $showNotes) {
             ReleaseNotesView(
@@ -167,46 +159,6 @@ struct SettingsView: View {
             return false
         }
     }
-
-    #if ENTERPRISE
-    private var controlPlaneSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SectionHeader(title: "Control plane")
-
-            Card {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Dashboard URL")
-                        .font(.system(size: 11, weight: .medium))
-
-                    TextField("https://app.hammercontrol.com", text: $hammerURL)
-                        .textFieldStyle(.roundedBorder)
-                        .font(.system(size: 11))
-
-                    Text("Used only for the Dashboard action.")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.tertiary)
-
-                    HStack(spacing: 8) {
-                        Button("Open dashboard") {
-                            model.openHammerControl()
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-
-                        Button("Open evidence") {
-                            if let base = Config.hammerURL {
-                                model.open(base.appendingPathComponent("modules/evidence"))
-                            }
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                    }
-                }
-            }
-        }
-    }
-
-    #endif
 
     private var startupSection: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -349,7 +301,7 @@ struct SettingsView: View {
                         .controlSize(.small)
                         .disabled(model.installingUpdate)
 
-                        Text("Opens the control plane download for your organization. Installer finishes the update.")
+                        Text("Downloads and installs the latest version.")
                             .font(.system(size: 10))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -531,7 +483,7 @@ struct SettingsView: View {
         Task {
             let saved = await model.saveSettings(
                 enginePath: enginePath,
-                hammerURL: hammerURL
+                hammerURL: Config.hammerURL?.absoluteString ?? ""
             )
             saving = false
 

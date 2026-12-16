@@ -17,8 +17,6 @@ struct ProfileView: View {
 
                 if let enrollment = model.enrollment {
                     organization(enrollment)
-                    environment(enrollment)
-                    catalog(enrollment)
                 } else if case .licensed(let license) = model.licenseState {
                     licenseOnly(license)
                 } else {
@@ -43,10 +41,10 @@ struct ProfileView: View {
             BrandMark(size: 34)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Profile")
+                Text("This Mac")
                     .font(.system(size: 20, weight: .semibold))
 
-                Text("Workspace, license and this Mac")
+                Text("Your organization, license and this Mac")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }
@@ -195,7 +193,7 @@ struct ProfileView: View {
                 }
 
                 if case .licensed = model.licenseState {
-                    Text("Managed by your administrator. Policy, updates and evidence come from the control plane.")
+                    Text("Updates and security settings are managed by your organization.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -266,7 +264,7 @@ struct ProfileView: View {
         case .invalid(let reason):
             return "The license could not be verified: \(reason)"
         case .community:
-            return "Local updates only. Connect an organization to report to a control plane."
+            return "Local updates only. Ask your administrator to connect this Mac."
         }
     }
 
@@ -295,65 +293,18 @@ struct ProfileView: View {
     }
 
     private func organization(_ enrollment: Enrollment) -> some View {
-        section("Organization and user") {
+        section("Organization") {
             row("Organization", organizationName)
-            row("Organization ID", enrollment.organization.publicId, copy: true)
 
             if let user = enrollment.user {
                 row("Enrolled by", user.name)
-                row("User ID", user.publicId, copy: true)
             } else {
                 row("Enrolled by", "Not recorded on this Mac")
             }
 
             row("Mac user", NSUserName())
-        }
-    }
-
-    private func environment(_ enrollment: Enrollment) -> some View {
-        section("Environment") {
-            row("Name", enrollment.environment.name)
-            row("Environment ID", enrollment.environment.publicId, copy: true)
-            row("Kind", enrollment.environment.kind.capitalized)
-            row("Control plane", enrollment.controlPlaneURL, copy: true)
-            row("Dashboard", enrollment.dashboardURL, copy: true)
-            row("Report interval", "Every \(enrollment.reportIntervalMinutes ?? 5) minutes")
-            row(
-                "PQ report interval",
-                "Every \(enrollment.pqReportIntervalMinutes ?? 60) minutes"
-            )
-            row("Check interval", "Every \(enrollment.checkIntervalHours) hours")
-            row("Enrolled", Format.timestamp(iso: enrollment.enrolledAt))
-        }
-    }
-
-    private func catalog(_ enrollment: Enrollment) -> some View {
-        section("Catalog trust") {
-            if let url = enrollment.catalogURL {
-                row("Catalog URL", url, copy: true)
-            }
-
-            if let key = enrollment.catalogPQPublicKey, !key.isEmpty {
-                DisclosureGroup("ML-DSA-65 catalog key") {
-                    HStack(alignment: .top, spacing: 6) {
-                        Text(key)
-                            .font(.system(size: 9, design: .monospaced))
-                            .textSelection(.enabled)
-                            .fixedSize(horizontal: false, vertical: true)
-
-                        CopyValueButton(value: key)
-                    }
-                    .padding(.top, 6)
-                }
-                .font(.system(size: 11, weight: .medium))
-            }
-
-            if let catalog = model.status?.catalog {
-                row("Catalog digest", catalog.digest, copy: true)
-                row("Catalog loaded", Format.timestamp(epoch: catalog.loadedAt))
-            }
-
-            row("Enrollment token", "Stored in enrollment.json, mode 0600")
+            row("Environment", enrollment.environment.name)
+            row("Connected", Format.timestamp(iso: enrollment.enrolledAt))
         }
     }
 
@@ -362,10 +313,6 @@ struct ProfileView: View {
             row("Organization", license.organization)
             row("Plan", license.plan.capitalized)
             row("Expires", Format.timestamp(iso: license.expiresAt))
-            Text("This Mac was configured by a managed profile. Organization IDs appear after a self-serve enrollment.")
-                .font(.system(size: 10))
-                .foregroundStyle(.tertiary)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -375,8 +322,6 @@ struct ProfileView: View {
             row("Mac user", NSUserName())
             row("macOS", ProcessInfo.processInfo.operatingSystemVersionString)
             row("App", "v\(Brand.version) (\(Brand.build))")
-            row("Engine", model.engineVersion.map { "v\($0)" } ?? "Not found")
-            row("Engine path", Config.patchEngineBinary, copy: true)
         }
     }
 
@@ -386,9 +331,7 @@ struct ProfileView: View {
             case .licensed(let license):
                 row("Plan", license.plan.capitalized)
                 row("Organization", license.organization)
-                row("Issued", Format.timestamp(iso: license.issuedAt))
                 row("Expires", Format.timestamp(iso: license.expiresAt))
-                row("Features", license.features.joined(separator: ", "))
             case .missing:
                 row("Status", "Missing")
             case .invalid(let reason):

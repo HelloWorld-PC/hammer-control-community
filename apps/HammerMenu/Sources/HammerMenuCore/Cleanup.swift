@@ -9,13 +9,24 @@ public struct CleanupItem: Identifiable, Sendable, Equatable {
     public let url: URL
     public let bytes: Int64
     public let targets: [URL]
+    /// A short safety note shown under the row, for example the newer build
+    /// that stays installed.
+    public let note: String?
 
-    public init(id: String, title: String, url: URL, bytes: Int64, targets: [URL]) {
+    public init(
+        id: String,
+        title: String,
+        url: URL,
+        bytes: Int64,
+        targets: [URL],
+        note: String? = nil
+    ) {
         self.id = id
         self.title = title
         self.url = url
         self.bytes = bytes
         self.targets = targets
+        self.note = note
     }
 }
 
@@ -708,7 +719,8 @@ public struct CleanupScanner: Sendable {
                         title: "\(project)/node_modules",
                         url: url,
                         bytes: bytes,
-                        targets: [url]
+                        targets: [url],
+                        note: "npm, yarn or pnpm installs it again."
                     )
                 )
             }
@@ -763,7 +775,8 @@ public struct CleanupScanner: Sendable {
                     title: child.lastPathComponent,
                     url: child,
                     bytes: bytes,
-                    targets: [child]
+                    targets: [child],
+                    note: "Recent workspaces are kept."
                 )
             )
         }
@@ -833,7 +846,8 @@ public struct CleanupScanner: Sendable {
                         title: "\(project)/target",
                         url: url,
                         bytes: bytes,
-                        targets: [url]
+                        targets: [url],
+                        note: "Cargo rebuilds it on the next build."
                     )
                 )
             }
@@ -922,6 +936,8 @@ public struct CleanupScanner: Sendable {
             isOlderVersion($0.lastPathComponent, than: $1.lastPathComponent)
         }
 
+        let newest = sorted.last
+
         return sorted.dropLast().compactMap { build in
             let bytes = allocatedSize(of: build)
 
@@ -934,7 +950,8 @@ public struct CleanupScanner: Sendable {
                 title: "\(product) \(build.lastPathComponent)",
                 url: build,
                 bytes: bytes,
-                targets: [build]
+                targets: [build],
+                note: newest.map { "Newer build \($0.lastPathComponent) stays installed." }
             )
         }
     }
@@ -1012,7 +1029,9 @@ public struct CleanupScanner: Sendable {
         let names = versions.map(\.lastPathComponent)
         var keep = Set<String>()
 
-        if let newest = names.max(by: { isOlderVersion($0, than: $1) }) {
+        let newest = names.max(by: { isOlderVersion($0, than: $1) })
+
+        if let newest {
             keep.insert(newest)
         }
 
@@ -1050,7 +1069,8 @@ public struct CleanupScanner: Sendable {
                 title: "Node \(name.dropFirst())",
                 url: version,
                 bytes: bytes,
-                targets: [version]
+                targets: [version],
+                note: newest.map { "Newer Node \($0.dropFirst()) stays installed." }
             )
         }
     }
@@ -1105,9 +1125,10 @@ public struct CleanupScanner: Sendable {
         }
 
         let numeric = names.filter { (versionParts($0).first ?? 0) > 0 }
+        let newestNumeric = numeric.max(by: { isOlderVersion($0, than: $1) })
 
-        if let newest = numeric.max(by: { isOlderVersion($0, than: $1) }) {
-            keep.insert(newest)
+        if let newestNumeric {
+            keep.insert(newestNumeric)
         }
 
         return toolchains.compactMap { toolchain in
@@ -1131,7 +1152,9 @@ public struct CleanupScanner: Sendable {
                 title: title,
                 url: toolchain,
                 bytes: bytes,
-                targets: [toolchain]
+                targets: [toolchain],
+                note: newestNumeric.map { "Newer Rust \($0) stays installed." }
+                    ?? "Your default toolchain stays installed."
             )
         }
     }

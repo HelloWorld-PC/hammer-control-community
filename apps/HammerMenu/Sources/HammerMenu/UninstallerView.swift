@@ -111,7 +111,7 @@ struct UninstallerView: View {
     }
 
     private var appList: some View {
-        VStack(spacing: 0) {
+        LazyVStack(spacing: 0) {
             ForEach(filteredApps) { app in
                 appRow(app)
             }
@@ -157,9 +157,15 @@ struct UninstallerView: View {
                 Spacer(minLength: 8)
 
                 VStack(alignment: .trailing, spacing: 1) {
-                    Text(Format.bytes(app.bytes))
-                        .font(.system(size: 10, weight: .semibold))
-                        .monospacedDigit()
+                    if apps.measuring, app.bytes == 0 {
+                        Text("Measuring…")
+                            .font(.system(size: 9))
+                            .foregroundStyle(.tertiary)
+                    } else {
+                        Text(Format.bytes(app.bytes))
+                            .font(.system(size: 10, weight: .semibold))
+                            .monospacedDigit()
+                    }
 
                     if let version = app.version {
                         Text("v\(version)")
@@ -577,6 +583,7 @@ struct UninstallerView: View {
 final class UninstallerModel: ObservableObject {
     @Published private(set) var apps: [InstalledApp] = []
     @Published private(set) var scanning = false
+    @Published private(set) var measuring = false
     @Published private(set) var planning = false
     @Published private(set) var plan: AppUninstallPlan?
     @Published private(set) var removing = false
@@ -605,11 +612,12 @@ final class UninstallerModel: ObservableObject {
     func scan() {
         scanTask?.cancel()
         scanning = true
+        measuring = false
         let uninstaller = self.uninstaller
 
         scanTask = Task { [weak self] in
             let apps = await Task.detached(priority: .userInitiated) {
-                uninstaller.installedApps()
+                uninstaller.installedApps(includeSizes: false)
             }.value
 
             guard !Task.isCancelled, let self else {
@@ -618,6 +626,28 @@ final class UninstallerModel: ObservableObject {
 
             self.apps = apps
             self.scanning = false
+            self.measuring = true
+
+            let sizes = await Task.detached(priority: .userInitiated) {
+                await uninstaller.sizes(for: apps)
+            }.value
+
+            guard !Task.isCancelled else {
+                return
+            }
+
+            self.apps = self.apps.map { app in
+                InstalledApp(
+                    id: app.id,
+                    url: app.url,
+                    name: app.name,
+                    bundleID: app.bundleID,
+                    version: app.version,
+                    bytes: sizes[app.id] ?? app.bytes,
+                    isSystem: app.isSystem
+                )
+            }
+            self.measuring = false
         }
     }
 

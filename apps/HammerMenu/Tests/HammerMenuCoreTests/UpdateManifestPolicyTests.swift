@@ -93,6 +93,18 @@ final class UpdateManifestPolicyTests: XCTestCase {
         XCTAssertNil(UpdateManifestPolicy.packageVersion(fromPackageInfo: "<pkg-info>"))
     }
 
+    func test_the_package_version_comes_from_a_product_archive() {
+        let xml = #"<pkg-ref id="com.helloworldpc.hammer-control.enterprise" version="0.4.3" onConclusion="none">#HammerControl-Enterprise-0.4.3.pkg</pkg-ref>"#
+
+        XCTAssertEqual(UpdateManifestPolicy.packageVersion(fromDistribution: xml), "0.4.3")
+        XCTAssertNil(
+            UpdateManifestPolicy.packageVersion(
+                fromDistribution: #"<pkg-ref version="0.4.3-PU4229499S">"#
+            )
+        )
+        XCTAssertNil(UpdateManifestPolicy.packageVersion(fromDistribution: "<pkg-ref>"))
+    }
+
     func test_the_edition_must_match_when_present() {
         XCTAssertTrue(UpdateManifestPolicy.editionMatches(nil, expected: "community"))
         XCTAssertTrue(UpdateManifestPolicy.editionMatches("Community", expected: "community"))

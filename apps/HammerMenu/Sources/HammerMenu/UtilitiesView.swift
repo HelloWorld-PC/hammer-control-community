@@ -97,7 +97,7 @@ struct UtilitiesView: View {
             projectionCard
 
             LazyVGrid(
-                columns: [GridItem(.adaptive(minimum: 170), spacing: 12)],
+                columns: [GridItem(.adaptive(minimum: 220), spacing: 12)],
                 spacing: 12
             ) {
                 UtilityTile(
@@ -907,10 +907,10 @@ private struct UtilityTile: View {
                 Spacer(minLength: 6)
 
                 Text(headline)
-                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .font(.system(size: 22, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.75)
 
                 Text(detail)
                     .font(.system(size: 10))
@@ -919,7 +919,7 @@ private struct UtilityTile: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(14)
-            .padding(.trailing, 34)
+            .padding(.trailing, 20)
             .frame(maxWidth: .infinity, minHeight: 150, alignment: .leading)
             .background(
                 LinearGradient(
@@ -931,9 +931,9 @@ private struct UtilityTile: View {
             )
             .overlay(alignment: .bottomTrailing) {
                 Image(systemName: icon)
-                    .font(.system(size: 78, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.16))
-                    .offset(x: 14, y: 18)
+                    .font(.system(size: 62, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.12))
+                    .offset(x: 10, y: 14)
             }
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(

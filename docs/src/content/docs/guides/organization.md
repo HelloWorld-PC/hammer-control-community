@@ -122,7 +122,7 @@ trail.
   not contain user names, home paths or installed-app inventory.
 - Check network traffic with Little Snitch or `nettop` during one report.
 - Verify the pkg and app signatures with the commands in
-  [Verify a release](/hammer-control/getting-started/verify/).
+  [Verify a release](/getting-started/verify/).
 
 ## Troubleshooting
 

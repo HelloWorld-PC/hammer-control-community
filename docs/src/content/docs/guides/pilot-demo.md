@@ -115,7 +115,7 @@ Then show the release catalog is accepted:
 
 ## Next
 
-- [Jamf Now setup](/hammer-control/guides/jamf-now/) for the managed profile.
-- [No-root mode](/hammer-control/guides/no-root/) for the helper-free path.
-- [Data boundary](/hammer-control/concepts/data-boundary/) for the network story.
-- [Status JSON](/hammer-control/reference/status-json/) for the EA shape.
+- [Jamf Now setup](/guides/jamf-now/) for the managed profile.
+- [No-root mode](/guides/no-root/) for the helper-free path.
+- [Data boundary](/concepts/data-boundary/) for the network story.
+- [Status JSON](/reference/status-json/) for the EA shape.

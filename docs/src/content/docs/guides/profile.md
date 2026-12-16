@@ -139,6 +139,6 @@ The profile is read from the managed preferences path only. `defaults write` is 
 
 ## Next
 
-- [Deferrals and policy](/hammer-control/concepts/policy/) for what the values do.
-- [Jamf deployment](/hammer-control/guides/jamf/) for the pkg and Extension Attributes.
-- [CLI](/hammer-control/reference/cli/) for the flags that override the profile.
+- [Deferrals and policy](/concepts/policy/) for what the values do.
+- [Jamf deployment](/guides/jamf/) for the pkg and Extension Attributes.
+- [CLI](/reference/cli/) for the flags that override the profile.

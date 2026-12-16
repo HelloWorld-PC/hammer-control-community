@@ -71,15 +71,15 @@ A gate-passed commit carries a `catalog-gate` commit status with state `success`
 
 `CATALOG_SIGNING_KEY` holds the private catalog key. The workflow writes it to a temp file with mode `0600`, signs, verifies and removes the file.
 
-The public half is `catalog/catalog.pub`, the development key committed to the repo. A production deployment should move this job to the protected release key after the ceremony described in [Catalog trust](/hammer-control/concepts/catalog-trust/).
+The public half is `catalog/catalog.pub`, the development key committed to the repo. A production deployment should move this job to the protected release key after the ceremony described in [Catalog trust](/concepts/catalog-trust/).
 
 :::caution[Do not rotate the key by accident]
-Rotating the committed key strands clients that embed the old public key. Follow the overlap sequence in [Catalog trust](/hammer-control/concepts/catalog-trust/#rotation), and never replace `catalog/catalog.pub` in a PR that only means to refresh versions.
+Rotating the committed key strands clients that embed the old public key. Follow the overlap sequence in [Catalog trust](/concepts/catalog-trust/#rotation), and never replace `catalog/catalog.pub` in a PR that only means to refresh versions.
 :::
 
 ## Discovering new apps
 
-The daily job only refreshes entries that already exist. New applications come from the weekly [Installomator discovery](/hammer-control/guides/installomator/) job, which compares upstream labels with `catalog/`, ranks the gap and opens a review PR with a bounded batch of drafts.
+The daily job only refreshes entries that already exist. New applications come from the weekly [Installomator discovery](/guides/installomator/) job, which compares upstream labels with `catalog/`, ranks the gap and opens a review PR with a bounded batch of drafts.
 
 ## What is automated
 
@@ -142,6 +142,6 @@ hammer-control catalog verify catalog/catalog.json --pq-key catalog/catalog.pub
 
 ## Next
 
-- [Catalog signing](/hammer-control/guides/signing/) for the key commands.
-- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the trust model.
-- [Catalog format](/hammer-control/reference/catalog-format/) for the fields the script edits.
+- [Catalog signing](/guides/signing/) for the key commands.
+- [Catalog trust](/concepts/catalog-trust/) for the trust model.
+- [Catalog format](/reference/catalog-format/) for the fields the script edits.

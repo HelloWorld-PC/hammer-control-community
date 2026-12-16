@@ -72,7 +72,7 @@ hammer-control check --catalog catalog/catalog.json
 ```
 
 :::caution[The committed key is a development key]
-Do not ship `catalog/catalog.pub` as the release trust root. Use a separate release key and follow the [release key ceremony](/hammer-control/guides/release-key/). `scripts/release-build.sh` refuses to build when `HAMMER_CONTROL_PQ_PUBKEY` contains the development key.
+Do not ship `catalog/catalog.pub` as the release trust root. Use a separate release key and follow the [release key ceremony](/guides/release-key/). `scripts/release-build.sh` refuses to build when `HAMMER_CONTROL_PQ_PUBKEY` contains the development key.
 :::
 
 ## Multiple keys and rotation
@@ -100,7 +100,7 @@ The overlap sequence:
 4. Publish release N+2 with `HAMMER_CONTROL_PQ_PUBKEY=B`.
 5. Retire key A.
 
-[Catalog trust](/hammer-control/concepts/catalog-trust/) explains why the overlap is necessary.
+[Catalog trust](/concepts/catalog-trust/) explains why the overlap is necessary.
 
 ## Re-sign the committed catalog
 
@@ -115,10 +115,10 @@ The script uses `HAMMER_CONTROL_CATALOG_KEY` or the default development key path
 
 ## The daily refresh key
 
-The refresh workflow signs with `CATALOG_SIGNING_KEY` and verifies against `catalog/catalog.pub`. The secret holds the private half of the development key. A production deployment should move this job to the release key after the ceremony. See [Catalog refresh](/hammer-control/guides/catalog-refresh/).
+The refresh workflow signs with `CATALOG_SIGNING_KEY` and verifies against `catalog/catalog.pub`. The secret holds the private half of the development key. A production deployment should move this job to the release key after the ceremony. See [Catalog refresh](/guides/catalog-refresh/).
 
 ## Next
 
-- [Catalog format](/hammer-control/reference/catalog-format/) for the entry fields.
-- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the trust model.
-- [Security model](/hammer-control/concepts/security-model/) for the release-key ceremony.
+- [Catalog format](/reference/catalog-format/) for the entry fields.
+- [Catalog trust](/concepts/catalog-trust/) for the trust model.
+- [Security model](/concepts/security-model/) for the release-key ceremony.

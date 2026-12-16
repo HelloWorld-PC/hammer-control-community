@@ -170,6 +170,6 @@ hammer-control status --json | jq -r '.pending_updates[] | "\(.app) \(.installed
 
 ## Next
 
-- [Jamf deployment](/hammer-control/guides/jamf/) for the EA scripts.
-- [Deferrals and policy](/hammer-control/concepts/policy/) for what the fields mean.
-- [CLI](/hammer-control/reference/cli/#status) for the command.
+- [Jamf deployment](/guides/jamf/) for the EA scripts.
+- [Deferrals and policy](/concepts/policy/) for what the fields mean.
+- [CLI](/reference/cli/#status) for the command.

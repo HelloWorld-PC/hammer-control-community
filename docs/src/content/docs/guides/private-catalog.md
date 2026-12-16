@@ -26,7 +26,7 @@ git clone https://github.com/HelloWorld-PC/hammer-control-community
 cp -R hammer-control/catalog ./private-catalog
 ```
 
-Remove the entries you do not manage and add your own TOML files. [Catalog format](/hammer-control/reference/catalog-format/) has every field.
+Remove the entries you do not manage and add your own TOML files. [Catalog format](/reference/catalog-format/) has every field.
 
 ## 2. Generate a catalog key
 
@@ -92,11 +92,11 @@ Use the profile `allowed_apps` list to expose only the apps a group should see:
 
 ## 7. Rotate the catalog key
 
-Use the overlap in [Catalog trust](/hammer-control/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship the new binary, then drop A. The release key ceremony applies to a private catalog too; see [Release key ceremony](/hammer-control/guides/release-key/).
+Use the overlap in [Catalog trust](/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship the new binary, then drop A. The release key ceremony applies to a private catalog too; see [Release key ceremony](/guides/release-key/).
 
 ## Next
 
-- [Catalog signing](/hammer-control/guides/signing/) for the commands.
-- [Catalog format](/hammer-control/reference/catalog-format/) for the fields.
-- [Deferrals and policy](/hammer-control/concepts/policy/) for the profile.
-- [Data boundary](/hammer-control/concepts/data-boundary/) for what the catalog can contact.
+- [Catalog signing](/guides/signing/) for the commands.
+- [Catalog format](/reference/catalog-format/) for the fields.
+- [Deferrals and policy](/concepts/policy/) for the profile.
+- [Data boundary](/concepts/data-boundary/) for what the catalog can contact.

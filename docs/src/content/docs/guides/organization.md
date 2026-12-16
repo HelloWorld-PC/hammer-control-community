@@ -118,5 +118,6 @@ still enforced by the engine.
 | --- | --- |
 | `control plane returned 401` | Token revoked or wrong environment |
 | `control plane returned 403` | Token lacks the ingest scope or is scoped to another module |
+| `403` with an HTML "Access restricted" page | Cloudflare WARP or another gateway blocked the host. Ask IT to allow `api.hammercontrol.com`. |
 | No asset in the web app | Look in the token's environment, then the Test environment |
 | Last report is stale | `launchctl print gui/$(id -u)/com.helloworldpc.hammer-control.report` |

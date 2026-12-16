@@ -102,7 +102,7 @@ struct LargeFilesView: View {
                 Button {
                     files.setThreshold(value)
                 } label: {
-                    Text(Format.bytes(value))
+                    Text(LargeFileScanner.thresholdLabel(value))
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(files.threshold == value ? .white : .secondary)
                         .padding(.horizontal, 10)
@@ -174,7 +174,7 @@ struct LargeFilesView: View {
                     .background(.white.opacity(0.16), in: Capsule())
             }
 
-            Text("in files over \(Format.bytes(scan.minimumBytes))")
+            Text("in files over \(LargeFileScanner.thresholdLabel(scan.minimumBytes))")
                 .font(.system(size: 11))
                 .foregroundStyle(.white.opacity(0.82))
 
@@ -349,7 +349,7 @@ struct LargeFilesView: View {
                 ProgressView()
                     .controlSize(.small)
 
-                Text("Looking for files over \(Format.bytes(files.threshold))…")
+                Text("Looking for files over \(LargeFileScanner.thresholdLabel(files.threshold))…")
                     .font(.system(size: 12, weight: .medium))
             }
 
@@ -424,7 +424,7 @@ struct LargeFilesView: View {
             Text("No large files")
                 .font(.system(size: 14, weight: .semibold))
 
-            Text("Nothing over \(Format.bytes(files.threshold)) was found in your home folder.")
+            Text("Nothing over \(LargeFileScanner.thresholdLabel(files.threshold)) was found in your home folder.")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
 

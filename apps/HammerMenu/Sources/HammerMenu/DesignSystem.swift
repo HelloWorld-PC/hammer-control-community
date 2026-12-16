@@ -10,6 +10,7 @@ enum Motion {
 
 enum Layout {
     static let width: CGFloat = 430
+    static let pageWidth: CGFloat = 720
     static let horizontal: CGFloat = 16
     static let sectionSpacing: CGFloat = 14
     static let cardRadius: CGFloat = 12

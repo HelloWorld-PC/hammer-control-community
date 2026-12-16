@@ -121,6 +121,7 @@ struct UtilitiesView: View {
                     headline: cleanup.projection.map { Format.bytes($0.lightBytes) } ?? "Light cleanup",
                     detail: "of junk to clean",
                     icon: "wand.and.stars",
+                    glyph: "broom",
                     colors: [Brand.forge, Brand.forgeDeep]
                 ) {
                     route = .blind
@@ -131,7 +132,8 @@ struct UtilitiesView: View {
                     eyebrow: "Deep clean",
                     headline: cleanup.projection.map { Format.bytes($0.deepBytes) } ?? "Deep cleanup",
                     detail: "with a thorough pass",
-                    icon: "list.bullet.rectangle",
+                    icon: "wind",
+                    glyph: "washer",
                     colors: [
                         Color(red: 0.72, green: 0.18, blue: 0.05),
                         Brand.forgeDeep,
@@ -184,7 +186,8 @@ struct UtilitiesView: View {
                     eyebrow: "Startup",
                     headline: "Review agents",
                     detail: "that launch at login",
-                    icon: "power",
+                    icon: "eyeglasses",
+                    glyph: "spy",
                     colors: [
                         Color(red: 0.42, green: 0.22, blue: 0.72),
                         Color(red: 0.20, green: 0.08, blue: 0.38),
@@ -925,6 +928,7 @@ private struct UtilityTile: View {
     let headline: String
     let detail: String
     let icon: String
+    var glyph: String? = nil
     let colors: [Color]
     let action: () -> Void
 
@@ -963,10 +967,20 @@ private struct UtilityTile: View {
                 in: RoundedRectangle(cornerRadius: 16, style: .continuous)
             )
             .overlay(alignment: .bottomTrailing) {
-                Image(systemName: icon)
-                    .font(.system(size: 62, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.12))
-                    .offset(x: 10, y: 14)
+                if let glyph {
+                    BrandIcon(
+                        slug: glyph,
+                        fallback: icon,
+                        size: 74,
+                        tint: .white.opacity(0.14)
+                    )
+                    .offset(x: -4, y: 8)
+                } else {
+                    Image(systemName: icon)
+                        .font(.system(size: 62, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.12))
+                        .offset(x: 10, y: 14)
+                }
             }
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(

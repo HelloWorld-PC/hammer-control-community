@@ -285,8 +285,21 @@ struct EnterpriseWindowView: View {
         }
     }
 
-    @ViewBuilder
     private var detail: some View {
+        HStack(spacing: 0) {
+            Spacer(minLength: 0)
+
+            sectionContent
+                .frame(maxWidth: Layout.pageWidth)
+                .frame(maxHeight: .infinity)
+
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var sectionContent: some View {
         switch section {
         case .overview:
             OverviewView(

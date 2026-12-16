@@ -43,6 +43,11 @@ pub struct AssetIdentity {
     pub os: String,           // e.g. "macOS 15.2"
     pub serial: Option<String>,
     pub model: Option<String>,
+    pub model_detail: Option<String>,     // e.g. "14-inch, 2021"
+    pub model_identifier: Option<String>, // e.g. "MacBookPro18,3"
+    pub chip: Option<String>,             // e.g. "Apple M1 Pro"
+    pub memory: Option<String>,           // e.g. "16 GB"
+    pub startup_disk: Option<String>,     // e.g. "Macintosh HD"
 }
 ```
 
@@ -82,7 +87,12 @@ A `patch-pro` reporter can build the ingestion envelope without re-deriving host
     "hostname": "mac-01",
     "os": "macOS 15.2",
     "serial": "C02…",
-    "model": "MacBook Pro"
+    "model": "MacBook Pro",
+    "model_detail": "14-inch, 2021",
+    "model_identifier": "MacBookPro18,3",
+    "chip": "Apple M1 Pro",
+    "memory": "16 GB",
+    "startup_disk": "Macintosh HD"
   },
   "collected_at": "2026-12-11T15:00:00Z",
   "schema": "patch-status/v1",

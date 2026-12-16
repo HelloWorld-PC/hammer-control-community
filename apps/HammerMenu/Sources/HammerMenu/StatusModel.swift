@@ -1274,10 +1274,18 @@ final class StatusModel: ObservableObject {
             try FileManager.default.moveItem(at: temporary, to: destination)
 
             if let version, !version.isEmpty {
-                guard let packageVersion = await UpdateInstaller.packageVersion(at: destination),
-                      packageVersion == version
-                else {
-                    throw UpdateInstallError(message: "The Enterprise package version does not match.")
+                guard let packageVersion = await UpdateInstaller.packageVersion(at: destination) else {
+                    throw UpdateInstallError(message: "The Enterprise package version could not be read.")
+                }
+
+                guard UpdateManifestPolicy.acceptsDownloadedVersion(
+                    packageVersion,
+                    expected: version,
+                    current: Brand.version
+                ) else {
+                    throw UpdateInstallError(
+                        message: "The control plane served an older package. Try again in a minute."
+                    )
                 }
             }
 

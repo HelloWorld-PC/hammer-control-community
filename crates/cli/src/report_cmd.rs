@@ -13,6 +13,8 @@ use hammer_control_protocol::StatusReport;
 use std::time::Duration;
 
 #[cfg(target_os = "macos")]
+use crate::actions_cmd;
+#[cfg(target_os = "macos")]
 use crate::profile::Profile;
 #[cfg(target_os = "macos")]
 use crate::schedule::Schedule;
@@ -71,6 +73,7 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
     posture.apps_current = Some(status.pending_updates.is_empty());
     identity.posture = (!posture.is_empty()).then_some(posture);
 
+    let machine_id = identity.machine_id.clone();
     let context = ReportContext::new(identity);
     let report_id = context.report_id.clone();
     let report = FleetReport::new(context, status);
@@ -132,6 +135,10 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
     state.last_report = Some(now_secs);
     state.last_report_error = None;
     state.save(&state_path)?;
+
+    if let Err(error) = actions_cmd::run_due(&base, token.trim(), &machine_id).await {
+        tracing::warn!(%error, "fleet actions poll failed");
+    }
 
     println!("reported {report_id} to {endpoint}");
 

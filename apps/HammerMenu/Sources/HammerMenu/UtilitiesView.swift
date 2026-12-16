@@ -294,7 +294,7 @@ struct UtilitiesView: View {
                         }
                     }
 
-                    Text("Simulators, Docker, node_modules, Rust builds, Xcode archives and Trash are only removed when you select them.")
+                    Text("Simulators, Docker, node_modules, build folders, old IDEs and toolchains, Xcode archives and Trash are only removed when you select them.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }

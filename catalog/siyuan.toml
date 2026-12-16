@@ -1,0 +1,26 @@
+id = "siyuan"
+name = "SiYuan"
+bundle_id = "org.b3log.siyuan"
+install_path = "/Applications/SiYuan.app"
+installer_type = "dmg"
+expected_team_id = "FJT3K7XAD8"
+
+vendor = "SiYuan"
+homepage_url = "https://github.com/siyuan-note/siyuan"
+category = "productivity"
+tags = ["productivity", "notes", "pkm"]
+channel = "stable"
+
+sha256_arm64 = "a3cb855432725b1cbec8a7fe74bb9c61b11fcffc62933f7f59a03154cea62817"
+sha256_x86_64 = "86170dfa4d8b7f6d211613a3a2995383d9eb02cdd63fd6fa0e83fffd5303a918"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/siyuan.png"
+logo_sha256 = "c84c7704e3463d6a948845adf788bcc5160192136b6c93780bf313b609a786bf"
+[download_url]
+arm64 = "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-mac-arm64.dmg"
+x86_64 = "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/siyuan.json"
+json_pointer = "/version"

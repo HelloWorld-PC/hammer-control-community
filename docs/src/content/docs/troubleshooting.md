@@ -55,6 +55,26 @@ A malformed `state.json` is an error rather than a reset, so deferrals are not s
 plutil -p "$HOME/Library/Application Support/hammer-control/state.json"
 ```
 
+## Cloudflare WARP says Access restricted
+
+The agent reports to `api.hammercontrol.com`. A Zero Trust gateway or a proxy can
+return an HTML block page even when the service is reachable from other networks.
+
+Check from the Mac:
+
+```sh
+curl -i https://api.hammercontrol.com/v1/ingest/patch
+```
+
+A JSON response or a `401` is fine. An HTML page with "This site is blocked" comes
+from the network, not from Hammer Control.
+
+Ask the network administrator to add an Allow policy for the control plane host
+before any Block policy in Cloudflare Gateway. Allow `api.hammercontrol.com` and
+`app.hammercontrol.com`. If the policy blocks newly seen or uncategorized
+domains, allow the host there too. Reporting resumes on the next check-in, or
+immediately from **Send a report** in the app.
+
 ## Jamf Extension Attributes are empty
 
 `status --json` reads the state file written by `run`. Before the first run, the report is empty and the EA scripts return `unknown`, `never`, `0` and `none`. Run the agent once and refresh inventory.

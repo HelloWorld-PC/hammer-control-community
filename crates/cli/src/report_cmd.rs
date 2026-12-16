@@ -71,7 +71,6 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
     posture.apps_current = Some(status.pending_updates.is_empty());
     identity.posture = (!posture.is_empty()).then_some(posture);
 
-    let machine_id = identity.machine_id.clone();
     let context = ReportContext::new(identity);
     let report_id = context.report_id.clone();
     let report = FleetReport::new(context, status);
@@ -107,7 +106,7 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
     if !response.status().is_success() {
         let status = response.status();
         let body = response.text().await.unwrap_or_default();
-        let message = format!("control plane returned {status}: {body}");
+        let message = report_failure(status, &body, &base);
         state.last_report_error = Some(message.clone());
         state.save(&state_path)?;
         return Err(message.into());
@@ -136,155 +135,7 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
 
     println!("reported {report_id} to {endpoint}");
 
-    if let Err(error) = poll_actions(&base, &token, &machine_id, &client).await {
-        eprintln!("actions: {error}");
-    }
-
     Ok(())
-}
-
-#[cfg(target_os = "macos")]
-async fn poll_actions(
-    base: &str,
-    token: &str,
-    machine_id: &str,
-    client: &reqwest::Client,
-) -> Result<()> {
-    let endpoint = format!("{base}/v1/actions?machine_id={machine_id}");
-    let response = client
-        .get(&endpoint)
-        .bearer_auth(token.trim())
-        .send()
-        .await
-        .map_err(|e| format!("actions request: {e}"))?;
-
-    if !response.status().is_success() {
-        return Ok(());
-    }
-
-    let body: serde_json::Value = response
-        .json()
-        .await
-        .map_err(|e| format!("actions response: {e}"))?;
-    let actions = body["actions"].as_array().cloned().unwrap_or_default();
-
-    for action in actions {
-        let id = action["id"].as_str().unwrap_or_default();
-        let kind = action["kind"].as_str().unwrap_or_default();
-
-        if kind == "hammer.update" {
-            let _ = client
-                .post(format!("{base}/v1/actions/{id}/result"))
-                .bearer_auth(token.trim())
-                .json(&serde_json::json!({
-                    "machine_id": machine_id,
-                    "status": "running",
-                }))
-                .send()
-                .await;
-        }
-
-        let (status, result) = match kind {
-            "health.check" => (
-                "succeeded",
-                serde_json::json!({"message": "Health check recorded."}),
-            ),
-            "hammer.update" => match run_hammer_update(base, token).await {
-                Ok(message) => ("succeeded", serde_json::json!({"message": message})),
-                Err(error) => ("failed", serde_json::json!({"message": error.to_string()})),
-            },
-            other => (
-                "failed",
-                serde_json::json!({
-                    "message": format!("{other} is not supported by this agent yet.")
-                }),
-            ),
-        };
-
-        let _ = client
-            .post(format!("{base}/v1/actions/{id}/result"))
-            .bearer_auth(token.trim())
-            .json(&serde_json::json!({
-                "machine_id": machine_id,
-                "status": status,
-                "result": result,
-            }))
-            .send()
-            .await;
-    }
-
-    Ok(())
-}
-
-#[cfg(target_os = "macos")]
-async fn run_hammer_update(base: &str, token: &str) -> Result<String> {
-    use sha2::{Digest, Sha256};
-
-    let client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(300))
-        .user_agent(format!("hammer-control/{}", env!("CARGO_PKG_VERSION")))
-        .build()
-        .map_err(|e| format!("update client: {e}"))?;
-
-    let version: serde_json::Value = client
-        .get(format!("{base}/v1/downloads/macos/enterprise/version"))
-        .bearer_auth(token.trim())
-        .send()
-        .await
-        .map_err(|e| format!("version request: {e}"))?
-        .error_for_status()
-        .map_err(|e| format!("version response: {e}"))?
-        .json()
-        .await
-        .map_err(|e| format!("version body: {e}"))?;
-
-    let label = version["version"].as_str().unwrap_or("unknown");
-    let expected = version["sha256"]
-        .as_str()
-        .ok_or("the control plane did not return a checksum")?;
-
-    let bytes = client
-        .get(format!("{base}/v1/downloads/macos/enterprise"))
-        .bearer_auth(token.trim())
-        .send()
-        .await
-        .map_err(|e| format!("download request: {e}"))?
-        .error_for_status()
-        .map_err(|e| format!("download response: {e}"))?
-        .bytes()
-        .await
-        .map_err(|e| format!("download body: {e}"))?;
-
-    let digest = Sha256::digest(&bytes);
-    let digest = digest
-        .iter()
-        .map(|byte| format!("{byte:02x}"))
-        .collect::<String>();
-
-    if digest != expected.to_lowercase() {
-        return Err("the package checksum does not match".into());
-    }
-
-    let path = std::env::temp_dir().join(format!("HammerControl-{label}.pkg"));
-    std::fs::write(&path, &bytes).map_err(|e| format!("package write: {e}"))?;
-
-    let status = std::process::Command::new("/usr/sbin/installer")
-        .args([
-            "-pkg",
-            path.to_str().ok_or("invalid package path")?,
-            "-target",
-            "/",
-        ])
-        .status()
-        .map_err(|e| format!("installer: {e}"))?;
-
-    let _ = std::fs::remove_file(&path);
-
-    if !status.success() {
-        return Err("the installer did not finish successfully".into());
-    }
-
-    Ok(format!("Updated Hammer Control to {label}."))
 }
 
 /// Whether the configured report interval has elapsed.
@@ -327,6 +178,38 @@ pub(crate) fn normalize_base(raw: String) -> Result<String> {
     }
 
     Ok(trimmed)
+}
+
+/// A network gateway such as Cloudflare WARP returns an HTML block page with a
+/// normal HTTP status. Keep a short, actionable message instead of storing the
+/// whole document in the state file and the app.
+#[cfg(target_os = "macos")]
+fn report_failure(status: reqwest::StatusCode, body: &str, base: &str) -> String {
+    let lower = body.to_ascii_lowercase();
+    let blocked = lower.contains("access restricted")
+        || lower.contains("this site is blocked")
+        || lower.contains("cloudflare")
+        || lower.contains("<!doctype html")
+        || lower.contains("<html");
+
+    if blocked {
+        let host = reqwest::Url::parse(base)
+            .ok()
+            .and_then(|url| url.host_str().map(str::to_string))
+            .unwrap_or_else(|| "the control plane".to_string());
+
+        return format!(
+            "control plane returned {status}: the network returned a block page. Ask your administrator to allow {host} in Cloudflare Gateway or the proxy."
+        );
+    }
+
+    let snippet: String = body.trim().chars().take(240).collect();
+
+    if snippet.is_empty() {
+        format!("control plane returned {status}")
+    } else {
+        format!("control plane returned {status}: {snippet}")
+    }
 }
 
 /// The app writes enrollment.json for a self-serve Mac. The LaunchAgents run
@@ -455,5 +338,33 @@ mod tests {
         assert!(normalize_base("http://127.0.0.1:8000".into()).is_ok());
         assert!(normalize_base("http://api.hammercontrol.com".into()).is_err());
         assert!(normalize_base("ftp://api.hammercontrol.com".into()).is_err());
+    }
+
+    #[test]
+    fn a_gateway_block_page_becomes_an_actionable_error() {
+        let message = report_failure(
+            reqwest::StatusCode::FORBIDDEN,
+            "<!DOCTYPE html><html><body>Access restricted. This site is blocked.</body></html>",
+            "https://api.hammercontrol.com",
+        );
+
+        assert!(message.contains("403"));
+        assert!(message.contains("allow api.hammercontrol.com"));
+        assert!(message.contains("Cloudflare Gateway"));
+        assert!(!message.contains("DOCTYPE"));
+    }
+
+    #[test]
+    fn other_failures_keep_a_short_snippet() {
+        let message = report_failure(
+            reqwest::StatusCode::UNAUTHORIZED,
+            "{\"message\":\"Invalid token\"}",
+            "https://api.hammercontrol.com",
+        );
+
+        assert_eq!(
+            message,
+            "control plane returned 401 Unauthorized: {\"message\":\"Invalid token\"}"
+        );
     }
 }

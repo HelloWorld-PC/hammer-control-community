@@ -1,0 +1,24 @@
+id = "kaku"
+name = "Kaku"
+bundle_id = "fun.tw93.kaku"
+install_path = "/Applications/Kaku.app"
+installer_type = "dmg"
+expected_team_id = "5EH69Y5X38"
+
+vendor = "Kaku"
+homepage_url = "https://github.com/tw93/Kaku"
+category = "utility"
+tags = ["utility", "terminal"]
+channel = "stable"
+
+sha256_universal = "92257c5c9465aab833b83b872dec438213baac4f4380a8a6cdf5ec8ac52acf34"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kaku.png"
+logo_sha256 = "9c6af5aa159f0ac26626eaa03d32bc4faa7896c573d43f59f42bbf1d439573b4"
+[download_url]
+universal = "https://github.com/tw93/Kaku/releases/download/V0.33.0/Kaku.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/kaku.json"
+json_pointer = "/version"

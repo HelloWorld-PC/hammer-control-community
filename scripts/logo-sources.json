@@ -599,6 +599,11 @@
     "source": "https://downloadplugins.citrix.com/ReceiverUpdates/Prod/Receiver/Mac/CitrixWorkspaceAppUniversal26.11.0.27.pkg",
     "sha256": "d37562ac245ba3b10c7d71398156aa7debf933d832a0da231ea9be6d0fbf5556"
   },
+  "clash-mi": {
+    "kind": "installer",
+    "source": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_macos_universal.dmg",
+    "sha256": "b44503aabc7651ab44b8bbb0af83f5f1ea1751eb5457ace15d6a66aa60d67f1f"
+  },
   "claude": {
     "kind": "installer",
     "source": "https://downloads.claude.ai/releases/darwin/universal/19.9903.1/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip",
@@ -853,6 +858,11 @@
     "kind": "installer",
     "source": "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg",
     "sha256": "0042c780b89fcde278d75e79cbc1920b593f4d6f3e2d74ac6e19607c2ab97af8"
+  },
+  "dockflow": {
+    "kind": "installer",
+    "source": "https://github.com/AppitStudio/dock-flow-updates/releases/download/v1.99/DockFlow.dmg",
+    "sha256": "1386de65965cb7df1089a5109a19ad1b40593809ca9498dfe0d21a7342c2c657"
   },
   "doubao": {
     "kind": "installer",
@@ -1468,6 +1478,11 @@
     "kind": "installer",
     "source": "https://mirror.jumpdesktop.com/downloads/viewer/JumpDesktopMac-10.15.46.zip",
     "sha256": "dddf33b829962c4829b7059fbe095b7bad2d2d690e4c25a21c0654b0523389f3"
+  },
+  "kaku": {
+    "kind": "installer",
+    "source": "https://github.com/tw93/Kaku/releases/download/V0.33.0/Kaku.dmg",
+    "sha256": "9c6af5aa159f0ac26626eaa03d32bc4faa7896c573d43f59f42bbf1d439573b4"
   },
   "kap": {
     "kind": "installer",
@@ -2274,6 +2289,11 @@
     "source": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-macos-universal.dmg",
     "sha256": "50dbf9330c1bd32e0a18b6facc3a31f50363a1b9bcef62d29f66cf4b42d89a12"
   },
+  "pdfsam-basic": {
+    "kind": "installer",
+    "source": "https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-macos-arm64.dmg",
+    "sha256": "34bf54fb76a773f7f0fcbddfe5b8908441daaa590e84c2a411681a7bcf829852"
+  },
   "peel": {
     "kind": "installer",
     "source": "https://github.com/TuguiDragos/Peel/releases/download/v1.4.1/Peel-1.4.1.zip",
@@ -2699,6 +2719,11 @@
     "source": "https://d62nvtdcnsm38.cloudfront.net/files/softwares/ss/SS_V5.0.556.001_M6R.dmg",
     "sha256": "992896476f516f2f63dd8175755b13f1e18e810ab7787734b82d9ea94fef1b6d"
   },
+  "siyuan": {
+    "kind": "installer",
+    "source": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-mac-arm64.dmg",
+    "sha256": "c84c7704e3463d6a948845adf788bcc5160192136b6c93780bf313b609a786bf"
+  },
   "sketch": {
     "kind": "installer",
     "source": "https://download.sketch.com/sketch-2026.4.2-238559.zip",
@@ -2744,6 +2769,11 @@
     "source": "https://update-software.sonos.com/software/vHbjDs9q4X/Sonos_90.0-82050.dmg",
     "sha256": "1a0e866f0c5875a7d35805732bb77de79aacb6ef9b03409323d7d07d246fe6d9"
   },
+  "soulseek": {
+    "kind": "installer",
+    "source": "https://f004.backblazeb2.com/file/SoulseekQt/SoulseekQt-2026-4-30.dmg",
+    "sha256": "f42f68c66a50b6316c30c0bf2c939151333d59ef514120b917d9ba01f9918c46"
+  },
   "soundsource": {
     "kind": "installer",
     "source": "https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip",
@@ -2768,6 +2798,11 @@
     "kind": "installer",
     "source": "https://downloads.sparkmailapp.com/Spark3/mac/dist/3.33.3.141967/Spark.zip",
     "sha256": "2cf3a43d61bd54ea78cbdcf18e951dfc8f312e7247afc46c022f7f01093259ce"
+  },
+  "speedify": {
+    "kind": "installer",
+    "source": "https://downloads.speedify.com/Speedify-17.4.0.4129.dmg",
+    "sha256": "52729ec994e5f7975e5fab29e7927974fdf645db56f5076d09915d4a1b45afca"
   },
   "splashtop-business": {
     "kind": "installer",
@@ -3093,6 +3128,11 @@
     "kind": "installer",
     "source": "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.0-2026-12-11-ec171bfbac.zip",
     "sha256": "d014311ab8c273d0779ebbdad8c8dd18a08696972c7a1d259adcc3ed904a627c"
+  },
+  "twine": {
+    "kind": "installer",
+    "source": "https://github.com/klembot/twinejs/releases/download/2.12.1/Twine-2.12.1-macOS.dmg",
+    "sha256": "2cd43ef7f1f1969b566c04f3c8bc829be218f6d21845706a997eb059a81d8aeb"
   },
   "twingate": {
     "kind": "installer",

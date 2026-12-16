@@ -121,6 +121,9 @@ if [ ! -f "$NOTES" ]; then
 fi
 cp "$NOTES" "$APP/Contents/Resources/RELEASE_NOTES.md"
 cp "$ROOT_DIR/packaging/uninstall.sh" "$APP/Contents/Resources/uninstall.sh"
+if [ -d "$PACKAGE/Resources/BrandLogos" ]; then
+    cp -R "$PACKAGE/Resources/BrandLogos" "$APP/Contents/Resources/"
+fi
 chmod +x "$APP/Contents/Resources/uninstall.sh"
 
 LSUI_VALUE="true"

@@ -8,6 +8,17 @@ import SwiftUI
 struct UtilitiesView: View {
     @ObservedObject var model: StatusModel
 
+    private let brandIcons: [String: String] = [
+        "opencode-temp": "opencode",
+        "docker": "docker",
+        "node-modules": "npm",
+        "rust-targets": "rust",
+        "jetbrains-old": "jetbrains",
+        "claude-vm": "claude",
+        "node-versions": "nodedotjs",
+        "rust-toolchains": "rust",
+    ]
+
     @StateObject private var cleanup = CleanupModel()
     @State private var route: Route = .home
     @State private var confirmManual = false
@@ -494,10 +505,7 @@ struct UtilitiesView: View {
 
     private func categoryRow(_ category: CleanupCategory) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: category.systemImage)
-                .font(.system(size: 12))
-                .foregroundStyle(Brand.forge)
-                .frame(width: 18)
+            BrandIcon(slug: brandIcons[category.id], fallback: category.systemImage, size: 18)
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(category.title)
@@ -548,10 +556,7 @@ struct UtilitiesView: View {
                 route = .category(category.id)
             } label: {
                 HStack(spacing: 10) {
-                    Image(systemName: category.systemImage)
-                        .font(.system(size: 12))
-                        .foregroundStyle(Brand.forge)
-                        .frame(width: 18)
+                    BrandIcon(slug: brandIcons[category.id], fallback: category.systemImage, size: 18)
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text(category.title)

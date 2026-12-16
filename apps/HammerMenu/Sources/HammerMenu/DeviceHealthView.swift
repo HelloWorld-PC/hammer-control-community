@@ -14,10 +14,7 @@ struct DeviceHealthView: View {
             header
 
             if let report = health.report {
-                LazyVGrid(
-                    columns: [GridItem(.adaptive(minimum: 190), spacing: 12)],
-                    spacing: 12
-                ) {
+                HStack(alignment: .top, spacing: 12) {
                     if let battery = report.battery {
                         batteryCard(battery)
                     }
@@ -259,7 +256,7 @@ struct DeviceHealthView: View {
     ) -> some View {
         content()
             .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(

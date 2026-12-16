@@ -77,7 +77,7 @@ enum Brand {
     /// current menu bar appearance and accessibility settings.
     static let menuBarImage: NSImage = {
         let size = NSSize(width: 18, height: 18)
-        let image = NSImage(size: size, flipped: false) { rect in
+        let image = NSImage(size: size, flipped: true) { rect in
             guard let context = NSGraphicsContext.current?.cgContext else {
                 return false
             }

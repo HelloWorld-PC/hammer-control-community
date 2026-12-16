@@ -234,6 +234,11 @@
     "source": "https://www.freemacsoft.net/downloads/AppCleaner_3.7.zip",
     "sha256": "23b2ce5ee05af5f1f667c239eb984387a8a3c545a0dc52db1940e390809198cc"
   },
+  "appflowy": {
+    "kind": "installer",
+    "source": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-macos-universal.zip",
+    "sha256": "050ae48f8e578930d9c251eddfc24cd28914d12a13db0a51e57b059f18881161"
+  },
   "appium-inspector": {
     "kind": "installer",
     "source": "https://github.com/appium/appium-inspector/releases/download/v2026.7.1/Appium-Inspector-2026.7.1-mac-arm64.zip",
@@ -1864,6 +1869,11 @@
     "source": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-arm64.dmg",
     "sha256": "fd8e3d2eb8a33b6037d2b7a38a04d6be0a3cfd80f6fd59797ba1a596281e46f1"
   },
+  "mountain-duck": {
+    "kind": "installer",
+    "source": "https://dist.mountainduck.io/Mountain%20Duck-5.4.0.30093.zip",
+    "sha256": "4fbd02562b99369fc5105f74eb4c354a97b60c44dcfd9857d1ca5712541b3b95"
+  },
   "mp3tag": {
     "kind": "installer",
     "source": "https://updates.mp3tag.app/Mp3tag-1.15.2.zip",
@@ -2243,6 +2253,11 @@
     "kind": "installer",
     "source": "https://www.fatcatsoftware.com/plisteditpro/downloads/PlistEditPro_1100.zip",
     "sha256": "37d6a9a99bf2252b6459f49760282967b609f4eb454840cffa5e11232261c361"
+  },
+  "pluginval": {
+    "kind": "installer",
+    "source": "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip",
+    "sha256": "58b02ecebfd0e5ae5616225a06a8dd6148cdf8deeba6ec07b10702d01f8011b8"
   },
   "podman-desktop": {
     "kind": "installer",

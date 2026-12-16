@@ -1,0 +1,26 @@
+id = "tuta-mail"
+name = "Tuta Mail"
+bundle_id = "de.tutao.tutanota"
+install_path = "/Applications/Tuta Mail.app"
+installer_type = "dmg"
+expected_team_id = "JKCH89Z3M9"
+
+vendor = "Tutanota"
+homepage_url = "https://tuta.com/"
+category = "communication"
+tags = ["communication", "email", "encryption"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tuta-mail.png"
+logo_sha256 = "59ad6b7c201cccea074919431f0482052dd076881b6c1e397194923083f21a6e"
+
+sha256_universal = "ef58c42b593fb35b8eb466de6d37bb6024fe88c0a7c91ccca89db5b2629fa307"
+
+[download_url]
+universal = "https://app.tuta.com/desktop/tutanota-desktop-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tuta-mail.json"
+json_pointer = "/version"

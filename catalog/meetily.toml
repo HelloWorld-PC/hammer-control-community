@@ -1,0 +1,24 @@
+id = "meetily"
+name = "Meetily"
+bundle_id = "com.meetily.ai"
+install_path = "/Applications/meetily.app"
+installer_type = "dmg"
+expected_team_id = "554AZZ38TB"
+
+vendor = "Meetily"
+homepage_url = "https://meetily.ai/"
+category = "productivity"
+tags = ["productivity", "meetings", "ai"]
+channel = "stable"
+
+sha256_arm64 = "c7ac63bf80c4085d95388e6c569c95f9a7bcb1b539f3fe964f4522c63eac2ef3"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meetily.png"
+logo_sha256 = "75251f5c1c6c942a86add8716477aeccdffa178c614f1d0c5d09eb11ed3a0a47"
+[download_url]
+arm64 = "https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_aarch64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/meetily.json"
+json_pointer = "/version"

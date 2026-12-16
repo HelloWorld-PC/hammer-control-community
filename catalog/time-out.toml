@@ -1,0 +1,24 @@
+id = "time-out"
+name = "Time Out"
+bundle_id = "com.dejal.timeout"
+install_path = "/Applications/Time Out.app"
+installer_type = "zip"
+expected_team_id = "6Z7QW53WB6"
+
+vendor = "Dejal"
+homepage_url = "https://www.dejal.com/timeout/"
+category = "utility"
+tags = ["utility", "breaks", "wellness"]
+channel = "stable"
+
+sha256_universal = "054f2847e014243a02364e296e480f3aad7b6fe5a68205a9d3b22479dbfcf562"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/time-out.png"
+logo_sha256 = "eda13713af939e5d62ec507a2b84fe3aa72aa075b6d4ff9c1a3604a1fd999dac"
+[download_url]
+universal = "https://www.dejal.com/download/timeout-4.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/time-out.json"
+json_pointer = "/version"

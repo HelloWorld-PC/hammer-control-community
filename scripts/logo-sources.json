@@ -199,6 +199,11 @@
     "source": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-arm/Antigravity.dmg",
     "sha256": "9f8b3994afd515b5a21f2444ec2151295bad7195acf4316ee15bc90503abb6fb"
   },
+  "antinote": {
+    "kind": "installer",
+    "source": "https://antinote.io/updates/Antinote_2.1.3.dmg",
+    "sha256": "af63c0e8be2c3b64d948aba8ec1206011424442d85c518e7b945aa2b3c0cede1"
+  },
   "anydesk": {
     "kind": "installer",
     "source": "https://download.anydesk.com/anydesk.dmg",
@@ -264,6 +269,11 @@
     "source": "https://www.trankynam.com/atext/downloads/aText.dmg",
     "sha256": "1849f7bcab4cb1bcf0f4a685da97c833ca114c63cd2ba82046f5982271415ad0"
   },
+  "atoll": {
+    "kind": "installer",
+    "source": "https://github.com/Ebullioscopic/Atoll/releases/download/v3.1.0/Atoll-3.1.0.dmg",
+    "sha256": "bebe0649a064f70d2a78a4fba710c9e8c13010e91d6216def7eefa240e2cde56"
+  },
   "audacity": {
     "kind": "installer",
     "source": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg",
@@ -288,6 +298,11 @@
     "kind": "installer",
     "source": "https://d3c4iklh14o4hj.cloudfront.net/OSX_ARM64/6.3.3/AWS_VPN_Client_ARM64.pkg",
     "sha256": "e2df893f29a885db3f94d402227e24e748c2b80ba33289d7353f2a61b729469c"
+  },
+  "azookey": {
+    "kind": "installer",
+    "source": "https://github.com/azooKey/azooKey-Desktop/releases/download/v0.1.5/azooKey-release-signed.pkg",
+    "sha256": "bcc25f11e35d89a7307e431b243b07f521936430041c465f20b87bb6d94e7d8d"
   },
   "azure-data-studio": {
     "kind": "installer",
@@ -383,6 +398,11 @@
     "kind": "installer",
     "source": "https://dl.hdslb.com/mobile/fixed/pc_electron_mac/bili_mac.dmg",
     "sha256": "50c19f00937a196eea69ea46d898de006c827f59cae46459637daf73d5260ea1"
+  },
+  "bitfocus-companion": {
+    "kind": "installer",
+    "source": "https://cf-pub.bitfocus.io/companion/companion/companion-mac-arm64-5.1.4-10065-stable-6b1f1ee943.dmg",
+    "sha256": "5dbcbe85f8e03b5cc1d4506649ab3e8a8a684a4dbd42d5896a0e27afabd979c1"
   },
   "bitwarden": {
     "kind": "installer",
@@ -774,6 +794,11 @@
     "source": "https://windsurf-stable.codeiumdata.com/darwin-arm64-dmg/stable/a165b2eb0a68542b92a3c89cc68b4700e819a409/Devin-darwin-arm64-3.14.30833.dmg",
     "sha256": "a9cf529f7257cd07c59c440ebe0fad5354996377adb0107a411d4135db8f70b4"
   },
+  "devpod": {
+    "kind": "installer",
+    "source": "https://github.com/loft-sh/devpod/releases/download/v0.6.15/DevPod_macos_aarch64.dmg",
+    "sha256": "2673f722e3e4ab503d2703a46dd6add79487b0e8746c57b7fdd89e13722ce92e"
+  },
   "devtoys": {
     "kind": "installer",
     "source": "https://github.com/DevToys-app/DevToys/releases/download/v2.0.9.0/devtoys_osx_arm64.zip",
@@ -978,6 +1003,11 @@
     "kind": "installer",
     "source": "https://github.com/TermiT/Flycut/releases/download/1.9.6/Flycut.1.9.6.zip",
     "sha256": "7ed27b4eb36a94cf3c4bc65831b16093fc5cc0001fc8f37828e7460d027e8990"
+  },
+  "folx": {
+    "kind": "installer",
+    "source": "https://cdn.electronic.us/products/folx/mac/download/downloader_mac.dmg",
+    "sha256": "d4308594a83028d931add7947a7fb5db56bb99f1c8f034809c931f39e9119c27"
   },
   "fork": {
     "kind": "installer",
@@ -1894,6 +1924,11 @@
     "source": "https://github.com/neovide/neovide/releases/download/0.17.7/Neovide-aarch64-apple-darwin.dmg",
     "sha256": "c9df51191bed2c4e3a0d690cacccdf610d093cb0bfd2e4ccc59c82aff24a8791"
   },
+  "netbeans": {
+    "kind": "installer",
+    "source": "https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases/download/nb32/Apache-NetBeans-32-arm64.pkg",
+    "sha256": "eba13ff69c594beaa0c8a36adea0020e0b7a795ba7eae6014b4772510a9727a1"
+  },
   "netnewswire": {
     "kind": "installer",
     "source": "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.3.1/NetNewsWire7.3.1.zip",
@@ -2474,6 +2509,11 @@
     "source": "https://github.com/SafeExamBrowser/seb-mac/releases/download/3.7.2/SafeExamBrowser-3.7.2.dmg",
     "sha256": "f6836dee8c2280a177f6a42d2f65af0cccf450a04df686ba672f56ae0fd70af7"
   },
+  "sanesidebuttons": {
+    "kind": "installer",
+    "source": "https://github.com/thealpa/SaneSideButtons/releases/download/1.4.1/SaneSideButtons.dmg",
+    "sha256": "7fb3f3a2c237366abf059613ffe2db9edc2d89430851de0cba4269c322643c62"
+  },
   "scapple": {
     "kind": "installer",
     "source": "https://scrivener.s3.amazonaws.com/Scapple.dmg",
@@ -2849,6 +2889,11 @@
     "source": "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg",
     "sha256": "7d4667c6b3377959b00b5023d40bdde6a2ec7a5d36e6fb7236c791664e69bfe2"
   },
+  "time-out": {
+    "kind": "installer",
+    "source": "https://www.dejal.com/download/timeout-4.1.zip",
+    "sha256": "eda13713af939e5d62ec507a2b84fe3aa72aa075b6d4ff9c1a3604a1fd999dac"
+  },
   "tinycast": {
     "kind": "installer",
     "source": "https://github.com/abue-ammar/tinycast/releases/download/v0.19.1/Tinycast-0.19.1.dmg",
@@ -2868,6 +2913,11 @@
     "kind": "installer",
     "source": "https://github.com/refactoringhq/tolaria/releases/download/v2026-12-04/Tolaria_2026.12.4_macOS_Silicon.dmg",
     "sha256": "39edf254906ae4cf7cf43084bc93bf0365e63a4939b0cde28a9d86e34fcd132c"
+  },
+  "topnotch": {
+    "kind": "installer",
+    "source": "https://updates.topnotch.app/TopNotch-1.4.dmg",
+    "sha256": "b1cdd1137eaace1fae3301d9105d74d8c95f2b4fcbac653dcebd8473e06e1678"
   },
   "tor-browser": {
     "kind": "installer",

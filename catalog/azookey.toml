@@ -1,0 +1,25 @@
+id = "azookey"
+name = "azooKey"
+bundle_id = "dev.ensan.inputmethod.azooKeyMac"
+install_path = "/Library/Input Methods/azooKey.app"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "9S3UXHYP65"
+
+vendor = "azooKey"
+homepage_url = "https://github.com/azooKey/azooKey-Desktop"
+category = "utility"
+tags = ["utility", "input-method", "japanese"]
+channel = "stable"
+
+sha256_universal = "c8c64c7b7d30e79cb63fff8e19531920262a4bbc3bacd4f52d2a142bf10e30e5"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/azookey.png"
+logo_sha256 = "bcc25f11e35d89a7307e431b243b07f521936430041c465f20b87bb6d94e7d8d"
+[download_url]
+universal = "https://github.com/azooKey/azooKey-Desktop/releases/download/v0.1.5/azooKey-release-signed.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/azookey.json"
+json_pointer = "/version"

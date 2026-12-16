@@ -1,0 +1,24 @@
+id = "neo4j-desktop"
+name = "Neo4j Desktop"
+bundle_id = "com.neo4j.neo4j-desktop-2"
+install_path = "/Applications/Neo4j Desktop 2.app"
+installer_type = "dmg"
+expected_team_id = "8Z9BGNE3AV"
+
+vendor = "Neo4j"
+homepage_url = "https://neo4j.com/download/"
+category = "developer_tool"
+tags = ["developer-tools", "database", "graph"]
+channel = "stable"
+
+sha256_universal = "f1c3370d9c41dba8d31fcac934f5e9abe5d5678d9678246d06283405d1ade77b"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/neo4j-desktop.png"
+logo_sha256 = "5ef383f66e1b926ba259fda64d94b93d0943593e97a5ecc72a1d3c6d26d7da6c"
+[download_url]
+universal = "https://dist.neo4j.org/neo4j-desktop-2/mac/neo4j-desktop-2.3.3-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/neo4j-desktop.json"
+json_pointer = "/version"

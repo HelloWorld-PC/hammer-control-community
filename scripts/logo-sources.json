@@ -69,6 +69,11 @@
     "source": "https://github.com/AerialScreensaver/Aerial/releases/download/v4.2.0/Aerial-4.2.0.zip",
     "sha256": "b69e2a11fb77ec781e15b0a326d6c30b8510d5afe0ac8a76e8bd784c9f93ce72"
   },
+  "affine": {
+    "kind": "installer",
+    "source": "https://github.com/toeverything/AFFiNE/releases/download/v0.27.4/affine-0.27.4-stable-macos-arm64.zip",
+    "sha256": "67e310c23dc3293e499279767357ce6a1c629e117eb8ed2ac0b096b233565bf9"
+  },
   "affinity": {
     "kind": "installer",
     "source": "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Affinity%20Store%205004.zip",
@@ -814,6 +819,11 @@
     "source": "https://download.dialpad.com/osx/arm64/dialpad.pkg",
     "sha256": "5eef05d9ed46f1970be7f298d2c44bed30e5a0e2e4664d651cadabc30a566c06"
   },
+  "diffusionbee": {
+    "kind": "installer",
+    "source": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui/releases/download/2.5.3/DiffusionBee_MPS_arm64-2.5.3.dmg",
+    "sha256": "bc1225405e83b052669d6f5afb221b43f0d8e2751af773edd7f746dcd9c12c1c"
+  },
   "discord": {
     "kind": "installer",
     "source": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.427/Discord.dmg",
@@ -843,6 +853,11 @@
     "kind": "installer",
     "source": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/2.39.22/Doubao_universal_2.39.22.dmg",
     "sha256": "da560139161ab9d69220a5a5e60b730dedba41c7ec838c9fb4d6a7a25ebaa476"
+  },
+  "douyin": {
+    "kind": "installer",
+    "source": "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/540056698/8.8.0/darwin-universal/douyin-v8.8.0-darwin-universal.dmg",
+    "sha256": "81e58f1a146130545c03f4502900ef8175106785fc2e9c4603c9914c005484da"
   },
   "downie": {
     "kind": "installer",
@@ -1044,6 +1059,11 @@
     "source": "https://github.com/gathertown/gather-town-desktop-releases/releases/download/v1.44.2/Gather-1.44.2-arm64-mac.zip",
     "sha256": "592cb49ba17089b11acca7812bae0a85ea2a1fd6d5d29547bf74f002b43e3b76"
   },
+  "geany": {
+    "kind": "installer",
+    "source": "https://download.geany.org/geany-2.1_osx_arm64.dmg",
+    "sha256": "2c7e8e5a2e4d46407795f8b05906e3e50196e8779e686b0683d65298a75a7b3d"
+  },
   "geekbench": {
     "kind": "installer",
     "source": "https://cdn.geekbench.com/Geekbench-7.0.0-Mac.zip",
@@ -1083,6 +1103,11 @@
     "kind": "installer",
     "source": "https://api.gitkraken.dev/releases/production/darwin/arm64/12.7.1/GitKraken-v12.7.1.zip",
     "sha256": "0bbec5da1edf36a9c2d68be286555af390abbe3da574661a4fe0102a9540b369"
+  },
+  "gitup": {
+    "kind": "installer",
+    "source": "https://github.com/git-up/GitUp/releases/download/v1.6.0/GitUp.zip",
+    "sha256": "b74233d150b688447dbf4f752a9553db37600433f6044bc04e7cc4fa42c41847"
   },
   "glean": {
     "kind": "installer",
@@ -1609,6 +1634,11 @@
     "source": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
     "sha256": "315740cc193e53eec6aa2b29e7c3b2d7104ef73d73bbc376fda0254084ba4404"
   },
+  "lookaway": {
+    "kind": "installer",
+    "source": "https://github.com/mysticalbits/lookaway-releases/releases/download/2.5.2/LookAway.dmg",
+    "sha256": "b8079ddc7bd7a0fa1fdc103c5e588fbeafe2ad8ccbafe461e9ce1866e138e845"
+  },
   "loom": {
     "kind": "installer",
     "source": "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
@@ -1713,6 +1743,11 @@
     "kind": "installer",
     "source": "https://data-cdn.mbamupdates.com/web/mb5_mac/Malwarebytes-Mac-5.31.0.4441.pkg",
     "sha256": "145e3b73f56e991303da88347b1d6ac985e66b7bc74f4657f4dc96730879ac7b"
+  },
+  "mamp": {
+    "kind": "installer",
+    "source": "https://downloads.mamp.info/MAMP-PRO/macOS/MAMP-PRO/MAMP-MAMP-PRO-7.6-Apple-chip.pkg",
+    "sha256": "223621c62b37422adfea08a1811fd32d865f2efd6a3c5f49eb8582242cfc351a"
   },
   "markdown-preview": {
     "kind": "installer",
@@ -1923,6 +1958,11 @@
     "kind": "installer",
     "source": "https://na-update.native-instruments.com/arm64/Native-Access-arm64-mac-latest.zip",
     "sha256": "e4a05a2ecce6cb4bfdf3f63e1a191cb63e3687a9d8f908ed9d5e0d291ffdad72"
+  },
+  "neo4j-desktop": {
+    "kind": "installer",
+    "source": "https://dist.neo4j.org/neo4j-desktop-2/mac/neo4j-desktop-2.3.3-universal.dmg",
+    "sha256": "5ef383f66e1b926ba259fda64d94b93d0943593e97a5ecc72a1d3c6d26d7da6c"
   },
   "neohtop": {
     "kind": "installer",
@@ -2859,6 +2899,11 @@
     "source": "https://github.com/amaxwell/tlutility/releases/download/1.58/TeX.Live.Utility.app-1.58.zip",
     "sha256": "b87f267c42c9aea57d27c6b3cba600adfcaae72dc519137332217fa93ac003c6"
   },
+  "texshop": {
+    "kind": "installer",
+    "source": "https://github.com/TeXShopProject/TeXShop/releases/download/v.6.00/TeXShop-6.00.zip",
+    "sha256": "67341531f309b22d708168454244d8282b4402aaf58b9c25bba86c90756284eb"
+  },
   "textexpander": {
     "kind": "installer",
     "source": "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg",
@@ -3023,6 +3068,11 @@
     "kind": "installer",
     "source": "https://tracesof.net/uebersicht/releases/Uebersicht-1.6.82.app.zip",
     "sha256": "1b7612afc983cf60cfa86d451f5ca7e306e15246dc60a70e87a614ae571b0669"
+  },
+  "ukelele": {
+    "kind": "installer",
+    "source": "https://software.sil.org/downloads/r/ukelele/Ukelele_3.7.2.dmg",
+    "sha256": "50de121787b0696883bc764bbb282e36ccdf0b44f63075dade5f2447ea4339d9"
   },
   "ultimaker-cura": {
     "kind": "installer",

@@ -22,6 +22,7 @@ struct UtilitiesView: View {
     @StateObject private var cleanup = CleanupModel()
     @State private var route: Route = .home
     @State private var confirmManual = false
+    @State private var categoryReturn: Route = .manual
 
     enum Route: Equatable {
         case home
@@ -231,8 +232,11 @@ struct UtilitiesView: View {
                     )
 
                     VStack(spacing: 0) {
-                        ForEach(scan.categories) { category in
-                            categoryRow(category)
+                        ForEach(Array(scan.categories.enumerated()), id: \.element.id) { index, category in
+                            categoryRow(
+                                category,
+                                isLast: index == scan.categories.count - 1
+                            )
                         }
                     }
                     .background(cardBackground)
@@ -297,8 +301,11 @@ struct UtilitiesView: View {
                                         .padding(.horizontal, 2)
 
                                     VStack(spacing: 0) {
-                                        ForEach(categories) { category in
-                                            manualRow(category)
+                                        ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
+                                            manualRow(
+                                                category,
+                                                isLast: index == categories.count - 1
+                                            )
                                         }
                                     }
                                     .background(cardBackground)
@@ -323,7 +330,9 @@ struct UtilitiesView: View {
 
     private func categoryDetail(_ id: String) -> some View {
         VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-            backButton("Choose what to clean") { route = .manual }
+            backButton(categoryReturn == .blind ? "Blind cleanup" : "Choose what to clean") {
+                route = categoryReturn
+            }
 
             if let category = cleanup.scan?.category(id) {
                 pageHeader(category.title, category.detail)
@@ -505,34 +514,48 @@ struct UtilitiesView: View {
 
     // MARK: - Rows and cards
 
-    private func categoryRow(_ category: CleanupCategory) -> some View {
-        HStack(spacing: 10) {
-            BrandIcon(slug: brandIcons[category.id], fallback: category.systemImage, size: 18)
+    private func categoryRow(_ category: CleanupCategory, isLast: Bool) -> some View {
+        Button {
+            categoryReturn = .blind
+            route = .category(category.id)
+        } label: {
+            HStack(spacing: 10) {
+                BrandIcon(slug: brandIcons[category.id], fallback: category.systemImage, size: 18)
 
-            VStack(alignment: .leading, spacing: 1) {
-                Text(category.title)
-                    .font(.system(size: 12, weight: .medium))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(category.title)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(.primary)
 
-                Text(Format.count(category.items.count, "item"))
-                    .font(.system(size: 10))
+                    Text(Format.count(category.items.count, "item"))
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                }
+
+                Spacer()
+
+                Text(Format.bytes(category.bytes))
+                    .font(.system(size: 11, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 9, weight: .semibold))
                     .foregroundStyle(.tertiary)
             }
-
-            Spacer()
-
-            Text(Format.bytes(category.bytes))
-                .font(.system(size: 11, weight: .semibold))
-                .monospacedDigit()
-                .foregroundStyle(.secondary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .contentShape(Rectangle())
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 9)
+        .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Divider().opacity(0.5)
+            if !isLast {
+                Divider().opacity(0.5)
+            }
         }
     }
 
-    private func manualRow(_ category: CleanupCategory) -> some View {
+    private func manualRow(_ category: CleanupCategory, isLast: Bool) -> some View {
         HStack(spacing: 10) {
             Button {
                 toggleCategory(category)
@@ -555,6 +578,7 @@ struct UtilitiesView: View {
             )
 
             Button {
+                categoryReturn = .manual
                 route = .category(category.id)
             } label: {
                 HStack(spacing: 10) {

@@ -299,6 +299,11 @@
     "source": "https://cdn.rogueamoeba.com/audiohijack/download/AudioHijack.zip",
     "sha256": "07167152e75d6eac6ebdc6e8fc38a1aa41179bd533bb6b349bd17695f4084b0b"
   },
+  "ausweisapp": {
+    "kind": "installer",
+    "source": "https://github.com/Governikus/AusweisApp/releases/download/2.6.3/AusweisApp-2.6.3.dmg",
+    "sha256": "d08f547fce5b33f1450241afe333f96313107ac797e854ead978838e7bd39cc3"
+  },
   "autopkgr": {
     "kind": "installer",
     "source": "https://github.com/lindegroup/autopkgr/releases/download/v2.0/AutoPkgr-2.0.dmg",
@@ -508,6 +513,11 @@
     "kind": "installer",
     "source": "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg",
     "sha256": "da33372dd31b97b22ae2ab780db0aa4e2b14ad9e44d803e9435b79b50c401f25"
+  },
+  "caido": {
+    "kind": "installer",
+    "source": "https://caido.download/releases/v0.60.1/caido-desktop-v0.60.1-mac-aarch64.dmg",
+    "sha256": "309a092773d1cb0cb0d0ee698f865a21f1c60047963479064296564b4aadb011"
   },
   "calibre": {
     "kind": "installer",
@@ -1844,6 +1854,11 @@
     "source": "https://api.getmedis.com/medis/medis-2.16.1.zip",
     "sha256": "4d400ec2833587da51dcc188810f97ca8a83c67b4b788278448f571b8fbb6782"
   },
+  "meetily": {
+    "kind": "installer",
+    "source": "https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_aarch64.dmg",
+    "sha256": "75251f5c1c6c942a86add8716477aeccdffa178c614f1d0c5d09eb11ed3a0a47"
+  },
   "meetingbar": {
     "kind": "installer",
     "source": "https://github.com/leits/MeetingBar/releases/download/v5.0.0/MeetingBar.dmg",
@@ -2113,6 +2128,11 @@
     "kind": "installer",
     "source": "https://github.com/notepadhq/notepadexe-public/releases/download/1.6.11/Notepad.zip",
     "sha256": "1b85452a57170cc77258209d847a28b6a8b604a02e4375156ca5228b266ed0a5"
+  },
+  "notesnook": {
+    "kind": "installer",
+    "source": "https://github.com/streetwriters/notesnook/releases/download/v3.4.15/notesnook_mac_arm64.dmg",
+    "sha256": "709e740fd5cca622127ec84b1ee1995c4674c975a0e8ddf10fde04cdf83be1a9"
   },
   "notion": {
     "kind": "installer",
@@ -2664,6 +2684,11 @@
     "source": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg",
     "sha256": "a384e1b2eba1dceb8313f8dc8e077223198bae42bc2b7a50bc8df5e19b96e6d0"
   },
+  "sabnzbd": {
+    "kind": "installer",
+    "source": "https://github.com/sabnzbd/sabnzbd/releases/download/5.2.0/SABnzbd-5.2.0-macos.dmg",
+    "sha256": "de3ebad7bc721428111d6e3a435111fb63ead2ebe172d5aad0da1bdd4d72eb0d"
+  },
   "safe-exam-browser": {
     "kind": "installer",
     "source": "https://github.com/SafeExamBrowser/seb-mac/releases/download/3.7.2/SafeExamBrowser-3.7.2.dmg",
@@ -2778,6 +2803,11 @@
     "kind": "installer",
     "source": "https://download.syntevo.com/smartsvn/smartsvn-14_6_0-macos-arm64.dmg",
     "sha256": "5c9aa998ca3803bf1e6a6908d76d97071dd3d392f2bb24961f04c3dbe60bafb2"
+  },
+  "smoothcsv": {
+    "kind": "installer",
+    "source": "https://github.com/kohii/smoothcsv3/releases/download/v3.27.1/SmoothCSV_3.27.1_universal.dmg",
+    "sha256": "c37599a56a9f055cd3234f2f0f71394f9e96584c8ef9fd0d5b2ab22561b08fc0"
   },
   "snagit": {
     "kind": "installer",
@@ -3164,6 +3194,11 @@
     "source": "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.0-2026-12-11-ec171bfbac.zip",
     "sha256": "d014311ab8c273d0779ebbdad8c8dd18a08696972c7a1d259adcc3ed904a627c"
   },
+  "tuta-mail": {
+    "kind": "installer",
+    "source": "https://app.tuta.com/desktop/tutanota-desktop-mac.dmg",
+    "sha256": "59ad6b7c201cccea074919431f0482052dd076881b6c1e397194923083f21a6e"
+  },
   "twine": {
     "kind": "installer",
     "source": "https://github.com/klembot/twinejs/releases/download/2.12.1/Twine-2.12.1-macOS.dmg",
@@ -3428,6 +3463,11 @@
     "kind": "installer",
     "source": "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip",
     "sha256": "3c6005701fe987a9f62864b4134462d02d59862aec584e382bcfef2e5a8478fc"
+  },
+  "xkey": {
+    "kind": "installer",
+    "source": "https://github.com/xmannv/xkey/releases/download/v1.2.32-20261201/XKey.dmg",
+    "sha256": "08b54579de12873b079daf01e90f4c4a5e9df1ed04b425d33febe51b061d5a04"
   },
   "xmind": {
     "kind": "installer",

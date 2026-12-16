@@ -1,0 +1,24 @@
+id = "smoothcsv"
+name = "SmoothCSV"
+bundle_id = "com.smoothcsv.desktop"
+install_path = "/Applications/SmoothCSV.app"
+installer_type = "dmg"
+expected_team_id = "46PHP2W2TP"
+
+vendor = "SmoothCSV"
+homepage_url = "https://smoothcsv.com/"
+category = "productivity"
+tags = ["productivity", "csv"]
+channel = "stable"
+
+sha256_universal = "86b628dab1695b54bb5b8d5b77088cfbd7f92e3886272b6817abb682ba043617"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/smoothcsv.png"
+logo_sha256 = "c37599a56a9f055cd3234f2f0f71394f9e96584c8ef9fd0d5b2ab22561b08fc0"
+[download_url]
+universal = "https://github.com/kohii/smoothcsv3/releases/download/v3.27.1/SmoothCSV_3.27.1_universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/smoothcsv.json"
+json_pointer = "/version"

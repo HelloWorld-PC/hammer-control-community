@@ -47,6 +47,57 @@ enum PreviewData {
           "effective_interval_hours": 4,
           "last_check": 1765499900,
           "next_check": 1765514300,
+          "apps": [
+            {
+              "app": "Slack",
+              "app_id": "slack",
+              "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/slack.png",
+              "manager": "hammer",
+              "installed_version": "4.41.0",
+              "latest_version": "4.41.98",
+              "status": "update_available"
+            },
+            {
+              "app": "Google Chrome",
+              "app_id": "chrome",
+              "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chrome.png",
+              "manager": "hammer",
+              "installed_version": "140.0.0",
+              "latest_version": "141.0.0",
+              "status": "update_available"
+            },
+            {
+              "app": "Docker Desktop",
+              "app_id": "docker",
+              "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/docker-desktop.png",
+              "manager": "hammer",
+              "installed_version": "4.38.0",
+              "latest_version": "4.39.0",
+              "status": "update_available"
+            },
+            {
+              "app": "Microsoft Word",
+              "app_id": "word",
+              "manager": "jamf",
+              "installed_version": "16.89",
+              "status": "up_to_date"
+            },
+            {
+              "app": "1Password",
+              "app_id": "1password",
+              "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/1password.png",
+              "manager": "jamf",
+              "installed_version": "8.10.50",
+              "status": "up_to_date"
+            },
+            {
+              "app": "Xcode",
+              "app_id": "xcode",
+              "manager": "app_store",
+              "installed_version": "16.2",
+              "status": "up_to_date"
+            }
+          ],
           "managed_apps": [
             {
               "app": "Microsoft Word",

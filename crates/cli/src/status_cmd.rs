@@ -2,7 +2,7 @@
 
 use hammer_control_core::{manifest, policy, PolicyConfig, Result, State};
 use hammer_control_protocol::{
-    AppHistory, AppHistoryEntry as ProtocolAppHistoryEntry, CatalogStatus, ManagedApp,
+    AppHistory, AppHistoryEntry as ProtocolAppHistoryEntry, AppSummary, CatalogStatus, ManagedApp,
     PendingUpdate, PostureStatus, RunSummary, ScheduleStatus, StatusReport,
 };
 
@@ -188,6 +188,36 @@ pub fn build_report(
     }
     pending.sort_by(|a, b| a.app.cmp(&b.app).then_with(|| a.app_id.cmp(&b.app_id)));
     managed_apps.sort_by(|a, b| a.app.cmp(&b.app).then_with(|| a.app_id.cmp(&b.app_id)));
+    let mut apps: Vec<AppSummary> = state
+        .apps
+        .iter()
+        .map(|(id, app)| {
+            let manager = app
+                .managed_by
+                .clone()
+                .unwrap_or_else(|| "hammer".to_string());
+            let status = if app.last_error.is_some() {
+                "failed"
+            } else if app.installed_version.is_none() {
+                "not_installed"
+            } else if app.latest_version.is_some() && app.installed_version != app.latest_version {
+                "update_available"
+            } else {
+                "up_to_date"
+            };
+
+            AppSummary {
+                app: app.app_name.clone().unwrap_or_else(|| id.clone()),
+                app_id: id.clone(),
+                logo_url: app.logo_url.clone(),
+                manager,
+                installed_version: app.installed_version.clone(),
+                latest_version: app.latest_version.clone(),
+                status: status.to_string(),
+            }
+        })
+        .collect();
+    apps.sort_by(|a, b| a.app.cmp(&b.app).then_with(|| a.app_id.cmp(&b.app_id)));
     let mut app_history: Vec<AppHistory> = state
         .app_history
         .iter()
@@ -255,6 +285,7 @@ pub fn build_report(
         effective_interval_hours: schedule.effective_interval_hours,
         last_check: schedule.last_check,
         next_check: schedule.next_check,
+        apps,
         managed_apps,
         app_history,
         recent_runs,

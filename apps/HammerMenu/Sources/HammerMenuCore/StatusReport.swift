@@ -66,6 +66,28 @@ public struct ManagedApp: Codable, Identifiable, Sendable {
     }
 }
 
+public struct AppSummary: Codable, Identifiable, Sendable {
+    public let app: String
+    public let appId: String
+    public let logoUrl: String?
+    public let manager: String
+    public let installedVersion: String?
+    public let latestVersion: String?
+    public let status: String
+
+    public var id: String { appId }
+
+    enum CodingKeys: String, CodingKey {
+        case app
+        case appId = "app_id"
+        case logoUrl = "logo_url"
+        case manager
+        case installedVersion = "installed_version"
+        case latestVersion = "latest_version"
+        case status
+    }
+}
+
 public struct AppHistoryEntry: Codable, Identifiable, Sendable {
     public let at: Int
     public let outcome: String
@@ -124,6 +146,7 @@ public struct StatusReport: Codable, Sendable {
     public let effectiveIntervalHours: Int
     public let lastCheck: Int?
     public let nextCheck: Int?
+    public let apps: [AppSummary]
     public let managedApps: [ManagedApp]
     public let appHistory: [AppHistory]
     public let recentRuns: [RunSummary]
@@ -144,6 +167,7 @@ public struct StatusReport: Codable, Sendable {
         case effectiveIntervalHours = "effective_interval_hours"
         case lastCheck = "last_check"
         case nextCheck = "next_check"
+        case apps
         case managedApps = "managed_apps"
         case appHistory = "app_history"
         case recentRuns = "recent_runs"
@@ -165,6 +189,7 @@ public struct StatusReport: Codable, Sendable {
         effectiveIntervalHours = try container.decodeIfPresent(Int.self, forKey: .effectiveIntervalHours) ?? 0
         lastCheck = try container.decodeIfPresent(Int.self, forKey: .lastCheck)
         nextCheck = try container.decodeIfPresent(Int.self, forKey: .nextCheck)
+        apps = try container.decodeIfPresent([AppSummary].self, forKey: .apps) ?? []
         managedApps = try container.decodeIfPresent([ManagedApp].self, forKey: .managedApps) ?? []
         appHistory = try container.decodeIfPresent([AppHistory].self, forKey: .appHistory) ?? []
         recentRuns = try container.decodeIfPresent([RunSummary].self, forKey: .recentRuns) ?? []

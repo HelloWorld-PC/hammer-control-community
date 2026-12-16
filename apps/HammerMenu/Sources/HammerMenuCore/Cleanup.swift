@@ -141,9 +141,20 @@ public struct CleanupScanner: Sendable {
     public static let blindMinimumAge: TimeInterval = 7 * 24 * 60 * 60
 
     private let home: URL
+    private let temporary: URL
 
-    public init(home: URL = FileManager.default.homeDirectoryForCurrentUser) {
+    public init(
+        home: URL = FileManager.default.homeDirectoryForCurrentUser,
+        temporary: URL = FileManager.default.temporaryDirectory
+    ) {
         self.home = home.standardizedFileURL
+        self.temporary = temporary.standardizedFileURL
+    }
+
+    /// OpenCode keeps one workspace per session under the user's temp folder.
+    /// They are disposable once the session is over.
+    private var openCodeRoot: URL {
+        temporary.appendingPathComponent("opencode", isDirectory: true)
     }
 
     public func scan(preset: CleanupPreset) -> CleanupScan {
@@ -183,6 +194,12 @@ public struct CleanupScanner: Sendable {
                 }
             case .nodeModules:
                 items = scanNodeModules(roots: spec.roots)
+            case .agedChildren:
+                items = spec.roots.flatMap {
+                    scanAgedChildren($0, minimumAge: spec.minimumAge, now: now)
+                }
+            case .rustTargets:
+                items = scanRustTargets(roots: spec.roots)
             }
 
             let sorted = items.sorted { $0.bytes > $1.bytes }
@@ -219,7 +236,7 @@ public struct CleanupScanner: Sendable {
             for target in item.targets {
                 let url = target.standardizedFileURL
 
-                guard isInsideHome(url) else {
+                guard isInsideHome(url) || isInsideOpenCodeTemp(url) else {
                     failedCount += 1
                     continue
                 }
@@ -254,6 +271,8 @@ public struct CleanupScanner: Sendable {
         case nodeModules
         case simulatorDevices
         case docker
+        case agedChildren
+        case rustTargets
     }
 
     private struct Spec {
@@ -322,6 +341,18 @@ public struct CleanupScanner: Sendable {
                 ],
                 minimumAge: 0,
                 excludes: [],
+                group: .developer
+            ),
+            Spec(
+                id: "opencode-temp",
+                title: "OpenCode workspaces",
+                detail: "Temporary working folders from past OpenCode sessions. Active and recent folders are kept.",
+                systemImage: "terminal",
+                isBlindSafe: true,
+                roots: [openCodeRoot],
+                minimumAge: blind ? Self.blindMinimumAge : 3 * 24 * 60 * 60,
+                excludes: [],
+                kind: .agedChildren,
                 group: .developer
             ),
         ]
@@ -405,6 +436,25 @@ public struct CleanupScanner: Sendable {
                 minimumAge: 0,
                 excludes: [],
                 kind: .nodeModules,
+                group: .developer
+            ),
+            Spec(
+                id: "rust-targets",
+                title: "Rust build folders",
+                detail: "Cargo target folders from past builds. Cargo rebuilds them on the next build.",
+                systemImage: "hammer",
+                isBlindSafe: false,
+                roots: [
+                    home.appendingPathComponent("Development"),
+                    home.appendingPathComponent("Developer"),
+                    home.appendingPathComponent("Projects"),
+                    home.appendingPathComponent("Code"),
+                    home.appendingPathComponent("src"),
+                    home.appendingPathComponent("dev"),
+                ],
+                minimumAge: 0,
+                excludes: [],
+                kind: .rustTargets,
                 group: .developer
             ),
             Spec(
@@ -522,8 +572,7 @@ public struct CleanupScanner: Sendable {
         return items
     }
 
-    private func scanNodeModules(roots: [URL], maxDepth: Int = 6) -> [CleanupItem] {
-        let manager = FileManager.default
+    private func scanNodeModules(roots: [URL], maxDepth: Int = 6) -> [CleanupItem] {        let manager = FileManager.default
         var items: [CleanupItem] = []
 
         for root in roots {
@@ -572,6 +621,131 @@ public struct CleanupScanner: Sendable {
                     CleanupItem(
                         id: url.path,
                         title: "\(project)/node_modules",
+                        url: url,
+                        bytes: bytes,
+                        targets: [url]
+                    )
+                )
+            }
+        }
+
+        return items
+    }
+
+    /// Whole folders that are safe to remove once their own modification date
+    /// is old enough. Used for disposable session workspaces.
+    private func scanAgedChildren(
+        _ root: URL,
+        minimumAge: TimeInterval,
+        now: Date
+    ) -> [CleanupItem] {
+        let manager = FileManager.default
+
+        guard let children = try? manager.contentsOfDirectory(
+            at: root,
+            includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey, .contentModificationDateKey],
+            options: []
+        ) else {
+            return []
+        }
+
+        var items: [CleanupItem] = []
+
+        for child in children {
+            let values = try? child.resourceValues(
+                forKeys: [.isDirectoryKey, .isSymbolicLinkKey, .contentModificationDateKey]
+            )
+
+            guard values?.isSymbolicLink != true, values?.isDirectory == true else {
+                continue
+            }
+
+            let modified = values?.contentModificationDate ?? .distantPast
+
+            guard now.timeIntervalSince(modified) >= minimumAge else {
+                continue
+            }
+
+            let bytes = allocatedSize(of: child)
+
+            guard bytes > 0 else {
+                continue
+            }
+
+            items.append(
+                CleanupItem(
+                    id: child.path,
+                    title: child.lastPathComponent,
+                    url: child,
+                    bytes: bytes,
+                    targets: [child]
+                )
+            )
+        }
+
+        return items
+    }
+
+    /// Cargo target folders are marked by `.rustc_info.json`. Stop at each
+    /// target so nested build output is not counted twice.
+    private func scanRustTargets(roots: [URL], maxDepth: Int = 6) -> [CleanupItem] {
+        let manager = FileManager.default
+        var items: [CleanupItem] = []
+
+        for root in roots {
+            guard manager.fileExists(atPath: root.path) else {
+                continue
+            }
+
+            guard let enumerator = manager.enumerator(
+                at: root,
+                includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey],
+                options: [.skipsHiddenFiles],
+                errorHandler: { _, _ in true }
+            ) else {
+                continue
+            }
+
+            for case let url as URL in enumerator {
+                let depth = url.pathComponents.count - root.pathComponents.count
+
+                if depth > maxDepth {
+                    enumerator.skipDescendants()
+                    continue
+                }
+
+                let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+
+                guard values?.isSymbolicLink != true, values?.isDirectory == true else {
+                    continue
+                }
+
+                guard url.lastPathComponent == "target" else {
+                    continue
+                }
+
+                enumerator.skipDescendants()
+
+                guard
+                    manager.fileExists(
+                        atPath: url.appendingPathComponent(".rustc_info.json").path
+                    )
+                else {
+                    continue
+                }
+
+                let bytes = allocatedSize(of: url)
+
+                guard bytes > 0 else {
+                    continue
+                }
+
+                let project = url.deletingLastPathComponent().lastPathComponent
+
+                items.append(
+                    CleanupItem(
+                        id: url.path,
+                        title: "\(project)/target",
                         url: url,
                         bytes: bytes,
                         targets: [url]
@@ -715,5 +889,13 @@ public struct CleanupScanner: Sendable {
         let homePath = home.path
 
         return path != homePath && path.hasPrefix(homePath + "/")
+    }
+
+    /// The only path outside the home folder that cleanup may touch.
+    private func isInsideOpenCodeTemp(_ url: URL) -> Bool {
+        let path = url.standardizedFileURL.path
+        let root = openCodeRoot.standardizedFileURL.path
+
+        return path != root && path.hasPrefix(root + "/")
     }
 }

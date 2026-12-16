@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-16
+
+### Fixed
+
+- The updater reads the version from a product archive's `Distribution` file and falls back to the nested component package. The Enterprise package has no top-level `PackageInfo`, so the version check failed and the update stopped with a generic error.
+
 ## [0.4.3] - 2026-12-16
 
 ### Changed

@@ -50,7 +50,7 @@ ML-DSA-65:
 - license and evidence packs are ML-DSA-65
   Rust ML-DSA signer
 
-See [Post-quantum signatures](/hammer-control/guides/post-quantum/).
+See [Post-quantum signatures](/guides/post-quantum/).
 
 ## Update manifest signing
 
@@ -105,7 +105,7 @@ The tamper test used a temporary harness signed with the engine identifier. It w
 
 ## Not yet implemented
 
-- **PQ key rotation.** The release key is in place; the overlap rotation procedure is documented but has not been exercised on a live fleet. See [Release key ceremony](/hammer-control/guides/release-key/).
+- **PQ key rotation.** The release key is in place; the overlap rotation procedure is documented but has not been exercised on a live fleet. See [Release key ceremony](/guides/release-key/).
 
 ## No-root mode
 

@@ -96,6 +96,6 @@ If the deadline passed, `run` should be in `countdown`. If a blocking process ke
 
 ## Docs or release verification
 
-- [Verify a release](/hammer-control/getting-started/verify/) for checksum, cosign, provenance and SBOM commands.
-- [Catalog trust](/hammer-control/concepts/catalog-trust/) for key and rotation problems.
-- [FAQ](/hammer-control/faq/) for scope questions.
+- [Verify a release](/getting-started/verify/) for checksum, cosign, provenance and SBOM commands.
+- [Catalog trust](/concepts/catalog-trust/) for key and rotation problems.
+- [FAQ](/faq/) for scope questions.

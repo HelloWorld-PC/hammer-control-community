@@ -59,10 +59,10 @@ These are compiled out of release builds.
 | `HAMMER_CONTROL_INSTALLER_IDENTITY` | Developer ID Installer identity for `productsign` |
 | `HAMMER_CONTROL_NOTARY_PROFILE` | `notarytool` keychain profile |
 
-See [Jamf deployment](/hammer-control/guides/jamf/#signing-and-notarization) for the packaging flow.
+See [Jamf deployment](/guides/jamf/#signing-and-notarization) for the packaging flow.
 
 ## Next
 
-- [CLI](/hammer-control/reference/cli/) for the flags.
-- [Catalog signing](/hammer-control/guides/signing/) for the key variables.
-- [Deferrals and policy](/hammer-control/concepts/policy/) for the test overrides.
+- [CLI](/reference/cli/) for the flags.
+- [Catalog signing](/guides/signing/) for the key variables.
+- [Deferrals and policy](/concepts/policy/) for the test overrides.

@@ -4,7 +4,7 @@ description: "Build the pkg, load the launchd jobs, deliver the managed profile 
 ---
 
 :::note[Using Jamf Now?]
-Jamf Now uses **Blueprints** and custom profiles, not Jamf Pro's Configuration Profiles. See [Jamf Now setup](/hammer-control/guides/jamf-now/).
+Jamf Now uses **Blueprints** and custom profiles, not Jamf Pro's Configuration Profiles. See [Jamf Now setup](/guides/jamf-now/).
 :::
 
 
@@ -46,11 +46,11 @@ The pkg does not install a catalog. A release build refuses an unsigned TOML dir
 
 Domain: `com.helloworldpc.hammer-control`, read from `/Library/Managed Preferences/com.helloworldpc.hammer-control.plist`.
 
-The profile carries the policy, the allowed apps and the catalog URL. The full key list is in [Managed profile](/hammer-control/guides/profile/).
+The profile carries the policy, the allowed apps and the catalog URL. The full key list is in [Managed profile](/guides/profile/).
 
 ## `status --json`
 
-The agent writes `~/Library/Application Support/hammer-control/state.json`; `status --json` reads it without network access. The shape is documented in [Status JSON](/hammer-control/reference/status-json/).
+The agent writes `~/Library/Application Support/hammer-control/state.json`; `status --json` reads it without network access. The shape is documented in [Status JSON](/reference/status-json/).
 
 ```json
 {
@@ -156,6 +156,6 @@ The script removes user data for the user at the console. If nobody is logged in
 
 ## Next
 
-- [Managed profile](/hammer-control/guides/profile/) for every key.
-- [Status JSON](/hammer-control/reference/status-json/) for the EA shape.
-- [Troubleshooting](/hammer-control/troubleshooting/) when the helper or EA is empty.
+- [Managed profile](/guides/profile/) for every key.
+- [Status JSON](/reference/status-json/) for the EA shape.
+- [Troubleshooting](/troubleshooting/) when the helper or EA is empty.

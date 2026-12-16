@@ -24,7 +24,7 @@ description: "How hammer-control decides when to prompt, defer, count down and i
 | Quiet hours | 19:00–08:00 local |
 | Defer choices | 1 hour, 4 hours, tomorrow 08:00 |
 
-The managed profile overrides these values, and can override them per app; see [Managed profile](/hammer-control/guides/profile/).
+The managed profile overrides these values, and can override them per app; see [Managed profile](/guides/profile/).
 
 ## Per-app overrides
 
@@ -79,10 +79,10 @@ These are development helpers for debug builds, not deployment settings:
 | `HAMMER_CONTROL_NOW_UNIX` | Treat this Unix timestamp as the local clock; use it to test the five-day deadline in minutes |
 | `HAMMER_CONTROL_COUNTDOWN_SECONDS` | Shorten the countdown dialog timer |
 
-They are compiled out of release builds. `HAMMER_CONTROL_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/hammer-control/reference/environment/).
+They are compiled out of release builds. `HAMMER_CONTROL_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/reference/environment/).
 
 ## Next
 
-- [Managed profile](/hammer-control/guides/profile/) for the deployment values.
-- [CLI reference](/hammer-control/reference/cli/#hammer-control-run) for the command flags.
-- [Troubleshooting](/hammer-control/troubleshooting/) when a prompt does not appear.
+- [Managed profile](/guides/profile/) for the deployment values.
+- [CLI reference](/reference/cli/#hammer-control-run) for the command flags.
+- [Troubleshooting](/troubleshooting/) when a prompt does not appear.

@@ -80,6 +80,6 @@ The core defines four traits with do-nothing defaults: `CatalogSource`, `PolicyR
 
 ## Next
 
-- [Security model](/hammer-control/concepts/security-model/) for the privilege boundary.
-- [Deferrals and policy](/hammer-control/concepts/policy/) for the prompt lifecycle.
-- [Architecture reference](/hammer-control/reference/architecture/) for the module layout.
+- [Security model](/concepts/security-model/) for the privilege boundary.
+- [Deferrals and policy](/concepts/policy/) for the prompt lifecycle.
+- [Architecture reference](/reference/architecture/) for the module layout.

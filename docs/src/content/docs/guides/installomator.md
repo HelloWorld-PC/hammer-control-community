@@ -109,10 +109,10 @@ Every override is a reviewed change. That is where the judgment lives; the scrip
 
 ## Relationship to the daily refresh
 
-The daily [`catalog refresh`](/hammer-control/guides/catalog-refresh/) job keeps existing entries' download URLs current. This job grows the catalog. New entries use the Homebrew cask API as a moving version source, and the coverage job adds them to `scripts/homebrew-casks.json` so the daily refresh can update their URLs.
+The daily [`catalog refresh`](/guides/catalog-refresh/) job keeps existing entries' download URLs current. This job grows the catalog. New entries use the Homebrew cask API as a moving version source, and the coverage job adds them to `scripts/homebrew-casks.json` so the daily refresh can update their URLs.
 
 ## Next
 
-- [Catalog refresh](/hammer-control/guides/catalog-refresh/) for the daily URL/version job.
-- [Catalog format](/hammer-control/reference/catalog-format/) for every field in a draft.
-- [Catalog coverage](/hammer-control/guides/coverage/) for the private fleet matrix.
+- [Catalog refresh](/guides/catalog-refresh/) for the daily URL/version job.
+- [Catalog format](/reference/catalog-format/) for every field in a draft.
+- [Catalog coverage](/guides/coverage/) for the private fleet matrix.

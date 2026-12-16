@@ -66,10 +66,10 @@ tar xzf "hammer-control-${TAG}-macos-universal.tar.gz"
 ./hammer-control --help
 ```
 
-The archive contains `hammer-control` and `hammer-control-helper`. Releases also carry a cosign `.sigstore` bundle, `.intoto.jsonl` provenance and `sbom.cdx.json`. [Verify a release](/hammer-control/getting-started/verify/) covers those.
+The archive contains `hammer-control` and `hammer-control-helper`. Releases also carry a cosign `.sigstore` bundle, `.intoto.jsonl` provenance and `sbom.cdx.json`. [Verify a release](/getting-started/verify/) covers those.
 
 :::note[Signed and notarized]
-Release binaries are signed with the HelloWorld PC Developer ID (`PU4229499S`) and the pkg is notarized and stapled by the release workflow. Verify the checksum and signatures in [Verify a release](/hammer-control/getting-started/verify/). If macOS quarantines a locally built binary, remove the attribute:
+Release binaries are signed with the HelloWorld PC Developer ID (`PU4229499S`) and the pkg is notarized and stapled by the release workflow. Verify the checksum and signatures in [Verify a release](/getting-started/verify/). If macOS quarantines a locally built binary, remove the attribute:
 
 ```sh
 xattr -d com.apple.quarantine hammer-control
@@ -93,7 +93,7 @@ HAMMER_CONTROL_PQ_PUBKEY="$(cat catalog/catalog.pub)" \
   cargo build --release -p hammer-control -p hammer-control-helper
 ```
 
-`scripts/release-build.sh` refuses to build with the committed *development* key, so use it for a real release. See [Catalog signing](/hammer-control/guides/signing/).
+`scripts/release-build.sh` refuses to build with the committed *development* key, so use it for a real release. See [Catalog signing](/guides/signing/).
 
 ## Engine-only install (advanced)
 
@@ -118,7 +118,7 @@ sudo /usr/local/libexec/hammer-control-helper
 ```
 
 :::note[Helper validated]
-The helper's real `sudo` end-to-end validation (`#16`) passed on 2026-12-10: `pkg` and `pkg_in_dmg` installs, non-engine and tampered-artifact refusals, and staging permissions. See [Security model](/hammer-control/concepts/security-model/#helper-validation).
+The helper's real `sudo` end-to-end validation (`#16`) passed on 2026-12-10: `pkg` and `pkg_in_dmg` installs, non-engine and tampered-artifact refusals, and staging permissions. See [Security model](/concepts/security-model/#helper-validation).
 :::
 
 ## Proxies and certificates
@@ -136,6 +136,6 @@ A debug build takes `--catalog-key` for the committed key. A release build embed
 
 ## Next
 
-- [Quickstart](/hammer-control/getting-started/quickstart/) to plan and install your first app.
-- [No-root mode](/hammer-control/guides/no-root/) if you do not want the helper.
-- [Troubleshooting](/hammer-control/troubleshooting/) if the helper or signature complains.
+- [Quickstart](/getting-started/quickstart/) to plan and install your first app.
+- [No-root mode](/guides/no-root/) if you do not want the helper.
+- [Troubleshooting](/troubleshooting/) if the helper or signature complains.

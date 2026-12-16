@@ -40,6 +40,6 @@ A user-mode run with the full catalog reports the pkg-only apps as not installed
 
 ## Next
 
-- [Install](/hammer-control/getting-started/install/) for the pkg path.
-- [Deferrals and policy](/hammer-control/concepts/policy/) for the prompt behaviour.
-- [Security model](/hammer-control/concepts/security-model/) for what user mode verifies.
+- [Install](/getting-started/install/) for the pkg path.
+- [Deferrals and policy](/concepts/policy/) for the prompt behaviour.
+- [Security model](/concepts/security-model/) for what user mode verifies.

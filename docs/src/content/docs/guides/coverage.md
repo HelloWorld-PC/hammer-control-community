@@ -66,7 +66,7 @@ An entry needs:
 - a version source (`vendor_json`, `sparkle_feed`, `redirect_header` or `fixed_url`),
 - blocking processes and optional SHA-256.
 
-Then sign the catalog and test on a Mac. See [Catalog format](/hammer-control/reference/catalog-format/) and [Private catalog](/hammer-control/guides/private-catalog/).
+Then sign the catalog and test on a Mac. See [Catalog format](/reference/catalog-format/) and [Private catalog](/guides/private-catalog/).
 
 ## 4. Apply the policy
 
@@ -90,7 +90,7 @@ Being explicit about these is part of outperforming a restrictive service: the p
 
 ## Next
 
-- [Private catalog](/hammer-control/guides/private-catalog/) for internal apps.
-- [Jamf Now setup](/hammer-control/guides/jamf-now/) for the managed profile.
-- [Data boundary](/hammer-control/concepts/data-boundary/) for the network story.
-- [Catalog format](/hammer-control/reference/catalog-format/) for the fields.
+- [Private catalog](/guides/private-catalog/) for internal apps.
+- [Jamf Now setup](/guides/jamf-now/) for the managed profile.
+- [Data boundary](/concepts/data-boundary/) for the network story.
+- [Catalog format](/reference/catalog-format/) for the fields.

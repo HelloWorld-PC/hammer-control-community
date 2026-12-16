@@ -1,0 +1,26 @@
+id = "gnucash"
+name = "GnuCash"
+bundle_id = "org.gnucash.Gnucash"
+install_path = "/Applications/Gnucash.app"
+installer_type = "dmg"
+expected_team_id = "Y9EHT5WMK7"
+
+vendor = "GnuCash"
+homepage_url = "https://www.gnucash.org/"
+category = "productivity"
+tags = ["productivity", "finance", "accounting"]
+channel = "stable"
+
+sha256_arm64 = "adbc91d6d69a297c1c599ad2849303a06c01310130d355473c0700f80dd2eb32"
+sha256_x86_64 = "56f13c494bca3cd38f7bc1974158d08ddb12e03e877a1cc1fd11a9bbb4ba8c1b"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gnucash.png"
+logo_sha256 = "f5df59ec62562564ef0e0440c63358a0b9b8a2b9a9cf67ac14cecff0be8228f0"
+[download_url]
+arm64 = "https://github.com/Gnucash/gnucash/releases/download/5.17/Gnucash-Arm-5.17-1.dmg"
+x86_64 = "https://github.com/Gnucash/gnucash/releases/download/5.17/Gnucash-Intel-5.17-1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gnucash.json"
+json_pointer = "/version"

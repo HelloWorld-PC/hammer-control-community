@@ -10,14 +10,14 @@ hero:
     alt: hammer-control
   actions:
     - text: Quickstart
-      link: /hammer-control/getting-started/quickstart/
+      link: /getting-started/quickstart/
       icon: right-arrow
       variant: primary
     - text: GitHub
       link: https://github.com/HelloWorld-PC/hammer-control-community
       icon: external
     - text: Security model
-      link: /hammer-control/concepts/security-model/
+      link: /concepts/security-model/
       icon: document
       variant: minimal
 ---
@@ -32,11 +32,11 @@ import { Aside, Card, CardGrid, TabItem, Tabs } from '@astrojs/starlight/compone
 </div>
 
 <div class="pe-nav">
-  <a href="/hammer-control/getting-started/quickstart/">Getting started</a>
-  <a href="/hammer-control/concepts/how-it-works/">Concepts</a>
-  <a href="/hammer-control/guides/jamf/">Guides</a>
-  <a href="/hammer-control/reference/cli/">Reference</a>
-  <a href="/hammer-control/faq/">Help</a>
+  <a href="/getting-started/quickstart/">Getting started</a>
+  <a href="/concepts/how-it-works/">Concepts</a>
+  <a href="/guides/jamf/">Guides</a>
+  <a href="/reference/cli/">Reference</a>
+  <a href="/faq/">Help</a>
 </div>
 
 ```console title="hammer-control plan"
@@ -93,7 +93,7 @@ One signed catalog describes every app. The engine decides, the helper installs,
 
 `check` reads installed versions and the vendor's latest. `plan` shows the decision without side effects. `run` prompts when a blocking app is open, defers when asked, and installs silently when it is safe. `status --json` reads only the state file, so Jamf inventory never waits on a vendor.
 
-The catalog is the trust root: every entry names the app, its bundle ID, its download URL and the Apple Team ID it must be signed with. The engine verifies the manifest before it uses a single entry. [Catalog trust](/hammer-control/concepts/catalog-trust/) explains the development key, the release key and rotation.
+The catalog is the trust root: every entry names the app, its bundle ID, its download URL and the Apple Team ID it must be signed with. The engine verifies the manifest before it uses a single entry. [Catalog trust](/concepts/catalog-trust/) explains the development key, the release key and rotation.
 
 ## Get started
 
@@ -115,7 +115,7 @@ The catalog is the trust root: every entry names the app, its bundle ID, its dow
     ./hammer-control --help
     ```
 
-    Each release is signed with cosign, carries build provenance and ships a CycloneDX SBOM. [Verify a release](/hammer-control/getting-started/verify/) has the exact commands.
+    Each release is signed with cosign, carries build provenance and ships a CycloneDX SBOM. [Verify a release](/getting-started/verify/) has the exact commands.
   </TabItem>
   <TabItem label="From source">
     ```sh
@@ -138,22 +138,22 @@ More than 550 apps ship in the reference catalog, from **Arc, Brave, Chrome, Cla
 Safari is intentionally excluded: it updates with macOS. Mac App Store apps are out of scope.
 
 <Aside type="tip" title="The root path is small on purpose">
-  `hammer-control` never needs root. Only `hammer-control-helper` runs as root, and it re-verifies every signature and Team ID in its own staging directory before installing. [Security model](/hammer-control/concepts/security-model/) lists exactly what runs privileged, what the helper refuses, and what is still on the roadmap.
+  `hammer-control` never needs root. Only `hammer-control-helper` runs as root, and it re-verifies every signature and Team ID in its own staging directory before installing. [Security model](/concepts/security-model/) lists exactly what runs privileged, what the helper refuses, and what is still on the roadmap.
 </Aside>
 
 ## Where next
 
 <CardGrid>
   <Card title="First run" icon="rocket">
-    [Quickstart](/hammer-control/getting-started/quickstart/) takes a clone to a verified `plan` in about five minutes.
+    [Quickstart](/getting-started/quickstart/) takes a clone to a verified `plan` in about five minutes.
   </Card>
   <Card title="Roll it out" icon="puzzle">
-    [Jamf deployment](/hammer-control/guides/jamf/) covers the pkg, launchd jobs, the managed profile and Extension Attributes.
+    [Jamf deployment](/guides/jamf/) covers the pkg, launchd jobs, the managed profile and Extension Attributes.
   </Card>
   <Card title="Own the trust root" icon="lock">
-    [Catalog signing](/hammer-control/guides/signing/) covers keygen, signing, verification and rotation.
+    [Catalog signing](/guides/signing/) covers keygen, signing, verification and rotation.
   </Card>
   <Card title="Fix a bad run" icon="information">
-    [Troubleshooting](/hammer-control/troubleshooting/) starts with the signature, swiftDialog, console user and helper checks that cause most first-day failures.
+    [Troubleshooting](/troubleshooting/) starts with the signature, swiftDialog, console user and helper checks that cause most first-day failures.
   </Card>
 </CardGrid>

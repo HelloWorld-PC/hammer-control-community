@@ -30,12 +30,12 @@ The repo commits:
 The matching ML-DSA-65 seed lives outside the repo. `scripts/resign-catalog.sh` reads it from `HAMMER_CONTROL_CATALOG_PQ_KEY` or the default development path, and the daily refresh job reads it from `CATALOG_PQ_KEY`.
 
 :::caution[Do not ship the development key]
-A release must not embed `catalog/catalog.pub` as its trust root. `scripts/release-build.sh` refuses to build when `HAMMER_CONTROL_PQ_PUBKEY` contains the development key. See [Release key ceremony](/hammer-control/guides/release-key/).
+A release must not embed `catalog/catalog.pub` as its trust root. `scripts/release-build.sh` refuses to build when `HAMMER_CONTROL_PQ_PUBKEY` contains the development key. See [Release key ceremony](/guides/release-key/).
 :::
 
 ## The release key
 
-The intended production setup is the [release key ceremony](/hammer-control/guides/release-key/):
+The intended production setup is the [release key ceremony](/guides/release-key/):
 
 1. Generate a separate release key pair offline.
 2. Store the private key in the organisation's secret manager.
@@ -88,10 +88,10 @@ managed policy.
 
 ## The daily refresh
 
-The refresh workflow updates Python, Node and Cursor, signs with `CATALOG_PQ_KEY`, opens or updates a review PR, and runs a live catalog check. The private seed never leaves the repository secret. See [Catalog refresh](/hammer-control/guides/catalog-refresh/).
+The refresh workflow updates Python, Node and Cursor, signs with `CATALOG_PQ_KEY`, opens or updates a review PR, and runs a live catalog check. The private seed never leaves the repository secret. See [Catalog refresh](/guides/catalog-refresh/).
 
 ## Next
 
-- [Catalog signing](/hammer-control/guides/signing/) for the commands.
-- [Catalog format](/hammer-control/reference/catalog-format/) for the fields.
-- [Security model](/hammer-control/concepts/security-model/) for the privilege boundary.
+- [Catalog signing](/guides/signing/) for the commands.
+- [Catalog format](/reference/catalog-format/) for the fields.
+- [Security model](/concepts/security-model/) for the privilege boundary.

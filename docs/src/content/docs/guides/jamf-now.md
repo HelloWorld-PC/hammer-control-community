@@ -86,7 +86,7 @@ cat > /tmp/hammer-control.mobileconfig <<EOF
 EOF
 ```
 
-You can add the policy keys from [Managed profile](/hammer-control/guides/profile/) to the same dictionary.
+You can add the policy keys from [Managed profile](/guides/profile/) to the same dictionary.
 
 ## 5. Create the Blueprint
 
@@ -156,7 +156,7 @@ The Enterprise pkg is Developer ID signed and notarized, so Jamf Now can upload 
 
 ## Next
 
-- [Managed profile](/hammer-control/guides/profile/) for every policy key.
-- [No-root mode](/hammer-control/guides/no-root/) for the helper-free install path.
-- [Jamf deployment](/hammer-control/guides/jamf/) for the Jamf Pro path.
-- [Release key ceremony](/hammer-control/guides/release-key/) for the signed catalog.
+- [Managed profile](/guides/profile/) for every policy key.
+- [No-root mode](/guides/no-root/) for the helper-free install path.
+- [Jamf deployment](/guides/jamf/) for the Jamf Pro path.
+- [Release key ceremony](/guides/release-key/) for the signed catalog.

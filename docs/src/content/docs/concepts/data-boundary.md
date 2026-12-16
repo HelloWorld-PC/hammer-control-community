@@ -75,7 +75,7 @@ control plane configured, the report command exits without sending anything.
 
 ## Next
 
-- [Security model](/hammer-control/concepts/security-model/) for the privilege boundary.
-- [Connect to your organization](/hammer-control/guides/organization/) for reporting setup.
-- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the signed catalog.
-- [No-root mode](/hammer-control/guides/no-root/) for the helper-free path.
+- [Security model](/concepts/security-model/) for the privilege boundary.
+- [Connect to your organization](/guides/organization/) for reporting setup.
+- [Catalog trust](/concepts/catalog-trust/) for the signed catalog.
+- [No-root mode](/guides/no-root/) for the helper-free path.

@@ -55,10 +55,10 @@ The engine runs as the user. Only the helper runs as root, and it re-verifies ev
 
 ## Extension points
 
-The core defines four traits with do-nothing defaults: `CatalogSource`, `PolicyRule`, `Reporter` and `LicenceCheck`. Other crates can plug in their own. `DirCatalog` and `ManifestCatalog` are the default `CatalogSource` implementations. `FleetReporter` is the optional control-plane extension that receives device identity and the full status snapshot; see [Reporting contract](/hammer-control/reference/reporting/).
+The core defines four traits with do-nothing defaults: `CatalogSource`, `PolicyRule`, `Reporter` and `LicenceCheck`. Other crates can plug in their own. `DirCatalog` and `ManifestCatalog` are the default `CatalogSource` implementations. `FleetReporter` is the optional control-plane extension that receives device identity and the full status snapshot; see [Reporting contract](/reference/reporting/).
 
 ## Next
 
-- [How it works](/hammer-control/concepts/how-it-works/) for the lifecycle.
-- [Security model](/hammer-control/concepts/security-model/) for the privilege boundary.
-- [Catalog format](/hammer-control/reference/catalog-format/) for the entries.
+- [How it works](/concepts/how-it-works/) for the lifecycle.
+- [Security model](/concepts/security-model/) for the privilege boundary.
+- [Catalog format](/reference/catalog-format/) for the entries.

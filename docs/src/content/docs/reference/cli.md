@@ -170,7 +170,7 @@ State is stored atomically in `~/Library/Application Support/hammer-control-<edi
 | Check interval | 4 hours (managed profile: 1–24) |
 | Defer choices | 1 hour, 4 hours, tomorrow 08:00 |
 
-The managed profile overrides these values. See [Deferrals and policy](/hammer-control/concepts/policy/).
+The managed profile overrides these values. See [Deferrals and policy](/concepts/policy/).
 
 ### Testing overrides
 
@@ -209,7 +209,7 @@ $ hammer-control status --json
 }
 ```
 
-`status` reads only the state file; it does not contact vendor URLs. A missing state file is reported as an empty run. The shape is documented in [Status JSON](/hammer-control/reference/status-json/).
+`status` reads only the state file; it does not contact vendor URLs. A missing state file is reported as an empty run. The shape is documented in [Status JSON](/reference/status-json/).
 
 ## `doctor`
 
@@ -441,6 +441,6 @@ Per-app run history is later polish. The helper still needs the `#16` end-to-end
 
 ## Next
 
-- [Catalog format](/hammer-control/reference/catalog-format/) for the entries.
-- [Environment variables](/hammer-control/reference/environment/) for every knob.
-- [Status JSON](/hammer-control/reference/status-json/) for the EA shape.
+- [Catalog format](/reference/catalog-format/) for the entries.
+- [Environment variables](/reference/environment/) for every knob.
+- [Status JSON](/reference/status-json/) for the EA shape.

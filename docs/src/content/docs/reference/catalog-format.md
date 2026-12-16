@@ -344,6 +344,6 @@ The same checks run when a manifest is loaded, so a signed but invalid manifest 
 
 ## Next
 
-- [Catalog signing](/hammer-control/guides/signing/) to sign after editing.
-- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the trust model.
-- [Catalog refresh](/hammer-control/guides/catalog-refresh/) for the moving targets.
+- [Catalog signing](/guides/signing/) to sign after editing.
+- [Catalog trust](/concepts/catalog-trust/) for the trust model.
+- [Catalog refresh](/guides/catalog-refresh/) for the moving targets.

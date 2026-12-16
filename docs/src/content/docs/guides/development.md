@@ -52,7 +52,7 @@ Debug builds honour:
 | `HAMMER_CONTROL_NOW_UNIX` | Set the local clock to this Unix timestamp |
 | `HAMMER_CONTROL_COUNTDOWN_SECONDS` | Shorten the countdown |
 
-They are compiled out of release builds. `HAMMER_CONTROL_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/hammer-control/reference/environment/).
+They are compiled out of release builds. `HAMMER_CONTROL_DIALOG` is a deployment setting and works in release builds. See [Environment variables](/reference/environment/).
 
 ## Fuzzing
 
@@ -90,10 +90,10 @@ The release path is:
 5. The release workflow publishes the crates, builds the universal archive, signs it with cosign, attaches provenance and the SBOM, and creates the GitHub release.
 6. Move the floating `vX.Y` tag if the release is on that line.
 
-[Verify a release](/hammer-control/getting-started/verify/) has the consumer-side commands.
+[Verify a release](/getting-started/verify/) has the consumer-side commands.
 
 ## Next
 
-- [Architecture](/hammer-control/reference/architecture/) for the module details.
-- [Catalog format](/hammer-control/reference/catalog-format/) to add an app.
+- [Architecture](/reference/architecture/) for the module details.
+- [Catalog format](/reference/catalog-format/) to add an app.
 - [Contributing](https://github.com/HelloWorld-PC/hammer-control-community/blob/main/CONTRIBUTING.md) for the process.

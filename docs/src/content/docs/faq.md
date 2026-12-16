@@ -41,7 +41,7 @@ Pkg installers need the root helper. User mode downloads and verifies them, then
 
 ## How do I add an app?
 
-Add a TOML entry under `catalog/`, rebuild and sign the manifest, and open a PR. [Catalog format](/hammer-control/reference/catalog-format/) has every field, and [Catalog signing](/hammer-control/guides/signing/) has the commands.
+Add a TOML entry under `catalog/`, rebuild and sign the manifest, and open a PR. [Catalog format](/reference/catalog-format/) has every field, and [Catalog signing](/guides/signing/) has the commands.
 
 ## Can I pin a version?
 
@@ -49,7 +49,7 @@ Set `version_source` to `fixed_url` and point it at a versioned artifact. Most e
 
 ## Is the release signed?
 
-The archive has a checksum, a cosign keyless signature and build provenance. It does **not** have a Developer ID signature or a notarized pkg yet. [Verify a release](/hammer-control/getting-started/verify/) and [Security model](/hammer-control/concepts/security-model/) cover the difference.
+The archive has a checksum, a cosign keyless signature and build provenance. It does **not** have a Developer ID signature or a notarized pkg yet. [Verify a release](/getting-started/verify/) and [Security model](/concepts/security-model/) cover the difference.
 
 ## Does it work on Linux or Windows?
 

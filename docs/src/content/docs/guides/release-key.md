@@ -62,7 +62,7 @@ Publish `dist/catalog.json` at the `catalog_url` your managed profile uses. The 
 
 The helper also embeds this key. It verifies the signed catalog attached to each install request, so the helper does not trust a Team ID or path from the engine request.
 
-The update manifest uses a separate key. See [Sign the update manifest](/hammer-control/guides/signing/#sign-the-update-manifest).
+The update manifest uses a separate key. See [Sign the update manifest](/guides/signing/#sign-the-update-manifest).
 
 ### Protected CI option
 
@@ -127,7 +127,7 @@ The rule is the same in every option: the private key never enters the repositor
 
 ## Rotation
 
-Use the overlap described in [Catalog trust](/hammer-control/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship N+1, then drop A in N+2. `HAMMER_CONTROL_PQ_PUBKEY` accepts multiple keys separated by commas or newlines.
+Use the overlap described in [Catalog trust](/concepts/catalog-trust/#rotation): embed A and B, sign with B, ship N+1, then drop A in N+2. `HAMMER_CONTROL_PQ_PUBKEY` accepts multiple keys separated by commas or newlines.
 
 ## Checklist
 
@@ -139,9 +139,9 @@ Use the overlap described in [Catalog trust](/hammer-control/concepts/catalog-tr
 
 ## Next
 
-- [Catalog trust](/hammer-control/concepts/catalog-trust/) for the model.
-- [Catalog signing](/hammer-control/guides/signing/) for the commands.
-- [Catalog refresh](/hammer-control/guides/catalog-refresh/) for the daily development catalog.
+- [Catalog trust](/concepts/catalog-trust/) for the model.
+- [Catalog signing](/guides/signing/) for the commands.
+- [Catalog refresh](/guides/catalog-refresh/) for the daily development catalog.
 
 ## Crates.io
 

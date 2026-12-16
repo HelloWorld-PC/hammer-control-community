@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 10.5h16"/>
-  <path d="M8 10.5c0-3 1.4-5.5 4-5.5s4 2.5 4 5.5"/>
-  <rect x="6" y="13.5" width="5" height="3.5" rx="1.4"/>
-  <rect x="13" y="13.5" width="5" height="3.5" rx="1.4"/>
-  <path d="M11 15h2"/>
-  <path d="M12 17v3"/>
-  <path d="M9 20h6"/>
+<!-- @license lucide-static v0.468.0 - ISC -->
+<svg
+  class="lucide lucide-venetian-mask"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 11c-1.5 0-2.5.5-3 2" />
+  <path d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
+  <path d="M6 11c1.5 0 2.5.5 3 2" />
 </svg>

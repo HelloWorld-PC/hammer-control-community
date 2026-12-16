@@ -133,7 +133,7 @@ struct UtilitiesView: View {
                     headline: cleanup.projection.map { Format.bytes($0.deepBytes) } ?? "Deep cleanup",
                     detail: "with a thorough pass",
                     icon: "wind",
-                    glyph: "pressure-washer",
+                    glyph: "washer",
                     colors: [
                         Color(red: 0.72, green: 0.18, blue: 0.05),
                         Brand.forgeDeep,

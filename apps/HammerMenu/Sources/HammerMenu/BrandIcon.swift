@@ -31,7 +31,7 @@ enum BrandIconLoader {
 
     /// These marks are single-colour, so let SwiftUI tint them with the forge
     /// accent instead of rendering black on a dark background.
-    private static let templateSlugs: Set<String> = ["rust", "jetbrains", "opencode", "broom", "pressure-washer", "spy"]
+    private static let templateSlugs: Set<String> = ["rust", "jetbrains", "opencode", "broom", "washer", "spy"]
 
     static func image(_ slug: String) -> NSImage? {
         if let cached = cache[slug] {

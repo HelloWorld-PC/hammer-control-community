@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-12-16
+
+### Added
+
+- The agent fetches approved Fleet Actions after each report and runs health checks and Hammer Control updates. A Hammer Control update downloads the signed Enterprise package through the control plane, verifies its SHA-256 and installs it with Installer.
+- The Enterprise sidebar shows the current and target version and the refresh action checks for a release.
+- Fleet Actions reports a clear failure for kinds the agent cannot run yet.
+
+### Fixed
+
+- A newer Enterprise package is accepted when the control plane download header lags behind the cached package. An actually older package tells the user to retry instead of failing silently.
+
 ## [0.4.5] - 2026-12-16
 
 ### Added

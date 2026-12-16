@@ -15,6 +15,7 @@ struct BrandIcon: View {
                 .interpolation(.high)
                 .scaledToFit()
                 .frame(width: size, height: size)
+                .foregroundStyle(Brand.forge)
         } else {
             Image(systemName: fallback)
                 .font(.system(size: size * 0.68))

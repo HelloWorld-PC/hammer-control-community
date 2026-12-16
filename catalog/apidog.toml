@@ -1,0 +1,26 @@
+id = "apidog"
+name = "Apidog"
+bundle_id = "com.apidog.app"
+install_path = "/Applications/Apidog.app"
+installer_type = "dmg"
+expected_team_id = "8554M245SA"
+
+vendor = "Apidog"
+homepage_url = "https://apidog.com/"
+category = "developer_tool"
+tags = ["developer-tools", "api"]
+channel = "stable"
+
+sha256_arm64 = "c48e1bc55ca60e828730a55afcd6fc4368257e802f585d11eabc1dfccb287b0a"
+sha256_x86_64 = "6b4a628a5ce65a6446b535588cd1a04fa39022bafcad6d59fc6e9bda75d1fcf7"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/apidog.png"
+logo_sha256 = "1034b3ea72f00360b703001c639bee69a18376093cd5bc7715cb5a4d53f76aa7"
+[download_url]
+arm64 = "https://file-assets.apidog.com/download/2.8.56/legacy-Apidog-macOS-arm64-2.8.56.dmg"
+x86_64 = "https://file-assets.apidog.com/download/2.8.56/legacy-Apidog-2.8.56.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/apidog.json"
+json_pointer = "/version"

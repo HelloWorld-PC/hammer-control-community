@@ -1,0 +1,26 @@
+id = "batfi"
+name = "BatFi"
+bundle_id = "software.micropixels.BatFi"
+install_path = "/Applications/BatFi.app"
+installer_type = "zip"
+expected_team_id = "YL78V8PY6H"
+
+vendor = "BatFi"
+homepage_url = "https://micropixels.software/batfi"
+category = "utility"
+tags = ["utility", "battery"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/batfi.png"
+logo_sha256 = "bc677484408fd51c264ba37c0697dce7a089fb796b931b6d32e5d0ba5e124d65"
+
+sha256_universal = "be8d70cf93b3b0b2ea8e1df89c9293628706595153bda2e0d213a59c9fa21f63"
+
+[download_url]
+universal = "https://files.micropixels.software/batfi/BatFi-latest.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/batfi.json"
+json_pointer = "/version"

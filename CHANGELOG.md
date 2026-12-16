@@ -6,6 +6,30 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-16
+
+### Added
+
+- The Utilities home uses six large gradient tiles and shows the reclaimable size on both cleanup tiles.
+- Docker becomes a deep dive: images, containers, volumes and build cache, grouped by Compose project, with sizes and removal progress.
+- Manual cleanup adds old OpenCode workspaces, Rust build folders, old JetBrains Toolbox builds, Claude sandbox, podcast downloads and old Node and Rust toolchains. nvm and rustup download caches join package caches.
+- Large file thresholds are 512 MB, 1 GB, 2 GB and 5 GB.
+
+### Changed
+
+- Send a report replaces Check now in the Enterprise sidebar.
+- The app drops dashboard, evidence and control-plane internals. This Mac keeps organization, connection, license and device details.
+- The overview says Everything is up to date and shows managed apps without catalog schema or digest.
+- Old JetBrains builds keep the newest build per product and channel.
+- Old Node versions keep the nvm default and the newest install. Old Rust toolchains keep the default, the release channels and the newest version.
+
+### Fixed
+
+- Utility tile labels no longer clip.
+- The menu bar icon is upright.
+- A network block page, such as Cloudflare WARP, produces an actionable reporting error instead of storing the HTML.
+- The licensed organization name comes from the signed license rather than the workspace name.
+
 ## [0.4.4] - 2026-12-16
 
 ### Fixed

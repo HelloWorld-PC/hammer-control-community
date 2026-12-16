@@ -501,28 +501,29 @@ struct UtilitiesView: View {
 
             HStack(spacing: 0) {
                 if occupiedWidth > 0 {
-                    Capsule()
+                    Rectangle()
                         .fill(Color.primary.opacity(0.28))
                         .frame(width: occupiedWidth)
                 }
 
                 ZStack(alignment: .leading) {
-                    Capsule()
+                    Rectangle()
                         .fill(Brand.forge)
 
-                    Capsule()
+                    Rectangle()
                         .fill(.green)
                         .frame(width: min(lightWidth, deepWidth))
                 }
                 .frame(width: deepWidth)
 
                 if freeWidth > 0 {
-                    Capsule()
+                    Rectangle()
                         .fill(.green.opacity(0.35))
                         .frame(width: freeWidth)
                 }
             }
             .frame(width: width, alignment: .leading)
+            .clipShape(Capsule())
         }
         .frame(height: 8)
     }

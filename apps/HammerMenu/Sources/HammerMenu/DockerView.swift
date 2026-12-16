@@ -25,6 +25,10 @@ struct DockerView: View {
                     } else if let scan = docker.scan {
                         if !scan.available {
                             unavailableCard(scan.error)
+
+                            if !scan.resources.isEmpty {
+                                sections(scan)
+                            }
                         } else if scan.resources.isEmpty {
                             emptyCard(
                                 "Docker is clean",
@@ -201,7 +205,11 @@ struct DockerView: View {
                         .foregroundStyle(.tertiary)
                         .rotationEffect(.degrees(expanded ? 90 : 0))
 
-                    Image(systemName: project.containsOnlyBuildCache ? "hammer" : "folder.fill")
+                    Image(
+                        systemName: project.containsOnlyBuildCache
+                            ? "hammer"
+                            : (project.containsOnlyDiskImage ? "externaldrive.fill" : "folder.fill")
+                    )
                         .font(.system(size: 9, weight: .semibold))
                         .foregroundStyle(project.containsOnlyBuildCache ? .brown : .secondary)
 
@@ -273,6 +281,10 @@ struct DockerView: View {
 
         if labels.isEmpty, project.containsOnlyBuildCache {
             return project.resources.first?.subtitle ?? ""
+        }
+
+        if labels.isEmpty, project.containsOnlyDiskImage {
+            return "Deletes every image, container and volume"
         }
 
         return labels.joined(separator: " · ")
@@ -352,13 +364,13 @@ struct DockerView: View {
 
     private func unavailableCard(_ message: String?) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Docker is not running")
+            Text("Docker is unavailable")
                 .font(.system(size: 14, weight: .semibold))
 
             Text(
                 message?.isEmpty == false
                     ? message!
-                    : "Start Docker Desktop to see images, containers and volumes."
+                    : "Start Docker Desktop to see images, containers and volumes. The disk image below can be removed while Docker is closed."
             )
             .font(.system(size: 11))
             .foregroundStyle(.secondary)
@@ -480,8 +492,7 @@ struct DockerView: View {
     }
 
     private var showsBar: Bool {
-        docker.scan?.available == true
-            && docker.scan?.resources.isEmpty == false
+        docker.scan?.resources.isEmpty == false
             && docker.result == nil
             && !docker.cleaning
             && !docker.loading
@@ -529,6 +540,8 @@ struct DockerView: View {
             return .orange
         case .buildCache:
             return .brown
+        case .diskImage:
+            return .red
         }
     }
 

@@ -125,7 +125,7 @@ struct UtilitiesView: View {
             }
 
             UtilityCard(
-                icon: "doc.magnifyingglass",
+                icon: "doc.text.magnifyingglass",
                 title: "Large files",
                 badge: "Find the heavy hitters",
                 badgeTone: .blue,

@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/solidcraft.png"
 logo_sha256 = "6e7bb703f5dde3a4a53800800700f36240dae1ce6f2fd55a45a90805f8d4dcdf"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 
-sha256_universal = "34b3871976d9f3fdcb3b225cfb4e33038f5dc020ae5693b268e6e9bf4145dbdb"
+sha256_universal = "a8ab9ed9434765087cf61031216a5eb9a581e2df372d7d8b8b48f9df1e89237f"
 [download_url]
-universal = "https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-macos-universal.dmg"
+universal = "https://github.com/tangency-labs/solidcraft/releases/download/v0.65.0/solidcraft-0.65.0-macos-universal.dmg"
 
 [version_source]
 type = "vendor_json"

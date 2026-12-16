@@ -14,11 +14,11 @@ tags = ["utility", "3d-printing"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bambu-studio.png"
 logo_sha256 = "b15944ee496cfdea9627065c3c8c89a884b4b1e0216bf941bcc6be45cc7fe400"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 
-sha256_universal = "bcd8bbec4b95e673badb156de56fe6a9d86987425a7cf7d89807771373a20213"
+sha256_universal = "9e7b79a3f78fa1513fc9521db5f8d38b8d96140660b318cdfe978df53e02f1c8"
 [download_url]
-universal = "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/Bambu_Studio_mac-v02.09.02.62-20261124164959.dmg"
+universal = "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/Bambu_Studio_v02.09.02.65-20261207204539.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -11,13 +11,13 @@ category = "productivity"
 tags = ["productivity", "cad", "3d"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/shapr3d.png"
 logo_sha256 = "8fb0cf3b5ecbfdb7f36c690b9b868d1e0d05935fab2f217e1aad5a58b3da155c"
 
-sha256_universal = "812dfab4877733afcd758d8897613c23932b1ad66dedd3b376b0362ca093c2dc"
+sha256_universal = "931c46b49ee68ddf70cb84473153df68f7a5cedc7bca0bdb887fc4274b8da346"
 [download_url]
-universal = "https://download.shapr3d.com/mac/Shapr3D-26.230.0.12636.dmg"
+universal = "https://download.shapr3d.com/mac/Shapr3D-26.231.0.12704.dmg"
 
 [version_source]
 type = "vendor_json"

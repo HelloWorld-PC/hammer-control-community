@@ -7,7 +7,7 @@ install_path = "/Applications/JetBrains Toolbox.app"
 installer_type = "dmg"
 expected_team_id = "2ZEFAR8TH3"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 vendor = "JetBrains"
 homepage_url = "https://www.jetbrains.com/toolbox-app/"
 category = "developer_tool"
@@ -17,11 +17,11 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jetbrains-toolbox.png"
 logo_sha256 = "f219b6785515a399e52a7c385d47c5dc8a0feac8d2800801bf47aef7711d3e29"
 
-sha256_arm64 = "03ec5a0ce108040c786aef44e5ec5f51b78dacd1b5153a7846af29bc72a582ab"
-sha256_x86_64 = "31b7902354b520e0a8ea7be368c85e7abb807608f2ee255382d2035c7bdfed72"
+sha256_arm64 = "d062487994410b3e822b3854a586e546166fdf8e82b0adb27d9eef1c0cf16100"
+sha256_x86_64 = "8fdd26b40e58fa20d8b7f56167df148c9abf0e26957155a1024b40d7a8d17f9a"
 [download_url]
-arm64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010-arm64.dmg"
-x86_64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.0.90010.dmg"
+arm64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.1.90348-arm64.dmg"
+x86_64 = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.1.90348.dmg"
 
 [version_source]
 type = "vendor_json"

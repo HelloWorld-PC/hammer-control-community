@@ -7,7 +7,7 @@ install_path = "/Applications/WeChat.app"
 installer_type = "dmg"
 expected_team_id = "5A4RE8SF68"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 vendor = "Tencent"
 homepage_url = "https://www.wechat.com/en/"
 category = "communication"
@@ -18,9 +18,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wechat.png"
 logo_sha256 = "d4b4e1faf485ed5fd718a9e4dd04691b505e0cfa5c31bdd6818dcd3b520faf4f"
 
-sha256_universal = "fff298c92a460bb3cdc2a2695f04b1aeab7228167f51f47a3333c226252de92a"
+sha256_universal = "435687d493b4a9e7658466ee829c6bd9e77a17dcad76119951ee4455dc18e3f3"
 [download_url]
-universal = "https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.98_270690.dmg"
+universal = "https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.99_270691.dmg"
 
 [version_source]
 type = "vendor_json"

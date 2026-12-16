@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macwhisper.png"
 logo_sha256 = "af3bfb89cd1917bad31ddb24af9d227912bff8b61a78c1dc3ffb1ae4bdd49f3c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 
-sha256_universal = "944322dbd403a579015d5a4b2367420445e9389ee1ca100f513f0b34ec98d0db"
+sha256_universal = "da0f7c54922b15c15dcf8a57e8eac3be2fa2d814a0669f2e6ed7c964eba5b3e8"
 [download_url]
-universal = "https://cdn.macwhisper.com/macwhisper/MacWhisper-1630.zip"
+universal = "https://cdn.macwhisper.com/macwhisper/MacWhisper-1640.zip"
 
 [version_source]
 type = "vendor_json"

@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "benchmark"]
 channel = "stable"
 
-sha256_universal = "68e8e3821aa65f1b5d7e3b3e307c9f002c0f1efc02b3e62b96244a9e54bf1933"
-last_verified_at = "2026-12-13"
+sha256_universal = "7d667fad2c30cf762daa93d933f34881f6f171e77f40a8deb14ba9c5a692d52f"
+last_verified_at = "2026-12-16"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/geekbench.png"
 logo_sha256 = "5bb34eee84574325dc38573e4dd4e08446c259619baee1965b81d7840d39336c"
 [download_url]
-universal = "https://cdn.geekbench.com/Geekbench-7.0.0-Mac.zip"
+universal = "https://cdn.geekbench.com/Geekbench-7.1.2-Mac.zip"
 
 [version_source]
 type = "vendor_json"

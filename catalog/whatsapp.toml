@@ -7,7 +7,7 @@ install_path = "/Applications/WhatsApp.app"
 installer_type = "zip"
 expected_team_id = "57T9237FN3"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 vendor = "Meta"
 homepage_url = "https://www.whatsapp.com/"
 support_url = "https://faq.whatsapp.com/"
@@ -19,9 +19,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/whatsapp.png"
 logo_sha256 = "373e0297fd2c947b5c16d3062ec5e623b0658733f7a794c211f30b1054f73de2"
 
-sha256_universal = "727369b9efeb41e4cc2daed74ec54c15219e4b34503692386da5c63557b3118c"
+sha256_universal = "55f6b26a7b04caa2ee6fe33d9ac5c19734ab22fa4251132765d2957cfce6c3ec"
 [download_url]
-universal = "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.49.22&extension=zip&configuration=Release&branch=master&is_buck=true"
+universal = "https://web.whatsapp.com/desktop/mac_native/release/?version=2.27.1.14&extension=zip&configuration=Release&branch=master&is_buck=true"
 
 [version_source]
 type = "vendor_json"

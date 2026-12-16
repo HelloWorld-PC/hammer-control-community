@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clop.png"
 logo_sha256 = "9f4ff8df1989a4651e024ce57974846174e437b5eb19604fd39ba507a74782fb"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 
-sha256_universal = "1f26922f4333f32b489f9a58c14c17cddd485da3aa2f8dedceb885b5318bbf39"
+sha256_universal = "4f9435655f15b393f43e64f5efab3359ba0d4fcc7d78c50642144a2190c3b86c"
 [download_url]
-universal = "https://files.lowtechguys.com/releases/Clop-3.8.7.dmg"
+universal = "https://files.lowtechguys.com/releases/Clop-3.8.8.dmg"
 
 [version_source]
 type = "vendor_json"

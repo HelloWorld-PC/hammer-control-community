@@ -11,13 +11,13 @@ category = "communication"
 tags = ["communication", "video-conferencing"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-16"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tencent-meeting.png"
 logo_sha256 = "daa9e6e66e8c3dd2dba75ba73e08bb83faccf3e4901f57ac0385e1a9ab9daab8"
 
-sha256_arm64 = "8f07a7307f97987271e30524e090fe64fd00460687bd22b1e5dfdfcbd3f9eeb1"
+sha256_arm64 = "02d6f05fb8e7ee9840fac12b01d3e4a85ddd07d07cedd6611934cab62c49438a"
 [download_url]
-arm64 = "https://updatecdn.meeting.qq.com/cos/41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405.publish.arm64.officialwebsite.dmg"
+arm64 = "https://updatecdn.meeting.qq.com/cos/56832c6f3b6245f9827f9ca0c8c296ec/TencentMeeting_0300000000_3.50.0.440.publish.arm64.officialwebsite.dmg"
 
 [version_source]
 type = "vendor_json"

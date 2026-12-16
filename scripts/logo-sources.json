@@ -199,6 +199,11 @@
     "source": "https://cdn.anythingllm.com/latest/AnythingLLMDesktop-Silicon.dmg",
     "sha256": "320e6d3c3bd9bc1168751ca0957b400155ecc38c93d8e0069452cfcf32e41d95"
   },
+  "anytype": {
+    "kind": "installer",
+    "source": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.57.7-mac-arm64.dmg",
+    "sha256": "82fbe23add6c84419d72324fc1a4dc999683aa5957da278383189d6ae1c9fdb1"
+  },
   "apifox": {
     "kind": "installer",
     "source": "https://file-assets.apifox.com/download/2.8.57/Apifox-macOS-arm64-2.8.57.dmg",
@@ -779,6 +784,11 @@
     "source": "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg",
     "sha256": "0042c780b89fcde278d75e79cbc1920b593f4d6f3e2d74ac6e19607c2ab97af8"
   },
+  "doubao": {
+    "kind": "installer",
+    "source": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/2.39.22/Doubao_universal_2.39.22.dmg",
+    "sha256": "da560139161ab9d69220a5a5e60b730dedba41c7ec838c9fb4d6a7a25ebaa476"
+  },
   "downie": {
     "kind": "installer",
     "source": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5321.dmg",
@@ -893,6 +903,11 @@
     "kind": "installer",
     "source": "https://www.expressvpn.works/clients/mac/expressvpn-macos-universal-14.4.0.17595_release.zip",
     "sha256": "6c29f7208f047ca8362c3bc348a30a4bac5602df19ebbaa76ee2438ba5e53e9e"
+  },
+  "fantastical": {
+    "kind": "installer",
+    "source": "https://cdn.flexibits.com/Fantastical_4.2.5.zip",
+    "sha256": "248756034c307e1a02f4c4bfa694e9d22d59d2edcc2b6ae01f5879d22a2a6390"
   },
   "feishu": {
     "kind": "installer",
@@ -2084,6 +2099,11 @@
     "source": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
     "sha256": "141a8091bff92ab29cfce09db2d69c9142231aaaf74e8d0648e9a6347f4540df"
   },
+  "popclip": {
+    "kind": "installer",
+    "source": "https://pilotmoon.com/downloads/PopClip-2026.11.zip",
+    "sha256": "7ba675659a854d38e676abef8c7b2bd33a1837a161c2817fb364059d7bc1158a"
+  },
   "popsql": {
     "kind": "installer",
     "source": "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-1.0.135-arm64.dmg",
@@ -2194,6 +2214,11 @@
     "source": "https://cdn.simpleicons.org/python/3776AB",
     "sha256": "bc1fa6d2e64619f13e225191f8abf8036a523c2e5f1fcf9ff1277bf4ce611862"
   },
+  "qcad": {
+    "kind": "installer",
+    "source": "https://www.qcad.org/archives/qcad/qcad-3.33.1-trial-macos-13-26-qt6-arm64.dmg",
+    "sha256": "8bf1801509becfeceac549a2758854f7367d261be3d2c193b267869abe214650"
+  },
   "qlab": {
     "kind": "installer",
     "source": "https://qlab.app/downloads/archive/QLab-5.6.5.zip",
@@ -2203,6 +2228,11 @@
     "kind": "installer",
     "source": "https://github.com/sbarex/QLMarkdown/releases/download/1.5.7/QLMarkdown.zip",
     "sha256": "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a"
+  },
+  "qq-music": {
+    "kind": "installer",
+    "source": "https://c.y.qq.com/cgi-bin/file_redirect.fcg?bid=dldir&file=ecosfile%2Fmusic_clntupate%2Fmac%2Fother%2FQQMusicMac11.11.0Build01.dmg&sign=1-97dc0b7931e0d589c76abba60534e1181cba0fbbc1b9215f2c1a7155f57fad3a-6af1327a",
+    "sha256": "80f2fc15f48e8355c14038af55133af4711bbc83db0acdd0bbb9b627fd23503d"
   },
   "qt-creator": {
     "kind": "installer",

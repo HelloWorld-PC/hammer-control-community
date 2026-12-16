@@ -1,0 +1,25 @@
+id = "fantastical"
+name = "Fantastical"
+bundle_id = "com.flexibits.fantastical2.mac"
+install_path = "/Applications/Fantastical.app"
+installer_type = "zip"
+install_mode = "update_only"
+expected_team_id = "85C27NK92C"
+
+vendor = "Flexibits"
+homepage_url = "https://flexibits.com/fantastical"
+category = "productivity"
+tags = ["productivity", "calendar"]
+channel = "stable"
+
+sha256_universal = "8826b3c2e4cf5b4e8822a84f14605a3a477c40fa091bb60c4110ec8819f02855"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fantastical.png"
+logo_sha256 = "248756034c307e1a02f4c4bfa694e9d22d59d2edcc2b6ae01f5879d22a2a6390"
+[download_url]
+universal = "https://cdn.flexibits.com/Fantastical_4.2.5.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fantastical.json"
+json_pointer = "/version"

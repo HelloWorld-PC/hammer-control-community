@@ -1,0 +1,24 @@
+id = "doubao"
+name = "Doubao"
+bundle_id = "com.bot.pc.doubao"
+install_path = "/Applications/Doubao.app"
+installer_type = "dmg"
+expected_team_id = "96L78H6LMH"
+
+vendor = "ByteDance"
+homepage_url = "https://www.doubao.com/chat/"
+category = "productivity"
+tags = ["productivity", "ai"]
+channel = "stable"
+
+sha256_universal = "757b4f5fe8e42e0e0c80d4de36cd644ef53dbe649125f9c155713dabc0937fdd"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/doubao.png"
+logo_sha256 = "da560139161ab9d69220a5a5e60b730dedba41c7ec838c9fb4d6a7a25ebaa476"
+[download_url]
+universal = "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/2.39.22/Doubao_universal_2.39.22.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/doubao.json"
+json_pointer = "/version"

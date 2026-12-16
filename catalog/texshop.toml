@@ -1,0 +1,24 @@
+id = "texshop"
+name = "TeXShop"
+bundle_id = "TeXShop"
+install_path = "/Applications/TeXShop.app"
+installer_type = "zip"
+expected_team_id = "86GWZ48925"
+
+vendor = "TeXShop"
+homepage_url = "https://texshop.app/"
+category = "productivity"
+tags = ["productivity", "latex", "editor"]
+channel = "stable"
+
+sha256_universal = "896a5b80b7a409151d498bd343266992e5fc31f3f2f8e97707d6bbbd8a9162e5"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/texshop.png"
+logo_sha256 = "67341531f309b22d708168454244d8282b4402aaf58b9c25bba86c90756284eb"
+[download_url]
+universal = "https://github.com/TeXShopProject/TeXShop/releases/download/v.6.00/TeXShop-6.00.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/texshop.json"
+json_pointer = "/version"

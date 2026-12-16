@@ -1,0 +1,24 @@
+id = "lookaway"
+name = "LookAway"
+bundle_id = "com.mysticalbits.lookaway"
+install_path = "/Applications/LookAway.app"
+installer_type = "dmg"
+expected_team_id = "D35B5Y6JX8"
+
+vendor = "LookAway"
+homepage_url = "https://lookaway.com/"
+category = "utility"
+tags = ["utility", "breaks", "wellness"]
+channel = "stable"
+
+sha256_universal = "0c4eab5d2914fcff22a5720a0f8584161a6de45f0cfc6f46449ae01f975cac61"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lookaway.png"
+logo_sha256 = "b8079ddc7bd7a0fa1fdc103c5e588fbeafe2ad8ccbafe461e9ce1866e138e845"
+[download_url]
+universal = "https://github.com/mysticalbits/lookaway-releases/releases/download/2.5.2/LookAway.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/lookaway.json"
+json_pointer = "/version"

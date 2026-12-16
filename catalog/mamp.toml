@@ -1,0 +1,24 @@
+id = "mamp"
+name = "MAMP"
+bundle_id = "de.appsolute.MAMP"
+install_path = "/Applications/MAMP/MAMP.app"
+installer_type = "pkg"
+expected_team_id = "5KCB5KHK77"
+
+vendor = "MAMP"
+homepage_url = "https://www.mamp.info/"
+category = "developer_tool"
+tags = ["developer-tools", "web-server", "php"]
+channel = "stable"
+
+sha256_universal = "b48ba5b42ad72e3167efa71e26306014996d6c948685ce9b840353e8132a452c"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mamp.png"
+logo_sha256 = "223621c62b37422adfea08a1811fd32d865f2efd6a3c5f49eb8582242cfc351a"
+[download_url]
+universal = "https://downloads.mamp.info/MAMP-PRO/macOS/MAMP-PRO/MAMP-MAMP-PRO-7.6-Apple-chip.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mamp.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "gitup"
+name = "GitUp"
+bundle_id = "co.gitup.mac"
+install_path = "/Applications/GitUp.app"
+installer_type = "zip"
+expected_team_id = "FP44AY6HHW"
+
+vendor = "GitUp"
+homepage_url = "https://gitup.co/"
+category = "developer_tool"
+tags = ["developer-tools", "git"]
+channel = "stable"
+
+sha256_universal = "1cec2949a1944d97cfc6aef6b5b5996f2fd3d0ffda556da1b6c8989f629bff22"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gitup.png"
+logo_sha256 = "b74233d150b688447dbf4f752a9553db37600433f6044bc04e7cc4fa42c41847"
+[download_url]
+universal = "https://github.com/git-up/GitUp/releases/download/v1.6.0/GitUp.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gitup-app.json"
+json_pointer = "/version"

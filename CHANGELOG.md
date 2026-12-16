@@ -6,6 +6,29 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.7] - 2026-12-16
+
+### Added
+
+- Old JetBrains, Node and Rust version rows show the newer build that stays installed.
+- Blind cleanup categories open their detail view, and partially selected categories show a minus.
+- Utilities use brand marks for Docker, Node, npm, Rust, JetBrains, Claude and OpenCode, with a broom, washing machine and spy for Cleanup, Deep clean and Startup.
+- A blocked-folder card explains when macOS privacy settings hide Desktop, Documents or Downloads.
+- The Enterprise sidebar shows the current and target version and checks for a release.
+
+### Changed
+
+- Every Enterprise window section sits in a centred 720-point container.
+- The Enterprise window opens at 960 by 720.
+- The Uninstaller shows its list immediately and measures only visible app sizes.
+- The Docker deep dive reads large inventories without deadlocking and shows the Docker.raw size when Docker is closed.
+- The battery card reads Maximum capacity, Cycle count and Condition from system_profiler.
+
+### Fixed
+
+- The agent reports the real battery capacity and cycle count instead of 100 and missing values.
+- The last divider in cleanup lists is gone.
+
 ## [0.4.6] - 2026-12-16
 
 ### Added

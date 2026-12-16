@@ -107,6 +107,8 @@ struct UtilitiesView: View {
                     .foregroundStyle(.secondary)
             }
 
+            AccessCard()
+
             projectionCard
 
             LazyVGrid(

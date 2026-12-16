@@ -7,6 +7,7 @@ struct BrandIcon: View {
     let slug: String?
     let fallback: String
     let size: CGFloat
+    var tint: Color = Brand.forge
 
     var body: some View {
         if let slug, let image = BrandIconLoader.image(slug) {
@@ -15,11 +16,11 @@ struct BrandIcon: View {
                 .interpolation(.high)
                 .scaledToFit()
                 .frame(width: size, height: size)
-                .foregroundStyle(Brand.forge)
+                .foregroundStyle(tint)
         } else {
             Image(systemName: fallback)
                 .font(.system(size: size * 0.68))
-                .foregroundStyle(Brand.forge)
+                .foregroundStyle(tint)
                 .frame(width: size, height: size)
         }
     }
@@ -30,7 +31,7 @@ enum BrandIconLoader {
 
     /// These marks are single-colour, so let SwiftUI tint them with the forge
     /// accent instead of rendering black on a dark background.
-    private static let templateSlugs: Set<String> = ["rust", "jetbrains", "opencode"]
+    private static let templateSlugs: Set<String> = ["rust", "jetbrains", "opencode", "broom", "pressure-washer", "spy"]
 
     static func image(_ slug: String) -> NSImage? {
         if let cached = cache[slug] {

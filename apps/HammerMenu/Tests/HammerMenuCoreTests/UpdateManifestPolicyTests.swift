@@ -110,4 +110,35 @@ final class UpdateManifestPolicyTests: XCTestCase {
         XCTAssertTrue(UpdateManifestPolicy.editionMatches("Community", expected: "community"))
         XCTAssertFalse(UpdateManifestPolicy.editionMatches("enterprise", expected: "community"))
     }
+
+    func test_a_newer_package_is_accepted_when_the_header_lags() {
+        XCTAssertTrue(
+            UpdateManifestPolicy.acceptsDownloadedVersion(
+                "0.4.5",
+                expected: "0.4.5",
+                current: "0.4.4"
+            )
+        )
+        XCTAssertTrue(
+            UpdateManifestPolicy.acceptsDownloadedVersion(
+                "0.4.5",
+                expected: "0.4.4",
+                current: "0.4.4"
+            )
+        )
+        XCTAssertTrue(
+            UpdateManifestPolicy.acceptsDownloadedVersion(
+                "0.4.4",
+                expected: nil,
+                current: "0.4.4"
+            )
+        )
+        XCTAssertFalse(
+            UpdateManifestPolicy.acceptsDownloadedVersion(
+                "0.4.4",
+                expected: "0.4.5",
+                current: "0.4.4"
+            )
+        )
+    }
 }

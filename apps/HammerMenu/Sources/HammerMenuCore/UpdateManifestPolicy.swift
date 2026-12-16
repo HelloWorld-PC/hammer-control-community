@@ -108,6 +108,26 @@ public enum UpdateManifestPolicy {
         return edition.lowercased() == expected.lowercased()
     }
 
+    /// A control plane can briefly serve the previous package while its release
+    /// cache catches up. The checksum already proved the package is authentic,
+    /// so accept it when it is newer than the running app even if the header
+    /// still carries the newer version.
+    public static func acceptsDownloadedVersion(
+        _ packageVersion: String,
+        expected: String?,
+        current: String
+    ) -> Bool {
+        guard let expected, !expected.isEmpty else {
+            return true
+        }
+
+        if packageVersion == expected {
+            return true
+        }
+
+        return VersionComparator.compare(packageVersion, current) == .orderedDescending
+    }
+
     private static func hexData(_ text: String) -> Data? {
         guard text.count.isMultiple(of: 2) else {
             return nil

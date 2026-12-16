@@ -26,6 +26,7 @@ base64.workspace = true
 hammer-control-macos.workspace = true
 plist.workspace = true
 reqwest.workspace = true
+sha2.workspace = true
 tracing-appender.workspace = true
 
 [dev-dependencies]

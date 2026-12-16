@@ -1,3 +1,5 @@
+#[cfg(target_os = "macos")]
+mod actions_cmd;
 mod catalog_cmd;
 mod catalog_load;
 mod catalog_report;

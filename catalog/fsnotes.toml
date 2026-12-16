@@ -1,0 +1,26 @@
+id = "fsnotes"
+name = "FSNotes"
+bundle_id = "co.fluder.FSNotes"
+install_path = "/Applications/FSNotes.app"
+installer_type = "zip"
+expected_team_id = "866P6MTE92"
+
+vendor = "FSNotes"
+homepage_url = "https://fsnot.es/"
+category = "productivity"
+tags = ["productivity", "notes", "markdown"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fsnotes.png"
+logo_sha256 = "3f817f573028260cc04b6928b54d0fd9346d0d67346f049029d89880670c82b3"
+
+sha256_universal = "4212f881dbc81e8c7485ab10bd7b5fe09a90dfaf10cf71cbedf67c64dc8a2a53"
+
+[download_url]
+universal = "https://github.com/glushchenko/fsnotes/releases/download/v7.6.4/FSNotes_v7.6.4.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fsnotes.json"
+json_pointer = "/version"

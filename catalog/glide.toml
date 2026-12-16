@@ -1,0 +1,26 @@
+id = "glide"
+name = "Glide"
+bundle_id = "org.glidewm.glide"
+install_path = "/Applications/Glide.app"
+installer_type = "dmg"
+expected_team_id = "77455J9D7M"
+
+vendor = "Glide"
+homepage_url = "https://glidewm.org/"
+category = "utility"
+tags = ["utility", "browser"]
+channel = "stable"
+
+sha256_arm64 = "8b4e2c052bba12283f5b6be16be855a57a1591db467a98b428c12a076cceeda4"
+sha256_x86_64 = "5349174682c7ed2bdbc6a087075ccb93195c65b031dce7568fcc830d138a84f3"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/glide.png"
+logo_sha256 = "015e5c28fcfc901aa47968df148161c22c7829c999467fe31682a04b11c821f6"
+[download_url]
+arm64 = "https://github.com/glide-wm/glide/releases/download/v0.2.19/Glide_0.2.19_aarch64.dmg"
+x86_64 = "https://github.com/glide-wm/glide/releases/download/v0.2.19/Glide_0.2.19_x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/glide.json"
+json_pointer = "/version"

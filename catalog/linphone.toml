@@ -1,0 +1,24 @@
+id = "linphone"
+name = "Linphone"
+bundle_id = "com.belledonnecommunications.linphone"
+install_path = "/Applications/Linphone.app"
+installer_type = "dmg"
+expected_team_id = "Z2V957B3D6"
+
+vendor = "Belledonne"
+homepage_url = "https://www.linphone.org/"
+category = "communication"
+tags = ["communication", "voip"]
+channel = "stable"
+
+sha256_universal = "71c66dc98d1fb6b66d995bc70e3bb3946ac2aaa46717a0ead2c3f1ea7866cc1b"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/linphone.png"
+logo_sha256 = "f32fb04266d48587ab2cb321650364606f31dd199fb02c7d6311842b26de1401"
+[download_url]
+universal = "https://download.linphone.org/releases/macosx/app/Linphone-6.2.5-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/linphone.json"
+json_pointer = "/version"

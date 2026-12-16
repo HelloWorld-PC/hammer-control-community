@@ -1,0 +1,24 @@
+id = "mactools"
+name = "MacTools"
+bundle_id = "cc.ggbond.mactools"
+install_path = "/Applications/MacTools.app"
+installer_type = "dmg"
+expected_team_id = "457NGPGGUZ"
+
+vendor = "MacTools"
+homepage_url = "https://github.com/ggbond268/MacTools"
+category = "utility"
+tags = ["utility", "system"]
+channel = "stable"
+
+sha256_universal = "ab71d211c0ab335b9029bfdf652c56adec744be90721847ac9ba2c27374f902c"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mactools.png"
+logo_sha256 = "f3be93485803ce748292962e7a8b96c49938588f6bfb14fa095439745dbce305"
+[download_url]
+universal = "https://github.com/ggbond268/MacTools/releases/download/v2.2.5/MacTools.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mactools.json"
+json_pointer = "/version"

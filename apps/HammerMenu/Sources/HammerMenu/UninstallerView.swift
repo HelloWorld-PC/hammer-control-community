@@ -111,7 +111,7 @@ struct UninstallerView: View {
     }
 
     private var appList: some View {
-        VStack(spacing: 0) {
+        LazyVStack(spacing: 0) {
             ForEach(filteredApps) { app in
                 appRow(app)
             }
@@ -157,9 +157,15 @@ struct UninstallerView: View {
                 Spacer(minLength: 8)
 
                 VStack(alignment: .trailing, spacing: 1) {
-                    Text(Format.bytes(app.bytes))
-                        .font(.system(size: 10, weight: .semibold))
-                        .monospacedDigit()
+                    if let bytes = apps.size(for: app) {
+                        Text(Format.bytes(bytes))
+                            .font(.system(size: 10, weight: .semibold))
+                            .monospacedDigit()
+                    } else {
+                        Text("Measuring…")
+                            .font(.system(size: 9))
+                            .foregroundStyle(.tertiary)
+                    }
 
                     if let version = app.version {
                         Text("v\(version)")
@@ -178,6 +184,9 @@ struct UninstallerView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .onAppear {
+            apps.measure(app)
+        }
         .overlay(alignment: .bottom) {
             Divider().opacity(0.4)
         }
@@ -241,7 +250,7 @@ struct UninstallerView: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    Text(Format.bytes(app.bytes))
+                    Text(apps.size(for: app).map(Format.bytes) ?? "Measuring…")
                         .font(.system(size: 9, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(Brand.forge)
@@ -577,6 +586,8 @@ struct UninstallerView: View {
 final class UninstallerModel: ObservableObject {
     @Published private(set) var apps: [InstalledApp] = []
     @Published private(set) var scanning = false
+    @Published private(set) var sizes: [String: Int64] = [:]
+    @Published private(set) var measuring: Set<String> = []
     @Published private(set) var planning = false
     @Published private(set) var plan: AppUninstallPlan?
     @Published private(set) var removing = false
@@ -609,7 +620,7 @@ final class UninstallerModel: ObservableObject {
 
         scanTask = Task { [weak self] in
             let apps = await Task.detached(priority: .userInitiated) {
-                uninstaller.installedApps()
+                uninstaller.installedApps(includeSizes: false)
             }.value
 
             guard !Task.isCancelled, let self else {
@@ -618,6 +629,32 @@ final class UninstallerModel: ObservableObject {
 
             self.apps = apps
             self.scanning = false
+        }
+    }
+
+    func size(for app: InstalledApp) -> Int64? {
+        sizes[app.id]
+    }
+
+    func measure(_ app: InstalledApp) {
+        guard sizes[app.id] == nil, !measuring.contains(app.id) else {
+            return
+        }
+
+        measuring.insert(app.id)
+        let uninstaller = self.uninstaller
+
+        Task { [weak self] in
+            let bytes = await Task.detached(priority: .utility) {
+                uninstaller.size(of: app)
+            }.value
+
+            guard let self else {
+                return
+            }
+
+            self.sizes[app.id] = bytes
+            self.measuring.remove(app.id)
         }
     }
 
@@ -630,6 +667,7 @@ final class UninstallerModel: ObservableObject {
         selected = []
         let uninstaller = self.uninstaller
 
+        measure(app)
         refreshRunning(app)
 
         planTask = Task { [weak self] in

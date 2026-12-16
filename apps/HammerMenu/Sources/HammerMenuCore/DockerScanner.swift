@@ -611,15 +611,16 @@ public struct DockerScanner: Sendable {
             return CommandResult(status: 127, stdout: "", stderr: "\(error)")
         }
 
-        let kill = DispatchWorkItem {
+        let watchdog = DispatchWorkItem {
             if process.isRunning {
                 process.terminate()
+                kill(process.processIdentifier, SIGKILL)
             }
         }
 
-        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: kill)
+        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: watchdog)
         process.waitUntilExit()
-        kill.cancel()
+        watchdog.cancel()
 
         let output = String(
             data: stdout.fileHandleForReading.readDataToEndOfFile(),

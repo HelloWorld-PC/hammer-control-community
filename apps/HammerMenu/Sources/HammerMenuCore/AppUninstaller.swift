@@ -77,7 +77,7 @@ public struct AppUninstaller: Sendable {
         ]
     }
 
-    public func installedApps() -> [InstalledApp] {
+    public func installedApps(includeSizes: Bool = true) -> [InstalledApp] {
         let manager = FileManager.default
         var apps: [InstalledApp] = []
 
@@ -108,7 +108,7 @@ public struct AppUninstaller: Sendable {
                         name: name,
                         bundleID: bundleID,
                         version: version,
-                        bytes: allocatedSize(of: child),
+                        bytes: includeSizes ? allocatedSize(of: child) : 0,
                         isSystem: bundleID?.hasPrefix("com.apple.") == true
                             || child.path.hasPrefix("/System/")
                     )
@@ -119,6 +119,45 @@ public struct AppUninstaller: Sendable {
         return apps.sorted {
             $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
         }
+    }
+
+    /// Measure app bundles in parallel. Bounded concurrency keeps the disk
+    /// from thrashing while the list is already visible.
+    public func sizes(for apps: [InstalledApp], concurrency: Int = 6) async -> [String: Int64] {
+        guard !apps.isEmpty else {
+            return [:]
+        }
+
+        var sizes: [String: Int64] = [:]
+        let limit = max(1, min(concurrency, apps.count))
+
+        await withTaskGroup(of: (String, Int64).self) { group in
+            var index = 0
+
+            for _ in 0..<limit {
+                let app = apps[index]
+                index += 1
+                group.addTask { (app.id, self.allocatedSize(of: app.url)) }
+            }
+
+            while let (id, bytes) = await group.next() {
+                sizes[id] = bytes
+
+                if index < apps.count {
+                    let app = apps[index]
+                    index += 1
+                    group.addTask { (app.id, self.allocatedSize(of: app.url)) }
+                }
+            }
+        }
+
+        return sizes
+    }
+
+    /// Measure one app bundle. The list calls this only for rows that are
+    /// visible, so opening the Uninstaller never waits for every app.
+    public func size(of app: InstalledApp) -> Int64 {
+        allocatedSize(of: app.url)
     }
 
     public func plan(for app: InstalledApp) -> AppUninstallPlan {

@@ -1,0 +1,24 @@
+id = "latexit"
+name = "LaTeXiT"
+bundle_id = "fr.chachatelier.pierre.LaTeXiT"
+install_path = "/Applications/LaTeXiT.app"
+installer_type = "dmg"
+expected_team_id = "7SFX84GNR7"
+
+vendor = "Pierre Chatelier"
+homepage_url = "https://www.chachatelier.fr/latexit/"
+category = "productivity"
+tags = ["productivity", "latex"]
+channel = "stable"
+
+sha256_universal = "db4e82a20f495161cba15c72cfdfd646652af7c8c54d4a6543aa0fb3acad246a"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/latexit.png"
+logo_sha256 = "9a11f7795b5494da8b3b5231c803250321b22fb6b963d13cf44b6289c6076ffe"
+[download_url]
+universal = "https://pierre.chachatelier.fr/latexit/downloads/LaTeXiT-2_16_6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/latexit.json"
+json_pointer = "/version"

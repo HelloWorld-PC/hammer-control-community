@@ -224,6 +224,11 @@
     "source": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.57.7-mac-arm64.dmg",
     "sha256": "82fbe23add6c84419d72324fc1a4dc999683aa5957da278383189d6ae1c9fdb1"
   },
+  "apidog": {
+    "kind": "installer",
+    "source": "https://file-assets.apidog.com/download/2.8.56/legacy-Apidog-macOS-arm64-2.8.56.dmg",
+    "sha256": "1034b3ea72f00360b703001c639bee69a18376093cd5bc7715cb5a4d53f76aa7"
+  },
   "apifox": {
     "kind": "installer",
     "source": "https://file-assets.apifox.com/download/2.8.57/Apifox-macOS-arm64-2.8.57.dmg",
@@ -348,6 +353,11 @@
     "kind": "installer",
     "source": "https://basecamp.com/desktop/Basecamp-5.2.5-mac.zip",
     "sha256": "bbe7ec87533aeffec1c41c95729f5cf6cd6891b4353a1aa41a56bb2a5a723e59"
+  },
+  "batfi": {
+    "kind": "installer",
+    "source": "https://files.micropixels.software/batfi/BatFi-latest.zip",
+    "sha256": "bc677484408fd51c264ba37c0697dce7a089fb796b931b6d32e5d0ba5e124d65"
   },
   "battery": {
     "kind": "installer",
@@ -1029,6 +1039,11 @@
     "source": "https://github.com/TermiT/Flycut/releases/download/1.9.6/Flycut.1.9.6.zip",
     "sha256": "7ed27b4eb36a94cf3c4bc65831b16093fc5cc0001fc8f37828e7460d027e8990"
   },
+  "folo": {
+    "kind": "installer",
+    "source": "https://github.com/RSSNext/Folo/releases/download/desktop%2Fv1.19.0/Folo-1.19.0-macos-arm64.dmg",
+    "sha256": "4d708b94d6815dc606205ce5fc51cf9dd3ab8290227eb2de9db0a0ab00c0717a"
+  },
   "folx": {
     "kind": "installer",
     "source": "https://cdn.electronic.us/products/folx/mac/download/downloader_mac.dmg",
@@ -1464,6 +1479,11 @@
     "source": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
     "sha256": "bba97e8e6e67f972bf9a7d229d4a25e6e6769a1dd2fb0760e1782abf19b26d4b"
   },
+  "josm": {
+    "kind": "installer",
+    "source": "https://github.com/JOSM/josm/releases/download/19678-tested/JOSM-macOS-java25-19678-aarch64.zip",
+    "sha256": "1a2b7c06b0236f57134bae88438e025adff717b1fb7299b5d42784dfeea83331"
+  },
   "jump-desktop": {
     "kind": "installer",
     "source": "https://mirror.jumpdesktop.com/downloads/viewer/JumpDesktopMac-10.15.46.zip",
@@ -1598,6 +1618,11 @@
     "kind": "installer",
     "source": "https://max.codes/latest/0.11.zip",
     "sha256": "1a36d22149fd280e5b07e843ac768fb77b21d374033ad1169aaf3d1e29acdd43"
+  },
+  "latexit": {
+    "kind": "installer",
+    "source": "https://pierre.chachatelier.fr/latexit/downloads/LaTeXiT-2_16_6.dmg",
+    "sha256": "9a11f7795b5494da8b3b5231c803250321b22fb6b963d13cf44b6289c6076ffe"
   },
   "launchbar": {
     "kind": "installer",
@@ -2064,6 +2089,11 @@
     "source": "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg",
     "sha256": "b8447f1dd6b822dcacfb3bb4620c0b84048f3b9af21b79b601a790762341c5c8"
   },
+  "notchi": {
+    "kind": "installer",
+    "source": "https://github.com/sk-ruban/notchi/releases/download/v1.3.4/Notchi-1.3.4.dmg",
+    "sha256": "726c93cf3493b6f54c2c2aed67874e1448add660dae2fe4f3c933ae3ea556f58"
+  },
   "notepad-exe": {
     "kind": "installer",
     "source": "https://github.com/notepadhq/notepadexe-public/releases/download/1.6.11/Notepad.zip",
@@ -2098,6 +2128,11 @@
     "kind": "installer",
     "source": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
     "sha256": "344f6b833b3960872d22f77fa9a9cf9d7abc037765c09ec7e48bca88bb73800a"
+  },
+  "ocenaudio": {
+    "kind": "installer",
+    "source": "https://www.ocenaudio.com/downloads/index.php/ocenaudio_universal.dmg?",
+    "sha256": "c72a5972e3079171e0e7f7501102f9881294178e58e8d8a2b34efe2a651da8f9"
   },
   "okta-advanced-server-access": {
     "kind": "installer",
@@ -3373,6 +3408,11 @@
     "kind": "installer",
     "source": "https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_aarch64.dmg",
     "sha256": "2d1bab6dade8c1da9e0b4e956833eb74afef9ca070e583e484eed9ed545bb385"
+  },
+  "yandex-music": {
+    "kind": "installer",
+    "source": "https://desktop.app.music.yandex.net/stable/Yandex_Music_universal_5.131.0.dmg",
+    "sha256": "e3b3c9f72ad3ba22fcf1ff2685fd83499bb0e238291c5cd343e150d3c7c73627"
   },
   "yed": {
     "kind": "installer",

@@ -262,7 +262,7 @@ struct UtilitiesView: View {
             if let result = cleanup.result {
                 successCard(result, preset: .manual)
             } else if cleanup.scanning {
-                scanningCard("Measuring every category, including simulators, Docker and node_modules…")
+                scanningCard("Measuring every category, including simulators, Docker, node_modules and Rust builds…")
             } else if cleanup.cleaning {
                 cleaningCard
             } else if let scan = cleanup.scan {
@@ -294,7 +294,7 @@ struct UtilitiesView: View {
                         }
                     }
 
-                    Text("Simulators, Docker, node_modules, Xcode archives and Trash are only removed when you select them.")
+                    Text("Simulators, Docker, node_modules, Rust builds, Xcode archives and Trash are only removed when you select them.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }

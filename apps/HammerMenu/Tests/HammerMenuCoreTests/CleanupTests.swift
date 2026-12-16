@@ -250,6 +250,72 @@ final class CleanupTests: XCTestCase {
         }
     }
 
+    func testBlindScanFindsOldOpenCodeWorkspaces() throws {
+        let temporary = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cleanup-opencode-\(UUID().uuidString)", isDirectory: true)
+        let oldWorkspace = temporary.appendingPathComponent("opencode/hca-old", isDirectory: true)
+        let freshWorkspace = temporary.appendingPathComponent("opencode/hca-fresh", isDirectory: true)
+
+        try write(oldWorkspace.appendingPathComponent("files/build.log"), bytes: 8192, age: 10 * 86_400)
+        try write(freshWorkspace.appendingPathComponent("files/build.log"), bytes: 8192, age: 60)
+        try FileManager.default.setAttributes(
+            [.modificationDate: Date().addingTimeInterval(-10 * 86_400)],
+            ofItemAtPath: oldWorkspace.path
+        )
+        defer { try? FileManager.default.removeItem(at: temporary) }
+
+        let scan = CleanupScanner(home: home, temporary: temporary).scan(preset: .blind)
+        let category = try XCTUnwrap(scan.category("opencode-temp"))
+
+        XCTAssertEqual(category.items.map(\.title), ["hca-old"])
+        XCTAssertGreaterThan(category.items[0].bytes, 0)
+    }
+
+    func testCleaningOpenCodeWorkspacesIsAllowedOutsideHome() throws {
+        let temporary = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cleanup-opencode-\(UUID().uuidString)", isDirectory: true)
+        let workspace = temporary.appendingPathComponent("opencode/hca-old", isDirectory: true)
+
+        try write(workspace.appendingPathComponent("files/build.log"), bytes: 8192, age: 10 * 86_400)
+        try FileManager.default.setAttributes(
+            [.modificationDate: Date().addingTimeInterval(-10 * 86_400)],
+            ofItemAtPath: workspace.path
+        )
+        defer { try? FileManager.default.removeItem(at: temporary) }
+
+        let scanner = CleanupScanner(home: home, temporary: temporary)
+        let item = try XCTUnwrap(scanner.scan(preset: .blind).category("opencode-temp")?.items.first)
+        let result = scanner.clean([item])
+
+        XCTAssertFalse(FileManager.default.fileExists(atPath: workspace.path))
+        XCTAssertEqual(result.removedCount, 1)
+        XCTAssertEqual(result.failedCount, 0)
+    }
+
+    func testManualScanFindsRustTargetFolders() throws {
+        let target = home.appendingPathComponent("Development/my-app/target")
+        try write(target.appendingPathComponent(".rustc_info.json"), bytes: 64, age: 0)
+        try write(target.appendingPathComponent("debug/app"), bytes: 8192, age: 0)
+        try write(home.appendingPathComponent("Development/my-app/src/main.rs"), bytes: 1024, age: 0)
+
+        let scan = CleanupScanner(home: home).scan(preset: .manual)
+        let category = try XCTUnwrap(scan.category("rust-targets"))
+
+        XCTAssertEqual(category.items.count, 1)
+        XCTAssertEqual(category.items[0].title, "my-app/target")
+        XCTAssertGreaterThan(category.items[0].bytes, 0)
+    }
+
+    func testBlindScanDoesNotIncludeRustTargets() throws {
+        let target = home.appendingPathComponent("Development/my-app/target")
+        try write(target.appendingPathComponent(".rustc_info.json"), bytes: 64, age: 0)
+        try write(target.appendingPathComponent("debug/app"), bytes: 8192, age: 0)
+
+        let scan = CleanupScanner(home: home).scan(preset: .blind)
+
+        XCTAssertNil(scan.category("rust-targets"))
+    }
+
     func testDiskSpaceReportsCapacity() throws {
         let space = try XCTUnwrap(DiskSpace.current())
 

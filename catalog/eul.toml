@@ -1,0 +1,24 @@
+id = "eul"
+name = "eul"
+bundle_id = "com.gaosun.eul"
+install_path = "/Applications/eul.app"
+installer_type = "zip"
+expected_team_id = "M8G2RFZVFV"
+
+vendor = "eul"
+homepage_url = "https://github.com/gao-sun/eul"
+category = "utility"
+tags = ["utility", "system-monitor"]
+channel = "stable"
+
+sha256_universal = "09b036f1e934472d55a0417e2a3ce736559caf81a38537c94ab2c6331f258851"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eul.png"
+logo_sha256 = "ed30e170efdc752913da7a0005855765f168a7f67d236a0dfd964c2914d469f5"
+[download_url]
+universal = "https://github.com/gao-sun/eul/releases/download/v1.6.2/eul.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/eul.json"
+json_pointer = "/version"

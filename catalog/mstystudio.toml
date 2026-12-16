@@ -1,0 +1,28 @@
+id = "mstystudio"
+name = "Msty Studio"
+bundle_id = "MstyStudio"
+install_path = "/Applications/MstyStudio.app"
+installer_type = "dmg"
+expected_team_id = "S6CF5A8MX9"
+
+vendor = "Msty"
+homepage_url = "https://msty.ai/"
+category = "developer_tool"
+tags = ["developer-tools", "ai", "llm"]
+channel = "stable"
+
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mstystudio.png"
+logo_sha256 = "25129afee1ce5de535ad0fd627bd7d8da834252cc0ed6558200e38b816451790"
+
+sha256_arm64 = "fb02fa48b6d17ae06b8d6fad039dd1ef6d9c47141e3e95f67aa389ea37cca784"
+sha256_x86_64 = "c4b43d8d0f6a4bacaaef6ce2c4badff1029a63b4c1105849863699fdde5417b8"
+
+[download_url]
+arm64 = "https://next-assets.msty.studio/app/latest/v3/mac/MstyStudio_arm64.dmg"
+x86_64 = "https://next-assets.msty.studio/app/latest/v3/mac/MstyStudio_x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mstystudio.json"
+json_pointer = "/version"

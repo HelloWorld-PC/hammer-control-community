@@ -384,6 +384,11 @@
     "source": "https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.418-arm64-mac.zip",
     "sha256": "54c1e855b44459a9673c0f4ace855c16cffe02bb37fda6fb658b9425bce42150"
   },
+  "bentobox": {
+    "kind": "installer",
+    "source": "https://releases.bentobox.friendlyventures.org/1.1.13/bentobox-macos-universal.zip",
+    "sha256": "c5e7dd1ef9e0e822bb65217f9046aaa8c709cee3c923abdc37d871335b1082d6"
+  },
   "betterdisplay": {
     "kind": "installer",
     "source": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg",
@@ -999,6 +1004,11 @@
     "source": "https://cdn.etrecheck.com/EtreCheckPro.zip",
     "sha256": "ac38ed3e5581cfe7e80ffe2a9c1ae54fbbd856544f91961444dbd2977939f179"
   },
+  "eul": {
+    "kind": "installer",
+    "source": "https://github.com/gao-sun/eul/releases/download/v1.6.2/eul.app.zip",
+    "sha256": "ed30e170efdc752913da7a0005855765f168a7f67d236a0dfd964c2914d469f5"
+  },
   "exo": {
     "kind": "installer",
     "source": "https://assets.exolabs.net/EXO-1.0.71.dmg",
@@ -1439,6 +1449,11 @@
     "source": "https://itsycal.s3.amazonaws.com/Itsycal-0.29.0.zip",
     "sha256": "beedf486aca43ecee8ff8c1eaaf5a2f9a715b15cd762c35dd1a59fcf51321fdc"
   },
+  "itsytv": {
+    "kind": "installer",
+    "source": "https://github.com/nickustinov/itsytv-macos/releases/download/v1.11.1/Itsytv-1.11.1.dmg",
+    "sha256": "cd0cd08788000411944c1de4b58ec6ed1cb374122b508f9377b4d6176e5baa9f"
+  },
   "jan": {
     "kind": "installer",
     "source": "https://github.com/janhq/jan/releases/download/v0.8.8/jan-mac-universal-0.8.8.zip",
@@ -1513,6 +1528,11 @@
     "kind": "installer",
     "source": "https://github.com/tw93/Kaku/releases/download/V0.33.0/Kaku.dmg",
     "sha256": "9c6af5aa159f0ac26626eaa03d32bc4faa7896c573d43f59f42bbf1d439573b4"
+  },
+  "kaleidoscope": {
+    "kind": "installer",
+    "source": "https://updates.kaleidoscope.app/v7/prod/Kaleidoscope-7.1.2-11309.app.zip",
+    "sha256": "68a04c6a732a55cdfabc5d350c396601a77092f6c401b3e2c4fefa1707322a01"
   },
   "kap": {
     "kind": "installer",
@@ -2023,6 +2043,11 @@
     "kind": "installer",
     "source": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-1.13.3-arm64.dmg",
     "sha256": "f2c4cff3b60874d9da487b00c50a8bf1b712372fe0a2e18acf2a15beb1025b6e"
+  },
+  "mstystudio": {
+    "kind": "installer",
+    "source": "https://next-assets.msty.studio/app/latest/v3/mac/MstyStudio_arm64.dmg",
+    "sha256": "25129afee1ce5de535ad0fd627bd7d8da834252cc0ed6558200e38b816451790"
   },
   "mullvad-browser": {
     "kind": "installer",
@@ -2739,6 +2764,11 @@
     "source": "https://downloads.selfcontrolapp.com/SelfControl-4.0.2.zip",
     "sha256": "0620181608d6d2f0d40f2abbd6f1aa5f3bfeaac0f5a09d29f6d034cbbafe8716"
   },
+  "sentinel": {
+    "kind": "installer",
+    "source": "https://github.com/alienator88/Sentinel/releases/download/3.1.4/Sentinel.zip",
+    "sha256": "467d4aabd652f8a7ad347b06e282a3ee793e15a738b529ff845963563928e79e"
+  },
   "sequel-ace": {
     "kind": "installer",
     "source": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip",
@@ -2778,6 +2808,11 @@
     "kind": "installer",
     "source": "https://d62nvtdcnsm38.cloudfront.net/files/softwares/ss/SS_V5.0.556.001_M6R.dmg",
     "sha256": "992896476f516f2f63dd8175755b13f1e18e810ab7787734b82d9ea94fef1b6d"
+  },
+  "siliconscope": {
+    "kind": "installer",
+    "source": "https://github.com/kennss/SiliconScope/releases/download/v4.9.6/SiliconScope-4.9.6.dmg",
+    "sha256": "1fcafa8cd8036a2d9f52c9f148bb73380393b9c5f441737fbb1bfdedf9d7345a"
   },
   "siyuan": {
     "kind": "installer",

@@ -1,0 +1,24 @@
+id = "dockflow"
+name = "DockFlow"
+bundle_id = "com.appit.DockFlow"
+install_path = "/Applications/DockFlow.app"
+installer_type = "dmg"
+expected_team_id = "RNPUB985DV"
+
+vendor = "DockFlow"
+homepage_url = "https://dockflow.appitstudio.com/"
+category = "utility"
+tags = ["utility", "dock"]
+channel = "stable"
+
+sha256_universal = "5e2deab5aff1acd7f869bdb9ad081984640dcaf127f7700e817c3409cbb4f4c7"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockflow.png"
+logo_sha256 = "1386de65965cb7df1089a5109a19ad1b40593809ca9498dfe0d21a7342c2c657"
+[download_url]
+universal = "https://github.com/AppitStudio/dock-flow-updates/releases/download/v1.99/DockFlow.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/dockflow.json"
+json_pointer = "/version"

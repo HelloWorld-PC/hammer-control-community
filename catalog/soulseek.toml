@@ -1,0 +1,24 @@
+id = "soulseek"
+name = "Soulseek"
+bundle_id = "com.yourcompany.SoulseekQt"
+install_path = "/Applications/SoulseekQt.app"
+installer_type = "dmg"
+expected_team_id = "5LXL7667Z7"
+
+vendor = "Soulseek"
+homepage_url = "https://www.slsknet.org/"
+category = "utility"
+tags = ["utility", "file-sharing", "music"]
+channel = "stable"
+
+sha256_universal = "72fa8c2b91c9eda39c765485c09995299a17834bf62862e37e4d6353bc18f1b7"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soulseek.png"
+logo_sha256 = "f42f68c66a50b6316c30c0bf2c939151333d59ef514120b917d9ba01f9918c46"
+[download_url]
+universal = "https://f004.backblazeb2.com/file/SoulseekQt/SoulseekQt-2026-4-30.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/soulseek.json"
+json_pointer = "/version"

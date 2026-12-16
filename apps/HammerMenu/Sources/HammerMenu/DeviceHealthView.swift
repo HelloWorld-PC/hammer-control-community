@@ -118,8 +118,18 @@ struct DeviceHealthView: View {
                     )
 
                     VStack(alignment: .leading, spacing: 6) {
-                        stat("Cycle count", battery.cycleCount.map(String.init) ?? "Unknown")
-                        stat("Temperature", temperature(battery.temperatureCelsius))
+                        if let percent = battery.maxCapacityPercent {
+                            stat("Maximum capacity", "\(percent)%")
+                        }
+
+                        if let cycles = battery.cycleCount {
+                            stat("Cycle count", String(cycles))
+                        }
+
+                        if let temperature = temperature(battery.temperatureCelsius) {
+                            stat("Temperature", temperature)
+                        }
+
                         stat(
                             "Power",
                             battery.isCharging
@@ -330,9 +340,9 @@ struct DeviceHealthView: View {
         [tone.opacity(0.65), tone]
     }
 
-    private func temperature(_ value: Double?) -> String {
+    private func temperature(_ value: Double?) -> String? {
         guard let value else {
-            return "Unknown"
+            return nil
         }
 
         return String(format: "%.1f °C", value)

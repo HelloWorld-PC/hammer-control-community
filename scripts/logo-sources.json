@@ -1179,6 +1179,11 @@
     "source": "https://github.com/consolelabs/hidden/releases/download/v1.13.4/Hidden-Bar-v1.13.4-macos.zip",
     "sha256": "584c814d2b4dd86dc8a9b29abfd72d62e6d083587f49b4c8c3e4adc1361bedda"
   },
+  "home-assistant": {
+    "kind": "installer",
+    "source": "https://github.com/home-assistant/iOS/releases/download/release%2F2026.12.0%2F2026.3418/home-assistant-mac.zip",
+    "sha256": "a5f909473141c698bb22809097ab686d721c8ecd321febb074560ddf7d8a3e90"
+  },
   "homebrew-app": {
     "kind": "installer",
     "source": "https://github.com/Homebrew/BrewUI/releases/download/v0.7.0/Homebrew-0.7.0.zip",
@@ -2574,6 +2579,11 @@
     "source": "https://d17kmd0va0f0mp.cloudfront.net/mac/Splashtop_Streamer_Mac_INSTALLER_v3.8.6.3.dmg",
     "sha256": "51659141deac3471edc8653c38c63ff6942cf936a7ec8aafb8529dbfb27b229a"
   },
+  "spokenly": {
+    "kind": "installer",
+    "source": "https://cdn.spokenly.app/releases/macos/Spokenly-2.36.9.dmg",
+    "sha256": "5d4475b854fa945796bd446c066e1aec76818951200170e730d3d23b0b674770"
+  },
   "spotify": {
     "kind": "installer",
     "source": "https://download.scdn.co/SpotifyARM64.dmg",
@@ -2798,6 +2808,11 @@
     "kind": "installer",
     "source": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg",
     "sha256": "02e7c45e52f0b61bf1ddfee0b25461b120ccb4ebda358bea23c9b206417c35c6"
+  },
+  "tofu": {
+    "kind": "installer",
+    "source": "https://amarsagoo.info/tofu/Tofu.dmg",
+    "sha256": "c0ddb7dd3e3a4050ba8beb3e8ba33d6243f0a3774e982fda98323dd77c62957e"
   },
   "tolaria": {
     "kind": "installer",
@@ -3079,6 +3094,11 @@
     "source": "https://download.todesktop.com/2402209z4j37b73/Whimsical%202026.15.3%20-%20Build%20261124nrpdpw5mr-arm64-mac.zip",
     "sha256": "78f4158e61cb204aae40b0356994ed4c203b3e1edc363c3d496e80f3edbf1967"
   },
+  "winbox": {
+    "kind": "installer",
+    "source": "https://download.mikrotik.com/routeros/winbox/4.5/WinBox.dmg",
+    "sha256": "73c4405c7526c1c76ac6e27dc7638b2820f1d5f2c5471f53b00e9aacf9fe43b7"
+  },
   "windows-app": {
     "kind": "installer",
     "source": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Windows_App_11.4.5_installer.pkg",
@@ -3143,6 +3163,11 @@
     "kind": "installer",
     "source": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_aarch64.dmg",
     "sha256": "558c6a00397e06eacb3ef1a22bea0894c762fb3f6b94168fc2b347745c0853c9"
+  },
+  "zcode": {
+    "kind": "installer",
+    "source": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/macos-arm64/ZCode-4.2.0-mac-arm64.dmg",
+    "sha256": "527135344f10cfc2013ecb686e13efa9ef887a24ab773c1fe5bacddc6546c5cf"
   },
   "zed": {
     "kind": "installer",

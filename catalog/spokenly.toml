@@ -1,0 +1,24 @@
+id = "spokenly"
+name = "Spokenly"
+bundle_id = "app.spokenly"
+install_path = "/Applications/Spokenly.app"
+installer_type = "dmg"
+expected_team_id = "E225268FKL"
+
+vendor = "Spokenly"
+homepage_url = "https://spokenly.app/"
+category = "productivity"
+tags = ["productivity", "dictation", "ai"]
+channel = "stable"
+
+sha256_universal = "f637e4b6a24fc90fbf452fb4dce80474dbecb279021deb6a38a6a613ec2d4f33"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/spokenly.png"
+logo_sha256 = "5d4475b854fa945796bd446c066e1aec76818951200170e730d3d23b0b674770"
+[download_url]
+universal = "https://cdn.spokenly.app/releases/macos/Spokenly-2.36.9.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/spokenly.json"
+json_pointer = "/version"

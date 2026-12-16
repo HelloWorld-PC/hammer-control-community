@@ -1,0 +1,24 @@
+id = "winbox"
+name = "WinBox"
+bundle_id = "com.mikrotik.winbox"
+install_path = "/Applications/WinBox.app"
+installer_type = "dmg"
+expected_team_id = "SV69C8EQQ8"
+
+vendor = "MikroTik"
+homepage_url = "https://mikrotik.com/"
+category = "utility"
+tags = ["utility", "networking"]
+channel = "stable"
+
+sha256_universal = "5b74abd05e28698355dd63a52b2d11b9deef06b7f29a4c79c6b91ecc8f8904bf"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/winbox.png"
+logo_sha256 = "73c4405c7526c1c76ac6e27dc7638b2820f1d5f2c5471f53b00e9aacf9fe43b7"
+[download_url]
+universal = "https://download.mikrotik.com/routeros/winbox/4.5/WinBox.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/winbox.json"
+json_pointer = "/version"

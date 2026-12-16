@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.8] - 2026-12-16
+
+### Fixed
+
+- The updater lets `pkgutil` create the expand destination. Creating it first made every Enterprise package version unreadable, so in-app updates failed with "The Enterprise package version could not be read."
+- The enrollment organization name refreshes from the signed license after a workspace rename.
+
+### Changed
+
+- The Utilities storage card shows occupied, reclaimable and free as a stacked bar with GB and percentage rows.
+
 ## [0.4.7] - 2026-12-16
 
 ### Added

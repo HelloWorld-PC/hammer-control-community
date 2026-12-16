@@ -244,6 +244,11 @@
     "source": "https://desktop-downloads.asana.com/darwin_arm64/prod/v2.12.1/Asana-darwin-arm64-2.12.1.zip",
     "sha256": "920f900b5eb28ea6cdb32436013f2397ef441a6041c8fb99c5de6730cc16da6c"
   },
+  "aside": {
+    "kind": "installer",
+    "source": "https://releases.aside.com/dev-updater/Aside-2.0.2650.118-arm64.dmg",
+    "sha256": "16317e500277f29a0cb3e681711c525f7e7babc56aa0edaa58238a2713102a25"
+  },
   "atext": {
     "kind": "installer",
     "source": "https://www.trankynam.com/atext/downloads/aText.dmg",
@@ -719,6 +724,11 @@
     "source": "https://github.com/dbgate/dbgate/releases/download/v7.3.7/dbgate-7.3.7-mac_universal.dmg",
     "sha256": "c563d92a53a925d6b4d03539aa52de3a2fec76fc7d46d5693f1e89c5e671362e"
   },
+  "dbngin": {
+    "kind": "installer",
+    "source": "https://files.dbngin.com/macos/106/DBngin.dmg",
+    "sha256": "604187718879592461e0008fc4372a73c85e4d6ada007368574732e793388f98"
+  },
   "dbvisualizer": {
     "kind": "installer",
     "source": "https://www.dbvis.com/product_download/dbvis-26.3.1/media/dbvis_macos-aarch64_26_3_1.dmg",
@@ -928,6 +938,11 @@
     "kind": "installer",
     "source": "https://download.mozilla.org/?product=firefox-pkg-latest-ssl&os=osx&lang=en-US",
     "sha256": "8988b8811537599458f98ebb8304948125db39328f0fb448190e145afd219e5b"
+  },
+  "flashspace": {
+    "kind": "installer",
+    "source": "https://github.com/wojciech-kulik/FlashSpace/releases/download/v4.19.83/FlashSpace.app.zip",
+    "sha256": "da04f5b1a76f8395def33752dec27ac07697e5a7da09b63065c5bd38dcd556dc"
   },
   "flux-app": {
     "kind": "installer",
@@ -1639,6 +1654,11 @@
     "source": "https://github.com/yujitach/MenuMeters/releases/download/2.1.7/MenuMeters_2.1.7.zip",
     "sha256": "b45ed01940fbaef51adeec6420363ee2f81508a66e1e6dedcffd4adda8559b02"
   },
+  "miaoyan": {
+    "kind": "installer",
+    "source": "https://github.com/tw93/MiaoYan/releases/download/V4.14.0/MiaoYan_V4.14.0.zip",
+    "sha256": "b1a37dc1dbc04a4616189eacfa38577d6de5db78dc1dfec91c1026d3e3d71bd0"
+  },
   "microsoft-azure-storage-explorer": {
     "kind": "installer",
     "source": "https://github.com/microsoft/AzureStorageExplorer/releases/download/v1.47.1/StorageExplorer-darwin-arm64.zip",
@@ -1753,6 +1773,11 @@
     "kind": "installer",
     "source": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-arm64.dmg",
     "sha256": "fd8e3d2eb8a33b6037d2b7a38a04d6be0a3cfd80f6fd59797ba1a596281e46f1"
+  },
+  "mp3tag": {
+    "kind": "installer",
+    "source": "https://updates.mp3tag.app/Mp3tag-1.15.2.zip",
+    "sha256": "3821cc3e3169fdce6199e6a02589c9d4313a19725e58c1d8c96a4611e044d2ad"
   },
   "mps": {
     "kind": "installer",
@@ -2038,6 +2063,11 @@
     "kind": "installer",
     "source": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-macos-universal.dmg",
     "sha256": "50dbf9330c1bd32e0a18b6facc3a31f50363a1b9bcef62d29f66cf4b42d89a12"
+  },
+  "peel": {
+    "kind": "installer",
+    "source": "https://github.com/TuguiDragos/Peel/releases/download/v1.4.1/Peel-1.4.1.zip",
+    "sha256": "90420c8f1e6cf774b5e63b2a647877e72f5f8f593312fc30ffe909eb34994f2e"
   },
   "perplexity": {
     "kind": "installer",
@@ -2563,6 +2593,11 @@
     "kind": "installer",
     "source": "https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg",
     "sha256": "87dddea9f2d339b44ca1bd30a1084a44df301a5e80d507a3a43a402236a68f0c"
+  },
+  "sweet-home-3d": {
+    "kind": "installer",
+    "source": "https://downloads.sourceforge.net/sweethome3d/SweetHome3D/SweetHome3D-7.6.1/SweetHome3D-7.6.1-macosx.dmg",
+    "sha256": "c11b2087d99c51d505388cd8c0e30f83080e20d6813f996252d9b6b04e085621"
   },
   "swift-quit": {
     "kind": "installer",

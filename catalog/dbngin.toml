@@ -1,0 +1,25 @@
+id = "dbngin"
+name = "DBngin"
+bundle_id = "com.tinyapp.DBngin"
+install_path = "/Applications/DBngin.app"
+installer_type = "dmg"
+expected_team_id = "3X57WP8E8V"
+
+vendor = "TablePlus"
+homepage_url = "https://dbngin.com/"
+category = "developer_tool"
+tags = ["developer-tools", "database"]
+channel = "stable"
+
+sha256_universal = "fd8c955b079bfc2c482e90dfb16f068a5e1322ea8c224d41d36cd6a31cf2027e"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dbngin.png"
+logo_sha256 = "604187718879592461e0008fc4372a73c85e4d6ada007368574732e793388f98"
+[download_url]
+universal = "https://files.dbngin.com/macos/106/DBngin.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/dbngin.json"
+json_pointer = "/version"
+leading_version = true

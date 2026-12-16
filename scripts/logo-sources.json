@@ -639,6 +639,11 @@
     "source": "https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.452%20-%20Build%20261201b6psn2xzb-arm64.dmg",
     "sha256": "6ed910ab7040bd350df80ffe507bf72e0b3c6dcc3ed98912bd8ac1c274d0648e"
   },
+  "cling": {
+    "kind": "installer",
+    "source": "https://files.lowtechguys.com/releases/Cling-3.7.4.dmg",
+    "sha256": "796c4c4933eff58730fbdf58dc64f46e13e0d0c5727d1e493608626805ab8ce4"
+  },
   "clion": {
     "kind": "installer",
     "source": "https://download.jetbrains.com/cpp/CLion-2026.3.1-aarch64.dmg",
@@ -1529,6 +1534,11 @@
     "source": "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1.dmg",
     "sha256": "b732f68f405f996aca14453b4575b24f83771501424f1f2d16840494b03ce733"
   },
+  "klogg": {
+    "kind": "installer",
+    "source": "https://github.com/variar/klogg/releases/download/v22.06/klogg-22.06.0.1289-OSX-Qt5.dmg",
+    "sha256": "425501dd79b3797806fc01348cca887b1c0d866e68a0020778ca36a7e87430cf"
+  },
   "knime": {
     "kind": "installer",
     "source": "https://download.knime.org/analytics-platform/macosx/knime_5.12.1.app.macosx.cocoa.aarch64.dmg",
@@ -1908,6 +1918,11 @@
     "kind": "installer",
     "source": "https://dist.mountainduck.io/Mountain%20Duck-5.4.0.30093.zip",
     "sha256": "4fbd02562b99369fc5105f74eb4c354a97b60c44dcfd9857d1ca5712541b3b95"
+  },
+  "mouseless": {
+    "kind": "installer",
+    "source": "https://github.com/cymian/mouseless/releases/download/v1.1.0/mouseless-installer_v1.1.0.dmg",
+    "sha256": "9ec594c6dad5717dda784fade03e9256814d9346bcbc0a9dd1fc7d2f2c88d5c9"
   },
   "mp3tag": {
     "kind": "installer",
@@ -2949,6 +2964,11 @@
     "source": "https://downloads.sourceforge.net/tigervnc/TigerVNC-1.16.2.dmg",
     "sha256": "7d4667c6b3377959b00b5023d40bdde6a2ec7a5d36e6fb7236c791664e69bfe2"
   },
+  "tiled": {
+    "kind": "installer",
+    "source": "https://github.com/mapeditor/tiled/releases/download/v1.12.2/Tiled-1.12.2_macOS-13+.zip",
+    "sha256": "0523f957d931d95a972b0dfb5fc35b376917543ca34cc48673627d07c13fdef2"
+  },
   "time-out": {
     "kind": "installer",
     "source": "https://www.dejal.com/download/timeout-4.1.zip",
@@ -3318,6 +3338,11 @@
     "kind": "installer",
     "source": "https://www.yworks.com/resources/yed/demo/yEd-3.25.1_with-JRE21_arm64.dmg",
     "sha256": "296cb8e24ac9b67a80af941904b6d6ad09a95f5566c7bf9316b8678b4480316a"
+  },
+  "yt-music": {
+    "kind": "installer",
+    "source": "https://github.com/steve228uk/YouTube-Music/releases/download/1.3.3/YT-Music-1.3.3.zip",
+    "sha256": "f69b1b505840463bf2c63ce085bb8c01922e33ce5449cdf7c9d310172f90d4b6"
   },
   "yubico-authenticator": {
     "kind": "installer",

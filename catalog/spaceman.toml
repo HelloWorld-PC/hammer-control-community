@@ -1,0 +1,24 @@
+id = "spaceman"
+name = "Spaceman"
+bundle_id = "dev.jaysce.Spaceman"
+install_path = "/Applications/Spaceman.app"
+installer_type = "dmg"
+expected_team_id = "P2Q7LG69J2"
+
+vendor = "Spaceman"
+homepage_url = "https://www.jaysce.dev/projects/spaceman"
+category = "utility"
+tags = ["utility", "spaces", "display"]
+channel = "stable"
+
+sha256_universal = "0d8b6005609fc274da11ca2e0f5b327ce4d998be88dbb670d9b3428de5995ae0"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/spaceman.png"
+logo_sha256 = "e238690f757c49e8b6ab6d70bbc62a154b080b495536cc6280a89c9a17006816"
+[download_url]
+universal = "https://s3.amazonaws.com/dev.jaysce.spaceman/Spaceman%201.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/spaceman.json"
+json_pointer = "/version"

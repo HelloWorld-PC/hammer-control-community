@@ -1059,6 +1059,11 @@
     "source": "https://dl.frontapp.com/desktop/builds/3.82.4/Front-3.82.4-arm64.zip",
     "sha256": "d046c855285fc4e56cb2e6d46a0e9de614677de503b03ac7e29185a3f49ead3c"
   },
+  "fsnotes": {
+    "kind": "installer",
+    "source": "https://github.com/glushchenko/fsnotes/releases/download/v7.6.4/FSNotes_v7.6.4.zip",
+    "sha256": "3f817f573028260cc04b6928b54d0fd9346d0d67346f049029d89880670c82b3"
+  },
   "gather": {
     "kind": "installer",
     "source": "https://github.com/gathertown/gather-town-desktop-releases/releases/download/v1.44.2/Gather-1.44.2-arm64-mac.zip",
@@ -1119,10 +1124,20 @@
     "source": "https://storage.googleapis.com/glean-downloads/glean-desktop-app/Glean-darwin-universal-1.2026.32221.zip",
     "sha256": "d158bd5f6c7b15e07945f3a0fc006cb19c1c89714149c40641a2e70658d7b470"
   },
+  "glide": {
+    "kind": "installer",
+    "source": "https://github.com/glide-wm/glide/releases/download/v0.2.19/Glide_0.2.19_aarch64.dmg",
+    "sha256": "015e5c28fcfc901aa47968df148161c22c7829c999467fe31682a04b11c821f6"
+  },
   "gns3": {
     "kind": "installer",
     "source": "https://github.com/GNS3/gns3-gui/releases/download/v3.0.6/GNS3-3.0.6.dmg",
     "sha256": "34aef8f8b526fc4c2c2135775ca0b207ece760d7393fc9e6b816aa1448f5091e"
+  },
+  "gnucash": {
+    "kind": "installer",
+    "source": "https://github.com/Gnucash/gnucash/releases/download/5.17/Gnucash-Arm-5.17-1.dmg",
+    "sha256": "f5df59ec62562564ef0e0440c63358a0b9b8a2b9a9cf67ac14cecff0be8228f0"
   },
   "godot": {
     "kind": "installer",
@@ -1133,6 +1148,11 @@
     "kind": "installer",
     "source": "https://download.jetbrains.com/go/goland-2026.3.1-aarch64.dmg",
     "sha256": "08cdec0fa908210f156da8bc98af68b199a63ecf0ad1a4f665471df57142f334"
+  },
+  "gonhanh": {
+    "kind": "installer",
+    "source": "https://github.com/khaphanspace/gonhanh.org/releases/download/v1.0.165/GoNhanh.dmg",
+    "sha256": "87a195d112d1311bf54337485b6564aa09ef88571f0ee61efe1fbbf17c2642b3"
   },
   "google-ads-editor": {
     "kind": "installer",
@@ -1534,6 +1554,11 @@
     "source": "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1.dmg",
     "sha256": "b732f68f405f996aca14453b4575b24f83771501424f1f2d16840494b03ce733"
   },
+  "kiwix": {
+    "kind": "installer",
+    "source": "https://download.kiwix.org/release/kiwix-macos/kiwix-macos_3.19.0.dmg",
+    "sha256": "e81cc1fc5bf483ad15a4feb01f02bf308c40d12e3f31f57b90c5e8a081663508"
+  },
   "klogg": {
     "kind": "installer",
     "source": "https://github.com/variar/klogg/releases/download/v22.06/klogg-22.06.0.1289-OSX-Qt5.dmg",
@@ -1773,6 +1798,11 @@
     "kind": "installer",
     "source": "https://releases.mattermost.com/desktop/6.4.1/mattermost-desktop-6.4.1-mac-arm64.zip",
     "sha256": "8328a0ecbb961f3cfca1c2cb5df3e8a2883535594be8a72fc39b1b5739827047"
+  },
+  "medis": {
+    "kind": "installer",
+    "source": "https://api.getmedis.com/medis/medis-2.16.1.zip",
+    "sha256": "4d400ec2833587da51dcc188810f97ca8a83c67b4b788278448f571b8fbb6782"
   },
   "meetingbar": {
     "kind": "installer",
@@ -2198,6 +2228,11 @@
     "kind": "installer",
     "source": "https://github.com/osaurus-ai/osaurus/releases/download/1.0.21/Osaurus-1.0.21.dmg",
     "sha256": "f7e4e0aca9f06dac0ac9241c392e318ed4bb0f3ab73f2c2b5610e619cc9ea0be"
+  },
+  "otty": {
+    "kind": "installer",
+    "source": "https://downloads.otty.sh/macos/Otty-1.6.5-arm64.zip",
+    "sha256": "c4e42505ad6a411a8b9308fe9408e7a5b5d1a9b84de03753498f14bff2291961"
   },
   "packages": {
     "kind": "installer",
@@ -2723,6 +2758,11 @@
     "kind": "installer",
     "source": "https://product-downloads.atlassian.com/software/sourcetree/ga/Sourcetree_4.2.21_326.zip",
     "sha256": "f9cabc23f2a277a538932fc4b9898d44d4e6bb51673c2fb0c6c4e5c453f75e86"
+  },
+  "spaceman": {
+    "kind": "installer",
+    "source": "https://s3.amazonaws.com/dev.jaysce.spaceman/Spaceman%201.0.dmg",
+    "sha256": "e238690f757c49e8b6ab6d70bbc62a154b080b495536cc6280a89c9a17006816"
   },
   "spark-mail": {
     "kind": "installer",

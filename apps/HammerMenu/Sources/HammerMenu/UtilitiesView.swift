@@ -372,7 +372,7 @@ struct UtilitiesView: View {
     private var projectionCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Text("Reclaimable")
+                Text("Storage")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.secondary)
 
@@ -395,14 +395,15 @@ struct UtilitiesView: View {
             }
 
             if let projection = cleanup.projection {
-                if projection.deepBytes == 0 {
-                    Text("Nothing to clean")
-                        .font(.system(size: 22, weight: .semibold, design: .rounded))
-                } else {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(Format.bytes(projection.deepBytes))
                         .font(.system(size: 30, weight: .semibold, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(Brand.forge)
+
+                    Text("reclaimable")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.secondary)
                 }
 
                 Text(projectionCaption(projection))
@@ -413,14 +414,40 @@ struct UtilitiesView: View {
 
                 VStack(spacing: 6) {
                     projectionRow(
-                        title: "Light and safe",
+                        title: "Occupied",
+                        tone: Color.primary.opacity(0.28),
+                        bytes: occupiedBytes(projection),
+                        total: projection.diskTotalBytes
+                    )
+
+                    projectionRow(
+                        title: "Reclaimable",
+                        tone: Brand.forge,
+                        bytes: projection.deepBytes,
+                        total: projection.diskTotalBytes
+                    )
+
+                    projectionRow(
+                        title: "Free",
+                        tone: .green.opacity(0.5),
+                        bytes: projection.diskFreeBytes ?? 0,
+                        total: projection.diskTotalBytes
+                    )
+                }
+
+                Divider()
+                    .opacity(0.4)
+
+                VStack(spacing: 6) {
+                    projectionRow(
+                        title: "Light pass",
                         tone: .green,
                         bytes: projection.lightBytes,
                         total: projection.diskTotalBytes
                     )
 
                     projectionRow(
-                        title: "Deep and thorough",
+                        title: "Deep pass",
                         tone: Brand.forge,
                         bytes: projection.deepBytes,
                         total: projection.diskTotalBytes
@@ -446,30 +473,58 @@ struct UtilitiesView: View {
             return "Up to \(Format.bytes(projection.deepBytes)) can be reclaimed."
         }
 
-        return "Up to \(percent(projection.deepBytes, total)) of your \(Format.bytes(total)) disk."
+        let free = projection.diskFreeBytes.map(Format.bytes) ?? "unknown"
+
+        return "\(percent(projection.deepBytes, total)) of \(Format.bytes(total)) · \(free) free"
+    }
+
+    private func occupiedBytes(_ projection: CleanupProjection) -> Int64 {
+        guard let total = projection.diskTotalBytes,
+              let free = projection.diskFreeBytes
+        else {
+            return 0
+        }
+
+        return max(0, total - free - projection.deepBytes)
     }
 
     private func projectionBar(_ projection: CleanupProjection) -> some View {
         GeometryReader { geometry in
             let width = geometry.size.width
             let total = max(projection.diskTotalBytes ?? projection.deepBytes, 1)
+            let occupied = occupiedBytes(projection)
+            let free = projection.diskFreeBytes ?? 0
             let deepWidth = max(3, width * min(1, Double(projection.deepBytes) / Double(total)))
             let lightWidth = max(2, width * min(1, Double(projection.lightBytes) / Double(total)))
+            let occupiedWidth = width * min(1, Double(occupied) / Double(total))
+            let freeWidth = width * min(1, Double(free) / Double(total))
 
-            ZStack(alignment: .leading) {
-                Capsule()
-                    .fill(Color.primary.opacity(0.08))
+            HStack(spacing: 0) {
+                if occupiedWidth > 0 {
+                    Capsule()
+                        .fill(Color.primary.opacity(0.28))
+                        .frame(width: occupiedWidth)
+                }
 
-                Capsule()
-                    .fill(Brand.forge)
-                    .frame(width: deepWidth)
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(Brand.forge)
 
-                Capsule()
-                    .fill(.green)
-                    .frame(width: min(lightWidth, deepWidth))
+                    Capsule()
+                        .fill(.green)
+                        .frame(width: min(lightWidth, deepWidth))
+                }
+                .frame(width: deepWidth)
+
+                if freeWidth > 0 {
+                    Capsule()
+                        .fill(.green.opacity(0.35))
+                        .frame(width: freeWidth)
+                }
             }
+            .frame(width: width, alignment: .leading)
         }
-        .frame(height: 6)
+        .frame(height: 8)
     }
 
     private func projectionRow(
@@ -1076,6 +1131,7 @@ struct CleanupProjection: Equatable {
     let lightBytes: Int64
     let deepBytes: Int64
     let diskTotalBytes: Int64?
+    let diskFreeBytes: Int64?
 }
 
 @MainActor
@@ -1113,10 +1169,13 @@ final class CleanupModel: ObservableObject {
                 return
             }
 
+            let space = DiskSpace.current()
+
             self.projection = CleanupProjection(
                 lightBytes: result.0,
                 deepBytes: result.1,
-                diskTotalBytes: DiskSpace.current()?.totalBytes
+                diskTotalBytes: space?.totalBytes,
+                diskFreeBytes: space?.freeBytes
             )
             self.projecting = false
         }

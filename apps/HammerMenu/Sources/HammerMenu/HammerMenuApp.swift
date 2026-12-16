@@ -12,7 +12,7 @@ struct HammerMenuApp: App {
             Window("Hammer Control", id: "enterprise") {
                 EnterpriseWindowView(model: model)
             }
-            .defaultSize(width: 1080, height: 720)
+            .defaultSize(width: 960, height: 720)
             .windowResizability(.contentMinSize)
         #endif
     }

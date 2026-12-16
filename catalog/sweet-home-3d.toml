@@ -1,0 +1,24 @@
+id = "sweet-home-3d"
+name = "Sweet Home 3D"
+bundle_id = "com.eteks.sweethome3d.SweetHome3D"
+install_path = "/Applications/Sweet Home 3D.app"
+installer_type = "dmg"
+expected_team_id = "5ZL37D89B3"
+
+vendor = "eTeks"
+homepage_url = "https://www.sweethome3d.com/"
+category = "productivity"
+tags = ["productivity", "design", "3d"]
+channel = "stable"
+
+sha256_universal = "5aa8cd3140342f825a00c0b202e75e5d34bd888c6dec05b7c00c7a13e27e4442"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sweet-home-3d.png"
+logo_sha256 = "c11b2087d99c51d505388cd8c0e30f83080e20d6813f996252d9b6b04e085621"
+[download_url]
+universal = "https://downloads.sourceforge.net/sweethome3d/SweetHome3D/SweetHome3D-7.6.1/SweetHome3D-7.6.1-macosx.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sweet-home3d.json"
+json_pointer = "/version"

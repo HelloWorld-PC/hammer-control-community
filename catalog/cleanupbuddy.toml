@@ -1,0 +1,26 @@
+id = "cleanupbuddy"
+name = "CleanupBuddy"
+bundle_id = "codes.rambo.CleanupBuddy"
+install_path = "/Applications/CleanupBuddy.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "8C7439RJLG"
+
+vendor = "CleanupBuddy"
+homepage_url = "https://cleanupbuddy.app/"
+category = "utility"
+tags = ["utility", "cleanup"]
+channel = "stable"
+
+sha256_universal = "3f8dae844bad6f7694667886fc5d1ef9909947a1ac2fdf7bfb9269bd40917b4c"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cleanupbuddy.png"
+logo_sha256 = "616484745c14f8b16f75bcbef12acf272b8eb04562778533f32c02c7911111da"
+[download_url]
+universal = "https://sparkle.cleanupbuddy.app/CleanupBuddy_v2.1-32.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cleanupbuddy.json"
+json_pointer = "/version"
+leading_version = true

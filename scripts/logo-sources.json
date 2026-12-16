@@ -139,6 +139,11 @@
     "source": "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg",
     "sha256": "1d837494cbc8644acf9abaad8a926da226343336a8eeee3f2ca43319a7f8f041"
   },
+  "alma": {
+    "kind": "installer",
+    "source": "https://updates.alma.now/alma-0.4.2642-mac-arm64.dmg",
+    "sha256": "3a40cca79b0d9b171c4c59b17372528240500a037cfbeb864c2a7c7e2fff6514"
+  },
   "alt-tab": {
     "kind": "installer",
     "source": "https://github.com/lwouis/alt-tab-macos/releases/download/v11.11.0/AltTab-11.11.0.zip",
@@ -589,6 +594,11 @@
     "source": "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg",
     "sha256": "8a8fe2c87f532a5e1a808e7f68dd238e9855897eb08450bb32fdc5e6accf1a91"
   },
+  "cleanupbuddy": {
+    "kind": "installer",
+    "source": "https://sparkle.cleanupbuddy.app/CleanupBuddy_v2.1-32.dmg",
+    "sha256": "616484745c14f8b16f75bcbef12acf272b8eb04562778533f32c02c7911111da"
+  },
   "clickshare": {
     "kind": "installer",
     "source": "https://assets.cloud.barco.com/clickshare/release/ClickShare-4.52.0-b11_mac.zip",
@@ -909,6 +919,11 @@
     "source": "https://cdn.etrecheck.com/EtreCheckPro.zip",
     "sha256": "ac38ed3e5581cfe7e80ffe2a9c1ae54fbbd856544f91961444dbd2977939f179"
   },
+  "exo": {
+    "kind": "installer",
+    "source": "https://assets.exolabs.net/EXO-1.0.71.dmg",
+    "sha256": "83e5b00c9b86b44bd1abb6d5cafacd4ae904a303fd5b662e899fc3f4cb8beef2"
+  },
   "expo-orbit": {
     "kind": "installer",
     "source": "https://github.com/expo/orbit/releases/download/expo-orbit-v2.10.0/expo-orbit.v2.10.0-macos.zip",
@@ -948,6 +963,11 @@
     "kind": "installer",
     "source": "https://github.com/wojciech-kulik/FlashSpace/releases/download/v4.19.83/FlashSpace.app.zip",
     "sha256": "da04f5b1a76f8395def33752dec27ac07697e5a7da09b63065c5bd38dcd556dc"
+  },
+  "flowvision": {
+    "kind": "installer",
+    "source": "https://github.com/netdcy/FlowVision/releases/download/1.7.6/FlowVision.1.7.6.zip",
+    "sha256": "d22a239784d7f1829c9cd1d608813912997daaba6bd83c136c15c69f1cb0b9c3"
   },
   "flux-app": {
     "kind": "installer",
@@ -1459,6 +1479,11 @@
     "source": "https://github.com/objective-see/KnockKnock/releases/download/v4.1.0/KnockKnock_4.1.0.zip",
     "sha256": "453bf5740092b69e2999f493694bcc39a21cc00f58a9a966c9ddded6b972caf4"
   },
+  "kodi": {
+    "kind": "installer",
+    "source": "https://mirrors.kodi.tv/releases/osx/arm64/kodi-21.3-Omega-arm64.dmg",
+    "sha256": "6bbfe88540b29f671b0a6b1a859ca98de77bbe1607ca46e82e09bf7fc066745e"
+  },
   "kopiaui": {
     "kind": "installer",
     "source": "https://github.com/kopia/kopia/releases/download/v0.23.1/KopiaUI-0.23.1-arm64.dmg",
@@ -1513,6 +1538,11 @@
     "kind": "installer",
     "source": "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg",
     "sha256": "b899c08c49ce48f224d2408b8f76f89229dde0fcb4dab53f177d99578f47de5d"
+  },
+  "linphone": {
+    "kind": "installer",
+    "source": "https://download.linphone.org/releases/macosx/app/Linphone-6.2.5-mac.dmg",
+    "sha256": "f32fb04266d48587ab2cb321650364606f31dd199fb02c7d6311842b26de1401"
   },
   "little-snitch": {
     "kind": "installer",
@@ -1614,6 +1644,11 @@
     "source": "https://github.com/sw33tLie/macshot/releases/download/v4.4.0/MacShot.dmg",
     "sha256": "5c31174efaab3ee45ae66cb2d8a457b073692ba6b9342268ad398dcf67fb010d"
   },
+  "mactools": {
+    "kind": "installer",
+    "source": "https://github.com/ggbond268/MacTools/releases/download/v2.2.5/MacTools.dmg",
+    "sha256": "f3be93485803ce748292962e7a8b96c49938588f6bfb14fa095439745dbce305"
+  },
   "mactracker": {
     "kind": "installer",
     "source": "https://mactracker.ca/downloads/Mactracker_8.4.zip",
@@ -1673,6 +1708,11 @@
     "kind": "installer",
     "source": "https://github.com/yujitach/MenuMeters/releases/download/2.1.7/MenuMeters_2.1.7.zip",
     "sha256": "b45ed01940fbaef51adeec6420363ee2f81508a66e1e6dedcffd4adda8559b02"
+  },
+  "meshlab": {
+    "kind": "installer",
+    "source": "https://github.com/cnr-isti-vclab/meshlab/releases/download/MeshLab-2025.07/MeshLab2025.07-macos_arm64.dmg",
+    "sha256": "4deee795350595e8ca2e16030920f3f562a98ee442f3185b5eea80ee18636221"
   },
   "miaoyan": {
     "kind": "installer",
@@ -1874,6 +1914,11 @@
     "source": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.6/Nextcloud.Talk-macos-universal.dmg",
     "sha256": "8842d5110992e4cb87a719d799d2dbebfe445faf1d89ca1a680e369bbd3d50a9"
   },
+  "nextpad-plus-plus": {
+    "kind": "installer",
+    "source": "https://github.com/nextpad-plus-plus/nextpad-plus-plus-macos/releases/download/v1.1.4/Nextpad++v1.1.4.dmg",
+    "sha256": "fbba0241e4b303a2b1e6a5f5d9746c86f436389edd958ef6eccae66d6365858d"
+  },
   "node-lts": {
     "kind": "vendor",
     "source": "https://cdn.simpleicons.org/nodedotjs/5FA04E",
@@ -1888,6 +1933,11 @@
     "kind": "installer",
     "source": "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg",
     "sha256": "b8447f1dd6b822dcacfb3bb4620c0b84048f3b9af21b79b601a790762341c5c8"
+  },
+  "notepad-exe": {
+    "kind": "installer",
+    "source": "https://github.com/notepadhq/notepadexe-public/releases/download/1.6.11/Notepad.zip",
+    "sha256": "1b85452a57170cc77258209d847a28b6a8b604a02e4375156ca5228b266ed0a5"
   },
   "notion": {
     "kind": "installer",

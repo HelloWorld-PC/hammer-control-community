@@ -1,0 +1,24 @@
+id = "exo"
+name = "EXO"
+bundle_id = "exolabs.EXO"
+install_path = "/Applications/EXO.app"
+installer_type = "dmg"
+expected_team_id = "AF25623428"
+
+vendor = "EXO"
+homepage_url = "https://exolabs.net/"
+category = "developer_tool"
+tags = ["developer-tools", "ai", "cluster"]
+channel = "stable"
+
+sha256_universal = "bc81a23ec647a995c5f8237857e749bc3de7ba8ec40f2aab39886c1a04beaac7"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/exo.png"
+logo_sha256 = "83e5b00c9b86b44bd1abb6d5cafacd4ae904a303fd5b662e899fc3f4cb8beef2"
+[download_url]
+universal = "https://assets.exolabs.net/EXO-1.0.71.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/exo.json"
+json_pointer = "/version"

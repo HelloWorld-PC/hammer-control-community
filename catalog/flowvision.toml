@@ -1,0 +1,24 @@
+id = "flowvision"
+name = "FlowVision"
+bundle_id = "netdcy.FlowVision"
+install_path = "/Applications/FlowVision.app"
+installer_type = "zip"
+expected_team_id = "M9PR3WG2FN"
+
+vendor = "FlowVision"
+homepage_url = "https://flowvision.app/"
+category = "utility"
+tags = ["utility", "images"]
+channel = "stable"
+
+sha256_universal = "be9d3f34592ee279ccb59d8b25c637ed1665c7c59699a197c3bc93bb8cd981b9"
+last_verified_at = "2026-12-13"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flowvision.png"
+logo_sha256 = "d22a239784d7f1829c9cd1d608813912997daaba6bd83c136c15c69f1cb0b9c3"
+[download_url]
+universal = "https://github.com/netdcy/FlowVision/releases/download/1.7.6/FlowVision.1.7.6.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/flowvision.json"
+json_pointer = "/version"

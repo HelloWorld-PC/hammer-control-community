@@ -105,15 +105,8 @@ enum UpdateInstaller {
             try? FileManager.default.removeItem(at: directory)
         }
 
-        do {
-            try FileManager.default.createDirectory(
-                at: expanded,
-                withIntermediateDirectories: true
-            )
-        } catch {
-            return nil
-        }
-
+        // pkgutil creates the destination itself and fails with "File exists"
+        // when the directory is already there.
         let result = await ProcessRunner.run(
             executable: "/usr/sbin/pkgutil",
             arguments: ["--expand", url.path, expanded.path],

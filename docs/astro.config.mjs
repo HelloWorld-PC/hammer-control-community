@@ -52,6 +52,7 @@ export default defineConfig({
             { label: 'Jamf Now setup', slug: 'guides/jamf-now' },
             { label: 'Managed profile', slug: 'guides/profile' },
             { label: 'Connect to your organization', slug: 'guides/organization' },
+            { label: 'Utilities', slug: 'guides/utilities' },
             { label: 'No-root mode', slug: 'guides/no-root' },
             { label: 'Catalog signing', slug: 'guides/signing' },
             { label: 'Post-quantum signatures', slug: 'guides/post-quantum' },

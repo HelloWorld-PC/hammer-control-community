@@ -84,7 +84,7 @@ In the menu bar app:
 
 - Overview shows **Last report**.
 - Health shows the engine and helper checks.
-- Dashboard opens the organization.
+- This Mac shows the organization, connection and license.
 - The Updates view shows the same pending updates as `status --json`.
 
 ## 5. Test deferrals
@@ -97,7 +97,18 @@ hammer-control defer --app slack --for tomorrow
 The menu bar Defer menu calls the same command. The policy cap and deadline are
 still enforced by the engine.
 
-## 6. Security checks
+## 6. Fleet actions
+
+Fleet actions queue work from the web app instead of reaching into the Mac. Open
+**Fleet actions** in the control plane, choose an action and approve it. The agent
+fetches approved, due actions after its next report and reports each result back.
+Only the asset that owns an action can update it.
+
+Destructive actions such as deep cleanup, uninstall and the Hammer Control
+update require approval. The list shows queued, approved, running and finished
+actions with their result and audit trail.
+
+## 7. Security checks
 
 - The token is read from the root-owned profile.
 - The token has the `ingest` scope and is bound to one environment and optionally the `patch` module.
@@ -105,9 +116,9 @@ still enforced by the engine.
 - `control_plane_url` must be HTTPS. HTTP is accepted only for localhost.
 - `machine_id` is a SHA-256 hash. The optional serial is sent for asset
   matching and is never used as the machine ID.
-- The report contains hostname, OS, model, engine version, pending updates,
-  managed apps and app history. It does not contain user names, home paths or
-  installed-app inventory.
+- The report contains hostname, OS, model, model detail, chip, memory, startup
+  disk, engine version, pending updates, managed apps and app history. It does
+  not contain user names, home paths or installed-app inventory.
 - Check network traffic with Little Snitch or `nettop` during one report.
 - Verify the pkg and app signatures with the commands in
   [Verify a release](/hammer-control/getting-started/verify/).
@@ -118,6 +129,5 @@ still enforced by the engine.
 | --- | --- |
 | `control plane returned 401` | Token revoked or wrong environment |
 | `control plane returned 403` | Token lacks the ingest scope or is scoped to another module |
-| `403` with an HTML "Access restricted" page | Cloudflare WARP or another gateway blocked the host. Ask IT to allow `api.hammercontrol.com`. |
 | No asset in the web app | Look in the token's environment, then the Test environment |
 | Last report is stale | `launchctl print gui/$(id -u)/com.helloworldpc.hammer-control.report` |

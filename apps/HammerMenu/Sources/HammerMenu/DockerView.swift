@@ -554,6 +554,7 @@ final class DockerModel: ObservableObject {
 
     private let scanner = DockerScanner()
     private var scanTask: Task<Void, Never>?
+    private var watchdogTask: Task<Void, Never>?
     private var cleanTask: Task<Void, Never>?
 
     var selectedResources: [DockerResource] {
@@ -612,11 +613,29 @@ final class DockerModel: ObservableObject {
 
     func refresh() {
         scanTask?.cancel()
+        watchdogTask?.cancel()
         loading = true
         cleaning = false
         result = nil
         progress = 0
         let scanner = self.scanner
+
+        // The Docker CLI can hang on an unresponsive daemon. Recover the view
+        // even when the process never returns.
+        watchdogTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 40_000_000_000)
+
+            guard !Task.isCancelled, let self, self.loading else {
+                return
+            }
+
+            self.loading = false
+            self.scan = DockerScan(
+                available: false,
+                resources: [],
+                error: "Docker did not respond in time. Open Docker Desktop and try again."
+            )
+        }
 
         scanTask = Task { [weak self] in
             let scan = await Task.detached(priority: .userInitiated) {
@@ -627,6 +646,7 @@ final class DockerModel: ObservableObject {
                 return
             }
 
+            self.watchdogTask?.cancel()
             self.scan = scan
             self.collapsed = []
             self.selected = Set(

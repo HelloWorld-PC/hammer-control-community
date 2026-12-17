@@ -184,8 +184,8 @@ struct StartupItemsView: View {
                         .padding(.horizontal, 2)
 
                         VStack(spacing: 0) {
-                            ForEach(items) { item in
-                                itemRow(item)
+                            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                                itemRow(item, isLast: index == items.count - 1)
                             }
                         }
                         .background(cardBackground)
@@ -195,7 +195,7 @@ struct StartupItemsView: View {
         }
     }
 
-    private func itemRow(_ item: StartupItem) -> some View {
+    private func itemRow(_ item: StartupItem, isLast: Bool) -> some View {
         HStack(spacing: 10) {
             Image(nsImage: icon(for: item))
                 .resizable()
@@ -280,7 +280,9 @@ struct StartupItemsView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .overlay(alignment: .bottom) {
-            Divider().opacity(0.4)
+            if !isLast {
+                Divider().opacity(0.4)
+            }
         }
     }
 

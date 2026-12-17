@@ -112,14 +112,14 @@ struct UninstallerView: View {
 
     private var appList: some View {
         LazyVStack(spacing: 0) {
-            ForEach(filteredApps) { app in
-                appRow(app)
+            ForEach(Array(filteredApps.enumerated()), id: \.element.id) { index, app in
+                appRow(app, isLast: index == filteredApps.count - 1)
             }
         }
         .background(cardBackground)
     }
 
-    private func appRow(_ app: InstalledApp) -> some View {
+    private func appRow(_ app: InstalledApp, isLast: Bool) -> some View {
         Button {
             selected = app
             apps.open(app)
@@ -188,7 +188,9 @@ struct UninstallerView: View {
             apps.measure(app)
         }
         .overlay(alignment: .bottom) {
-            Divider().opacity(0.4)
+            if !isLast {
+                Divider().opacity(0.4)
+            }
         }
     }
 
@@ -303,15 +305,15 @@ struct UninstallerView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
             } else {
-                ForEach(plan.leftovers) { leftover in
-                    leftoverRow(leftover)
+                ForEach(Array(plan.leftovers.enumerated()), id: \.element.id) { index, leftover in
+                    leftoverRow(leftover, isLast: index == plan.leftovers.count - 1)
                 }
             }
         }
         .background(cardBackground)
     }
 
-    private func leftoverRow(_ leftover: AppLeftover) -> some View {
+    private func leftoverRow(_ leftover: AppLeftover, isLast: Bool) -> some View {
         let isSelected = apps.selected.contains(leftover.id)
 
         return HStack(spacing: 10) {
@@ -346,7 +348,9 @@ struct UninstallerView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
         .overlay(alignment: .bottom) {
-            Divider().opacity(0.4)
+            if !isLast {
+                Divider().opacity(0.4)
+            }
         }
     }
 

@@ -1,0 +1,26 @@
+# Studio 3T ships an install4j bundle identifier, which is what the app reports.
+id = "studio-3t"
+name = "Studio 3T"
+bundle_id = "com.install4j.0526-4458-1435-8154.837"
+install_path = "/Applications/Studio 3T.app"
+installer_type = "dmg"
+install_mode = "update_only"
+expected_team_id = "SNN4BCRZGB"
+
+vendor = "3T Software Labs"
+homepage_url = "https://studio3t.com/"
+category = "developer_tool"
+tags = ["developer-tools", "mongodb"]
+channel = "stable"
+sha256_arm64 = "da03d052b9b978869636389089d1ccc88af2b4a5fe2364173a865a5ebb9a4596"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/studio-3t.png"
+logo_sha256 = "32c6af58d233c721759072c269b23f53ae635a1e7ad73f8c0fe09192d23f5de1"
+last_verified_at = "2026-12-17"
+
+[download_url]
+arm64 = "https://download.studio3t.com/studio-3t/mac-aarch64/2026.17.0/Studio-3T.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/studio-3t.json"
+json_pointer = "/version"

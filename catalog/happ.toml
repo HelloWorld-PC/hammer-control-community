@@ -1,0 +1,24 @@
+id = "happ"
+name = "Happ"
+bundle_id = "com.happ.www"
+install_path = "/Applications/Happ.app"
+installer_type = "dmg"
+expected_team_id = "A6NW69KD84"
+
+vendor = "Happ"
+homepage_url = "https://happ-proxy.com/"
+category = "security_agent"
+tags = ["security", "vpn", "proxy"]
+channel = "stable"
+sha256_universal = "6e928ab84af21198a3deda2d4dc9ceb5b4a1dcdd54086d8602e2cce8722d8815"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/happ.png"
+logo_sha256 = "a942c6b7266e7d4c9219c4805c3c827356f15ea915f9aa7e561e437d115107e0"
+last_verified_at = "2026-12-17"
+
+[download_url]
+universal = "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/happ.json"
+json_pointer = "/version"

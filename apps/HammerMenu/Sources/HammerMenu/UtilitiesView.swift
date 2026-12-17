@@ -666,7 +666,9 @@ struct UtilitiesView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
         .overlay(alignment: .bottom) {
-            Divider().opacity(0.5)
+            if !isLast {
+                Divider().opacity(0.5)
+            }
         }
     }
 

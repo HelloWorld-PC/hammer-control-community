@@ -269,14 +269,14 @@ struct LargeFilesView: View {
                 Divider().opacity(0.5)
             }
 
-            ForEach(scan.files) { file in
-                fileRow(file)
+            ForEach(Array(scan.files.enumerated()), id: \.element.id) { index, file in
+                fileRow(file, isLast: index == scan.files.count - 1)
             }
         }
         .background(cardBackground)
     }
 
-    private func fileRow(_ file: LargeFile) -> some View {
+    private func fileRow(_ file: LargeFile, isLast: Bool) -> some View {
         let isSelected = files.selected.contains(file.id)
 
         return HStack(spacing: 10) {
@@ -339,7 +339,9 @@ struct LargeFilesView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .overlay(alignment: .bottom) {
-            Divider().opacity(0.4)
+            if !isLast {
+                Divider().opacity(0.4)
+            }
         }
     }
 

@@ -1,0 +1,24 @@
+id = "devutils"
+name = "DevUtils"
+bundle_id = "tonyapp.devutils"
+install_path = "/Applications/DevUtils.app"
+installer_type = "dmg"
+expected_team_id = "432TM87K7L"
+
+vendor = "DevUtils"
+homepage_url = "https://devutils.com/"
+category = "developer_tool"
+tags = ["developer-tools", "utilities"]
+channel = "stable"
+sha256_universal = "2e14de0f2b5f6c3a4611b808d05a3ae1408d3c1c0caa9b1dd7d887c9f33d717e"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/devutils.png"
+logo_sha256 = "384c3738bec527c60b6985e6b05ce05a4452bd69f99b08ddc6a67ba9e9feebe1"
+last_verified_at = "2026-12-17"
+
+[download_url]
+universal = "https://devutils.com/archives/DevUtils-1.17.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/devutils.json"
+json_pointer = "/version"

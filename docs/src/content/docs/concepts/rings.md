@@ -39,5 +39,8 @@ which catalog to use. The control plane answers with a signed catalog that
 carries the approved versions for that ring, and the agent verifies it with the
 `catalog_pq_public_key` from the managed profile.
 
+The published catalog is served from the app hostname. The API hostname answers
+`/v1` routes only, so a catalog URL built from it would not load.
+
 The agent uses the profile `catalog_url` when the control plane cannot answer,
 so a Mac that has not checked in, or has no control plane token, keeps working.

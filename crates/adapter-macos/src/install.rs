@@ -154,9 +154,7 @@ mod tests {
         let sparkle = dir.join("Vendor.app");
         fs::create_dir_all(sparkle.join("Contents/Frameworks/Sparkle.framework")).unwrap();
 
-        let mut app = App::default();
-        app.managed_by = None;
-        app.self_updating = false;
+        let app = App::default();
 
         assert_eq!(classify_install(&app, &app_store), "app_store");
         assert_eq!(classify_install(&app, &sparkle), "vendor_updater");

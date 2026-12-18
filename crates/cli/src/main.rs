@@ -8,7 +8,6 @@ mod doctor_cmd;
 mod install_cmd;
 mod license_cmd;
 mod logging;
-mod resolve;
 mod os;
 mod pq_cmd;
 #[cfg(target_os = "macos")]
@@ -16,6 +15,7 @@ mod pq_report_cmd;
 #[cfg(target_os = "macos")]
 mod profile;
 mod report_cmd;
+mod resolve;
 mod run_cmd;
 #[cfg(target_os = "macos")]
 mod schedule;

@@ -1307,8 +1307,15 @@ final class StatusModel: ObservableObject {
             try FileManager.default.moveItem(at: temporary, to: destination)
 
             if let version, !version.isEmpty {
-                guard let packageVersion = await UpdateInstaller.packageVersion(at: destination) else {
-                    throw UpdateInstallError(message: "The Enterprise package version could not be read.")
+                let packageVersion: String
+
+                switch await PackageVersionReader.read(at: destination) {
+                case .success(let read):
+                    packageVersion = read
+                case .failure(let error):
+                    throw UpdateInstallError(
+                        message: "The Enterprise package version could not be read. \(error.detail)"
+                    )
                 }
 
                 guard UpdateManifestPolicy.acceptsDownloadedVersion(

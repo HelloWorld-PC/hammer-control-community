@@ -30,6 +30,13 @@ final class PackageVersionReaderTests: XCTestCase {
         let version = await PackageVersionReader.version(at: file)
 
         XCTAssertNil(version)
+
+        switch await PackageVersionReader.read(at: file) {
+        case .success:
+            XCTFail("A text file is not a package.")
+        case .failure(let failure):
+            XCTAssertFalse(failure.detail.isEmpty)
+        }
     }
 
     /// Opt-in check used by the release pipeline: point `HC_TEST_PKG` at the

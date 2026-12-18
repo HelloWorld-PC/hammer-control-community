@@ -1,5 +1,7 @@
-# Hammer Control 0.4.10
+# Hammer Control 0.4.11
 
-### Fixed
+### Added
 
-- The update window can read the package version again, so Enterprise updates install instead of stopping with "The Enterprise package version could not be read."
+- Status reports include each app's install source and flag duplicate copies on disk.
+- Pending updates show why they are waiting: app running, call active, screen sharing or Focus.
+- Update failures say why a package version could not be read.

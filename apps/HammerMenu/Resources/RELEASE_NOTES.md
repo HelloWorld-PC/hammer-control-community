@@ -1,7 +1,9 @@
-# Hammer Control 0.4.8
+# Hammer Control 0.4.9
 
-### Fixed
+### Updates
 
-- In-app Enterprise updates can read the package version again. The updater was creating the expand folder before `pkgutil`, which made `pkgutil` fail with "File exists."
-- The organization name in the enrollment file refreshes from the signed license after a workspace rename.
-- The Utilities storage card shows occupied, reclaimable and free as a stacked bar with GB and percentages.
+- The agent asks the control plane which ring this Mac is in and installs the versions approved for that ring.
+- Deferred updates show the macOS account that deferred them and the reason.
+- The Apps tab lists every known app with its manager badge.
+- The catalog covers 48 more apps, including ones that were deferred earlier.
+- Cleanup lists keep their dividers between rows.

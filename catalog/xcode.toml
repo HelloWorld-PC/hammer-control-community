@@ -12,4 +12,11 @@ tags = ["developer-tools", "ide", "apple"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xcode.png"
 logo_sha256 = "bc7eb2f7fee65370a711c2d4790b00c1b33f6b45cc202cbc8a1513558db5bb1f"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
+
+# The App Store lookup API reports the current store version. The app is still
+# managed by the App Store; the version is for display and policy reporting.
+[version_source]
+type = "vendor_json"
+url = "https://itunes.apple.com/lookup?bundleId=com.apple.dt.Xcode&country=us"
+json_pointer = "/results/0/version"

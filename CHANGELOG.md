@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-12-18
+
+### Added
+
+- The agent asks the control plane which ring the Mac belongs to before a check and uses the catalog approved for that ring. When the control plane cannot answer, it uses the profile catalog as before.
+- Status reports carry the deferral owner and reason, so the control plane shows who deferred an update and why.
+- The macOS Apps tab lists every known app with its manager badge.
+- The catalog adds 48 apps, including verified apps that were deferred earlier.
+
+### Fixed
+
+- Cleanup lists keep their dividers between rows instead of under the last one.
+
 ## [0.4.8] - 2026-12-16
 
 ### Fixed

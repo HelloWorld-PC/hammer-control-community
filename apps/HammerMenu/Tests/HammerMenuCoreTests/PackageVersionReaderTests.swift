@@ -32,6 +32,23 @@ final class PackageVersionReaderTests: XCTestCase {
         XCTAssertNil(version)
     }
 
+    /// Opt-in check used by the release pipeline: point `HC_TEST_PKG` at the
+    /// package that was just built and `HC_TEST_PKG_VERSION` at the version it
+    /// must declare.
+    func test_it_reads_the_version_of_a_package_from_the_environment() async throws {
+        let environment = ProcessInfo.processInfo.environment
+
+        guard let path = environment["HC_TEST_PKG"], !path.isEmpty else {
+            throw XCTSkip("HC_TEST_PKG is not set.")
+        }
+
+        let expected = environment["HC_TEST_PKG_VERSION"] ?? ""
+
+        let version = await PackageVersionReader.version(at: URL(fileURLWithPath: path))
+
+        XCTAssertEqual(version, expected)
+    }
+
     private struct Fixture {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("package-version-\(UUID().uuidString)", isDirectory: true)

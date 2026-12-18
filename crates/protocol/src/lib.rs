@@ -36,6 +36,10 @@ pub struct PendingUpdate {
     pub latest_version: Option<String>,
     pub deferrals_left: u32,
     pub defer_until: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deferral_owner: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deferral_reason: Option<String>,
 }
 
 /// One app owned by an MDM, App Store or softwareupdate.
@@ -198,6 +202,8 @@ mod tests {
                 latest_version: Some("4.1.0".into()),
                 deferrals_left: 2,
                 defer_until: Some(1_700_003_600),
+                deferral_owner: None,
+                deferral_reason: None,
             }],
             pending_count: 1,
             deferrals_left: 2,

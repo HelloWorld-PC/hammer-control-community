@@ -61,12 +61,13 @@ async fn run_macos(dry_run: bool, force: bool) -> Result<()> {
     }
 
     let schedule = Schedule::current(&profile, &state, now_secs);
-    let status = status_cmd::build_report(
+    let mut status = status_cmd::build_report(
         &state,
         &profile.policy,
         env!("CARGO_PKG_VERSION"),
         schedule.status(),
     );
+    status_cmd::apply_live_blockers(&mut status, &state);
 
     let mut identity = hammer_control_macos::machine_identity()?;
     let mut posture = identity.posture.unwrap_or_default();

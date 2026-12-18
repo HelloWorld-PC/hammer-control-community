@@ -193,16 +193,70 @@ pub fn presenting_active() -> Result<bool> {
     if !presentation_app_running()? {
         return Ok(false);
     }
-    let output = Command::new("pmset")
-        .args(["-g", "assertions"])
-        .output()
-        .map_err(|e| format!("pmset -g assertions: {e}"))?;
+    Ok(display_assertion_active())
+}
+
+/// Apps that normally hold a call while active.
+pub const CALL_APPS: &[&str] = &[
+    "Zoom",
+    "zoom.us",
+    "Microsoft Teams",
+    "FaceTime",
+    "Webex",
+    "Google Meet",
+    "GoToMeeting",
+];
+
+/// Apps that mean someone is actively sharing or viewing a screen.
+pub const SCREEN_SHARING_APPS: &[&str] = &[
+    "Screen Sharing",
+    "TeamViewer",
+    "AnyDesk",
+    "Chrome Remote Desktop",
+    "RustDesk",
+    "rustdesk",
+    "Splashtop",
+];
+
+fn display_assertion_active() -> bool {
+    let Ok(output) = Command::new("pmset").args(["-g", "assertions"]).output() else {
+        return false;
+    };
     if !output.status.success() {
-        return Ok(false);
+        return false;
     }
-    Ok(presentation_from_assertions(&String::from_utf8_lossy(
-        &output.stdout,
-    )))
+    presentation_from_assertions(&String::from_utf8_lossy(&output.stdout))
+}
+
+pub fn call_active(running: &[String], display_assertion: bool) -> bool {
+    display_assertion
+        && running.iter().any(|process| {
+            CALL_APPS
+                .iter()
+                .any(|app| process.eq_ignore_ascii_case(app))
+        })
+}
+
+pub fn screen_sharing_active(running: &[String]) -> bool {
+    running.iter().any(|process| {
+        SCREEN_SHARING_APPS
+            .iter()
+            .any(|app| process.eq_ignore_ascii_case(app))
+    })
+}
+
+/// Why updates may be waiting on the user right now, if anything system-wide blocks them.
+pub fn system_blocker(running: &[String]) -> Option<&'static str> {
+    if call_active(running, display_assertion_active()) {
+        return Some("call");
+    }
+    if screen_sharing_active(running) {
+        return Some("screen_sharing");
+    }
+    if focus_active() {
+        return Some("focus");
+    }
+    None
 }
 
 fn presentation_app_running() -> Result<bool> {
@@ -246,6 +300,16 @@ mod tests {
             Some(PathBuf::from("/Users/marios"))
         );
         assert_eq!(parse_dscl_home("no home"), None);
+    }
+
+    #[test]
+    fn detects_call_and_screen_sharing_processes() {
+        let call = vec!["Zoom".to_string(), "Finder".to_string()];
+        assert!(!call_active(&call, false));
+        assert!(call_active(&call, true));
+
+        let sharing = vec!["Screen Sharing".to_string(), "Finder".to_string()];
+        assert!(screen_sharing_active(&sharing));
     }
 
     #[test]

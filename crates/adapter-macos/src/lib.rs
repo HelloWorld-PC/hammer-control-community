@@ -8,6 +8,8 @@ pub mod helper_client;
 #[cfg(target_os = "macos")]
 pub mod identity;
 #[cfg(target_os = "macos")]
+pub mod install;
+#[cfg(target_os = "macos")]
 pub mod installer;
 #[cfg(target_os = "macos")]
 pub mod processes;
@@ -220,15 +222,19 @@ pub use identity::{machine_identity, posture_snapshot};
 #[cfg(target_os = "macos")]
 pub use imp::*;
 #[cfg(target_os = "macos")]
+pub use install::{app_bundle_index, inspect_install, InstallInspection};
+#[cfg(target_os = "macos")]
 pub use installer::{
     cache_dir, install, install_root, verify_artifact, InstallOutcome, InstallSpec,
 };
 #[cfg(target_os = "macos")]
-pub use processes::{blocking_running, stop_blocking_processes};
+pub use processes::{
+    blocking_running, matched_blocking, running_process_names, stop_blocking_processes,
+};
 #[cfg(target_os = "macos")]
 pub use system::{
-    console_user, home_dir, prompt_suppression, state_path, state_path_for_home, support_dir,
-    ConsoleUser,
+    console_user, focus_active, home_dir, prompt_suppression, state_path, state_path_for_home,
+    support_dir, system_blocker, ConsoleUser,
 };
 
 #[cfg(all(test, target_os = "macos"))]

@@ -180,6 +180,13 @@ async fn run_macos(
     state.last_error = None;
     prune_state(&mut state, &rows);
 
+    let bundle_index = hammer_control_macos::app_bundle_index();
+    let apps_by_id: std::collections::HashMap<&str, &hammer_control_core::App> = manifest
+        .apps
+        .iter()
+        .map(|app| (app.id.as_str(), app))
+        .collect();
+
     for row in blocked_skips(&rows) {
         println!("{}: blocked by the managed profile; skipping", row.app_name);
         record_app_outcome(
@@ -219,6 +226,12 @@ async fn run_macos(
         app_state.installed_version = row.installed.clone();
         app_state.latest_version = None;
         app_state.managed_by = Some(manager.to_string());
+        if let Some(app) = apps_by_id.get(row.app_id.as_str()) {
+            let inspection = hammer_control_macos::inspect_install(app, user_mode, &bundle_index);
+            app_state.install_source = Some(inspection.source.to_string());
+            app_state.duplicate_paths = inspection.duplicates;
+            app_state.blocking_processes = app.blocking_processes.clone();
+        }
         record_app_outcome(
             &mut state,
             &row.app_id,
@@ -293,6 +306,12 @@ async fn run_macos(
         app_state.logo_url = row.logo_url.clone();
         app_state.installed_version = row.installed.clone();
         app_state.latest_version = row.latest.clone();
+        if let Some(app) = apps_by_id.get(row.app_id.as_str()) {
+            let inspection = hammer_control_macos::inspect_install(app, user_mode, &bundle_index);
+            app_state.install_source = Some(inspection.source.to_string());
+            app_state.duplicate_paths = inspection.duplicates;
+            app_state.blocking_processes = app.blocking_processes.clone();
+        }
         let app_config = profile.policy_for_id_name(&row.app_id, &row.app_name, &config);
         if policy::is_due(app_state, now.timestamp().as_second(), &app_config) {
             due_ids.push(row.app_id.clone());

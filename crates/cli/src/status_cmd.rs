@@ -157,6 +157,29 @@ fn run_macos(json: bool) -> Result<()> {
 }
 
 /// Build the report from persisted state. No catalog or network access.
+fn deferral_owner(app: &hammer_control_core::state::AppState) -> Option<String> {
+    if app.deferrals == 0 && app.defer_until.is_none() {
+        return None;
+    }
+
+    current_user()
+}
+
+fn deferral_reason(app: &hammer_control_core::state::AppState) -> Option<String> {
+    (app.deferrals > 0 || app.defer_until.is_some()).then(|| "employee".to_string())
+}
+
+fn current_user() -> Option<String> {
+    let output = std::process::Command::new("id").arg("-F").output().ok()?;
+    let name = String::from_utf8_lossy(&output.stdout).trim().to_string();
+
+    if !name.is_empty() {
+        return Some(name);
+    }
+
+    std::env::var("USER").ok().filter(|value| !value.is_empty())
+}
+
 pub fn build_report(
     state: &State,
     config: &PolicyConfig,
@@ -184,6 +207,8 @@ pub fn build_report(
             latest_version: app.latest_version.clone(),
             deferrals_left: policy::remaining_deferrals(app, config),
             defer_until: app.defer_until,
+            deferral_owner: deferral_owner(app),
+            deferral_reason: deferral_reason(app),
         });
     }
     pending.sort_by(|a, b| a.app.cmp(&b.app).then_with(|| a.app_id.cmp(&b.app_id)));

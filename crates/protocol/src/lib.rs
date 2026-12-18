@@ -40,6 +40,9 @@ pub struct PendingUpdate {
     pub deferral_owner: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub deferral_reason: Option<String>,
+    /// Why the update is waiting now: app_running, call, screen_sharing or focus.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub blocker: Option<String>,
 }
 
 /// One app owned by an MDM, App Store or softwareupdate.
@@ -52,6 +55,10 @@ pub struct ManagedApp {
     pub manager: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub installed_version: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub install_source: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub duplicate_paths: Vec<String>,
 }
 
 /// One recent per-app outcome.
@@ -137,6 +144,12 @@ pub struct AppSummary {
     pub latest_version: Option<String>,
     /// `up_to_date`, `update_available`, `not_installed` or `failed`.
     pub status: String,
+    /// `mdm`, `app_store`, `manual`, `vendor_updater` or `unknown`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub install_source: Option<String>,
+    /// Other copies of the same bundle identifier found on disk.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub duplicate_paths: Vec<String>,
 }
 
 /// Snapshot read by the Jamf Extension Attributes.
@@ -204,6 +217,7 @@ mod tests {
                 defer_until: Some(1_700_003_600),
                 deferral_owner: None,
                 deferral_reason: None,
+                blocker: None,
             }],
             pending_count: 1,
             deferrals_left: 2,
@@ -222,6 +236,8 @@ mod tests {
                 installed_version: Some("4.0.0".into()),
                 latest_version: Some("4.1.0".into()),
                 status: "update_available".into(),
+                install_source: Some("manual".into()),
+                duplicate_paths: Vec::new(),
             }],
             managed_apps: Vec::new(),
             app_history: Vec::new(),

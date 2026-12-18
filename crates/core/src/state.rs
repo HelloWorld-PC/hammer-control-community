@@ -39,6 +39,15 @@ pub struct AppState {
     /// Last install error for this app, kept across runs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_error: Option<String>,
+    /// Where the installed copy came from: mdm, app_store, manual, vendor_updater or unknown.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub install_source: Option<String>,
+    /// Other bundle copies with the same identifier found on disk.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub duplicate_paths: Vec<String>,
+    /// Catalog process names that must quit before this app can be updated.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub blocking_processes: Vec<String>,
 }
 
 /// How a completed `run` ended.

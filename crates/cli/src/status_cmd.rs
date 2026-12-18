@@ -47,6 +47,7 @@ fn run_macos(json: bool) -> Result<()> {
         env!("CARGO_PKG_VERSION"),
         schedule.status(),
     );
+    apply_live_blockers(&mut report, &state);
     let posture = hammer_control_macos::posture_snapshot();
     report.posture = Some(PostureStatus {
         os_current: posture.os_current,
@@ -180,6 +181,38 @@ fn current_user() -> Option<String> {
     std::env::var("USER").ok().filter(|value| !value.is_empty())
 }
 
+/// Add the current blocker for every pending update from live process state.
+#[cfg(target_os = "macos")]
+pub fn apply_live_blockers(report: &mut StatusReport, state: &State) {
+    if report.pending_updates.is_empty() {
+        return;
+    }
+
+    let running = hammer_control_macos::running_process_names().unwrap_or_default();
+    let system = hammer_control_macos::system_blocker(&running);
+
+    for update in &mut report.pending_updates {
+        let blocking = state
+            .apps
+            .get(&update.app_id)
+            .map(|app| {
+                if app.blocking_processes.is_empty() {
+                    vec![update.app.clone()]
+                } else {
+                    app.blocking_processes.clone()
+                }
+            })
+            .unwrap_or_default();
+
+        update.blocker = if !hammer_control_macos::matched_blocking(&blocking, &running).is_empty()
+        {
+            Some("app_running".to_string())
+        } else {
+            system.map(str::to_string)
+        };
+    }
+}
+
 pub fn build_report(
     state: &State,
     config: &PolicyConfig,
@@ -196,6 +229,11 @@ pub fn build_report(
                 logo_url: app.logo_url.clone(),
                 manager: manager.clone(),
                 installed_version: app.installed_version.clone(),
+                install_source: app
+                    .install_source
+                    .clone()
+                    .or_else(|| Some("unknown".to_string())),
+                duplicate_paths: app.duplicate_paths.clone(),
             });
             continue;
         }
@@ -209,6 +247,7 @@ pub fn build_report(
             defer_until: app.defer_until,
             deferral_owner: deferral_owner(app),
             deferral_reason: deferral_reason(app),
+            blocker: None,
         });
     }
     pending.sort_by(|a, b| a.app.cmp(&b.app).then_with(|| a.app_id.cmp(&b.app_id)));
@@ -239,6 +278,11 @@ pub fn build_report(
                 installed_version: app.installed_version.clone(),
                 latest_version: app.latest_version.clone(),
                 status: status.to_string(),
+                install_source: app
+                    .install_source
+                    .clone()
+                    .or_else(|| Some("unknown".to_string())),
+                duplicate_paths: app.duplicate_paths.clone(),
             }
         })
         .collect();
@@ -363,6 +407,30 @@ mod tests {
         assert_eq!(report.deferrals_left, 1);
         assert_eq!(report.pending_updates[0].app, "Google Chrome");
         assert_eq!(report.pending_updates[1].app, "Slack");
+    }
+
+    #[test]
+    fn reports_install_source_and_duplicates() {
+        let mut state = State::default();
+        state.apps.insert(
+            "slack".into(),
+            AppState {
+                app_name: Some("Slack".into()),
+                installed_version: Some("4.0.0".into()),
+                latest_version: Some("4.1.0".into()),
+                install_source: Some("app_store".into()),
+                duplicate_paths: vec![
+                    "/Applications/Slack.app".into(),
+                    "/Users/me/Applications/Slack.app".into(),
+                ],
+                ..AppState::default()
+            },
+        );
+        let report = build_report(&state, &PolicyConfig::default(), "0.1.0", schedule());
+        assert_eq!(report.apps.len(), 1);
+        assert_eq!(report.apps[0].install_source.as_deref(), Some("app_store"));
+        assert_eq!(report.apps[0].duplicate_paths.len(), 2);
+        assert_eq!(report.pending_updates[0].blocker, None);
     }
 
     #[test]

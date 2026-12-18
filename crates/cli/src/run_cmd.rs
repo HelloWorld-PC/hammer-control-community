@@ -117,7 +117,11 @@ async fn run_macos(
     }
 
     let resolved = if source.is_none() {
-        crate::resolve::catalog_url(&profile).await
+        crate::resolve::catalog_url(
+            profile.control_plane_url.as_deref(),
+            profile.ingest_token.as_deref(),
+        )
+        .await
     } else {
         None
     };

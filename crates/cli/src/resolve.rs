@@ -3,14 +3,12 @@
 //! The managed profile carries one catalog URL. A ring-aware control plane can
 //! return a catalog pinned to the approved versions for this Mac's ring.
 
-use crate::profile::Profile;
-
 #[cfg(target_os = "macos")]
-pub async fn catalog_url(profile: &Profile) -> Option<String> {
+pub async fn catalog_url(base: Option<&str>, token: Option<&str>) -> Option<String> {
     use std::time::Duration;
 
-    let base = profile.control_plane_url.as_deref()?.trim().trim_end_matches('/');
-    let token = profile.ingest_token.as_deref()?.trim();
+    let base = base?.trim().trim_end_matches('/');
+    let token = token?.trim();
 
     if base.is_empty() || token.is_empty() {
         return None;
@@ -42,6 +40,6 @@ pub async fn catalog_url(profile: &Profile) -> Option<String> {
 }
 
 #[cfg(not(target_os = "macos"))]
-pub async fn catalog_url(_profile: &Profile) -> Option<String> {
+pub async fn catalog_url(_base: Option<&str>, _token: Option<&str>) -> Option<String> {
     None
 }

@@ -1,0 +1,27 @@
+# Generated from Installomator label "textream" and Homebrew cask "textream".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "textream"
+name = "Textream"
+bundle_id = "dev.fka.textream"
+install_path = "/Applications/Textream.app"
+installer_type = "dmg"
+expected_team_id = "RJA7656U34"
+
+vendor = "Textream"
+homepage_url = "https://github.com/f/textream"
+category = "productivity"
+tags = ["productivity", "teleprompter", "video"]
+channel = "stable"
+min_os = "15.0"
+blocking_processes = ["Textream"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/textream.png"
+logo_sha256 = "18bb8f177531fbebeb161a7a3e98ad3e2171583a034012e01c82421172a74446"
+sha256_universal = "7b9fbaee3554f9ecc47f86d5a7044a093006228efa62aafedd5255392a60d8a2"
+last_verified_at = "2026-12-18"
+[download_url]
+universal = "https://github.com/f/textream/releases/download/v1.8.0/Textream.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/textream.json"
+json_pointer = "/version"

@@ -1,0 +1,29 @@
+# Generated from Installomator label "remotedesktopmanagerenterprise" and Homebrew cask "remote-desktop-manager".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "remote-desktop-manager"
+name = "Remote Desktop Manager"
+bundle_id = "com.devolutions.remotedesktopmanager"
+install_path = "/Applications/Remote Desktop Manager.app"
+installer_type = "dmg"
+expected_team_id = "N592S9ASDB"
+
+vendor = "Devolutions"
+homepage_url = "https://devolutions.net/remote-desktop-manager/"
+category = "remote_access"
+tags = ["remote-access", "remote-desktop", "credentials"]
+channel = "stable"
+self_updating = true
+install_mode = "update_only"
+min_os = "14.0"
+blocking_processes = ["Remote Desktop Manager"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/remote-desktop-manager.png"
+logo_sha256 = "8fbd0f9a3e21e3bbd9569cd98413854d5a3a3cf8f2b8657452850af3598a57d6"
+sha256_universal = "ab71d047f88941f424469b812e2c5a77b59011819c066d3a42ab89fd0de89231"
+last_verified_at = "2026-12-18"
+[download_url]
+universal = "https://cdn.devolutions.net/download/Mac/Devolutions.RemoteDesktopManager.Mac.2027.1.0.6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/remote-desktop-manager.json"
+json_pointer = "/version"

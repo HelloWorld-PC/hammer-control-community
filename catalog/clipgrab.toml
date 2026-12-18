@@ -1,0 +1,26 @@
+# Generated from Installomator label "clipgrab" and Homebrew cask "clipgrab".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "clipgrab"
+name = "ClipGrab"
+bundle_id = "de.clipgrab.ClipGrab"
+install_path = "/Applications/ClipGrab.app"
+installer_type = "dmg"
+expected_team_id = "E8BJ3ZV5W8"
+
+vendor = "ClipGrab"
+homepage_url = "https://clipgrab.org/"
+category = "utility"
+tags = ["utility", "video", "download"]
+channel = "stable"
+blocking_processes = ["ClipGrab"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clipgrab.png"
+logo_sha256 = "6f13cfc73ec6bc05fbb41902e4ec14f89d303131cacac73f44bb08d34596ed2b"
+sha256_universal = "cb0b5b47ac8c3de64487994bd03519cd5f99a63221100ac97370138802e5dd2c"
+last_verified_at = "2026-12-18"
+[download_url]
+universal = "https://download.clipgrab.org/ClipGrab-3.9.16.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/clipgrab.json"
+json_pointer = "/version"

@@ -1,0 +1,28 @@
+# Generated from Installomator label "ledgerwallet" and Homebrew cask "ledger-wallet".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "ledger-wallet"
+name = "Ledger Wallet"
+bundle_id = "com.ledger.live"
+install_path = "/Applications/Ledger Wallet.app"
+installer_type = "dmg"
+expected_team_id = "X6LFS5BQKN"
+
+vendor = "Ledger"
+homepage_url = "https://www.ledger.com/ledger-live"
+category = "security_agent"
+tags = ["security", "crypto", "wallet"]
+channel = "stable"
+self_updating = true
+min_os = "13.0"
+blocking_processes = ["Ledger Wallet"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ledger-wallet.png"
+logo_sha256 = "74eb7332f56d1d3dd4fc97d27d36e7c4e0c950cfbe64e97f4ea7215a4f225b5c"
+sha256_universal = "1cd9160571dba082f5d33a54dd90e8d760763c4b6a721204c1d860073d32eefc"
+last_verified_at = "2026-12-18"
+[download_url]
+universal = "https://download.live.ledger.com/ledger-live-desktop-4.32.1-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ledger-wallet.json"
+json_pointer = "/version"

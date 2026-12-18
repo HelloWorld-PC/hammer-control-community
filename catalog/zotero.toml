@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zotero.png"
 logo_sha256 = "23268a6a3e63bebbdd0a2b61efa78fa6f75b1ad81052939bfb48efaf46a989fb"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_universal = "4685cbae88441639ed3f2a8dd598e631f3b4d9ec7cef4458f1a5725b916df4c1"
+sha256_universal = "55664ccb566a649b0a8f572bd3f6aaee462c2b61c020707c370b8a6aa6181d5f"
 [download_url]
-universal = "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg"
+universal = "https://download.zotero.org/client/release/10.0.11/Zotero-10.0.11.dmg"
 
 [version_source]
 type = "vendor_json"

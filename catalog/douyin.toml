@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "video", "streaming"]
 channel = "stable"
 
-sha256_universal = "f73361a50066704a64f0839b330c208ce1e89dfd8719336cbaf1f47422d6d816"
-last_verified_at = "2026-12-13"
+sha256_universal = "08d553aba402bf667a35a2c712734cb800adafcaf94f846bc036b1b017f4e5f1"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/douyin.png"
 logo_sha256 = "81e58f1a146130545c03f4502900ef8175106785fc2e9c4603c9914c005484da"
 [download_url]
-universal = "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/540056698/8.8.0/darwin-universal/douyin-v8.8.0-darwin-universal.dmg"
+universal = "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/593955887/8.8.1/darwin-universal/douyin-v8.8.1-darwin-universal.dmg"
 
 [version_source]
 type = "vendor_json"

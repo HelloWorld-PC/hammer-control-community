@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "G69SCX94XU"
 blocking_processes = ["Cyberduck"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 vendor = "iterate GmbH"
 homepage_url = "https://cyberduck.io/"
 release_notes_url = "https://cyberduck.io/changelog/"
@@ -17,9 +17,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cyberduck.png"
 logo_sha256 = "37cd14d658490ae9c5094387669e8eaaa67b7715a63d13904cc3c94c8fb35415"
 
-sha256_universal = "a9195fb3dc904265dbb1b238d707e3ac4ac8a1ed356b188464e8773aad3a8ca8"
+sha256_universal = "d5b96898ebf50c742168805825f865c89b890bb3195dcec7e38c9e5538b3341d"
 [download_url]
-universal = "https://update.cyberduck.io/Cyberduck-9.6.0.46406.zip"
+universal = "https://update.cyberduck.io/Cyberduck-9.7.0.46636.zip"
 
 [version_source]
 type = "vendor_json"

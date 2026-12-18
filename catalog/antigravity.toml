@@ -7,7 +7,7 @@ install_path = "/Applications/Antigravity.app"
 installer_type = "dmg"
 expected_team_id = "EQHXZ8M8AV"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 vendor = "Google"
 homepage_url = "https://antigravity.google/product/antigravity-2"
 category = "developer_tool"
@@ -17,11 +17,11 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/antigravity.png"
 logo_sha256 = "9f8b3994afd515b5a21f2444ec2151295bad7195acf4316ee15bc90503abb6fb"
 
-sha256_arm64 = "fa67452f2dabef71aebafa351896f9c75f60f736d37ae6d580cf0b4872ba0af9"
-sha256_x86_64 = "fcff0506b1f782783a87f17b4cd8914b3a3b1e0cb89fd0e826f94a284684c9fa"
+sha256_arm64 = "24a9764c09b053d71d9c43239430dd12d8064550eb94d5cc29f4f8a2f239d3ea"
+sha256_x86_64 = "9e4a2c91712572055d7fe52c2bd591cc5d327b96656d2bdf104fe3ebcb2326b0"
 [download_url]
-arm64 = "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-arm/Antigravity.dmg"
-x86_64 = "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-x64/Antigravity.dmg"
+arm64 = "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/darwin-arm/Antigravity.dmg"
+x86_64 = "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/darwin-x64/Antigravity.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dbx.png"
 logo_sha256 = "6b6e92a98535054234abfbb5628b3b5f79a36ff0a2f6609dfd527b10a3c5a00b"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_arm64 = "78e375b87833558ae09e4e62683514545fd35251e9393a225173b2dfc8b7adcb"
-sha256_x86_64 = "3904b71effd4f748a315fbd5be593b31b4d07f8e0c1f4beaed2a113784bdd8d3"
+sha256_arm64 = "470003a11975ee912b915951accae223f7ea374014e2b877196041a3929185ee"
+sha256_x86_64 = "500a0ba7879cacaa5467b1fe3b241253043ebefdac8eb3cad872475559650ab1"
 [download_url]
-arm64 = "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.dmg"
-x86_64 = "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64.dmg"
+arm64 = "https://github.com/t8y2/dbx/releases/download/v0.6.83/DBX_0.6.83_arm64.dmg"
+x86_64 = "https://github.com/t8y2/dbx/releases/download/v0.6.83/DBX_0.6.83_x64.dmg"
 
 [version_source]
 type = "vendor_json"

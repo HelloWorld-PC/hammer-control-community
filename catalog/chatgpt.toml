@@ -8,7 +8,7 @@ installer_type = "zip"
 expected_team_id = "2DC432GLL2"
 blocking_processes = ["ChatGPT"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 vendor = "OpenAI"
 homepage_url = "https://chatgpt.com/"
 category = "productivity"
@@ -19,11 +19,11 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chatgpt.png"
 logo_sha256 = "b107dcde334e711f180524a5ec7dc7e8f274ee0a3efba93832f398a39122d5ea"
 
-sha256_arm64 = "59bd34ec425dd37eec7e8f586c1c9bae3fc45bd97579d5da3043c1c6a77ba411"
-sha256_x86_64 = "2149979d53046889eb717de7e1195c4388f5b9c11ee2ae791e7d37314cdb2203"
+sha256_arm64 = "70ccd16fa213e0b089a6546fe4ac1e9d9d54856fcb70a239fb747f057b31b1fc"
+sha256_x86_64 = "0e72d847c8718c77fcc68c5c7ecf828b765f2d924434d38b421dd9aa6b15676b"
 [download_url]
-arm64 = "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip"
-x86_64 = "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1209.41427.zip"
+arm64 = "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.22330.zip"
+x86_64 = "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1215.22330.zip"
 
 [version_source]
 type = "vendor_json"

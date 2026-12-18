@@ -16,11 +16,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/linear.png"
 logo_sha256 = "4e088781a49d55c61cb39c1ac387fc356c0d283243adc8b8cccc0aaa81682eee"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_universal = "e68d7a425f298d69112a10f6ad64bea79b917befc0a365799065bd26aea20351"
+sha256_universal = "fa72d2d12aed675c5c03119fdba78d38c0db12068a22112c2556ae72f8b1dbb8"
 [download_url]
-universal = "https://releases.linear.app/Linear-1.32.9-universal.dmg"
+universal = "https://releases.linear.app/Linear-1.32.10-universal.dmg"
 
 [version_source]
 type = "vendor_json"

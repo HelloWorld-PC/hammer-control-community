@@ -14,13 +14,13 @@ tags = ["security", "encryption", "cloud"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cryptomator.png"
 logo_sha256 = "7db1c51ca55774df29b661b35c195ff56b51daf748ff6b8a19deeedf921871f2"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_arm64 = "c4818d38cb3f9919bfe276c812714596cc50da4d01a82ac2f22bf2e64b441677"
-sha256_x86_64 = "5c575fcebf7e092e4bd7b9bdda99d4d9721128db8ab9bdbeeb21c89db1faa91b"
+sha256_arm64 = "64a264f4b3f313f793170e655bcc28309664eff1005ba81f6baeac1fb113ed4b"
+sha256_x86_64 = "917267e011e951cb3d546e14aa2aa605ec5150fde4f77c4fbc4a2dd5cbb29e5c"
 [download_url]
-arm64 = "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-arm64.dmg"
-x86_64 = "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.dmg"
+arm64 = "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-arm64.dmg"
+x86_64 = "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.dmg"
 
 [version_source]
 type = "vendor_json"

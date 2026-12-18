@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "clipboard"]
 channel = "stable"
 
-sha256_universal = "aeaf7692c37d900983be7966f9058e8dc6c6311d42ecc197279a8202df088498"
-last_verified_at = "2026-12-13"
+sha256_universal = "09ebe8b906ceb8788d98aeb5339071aa8958102f3fbd3cda2140d92796304e61"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cling.png"
 logo_sha256 = "796c4c4933eff58730fbdf58dc64f46e13e0d0c5727d1e493608626805ab8ce4"
 [download_url]
-universal = "https://files.lowtechguys.com/releases/Cling-3.7.4.dmg"
+universal = "https://files.lowtechguys.com/releases/Cling-3.7.5.dmg"
 
 [version_source]
 type = "vendor_json"

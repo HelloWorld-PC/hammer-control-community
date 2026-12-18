@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "XSYZ3E4B7D"
 blocking_processes = ["Rectangle"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 vendor = "Ryan Hanson"
 homepage_url = "https://rectangleapp.com/"
 category = "utility"
@@ -16,9 +16,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rectangle.png"
 logo_sha256 = "a899a27159482cd97f1f8f89a21c3d4367405ff638c1f6e02166d891f6f42900"
 
-sha256_universal = "4dec773a2f550d64147d88e07d987ce8119bdff045f1c6993a9a5eeb9f68496c"
+sha256_universal = "139cf4dc8ad8602ec942b72a10d0758b24619196246546bd3fb96f0299d6b8af"
 [download_url]
-universal = "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.dmg"
+universal = "https://github.com/rxhanson/Rectangle/releases/download/v2.0.6/Rectangle2.0.6.dmg"
 
 [version_source]
 type = "fixed_url"

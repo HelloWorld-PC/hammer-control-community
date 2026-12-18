@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "Q6L2SF6YDW"
 blocking_processes = ["Claude", "Claude Helper"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 vendor = "Anthropic"
 homepage_url = "https://claude.com/download"
 category = "productivity"
@@ -17,9 +17,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/claude.png"
 logo_sha256 = "ef2f2681f5fef0d71d0711cd61427429a0e0fd4ebbdbc3e10b2be2e59a701f83"
 
-sha256_universal = "169aa653f368f3f78ca702d4d77f421a368f614d5b2c6caaeecfa2651c66f46e"
+sha256_universal = "28ee00ba2a242701284fff21d22f100a1d3f464a3398310d058bd3ba7d784507"
 [download_url]
-universal = "https://downloads.claude.ai/releases/darwin/universal/19.9903.1/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip"
+universal = "https://downloads.claude.ai/releases/darwin/universal/19.39161.1/Claude-9ab2d3fb0dee39a67278fb51fcc4e138527c5d7f.zip"
 
 [version_source]
 type = "fixed_url"

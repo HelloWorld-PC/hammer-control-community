@@ -11,12 +11,12 @@ category = "productivity"
 tags = ["productivity", "design", "cutting"]
 channel = "stable"
 
-sha256_universal = "9b405833851e3de961beb1b5859d3ef0c5840f48e521b87ce4ba1bbefdfc9cf6"
-last_verified_at = "2026-12-13"
+sha256_universal = "67cd092dc653c7af19e145c4ace6af9f1fa820d98af16efd3df5e80ac01a56f9"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/silhouette-studio.png"
 logo_sha256 = "992896476f516f2f63dd8175755b13f1e18e810ab7787734b82d9ea94fef1b6d"
 [download_url]
-universal = "https://d62nvtdcnsm38.cloudfront.net/files/softwares/ss/SS_V5.0.556.001_M6R.dmg"
+universal = "https://d62nvtdcnsm38.cloudfront.net/files/softwares/ss/SS_V5.0.574.001_M6R.dmg"
 
 [version_source]
 type = "vendor_json"

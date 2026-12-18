@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wailbrew.png"
 logo_sha256 = "7e7ca493cfee14ea2f935c19bcbc4e4f942fc466665732d30280107f61c4368c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_universal = "4cdaf85912c2dd382dd5e002b9e6a0281c6e1c1362a6e9f176e61255c358f8e1"
+sha256_universal = "c914eaa925b9689dbe3ead805ef142262f9ccebd69ee92c29c7619fc9489ca08"
 [download_url]
-universal = "https://github.com/wickenico/WailBrew/releases/download/v0.15.5/wailbrew-v0.15.5.zip"
+universal = "https://github.com/wickenico/WailBrew/releases/download/v0.15.7/wailbrew-v0.15.7.zip"
 
 [version_source]
 type = "vendor_json"

@@ -14,13 +14,13 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-azure-storage-explorer.png"
 logo_sha256 = "f02bea705f7ffbb7cd7020992e27f50833fac75e8da9b38fad1c23993d7b1e8e"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_arm64 = "bee06b5d49a281b7ddc11846925cdc1849358752732ee17af7806d02b6125f87"
-sha256_x86_64 = "f50db6b43f4644e189b5b3ae1f13f28b0cf1d5cc07cdbfe1f63e644da88d4b5c"
+sha256_arm64 = "9a1c2c729e6ac43546d9dc2381de01736a4fe6adae17cb2e8480f59db82ce794"
+sha256_x86_64 = "e8cb6d5f7455010235df95e73fc96c7b33e1337ee981899d40dfbd5fd25ee3d3"
 [download_url]
-arm64 = "https://github.com/microsoft/AzureStorageExplorer/releases/download/v1.47.1/StorageExplorer-darwin-arm64.zip"
-x86_64 = "https://github.com/microsoft/AzureStorageExplorer/releases/download/v1.47.1/StorageExplorer-darwin-x64.zip"
+arm64 = "https://github.com/microsoft/AzureStorageExplorer/releases/download/v1.48.0/StorageExplorer-darwin-arm64.zip"
+x86_64 = "https://github.com/microsoft/AzureStorageExplorer/releases/download/v1.48.0/StorageExplorer-darwin-x64.zip"
 
 [version_source]
 type = "vendor_json"

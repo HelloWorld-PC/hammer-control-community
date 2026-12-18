@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "music", "streaming"]
 channel = "stable"
 
-sha256_universal = "73ab027caf038f8d263c209a9f86c5763230df9bd861f3d5c096e699947f6b67"
-last_verified_at = "2026-12-13"
+sha256_universal = "ad9e3cf04c5f803310d28ed42c7e98fe01f7589915a8ebbb70b8a2d98ec6e144"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yandex-music.png"
 logo_sha256 = "e3b3c9f72ad3ba22fcf1ff2685fd83499bb0e238291c5cd343e150d3c7c73627"
 [download_url]
-universal = "https://desktop.app.music.yandex.net/stable/Yandex_Music_universal_5.131.0.dmg"
+universal = "https://desktop.app.music.yandex.net/stable/Yandex_Music_universal_5.132.0.dmg"
 
 [version_source]
 type = "vendor_json"

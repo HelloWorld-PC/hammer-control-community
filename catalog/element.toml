@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/element.png"
 logo_sha256 = "8b6e8d25e3b7389241de390651d451861575c4181acf9cb526092ba1dad09584"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_universal = "d68e617407a4237c11c9a209a929fc8ba7030bfa46e734e464f2926228e568ad"
+sha256_universal = "0a5eb632a5fdc92d41f0f8d0e635bddc8ad6eebacba941f0de6257a6bc064c87"
 [download_url]
-universal = "https://packages.element.io/desktop/update/macos/Element-1.12.36-universal-mac.zip"
+universal = "https://packages.element.io/desktop/update/macos/Element-1.12.38-universal-mac.zip"
 
 [version_source]
 type = "vendor_json"

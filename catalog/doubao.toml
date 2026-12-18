@@ -11,12 +11,12 @@ category = "productivity"
 tags = ["productivity", "ai"]
 channel = "stable"
 
-sha256_universal = "757b4f5fe8e42e0e0c80d4de36cd644ef53dbe649125f9c155713dabc0937fdd"
-last_verified_at = "2026-12-13"
+sha256_universal = "b8f229fe6eb2f116d27a2046024acdb91d565cb1f8902e892e0068fbca370173"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/doubao.png"
 logo_sha256 = "da560139161ab9d69220a5a5e60b730dedba41c7ec838c9fb4d6a7a25ebaa476"
 [download_url]
-universal = "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/2.39.22/Doubao_universal_2.39.22.dmg"
+universal = "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_pc/2.40.20/Doubao_universal_2.40.20.dmg"
 
 [version_source]
 type = "vendor_json"

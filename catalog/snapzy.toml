@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "screenshot"]
 channel = "stable"
 
-sha256_universal = "deb843d1c1a84414cdb933247365b3ffaf00e01b5f6e7213d231a234b83b438a"
-last_verified_at = "2026-12-13"
+sha256_universal = "29ac0a951de81e1e29d142b26aeccbe2ef58f478bdb6c049b2f98491b914fbb0"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/snapzy.png"
 logo_sha256 = "b912f94ef0fe60993203acc9ea31f9bcb5f7845055765bd4a6a8f78c43c50b9a"
 [download_url]
-universal = "https://github.com/duongductrong/Snapzy/releases/download/v2.3.2/Snapzy-v2.3.2.dmg"
+universal = "https://github.com/duongductrong/Snapzy/releases/download/v2.3.4/Snapzy-v2.3.4.dmg"
 
 [version_source]
 type = "vendor_json"

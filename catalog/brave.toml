@@ -9,8 +9,8 @@ expected_team_id = "KL8N8XSYF4"
 installed_version_key = "bundle"
 blocking_processes = ["Brave Browser"]
 
-published_at = "2026-12-09"
-last_verified_at = "2026-12-13"
+published_at = "2026-12-16"
+last_verified_at = "2026-12-18"
 vendor = "Brave Software"
 homepage_url = "https://brave.com/"
 support_url = "https://support.brave.com/"

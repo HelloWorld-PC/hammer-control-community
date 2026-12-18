@@ -11,15 +11,15 @@ category = "developer_tool"
 tags = ["developer-tools", "terminal", "ssh"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/electerm.png"
 logo_sha256 = "72e09ecc99f5e47ee8b35b8a79444d33ffeadae7efc6653b1cc621690ac5ffbf"
 
-sha256_arm64 = "b7869c1d77de26ccab63d5fe1fc6cbc9ea1bb810f6eb54e6b0d0bb7c26a9f2fb"
-sha256_x86_64 = "034994a85995ee367d0214eaf6d537f5d584dcd8b67d3287c98dee9600901871"
+sha256_arm64 = "f56a0e16d86561ddad0cfedae04889e17197830c014b241b64f21c7014ea89c4"
+sha256_x86_64 = "9822342bc4e0b341986979b6069ea104a5df90c7b410d462487fb0daaece4f1c"
 [download_url]
-arm64 = "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.5.8/electerm-6.5.8-mac-arm64.dmg"
-x86_64 = "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.5.8/electerm-6.5.8-mac-x64.dmg"
+arm64 = "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.6.6/electerm-6.6.6-mac-arm64.dmg"
+x86_64 = "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.6.6/electerm-6.6.6-mac-x64.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/apifox.png"
 logo_sha256 = "c2aa6cb90ac5d899a7d8c0057b0b44ee4b0303ead6da597fa951599e09687a4a"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_arm64 = "59ef2e79d4d60017bbf2be5f6794ff267719f48024ba1651d0868ae704a36a5d"
-sha256_x86_64 = "42289c6b31d769bf480bbd814fa475ffaa9abb65cd6de81dc8c48ae495e0dc32"
+sha256_arm64 = "8efc9109ecf502619010fabd17b44f3fc049fbcd9c6015183f435e5c67669ee9"
+sha256_x86_64 = "a77cc288d84b20a6b35c42424281e3dac8e34de897cc3b4daba053c4a64bfe71"
 [download_url]
-arm64 = "https://file-assets.apifox.com/download/2.8.57/Apifox-macOS-arm64-2.8.57.dmg"
-x86_64 = "https://file-assets.apifox.com/download/2.8.57/Apifox-2.8.57.dmg"
+arm64 = "https://file-assets.apifox.com/download/2.8.58/Apifox-macOS-arm64-2.8.58.dmg"
+x86_64 = "https://file-assets.apifox.com/download/2.8.58/Apifox-2.8.58.dmg"
 
 [version_source]
 type = "vendor_json"

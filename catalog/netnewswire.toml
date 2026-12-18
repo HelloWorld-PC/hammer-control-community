@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/netnewswire.png"
 logo_sha256 = "ce424ef030170599b2f358765581e9ce4d5d36b195944237ddc0ef87783f7c5d"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_universal = "280ffd15e2df86a39146410d362f2bafca2c559f33cab78cd538669e96245ab9"
+sha256_universal = "a138ab3a3506c438ed03295b9d8157ee13c23705b30504d3f494e7e1236d4351"
 [download_url]
-universal = "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.3.1/NetNewsWire7.3.1.zip"
+universal = "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.4/NetNewsWire7.4.zip"
 
 [version_source]
 type = "vendor_json"

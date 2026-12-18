@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "screenshot"]
 channel = "stable"
 
-sha256_universal = "0a275367c1a48810ed8d41d97ad32cbfb872b0ebe3a607a37f14ecea43e7a567"
-last_verified_at = "2026-12-13"
+sha256_universal = "1f4918106c0c1b43d9227bbefc7ae98dab3a1aadda3aebfd7084ae2292d5743c"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pixpin.png"
 logo_sha256 = "fc81a4f983c679c770ec31d1a4e9dc96e01faa88cf54c92008f66a250fe099b4"
 [download_url]
-universal = "https://down.pixpin.cn/PixPin_mac_3.6.7.0_uni.dmg"
+universal = "https://down.pixpin.cn/PixPin_mac_3.7.4.8_uni.dmg"
 
 [version_source]
 type = "vendor_json"

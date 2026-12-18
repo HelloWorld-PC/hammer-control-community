@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tuple.png"
 logo_sha256 = "d014311ab8c273d0779ebbdad8c8dd18a08696972c7a1d259adcc3ed904a627c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_universal = "ae1ee4de422ba60e56833fac1d90a4d2e8a8bdea0aa888589a9207101837f50f"
+sha256_universal = "fdc1fe9e24ace46811623cdac0da05a14f08b04e72926db4579d2e93a0b0496d"
 [download_url]
-universal = "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.0-2026-12-11-ec171bfbac.zip"
+universal = "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.5-2026-12-17-2c22ab8470.zip"
 
 [version_source]
 type = "vendor_json"

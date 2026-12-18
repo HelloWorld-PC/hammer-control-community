@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "DCNK4UB866"
 blocking_processes = ["Grok Bot"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 vendor = "xAI"
 homepage_url = "https://x.ai/bot"
 category = "productivity"
@@ -16,11 +16,11 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/grok-bot.png"
 logo_sha256 = "20defbd08a482404679f54b3fe13022df95e757e42667aa34ffd4db915ccc8a2"
 
-sha256_arm64 = "0c93cd3ab1bf45c87bd7934fb05f5e4794354d95592b321a3266725e78ee9683"
-sha256_x86_64 = "184045130056281bd7fbfebb4569015985699a619f0d54b4e07bd04eb0786d66"
+sha256_arm64 = "beae7695f497c80fd4eb8bbee8391d5764a3088d583dcdb97444d4a6b8979f97"
+sha256_x86_64 = "954b2b9636ff7ef15b8e1df96955806bbc4adab70814855c3573d34cafb07c4c"
 [download_url]
-arm64 = "https://downloads.cursor.com/sand/stable/darwin-arm64/1.11.2/Grok_Bot_1.11.2.dmg"
-x86_64 = "https://downloads.cursor.com/sand/stable/darwin-x64/1.11.2/Grok_Bot_1.11.2_x64.dmg"
+arm64 = "https://downloads.cursor.com/sand/stable/darwin-arm64/1.12.1/Grok_Bot_1.12.1.dmg"
+x86_64 = "https://downloads.cursor.com/sand/stable/darwin-x64/1.12.1/Grok_Bot_1.12.1_x64.dmg"
 
 [version_source]
 type = "vendor_json"

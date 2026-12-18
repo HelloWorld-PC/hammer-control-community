@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/affinity.png"
 logo_sha256 = "f980de3e4a5cb56bb145f293fc5e635eac4255fa8273a75fbcb9334ade981d74"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_universal = "91fb16eadeea616831da95dcd7093cae4ce81d979640e5588a01cdd8c462025f"
+sha256_universal = "651b21c9de61fdd9403f0ce766fd03ea964a66d7bde96d3d5f0743857ec20f4c"
 [download_url]
-universal = "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Affinity%20Store%205004.zip"
+universal = "https://affinity-update.s3.amazonaws.com/mac2/retail/Affinity%20Affinity%20Store%205118.zip"
 
 [version_source]
 type = "vendor_json"

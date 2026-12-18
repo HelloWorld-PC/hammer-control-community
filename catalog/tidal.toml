@@ -15,13 +15,13 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tidal.png"
 logo_sha256 = "cdd427c47be40be50e51675da2a1a18536a90b0bfb3504d4bb987cdd5f71c958"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 
-sha256_arm64 = "771fdb0f007d11685228212f04afe9ac03ce6a1bbc02df41cf00864191354103"
-sha256_x86_64 = "552d1d2d2884bc88642570b30ed2034f384f6479d5e3472a2a5f52f687c135df"
+sha256_arm64 = "87034ab2494ff420ae5694bf3f41e2221ed29867d378d25bd26a3f028eccf088"
+sha256_x86_64 = "13ee02a5dd53af91f09a8618ca8ba482bd62d9f518b401b909dc362443e44360"
 [download_url]
-arm64 = "https://download.tidal.com/desktop/mac/TIDAL.arm64.2.48.0.zip"
-x86_64 = "https://download.tidal.com/desktop/mac/TIDAL.x64.2.48.0.zip"
+arm64 = "https://download.tidal.com/desktop/mac/TIDAL.arm64.2.49.0.zip"
+x86_64 = "https://download.tidal.com/desktop/mac/TIDAL.x64.2.49.0.zip"
 
 [version_source]
 type = "vendor_json"

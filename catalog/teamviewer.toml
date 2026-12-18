@@ -13,13 +13,13 @@ category = "remote_access"
 tags = ["remote-access", "remote-desktop"]
 channel = "stable"
 self_updating = true
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-18"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewer.png"
 logo_sha256 = "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
 
-sha256_universal = "9b1bc036afa8519b23d3446f03ec8f0103c3a045a02051e749d6dbb7e6537fab"
+sha256_universal = "1015219c4560140e3b630e438753e0f7ec18ddc540b89adbeb55b056be24bdda"
 [download_url]
-universal = "https://dl.teamviewer.com/download/version_15x/update/15.84.8/TeamViewer.pkg"
+universal = "https://dl.teamviewer.com/download/version_15x/update/15.85.3/TeamViewer.pkg"
 
 [version_source]
 type = "vendor_json"

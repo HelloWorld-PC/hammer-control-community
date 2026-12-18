@@ -1,0 +1,28 @@
+# Generated from Installomator label "crisp" and Homebrew cask "crisp".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "crisp"
+name = "Crisp"
+bundle_id = "com.crisp.app"
+install_path = "/Applications/Crisp.app"
+installer_type = "dmg"
+expected_team_id = "HQHWD6JXX7"
+
+vendor = "Crisp"
+homepage_url = "https://crispmac.app/"
+category = "utility"
+tags = ["utility", "display", "menu-bar"]
+channel = "stable"
+self_updating = true
+min_os = "14.0"
+blocking_processes = ["Crisp"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/crisp.png"
+logo_sha256 = "8fe334106a23d1fa8637a3f23ad45152cc52599f4fd419bbef9410b43a4c315b"
+sha256_universal = "13150f9d925e29ae91a1320d5e60a7eb89bfa5ae2e229089f1fda8265173aa73"
+last_verified_at = "2026-12-18"
+[download_url]
+universal = "https://github.com/didriksg/Crisp/releases/download/v1.8.2/Crisp.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/crisp.json"
+json_pointer = "/version"

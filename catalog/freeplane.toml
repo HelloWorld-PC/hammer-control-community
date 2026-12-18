@@ -1,0 +1,26 @@
+# Generated from Installomator label "freeplane" and Homebrew cask "freeplane".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "freeplane"
+name = "Freeplane"
+bundle_id = "org.freeplane.launcher"
+install_path = "/Applications/Freeplane.app"
+installer_type = "dmg"
+expected_team_id = "CSHVD99Y7K"
+
+vendor = "Freeplane"
+homepage_url = "https://www.freeplane.org/"
+category = "productivity"
+tags = ["productivity", "mind-map", "notes"]
+channel = "stable"
+blocking_processes = ["Freeplane"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/freeplane.png"
+logo_sha256 = "24c86a0facbfc0fc2918d605327d34527b4772eef6f5afe727fc788a773fb81c"
+sha256_universal = "f6c8639cbe91ca431c84b44eb64ab0b3f984454ec0203e1132e49586265a2347"
+last_verified_at = "2026-12-18"
+[download_url]
+universal = "https://downloads.sourceforge.net/freeplane/Freeplane-1.13.3-apple.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/freeplane.json"
+json_pointer = "/version"

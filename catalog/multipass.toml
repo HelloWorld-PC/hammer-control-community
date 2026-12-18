@@ -1,0 +1,27 @@
+# Generated from Installomator label "multipass" and Homebrew cask "multipass".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "multipass"
+name = "Multipass"
+bundle_id = "com.canonical.multipassGui"
+install_path = "/Applications/Multipass.app"
+installer_type = "pkg"
+expected_team_id = "X4QN7LTP59"
+
+vendor = "Canonical"
+homepage_url = "https://multipass.run/"
+category = "developer_tool"
+tags = ["developer-tools", "virtualization", "ubuntu"]
+channel = "stable"
+min_os = "14.0"
+blocking_processes = ["Multipass"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/multipass.png"
+logo_sha256 = "47f7fcd6d824238918687ca541b813a8edb2c02db50b36e615c86c4441c03932"
+sha256_universal = "87bea28b67857eda23d61a5c5133dfd08da6bd082002d44585aa02bbb46dff0a"
+last_verified_at = "2026-12-18"
+[download_url]
+universal = "https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/multipass.json"
+json_pointer = "/version"

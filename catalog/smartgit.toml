@@ -1,0 +1,30 @@
+# Generated from Installomator label "smartgit" and Homebrew cask "smartgit".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "smartgit"
+name = "SmartGit"
+bundle_id = "com.syntevo.smartgit"
+install_path = "/Applications/SmartGit.app"
+installer_type = "dmg"
+expected_team_id = "PHMY45PTNW"
+
+vendor = "Syntevo"
+homepage_url = "https://www.smartgit.dev/"
+category = "developer_tool"
+tags = ["developer-tools", "git"]
+channel = "stable"
+install_mode = "update_only"
+min_os = "14.0"
+blocking_processes = ["SmartGit"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/smartgit.png"
+logo_sha256 = "9f6e81e5dbe00fab8eda12817689e66d047dff19a707f225990b075fedc6a90b"
+sha256_arm64 = "6671d1ae5c0faf47e4009d4eb8474a1379b058ba8674f9f77aa39795f3c34614"
+sha256_x86_64 = "570f9f13204614b9dcd449e1995357fc581f2655afa662ae6b29c529cb6b38b9"
+last_verified_at = "2026-12-18"
+[download_url]
+arm64 = "https://download.smartgit.dev/smartgit/smartgit-26_2_030-macos-arm64.dmg"
+x86_64 = "https://download.smartgit.dev/smartgit/smartgit-26_2_030-macos-x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/smartgit.json"
+json_pointer = "/version"

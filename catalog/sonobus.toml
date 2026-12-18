@@ -1,0 +1,27 @@
+# Generated from Installomator label "sonobus" and Homebrew cask "sonobus".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "sonobus"
+name = "SonoBus"
+bundle_id = "com.Sonosaurus.SonoBus"
+install_path = "/Applications/SonoBus.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "XCS435894D"
+
+vendor = "Sonosaurus"
+homepage_url = "https://sonobus.net/"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+blocking_processes = ["SonoBus"]
+pkg_receipt_id = "net.sonobus.pkg.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sonobus.png"
+logo_sha256 = "7542f5f1af4407c5eec4005a351be408b3c5dd6b878f23034fd1e2df976045e1"
+sha256_universal = "4ba6eff849973238f45e0a3538b90c9a2d64c0b001d62882d0d337f46e0ddaa9"
+last_verified_at = "2026-12-18"
+[download_url]
+universal = "https://sonobus.net/releases/sonobus-1.7.2-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sonobus.json"
+json_pointer = "/version"

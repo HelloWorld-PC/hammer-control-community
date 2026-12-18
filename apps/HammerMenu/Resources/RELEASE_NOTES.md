@@ -1,9 +1,5 @@
-# Hammer Control 0.4.9
+# Hammer Control 0.4.10
 
-### Updates
+### Fixed
 
-- The agent asks the control plane which ring this Mac is in and installs the versions approved for that ring.
-- Deferred updates show the macOS account that deferred them and the reason.
-- The Apps tab lists every known app with its manager badge.
-- The catalog covers 48 more apps, including ones that were deferred earlier.
-- Cleanup lists keep their dividers between rows.
+- The update window can read the package version again, so Enterprise updates install instead of stopping with "The Enterprise package version could not be read."

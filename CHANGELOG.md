@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.10] - 2026-12-18
+
+### Fixed
+
+- In-app Enterprise updates can read the package version again. The expand destination's parent folder was missing, so `pkgutil` failed and the update stopped with "The Enterprise package version could not be read."
+
 ## [0.4.9] - 2026-12-18
 
 ### Added

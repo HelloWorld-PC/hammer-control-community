@@ -41,6 +41,7 @@ export default defineConfig({
             { label: 'Security model', slug: 'concepts/security-model' },
             { label: 'Data boundary', slug: 'concepts/data-boundary' },
             { label: 'Deferrals and policy', slug: 'concepts/policy' },
+            { label: 'Rings and approvals', slug: 'concepts/rings' },
             { label: 'Catalog trust', slug: 'concepts/catalog-trust' },
           ],
         },

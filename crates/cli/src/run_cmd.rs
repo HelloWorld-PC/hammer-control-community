@@ -116,10 +116,21 @@ async fn run_macos(
         return Ok(());
     }
 
-    let source = match source {
-        Some(source) => source,
-        None => profile.catalog_url.as_deref().unwrap_or("catalog"),
+    let resolved = if source.is_none() {
+        crate::resolve::catalog_url(
+            profile.control_plane_url.as_deref(),
+            profile.ingest_token.as_deref(),
+        )
+        .await
+    } else {
+        None
     };
+    let resolved_source = source
+        .map(ToString::to_string)
+        .or(resolved)
+        .or_else(|| profile.catalog_url.clone())
+        .unwrap_or_else(|| "catalog".to_string());
+    let source = resolved_source.as_str();
     let catalog = catalog_load::load(
         source,
         catalog_key,

@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.11] - 2026-12-18
+
+### Added
+
+- Status reports carry the install source per app (`mdm`, `app_store`, `manual`, `vendor_updater`, `unknown`) and list duplicate bundle copies found on disk.
+- Status reports carry the current blocker per pending update: app running, call active, screen sharing or Focus.
+- The updater reports the underlying reason when a package version cannot be read, instead of only the generic message.
+
 ## [0.4.10] - 2026-12-18
 
 ### Fixed

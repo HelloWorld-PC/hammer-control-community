@@ -29,7 +29,8 @@ Each policy has a global approved version. A ring approval overrides it for the
 Macs in that ring, so a pilot ring can hold an older build while another ring
 takes the new one.
 
-A ring without its own approval follows the global approved version. Approving
+A ring without its own approval follows the global approved version, and so
+does a Mac that has not joined a ring yet. Approving
 a ring records the version, the admin and the time in the policy history.
 
 ## What the Mac installs

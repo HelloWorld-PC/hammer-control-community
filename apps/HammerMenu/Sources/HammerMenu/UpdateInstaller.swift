@@ -81,8 +81,15 @@ enum UpdateInstaller {
             throw UpdateInstallError(message: "macOS did not accept the installer. \(error.message)")
         }
 
-        guard let packageVersion = await packageVersion(at: destination) else {
-            throw UpdateInstallError(message: "The installer version could not be verified.")
+        let packageVersion: String
+
+        switch await PackageVersionReader.read(at: destination) {
+        case .success(let read):
+            packageVersion = read
+        case .failure(let error):
+            throw UpdateInstallError(
+                message: "The installer version could not be verified. \(error.detail)"
+            )
         }
 
         guard packageVersion == release.version else {
@@ -92,12 +99,6 @@ enum UpdateInstaller {
         }
 
         return destination
-    }
-
-    /// Expand the signed package and read its own version. This stops a signed
-    /// manifest from pointing at an older package with a newer version label.
-    static func packageVersion(at url: URL) async -> String? {
-        await PackageVersionReader.version(at: url)
     }
 
     private static func supports(_ minimum: String) -> Bool {

@@ -6,7 +6,19 @@ import Foundation
 /// `Distribution` for a product archive, so the package is expanded and both
 /// files are checked.
 public enum PackageVersionReader {
-    public static func version(at url: URL) async -> String? {
+    public enum Failure: Error, Sendable {
+        /// The package could not be expanded. The detail is safe to show.
+        case unreadable(String)
+
+        public var detail: String {
+            switch self {
+            case .unreadable(let detail):
+                return detail
+            }
+        }
+    }
+
+    public static func read(at url: URL) async -> Result<String, Failure> {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("hammer-update-\(UUID().uuidString)", isDirectory: true)
         let expanded = directory.appendingPathComponent("expanded", isDirectory: true)
@@ -24,7 +36,7 @@ public enum PackageVersionReader {
                 withIntermediateDirectories: true
             )
         } catch {
-            return nil
+            return .failure(.unreadable(error.localizedDescription))
         }
 
         let result = await ProcessRunner.run(
@@ -33,14 +45,35 @@ public enum PackageVersionReader {
             timeout: 120
         )
 
-        guard case .success = result else {
-            return nil
+        switch result {
+        case .failure(let error):
+            return .failure(.unreadable(error.message))
+        case .success:
+            break
         }
 
+        if let version = version(in: expanded) {
+            return .success(version)
+        }
+
+        return .failure(.unreadable("The package does not declare a version."))
+    }
+
+    public static func version(at url: URL) async -> String? {
+        switch await read(at: url) {
+        case .success(let version):
+            return version
+        case .failure:
+            return nil
+        }
+    }
+
+    private static func version(in expanded: URL) -> String? {
         let info = expanded.appendingPathComponent("PackageInfo")
 
-        if let xml = try? String(contentsOf: info, encoding: .utf8) {
-            return UpdateManifestPolicy.packageVersion(fromPackageInfo: xml)
+        if let xml = try? String(contentsOf: info, encoding: .utf8),
+           let version = UpdateManifestPolicy.packageVersion(fromPackageInfo: xml) {
+            return version
         }
 
         let distribution = expanded.appendingPathComponent("Distribution")

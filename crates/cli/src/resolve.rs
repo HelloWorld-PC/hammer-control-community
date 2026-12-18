@@ -3,7 +3,6 @@
 //! The managed profile carries one catalog URL. A ring-aware control plane can
 //! return a catalog pinned to the approved versions for this Mac's ring.
 
-#[cfg(target_os = "macos")]
 pub async fn catalog_url(base: Option<&str>, token: Option<&str>) -> Option<String> {
     use std::time::Duration;
 
@@ -37,9 +36,4 @@ pub async fn catalog_url(base: Option<&str>, token: Option<&str>) -> Option<Stri
         .and_then(|value| value.as_str())
         .filter(|value| !value.is_empty())
         .map(ToString::to_string)
-}
-
-#[cfg(not(target_os = "macos"))]
-pub async fn catalog_url(_base: Option<&str>, _token: Option<&str>) -> Option<String> {
-    None
 }

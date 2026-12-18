@@ -15,6 +15,7 @@ mod pq_report_cmd;
 #[cfg(target_os = "macos")]
 mod profile;
 mod report_cmd;
+#[cfg(target_os = "macos")]
 mod resolve;
 mod run_cmd;
 #[cfg(target_os = "macos")]

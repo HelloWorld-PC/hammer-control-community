@@ -8,6 +8,7 @@ mod doctor_cmd;
 mod install_cmd;
 mod license_cmd;
 mod logging;
+mod resolve;
 mod os;
 mod pq_cmd;
 #[cfg(target_os = "macos")]

@@ -34,7 +34,7 @@ The profile is optional. Missing keys keep their defaults.
 | `control_plane_url` | string | none | Hammer Control base URL for status reporting |
 | `ingest_token` | string | none | API token with the `ingest` scope, bound to the environment |
 
-`allowed_apps` and `blocked_apps` match ids or display names, case-insensitively. A blocked app always wins over an allowed one. `catalog_url` is used only when `--catalog` is omitted; an explicitly passed `--catalog` wins.
+`allowed_apps` and `blocked_apps` match ids or display names, case-insensitively. A blocked app always wins over an allowed one. `catalog_url` is used only when `--catalog` is omitted; an explicitly passed `--catalog` wins. When `control_plane_url` and `ingest_token` are also set, `run` asks the control plane for the catalog for this Mac's ring first and falls back to `catalog_url` when the answer is unavailable.
 
 `catalog_pq_public_key` is trusted like the embedded release key because the profile is root-owned and managed by the MDM. It lets the control plane publish a per-environment catalog with approved versions and rollbacks. The key is added to the trusted set, so the embedded key still verifies the upstream catalog. Both the engine and the root helper read it from the managed profile.
 

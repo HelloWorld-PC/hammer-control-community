@@ -13,7 +13,7 @@ About five minutes from a clone to your first `plan`.
   <TabItem label="From source">
     ```sh
     git clone https://github.com/HelloWorld-PC/hammer-control-community
-    cd hammer-control
+    cd hammer-control-community
     cargo build -p hammer-control -p hammer-control-helper
     BIN=./target/debug/hammer-control
     ```
@@ -22,9 +22,9 @@ About five minutes from a clone to your first `plan`.
     ```sh
     HAMMER_CONTROL_PQ_PUBKEY="$(cat catalog/catalog.pub)" \
       cargo build --release -p hammer-control -p hammer-control-helper
-    UNIVERSAL=1 packaging/build-hammer-control-pkg.sh 0.3.8
-    # install HammerControl-0.3.8.pkg, then deliver the managed profile
-    BIN=/usr/local/bin/hammer-control
+    UNIVERSAL=1 packaging/build-hammer-control-pkg.sh 0.4.11
+    # install HammerControl-Community-0.4.11.pkg, then deliver the managed profile
+    BIN=/usr/local/bin/hammer-control-community
     ```
   </TabItem>
   <TabItem label="No helper">
@@ -57,7 +57,7 @@ Debug builds can use the committed key with `--catalog-key catalog/catalog.pub`.
 ```
 
 ```text
-state: /Users/you/Library/Application Support/hammer-control/state.json
+state: /Users/you/Library/Application Support/hammer-control-community/state.json
 policy: 3 deferrals, 5 day deadline, 300s countdown, quiet 19:00-8:00
 console: you
 
@@ -94,7 +94,7 @@ Without the helper, into `~/Applications`:
 "$BIN" status --json
 ```
 
-The state file is `~/Library/Application Support/hammer-control/state.json`. Jamf Extension Attributes read the same JSON; see [Jamf deployment](/guides/jamf/).
+The installed pkg stores state in `~/Library/Application Support/hammer-control-<edition>/state.json`. Jamf Extension Attributes read the same JSON; see [Jamf deployment](/guides/jamf/).
 
 <Aside type="tip" title="Plan before you install">
   `plan` is the same decision `run` makes, with no side effects. Use it to preview a catalog change, a profile change or a new Mac before you let `run` touch anything.

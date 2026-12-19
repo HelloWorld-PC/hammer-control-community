@@ -41,7 +41,7 @@ import { Aside, Card, CardGrid, TabItem, Tabs } from '@astrojs/starlight/compone
 
 ```console title="hammer-control plan"
 $ hammer-control plan --catalog catalog/catalog.json
-state: ~/Library/Application Support/hammer-control/state.json
+state: ~/Library/Application Support/hammer-control-community/state.json
 policy: 3 deferrals · 5 day deadline · 300s countdown
 console: marios
 
@@ -110,8 +110,8 @@ The catalog is the trust root: every entry names the app, its bundle ID, its dow
   <TabItem label="Release binaries">
     ```sh
     # macOS universal: Apple Silicon and Intel
-    curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/hammer-control-v0.3.8-macos-universal.tar.gz
-    tar xzf hammer-control-v0.3.8-macos-universal.tar.gz
+    curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/latest/download/hammer-control-v0.4.11-macos-universal.tar.gz
+    tar xzf hammer-control-v0.4.11-macos-universal.tar.gz
     ./hammer-control --help
     ```
 
@@ -146,6 +146,9 @@ Safari is intentionally excluded: it updates with macOS. Mac App Store apps are 
 <CardGrid>
   <Card title="First run" icon="rocket">
     [Quickstart](/getting-started/quickstart/) takes a clone to a verified `plan` in about five minutes.
+  </Card>
+  <Card title="Use the app" icon="laptop">
+    [Mac app](/guides/mac-app/) covers updates, activity, apps, health, utilities and device details.
   </Card>
   <Card title="Roll it out" icon="puzzle">
     [Jamf deployment](/guides/jamf/) covers the pkg, launchd jobs, the managed profile and Extension Attributes.

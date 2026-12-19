@@ -59,7 +59,7 @@ The macOS adapter makes a best-effort check for Focus mode and a presentation ho
 
 ## State
 
-State lives at `~/Library/Application Support/hammer-control/state.json` and is written atomically. A malformed file is an error, so a failed write cannot silently lose deferrals.
+State lives at `~/Library/Application Support/hammer-control-<edition>/state.json` and is written atomically. A malformed file is an error, so a failed write cannot silently lose deferrals.
 
 The state stores, per app:
 

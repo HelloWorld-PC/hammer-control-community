@@ -13,7 +13,7 @@ prompts with [swiftDialog](https://github.com/swiftDialog/swiftDialog) and
 installs updates with as little root as possible. The core is OS agnostic, so
 Windows and Linux can follow the Mac through their own adapters.
 
-> **Status.** The catalog is ML-DSA-65 signed and covers more than 550 Mac
+> **Status.** The catalog is ML-DSA-65 signed and covers more than 750 Mac
 > apps. `check`, `plan`, `run` with swiftDialog deferrals, `status --json`,
 > `report`, `pq-report`, posture and device activity, the MacBook handoff link,
 > user-mode and helper installs, the managed profile, Jamf Pro and Jamf Now
@@ -115,6 +115,8 @@ Full docs: <https://docs.hammercontrol.com/>
 - [Catalog format](https://docs.hammercontrol.com/reference/catalog-format/)
 - [No-root mode](https://docs.hammercontrol.com/guides/no-root/)
 - [Jamf deployment](https://docs.hammercontrol.com/guides/jamf/)
+- [Mac app](https://docs.hammercontrol.com/guides/mac-app/)
+- [Utilities](https://docs.hammercontrol.com/guides/utilities/)
 - [Troubleshooting](https://docs.hammercontrol.com/troubleshooting/)
 - [Security model](https://docs.hammercontrol.com/concepts/security-model/)
 - [Architecture](https://docs.hammercontrol.com/reference/architecture/)

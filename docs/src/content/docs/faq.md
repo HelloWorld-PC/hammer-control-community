@@ -49,7 +49,7 @@ Set `version_source` to `fixed_url` and point it at a versioned artifact. Most e
 
 ## Is the release signed?
 
-The archive has a checksum, a cosign keyless signature and build provenance. It does **not** have a Developer ID signature or a notarized pkg yet. [Verify a release](/getting-started/verify/) and [Security model](/concepts/security-model/) cover the difference.
+The archive has a checksum, a cosign keyless signature and build provenance. The release pkg is Developer ID signed and notarized. [Verify a release](/getting-started/verify/) and [Security model](/concepts/security-model/) cover the difference.
 
 ## Does it work on Linux or Windows?
 

@@ -213,5 +213,61 @@ class CheckReportTests(unittest.TestCase):
         self.assertIsNone(refresh.age_days(None, date(2026, 12, 13)))
 
 
+class RuneRefreshTests(unittest.TestCase):
+    def test_updates_both_architectures_from_the_release_manifest(self) -> None:
+        from unittest import mock
+
+        entry = """id = "rune"
+name = "Rune"
+bundle_id = "dev.rune"
+install_path = "/Applications/Rune.app"
+installer_type = "dmg"
+expected_team_id = "YYZRWD888J"
+sha256_arm64 = "1111111111111111111111111111111111111111111111111111111111111111"
+sha256_x86_64 = "2222222222222222222222222222222222222222222222222222222222222222"
+
+[download_url]
+arm64 = "https://github.com/unstablebuild/rune/releases/download/v1.4.0/Rune-v1.4.0-darwin-arm64.dmg"
+x86_64 = "https://github.com/unstablebuild/rune/releases/download/v1.4.0/Rune-v1.4.0-darwin-amd64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/unstablebuild/rune/releases/latest"
+json_pointer = "/tag_name"
+"""
+        responses = {
+            "https://api.github.com/repos/unstablebuild/rune/releases/latest": {
+                "tag_name": "v1.5.0",
+                "published_at": "2027-01-02T10:00:00Z",
+            },
+            "https://github.com/unstablebuild/rune/releases/download/v1.5.0/manifest-darwin-arm64.json": {
+                "sha256": "a" * 64
+            },
+            "https://github.com/unstablebuild/rune/releases/download/v1.5.0/manifest-darwin-amd64.json": {
+                "sha256": "b" * 64
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "rune.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            try:
+                with mock.patch.object(
+                    refresh, "fetch_json", side_effect=lambda url: responses[url]
+                ), mock.patch.object(refresh, "exists", return_value=True):
+                    changed = refresh.refresh_rune()
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 5)
+        self.assertIn("Rune-v1.5.0-darwin-arm64.dmg", text)
+        self.assertIn("Rune-v1.5.0-darwin-amd64.dmg", text)
+        self.assertIn(f'sha256_arm64 = "{"a" * 64}"', text)
+        self.assertIn(f'sha256_x86_64 = "{"b" * 64}"', text)
+        self.assertIn('published_at = "2027-01-02"', text)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -293,6 +293,37 @@ def refresh_drawio() -> int:
     return changed
 
 
+def refresh_rune() -> int:
+    data = fetch_json("https://api.github.com/repos/unstablebuild/rune/releases/latest")
+    version = str(data.get("tag_name") or "").removeprefix("v")
+    if not version:
+        raise SystemExit("rune release has no tag")
+    path = CATALOG / "rune.toml"
+    changed = 0
+    for arch in ("arm64", "x86_64"):
+        asset_arch = "amd64" if arch == "x86_64" else arch
+        url = (
+            "https://github.com/unstablebuild/rune/releases/download/"
+            f"v{version}/Rune-v{version}-darwin-{asset_arch}.dmg"
+        )
+        if not exists(url):
+            raise SystemExit(f"rune release has no {arch} dmg: {url}")
+        manifest = fetch_json(
+            "https://github.com/unstablebuild/rune/releases/download/"
+            f"v{version}/manifest-darwin-{asset_arch}.json"
+        )
+        digest = str(manifest.get("sha256") or "")
+        if not valid_sha256(digest):
+            raise SystemExit(f"rune manifest has no sha256 for {arch}")
+        changed += update(path, "download_url", arch, url)
+        changed += update_top_level(path, f"sha256_{arch}", digest)
+    published = str(data.get("published_at") or "")[:10]
+    if published:
+        changed += update_top_level(path, "published_at", published)
+    print(f"rune: {version}")
+    return changed
+
+
 def update_download_urls(path: Path, cask: dict) -> int:
     """Update every architecture URL the entry already has."""
     urls = download_urls_for(cask, None)
@@ -439,6 +470,7 @@ def main(argv: list[str] | None = None) -> int:
         ("cursor", refresh_cursor, {"cursor"}),
         ("sublime", refresh_sublime, {"sublime-text"}),
         ("draw.io", refresh_drawio, {"draw.io"}),
+        ("rune", refresh_rune, {"rune"}),
     ]
     for name, refresher, app_ids in refreshers:
         try:

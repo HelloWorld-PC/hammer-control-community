@@ -1,11 +1,17 @@
 name: Publish crates
 
 on:
+  push:
+    tags: ["v*.*.*"]
   workflow_dispatch:
 
 permissions:
   contents: read
   id-token: write # trusted publishing
+
+concurrency:
+  group: publish-crates-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -36,4 +42,7 @@ jobs:
             hammer-control
           do
             cargo publish --locked -p "$crate"
+            if [ "$crate" != "hammer-control" ]; then
+              sleep 30
+            fi
           done

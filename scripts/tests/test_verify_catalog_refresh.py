@@ -16,7 +16,7 @@ def catalog(*apps: dict, signature: str | None = "c2lnbmF0dXJl") -> dict:
         "manifest": {"schema_version": 1, "apps": list(apps)},
     }
     if signature is not None:
-        document["signature"] = signature
+        document["ml_dsa_65"] = signature
     return document
 
 
@@ -146,6 +146,12 @@ class GateTests(unittest.TestCase):
             before, after, url_checker=lambda _url: "served an HTML page"
         )
         self.assert_refused(result, "live_check_failed")
+
+    def test_a_signature_field_is_also_accepted(self) -> None:
+        before = catalog(app())
+        after = catalog(app())
+        after["signature"] = after.pop("ml_dsa_65")
+        self.assert_ok(gate.verify(before, after, url_checker=lambda _url: None))
 
     def test_missing_signature_is_refused(self) -> None:
         before = catalog(app())

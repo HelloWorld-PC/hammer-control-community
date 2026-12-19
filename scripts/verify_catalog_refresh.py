@@ -214,7 +214,7 @@ def verify(
                 f"{schema_version(base)} -> {schema_version(head)}",
             )
         )
-    if not head.get("signature"):
+    if not (head.get("ml_dsa_65") or head.get("signature")):
         result.violations.append(
             Violation("missing_signature", None, "the refreshed catalog is not signed")
         )

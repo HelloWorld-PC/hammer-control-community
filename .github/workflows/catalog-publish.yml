@@ -1,0 +1,80 @@
+name: catalog publish
+
+# Keep the release catalog asset in step with main. The control plane fetches
+# releases/latest/download/catalog.json hourly, so merged catalog changes must
+# reach the latest release without waiting for the next version tag.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: catalog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - name: Sign and verify the release catalog
+        env:
+          PQ_KEY_CONTENT: ${{ secrets.HAMMER_CONTROL_PQ_KEY }}
+          PQ_PUB_CONTENT: ${{ vars.HAMMER_CONTROL_PQ_PUBKEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PQ_KEY_CONTENT" ]; then
+            echo "HAMMER_CONTROL_PQ_KEY is not set" >&2
+            exit 1
+          fi
+          if [ -z "$PQ_PUB_CONTENT" ]; then
+            echo "HAMMER_CONTROL_PQ_PUBKEY is not set" >&2
+            exit 1
+          fi
+          umask 077
+          pq="$RUNNER_TEMP/pq.key"
+          pqpub="$RUNNER_TEMP/pq.pub"
+          trap 'rm -f "$pq" "$pqpub"' EXIT
+          printf '%s' "$PQ_KEY_CONTENT" > "$pq"
+          printf '%s' "$PQ_PUB_CONTENT" > "$pqpub"
+          chmod 600 "$pq" "$pqpub"
+          PQ_KEY="$pq" PQ_PUB="$pqpub" scripts/release-catalog-sign.sh dist/catalog.json
+          cp "$pqpub" dist/catalog.pub
+      - name: Upload to the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || true)
+          if [ -z "$tag" ]; then
+            echo "no published release; skipping catalog upload" >&2
+            exit 0
+          fi
+          if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "latest release tag '$tag' is not a version tag; skipping" >&2
+            exit 0
+          fi
+          gh release upload "$tag" dist/catalog.json dist/catalog.pub --clobber \
+            --repo "$GITHUB_REPOSITORY"
+      - name: Summary
+        run: |
+          set -euo pipefail
+          sha=$(shasum -a 256 dist/catalog.json | awk '{print $1}')
+          {
+            echo "### Release catalog published"
+            echo
+            echo "- SHA-256: \`$sha\`"
+            echo "- Apps: \`$(python3 -c "import json;print(len(json.load(open('dist/catalog.json'))['manifest']['apps']))")\`"
+          } >> "$GITHUB_STEP_SUMMARY"

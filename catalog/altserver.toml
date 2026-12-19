@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/altserver.png"
 logo_sha256 = "876205a6927c555ed2346b29caaac51368e10cf96c42714f5bff4f141bbd8b3f"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "eafecbb73073a0178c5069b5a59e193a2891b311b08e50acbd3358792dd87927"
+sha256_universal = "6de92c06e30c499f812a149909080944dfd36b25f63827894164ab4c2f886fad"
 [download_url]
-universal = "https://cdn.altstore.io/file/altstore/altserver/1_8_6.zip"
+universal = "https://cdn.altstore.io/file/altstore/altserver/1_8_7.zip"
 
 [version_source]
 type = "vendor_json"

@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/orion.png"
 logo_sha256 = "9a676481523017bf772b3195131d47e3daa2fba5d072b5e124fbbd0529dadfaf"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "ae1575787cd9d1bb1fb1e9c0069e601aad92ae2b9adc02a8e1dee9e7dd6a88ce"
+sha256_universal = "c81e81386e8fc7c6a96c911c59d01a2de68ea36c1a80f4ea6d4be795aecc441f"
 [download_url]
-universal = "https://cdn.kagi.com/updates/26_0/153.zip"
+universal = "https://cdn.kagi.com/updates/26_0/154.zip"
 
 [version_source]
 type = "vendor_json"

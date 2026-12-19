@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hex.png"
 logo_sha256 = "77e6da0272dfeb396b8dcc1523d3605074ff2b5386e1fc778672cdb72eb90892"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "6241d7bba6169257c976c7f01a5d292b45a529664a6d2d20321d8548ac62e27d"
+sha256_arm64 = "f5b8b9ea991d14a2d23e3df613ea1f73983e5f59642463fa598a1a4c4f8010e5"
 [download_url]
-arm64 = "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-macos-arm64.dmg"
+arm64 = "https://github.com/anomalyco/hex/releases/download/v3.9.1/hex-3.9.1-macos-arm64.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aws-vpn-client.png"
 logo_sha256 = "e2df893f29a885db3f94d402227e24e748c2b80ba33289d7353f2a61b729469c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "6a205986dc615bced15f5a868b6bb91afb44047ac211f1ee72a8b78b5910caf1"
-sha256_x86_64 = "a3fc017835501fa503e295ce478ea63c00b9531bdcb37977a93cb9ac3d70eba4"
+sha256_arm64 = "7e840e7a40dc26482f40724251421477f1d12c4345f1db3de9afed4d27c55b43"
+sha256_x86_64 = "7f9ca3cbde67d50cee75e1e0a36bf894915a5ffd756c7e8e43e0f2d1f7e010e6"
 [download_url]
-arm64 = "https://d3c4iklh14o4hj.cloudfront.net/OSX_ARM64/6.3.3/AWS_VPN_Client_ARM64.pkg"
-x86_64 = "https://d3c4iklh14o4hj.cloudfront.net/OSX/6.3.3/AWS_VPN_Client.pkg"
+arm64 = "https://d3c4iklh14o4hj.cloudfront.net/OSX_ARM64/6.4.0/AWS_VPN_Client_ARM64.pkg"
+x86_64 = "https://d3c4iklh14o4hj.cloudfront.net/OSX/6.4.0/AWS_VPN_Client.pkg"
 
 [version_source]
 type = "vendor_json"

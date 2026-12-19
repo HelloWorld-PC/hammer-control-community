@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/trae.png"
 logo_sha256 = "53470eb268321198325876531297ca17f8b242ef0802e42da7c9683bccdba0f1"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "12b1160a512d14c4239703aec6d4eb28056be524ff8004991d87d6c502508861"
-sha256_x86_64 = "bf80707312ba96d4d3ddc841b2329745d0c61d86dd667b6685ff5558cbc8107e"
+sha256_arm64 = "5c300c75d3d6beb2d4275176f443b4f79e0501e201ad63693e14df493935124b"
+sha256_x86_64 = "7a954939b23ef6faf39e06e910c4801e52b8134cdd417175b09c9b34aeb1ff33"
 [download_url]
-arm64 = "https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.106769/darwin/TRAE-darwin-arm64.dmg"
-x86_64 = "https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.106769/darwin/TRAE-darwin-x64.dmg"
+arm64 = "https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.119966/darwin/TRAE-darwin-arm64.dmg"
+x86_64 = "https://lf-cdn.trae.ai/obj/trae-ai-us/pkg/app/releases/stable/2.3.119966/darwin/TRAE-darwin-x64.dmg"
 
 [version_source]
 type = "vendor_json"

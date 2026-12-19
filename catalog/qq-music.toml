@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "music"]
 channel = "stable"
 
-sha256_universal = "f2d68151ff27ba1a19adfc6d9c259f2cbebf80b50854daad5419204fdb3b6e2b"
-last_verified_at = "2026-12-13"
+sha256_universal = "c2d4f06307ae87e11de131d4cf123bc7261c074084f941b036d26ef69fe158fb"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qq-music.png"
 logo_sha256 = "80f2fc15f48e8355c14038af55133af4711bbc83db0acdd0bbb9b627fd23503d"
 [download_url]
-universal = "https://c.y.qq.com/cgi-bin/file_redirect.fcg?bid=dldir&file=ecosfile%2Fmusic_clntupate%2Fmac%2Fother%2FQQMusicMac11.11.0Build01.dmg&sign=1-97dc0b7931e0d589c76abba60534e1181cba0fbbc1b9215f2c1a7155f57fad3a-6af1327a"
+universal = "https://c.y.qq.com/cgi-bin/file_redirect.fcg?bid=dldir&file=ecosfile%2Fmusic_clntupate%2Fmac%2Fother%2FQQMusicMac11.12.0Build01.dmg&sign=1-0c58d5cc333cbb8768a0b6329cf28434a3ea19671274a416d1f3e64a8f27d73f-6b24d923"
 
 [version_source]
 type = "vendor_json"

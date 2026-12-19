@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/textexpander.png"
 logo_sha256 = "572b4885b9c4c10f4385e72a4d12fddca0e824a9ba75af49fc87540955cd2195"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "c4bf220e40b48170d272e586514535ba56f77365ec0b59addb78ea4a020c1b1e"
+sha256_universal = "b1bb80c692000b96ccf04a2bd3f6c1bc80052ed1a294ae4f387c375edd4c92d4"
 [download_url]
-universal = "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg"
+universal = "https://cdn.textexpander.com/electron-mac/908.7.999/TextExpander_8.7.dmg"
 
 [version_source]
 type = "vendor_json"

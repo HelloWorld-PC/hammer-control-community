@@ -6,8 +6,8 @@ installer_type = "dmg"
 expected_team_id = "UZEUFB4N53"
 blocking_processes = ["draw.io"]
 
-published_at = "2026-12-03"
-last_verified_at = "2026-12-13"
+published_at = "2026-12-15"
+last_verified_at = "2026-12-19"
 vendor = "JGraph"
 homepage_url = "https://www.drawio.com/"
 release_notes_url = "https://github.com/jgraph/drawio-desktop/releases"
@@ -21,7 +21,7 @@ logo_sha256 = "490ef5f7f0f534de7df6daaca9188229f122871b589df3a6bec33c25f1df78e6"
 
 sha256_universal = "d946eaad93ab51250d02a53e8fc521c700e974977166f7fe7184b94afc40fb18"
 [download_url]
-universal = "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-universal-32.8.0.dmg"
+universal = "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-universal-32.8.8.dmg"
 
 [version_source]
 type = "redirect_header"

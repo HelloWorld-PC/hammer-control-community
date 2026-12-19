@@ -11,13 +11,13 @@ category = "security_agent"
 tags = ["security", "mfa", "identity"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/okta-verify.png"
 logo_sha256 = "759c0c5d6ebc0013a88742c7e1174b6aafe03f3abe4063296f61a8031e6cbf64"
 
-sha256_universal = "4ad017f9d85d6a498f70ee19aee5bd2ffcc61168886e1af0574470500d13d7e2"
+sha256_universal = "8e8d3be25bb9134c667bfe671332faf98fb68a446091c98d3506c9e3894346d7"
 [download_url]
-universal = "https://okta.okta.com/artifacts/OKTA_VERIFY_MACOS/9.75.2/OktaVerify-9.75.2-6725-87fbfe5.pkg"
+universal = "https://okta.okta.com/artifacts/OKTA_VERIFY_MACOS/9.76.1/OktaVerify-9.76.1-6826-6d4a372.pkg"
 
 [version_source]
 type = "vendor_json"

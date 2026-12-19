@@ -11,15 +11,15 @@ category = "developer_tool"
 tags = ["developer-tools", "git"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gitkraken.png"
 logo_sha256 = "0bbec5da1edf36a9c2d68be286555af390abbe3da574661a4fe0102a9540b369"
 
-sha256_arm64 = "59d4c439fa3372f7a5dd93975af047d1dc0e63bb633a69a3dded310c219bb967"
-sha256_x86_64 = "eaa8b37af8bf52a14782b1cc8496642fe4db3ad15e167e05732da32c567ad33b"
+sha256_arm64 = "b8e4f1b2d438e483d8850619afb7d7cc65a89e9bc6ffd29ea50bbbd81513a413"
+sha256_x86_64 = "ff9318326404a30252cdfc033b1de9a0964d8721f06477512a3463b6f0560c51"
 [download_url]
-arm64 = "https://api.gitkraken.dev/releases/production/darwin/arm64/12.7.1/GitKraken-v12.7.1.zip"
-x86_64 = "https://api.gitkraken.dev/releases/production/darwin/x64/12.7.1/GitKraken-v12.7.1.zip"
+arm64 = "https://api.gitkraken.dev/releases/production/darwin/arm64/12.8.0/GitKraken-v12.8.0.zip"
+x86_64 = "https://api.gitkraken.dev/releases/production/darwin/x64/12.8.0/GitKraken-v12.8.0.zip"
 
 [version_source]
 type = "vendor_json"

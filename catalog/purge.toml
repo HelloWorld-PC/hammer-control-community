@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "cache", "cleanup"]
 channel = "stable"
 
-sha256_universal = "1a5b240afbb325e7966a3db8676778497f1c8b5d82397b323d6810b08d42bf1b"
-last_verified_at = "2026-12-13"
+sha256_universal = "b881518c742f5cd6f248fdeb314ed97af778e713e845663b68bfdfee9951ecc0"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/purge.png"
 logo_sha256 = "7c9fd37765abb11b4d2e66888ca09eb0c6dc6b41ee52d71c0a5d3d637c344132"
 [download_url]
-universal = "https://github.com/jithin-sabu/purge-app/releases/download/v1.21.1/Purgev1.21.1.dmg"
+universal = "https://github.com/jithin-sabu/purge-app/releases/download/v1.22.0/Purgev1.22.0.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -11,12 +11,12 @@ category = "developer_tool"
 tags = ["developer-tools", "keyboard", "firmware"]
 channel = "stable"
 
-sha256_universal = "0a051496d914d588a756ee4be2ee8aa03dc9d5d328733012e6f06fea4f425d08"
-last_verified_at = "2026-12-13"
+sha256_universal = "41df050d29e1eba3191afaf00abbbd6cd8ccdc517111eed80860c8ea72af8246"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qmk-toolbox.png"
 logo_sha256 = "58c078b6bc30fe35f3b2672918014fd8e85165e175aa2593659140b49334392b"
 [download_url]
-universal = "https://github.com/qmk/qmk_toolbox/releases/download/0.3.4/QMK.Toolbox.app.zip"
+universal = "https://github.com/qmk/qmk_toolbox/releases/download/0.5.0/qmk_toolbox-macOS.app.zip"
 
 [version_source]
 type = "vendor_json"

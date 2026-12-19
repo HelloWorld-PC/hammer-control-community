@@ -7,8 +7,8 @@ install_mode = "update_only"
 expected_team_id = "7Z6EMTD2C6"
 blocking_processes = ["Wireshark"]
 
-published_at = "2026-12-02"
-last_verified_at = "2026-12-13"
+published_at = "2026-12-16"
+last_verified_at = "2026-12-19"
 vendor = "Wireshark Foundation"
 homepage_url = "https://www.wireshark.org/"
 support_url = "https://www.wireshark.org/#support"
@@ -19,9 +19,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wireshark.png"
 logo_sha256 = "5a525e90a145b40e247a8870cc3d3f4d20ff62e08ad6bcfb58f638754e61a871"
 
-sha256_universal = "a4545aa5d53239ffe5ade902ccb016fe178bd7f80bf917e60482b0c23168bb4a"
+sha256_universal = "9f2eb88e41793003f82b72774d0bfaa5626a37b0a740175722559d054cc2e53b"
 [download_url]
-universal = "https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg"
+universal = "https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.1.dmg"
 
 [version_source]
 type = "sparkle_feed"

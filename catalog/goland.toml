@@ -15,13 +15,13 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/goland.png"
 logo_sha256 = "08cdec0fa908210f156da8bc98af68b199a63ecf0ad1a4f665471df57142f334"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "352fcc04f48ff02c555135eaab302c0c933a68a9fb7c8b5c050a29505db50262"
-sha256_x86_64 = "154c4d186e7b145d10888fa59c7fbe6938877a08f9804efe8e6c617003900ef8"
+sha256_arm64 = "940c0a160cab3a9b8be21c1c69bb487b67949d704c168e3306307811d451d633"
+sha256_x86_64 = "33e8f2cc8651d380e5a0bd7c0edf286890606982461a7f2eb51125163c45dfc7"
 [download_url]
-arm64 = "https://download.jetbrains.com/go/goland-2026.3.1-aarch64.dmg"
-x86_64 = "https://download.jetbrains.com/go/goland-2026.3.1.dmg"
+arm64 = "https://download.jetbrains.com/go/goland-2026.3.2-aarch64.dmg"
+x86_64 = "https://download.jetbrains.com/go/goland-2026.3.2.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/discord-canary.png"
 logo_sha256 = "2e592f9d56e768fa5fd0f046a7f863852562adc981bfa63a9d057eaef5bbf19b"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "63f96c0f1fe88878a5f243ec295f1438f46e43ebbb5c38f16e3a84a6f5d2603c"
+sha256_universal = "3d67432a1c3c76a43a1ccf6ebc4e19e3c289f925cda7784334542dd37011450f"
 [download_url]
-universal = "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1660/DiscordCanary.dmg"
+universal = "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1677/DiscordCanary.dmg"
 
 [version_source]
 type = "vendor_json"

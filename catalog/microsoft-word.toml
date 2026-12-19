@@ -12,13 +12,13 @@ category = "productivity"
 tags = ["productivity", "office", "word-processing"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-word.png"
 logo_sha256 = "53c9919c6c09ce3f6ed5e70ade3182eec83d3774289c0e1661089118d1b5ed4a"
 
-sha256_universal = "f2dc3db649e32e9bc21117165a756215773ed912b79adfd0b246473ae0a37e46"
+sha256_universal = "6dff7cede4b95457b3fe0a4cd2cae45a84e58eae0dd0781011759cff06bfecf9"
 [download_url]
-universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Word_16.115.26112915_Installer.pkg"
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Word_16.118.26121439_Installer.pkg"
 
 [version_source]
 type = "vendor_json"

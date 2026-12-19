@@ -7,7 +7,7 @@ install_path = "/Applications/Raycast.app"
 installer_type = "dmg"
 expected_team_id = "SY64MV22J9"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "Raycast"
 homepage_url = "https://raycast.com/"
 support_url = "https://manual.raycast.com/"
@@ -18,9 +18,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/raycast.png"
 logo_sha256 = "ea2a0fac72608bd3197bcf8f2527c897bfbc42d6c4120c62aee07b2f366b72b1"
 
-sha256_arm64 = "708fdb9fff408f9d69bb3b5afbd1cf7378b5f79ba99701e864328c5520b4ee48"
+sha256_arm64 = "8c6d8b8e03d3b66b9f1cad9bd9cb4ab9e16846ec3e17ddb1255762c2ba93369d"
 [download_url]
-arm64 = "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.16.2.0"
+arm64 = "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.18.1.0"
 
 [version_source]
 type = "vendor_json"

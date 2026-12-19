@@ -15,13 +15,13 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rider.png"
 logo_sha256 = "b388ac336076994354daaaa3537b790e5deaa0221e76cb0bc9b6766ccf9e37bf"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "47a55d620ed21e92b98a9cabec6c1112e5b7d503a053809a58f189dd759283f3"
-sha256_x86_64 = "8af81ffdb5ec225f0862ab2e039a208ffa3fcd8fd39e93f4d792da6c72ae9680"
+sha256_arm64 = "a81343a8ea95f2733638ce467e794b7add667f1c8ae33886a43b718a85b496f6"
+sha256_x86_64 = "560951ddb90bae9d7646a101017c2adbc700f1ec2730fc9dc1d7343dd0d3c51a"
 [download_url]
-arm64 = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1-aarch64.dmg"
-x86_64 = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1.dmg"
+arm64 = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2-aarch64.dmg"
+x86_64 = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.dmg"
 
 [version_source]
 type = "vendor_json"

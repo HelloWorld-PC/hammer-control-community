@@ -12,13 +12,13 @@ category = "productivity"
 tags = ["productivity", "office", "presentation"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-powerpoint.png"
 logo_sha256 = "df9cd692a95c3cdd59489a70bb734c1060850f0531177a45113a1ccfdbd5bcb6"
 
-sha256_universal = "2a2fd7390ce68d3c03b767f4371da97dccdc9060cfc36e0342e669f1bdd76e2b"
+sha256_universal = "efe47a0da9fd2d253be2d7cde5dac2f13ecdd8e8fb25bb02917dede060517835"
 [download_url]
-universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_PowerPoint_16.115.26112915_Installer.pkg"
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_PowerPoint_16.118.26121439_Installer.pkg"
 
 [version_source]
 type = "vendor_json"

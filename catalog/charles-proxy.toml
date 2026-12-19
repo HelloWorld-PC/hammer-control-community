@@ -14,11 +14,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/charles-proxy.png"
 logo_sha256 = "6bf14e0827d50892d7275381e20d84ade440d4123a9db288f8186503a8bf545c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "c6f08d40d39fc865b0d4e4989f89c428f43ba25b0e5404c7943bd981317ff0d2"
+sha256_universal = "e8a6a54b60fdd9fd8b60adae8007487edd98bcdb51c90e97d07694ff84a29e8d"
 [download_url]
-universal = "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg"
+universal = "https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4.dmg"
 
 [version_source]
 type = "vendor_json"

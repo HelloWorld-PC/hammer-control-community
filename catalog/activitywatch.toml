@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/activitywatch.png"
 logo_sha256 = "2fb254a53105a44a7b61b894dc9f748e6b4d86d7ce9856209c170718efe2e3ed"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "5462f3b90f9e1c0352061888d5f041029abb2ccfbe05e42c6dc63d91ff26bd4a"
-sha256_x86_64 = "6560ab224e21f004cc8b1b9cf0db523810cf00477a04aab9d5baf831076d18fe"
+sha256_arm64 = "a155559a68db6d696f3f0c0969802d276713413959d445985e383ffabe923f4e"
+sha256_x86_64 = "45864bb326398e1f8c544c9279c48c2923927458cf3b196cadc06c31b0588980"
 [download_url]
-arm64 = "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-v0.14.3-macos-arm64.dmg"
-x86_64 = "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-v0.14.3-macos-x86_64.dmg"
+arm64 = "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-arm64.dmg"
+x86_64 = "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-x86_64.dmg"
 
 [version_source]
 type = "vendor_json"

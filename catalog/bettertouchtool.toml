@@ -13,13 +13,13 @@ category = "utility"
 tags = ["utility", "automation", "input"]
 channel = "stable"
 self_updating = true
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bettertouchtool.png"
 logo_sha256 = "2a1a06a3e4af07870022adf21fd609f3c66781f97e56cf050e099538c7c22d77"
 
-sha256_universal = "7ed6776db4207bc8d31a13b7a019b41fdf1170b66a5d22c7bc6d8120a43d0c94"
+sha256_universal = "d15b7364ccacd94880956d84086a065d28f0ab1124f4813afaa1a325c97a5ca7"
 [download_url]
-universal = "https://folivora.ai/releases/btt6.1232-2026121002.zip"
+universal = "https://folivora.ai/releases/btt6.1239-2026121702.zip"
 
 [version_source]
 type = "vendor_json"

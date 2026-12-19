@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/betterzip.png"
 logo_sha256 = "1eb8863c0b4f1f133fd973761f4381c63a62c5bfe5bdb9006708f9a93daf1454"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "91bbb716426359d2561b87ff9d1606befc52d28f555b4a6464e37da119cd6b8a"
+sha256_universal = "aae324b9ea73f77cca714ae1411dde0b54cf5be844161b6f9b1f44b8949c3fad"
 [download_url]
-universal = "https://macitbetter.com/dl/BetterZip-6.2.zip"
+universal = "https://macitbetter.com/dl/BetterZip-6.2.1.zip"
 
 [version_source]
 type = "vendor_json"

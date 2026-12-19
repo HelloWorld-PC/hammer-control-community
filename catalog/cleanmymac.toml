@@ -12,13 +12,13 @@ category = "utility"
 tags = ["utility", "cleanup", "maintenance"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cleanmymac.png"
 logo_sha256 = "3f06518e027378bb0e6b9b3051175cd10b55fe2ed8b57fbb6a84920023a48c2b"
 
-sha256_universal = "a26df5c3a810b010dc07e85b0a247a1de6715a8edb4d7e372b4191ab1d07a567"
+sha256_universal = "8b2af96794c34418c43ebb5a03cbe1e79ff2d078a027301ef0dd527b8c48c59f"
 [download_url]
-universal = "https://updates.cleanmymac.com/com.macpaw.cleanmymac5/releases/CleanMyMac5_50705.0.2612010949.zip"
+universal = "https://updates.cleanmymac.com/com.macpaw.cleanmymac5/releases/CleanMyMac5_50707.0.2612152006.zip"
 
 [version_source]
 type = "vendor_json"

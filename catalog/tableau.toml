@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "QJ4XPRK37C"
 blocking_processes = ["Tableau Desktop"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "Salesforce"
 homepage_url = "https://www.tableau.com/products/desktop"
 support_url = "https://www.tableau.com/support"
@@ -17,9 +17,9 @@ channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tableau.png"
 logo_sha256 = "7f1c4bbf8cf86c052d937f4c764452271be47369b4e257e0dfeac42699dee08a"
 
-sha256_arm64 = "843b6952786cd6cb95134e596f6a40cd63c3db532ccac142ca000a80e1b9dbb9"
+sha256_arm64 = "bf5e472404c3f290dffdbc9aac1fb6cfa6f986fdd26ad62b2c3cfa9a6fe4bd8f"
 [download_url]
-arm64 = "https://downloads.tableau.com/esdalt/2026.3.2/TableauDesktop-2026-3-2-arm64.dmg"
+arm64 = "https://downloads.tableau.com/esdalt/2026.3.3/TableauDesktop-2026-3-3-arm64.dmg"
 
 [version_source]
 type = "vendor_json"

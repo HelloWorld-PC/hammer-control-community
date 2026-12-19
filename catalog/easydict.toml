@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/easydict.png"
 logo_sha256 = "627b6558bef6fccf6f774b0737eb1c5f10849dee0b68f4431c14a4b17e2827ea"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "d5c8096d429d08387a75c27b1adf644193c7bb640baf0fb20e9d183d770d0aba"
+sha256_universal = "05ad6460b9439e0059ece752584509627c31d6fa7125c5aff271e0b1b3ab8ce8"
 [download_url]
-universal = "https://github.com/tisfeng/Easydict/releases/download/2.28.1/Easydict.dmg"
+universal = "https://github.com/tisfeng/Easydict/releases/download/2.30.0/Easydict.dmg"
 
 [version_source]
 type = "vendor_json"

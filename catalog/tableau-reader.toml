@@ -11,14 +11,14 @@ category = "productivity"
 tags = ["productivity", "analytics"]
 channel = "stable"
 
-sha256_arm64 = "11525b663735adede7a5e51b52411817f5c90fee8bdd2483e744a4b89153429f"
-sha256_x86_64 = "4f020cd38116539bdbda2e7048052fa7416210f2e3b0db8a6ff99726a46653ad"
-last_verified_at = "2026-12-13"
+sha256_arm64 = "dd826f620cf9be7d10425c56eed948063d286435dc692b48e762868b8edc78c9"
+sha256_x86_64 = "396bfae2dbb4ae44e624d6584524105086ee145adc9d625cc0338a6a5aa0b40f"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tableau-reader.png"
 logo_sha256 = "a1ed263c7ff998e5ba495d437918bc86e12585bf87a56a88f6f4685aa20d474a"
 [download_url]
-arm64 = "https://downloads.tableau.com/esdalt/2026.3.2/TableauReader-2026-3-2-arm64.pkg"
-x86_64 = "https://downloads.tableau.com/esdalt/2026.3.2/TableauReader-2026-3-2.pkg"
+arm64 = "https://downloads.tableau.com/esdalt/2026.3.3/TableauReader-2026-3-3-arm64.pkg"
+x86_64 = "https://downloads.tableau.com/esdalt/2026.3.3/TableauReader-2026-3-3.pkg"
 
 [version_source]
 type = "vendor_json"

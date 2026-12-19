@@ -7,7 +7,7 @@ install_path = "/Applications/Thaw.app"
 installer_type = "zip"
 expected_team_id = "456BPWQ6U5"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "Thaw"
 homepage_url = "https://github.com/thaw-app/Thaw/"
 release_notes_url = "https://github.com/thaw-app/Thaw/releases"
@@ -18,9 +18,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thaw.png"
 logo_sha256 = "ca80fe0736ae17bf6d5f485607f5a5383fa66ab2068c18e18b49c2bd95a4cf6b"
 
-sha256_universal = "31d4fba5c88406abbb807a01f69115b96b431f823920d0dd1ea6bd54f49f1cf4"
+sha256_universal = "618110c1cce4508544d2599a4e16c89e273804ea912ecb2a5321f069459fcc7b"
 [download_url]
-universal = "https://github.com/thaw-app/Thaw/releases/download/3.0.0/Thaw_3.0.0.zip"
+universal = "https://github.com/thaw-app/Thaw/releases/download/3.0.1/Thaw_3.0.1.zip"
 
 [version_source]
 type = "vendor_json"

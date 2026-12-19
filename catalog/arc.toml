@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "S6N382Y83G"
 blocking_processes = ["Arc"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "The Browser Company"
 homepage_url = "https://arc.net/"
 category = "browser"
@@ -17,9 +17,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/arc.png"
 logo_sha256 = "58fb9ba4ed3289e1653ed9c0312d62156afb4470386046a60c462c0e8b47543e"
 
-sha256_universal = "851ff5bbea02a07a02b9eb3647ee9313d396e0324f036fe2b05d7795ef32d938"
+sha256_universal = "a170533dc8d01128e5bc89ccdcc8423067b47bc72047b1341ec55c9ac5d0ead8"
 [download_url]
-universal = "https://releases.arc.net/release/Arc-1.177.0-92859.zip"
+universal = "https://releases.arc.net/release/Arc-1.178.2-93916.zip"
 
 [version_source]
 type = "redirect_header"

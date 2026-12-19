@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/uu-remote.png"
 logo_sha256 = "eb3b2d1a0f67ca96603f924726d2e2aaacf646d4bdf78cc6d5080702824e73e9"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "c16a40acb8d0916e18d9e18e0bada85b79328c8cb3b89865dc2f7c3ba4519907"
+sha256_universal = "aae119ccd63c4c9d9b6f24b53ba10e68b7253d6198aeef3e784a28b064154441"
 [download_url]
-universal = "https://a56.gdl.netease.com/uuyc_4.51.0_nochannel.pkg"
+universal = "https://a56.gdl.netease.com/uuyc_4.52.0_nochannel.pkg"
 
 [version_source]
 type = "vendor_json"

@@ -11,14 +11,14 @@ category = "developer_tool"
 tags = ["developer-tools", "ai", "editor"]
 channel = "stable"
 
-sha256_arm64 = "e94c1666519d4b27027525008b7f3d2ac2990e301d00876adfbe83e5c09108fa"
-sha256_x86_64 = "4327a2cae802a557618620d0d5437d770e68ea81db8f30e69f62dc8852d67ead"
-last_verified_at = "2026-12-13"
+sha256_arm64 = "0f5bbe824c39e296b4e241f0ef76a3155d6962305e3cbe20d82b167fc372cc98"
+sha256_x86_64 = "f3a13bc16dd83920b6232567e2c5e0f57795783b8ec21d6bb08a5a6019e38c61"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zcode.png"
 logo_sha256 = "527135344f10cfc2013ecb686e13efa9ef887a24ab773c1fe5bacddc6546c5cf"
 [download_url]
-arm64 = "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/macos-arm64/ZCode-4.2.0-mac-arm64.dmg"
-x86_64 = "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/macos-x64/ZCode-4.2.0-mac-x64.dmg"
+arm64 = "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/macos-arm64/ZCode-4.2.1-mac-arm64.dmg"
+x86_64 = "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/macos-x64/ZCode-4.2.1-mac-x64.dmg"
 
 [version_source]
 type = "vendor_json"

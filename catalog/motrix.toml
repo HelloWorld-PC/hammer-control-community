@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/motrix.png"
 logo_sha256 = "fd8e3d2eb8a33b6037d2b7a38a04d6be0a3cfd80f6fd59797ba1a596281e46f1"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "48ce1359fc5386b0b15887609875eae30c881a8729b7682d18b1a7b30b9055aa"
-sha256_x86_64 = "0141f5115d6e8e02286bca4fd09bae93b8fe68fe80505a302e8bcc791194b7d3"
+sha256_arm64 = "2f76fdda9882ca960afcf1fa3819dc44ef8ae25308866d9a14a84fb04eedf88c"
+sha256_x86_64 = "ab22c34e2b1f587cd0f207725da3c97888a45f00dae845d137ecb2816a421d93"
 [download_url]
-arm64 = "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-arm64.dmg"
-x86_64 = "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-x64.dmg"
+arm64 = "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-2.6.1-arm64.dmg"
+x86_64 = "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-2.6.1-x64.dmg"
 
 [version_source]
 type = "vendor_json"

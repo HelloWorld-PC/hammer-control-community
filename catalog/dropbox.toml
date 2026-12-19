@@ -15,13 +15,13 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dropbox.png"
 logo_sha256 = "59f005b26f1746e5b5103ec23b4c9e825982ba7cd501f6714f3702e313219c6e"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "7451c8b0fdac728c7c6a4399003abdc061c5560dd0d9d2a127ca102fd45631d0"
-sha256_x86_64 = "7e55c1f1dc099c4bb43e24ca32d0529f642605439f7e1fbfe0c96f1cbfa2a932"
+sha256_arm64 = "56c01b33f7f686cec5b3c496760801ce7e1ab8b6fbdc4d6bd39d3feda5582cff"
+sha256_x86_64 = "6390f0b3eaf7dd294a710e21a8edcd27d785d4c788ca9cd47bd4f7c45ebce7be"
 [download_url]
-arm64 = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20282.4.9012.arm64.dmg"
-x86_64 = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20282.4.9012.dmg"
+arm64 = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6250.arm64.dmg"
+x86_64 = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6250.dmg"
 
 [version_source]
 type = "vendor_json"

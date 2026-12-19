@@ -12,12 +12,12 @@ category = "utility"
 tags = ["utility", "cloud-storage"]
 channel = "stable"
 
-sha256_universal = "a17badf342dc42616a7cb2f9843913fb9c5762401cbbee46876ab1bdd683e0cc"
-last_verified_at = "2026-12-13"
+sha256_universal = "7855068114346eb62a0ee35dd86838b0261ffe15c8554b0be165663a2d1e4e59"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mountain-duck.png"
 logo_sha256 = "4fbd02562b99369fc5105f74eb4c354a97b60c44dcfd9857d1ca5712541b3b95"
 [download_url]
-universal = "https://dist.mountainduck.io/Mountain%20Duck-5.4.0.30093.zip"
+universal = "https://dist.mountainduck.io/Mountain%20Duck-5.5.0.30172.zip"
 
 [version_source]
 type = "vendor_json"

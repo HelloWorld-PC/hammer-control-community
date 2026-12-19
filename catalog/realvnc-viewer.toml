@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/realvnc-viewer.png"
 logo_sha256 = "d842e885f57e00c160e72660c5560fa24a16adfae521ceaebe64050036fe925e"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "e9c70f5ec60c1f70b847a859cb4988b07b15184013106fc5622ae4d15ddcef66"
+sha256_universal = "d918ad593171b686645adf3440024df2a5f8a4cc45e67ad5e60fd9dc97e553b4"
 [download_url]
-universal = "https://downloads.realvnc.com/download/file/realvnc-connect-viewer/RealVNC-Connect-Viewer-8.6.2-MacOSX-universal.pkg"
+universal = "https://downloads.realvnc.com/download/file/realvnc-connect-viewer/RealVNC-Connect-Viewer-8.7.0-MacOSX-universal.pkg"
 
 [version_source]
 type = "vendor_json"

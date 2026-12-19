@@ -14,11 +14,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wallspace.png"
 logo_sha256 = "e1c4e857efccd4b75d0a8dcae1cad5ad00750e039118ca8eea985e4fe05777ab"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "a5fa37c63c3e7cc21c2b751ee10750cb92981d8b699ba8db5e8ac2c58d6e32e0"
+sha256_universal = "8f7918c45717eaa0b509193e4fd33abbf4ff39dd7d28d46dedbff397923fdd50"
 [download_url]
-universal = "https://dvivcibhncrefmnjtjeq.supabase.co/functions/v1/download-version?v=1.7.2"
+universal = "https://dvivcibhncrefmnjtjeq.supabase.co/functions/v1/download-version?v=2.0"
 
 [version_source]
 type = "vendor_json"

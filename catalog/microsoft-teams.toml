@@ -6,7 +6,7 @@ installer_type = "pkg"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["MSTeams", "Microsoft Teams"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "Microsoft"
 homepage_url = "https://www.microsoft.com/microsoft-teams/group-chat-software"
 support_url = "https://support.microsoft.com/teams"
@@ -19,9 +19,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-teams.png"
 logo_sha256 = "cb24f3b1a3a5ee5f75deb038210cb796f7cf30d7700ec0e2eedf7759f56bd0de"
 
-sha256_universal = "523c173942f1375df8c28fe9721711313cb56456257a180253a80bf27748be83"
+sha256_universal = "0088ff00180a60ea9d6f55e00eb38031aff0407dd9aaf332b53e31fe1f889328"
 [download_url]
-universal = "https://statics.teams.cdn.office.net/production-osx/26304.1206.5384.1209/MicrosoftTeams.pkg"
+universal = "https://statics.teams.cdn.office.net/production-osx/26334.2006.5488.1498/MicrosoftTeams.pkg"
 
 [version_source]
 type = "vendor_json"

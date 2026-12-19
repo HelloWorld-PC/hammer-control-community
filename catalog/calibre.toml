@@ -7,7 +7,7 @@ install_path = "/Applications/calibre.app"
 installer_type = "dmg"
 expected_team_id = "NTY7FVCEKP"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "Kovid Goyal"
 homepage_url = "https://calibre-ebook.com/"
 category = "utility"
@@ -16,9 +16,9 @@ channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/calibre.png"
 logo_sha256 = "1c61b8e159dd08e1c4b724fd3b2ed54869a596bb04581f4d9fa1539b95663970"
 
-sha256_universal = "f8537b8c34f9694eecead09343683ba6f0cebee029926d376ea18c510f998faf"
+sha256_universal = "43e5f3991a8800ad390463b479c3162334d1ccb895ae9276fe92d2f2b715c59e"
 [download_url]
-universal = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg"
+universal = "https://download.calibre-ebook.com/9.21.0/calibre-9.21.0.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cmake.png"
 logo_sha256 = "5afa582624bbe2ea2e81267b308e0c33c26e60ab3be13d8fa27136aae1661864"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "df917aaebeb035966b957ee6edd30dcecf26e65617cad7f381cc846c8f553718"
+sha256_universal = "5bc054262ed27e3fdc5d62ef94148771aa88ccbe0d9d647b10109d8dab6612b6"
 [download_url]
-universal = "https://cmake.org/files/v4.5/cmake-4.5.1-macos-universal.dmg"
+universal = "https://cmake.org/files/v4.5/cmake-4.5.2-macos-universal.dmg"
 
 [version_source]
 type = "vendor_json"

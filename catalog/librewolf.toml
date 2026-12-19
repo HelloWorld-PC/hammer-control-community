@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/librewolf.png"
 logo_sha256 = "554798e6ff59cf39e0cb5da6c90d27133cf95337afdbd9c354501e4d67003324"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "ef29717a34cfa665be44808394ff486c56cfe8a9e14c06aeb4a7bf182e499afa"
-sha256_x86_64 = "dfa5fb725fd9a32ee0b2e5525a4717318a0c479ef1bf00cea3e99106b0e0b9fd"
+sha256_arm64 = "c9318e4501b371585ca6f927acbb7ba6fd55d9168e25803929ddad0df52e51e1"
+sha256_x86_64 = "20f9d5c6b71100b03686108f778b37c17b8f6a844d4f58d52b58bf9d702ed727"
 [download_url]
-arm64 = "https://dl.librewolf.net/librewolf/162.0-1/librewolf-162.0-1-macos-arm64-package.dmg"
-x86_64 = "https://dl.librewolf.net/librewolf/162.0-1/librewolf-162.0-1-macos-x86_64-package.dmg"
+arm64 = "https://dl.librewolf.net/librewolf/162.0.1-1/librewolf-162.0.1-1-macos-arm64-package.dmg"
+x86_64 = "https://dl.librewolf.net/librewolf/162.0.1-1/librewolf-162.0.1-1-macos-x86_64-package.dmg"
 
 [version_source]
 type = "vendor_json"

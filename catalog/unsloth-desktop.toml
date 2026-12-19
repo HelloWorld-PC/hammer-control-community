@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/unsloth-desktop.png"
 logo_sha256 = "81ba017f307c28ae2f62b15b39a99781a843ea90339657e19d3b0bcd3f06bbf1"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "0746459b58a82b7a285a3d2611adb0e95da3c38a5dd25df0f78684680fc4f550"
+sha256_universal = "d99c61e43e3085061831760b8eb71ac9048a94fae368e0a53ac1f0c5c5efeede"
 [download_url]
-universal = "https://github.com/unslothai/unsloth/releases/download/v0.1.934-beta/Unsloth-Desktop-MacOS.dmg"
+universal = "https://github.com/unslothai/unsloth/releases/download/v0.1.937-beta/Unsloth-Desktop-MacOS.dmg"
 
 [version_source]
 type = "vendor_json"

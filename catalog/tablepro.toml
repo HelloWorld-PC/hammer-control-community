@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tablepro.png"
 logo_sha256 = "54d2cec4b00d333092c5af5083079541a8852c575d79fc06d5fdba11f862febf"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_arm64 = "b8d6079922e3ece6f57b1e8b78f8444101665be36635f6a3e5b137a8ad5ba29f"
-sha256_x86_64 = "db996875f8ec58a7b6f81cfa3e4e9210954ae8f17de0c8f872bbfadc62c029ea"
+sha256_arm64 = "547cc2423f32a9c897bc807b8a78cfbaf7fe16dde0b506a66d51283deca27c95"
+sha256_x86_64 = "23cadaf2650e94d18e356e8d7b31862efe351c493c1144e426b00b145c48e7d7"
 [download_url]
-arm64 = "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-arm64.dmg"
-x86_64 = "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-x86_64.dmg"
+arm64 = "https://github.com/TableProApp/TablePro/releases/download/v0.91.1/TablePro-0.91.1-arm64.dmg"
+x86_64 = "https://github.com/TableProApp/TablePro/releases/download/v0.91.1/TablePro-0.91.1-x86_64.dmg"
 
 [version_source]
 type = "vendor_json"

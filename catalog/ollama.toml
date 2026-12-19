@@ -7,7 +7,7 @@ install_path = "/Applications/Ollama.app"
 installer_type = "zip"
 expected_team_id = "3MU9H2V9Y9"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "Ollama"
 homepage_url = "https://ollama.com/"
 release_notes_url = "https://github.com/ollama/ollama/releases"
@@ -18,9 +18,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ollama.png"
 logo_sha256 = "bc88247486cfce315a4c3b291aa1b96eccab4bdc24ea658add9cca6499f728c0"
 
-sha256_universal = "5e6a73767627f0acf6df31e3b53382507d334ef070b7ddce8a21ab1c8508f14f"
+sha256_universal = "7f807c95fc0cbe77c72addc94354777c87bb7db5490073bd7bb8eef344239e69"
 [download_url]
-universal = "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip"
+universal = "https://github.com/ollama/ollama/releases/download/v0.40.24/Ollama-darwin.zip"
 
 [version_source]
 type = "vendor_json"

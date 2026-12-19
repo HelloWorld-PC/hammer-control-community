@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["Microsoft Edge"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "Microsoft"
 homepage_url = "https://www.microsoft.com/edge"
 support_url = "https://support.microsoft.com/microsoft-edge"
@@ -18,9 +18,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-edge.png"
 logo_sha256 = "472e9421382805721c83095affc1f59d005d70dc09502fcd3025f5cb72ce561f"
 
-sha256_universal = "d4ef1b3b42b9fc2a25e9868b32887b09c7fc3c09d6f25b771ce7ea12f342b43a"
+sha256_universal = "93d0ae8586f46f50a43940303a4d3f5a335a8248e355c4d771a30b16c92f149c"
 [download_url]
-universal = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg"
+universal = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/4a9e0f88-49ce-4355-8c11-c6c0d56cc807/MicrosoftEdge-159.0.4402.72.dmg"
 
 [version_source]
 type = "redirect_header"

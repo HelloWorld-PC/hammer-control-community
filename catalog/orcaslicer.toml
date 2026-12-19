@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/orcaslicer.png"
 logo_sha256 = "d215c2532f27f7670fd2eff875705f343633366d0983f2d6a7a1254b7ac7ab05"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 
-sha256_universal = "7bc16298bf452f6c497e639c7e87d7f91725c0758ba97828fb48282a129af7bc"
+sha256_universal = "f66f3cc9879bdbc829a813a7e7890c62b163a28606b17742aa93426630cc7c64"
 [download_url]
-universal = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Mac_universal_V2.5.3.dmg"
+universal = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Mac_universal_V2.5.4.dmg"
 
 [version_source]
 type = "vendor_json"

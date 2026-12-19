@@ -9,7 +9,7 @@ installer_type = "dmg"
 expected_team_id = "VDXQ22DGB9"
 blocking_processes = ["Cursor", "Grok Build"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 vendor = "Anysphere"
 homepage_url = "https://cursor.com/"
 support_url = "https://docs.cursor.com/"
@@ -24,7 +24,7 @@ logo_sha256 = "6b7079aa75f64143f6fd7fd1bf116c10eba26795be55e2865c7b0ee0e5ad652e"
 
 sha256_universal = "08d563b56dd05bfa73973b032d0a3a87e66c8410c187789ec2b6afc4dd5197e6"
 [download_url]
-universal = "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/universal/GrokBuild-darwin-universal.dmg"
+universal = "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/darwin/universal/GrokBuild-darwin-universal.dmg"
 
 [version_source]
 type = "vendor_json"

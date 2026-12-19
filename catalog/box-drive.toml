@@ -11,13 +11,13 @@ category = "utility"
 tags = ["utility", "cloud-storage"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/box-drive.png"
 logo_sha256 = "45e0eb73314bfa042e8b63cb4b767132dc0f742f37355b5a5ffcab858fc85e9f"
 
-sha256_universal = "d4223d66bbcbb367d35ce43e4f27dc0ba2669364482b1f73f7296c8c93df7247"
+sha256_universal = "dc8736c7d31ec7a0c699c3312708a0b1355452c1afaf6ec35b87399312001632"
 [download_url]
-universal = "https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.56.271.pkg"
+universal = "https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.56.281.pkg"
 
 [version_source]
 type = "vendor_json"

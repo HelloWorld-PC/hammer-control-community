@@ -11,14 +11,14 @@ category = "productivity"
 tags = ["productivity", "notes", "pkm"]
 channel = "stable"
 
-sha256_arm64 = "9441a156afe2ca6a5e12ddbc8f4098605a6e5c90ca7ce0dfcb373e53d1fd4c10"
-sha256_x86_64 = "8eef5ee92759c038673b00ebe16a1c6b863fe747a308f973b4b1ed8d872fa9c1"
-last_verified_at = "2026-12-13"
+sha256_arm64 = "11f3fd841eff37b850262eb03407ee6c4f07abb88588e2547cb1852dafd668b0"
+sha256_x86_64 = "a08ee15cce99afabecc37897b99f4f2ffc3e586bd5c67e9393251087bad96040"
+last_verified_at = "2026-12-19"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/anytype.png"
 logo_sha256 = "82fbe23add6c84419d72324fc1a4dc999683aa5957da278383189d6ae1c9fdb1"
 [download_url]
-arm64 = "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.57.7-mac-arm64.dmg"
-x86_64 = "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.57.7-mac-x64.dmg"
+arm64 = "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.58.0-mac-arm64.dmg"
+x86_64 = "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.58.0-mac-x64.dmg"
 
 [version_source]
 type = "vendor_json"

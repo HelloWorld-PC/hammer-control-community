@@ -120,7 +120,7 @@ check after a refresh, run as the logged-in user, not as root:
 
 ```sh
 launchctl asuser "$(stat -f%u /dev/console)" \
-  /usr/local/bin/hammer-control run --force
+  /usr/local/bin/hammer-control-community run --force
 ```
 
 Verify the Mac saw the new catalog:

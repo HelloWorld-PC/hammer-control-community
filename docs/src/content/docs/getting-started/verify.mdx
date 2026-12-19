@@ -9,15 +9,15 @@ Every hammer-control release attaches four kinds of evidence:
 
 | Asset | What it proves |
 | --- | --- |
-| `hammer-control-v0.3.8-macos-universal.tar.gz.sha256` | The archive is the bytes that were published |
-| `hammer-control-v0.3.8-macos-universal.tar.gz.sigstore` | A cosign keyless signature over the archive, bound to the release workflow |
-| `hammer-control-v0.3.8-macos-universal.intoto.jsonl` | SLSA build provenance for the archive |
+| `hammer-control-v0.4.11-macos-universal.tar.gz.sha256` | The archive is the bytes that were published |
+| `hammer-control-v0.4.11-macos-universal.tar.gz.sigstore` | A cosign keyless signature over the archive, bound to the release workflow |
+| `hammer-control-v0.4.11-macos-universal.intoto.jsonl` | SLSA build provenance for the archive |
 | `sbom.cdx.json` | A CycloneDX software bill of materials |
 
 Set the tag once:
 
 ```sh
-TAG=v0.3.8
+TAG=v0.4.11
 BASE="https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}"
 ARCHIVE="hammer-control-${TAG}-macos-universal.tar.gz"
 for f in "$ARCHIVE" "$ARCHIVE.sha256" "$ARCHIVE.sigstore" \
@@ -66,7 +66,7 @@ done
 ## What the signature does and does not mean
 
 - It proves **which workflow and ref built the bytes**. It does not prove the code is free of bugs.
-- It does not replace a Developer ID signature or notarization. Those are still on the roadmap; see [Security model](/concepts/security-model/).
+- It does not replace a Developer ID signature or notarization. The release pkg is Developer ID signed and notarized by the release workflow; verify it with `pkgutil` and `spctl` as described in the [Security model](/concepts/security-model/).
 - The `.sha256` file alone is not a signature. Use the cosign bundle or the provenance for authenticity.
 
 ## Older releases

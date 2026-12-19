@@ -23,7 +23,7 @@ A `cargo install` build has no embedded key and can use `--catalog-key private.p
 
 ```sh
 git clone https://github.com/HelloWorld-PC/hammer-control-community
-cp -R hammer-control/catalog ./private-catalog
+cp -R hammer-control-community/catalog ./private-catalog
 ```
 
 Remove the entries you do not manage and add your own TOML files. [Catalog format](/reference/catalog-format/) has every field.

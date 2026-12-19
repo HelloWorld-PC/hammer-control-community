@@ -24,7 +24,7 @@ seen domains will keep blocking them until you add that rule. The app shows a
 clear error when a gateway returns a block page.
 :::
 
-Use the menu bar app for status, updates and diagnostics. The rest of this page
+Use the [menu bar app](/guides/mac-app/) for status, updates and diagnostics. The rest of this page
 covers the developer, CLI and headless paths.
 
 ## From crates.io
@@ -58,7 +58,7 @@ A GitHub release binary already embeds the release key and does not need the fla
 Every tagged release on [GitHub](https://github.com/HelloWorld-PC/hammer-control-community/releases) ships a macOS universal archive with both binaries:
 
 ```sh
-TAG=v0.3.8
+TAG=v0.4.11
 curl -LO "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}/hammer-control-${TAG}-macos-universal.tar.gz"
 curl -LO "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/${TAG}/hammer-control-${TAG}-macos-universal.tar.gz.sha256"
 shasum -a 256 -c "hammer-control-${TAG}-macos-universal.tar.gz.sha256"
@@ -80,7 +80,7 @@ xattr -d com.apple.quarantine hammer-control
 
 ```sh
 git clone https://github.com/HelloWorld-PC/hammer-control-community
-cd hammer-control
+cd hammer-control-community
 cargo build --release -p hammer-control -p hammer-control-helper
 ```
 
@@ -102,8 +102,8 @@ policy that must not install the menu bar app, or a custom image, build the
 engine-only pkg instead:
 
 ```sh
-packaging/build-pkg.sh 0.3.8
-sudo installer -pkg hammer-control-0.3.8.pkg -target /
+packaging/build-pkg.sh 0.4.11
+sudo installer -pkg hammer-control-0.4.11.pkg -target /
 launchctl print system/com.helloworldpc.hammer-control.helper
 ```
 

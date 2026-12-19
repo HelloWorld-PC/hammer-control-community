@@ -90,7 +90,7 @@ inventory.
 <string>hc_...</string>
 ```
 
-As a `.mobileconfig`, wrap the keys in a `PayloadContent` dictionary with `PayloadType` `com.helloworldpc.hammer-control` and a unique `PayloadIdentifier`.
+As a `.mobileconfig`, wrap the keys in a `PayloadContent` dictionary with the edition domain as `PayloadType`, such as `com.helloworldpc.hammer-control.community`, and a unique `PayloadIdentifier`.
 
 ## Blocked apps
 
@@ -128,10 +128,10 @@ Missing fields fall back to the global policy. Matching is case-insensitive by i
 
 ## Deploying with Jamf
 
-1. Create a **Configuration Profile** with a custom payload for `com.helloworldpc.hammer-control`.
+1. Create a **Configuration Profile** with a custom payload for `com.helloworldpc.hammer-control.community` (or `com.helloworldpc.hammer-control.enterprise`).
 2. Scope it to the same computers as the pkg policy.
 3. Deliver the catalog at `catalog_url`, or let the pkg include a signed manifest.
-4. Run `hammer-control plan` once on a test Mac to confirm the profile is visible.
+4. Run `hammer-control-community plan` or `hammer-control-enterprise plan` once on a test Mac to confirm the profile is visible.
 
 :::note[Local testing]
 The profile is read from the managed preferences path only. `defaults write` is not supported; use a real MDM profile or pass the flags explicitly for a local test.

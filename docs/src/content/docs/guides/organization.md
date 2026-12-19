@@ -28,7 +28,7 @@ that module.
 
 ## 2. Build the managed profile
 
-Domain: `com.helloworldpc.hammer-control`.
+Domain: `com.helloworldpc.hammer-control.community` (Enterprise uses `com.helloworldpc.hammer-control.enterprise`).
 
 ```xml
 <key>control_plane_url</key>
@@ -46,7 +46,7 @@ Domain: `com.helloworldpc.hammer-control`.
 ```
 
 The profile is root-owned and delivered by Jamf. Do not put a production ingest
-token in `~/Library/Application Support/hammer-control/report.env`; that file
+token in `~/Library/Application Support/hammer-control-community/report.env`; that file
 is user-writable and meant for local development.
 
 The app's dashboard URL is separate:
@@ -57,7 +57,7 @@ HAMMER_URL=https://app.hammercontrol.com
 
 ## 3. Deploy
 
-Deploy one `HammerControl.pkg` and the profile to a smart group with one test
+Deploy one `HammerControl-Community.pkg` (or the Enterprise package) and the profile to a smart group with one test
 Mac. The pkg installs the app, engine, helper, launchd jobs and the prompt
 component. The report agent runs at login and every four hours.
 
@@ -66,9 +66,9 @@ component. The report agent runs at login and every four hours.
 On the Mac:
 
 ```sh
-hammer-control doctor
-hammer-control report --dry-run
-hammer-control report
+hammer-control-community doctor
+hammer-control-community report --dry-run
+hammer-control-community report
 ```
 
 `--dry-run` prints the envelope without sending it. The real command prints the
@@ -90,8 +90,8 @@ In the menu bar app:
 ## 5. Test deferrals
 
 ```sh
-hammer-control defer --for 4h
-hammer-control defer --app slack --for tomorrow
+hammer-control-community defer --for 4h
+hammer-control-community defer --app slack --for tomorrow
 ```
 
 The menu bar Defer menu calls the same command. The policy cap and deadline are
@@ -131,4 +131,4 @@ trail.
 | `control plane returned 401` | Token revoked or wrong environment |
 | `control plane returned 403` | Token lacks the ingest scope or is scoped to another module |
 | No asset in the web app | Look in the token's environment, then the Test environment |
-| Last report is stale | `launchctl print gui/$(id -u)/com.helloworldpc.hammer-control.report` |
+| Last report is stale | `launchctl print gui/$(id -u)/com.helloworldpc.hammer-control.community.report` |

@@ -4,7 +4,7 @@ description: "What runs as root, what the helper refuses, how the catalog is sig
 ---
 
 :::note[Status]
-hammer-control is at 0.3.8. The helper, the pkg, `run`, deferrals, `status --json`, fleet reporting, posture reporting and protected release catalog signing are implemented. Developer ID signing and notarization are complete.
+Hammer Control 0.4.x includes the helper, the pkg, `run`, deferrals, `status --json`, fleet reporting, posture reporting, signed evidence and protected release catalog signing. Developer ID signing and notarization are complete.
 :::
 
 ## Privilege boundary
@@ -88,7 +88,7 @@ The multi-key path is covered by the `release-catalog` CI job: a catalog signed 
 
 ## Helper validation
 
-Validated on a real Mac with the signed and notarized `0.3.8` pkg:
+Initial helper validation ran on the signed and notarized `0.3.8` pkg:
 
 | Check | Result |
 | --- | --- |
@@ -121,7 +121,7 @@ The private enterprise release workflow signs and notarizes the pkg with the Dev
 codesign --force --sign - --identifier com.helloworldpc.hammer-control \
   /usr/local/bin/hammer-control-<edition>
 codesign --force --sign - --identifier com.helloworldpc.hammer-control.<edition>.helper \
-  /usr/local/libexec/hammer-control-helper
+  /usr/local/libexec/hammer-control-<edition>/hammer-control-helper
 ```
 
 A debug helper accepts an ad-hoc engine with that identifier. A release helper must be built with `HAMMER_CONTROL_TEAM_ID` and requires the matching Team ID.
@@ -140,10 +140,10 @@ codesign --force --options runtime --timestamp \
   hammer-control hammer-control-helper
 # build the pkg with the signed binaries, then:
 productsign --sign "Developer ID Installer: <Your Org> (<TEAMID>)" \
-  hammer-control-0.3.8.pkg hammer-control-0.3.8-signed.pkg
-xcrun notarytool submit hammer-control-0.3.8-signed.pkg \
+  HammerControl-Community-0.4.11.pkg HammerControl-Community-0.4.11-signed.pkg
+xcrun notarytool submit HammerControl-Community-0.4.11-signed.pkg \
   --keychain-profile <profile> --wait
-xcrun stapler staple hammer-control-0.3.8-signed.pkg
+xcrun stapler staple HammerControl-Community-0.4.11-signed.pkg
 ```
 
 ## Reporting a vulnerability

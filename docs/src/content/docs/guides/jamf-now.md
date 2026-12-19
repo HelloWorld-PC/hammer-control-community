@@ -54,7 +54,7 @@ The push certificate is free and must be renewed annually with the same Apple ID
 
 ## 4. Create the custom profile
 
-The engine reads `com.helloworldpc.hammer-control` from `/Library/Managed Preferences/com.helloworldpc.hammer-control.plist`. The profile sets the release catalog URL.
+The Enterprise engine reads `com.helloworldpc.hammer-control.enterprise` from `/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist`. The profile sets the release catalog URL. Community uses `com.helloworldpc.hammer-control.community` instead.
 
 Create a `.mobileconfig` on your Mac:
 
@@ -68,8 +68,8 @@ cat > /tmp/hammer-control.mobileconfig <<EOF
   <key>PayloadContent</key>
   <array>
     <dict>
-      <key>PayloadType</key><string>com.helloworldpc.hammer-control</string>
-      <key>PayloadIdentifier</key><string>com.helloworldpc.hammer-control.policy</string>
+      <key>PayloadType</key><string>com.helloworldpc.hammer-control.enterprise</string>
+      <key>PayloadIdentifier</key><string>com.helloworldpc.hammer-control.enterprise.policy</string>
       <key>PayloadUUID</key><string>$U1</string>
       <key>PayloadVersion</key><integer>1</integer>
       <key>catalog_url</key>
@@ -77,7 +77,7 @@ cat > /tmp/hammer-control.mobileconfig <<EOF
     </dict>
   </array>
   <key>PayloadDisplayName</key><string>hammer-control policy</string>
-  <key>PayloadIdentifier</key><string>com.helloworldpc.hammer-control.profile</string>
+  <key>PayloadIdentifier</key><string>com.helloworldpc.hammer-control.enterprise.profile</string>
   <key>PayloadType</key><string>Configuration</string>
   <key>PayloadUUID</key><string>$U2</string>
   <key>PayloadVersion</key><integer>1</integer>
@@ -101,11 +101,11 @@ The profile is delivered on the next check-in. You can force a check-in from the
 ## 6. Verify on the Mac
 
 ```sh
-ls -l "/Library/Managed Preferences/com.helloworldpc.hammer-control.plist"
-plutil -p "/Library/Managed Preferences/com.helloworldpc.hammer-control.plist"
+ls -l "/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist"
+plutil -p "/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist"
 
-/usr/local/bin/hammer-control doctor
-/usr/local/bin/hammer-control plan
+/usr/local/bin/hammer-control-enterprise doctor
+/usr/local/bin/hammer-control-enterprise plan
 ```
 
 `plan` without `--catalog` must use the profile URL and print the app table. `doctor` should show the profile as installed.
@@ -114,8 +114,8 @@ For a manual test without the pkg, use the release binary from the tarball:
 
 ```sh
 cd /tmp
-curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.3.8/hammer-control-v0.3.8-macos-universal.tar.gz
-tar xzf hammer-control-v0.3.8-macos-universal.tar.gz
+curl -LO https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.4.11/hammer-control-v0.4.11-macos-universal.tar.gz
+tar xzf hammer-control-v0.4.11-macos-universal.tar.gz
 ./hammer-control plan
 ```
 
@@ -139,7 +139,7 @@ Check **Apple Services → APNs** for a status or error. Complete the push-certi
 **The Mac does not appear under Devices.**
 The MDM profile was not installed or approved. Re-open the enrollment link and check **System Settings → General → Device Management**.
 
-**`/Library/Managed Preferences/com.helloworldpc.hammer-control.plist` is missing.**
+**`/Library/Managed Preferences/com.helloworldpc.hammer-control.enterprise.plist` is missing.**
 The blueprint is not assigned, or the device has not checked in. Assign the blueprint and force a check-in.
 
 **`plan` says `catalog not found: catalog`.**

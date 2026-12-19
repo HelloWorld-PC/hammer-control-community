@@ -16,8 +16,8 @@ engine, the root helper and the installer pkg.
 | New feature, backward compatible | Minor |
 | Fix, documentation or catalog-only change | Patch |
 
-The app, engine, helper and pkg always share the same version. A `HammerControl.pkg`
-built for `0.3.8` contains a `0.3.8` app and a `0.3.8` engine. The build script
+The app, engine, helper and pkg always share the same version. A `HammerControl-Community.pkg`
+built for `0.4.11` contains a `0.4.11` app and a `0.4.11` engine. The build script
 refuses a mismatch.
 
 Separate schema versions cover data formats:
@@ -33,13 +33,10 @@ Separate schema versions cover data formats:
 `CHANGELOG.md` is the source of release notes. Every release has a section:
 
 ```markdown
-## [0.3.8] - 2026-12-12
+## [0.4.11] - 2026-12-18
 
 ### Added
-- One `HammerControl.pkg` installs the app, engine and helper.
-
-### Changed
-- The menu bar app shows catalog identity and managed apps.
+- Status reports carry the install source per app and list duplicate bundle copies found on disk.
 ```
 
 The release workflow extracts the section for the tag and uses it in two places:
@@ -54,23 +51,27 @@ A tagged release publishes:
 | Asset | Purpose |
 | --- | --- |
 | `HammerControl-Community-<version>.pkg` | Community installer |
-| `HammerControl-Enterprise-<version>.pkg` | Enterprise installer from the control plane |
-| `HammerControl-Enterprise-latest.json` | Enterprise update manifest |
-| `HammerControl-Enterprise-latest.json.sig.mldsa` | ML-DSA-65 signature over the manifest |
+| `HammerControl-Community.pkg` | Community installer alias for the latest release |
+| `HammerControl-latest.json` | Community update manifest |
+| `HammerControl-latest.json.sig.mldsa` | ML-DSA-65 signature over the manifest |
 | `hammer-control-<tag>-macos-universal.tar.gz` | Engine archive for advanced users |
 | `catalog.json`, `catalog.pub` | Signed release catalog and public key |
 | `sbom.cdx.json`, `.sigstore`, `.intoto.jsonl` | Supply-chain evidence |
+
+Enterprise packages are published by the private release workflow from the control plane.
 
 Manifest shape:
 
 ```json
 {
-  "version": "0.3.8",
+  "version": "0.4.11",
   "min_macos": "13.0",
   "channel": "stable",
-  "pkg_url": "https://github.com/HelloWorld-PC/hammer-control-enterprise/releases/download/v0.3.8/HammerControl-Enterprise-0.3.8.pkg",
+  "edition": "community",
+  "pkg_url": "https://github.com/HelloWorld-PC/hammer-control-community/releases/download/v0.4.11/HammerControl-Community.pkg",
   "pkg_sha256": "<sha256>",
-  "published_at": "2026-12-12T00:00:00Z",
+  "release_url": "https://github.com/HelloWorld-PC/hammer-control-community/releases/tag/v0.4.11",
+  "published_at": "2026-12-18T00:00:00Z",
   "notes": "## What's new ..."
 }
 ```
@@ -93,7 +94,7 @@ The app does not install a pkg silently.
 - A manual **Check for updates** always runs.
 - The app shows the new version and its notes before install.
 - The installed app and engine must match. A mismatch shows a warning in Health
-  and Settings and points to the matching `HammerControl.pkg`.
+  and Settings and points to the matching `HammerControl-Community.pkg` or Enterprise pkg.
 
 ## Release checklist
 

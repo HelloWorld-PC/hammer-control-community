@@ -18,7 +18,7 @@ hammer-control run --user-mode --catalog catalog/catalog.json --catalog-key cata
 - Downloads stay in `~/Library/Caches/hammer-control/downloads`.
 - Signatures and Team IDs are verified before the copy.
 - `run` uses the same deferrals, deadlines, quiet hours and dialogs as root mode, but installs into the user's home.
-- State is still `~/Library/Application Support/hammer-control/state.json`.
+- State is still under `~/Library/Application Support/hammer-control-<edition>/state.json` for an installed pkg, or `hammer-control/` for a standalone CLI build.
 
 `HOME` must be set. Without it the engine fails closed instead of falling back to `/Applications` or a shared temporary directory.
 

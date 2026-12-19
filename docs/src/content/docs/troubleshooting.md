@@ -52,7 +52,7 @@ connection refused
 A malformed `state.json` is an error rather than a reset, so deferrals are not silently lost. Inspect or move the file:
 
 ```sh
-plutil -p "$HOME/Library/Application Support/hammer-control/state.json"
+plutil -p "$HOME/Library/Application Support/hammer-control-community/state.json"
 ```
 
 ## Cloudflare WARP says Access restricted

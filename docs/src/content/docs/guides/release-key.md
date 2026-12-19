@@ -145,16 +145,11 @@ Use the overlap described in [Catalog trust](/concepts/catalog-trust/#rotation):
 
 ## Crates.io
 
-The crates were renamed from `patch-engine-*` to `hammer-control-*`. OIDC
-trusted publishing cannot create a new crate, so the first release of each new
-crate is manual:
-
-```sh
-cargo login <token>
-scripts/publish-crates.sh
-```
-
-Run the **Publish crates** workflow manually for each new version; it uses
-crates.io trusted publishing. Tag releases do not publish to crates.io. The old `patch-engine-*` crates can be yanked with
-`cargo yank --version <version> <crate>` once no install depends on them.
+The crates were renamed from `patch-engine-*` to `hammer-control-*`. The
+**Publish crates** workflow runs automatically on version tags with crates.io
+trusted publishing, pausing between crates so each dependency is visible in the
+index before the next publish. It can also be run manually with
+`workflow_dispatch` for a one-off publish. The old `patch-engine-*` crates can
+be yanked with `cargo yank --version <version> <crate>` once no install depends
+on them.
 

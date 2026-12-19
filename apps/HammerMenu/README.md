@@ -23,7 +23,7 @@ and the [capability matrix](https://hammercontrol.com/docs/personas/capabilities
 
 ## Install
 
-Download and install one `HammerControl.pkg`. It writes the menu bar app, the
+Download and install one `HammerControl-Community.pkg`. It writes the menu bar app, the
 Rust engine, the root helper, the LaunchDaemons and the bundled swiftDialog copy
 in one pass. The app opens in the menu bar; no engine path or second package is
 needed.
@@ -70,10 +70,10 @@ CODESIGN_IDENTITY='Developer ID Application: HelloWorld P.C. (PU4229499S)' \
 INSTALLER_IDENTITY='Developer ID Installer: HelloWorld P.C. (PU4229499S)' \
 NOTARY_PROFILE=hammer-control-notary \
 UNIVERSAL=1 \
-../../packaging/build-hammer-control-pkg.sh 0.3.5
+../../packaging/build-hammer-control-pkg.sh 0.4.11
 ```
 
-The script writes `build/HammerControl-<version>.pkg` with the app icon and
+The script writes `build/HammerControl-Community-<version>.pkg` with the app icon and
 `LSUIElement` set. The release workflow builds and notarizes it when
 `HAMMER_CONTROL_PKG_SIGNING=true`.
 
@@ -82,10 +82,10 @@ It no longer registers itself on first launch.
 
 ## Configuration
 
-The app reads `~/Library/Application Support/hammer-control/report.env`:
+The app reads `~/Library/Application Support/hammer-control-community/report.env` (Enterprise uses `hammer-control-enterprise`):
 
 ```sh
-HAMMER_CONTROL_BIN=/usr/local/bin/hammer-control
+HAMMER_CONTROL_BIN=/usr/local/bin/hammer-control-community
 HAMMER_URL=https://app.hammercontrol.com
 ```
 

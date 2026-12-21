@@ -1,0 +1,24 @@
+id = "vuescan"
+name = "VueScan"
+bundle_id = "com.hamrick.vuescan"
+install_path = "/Applications/VueScan.app"
+installer_type = "dmg"
+expected_team_id = "5D5BXT9KP5"
+
+blocking_processes = ["VueScan"]
+vendor = "Hamrick Software"
+category = "utility"
+tags = ["utility", "scanner", "drivers"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vuescan.png"
+logo_sha256 = "347e5fa005cbc996b0cc0c29d049a3d5a90c0b26888a35b0f60d7de7d1a527a1"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "da65ccc446c2855ce9ff2c7202f1017067f085b3f3b3438a1bc58eb6b875e2e0"
+
+[download_url]
+universal = "https://www.hamrick.com/files/vuea6498.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vuescan.json"
+json_pointer = "/version"

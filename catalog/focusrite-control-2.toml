@@ -1,0 +1,24 @@
+id = "focusrite-control-2"
+name = "Focusrite Control 2"
+bundle_id = "com.focusrite.control"
+install_path = "/Applications/Focusrite Control 2.app"
+installer_type = "dmg"
+expected_team_id = "7VYBQV3T2Q"
+
+self_updating = true
+blocking_processes = ["Focusrite Control 2"]
+vendor = "Focusrite"
+category = "utility"
+tags = ["utility", "audio", "hardware"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/focusrite-control-2.png"
+logo_sha256 = "8ca6fe2234cae53824ad1dd5edec2e205da6c813139ec18b4c42bb41e2bcbc29"
+sha256_universal = "00c7bae100a99fc2ab8a0a7072baa0cbc06af42ef12d82025a4adb3cc55dfc37"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://releases.focusrite.com/com.focusrite.focusrite-control/release/Focusrite-Control-2-1.1250.0.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/focusrite-control-2.json"
+json_pointer = "/version"

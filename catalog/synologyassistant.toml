@@ -1,0 +1,23 @@
+id = "synologyassistant"
+name = "SynologyAssistant"
+bundle_id = "com.synology.DSAssistant"
+install_path = "/Applications/SynologyAssistant.app"
+installer_type = "dmg"
+expected_team_id = "X85BAK35Y4"
+
+vendor = "Synology"
+category = "utility"
+tags = ["utility", "nas", "network"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologyassistant.png"
+logo_sha256 = "90ade018e3481269082b655d6e1263afee179667243f4cd350329e0b835f13e6"
+sha256_universal = "12c67dcf2bd77398941b51183e693fe88d9a79da212652c8a0f0a13682848b5e"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://global.download.synology.com/download/Utility/Assistant/7.0.7-50095/Mac/synology-assistant-7.0.7-50095.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/synologyassistant.json"
+json_pointer = "/version"
+leading_version = true

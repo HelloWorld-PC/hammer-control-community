@@ -1,0 +1,23 @@
+id = "sonic-visualiser"
+name = "Sonic Visualiser"
+bundle_id = "org.sonicvisualiser.SonicVisualiser"
+install_path = "/Applications/Sonic Visualiser.app"
+installer_type = "dmg"
+expected_team_id = "73F996B92S"
+
+blocking_processes = ["Sonic Visualiser"]
+vendor = "Queen Mary University of London"
+category = "utility"
+tags = ["utility", "audio", "music", "analysis"]
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sonic-visualiser.png"
+logo_sha256 = "d8c79f4f5f3aefc27d78d545af406596296e2feddf0ccdd9d9434cabb3b90ba4"
+sha256_universal = "214b1cfb5f6f1f6ad183fcc8f89a994b567d55309ffb555f707440e4259b7319"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.3/Sonic.Visualiser.5.2.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sonic-visualiser.json"
+json_pointer = "/version"

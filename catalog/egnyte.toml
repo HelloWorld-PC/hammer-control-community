@@ -12,7 +12,7 @@ tags = ["utility", "cloud-storage"]
 channel = "stable"
 
 sha256_universal = "20eb3efbb8a11b53e5992c02074a9880a7ed7a7072a259c975926332fcc18d47"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/egnyte.png"
 logo_sha256 = "1fb2132f6179a9831acece99072e8170255577aa33d1c1cdc0420532ee1f5f18"
 [download_url]

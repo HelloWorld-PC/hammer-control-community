@@ -13,7 +13,7 @@ tags = ["security", "allowlisting"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/santa.png"
 logo_sha256 = "d1940ce45e4f711d816f00fd1dcbc9625377aa75336492ccb39e251d2fb946ed"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "09903292ec9b61942ce8c610da203bf64a6eb84692ec3030b6138f310ac5272a"
 [download_url]

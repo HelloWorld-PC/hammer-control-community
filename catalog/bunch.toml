@@ -13,7 +13,7 @@ tags = ["productivity", "automation"]
 channel = "stable"
 
 sha256_universal = "84bb7163e4ebcfb64828b870e2be20ad743999f3993520f78358af6104679abd"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bunch.png"
 logo_sha256 = "2e996c2b0fae4278cd1333a0582ca2d0846d8c59724f5db99e4ce02777725c75"
 [download_url]

@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/airflow.png"
 logo_sha256 = "7867d13d7d4699c07dffb630a1a2a0e711d2c40e50d34faa6a3921c4c8067d4c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "76a5da7cebebe651fc849d7510c948d960163bdcdcded0d1abb8c061da447c78"
 [download_url]

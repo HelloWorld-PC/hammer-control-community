@@ -12,7 +12,7 @@ tags = ["utility", "notch", "display"]
 channel = "stable"
 
 sha256_universal = "593333b790adf01f45fd514d9a699ba5bac68766748be1722abe758159553dcf"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topnotch.png"
 logo_sha256 = "b1cdd1137eaace1fae3301d9105d74d8c95f2b4fcbac653dcebd8473e06e1678"
 [download_url]

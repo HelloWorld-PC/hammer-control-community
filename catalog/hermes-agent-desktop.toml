@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hermes-agent-desktop.png"
 logo_sha256 = "1b15c45532f6069f9e2a711f18077f6b60592053163cb91bb0782e44fb7615fd"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "b61e047efe3059faf1c55fec3252e661f2d2a993a7a3eebf5cc6a9aa5c1790f5"
 [download_url]

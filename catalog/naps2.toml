@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "94c53d010c674dd3bfbfecfcb8af8a2cf6b6206196954dcd5181d47446f0e601"
 sha256_x86_64 = "359facbc26b65d18b0ad9f9d1367eb8c18319ba4d8a9acaeb2b9da6171aa35b2"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/naps2.png"
 logo_sha256 = "d246736facc91a64933bf82bfbc0ebcbda60465c11fad014eb669bc24513bed5"
 [download_url]

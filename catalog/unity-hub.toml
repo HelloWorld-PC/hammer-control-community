@@ -7,7 +7,7 @@ install_path = "/Applications/Unity Hub.app"
 installer_type = "dmg"
 expected_team_id = "9QW8UQUTAA"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Unity Technologies"
 homepage_url = "https://docs.unity.com/en-us/hub"
 support_url = "https://support.unity.com/"

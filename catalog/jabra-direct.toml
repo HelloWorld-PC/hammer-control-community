@@ -13,7 +13,7 @@ tags = ["utility", "audio", "headset"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jabra-direct.png"
 logo_sha256 = "37683baa7819ce36452920241167c44d4f998e8fb1932ecc9b8f98abb8bc36d1"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "0a6fbc04f44452b681e04b55cf7b4d6151e11447d74c92a756dfaa98d1465523"
 

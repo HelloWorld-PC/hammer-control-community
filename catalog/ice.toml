@@ -7,7 +7,7 @@ install_path = "/Applications/Ice.app"
 installer_type = "zip"
 expected_team_id = "K2ATHQPJDP"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Jordan Baird"
 homepage_url = "https://icemenubar.app/"
 release_notes_url = "https://github.com/jordanbaird/Ice/releases"

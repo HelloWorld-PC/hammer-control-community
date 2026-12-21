@@ -12,7 +12,7 @@ tags = ["utility", "graphics"]
 channel = "stable"
 
 sha256_universal = "5d212c1bd39f6bfae588797fa09b959051dc4eefd26ec05fbd26b798125b976a"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gswitch.png"
 logo_sha256 = "41a89be4ccd60492b6492c3ac17efd3863e7b85c275084af56633c460f8bff7a"
 [download_url]

@@ -12,7 +12,7 @@ tags = ["developer-tools", "database"]
 channel = "stable"
 
 sha256_universal = "fd8c955b079bfc2c482e90dfb16f068a5e1322ea8c224d41d36cd6a31cf2027e"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dbngin.png"
 logo_sha256 = "604187718879592461e0008fc4372a73c85e4d6ada007368574732e793388f98"
 [download_url]

@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jellyfin-media-player.png"
 logo_sha256 = "5427f71a29c502c317ccdef85743d4251c31651dccfe5b2ea14325527f917e3c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "272412af869f5278b93c16cda2657de3cda50e595a68a1c062b8dff5e40980bc"
 [download_url]

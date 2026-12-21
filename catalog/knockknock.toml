@@ -14,7 +14,7 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/knockknock.png"
 logo_sha256 = "e2515323b315216880a909c58fa68ade34c8290df9caea61eabb385af0fea38f"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "98eae6cda5a7e122e6c7e68622617c00d6533a909f505f002c93dd90941a3f9e"
 [download_url]

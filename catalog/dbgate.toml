@@ -14,9 +14,9 @@ tags = ["developer-tools", "database"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dbgate.png"
 logo_sha256 = "c563d92a53a925d6b4d03539aa52de3a2fec76fc7d46d5693f1e89c5e671362e"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-21"
 
-sha256_universal = "8a49185ffbca89838c8d719c39f4dfd97853457def69bff59814531cdd0c140d"
+sha256_universal = "ad9ebbc808ac102b0e9bed61328406281c28facbc2a7d80836397ee8e5cd7945"
 [download_url]
 universal = "https://github.com/dbgate/dbgate/releases/download/v7.4.0/dbgate-7.4.0-mac_universal.dmg"
 

@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "7P5S3ZLCN7"
 blocking_processes = ["LibreOffice"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "The Document Foundation"
 homepage_url = "https://www.libreoffice.org/"
 category = "productivity"

@@ -6,7 +6,7 @@ installer_type = "pkg"
 expected_team_id = "BQR82RBBHL"
 blocking_processes = ["Slack"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Salesforce"
 homepage_url = "https://slack.com/"
 support_url = "https://slack.com/help"

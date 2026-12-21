@@ -12,7 +12,7 @@ tags = ["utility", "keyboard", "unicode"]
 channel = "stable"
 
 sha256_universal = "aa8d869ba6af498bd8e4f10181d1f81c6218e5fe3d054ff74e785b4465e898f4"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ukelele.png"
 logo_sha256 = "50de121787b0696883bc764bbb282e36ccdf0b44f63075dade5f2447ea4339d9"
 [download_url]

@@ -7,7 +7,7 @@ install_path = "/Applications/Caffeine.app"
 installer_type = "dmg"
 expected_team_id = "YD6LEYT6WZ"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "IntelliScape Solutions"
 homepage_url = "https://intelliscapesolutions.com/apps/caffeine"
 category = "utility"

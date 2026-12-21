@@ -12,7 +12,7 @@ tags = ["productivity", "messaging"]
 channel = "stable"
 
 sha256_universal = "3ff54ac108b98aa8ff18988a245e00545076e410b075573664086723c36ac578"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rambox.png"
 logo_sha256 = "e048a48af52435eb843f074506dbc6d7a5ca4e258d46b7297fa11fa7ab0209f5"
 [download_url]

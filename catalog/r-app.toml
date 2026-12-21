@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/r-app.png"
 logo_sha256 = "b63b44115e017adf30f04af630df039b9f88fdeb68b1f1d04a02104c8c3f5dc7"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_arm64 = "a678b4db1fcd71b1b1cc58edcfa4a8d36ee012a02659dde9eab9366e93571157"
 [download_url]

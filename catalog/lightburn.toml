@@ -14,7 +14,7 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lightburn.png"
 logo_sha256 = "9a6bbaf12266a042e385f1d054ae992c4badf3aa9effa04f106533319b1f2056"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "f8b11fbff4cffd0277185a55ee6b660167466f95ccc0c65440d0a6c2d7efc567"
 [download_url]

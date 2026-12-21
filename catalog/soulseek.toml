@@ -12,7 +12,7 @@ tags = ["utility", "file-sharing", "music"]
 channel = "stable"
 
 sha256_universal = "72fa8c2b91c9eda39c765485c09995299a17834bf62862e37e4d6353bc18f1b7"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soulseek.png"
 logo_sha256 = "f42f68c66a50b6316c30c0bf2c939151333d59ef514120b917d9ba01f9918c46"
 [download_url]

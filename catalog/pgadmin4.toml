@@ -7,7 +7,7 @@ install_path = "/Applications/pgAdmin 4.app"
 installer_type = "dmg"
 expected_team_id = "TCHGL2R7C5"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "pgAdmin Development Team"
 homepage_url = "https://www.pgadmin.org/"
 category = "developer_tool"

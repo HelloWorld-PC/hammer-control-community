@@ -7,7 +7,7 @@ install_path = "/Applications/LM Studio.app"
 installer_type = "dmg"
 expected_team_id = "D65G88RHWN"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Element Labs"
 homepage_url = "https://lmstudio.ai/"
 category = "developer_tool"
@@ -17,9 +17,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lm-studio.png"
 logo_sha256 = "4499275ea8b923765a200c849c0016493b7f1422a6bd862ce881970de6481645"
 
-sha256_arm64 = "605a45463eec13c1229b2ec044f4a09f8a9f0b0d4fd250693207ceb9a7c2c3cd"
+sha256_arm64 = "5b0eca578539512bfe88159b19c21ca808d44f8c6fe87295456afeeff19cefa2"
 [download_url]
-arm64 = "https://installers.lmstudio.ai/darwin/arm64/0.4.31-1/LM-Studio-0.4.31-1-arm64.dmg"
+arm64 = "https://installers.lmstudio.ai/darwin/arm64/0.4.32-3/LM-Studio-0.4.32-3-arm64.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "06397ca729d7c77fbb43fc27029301b782f5fed4917b7b9f3c2394a56c3808be"
 sha256_x86_64 = "1a71439ff7dcf4374f5de1fcc251bb553c8546327e4c465dc760a8a62a9b04f9"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/http-toolkit.png"
 logo_sha256 = "7ff84ef8cc9fe8f1cb2389f8c460df9148c37a6ad971f3abb0c60c92a49f8e46"
 [download_url]

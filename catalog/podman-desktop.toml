@@ -7,7 +7,7 @@ install_path = "/Applications/Podman Desktop.app"
 installer_type = "dmg"
 expected_team_id = "HYSCB8KRL2"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Red Hat"
 homepage_url = "https://podman-desktop.io/"
 category = "developer_tool"

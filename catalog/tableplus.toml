@@ -7,7 +7,7 @@ install_path = "/Applications/TablePlus.app"
 installer_type = "dmg"
 expected_team_id = "3X57WP8E8V"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "TablePlus"
 homepage_url = "https://tableplus.com/"
 category = "developer_tool"

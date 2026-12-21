@@ -12,7 +12,7 @@ tags = ["utility", "usenet"]
 channel = "stable"
 
 sha256_universal = "464cf1f9e6ae857530647692cf70ba36f4e5edf8207a6a8d839445a8385ba064"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sabnzbd.png"
 logo_sha256 = "de3ebad7bc721428111d6e3a435111fb63ead2ebe172d5aad0da1bdd4d72eb0d"
 [download_url]

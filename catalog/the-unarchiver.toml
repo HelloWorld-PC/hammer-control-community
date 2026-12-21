@@ -7,7 +7,7 @@ install_path = "/Applications/The Unarchiver.app"
 installer_type = "zip"
 expected_team_id = "S8EX82NJP6"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "MacPaw"
 homepage_url = "https://theunarchiver.com/"
 category = "utility"

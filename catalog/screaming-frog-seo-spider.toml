@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "seo", "web"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/screaming-frog-seo-spider.png"
 logo_sha256 = "20702e2998ea8af3657f9b473074fe725e755d6397725507fbe9752faf75a117"
 

@@ -13,7 +13,7 @@ tags = ["utility", "input-method", "japanese"]
 channel = "stable"
 
 sha256_universal = "c8c64c7b7d30e79cb63fff8e19531920262a4bbc3bacd4f52d2a142bf10e30e5"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/azookey.png"
 logo_sha256 = "bcc25f11e35d89a7307e431b243b07f521936430041c465f20b87bb6d94e7d8d"
 [download_url]

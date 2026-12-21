@@ -12,7 +12,7 @@ tags = ["productivity", "editor"]
 channel = "stable"
 
 sha256_universal = "ed20c004934326fa821c8e764198959198504051417e8be1ef22e6d0055e6acf"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nextpad-plus-plus.png"
 logo_sha256 = "fbba0241e4b303a2b1e6a5f5d9746c86f436389edd958ef6eccae66d6365858d"
 [download_url]

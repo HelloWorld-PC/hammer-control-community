@@ -7,7 +7,7 @@ expected_team_id = "Z6D26JE4Y4"
 installed_version_key = "bundle"
 blocking_processes = ["Sublime Text"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Sublime HQ"
 homepage_url = "https://www.sublimetext.com/"
 category = "developer_tool"

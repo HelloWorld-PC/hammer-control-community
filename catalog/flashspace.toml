@@ -12,7 +12,7 @@ tags = ["utility", "window-management"]
 channel = "stable"
 
 sha256_universal = "d67b1cfd7ed9486d7e162f68ea8392b4dfe9d64e65ea63048cf6e6eae00e6d0d"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flashspace.png"
 logo_sha256 = "da04f5b1a76f8395def33752dec27ac07697e5a7da09b63065c5bd38dcd556dc"
 [download_url]

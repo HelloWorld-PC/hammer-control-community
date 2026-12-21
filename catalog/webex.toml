@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "DE8Y96K9QP"
 blocking_processes = ["Webex"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Cisco"
 homepage_url = "https://www.webex.com/"
 support_url = "https://help.webex.com/"

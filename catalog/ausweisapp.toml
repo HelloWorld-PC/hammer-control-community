@@ -12,7 +12,7 @@ tags = ["utility", "identity", "government"]
 channel = "stable"
 
 sha256_universal = "696e56a3541f0ccf4dfc34b340f32457125a24bc5981f49310836bdcb75b4e70"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ausweisapp.png"
 logo_sha256 = "d08f547fce5b33f1450241afe333f96313107ac797e854ead978838e7bd39cc3"
 [download_url]

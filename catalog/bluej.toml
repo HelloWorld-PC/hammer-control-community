@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "fd2a70a981a9e801f98efc9423a3c48e014c80e180612f37e6223e7bda9c45d2"
 sha256_x86_64 = "a7c5091e2889e8a58104d16c06d709a52712217ec5ab24198446201106a142d4"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bluej.png"
 logo_sha256 = "5737629bb15bb295f2aadd51d121d9cff3818567a0fef29ab31508095c6855bc"
 [download_url]

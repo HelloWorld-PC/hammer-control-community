@@ -7,7 +7,7 @@ install_path = "/Applications/TigerVNC.app"
 installer_type = "dmg"
 expected_team_id = "S5LX88A9BW"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "TigerVNC"
 homepage_url = "https://tigervnc.org/"
 category = "remote_access"

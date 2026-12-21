@@ -12,7 +12,7 @@ category = "productivity"
 tags = ["productivity", "diagrams"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnigraffle.png"
 logo_sha256 = "bafaba873520085f22484e661091c9551b0b67e2ba0bd79161ae4369a648ce20"
 

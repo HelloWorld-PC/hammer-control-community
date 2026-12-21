@@ -15,11 +15,11 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/superwhisper.png"
 logo_sha256 = "14a1d00035c59afc9c8d1a1110006f642f5f572e5025fb438e96f74d89a7859e"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-21"
 
-sha256_universal = "182fba51235d78810e297b8ce2e1b0cea0b5869994391767b3a9474250ab4fc9"
+sha256_universal = "203f3e8491146cedc85e5a6264a98d6c24d93cbd49a9a9a03d4243d0451e7559"
 [download_url]
-universal = "https://builds.superwhisper.com/v3.9.0/superwhisper.zip"
+universal = "https://builds.superwhisper.com/v3.9.1/superwhisper.zip"
 
 [version_source]
 type = "vendor_json"

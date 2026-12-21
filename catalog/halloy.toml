@@ -12,7 +12,7 @@ tags = ["communication", "irc"]
 channel = "stable"
 
 sha256_universal = "ed68eff66295ae1fa950eca112a5c4221b632154e501a4960c7cf4cfa4e8e093"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/halloy.png"
 logo_sha256 = "12b4c2b52cc0583b3ede67e3f7e49100ceb8e1c9ed89bf4b1fc8d5c115ef382f"
 [download_url]

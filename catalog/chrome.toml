@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "EQHXZ8M8AV"
 blocking_processes = ["Google Chrome"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Google"
 homepage_url = "https://www.google.com/chrome/"
 support_url = "https://support.google.com/chrome"

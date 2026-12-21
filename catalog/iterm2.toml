@@ -7,7 +7,7 @@ expected_team_id = "H7V7XYVQ7D"
 blocking_processes = ["iTerm", "iTerm2"]
 
 published_at = "2026-12-11"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "iTerm2"
 homepage_url = "https://iterm2.com/"
 support_url = "https://iterm2.com/documentation.html"

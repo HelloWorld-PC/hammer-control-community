@@ -6,7 +6,7 @@ installer_type = "pkg"
 expected_team_id = "PWA5E9TQ59"
 blocking_processes = ["Dialog"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "swiftDialog"
 homepage_url = "https://swiftdialog.app/"
 release_notes_url = "https://github.com/swiftDialog/swiftDialog/releases"

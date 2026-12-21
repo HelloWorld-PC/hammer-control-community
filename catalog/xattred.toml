@@ -14,7 +14,7 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xattred.png"
 logo_sha256 = "6ca5b9056f8eea5e4d3a4f8b9cdb51da614f02d57758fa7e2711d95d85e729db"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "74ef7894a18bd6ea828a300fb8b3ca583826ce99e3b54939ec87a3d56a5ba803"
 [download_url]

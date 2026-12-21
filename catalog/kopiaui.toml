@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c"
 sha256_x86_64 = "518c6ff1ed4c992085f1c2ce3eeec0d8616562d855c12b82d7da02eb2103b7a5"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kopiaui.png"
 logo_sha256 = "9e90c44b6aa97129f837063ae78a3474e4cb01f59adfdb35be5d6bee8498fbfb"
 [download_url]

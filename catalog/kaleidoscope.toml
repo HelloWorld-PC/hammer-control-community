@@ -13,7 +13,7 @@ tags = ["developer-tools", "diff"]
 channel = "stable"
 
 sha256_universal = "6e300f182b6d33ecdc382af85deadf54951eb542ed4a35557eac4250a42ed7f4"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kaleidoscope.png"
 logo_sha256 = "68a04c6a732a55cdfabc5d350c396601a77092f6c401b3e2c4fefa1707322a01"
 [download_url]

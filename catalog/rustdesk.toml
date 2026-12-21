@@ -7,7 +7,7 @@ install_path = "/Applications/RustDesk.app"
 installer_type = "dmg"
 expected_team_id = "HZF9JMC8YN"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "RustDesk"
 homepage_url = "https://rustdesk.com/"
 category = "remote_access"

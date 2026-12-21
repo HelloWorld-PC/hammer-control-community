@@ -12,7 +12,7 @@ tags = ["productivity", "markdown", "notes"]
 channel = "stable"
 
 sha256_universal = "b86515a4018209b3475517271cfacfac356aaa4bfee8862fd8aa2b8fc7255410"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/miaoyan.png"
 logo_sha256 = "b1a37dc1dbc04a4616189eacfa38577d6de5db78dc1dfec91c1026d3e3d71bd0"
 [download_url]

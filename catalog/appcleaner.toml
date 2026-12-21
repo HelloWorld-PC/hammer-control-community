@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "X85ZX835W9"
 blocking_processes = ["AppCleaner"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "FreeMacSoft"
 homepage_url = "https://freemacsoft.net/appcleaner/"
 release_notes_url = "https://github.com/freemacsoft/AppCleaner/releases"

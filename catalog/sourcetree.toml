@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "UPXU4CQZ5P"
 blocking_processes = ["Sourcetree"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Atlassian"
 homepage_url = "https://www.sourcetreeapp.com/"
 category = "developer_tool"

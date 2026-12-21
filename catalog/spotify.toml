@@ -7,7 +7,7 @@ install_path = "/Applications/Spotify.app"
 installer_type = "dmg"
 expected_team_id = "2FNC3A47ZF"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Spotify"
 homepage_url = "https://www.spotify.com/"
 support_url = "https://support.spotify.com/"

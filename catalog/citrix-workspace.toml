@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "S272Y5R93J"
 blocking_processes = ["Citrix Workspace"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Citrix"
 homepage_url = "https://www.citrix.com/products/citrix-workspace/"
 support_url = "https://support.citrix.com/"

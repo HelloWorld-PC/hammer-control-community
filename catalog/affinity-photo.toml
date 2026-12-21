@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/affinity-photo.png"
 logo_sha256 = "23be322d70bdf6a4288c905f47d9ebfe72199700b5016dfe81ef27a899c42712"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "8ea03dfac76cebe9eeceef996ac585813b47624217c3f23e6921cbd9580a0788"
 [download_url]

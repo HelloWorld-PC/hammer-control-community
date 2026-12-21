@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "MN3X4648SC"
 blocking_processes = ["Maccy"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "p0deje"
 homepage_url = "https://maccy.app/"
 category = "utility"

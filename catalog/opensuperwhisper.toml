@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/opensuperwhisper.png"
 logo_sha256 = "8052525ef8f78ab8d3c8eaf311b61fb5f951e2d37a0e88fa45586ef9e266869c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "af5ca5142c22e5bed3ba7d2642223c0a481e49935f5a5a6cf1bc766c7ecd9d69"
 [download_url]

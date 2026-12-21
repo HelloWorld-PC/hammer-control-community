@@ -13,7 +13,7 @@ category = "developer_tool"
 tags = ["developer-tools", "http", "debugging"]
 channel = "stable"
 self_updating = true
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/proxyman.png"
 logo_sha256 = "95111931fa133bb7776d30a6e3cadb08dc2cf6caa7c8ee648236ec6a0f9efb51"
 

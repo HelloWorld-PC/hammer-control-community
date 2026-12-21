@@ -12,7 +12,7 @@ tags = ["utility", "input-method", "vietnamese"]
 channel = "stable"
 
 sha256_universal = "2d4c6dcd3422efc0573151415f7cad56bc0ef3f8423784047a50ad43091ffd1f"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gonhanh.png"
 logo_sha256 = "87a195d112d1311bf54337485b6564aa09ef88571f0ee61efe1fbbf17c2642b3"
 [download_url]

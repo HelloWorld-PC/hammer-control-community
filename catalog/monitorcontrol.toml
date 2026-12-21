@@ -7,7 +7,7 @@ install_path = "/Applications/MonitorControl.app"
 installer_type = "dmg"
 expected_team_id = "299YSU96J7"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "MonitorControl"
 homepage_url = "https://github.com/MonitorControl/MonitorControl"
 release_notes_url = "https://github.com/MonitorControl/MonitorControl/releases"

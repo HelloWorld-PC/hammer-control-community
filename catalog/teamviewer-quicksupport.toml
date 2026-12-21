@@ -14,7 +14,7 @@ tags = ["remote-access", "remote-desktop"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewer-quicksupport.png"
 logo_sha256 = "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "24c87f3486e8ea1d6e7ef46873d15904c3a11dc6dfa53d797165399be55e0843"
 [download_url]

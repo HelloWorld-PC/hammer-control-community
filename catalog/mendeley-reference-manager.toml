@@ -12,7 +12,7 @@ tags = ["productivity", "research", "references"]
 channel = "stable"
 
 sha256_universal = "708e576693b774269930ea55dd1ca85d81aec2a150d1dde8a6b439fc149a19ae"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mendeley-reference-manager.png"
 logo_sha256 = "8e37e8575007fd8d7a8a846154c1992c5d36766d38fb4bd30466f70d8957c507"
 [download_url]

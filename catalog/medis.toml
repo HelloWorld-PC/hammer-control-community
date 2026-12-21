@@ -12,7 +12,7 @@ tags = ["developer-tools", "database", "redis"]
 channel = "stable"
 
 sha256_universal = "f9cef8fb4637d9a0f5a101246a20830c081452f49dfc7006b992bb6b4c561943"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/medis.png"
 logo_sha256 = "4d400ec2833587da51dcc188810f97ca8a83c67b4b788278448f571b8fbb6782"
 [download_url]

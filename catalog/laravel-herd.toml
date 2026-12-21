@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/laravel-herd.png"
 logo_sha256 = "578af43c461b9cd41dde67aafa553a0eec7af0efdd30f9e0f5619f8931ce35fc"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "7d77756497f329a814245dc6731b9868750b4806d1fadb7b23131745f6962e93"
 [download_url]

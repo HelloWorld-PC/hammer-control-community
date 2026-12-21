@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/codex.png"
 logo_sha256 = "6de1db7dc06003ae0fc9e7ab45a5eb28114fad2271d2e3b80318eedaec239ca7"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_arm64 = "d948dc36b8358f5a2924b033fbf08398eea7860dc9e97cb5ab9b354490283a0a"
 sha256_x86_64 = "5a8eb9bca0c021b994e56c93ef3502bdbc105975bcb83f99aef40f2ae56d48cc"

@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "offline", "wikipedia"]
 channel = "stable"
 
-sha256_universal = "5080cf2a25f9c13e4820e2775256d16feb02221152ea5c48e31e497a525b9b67"
-last_verified_at = "2026-12-13"
+sha256_universal = "23d8edac80086c0b98a67c0b90e904c507358411217aacfe6abcb0ef8bbe1ff2"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kiwix.png"
 logo_sha256 = "e81cc1fc5bf483ad15a4feb01f02bf308c40d12e3f31f57b90c5e8a081663508"
 [download_url]
-universal = "https://download.kiwix.org/release/kiwix-macos/kiwix-macos_3.19.0.dmg"
+universal = "https://download.kiwix.org/release/kiwix-macos/kiwix-macos_3.20.0.dmg"
 
 [version_source]
 type = "vendor_json"

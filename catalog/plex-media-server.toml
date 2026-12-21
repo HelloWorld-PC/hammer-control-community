@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/plex-media-server.png"
 logo_sha256 = "4be7143a53c251279d9c96f6d8e0d0ff52419827230d267815f49dc23b8e618e"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "696a0ef5c971ac3212e178aa69a3bac6d9e1a038327afcc04a9c87654656f0d4"
 [download_url]

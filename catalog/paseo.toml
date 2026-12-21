@@ -13,13 +13,13 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/paseo.png"
 logo_sha256 = "1c7e75cda7a4ada0cccb25f9cc8b9f5f913f81cc7a7777b165d726d06cde3c15"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-21"
 
-sha256_arm64 = "cb3c2008a55e552f45d90d3c07dade35119a57b4bd316c548aa63880933da150"
-sha256_x86_64 = "2788560d4f94854775c29592802a08e5527b97892a74abf1ed2d12f9930fbb3a"
+sha256_arm64 = "5ac6587d6429ec5283b3fa29fab54715af3bc1c40c5ce3e30dd48749b81a1a18"
+sha256_x86_64 = "3dc16e1835fa25ce5cd0d12d0f2871d7b562f24f6debb50e75fe73fbe402861c"
 [download_url]
-arm64 = "https://github.com/getpaseo/paseo/releases/download/v0.22.0/Paseo-0.22.0-arm64.dmg"
-x86_64 = "https://github.com/getpaseo/paseo/releases/download/v0.22.0/Paseo-0.22.0-x64.dmg"
+arm64 = "https://github.com/getpaseo/paseo/releases/download/v0.22.1/Paseo-0.22.1-arm64.dmg"
+x86_64 = "https://github.com/getpaseo/paseo/releases/download/v0.22.1/Paseo-0.22.1-x64.dmg"
 
 [version_source]
 type = "vendor_json"

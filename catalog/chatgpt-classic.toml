@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chatgpt-classic.png"
 logo_sha256 = "41adf614f4c591e15b12299157bd246ac6a52daf41bcd29c0bfba1f558632b1c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "a94117fb34627229baafe3e8b7b45467c5aee7861b4cd795a5be8d547b1ff7b4"
 [download_url]

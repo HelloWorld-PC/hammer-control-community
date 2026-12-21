@@ -12,7 +12,7 @@ tags = ["developer-tools", "ai", "llm"]
 channel = "stable"
 
 sha256_universal = "93c33b220907624346131a6d799faee8e6dfc2e042a996bcfaf82659c5bfc7fe"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jan.png"
 logo_sha256 = "b0a250d2f11e6ae8b16b031ffd100987dcee00fc57584c290523d7b90f1bb43a"
 [download_url]

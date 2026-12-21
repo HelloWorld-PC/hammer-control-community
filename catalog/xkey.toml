@@ -12,7 +12,7 @@ tags = ["utility", "keyboard"]
 channel = "stable"
 
 sha256_universal = "fdd9600f2edd59c957fa330ebe4286d5b00a3df79a7cf30ba4ce668e0af4c9c7"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xkey.png"
 logo_sha256 = "08b54579de12873b079daf01e90f4c4a5e9df1ed04b425d33febe51b061d5a04"
 [download_url]

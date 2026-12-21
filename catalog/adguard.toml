@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adguard.png"
 logo_sha256 = "961a451a044655a6fb3a61a475718aa9313e24a88615e5dfb5f68ea7966d44dc"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "02cd43799de07c8133a050c33b49a93adbf5659e512f9aa0f447794c4ed04af5"
 [download_url]

@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/insomnia.png"
 logo_sha256 = "944b895dfb81c461534b74633113e80cdd31f7ee6e0ec7560b0b99f873fd40bc"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "bf10dc8e0bd59636938b9122fc957632f74e5a8843b6f511101c9083c3a73337"
 [download_url]

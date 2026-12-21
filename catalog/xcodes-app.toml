@@ -7,7 +7,7 @@ install_path = "/Applications/Xcodes.app"
 installer_type = "zip"
 expected_team_id = "ZU6GR6B2FY"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "XcodesOrg"
 homepage_url = "https://github.com/XcodesOrg/XcodesApp"
 release_notes_url = "https://github.com/XcodesOrg/XcodesApp/releases"

@@ -7,7 +7,7 @@ install_path = "/Applications/OBS.app"
 installer_type = "dmg"
 expected_team_id = "2MMRE5MTB8"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "OBS Project"
 homepage_url = "https://obsproject.com/"
 category = "productivity"

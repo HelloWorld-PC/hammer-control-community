@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ticktick.png"
 logo_sha256 = "e2ad619f070f165c049adc5c7b44f41ea3e56fe713b2d3eaf98a285501822fa0"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "fb03903c7c691d9ac277b88fb6f6ade6c73e77c50b76d9687f23ee005712ec03"
 [download_url]

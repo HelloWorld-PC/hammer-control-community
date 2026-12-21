@@ -12,7 +12,7 @@ tags = ["utility", "clipboard"]
 channel = "stable"
 
 sha256_universal = "bc1a73b9cb4b4d316fa11572f43383f0f02fc7e6ba88bbed046cc1b074336862"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flycut.png"
 logo_sha256 = "7ed27b4eb36a94cf3c4bc65831b16093fc5cc0001fc8f37828e7460d027e8990"
 [download_url]

@@ -12,7 +12,7 @@ tags = ["developer-tools", "audio", "testing"]
 channel = "stable"
 
 sha256_universal = "3c4c533bda0c5059eea3ddaea752d757ee2025041f0f47e6bcb0e87f6082b29f"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pluginval.png"
 logo_sha256 = "58b02ecebfd0e5ae5616225a06a8dd6148cdf8deeba6ec07b10702d01f8011b8"
 [download_url]

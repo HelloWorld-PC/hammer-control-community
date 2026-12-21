@@ -12,7 +12,7 @@ category = "developer_tool"
 tags = ["developer-tools", "database"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/filemaker-pro.png"
 logo_sha256 = "32acb337e5b9dedf5d19879252dde776c60d5a60f425a1e940d387e46daac685"
 

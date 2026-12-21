@@ -7,7 +7,7 @@ install_path = "/Applications/Hammerspoon.app"
 installer_type = "zip"
 expected_team_id = "VQCYSNZB89"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Hammerspoon"
 homepage_url = "https://www.hammerspoon.org/"
 release_notes_url = "https://github.com/Hammerspoon/hammerspoon/releases"

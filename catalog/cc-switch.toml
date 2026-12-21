@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cc-switch.png"
 logo_sha256 = "d9713f347f307297e6ca2d0ba36d482d1b7aee59ac24402a7ae85b4b280f3d3b"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-21"
 
-sha256_universal = "7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536"
+sha256_universal = "29b20f82c0ea21bad40c85b0400cb946ea74ec2aa43e67e7deaa965e88262062"
 [download_url]
-universal = "https://github.com/farion1231/cc-switch/releases/download/v4.0.58/CC-Switch-v4.0.58-macOS.dmg"
+universal = "https://github.com/farion1231/cc-switch/releases/download/v4.0.59/CC-Switch-v4.0.59-macOS.dmg"
 
 [version_source]
 type = "vendor_json"

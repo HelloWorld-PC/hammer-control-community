@@ -12,7 +12,7 @@ tags = ["productivity", "pdf"]
 channel = "stable"
 
 sha256_universal = "b69de014795feb579932468b838c8b8ea355968a9b4ecd2597322d0ec7a13981"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/foxit-pdf-editor.png"
 logo_sha256 = "63b1a1b777d86d4485e33fd8baa2164b1c6198e4a66d0ce5106c77a73b1be584"
 [download_url]

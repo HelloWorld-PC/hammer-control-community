@@ -7,7 +7,7 @@ install_path = "/Applications/LuLu.app"
 installer_type = "dmg"
 expected_team_id = "VBG97UB4TA"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Objective-See"
 homepage_url = "https://objective-see.org/products/lulu.html"
 category = "security_agent"

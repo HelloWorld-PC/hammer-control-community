@@ -7,7 +7,7 @@ install_path = "/Applications/KeePassXC.app"
 installer_type = "dmg"
 expected_team_id = "G2S7P7J672"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "KeePassXC"
 homepage_url = "https://keepassxc.org/"
 support_url = "https://keepassxc.org/docs/"

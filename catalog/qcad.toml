@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "e5640499d3d790b34fccc1180b39b3e213bd13255555003701eb316b4ac94a45"
 sha256_x86_64 = "3c4a68c50083031d33ac6b8ec4a7e364fbb7460f94cca83080c2ade0323fcbe3"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qcad.png"
 logo_sha256 = "8bf1801509becfeceac549a2758854f7367d261be3d2c193b267869abe214650"
 [download_url]

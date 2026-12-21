@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "testing", "mobile"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/appium-inspector.png"
 logo_sha256 = "76c731ca03bc7e7ea016c6c1a81bc25e3589dde1386eab62f2ff991073e701c6"
 

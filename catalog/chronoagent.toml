@@ -1,0 +1,26 @@
+id = "chronoagent"
+name = "ChronoAgent"
+bundle_id = "com.econtechnologies.ChronoAgentRemote"
+install_path = "/Applications/ChronoAgent.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "9U697UM7YX"
+
+blocking_processes = ["ChronoAgent"]
+vendor = "Econ Technologies"
+category = "utility"
+tags = ["utility", "backup", "sync"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chronoagent.png"
+logo_sha256 = "83effe9bcf258ef1695a5b8ec4994a599bcaa79334933be91fb5fac47fad4f0a"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "1cb4ad244de18e87bf9b8b8add0759d54b8b216b73c677b52b548d08d8e315c2"
+
+[download_url]
+universal = "https://downloads.econtechnologies.com/CA_Mac_Download.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/chronoagent.json"
+json_pointer = "/version"

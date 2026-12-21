@@ -1,0 +1,26 @@
+id = "vocevista-pro"
+name = "VoceVista Pro"
+bundle_id = "com.sygyt.mac.VoceVistaVideoPro"
+install_path = "/Applications/VoceVista Pro.app"
+installer_type = "dmg"
+expected_team_id = "MZ25LZ65AM"
+
+min_os = "13.0"
+blocking_processes = ["VoceVista Pro"]
+vendor = "Sygyt Software"
+category = "utility"
+tags = ["utility", "voice", "audio"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vocevista-pro.png"
+logo_sha256 = "94bd2eba7865f469f7fc99e73bbc346c4c30266775ba230b8fcfb2c3bff7afad"
+sha256_universal = "597e5c2d009ef510b372b99457e1c243e8b250799afd8e85aeb52851d3d1b051"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://download.sygyt.com/6.0.2/VoceVistaPro_macOS_6.0.2.10487.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vocevista-pro.json"
+json_pointer = "/version"

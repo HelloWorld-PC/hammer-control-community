@@ -1,0 +1,27 @@
+id = "mmhmm-studio"
+name = "mmhmm Studio"
+bundle_id = "app.mmhmm.app"
+install_path = "/Applications/mmhmm Studio.app"
+installer_type = "zip"
+expected_team_id = "M3KUT44L48"
+
+self_updating = true
+blocking_processes = ["mmhmm Studio"]
+vendor = "mmhmm"
+category = "communication"
+tags = ["communication", "video", "meetings"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mmhmm-studio.png"
+logo_sha256 = "a2cc0a205c75f7de0a8e9ce3b839fd2745a0261b920d9cc366d9a8c85fcbe6a4"
+sha256_universal = "960737943bfbde565926f8b336b78843ce52a07f948805ad48701eb8e1e68bab"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://updates.mmhmm.app/mac/production/mmhmmStudio_2.6.4.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mmhmm-studio.json"
+json_pointer = "/version"
+leading_version = true

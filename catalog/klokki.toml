@@ -1,0 +1,27 @@
+id = "klokki"
+name = "Klokki"
+bundle_id = "com.klokki.macos"
+install_path = "/Applications/Klokki.app"
+installer_type = "dmg"
+expected_team_id = "Q9SATZMHPG"
+
+self_updating = true
+blocking_processes = ["Klokki"]
+vendor = "Klokki"
+category = "productivity"
+tags = ["productivity", "time-tracking", "menu-bar"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/klokki.png"
+logo_sha256 = "21efc9f992d80fc147b740ecd5ca4c80840438fef1ddcb97a7620a05cb7d0d3b"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "da70cfbca4248d40c84269a5230ab5d5045c71a7dfca8f445418c5a82a5d0032"
+
+[download_url]
+universal = "https://klokki.com/download/Klokki.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/klokki.json"
+json_pointer = "/version"

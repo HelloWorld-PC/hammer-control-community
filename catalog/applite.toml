@@ -1,0 +1,26 @@
+id = "applite"
+name = "Applite"
+install_path = "/Applications/Applite.app"
+installer_type = "dmg"
+expected_team_id = "9CLTNBW4Z3"
+
+vendor = "Applite"
+homepage_url = "https://applite.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+min_os = "14.0"
+
+bundle_id = "dev.aerolite.Applite"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applite.png"
+logo_sha256 = "dc90d6c4dceff12c25765381e3cbfac3611c6bf669ddb1e90eeaf3471020e80e"
+sha256_universal = "94955981298a61ae2d3094c04e2089eefa70d2ceb0099ef2ce0c9ab0af4e6306"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/milanvarady/Applite/releases/download/v1.4.2/Applite.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/applite.json"
+json_pointer = "/version"

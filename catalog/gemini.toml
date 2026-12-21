@@ -1,0 +1,26 @@
+id = "gemini"
+name = "Gemini"
+install_path = "/Applications/Gemini 2.app"
+installer_type = "zip"
+expected_team_id = "S8EX82NJP6"
+
+vendor = "Macpaw"
+homepage_url = "https://macpaw.com/gemini"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "com.macpaw.site.Gemini2"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gemini.png"
+logo_sha256 = "716b1ef365d2a2c42d5095d917d869ae120dd432c0fca31308e5ce07eea8a82b"
+sha256_universal = "c96dff8fa9f02becfab943a7e5b9c67eb054f1c7b41fb62b5caa5ef0536852dc"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://dl.devmate.com/com.macpaw.site.Gemini2/406/1781745541/Gemini2-406.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gemini.json"
+json_pointer = "/version"
+leading_version = true

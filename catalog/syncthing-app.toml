@@ -1,0 +1,27 @@
+id = "syncthing-app"
+name = "Syncthing"
+install_path = "/Applications/Syncthing.app"
+installer_type = "dmg"
+expected_team_id = "LQE5SYM783"
+
+vendor = "Syncthing"
+homepage_url = "https://syncthing.net/"
+category = "utility"
+tags = ["utility", "sync"]
+channel = "stable"
+self_updating = true
+min_os = "12.0"
+
+bundle_id = "com.github.xor-gate.syncthing-macosx"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/syncthing-app.png"
+logo_sha256 = "dabb25c1b14e6f0610f07012a12e808e5f12020efa5c0b43607f569dc70db10c"
+sha256_universal = "a67d6e753a40476c6aa8a3a2c95102082ff11e393a889a303c885d19b17d80fc"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/syncthing/syncthing-macos/releases/download/v2.2.0-1/Syncthing-2.2.0-1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/syncthing-app.json"
+json_pointer = "/version"
+leading_version = true

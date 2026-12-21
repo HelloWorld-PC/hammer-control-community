@@ -1,0 +1,26 @@
+id = "whisky"
+name = "Whisky"
+install_path = "/Applications/Whisky.app"
+installer_type = "zip"
+expected_team_id = "92S3SG4PTH"
+
+vendor = "Getwhisky"
+homepage_url = "https://getwhisky.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+min_os = "14.0"
+
+bundle_id = "com.isaacmarovitz.Whisky"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/whisky.png"
+logo_sha256 = "b1413fc38b33edb549f118311e9feead97ef3f5be968a4f4e23426ef7186cbfa"
+sha256_universal = "62fce6aa7034cc84e4809a35cb46af37e7932368102450dd2b3d4a18cbc7b94e"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/IsaacMarovitz/Whisky/releases/download/v2.3.5/Whisky.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/whisky.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "foobar2000"
+name = "foobar2000"
+install_path = "/Applications/foobar2000.app"
+installer_type = "dmg"
+expected_team_id = "9UF72C5LAW"
+
+vendor = "Foobar2000"
+homepage_url = "https://www.foobar2000.org/mac"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+
+bundle_id = "com.foobar2000.mac"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/foobar2000.png"
+logo_sha256 = "a06993c8772e3627f5a75db04c978d26a762f05b906bb61d3b6de29a39a7064d"
+sha256_universal = "124857a2062bffaf6ec9d0b764298439e30c7dc177360fd6d1bd92944abea447"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://www.foobar2000.org/files/foobar2000-v2.26.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/foobar2000.json"
+json_pointer = "/version"

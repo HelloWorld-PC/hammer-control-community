@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/launchbar.png"
 logo_sha256 = "c278f81447c7cf5eae8e66f0b4edf379208c43f03d2b1af153e58ec2c0a86acd"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "8f71c28e8ac9d9d283ad7cda1f2f3d89a8b0b12a386b97277b197eb283886d1c"
 [download_url]

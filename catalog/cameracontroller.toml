@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cameracontroller.png"
 logo_sha256 = "0ac17ba6fff0e898752a08582836d9dedd1632eb1bf9d6dd723f5a94e910b929"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "8a46dcb20a8d8898d4c47540f636e990ca3e3401c0ff062043efe5cc33d39dda"
 [download_url]

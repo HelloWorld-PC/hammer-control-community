@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prism.png"
 logo_sha256 = "835a1306f529ca1b49c0a3ddfc913e44331d0657c2aee5a0766b73e93d584ab5"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "951be55de9129ac2526f6bacd02ac15b1e336a50685ca314c5e9307a9ac4552c"
 [download_url]

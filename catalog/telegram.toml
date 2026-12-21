@@ -7,7 +7,7 @@ install_path = "/Applications/Telegram.app"
 installer_type = "zip"
 expected_team_id = "6N38VWS5BX"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Telegram"
 homepage_url = "https://macos.telegram.org/"
 support_url = "https://telegram.org/faq"

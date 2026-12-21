@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/stremio.png"
 logo_sha256 = "bf8d59bf1f938829cb4e82d8ca5816a5eccdb779d6daccab04b6825c716d35a8"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_arm64 = "f85286f24856e78d7160eb493e6e86994871979a10bc02aa55470c893346fbb4"
 sha256_x86_64 = "a1d5124a0f928f121d6c141540755302aa126495cdc55e767f255799d31b6e15"

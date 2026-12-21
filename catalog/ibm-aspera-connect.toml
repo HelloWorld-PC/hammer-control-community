@@ -12,7 +12,7 @@ tags = ["utility", "file-transfer"]
 channel = "stable"
 
 sha256_arm64 = "58b42f814c95168e149491d330acb286920fcc19c581e958168305b78c8aa478"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ibm-aspera-connect.png"
 logo_sha256 = "df977db3b0262833b8f57c37b046855565a713fee48f5bbc59c0fc7d92b5a292"
 [download_url]

@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "editor"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/010-editor.png"
 logo_sha256 = "ab63eb4aa919e4019402544edb511b45ee82226a07fbf6d8f3b2b3cc8cfe2a2f"
 

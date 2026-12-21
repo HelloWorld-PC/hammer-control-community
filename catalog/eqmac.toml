@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eqmac.png"
 logo_sha256 = "aab6916bb9a1833be96b5cea206e694712b9b2f679bcaf88c8edd7e5abb5b65e"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "b70af007a66efb5e25d368ae51f8510a23e1fc0e016a0891f3d1692caed226c2"
 [download_url]

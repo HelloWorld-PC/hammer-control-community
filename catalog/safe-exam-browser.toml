@@ -15,7 +15,7 @@ tags = ["browser"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/safe-exam-browser.png"
 logo_sha256 = "f6836dee8c2280a177f6a42d2f65af0cccf450a04df686ba672f56ae0fd70af7"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "a3e1936174a3e75bbe013f5aaf8a9af9d66c3a6d6ddaced608d0223837f0a8ab"
 [download_url]

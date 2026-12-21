@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qlmarkdown.png"
 logo_sha256 = "5c963784179e9a0af493e553653496aaf141820fda532f9f0de641362cfc127a"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "96cc95553ee63557f7ec58f41a568ff1fe5bca95b6bcd3883709fa8337c685d4"
 [download_url]

@@ -7,7 +7,7 @@ install_path = "/Applications/LinearMouse.app"
 installer_type = "dmg"
 expected_team_id = "C5686NKYJ7"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "LinearMouse"
 homepage_url = "https://linearmouse.org/"
 category = "utility"
@@ -17,9 +17,9 @@ self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/linearmouse.png"
 logo_sha256 = "b899c08c49ce48f224d2408b8f76f89229dde0fcb4dab53f177d99578f47de5d"
 
-sha256_universal = "609276d5db79874034c9469a4eb56ccde6ed6fd01c52404f41fd4b493042789b"
+sha256_universal = "a70172bd0d3c32a375424d94ac8a2bfb49e0abab4122d1a3f4c04d0a621018d0"
 [download_url]
-universal = "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg"
+universal = "https://dl.linearmouse.org/v0.14.0/LinearMouse.dmg"
 
 [version_source]
 type = "vendor_json"

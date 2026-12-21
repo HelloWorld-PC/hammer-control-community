@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "4WV38P2X5K"
 blocking_processes = ["Xmind"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Xmind"
 homepage_url = "https://www.xmind.net/"
 category = "productivity"

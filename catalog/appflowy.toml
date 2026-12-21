@@ -12,7 +12,7 @@ tags = ["productivity", "notes", "pkm"]
 channel = "stable"
 
 sha256_universal = "e32e9feba36996154f5fe257b7b699e32636a0a914d872a95ae5c7f3c8e8a439"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/appflowy.png"
 logo_sha256 = "050ae48f8e578930d9c251eddfc24cd28914d12a13db0a51e57b059f18881161"
 [download_url]

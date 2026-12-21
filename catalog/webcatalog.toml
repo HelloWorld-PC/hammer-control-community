@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/webcatalog.png"
 logo_sha256 = "1d8c085eae3288553af363068e5e134a254501b1a6b51f8b9a87eae5d23eb3fa"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "9dd7d2d3c408f96183565d939a8808dd02a4d3d6ff2410028b08031ac8c895e6"
 [download_url]

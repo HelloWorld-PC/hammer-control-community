@@ -14,7 +14,7 @@ tags = ["productivity", "image-editing", "art"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/krita.png"
 logo_sha256 = "bc40293d13297d4da678ecdc4aea089b9c1be967057108958195546eb1106224"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "273f61d6b6a0bfacb21084336cc6522b66c1d74b9f92a59e641b69cd66988175"
 [download_url]

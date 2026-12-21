@@ -6,7 +6,7 @@ installer_type = "pkg"
 expected_team_id = "T4SK8ZXCXG"
 blocking_processes = ["Nudge"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Mac Admins"
 homepage_url = "https://github.com/macadmins/nudge"
 release_notes_url = "https://github.com/macadmins/Nudge/releases"

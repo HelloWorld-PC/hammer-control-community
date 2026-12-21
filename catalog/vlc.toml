@@ -7,7 +7,7 @@ install_path = "/Applications/VLC.app"
 installer_type = "dmg"
 expected_team_id = "75GAHG3SZQ"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "VideoLAN"
 homepage_url = "https://www.videolan.org/vlc/"
 support_url = "https://www.videolan.org/support/"

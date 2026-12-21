@@ -7,7 +7,7 @@ install_path = "/Applications/GIMP.app"
 installer_type = "dmg"
 expected_team_id = "T25BQ8HSJF"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "GIMP"
 homepage_url = "https://www.gimp.org/"
 category = "productivity"

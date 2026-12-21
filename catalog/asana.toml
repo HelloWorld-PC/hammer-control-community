@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/asana.png"
 logo_sha256 = "920f900b5eb28ea6cdb32436013f2397ef441a6041c8fb99c5de6730cc16da6c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_arm64 = "c8262d12911ac16a0baaa7bfe80436bb2af30a183ce6648e6565bbc9a05fb2f5"
 sha256_x86_64 = "f030f4a38628ebc496b2c9575d401bc401c2dd0810f2a3d1c1d110dbb2ab58f9"

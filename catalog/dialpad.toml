@@ -11,7 +11,7 @@ category = "communication"
 tags = ["communication", "voip"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dialpad.png"
 logo_sha256 = "5eef05d9ed46f1970be7f298d2c44bed30e5a0e2e4664d651cadabc30a566c06"
 

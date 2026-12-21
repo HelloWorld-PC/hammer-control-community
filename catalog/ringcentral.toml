@@ -11,7 +11,7 @@ category = "communication"
 tags = ["communication", "voip"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ringcentral.png"
 logo_sha256 = "648f721e401e2ff813ca8202e75389f933e44d1887af8caa223a3a55c2b74b4f"
 

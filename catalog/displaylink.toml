@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "73YQY62QM3"
 blocking_processes = ["DisplayLink Manager"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Synaptics"
 homepage_url = "https://www.synaptics.com/products/displaylink-graphics"
 category = "utility"

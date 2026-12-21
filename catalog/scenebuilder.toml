@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "S7ZR395D8U"
 blocking_processes = ["SceneBuilder"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Gluon"
 homepage_url = "https://gluonhq.com/products/scene-builder/"
 category = "developer_tool"

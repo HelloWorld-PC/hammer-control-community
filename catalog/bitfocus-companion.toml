@@ -11,14 +11,14 @@ category = "utility"
 tags = ["utility", "streaming", "hardware"]
 channel = "stable"
 
-sha256_arm64 = "127b4399ef865f87d4726f60d4a6dc94aa30c10486ddd3c584ef982b4be98c44"
-sha256_x86_64 = "e1d53bada2a9f77019354e22ff60ba6df4931c400e3413a0fc85dab7947a22e4"
-last_verified_at = "2026-12-13"
+sha256_arm64 = "fc8b908a7add4fbfa8a8b1a594f0becb3187c191311df42799de63926e9871cd"
+sha256_x86_64 = "6949d438b52fc994ebfd720f6c2dfcca037a77802a57eafa0c4b0dc8fdfe9ca6"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bitfocus-companion.png"
 logo_sha256 = "5dbcbe85f8e03b5cc1d4506649ab3e8a8a684a4dbd42d5896a0e27afabd979c1"
 [download_url]
-arm64 = "https://cf-pub.bitfocus.io/companion/companion/companion-mac-arm64-5.1.4-10065-stable-6b1f1ee943.dmg"
-x86_64 = "https://cf-pub.bitfocus.io/companion/companion/companion-mac-x64-5.1.4-10065-stable-6b1f1ee943.dmg"
+arm64 = "https://cf-pub.bitfocus.io/companion/companion/companion-mac-arm64-5.1.5-10077-stable-16804076de.dmg"
+x86_64 = "https://cf-pub.bitfocus.io/companion/companion/companion-mac-x64-5.1.5-10077-stable-16804076de.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "87c2bc86cdbe192618296fa31127550bfd09d29724a4764f93a0f738b9397535"
 sha256_x86_64 = "5e93b75106fa3d0f5d1ab0ad0d793e61298c99788a4af6554e5b96f5756f27b7"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/notesnook.png"
 logo_sha256 = "709e740fd5cca622127ec84b1ee1995c4674c975a0e8ddf10fde04cdf83be1a9"
 [download_url]

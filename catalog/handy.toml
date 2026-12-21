@@ -7,7 +7,7 @@ install_path = "/Applications/Handy.app"
 installer_type = "dmg"
 expected_team_id = "UWFLB4GC25"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Handy"
 homepage_url = "https://handy.computer/"
 category = "utility"

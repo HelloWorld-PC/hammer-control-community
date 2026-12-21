@@ -7,7 +7,7 @@ install_path = "/Applications/DB Browser for SQLite.app"
 installer_type = "dmg"
 expected_team_id = "C34AV33YLK"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "SQLiteBrowser"
 homepage_url = "https://sqlitebrowser.org/"
 category = "developer_tool"

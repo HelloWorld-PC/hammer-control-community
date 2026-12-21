@@ -7,7 +7,7 @@ install_path = "/Applications/Tor Browser.app"
 installer_type = "dmg"
 expected_team_id = "MADPSAYN6T"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Tor Project"
 homepage_url = "https://www.torproject.org/"
 support_url = "https://support.torproject.org/"

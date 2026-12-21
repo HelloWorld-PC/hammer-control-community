@@ -11,7 +11,7 @@ category = "productivity"
 tags = ["productivity", "notes", "markdown"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fsnotes.png"
 logo_sha256 = "3f817f573028260cc04b6928b54d0fd9346d0d67346f049029d89880670c82b3"
 

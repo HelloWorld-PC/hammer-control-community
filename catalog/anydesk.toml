@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "KHRWM533LU"
 blocking_processes = ["AnyDesk"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "AnyDesk Software"
 homepage_url = "https://anydesk.com/"
 support_url = "https://support.anydesk.com/"

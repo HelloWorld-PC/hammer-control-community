@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mac-sai.png"
 logo_sha256 = "9fa7d07853de931dde397bed0967cf1e041d4a7e93051cefbd1fef4845795f21"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "77f2d7ab13253d1ddba13d97dc91448cdc3df84cc65895ee2761a65887e33883"
 [download_url]

@@ -14,7 +14,7 @@ tags = ["utility", "virtualization"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deskpad.png"
 logo_sha256 = "7566db6e627390c2e47008a02759533f1909c00dd782438bbfb4c9060662a445"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "b7aae212364193177a6feb2fed6a7942ae9a705d6d491c15e479c58585b85ae0"
 [download_url]

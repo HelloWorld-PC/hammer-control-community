@@ -15,7 +15,7 @@ channel = "stable"
 pkg_receipt_id = "com.idrix.pkg.veracrypt"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/veracrypt-fuse-t.png"
 logo_sha256 = "7bb72a2fa8ca75bfa8086af434f507b3f609524c2a6dfa3debdf8fabe425886f"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "eff8b6e7f3da3be2e75f5b0074dc7d1da8f503dff02e9b0698d5af647a1aaf87"
 [download_url]

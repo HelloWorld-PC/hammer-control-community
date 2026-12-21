@@ -12,7 +12,7 @@ tags = ["utility", "notch"]
 channel = "stable"
 
 sha256_universal = "bf4accb3394e333193f76a24c411c324812104b9dc69ca1538332133e66a6517"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/notchi.png"
 logo_sha256 = "726c93cf3493b6f54c2c2aed67874e1448add660dae2fe4f3c933ae3ea556f58"
 [download_url]

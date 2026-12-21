@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keyclu.png"
 logo_sha256 = "adb0d4f046c1662d523aff3bc39169c9bba8941f84815d3769520b9c97f79266"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "ce92c33b3416b4f840ba2ae1d408dd774b7f1d758455c54bd8a6069fe4263244"
 [download_url]

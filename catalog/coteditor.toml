@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/coteditor.png"
 logo_sha256 = "3efea7188e8323249812f216d85d63c06d1f79f03a608968a9fe20cedd9440e7"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "6665e670faaba5c246ce603240f65d50537b45b184154bd9c640bdedf13829ae"
 [download_url]

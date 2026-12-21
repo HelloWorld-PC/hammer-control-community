@@ -11,12 +11,12 @@ category = "developer_tool"
 tags = ["developer-tools", "git", "notifications"]
 channel = "stable"
 
-sha256_universal = "e6d6dd6cdbf09050a414e108658b067cdf42dfacaad774d9625599fb03e8aead"
-last_verified_at = "2026-12-13"
+sha256_universal = "8638d60eefc0e4a280cc7452adc83045d1b3155ad2fb37cd0226ea00dbae376d"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gitify.png"
 logo_sha256 = "9f37a89dea8c2c8869fc561da604f645cb41edf31c9599847588c1e360e7010b"
 [download_url]
-universal = "https://github.com/gitify-app/gitify/releases/download/v8.3.0/Gitify-8.3.0-universal-mac.zip"
+universal = "https://github.com/gitify-app/gitify/releases/download/v8.4.0/Gitify-8.4.0-universal-mac.zip"
 
 [version_source]
 type = "vendor_json"

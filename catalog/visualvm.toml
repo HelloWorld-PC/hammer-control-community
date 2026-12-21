@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/visualvm.png"
 logo_sha256 = "ee6102aa1ba7461bcec37da02ee5a412963c682761902178e2d76518f6e07d65"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "2ae9fe572b76320789b8f1a32674477b095659ba120e99e3386225cfa71991d0"
 [download_url]

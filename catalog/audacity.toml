@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "6EPAF2X3PR"
 blocking_processes = ["Audacity"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Audacity Team"
 homepage_url = "https://www.audacityteam.org/"
 release_notes_url = "https://github.com/audacity/audacity/releases"

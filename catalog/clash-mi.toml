@@ -12,7 +12,7 @@ tags = ["security", "proxy", "vpn"]
 channel = "stable"
 
 sha256_universal = "1930497f0d5cffcd1cf87396f94e14adeeb658fe652d97ef76f5bcba2c540224"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clash-mi.png"
 logo_sha256 = "b44503aabc7651ab44b8bbb0af83f5f1ea1751eb5457ace15d6a66aa60d67f1f"
 [download_url]

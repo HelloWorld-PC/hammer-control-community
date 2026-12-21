@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "WDNLXAD4W8"
 blocking_processes = ["UTM"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "UTM"
 homepage_url = "https://mac.getutm.app/"
 category = "developer_tool"

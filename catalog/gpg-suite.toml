@@ -6,7 +6,7 @@ installer_type = "pkg_in_dmg"
 expected_team_id = "PKV8ZPD836"
 blocking_processes = ["GPG Keychain"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "GPGTools"
 homepage_url = "https://gpgtools.org/"
 category = "security_agent"

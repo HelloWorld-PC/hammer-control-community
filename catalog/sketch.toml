@@ -12,7 +12,7 @@ category = "productivity"
 tags = ["productivity", "design"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sketch.png"
 logo_sha256 = "828a4f2b5c28406c5cc21b6311bac4c70312a82488f8ac7f3020505a704af4b5"
 

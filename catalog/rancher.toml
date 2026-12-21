@@ -7,7 +7,7 @@ install_path = "/Applications/Rancher Desktop.app"
 installer_type = "dmg"
 expected_team_id = "2Q6FHJR3H3"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "SUSE"
 homepage_url = "https://rancherdesktop.io/"
 release_notes_url = "https://github.com/rancher-sandbox/rancher-desktop/releases"

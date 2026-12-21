@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "4FG648TM2A"
 blocking_processes = ["Keka"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "aone"
 homepage_url = "https://www.keka.io/"
 category = "utility"

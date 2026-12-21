@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clickshare.png"
 logo_sha256 = "ef9317ffa6252cf3e5251830b5387dcaa968615431dd7307f612d0b5b6157ced"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "be0db58f1f4ae2b0d982690aaffe40bf20447404fcd54d072f68e67f9df965d3"
 [download_url]

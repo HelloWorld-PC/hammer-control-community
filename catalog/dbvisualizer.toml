@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "U9TP5KYV49"
 blocking_processes = ["DbVisualizer"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "DbVis Software"
 homepage_url = "https://www.dbvis.com/"
 category = "developer_tool"

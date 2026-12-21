@@ -7,7 +7,7 @@ install_path = "/Applications/Godot.app"
 installer_type = "zip"
 expected_team_id = "6K46PWY5DM"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Godot Engine"
 homepage_url = "https://godotengine.org/"
 release_notes_url = "https://github.com/godotengine/godot/releases"

@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/loopback.png"
 logo_sha256 = "8aa602c15ef21df062549880b79f1efeed43e2e9d59e049d85b6bb71aa769f5a"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "21bb54d23327181a1572c93794354167f7c517a80e21e8b6d72599104e74ac62"
 [download_url]

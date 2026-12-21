@@ -12,7 +12,7 @@ tags = ["utility", "music", "streaming"]
 channel = "stable"
 
 sha256_universal = "f54fe4892b2df4853f76bdbb94ffe24b3e9878884333da90c3681a52d184cca2"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yt-music.png"
 logo_sha256 = "f69b1b505840463bf2c63ce085bb8c01922e33ce5449cdf7c9d310172f90d4b6"
 [download_url]

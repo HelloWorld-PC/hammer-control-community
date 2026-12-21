@@ -8,7 +8,7 @@ installer_type = "dmg"
 expected_team_id = "2BBY89MBSN"
 blocking_processes = ["Warp"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Warp"
 homepage_url = "https://www.warp.dev/"
 support_url = "https://docs.warp.dev/"

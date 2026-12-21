@@ -12,7 +12,7 @@ tags = ["communication", "voip"]
 channel = "stable"
 
 sha256_universal = "71c66dc98d1fb6b66d995bc70e3bb3946ac2aaa46717a0ead2c3f1ea7866cc1b"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/linphone.png"
 logo_sha256 = "f32fb04266d48587ab2cb321650364606f31dd199fb02c7d6311842b26de1401"
 [download_url]

@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flux-app.png"
 logo_sha256 = "5c036d6f7160227ec48aac44aa3509cc7133ff3c7ef3572f6cda09259ca76d76"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "1398470a1940f84a79b243f7caed18c3049464eb044c982f012d4ab2ee007f66"
 [download_url]

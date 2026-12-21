@@ -12,7 +12,7 @@ tags = ["utility", "spaces", "display"]
 channel = "stable"
 
 sha256_universal = "0d8b6005609fc274da11ca2e0f5b327ce4d998be88dbb670d9b3428de5995ae0"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/spaceman.png"
 logo_sha256 = "e238690f757c49e8b6ab6d70bbc62a154b080b495536cc6280a89c9a17006816"
 [download_url]

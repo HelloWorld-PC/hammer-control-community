@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/postgres-app.png"
 logo_sha256 = "5352fd9a83ed945a839fdece1cfa2af788e907754e859f54cf5a96b06a72c7c8"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "23b479f2c89cd1c3f16bb055424b0624405583007568912ee11268ee5b8a6c9d"
 [download_url]

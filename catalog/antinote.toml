@@ -12,7 +12,7 @@ tags = ["productivity", "notes"]
 channel = "stable"
 
 sha256_universal = "c81e53c397f7ce3ce03a0059140df59899d4401c0afcac593de7be713e01af50"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/antinote.png"
 logo_sha256 = "af63c0e8be2c3b64d948aba8ec1206011424442d85c518e7b945aa2b3c0cede1"
 [download_url]

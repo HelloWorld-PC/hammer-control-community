@@ -12,7 +12,7 @@ tags = ["utility", "audio", "tagging"]
 channel = "stable"
 
 sha256_universal = "66ca460f83f91f215a8291482e52f89cc367bdf93bdda8cc633109dbf673f74f"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mp3tag.png"
 logo_sha256 = "3821cc3e3169fdce6199e6a02589c9d4313a19725e58c1d8c96a4611e044d2ad"
 [download_url]

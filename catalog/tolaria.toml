@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tolaria.png"
 logo_sha256 = "39edf254906ae4cf7cf43084bc93bf0365e63a4939b0cde28a9d86e34fcd132c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "15cd53b206521f85836a95b0d3847f6401cd37cb62574fb53406caddd51b6133"
 [download_url]

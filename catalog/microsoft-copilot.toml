@@ -11,12 +11,12 @@ category = "productivity"
 tags = ["productivity", "ai", "copilot"]
 channel = "stable"
 
-sha256_universal = "b5e5bdbaf199771633b338c68f57bce25ccbed532f67dffbcdbf7ee38ec2aa08"
-last_verified_at = "2026-12-13"
+sha256_universal = "60152f5287fc97955fe77d769dee611417b75fe74cb88861b1a3f30a7603b973"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-copilot.png"
 logo_sha256 = "e33366e9c2311bbeb1eb13448fd26bae0999c6d8e4a17ed34622342fe828a8c1"
 [download_url]
-universal = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/a2ed5996-22a2-4652-9598-5fa86c4dd25c/Copilot-159.0.4402.55.pkg"
+universal = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/d8854026-873c-47bf-82bd-966a20710c9e/Copilot-159.0.4402.72.pkg"
 
 [version_source]
 type = "vendor_json"

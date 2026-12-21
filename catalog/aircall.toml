@@ -12,7 +12,7 @@ tags = ["communication", "voip"]
 channel = "stable"
 
 sha256_universal = "d61c50d9f3466fe3751abe4945bc45d68cc9f6b71865b8ffa2a9bfd616fdb35b"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aircall.png"
 logo_sha256 = "60b80b5d40d44687aeee7ec89d53f5ce8f9d731f19e9427d8484c70e0f49f0b4"
 [download_url]

@@ -7,7 +7,7 @@ install_path = "/Applications/IINA.app"
 installer_type = "dmg"
 expected_team_id = "67CQ77V27R"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "IINA"
 homepage_url = "https://iina.io/"
 category = "utility"

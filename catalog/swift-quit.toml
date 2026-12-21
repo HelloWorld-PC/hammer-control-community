@@ -12,7 +12,7 @@ tags = ["utility", "apps"]
 channel = "stable"
 
 sha256_universal = "a4e467cb13a14dcff3ca4047179ba3b16119f458cd6ae2467810f3f5b9c74efb"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swift-quit.png"
 logo_sha256 = "d901b6ca182ae9ddc01e6b7285ab9d78a3ffbdfc92c18ff0b7e98c679ce390f0"
 [download_url]

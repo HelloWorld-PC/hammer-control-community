@@ -12,7 +12,7 @@ tags = ["developer-tools", "interactive-fiction"]
 channel = "stable"
 
 sha256_universal = "33de0146b3ac39db8746ed3bd670ff57ae47c75518d151f4276c08370a1edaab"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/twine.png"
 logo_sha256 = "2cd43ef7f1f1969b566c04f3c8bc829be218f6d21845706a997eb059a81d8aeb"
 [download_url]

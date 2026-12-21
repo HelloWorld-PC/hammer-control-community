@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "6910578f7a0554751b223a03bd25461042b0f21e60a45a54848517b545265f93"
 sha256_x86_64 = "621bee5a382e3b26541b23bea0e762dd1f7f40cd06db22cad4969b78b24ced5d"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/folo.png"
 logo_sha256 = "4d708b94d6815dc606205ce5fc51cf9dd3ab8290227eb2de9db0a0ab00c0717a"
 [download_url]

@@ -31,7 +31,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "1password",
@@ -70,7 +70,7 @@
         "relaunch_apps": [
           "1Password"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "8x8-work",
@@ -101,7 +101,7 @@
           "voip"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "a-better-finder-attributes",
@@ -131,7 +131,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "a-better-finder-rename",
@@ -162,7 +162,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ableton-live-lite",
@@ -194,7 +194,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ableton-live-suite",
@@ -226,7 +226,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "acorn",
@@ -256,7 +256,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "activitywatch",
@@ -317,7 +317,7 @@
           "privacy"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "adium",
@@ -346,7 +346,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "adobe-acrobat-reader",
@@ -380,7 +380,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "adobe-after-effects",
@@ -782,7 +782,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "aerial",
@@ -811,7 +811,7 @@
           "screensaver"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "affine",
@@ -843,7 +843,7 @@
           "pkm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "affinity",
@@ -904,7 +904,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "affinity-photo",
@@ -936,7 +936,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "affinity-publisher",
@@ -966,7 +966,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "agentsview",
@@ -1030,7 +1030,7 @@
           "assistant"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "aircall",
@@ -1059,7 +1059,7 @@
           "voip"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "airflow",
@@ -1090,7 +1090,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "airstats",
@@ -1120,7 +1120,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "airtable",
@@ -1151,7 +1151,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "airtame",
@@ -1180,7 +1180,7 @@
           "screen-sharing"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "alcove",
@@ -1210,7 +1210,7 @@
           "display"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "aldente",
@@ -1240,7 +1240,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "alfred",
@@ -1275,7 +1275,7 @@
         "relaunch_apps": [
           "Alfred"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "alma",
@@ -1288,13 +1288,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://updates.alma.now/alma-0.4.2802-mac-arm64.dmg",
-          "x86_64": "https://updates.alma.now/alma-0.4.2802-mac-x64.dmg"
+          "arm64": "https://updates.alma.now/alma-0.4.2910-mac-arm64.dmg",
+          "x86_64": "https://updates.alma.now/alma-0.4.2910-mac-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "LY7MVTUDZG",
-        "sha256_arm64": "06ec572bfc8713afd0bb86734e45a8773d0a828f401f62dc1b7078ae1fc4c7b9",
-        "sha256_x86_64": "98460d62676a9d72853168969ffdfec2649f2647e1ba6403b92dfbccec459fd2",
+        "sha256_arm64": "6418e2fb8338a73d895d779373e3bc890a22653e01069169a99a73baaaf27f6a",
+        "sha256_x86_64": "84bd427f5091ca3fdd68185b4b6ddc3d91801d91fdcd1a4fe910a7c744b900f3",
         "blocking_processes": [],
         "vendor": "Alma",
         "homepage_url": "https://alma.now/",
@@ -1307,7 +1307,7 @@
           "chat"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "alt-tab",
@@ -1400,7 +1400,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "amethyst",
@@ -1429,7 +1429,7 @@
           "window-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "amneziavpn",
@@ -1459,7 +1459,7 @@
           "privacy"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "amphetamine",
@@ -1517,7 +1517,7 @@
           "file-transfer"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "android-studio",
@@ -1584,7 +1584,7 @@
           "audio"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "anki",
@@ -1613,7 +1613,7 @@
           "flashcards"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "another-redis-desktop-manager",
@@ -1645,7 +1645,7 @@
           "redis"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "antigravity",
@@ -1708,7 +1708,7 @@
           "notes"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "anydesk",
@@ -1741,7 +1741,7 @@
           "remote-desktop"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "anythingllm",
@@ -1771,7 +1771,7 @@
           "llm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "anytype",
@@ -1893,7 +1893,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "appcleaner",
@@ -1925,7 +1925,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "appflowy",
@@ -1955,7 +1955,7 @@
           "pkm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "appium-inspector",
@@ -1987,7 +1987,7 @@
           "mobile"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "aquaskk",
@@ -2016,7 +2016,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "org.codefirst.aquaskk.pkg",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "arc",
@@ -2083,7 +2083,7 @@
           "ide"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "asana",
@@ -2114,7 +2114,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "aside",
@@ -2174,7 +2174,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "atoll",
@@ -2203,7 +2203,7 @@
           "dynamic-island"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "audacity",
@@ -2237,7 +2237,7 @@
           "media"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "audio-hijack",
@@ -2267,7 +2267,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ausweisapp",
@@ -2297,7 +2297,7 @@
           "government"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "autopkgr",
@@ -2326,7 +2326,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "aws-cli",
@@ -2362,7 +2362,7 @@
           "cloud"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "aws-vpn-client",
@@ -2424,7 +2424,7 @@
           "japanese"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "azure-data-studio",
@@ -2456,7 +2456,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "baidu-netdisk",
@@ -2469,13 +2469,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.2/BaiduNetdisk_mac_8.11.2_arm64.dmg",
-          "x86_64": "https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.2/BaiduNetdisk_mac_8.11.2_x64.dmg"
+          "arm64": "https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.7/BaiduNetdisk_mac_8.11.7_arm64.dmg",
+          "x86_64": "https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.7/BaiduNetdisk_mac_8.11.7_x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "738UU3Y57V",
-        "sha256_arm64": "f5afab25f3094bebf6aae0d6d67e044ccae806dd175288ae76e8113c22c69246",
-        "sha256_x86_64": "dfbe6595c5e0edef883f3adb2ddde1f4e87b1c18ad44b063d3c1da5d145fd83a",
+        "sha256_arm64": "406d5e0bda70b6b2e9e91dc328af15f4b7b8b9739144935d427568c07b24b727",
+        "sha256_x86_64": "5a429a1c948ea250236583654a5b047b5da2aee03940df3791ad5626e9574f72",
         "blocking_processes": [],
         "vendor": "Baidu",
         "homepage_url": "https://pan.baidu.com/",
@@ -2487,7 +2487,7 @@
           "cloud-storage"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "balenaetcher",
@@ -2519,7 +2519,7 @@
           "imaging"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "balsamiq-wireframes",
@@ -2549,7 +2549,7 @@
           "wireframes"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bambu-studio",
@@ -2609,7 +2609,7 @@
           "menu-bar"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "basecamp",
@@ -2668,7 +2668,7 @@
           "battery"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "battery",
@@ -2698,7 +2698,7 @@
           "power"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bbedit",
@@ -2728,7 +2728,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "beekeeper-studio",
@@ -2760,7 +2760,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "beeper",
@@ -2821,7 +2821,7 @@
           "window-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "betterdisplay",
@@ -2882,7 +2882,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bettertouchtool",
@@ -2974,7 +2974,7 @@
           "diff"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bezel",
@@ -3004,7 +3004,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bibdesk",
@@ -3035,7 +3035,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bilibili",
@@ -3065,7 +3065,7 @@
           "streaming"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bitfocus-companion",
@@ -3079,13 +3079,13 @@
           "leading_version": true
         },
         "download_url": {
-          "arm64": "https://cf-pub.bitfocus.io/companion/companion/companion-mac-arm64-5.1.4-10065-stable-6b1f1ee943.dmg",
-          "x86_64": "https://cf-pub.bitfocus.io/companion/companion/companion-mac-x64-5.1.4-10065-stable-6b1f1ee943.dmg"
+          "arm64": "https://cf-pub.bitfocus.io/companion/companion/companion-mac-arm64-5.1.5-10077-stable-16804076de.dmg",
+          "x86_64": "https://cf-pub.bitfocus.io/companion/companion/companion-mac-x64-5.1.5-10077-stable-16804076de.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "FGQ2G3HYBT",
-        "sha256_arm64": "127b4399ef865f87d4726f60d4a6dc94aa30c10486ddd3c584ef982b4be98c44",
-        "sha256_x86_64": "e1d53bada2a9f77019354e22ff60ba6df4931c400e3413a0fc85dab7947a22e4",
+        "sha256_arm64": "fc8b908a7add4fbfa8a8b1a594f0becb3187c191311df42799de63926e9871cd",
+        "sha256_x86_64": "6949d438b52fc994ebfd720f6c2dfcca037a77802a57eafa0c4b0dc8fdfe9ca6",
         "blocking_processes": [],
         "vendor": "Bitfocus",
         "homepage_url": "https://bitfocus.io/companion",
@@ -3098,7 +3098,7 @@
           "hardware"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bitwarden",
@@ -3162,7 +3162,7 @@
           "audio"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "blender",
@@ -3192,7 +3192,7 @@
           "media"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bleunlock",
@@ -3222,7 +3222,7 @@
           "security"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "blip",
@@ -3252,7 +3252,7 @@
           "file-transfer"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "block-goose",
@@ -3311,7 +3311,7 @@
           "file-manager"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bluej",
@@ -3343,7 +3343,7 @@
           "java"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bluesnooze",
@@ -3372,7 +3372,7 @@
           "bluetooth"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "boop",
@@ -3400,7 +3400,7 @@
           "developer-tools"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "box-drive",
@@ -3502,7 +3502,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bruno",
@@ -3535,7 +3535,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "bunch",
@@ -3566,7 +3566,7 @@
           "automation"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "buzz",
@@ -3598,7 +3598,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "caffeine",
@@ -3627,7 +3627,7 @@
           "power-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "caido",
@@ -3659,7 +3659,7 @@
           "proxy"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "calibre",
@@ -3717,7 +3717,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "camo-studio",
@@ -3748,7 +3748,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "camtasia",
@@ -3808,7 +3808,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "canva",
@@ -3899,7 +3899,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "cc-switch",
@@ -3912,11 +3912,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/farion1231/cc-switch/releases/download/v4.0.58/CC-Switch-v4.0.58-macOS.dmg"
+          "universal": "https://github.com/farion1231/cc-switch/releases/download/v4.0.59/CC-Switch-v4.0.59-macOS.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "R8UR22V2F9",
-        "sha256_universal": "7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536",
+        "sha256_universal": "29b20f82c0ea21bad40c85b0400cb946ea74ec2aa43e67e7deaa965e88262062",
         "blocking_processes": [],
         "vendor": "CC Switch",
         "homepage_url": "https://github.com/farion1231/cc-switch",
@@ -3929,7 +3929,7 @@
           "claude-code"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "charles-proxy",
@@ -4005,13 +4005,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.40051.zip",
-          "x86_64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1215.40051.zip"
+          "arm64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.41732.zip",
+          "x86_64": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-26.1215.41732.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "2DC432GLL2",
-        "sha256_arm64": "86d18f3dc2035b8f48ea17ede0910a28cfc353ad0bbc42e63eaf6509eaf115e1",
-        "sha256_x86_64": "d8f234b750fbe634b14c22fb33e715648e9659928b53036cac5df9405cd5cc4a",
+        "sha256_arm64": "a2afcb283cd841ed70979664b9de7d114f62f70d920076f7cd447fbfcc12b6a8",
+        "sha256_x86_64": "144c5aa444bca96d5036593b6a00ca62a6b43eff835560cebdb97b36e90b4fba",
         "blocking_processes": [
           "ChatGPT"
         ],
@@ -4030,7 +4030,7 @@
         "relaunch_apps": [
           "ChatGPT"
         ],
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "chatgpt-atlas",
@@ -4061,7 +4061,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "chatgpt-classic",
@@ -4093,7 +4093,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "chatwork",
@@ -4123,7 +4123,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "cherry-studio",
@@ -4136,13 +4136,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-mac-arm64.dmg",
-          "x86_64": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-mac-x64.dmg"
+          "arm64": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.9/Cherry-Studio-2.2.9-mac-arm64.dmg",
+          "x86_64": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.9/Cherry-Studio-2.2.9-mac-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "87242QY66T",
-        "sha256_arm64": "8f81a7be3f9d8ad1f5d9154199c43b3d54807fa7c6b93dd2bba2a12190f9bd2b",
-        "sha256_x86_64": "df732242f00f5e37eee74c007d40aa397f61cb55a149b978a51f799f545bbc55",
+        "sha256_arm64": "71ebc01f9ca1f8c07cecc1af6eff1b6569acd739244c041900337a3c36b23be2",
+        "sha256_x86_64": "6def7b360f660b6c5eeea2efae11885367b7855d374497dc668cfe95e4e5b371",
         "blocking_processes": [],
         "vendor": "CherryHQ",
         "homepage_url": "https://www.cherry-ai.com/",
@@ -4155,7 +4155,7 @@
           "assistant"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "chrome",
@@ -4192,7 +4192,7 @@
         "relaunch_apps": [
           "Google Chrome"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "chronosync",
@@ -4223,7 +4223,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "com.econtechnologies.pkg.ChronoSyncApplication",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "cisco-jabber",
@@ -4253,7 +4253,7 @@
           "voip"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "citrix-workspace",
@@ -4287,7 +4287,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "clash-mi",
@@ -4317,7 +4317,7 @@
           "vpn"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "claude",
@@ -4366,13 +4366,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/matt1398/claude-devtools/releases/download/v0.5.0/claude-devtools-0.5.0-arm64.dmg",
-          "x86_64": "https://github.com/matt1398/claude-devtools/releases/download/v0.5.0/claude-devtools-0.5.0-x64.dmg"
+          "arm64": "https://github.com/matt1398/claude-devtools/releases/download/v0.6.0/claude-devtools-0.6.0-arm64.dmg",
+          "x86_64": "https://github.com/matt1398/claude-devtools/releases/download/v0.6.0/claude-devtools-0.6.0-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "55PSHY2MW6",
-        "sha256_arm64": "f37ec018a4052aa7b73e8ece741cf864bd2ee20c0e25b911211616f672bef441",
-        "sha256_x86_64": "886f7159620f14f3451bfbdb0fc2e473bfc2d0dcf415d597f5a715f6856dd7f1",
+        "sha256_arm64": "87e070183a7bee4adbcef2385f78a5e4656046675b5d982df6f9972b7888b4aa",
+        "sha256_x86_64": "49fe9c8e9351efc44f674030ef9cdf65b7efc344d61a0447935820d602cd9a3a",
         "blocking_processes": [],
         "vendor": "matt1398",
         "homepage_url": "https://github.com/matt1398/claude-devtools",
@@ -4385,7 +4385,7 @@
           "claude"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "claudebar",
@@ -4480,7 +4480,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "cleanupbuddy",
@@ -4511,7 +4511,7 @@
           "cleanup"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "clickshare",
@@ -4541,7 +4541,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "clickup",
@@ -4587,11 +4587,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://files.lowtechguys.com/releases/Cling-3.7.5.dmg"
+          "universal": "https://files.lowtechguys.com/releases/Cling-3.7.6.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "RDDXV84A73",
-        "sha256_universal": "09ebe8b906ceb8788d98aeb5339071aa8958102f3fbd3cda2140d92796304e61",
+        "sha256_universal": "39d00946022920f51c9410067ce09dc7ba318fb7ab69ecf1c2ffa362b5feedd1",
         "blocking_processes": [],
         "vendor": "LowTechGuys",
         "homepage_url": "https://lowtechguys.com/cling",
@@ -4603,7 +4603,7 @@
           "clipboard"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "clion",
@@ -4697,7 +4697,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "clop",
@@ -4757,7 +4757,7 @@
           "networking"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "cmake",
@@ -4816,7 +4816,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "coconutbattery",
@@ -4850,7 +4850,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "coderunner",
@@ -4879,7 +4879,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "codex",
@@ -4911,7 +4911,7 @@
           "coding"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "comet",
@@ -4943,7 +4943,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "comfy",
@@ -5004,7 +5004,7 @@
           "clipboard"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "cork",
@@ -5064,7 +5064,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "crisp",
@@ -5159,7 +5159,7 @@
           "virtualization"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "cursor",
@@ -5263,7 +5263,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "dangerzone",
@@ -5294,7 +5294,7 @@
           "pdf"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "darktable",
@@ -5325,7 +5325,7 @@
           "raw"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "datagrip",
@@ -5391,7 +5391,7 @@
           "data-science"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "db-browser-for-sqlite",
@@ -5421,7 +5421,7 @@
           "sqlite"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "dbeaver",
@@ -5434,11 +5434,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg"
+          "arm64": "https://dbeaver.io/files/26.3.1/dbeaver-ce-26.3.1-macos-aarch64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "42B6MDKMW8",
-        "sha256_arm64": "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda",
+        "sha256_arm64": "e05a8c547893919976edf3b0db167d7d977befbf9af9a352cdb24ba4721e5552",
         "blocking_processes": [
           "DBeaver"
         ],
@@ -5453,7 +5453,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "dbgate",
@@ -5470,7 +5470,7 @@
         },
         "installer_type": "dmg",
         "expected_team_id": "79WVL87KXQ",
-        "sha256_universal": "8a49185ffbca89838c8d719c39f4dfd97853457def69bff59814531cdd0c140d",
+        "sha256_universal": "ad9ebbc808ac102b0e9bed61328406281c28facbc2a7d80836397ee8e5cd7945",
         "blocking_processes": [],
         "vendor": "Dbgate",
         "homepage_url": "https://dbgate.org/",
@@ -5482,7 +5482,7 @@
           "database"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "dbngin",
@@ -5512,7 +5512,7 @@
           "database"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "dbvisualizer",
@@ -5544,7 +5544,7 @@
           "database"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "dbx",
@@ -5605,7 +5605,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "deepseek-harness",
@@ -5664,7 +5664,7 @@
           "virtualization"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "devin-desktop",
@@ -5697,7 +5697,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "devpod",
@@ -5728,7 +5728,7 @@
           "containers"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "devtoys",
@@ -5759,7 +5759,7 @@
           "utilities"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "devutils",
@@ -5819,7 +5819,7 @@
           "voip"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "diffusionbee",
@@ -5851,7 +5851,7 @@
           "image-generation"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "discord",
@@ -5951,7 +5951,7 @@
         ],
         "channel": "stable",
         "requires_restart": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "dockdoor",
@@ -5964,11 +5964,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/ejbills/DockDoor/releases/download/1.42.5/DockDoor.dmg"
+          "universal": "https://github.com/ejbills/DockDoor/releases/download/1.42.6/DockDoor.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "2Q775S63Q3",
-        "sha256_universal": "dced8f338319ab22e49101b00d44cbac79c33ab96c16abc2414abcf1c0825021",
+        "sha256_universal": "e9a0be00ef6b3d785ace1932bf08be12db5e6267da1271c31865af321c258780",
         "blocking_processes": [],
         "vendor": "DockDoor",
         "homepage_url": "https://dockdoor.net/",
@@ -5980,7 +5980,7 @@
           "window-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "docker-desktop",
@@ -6050,7 +6050,7 @@
           "dock"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "doubao",
@@ -6172,7 +6172,7 @@
           "image-generation"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "draw.io",
@@ -6185,7 +6185,7 @@
           "header": "location"
         },
         "download_url": {
-          "universal": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-universal-32.8.8.dmg"
+          "universal": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-universal-33.0.6.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "UZEUFB4N53",
@@ -6208,8 +6208,8 @@
         "relaunch_apps": [
           "draw.io"
         ],
-        "published_at": "2026-12-15",
-        "last_verified_at": "2026-12-19"
+        "published_at": "2026-12-20",
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "dropbox",
@@ -6275,7 +6275,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "duo-desktop",
@@ -6308,7 +6308,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "com.duosecurity.duo-device-health",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "easydict",
@@ -6366,7 +6366,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "eclipse",
@@ -6399,7 +6399,7 @@
           "java"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "egnyte",
@@ -6429,7 +6429,7 @@
           "cloud-storage"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "elasticvue",
@@ -6551,7 +6551,7 @@
           "hardware"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "emdash",
@@ -6564,13 +6564,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-arm64.dmg",
-          "x86_64": "https://github.com/generalaction/emdash/releases/download/v1.2.19/emdash-x64.dmg"
+          "arm64": "https://github.com/generalaction/emdash/releases/download/v1.2.20/emdash-arm64.dmg",
+          "x86_64": "https://github.com/generalaction/emdash/releases/download/v1.2.20/emdash-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "2AZ6648627",
-        "sha256_arm64": "a6f5828383a135fd5198937ba4f8f7d802369efde9ad21d0d99dd37815680af7",
-        "sha256_x86_64": "94e2f2526eca838c5162c093b1571f6180e98dff9418787be94fbb24bfd8bebb",
+        "sha256_arm64": "52b43231983ed0cd596a082c301781d136c25957d506bc8712cf6e0eb48ac4a4",
+        "sha256_x86_64": "4b24fdb09234715ee7d1b7b49dd7280a3268c89e2c7c5e0eb63955b5b8f05512",
         "blocking_processes": [],
         "vendor": "Emdash",
         "homepage_url": "https://www.emdash.sh/",
@@ -6581,7 +6581,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "enpass",
@@ -6611,7 +6611,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "in.sinew.Enpass-Desktop.App",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ente-auth",
@@ -6639,7 +6639,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "epic-games",
@@ -6669,7 +6669,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "eqmac",
@@ -6699,7 +6699,7 @@
           "equalizer"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "espanso",
@@ -6729,7 +6729,7 @@
           "automation"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "etrecheckpro",
@@ -6757,7 +6757,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "eul",
@@ -6786,7 +6786,7 @@
           "system-monitor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "exo",
@@ -6816,7 +6816,7 @@
           "cluster"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "expo-orbit",
@@ -6875,7 +6875,7 @@
           "vpn"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "fantastical",
@@ -6905,7 +6905,7 @@
           "calendar"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "feishu",
@@ -7032,7 +7032,7 @@
           "database"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "finicky",
@@ -7062,7 +7062,7 @@
           "automation"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "firefox",
@@ -7099,7 +7099,7 @@
         "relaunch_apps": [
           "Firefox"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "flashspace",
@@ -7128,7 +7128,7 @@
           "window-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "flowvision",
@@ -7157,7 +7157,7 @@
           "images"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "flux-app",
@@ -7186,7 +7186,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "flycut",
@@ -7215,7 +7215,7 @@
           "clipboard"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "folo",
@@ -7247,7 +7247,7 @@
           "news"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "folx",
@@ -7277,7 +7277,7 @@
           "download-manager"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "fork",
@@ -7307,7 +7307,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "forklift",
@@ -7366,7 +7366,7 @@
           "pdf"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "franz",
@@ -7379,13 +7379,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/meetfranz/franz-6/releases/download/v6.13.0/Franz-arm64.dmg",
-          "x86_64": "https://github.com/meetfranz/franz-6/releases/download/v6.13.0/Franz-x64.dmg"
+          "arm64": "https://github.com/meetfranz/franz-6/releases/download/v6.13.1/Franz-arm64.dmg",
+          "x86_64": "https://github.com/meetfranz/franz-6/releases/download/v6.13.1/Franz-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "TAC9P63ANZ",
-        "sha256_arm64": "cab755c0f07ece1cc142cd2e4d967ac5dee05c0924fa43a733fac0bbda8534b4",
-        "sha256_x86_64": "6119edb2bc272930c4ae1ace83fc3b9636f4fe2ca6aeb436143ef8a94e3d8103",
+        "sha256_arm64": "7dee021dfee36edb4db67674164a73502aae85fc96a139cb8b6b3c0379b201b8",
+        "sha256_x86_64": "cb74113a54c72550e70888fbb44f10f5702feffa512d05237030f5ed6045b9a8",
         "blocking_processes": [],
         "vendor": "Meetfranz",
         "homepage_url": "https://meetfranz.com/",
@@ -7397,7 +7397,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "freeplane",
@@ -7491,7 +7491,7 @@
           "markdown"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gather",
@@ -7524,7 +7524,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "geany",
@@ -7555,7 +7555,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "geekbench",
@@ -7619,7 +7619,7 @@
         "relaunch_apps": [
           "Ghostty"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gimp",
@@ -7651,7 +7651,7 @@
           "media"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "github-copilot-app",
@@ -7713,7 +7713,7 @@
           "xcode"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "github-desktop",
@@ -7757,11 +7757,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/gitify-app/gitify/releases/download/v8.3.0/Gitify-8.3.0-universal-mac.zip"
+          "universal": "https://github.com/gitify-app/gitify/releases/download/v8.4.0/Gitify-8.4.0-universal-mac.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "5KD23H9729",
-        "sha256_universal": "e6d6dd6cdbf09050a414e108658b067cdf42dfacaad774d9625599fb03e8aead",
+        "sha256_universal": "8638d60eefc0e4a280cc7452adc83045d1b3155ad2fb37cd0226ea00dbae376d",
         "blocking_processes": [],
         "vendor": "Gitify",
         "homepage_url": "https://github.com/gitify-app/gitify",
@@ -7774,7 +7774,7 @@
           "notifications"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gitkraken",
@@ -7834,7 +7834,7 @@
           "git"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "glean",
@@ -7864,7 +7864,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "glide",
@@ -7895,7 +7895,7 @@
           "browser"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gns3",
@@ -7923,7 +7923,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gnucash",
@@ -7955,7 +7955,7 @@
           "accounting"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "godot",
@@ -7987,7 +7987,7 @@
           "game-dev"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "goland",
@@ -8049,7 +8049,7 @@
           "vietnamese"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "google-ads-editor",
@@ -8079,7 +8079,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "google-drive",
@@ -8118,7 +8118,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "google-earth-pro",
@@ -8148,7 +8148,7 @@
           "geospatial"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "google-gemini",
@@ -8183,7 +8183,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gotiengviet",
@@ -8211,7 +8211,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gpg-suite",
@@ -8244,7 +8244,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gqrx",
@@ -8276,7 +8276,7 @@
           "radio"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gram",
@@ -8307,7 +8307,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "grammarly-desktop",
@@ -8370,7 +8370,7 @@
           "disk-usage"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "granola",
@@ -8433,7 +8433,7 @@
           "java"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "grok-bot",
@@ -8446,13 +8446,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://downloads.cursor.com/sand/stable/darwin-arm64/1.13.1/Grok_Bot_1.13.1.dmg",
-          "x86_64": "https://downloads.cursor.com/sand/stable/darwin-x64/1.13.1/Grok_Bot_1.13.1_x64.dmg"
+          "arm64": "https://downloads.cursor.com/sand/stable/darwin-arm64/1.14.0/Grok_Bot_1.14.0.dmg",
+          "x86_64": "https://downloads.cursor.com/sand/stable/darwin-x64/1.14.0/Grok_Bot_1.14.0_x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "DCNK4UB866",
-        "sha256_arm64": "c932247d2b3f17535f802850baebc7ab2ba9930bf65da569fd51e314be545472",
-        "sha256_x86_64": "ba6ded16ca0265fba96077ac0ff1dac3d202756520abe99e92aff200b2cfb5fa",
+        "sha256_arm64": "b4c7c536c1c49d988ae637b8d93cd978a1d266ea3889f73e83f462ae60b0aa8f",
+        "sha256_x86_64": "0fef773536a70dbc09a5e6da72723e07c80c58819ebb0a96753a9dff3e1e5824",
         "blocking_processes": [
           "Grok Bot"
         ],
@@ -8468,7 +8468,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "gswitch",
@@ -8497,7 +8497,7 @@
           "graphics"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "halloy",
@@ -8526,7 +8526,7 @@
           "irc"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hammerspoon",
@@ -8557,7 +8557,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "handbrake-app",
@@ -8570,11 +8570,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://handbrake.fr/rotation.php?file=HandBrake-1.11.2.dmg&update=true"
+          "universal": "https://handbrake.fr/rotation.php?file=HandBrake-1.12.0.dmg&update=true"
         },
         "installer_type": "dmg",
         "expected_team_id": "5X9DE89KYV",
-        "sha256_universal": "4afe27aaa77a7bbb0dcda1a335d96a5f53649f2649fb84de6982ffecc35de9d7",
+        "sha256_universal": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309",
         "blocking_processes": [],
         "vendor": "HandBrake",
         "homepage_url": "https://handbrake.fr/",
@@ -8588,7 +8588,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "handy",
@@ -8620,7 +8620,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "happ",
@@ -8678,7 +8678,7 @@
           "developer-tools"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hazel",
@@ -8707,7 +8707,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "headlamp",
@@ -8738,7 +8738,7 @@
           "kubernetes"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "herdr",
@@ -8767,7 +8767,7 @@
           "window-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hermes-agent-desktop",
@@ -8798,7 +8798,7 @@
           "agent"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hex",
@@ -8857,7 +8857,7 @@
           "hex-editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hiddenbar",
@@ -8917,7 +8917,7 @@
           "home-automation"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "homebrew-app",
@@ -8946,7 +8946,7 @@
           "package-manager"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hoppscotch",
@@ -8978,7 +8978,7 @@
           "api"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hot",
@@ -9007,7 +9007,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hp-easy-admin",
@@ -9036,7 +9036,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hp-easy-start",
@@ -9065,7 +9065,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "http-toolkit",
@@ -9097,7 +9097,7 @@
           "debugging"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "hyper",
@@ -9128,7 +9128,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ibm-aspera-connect",
@@ -9157,7 +9157,7 @@
           "file-transfer"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ibm-notifier",
@@ -9188,7 +9188,7 @@
           "mdm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ice",
@@ -9219,7 +9219,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "idrive",
@@ -9233,11 +9233,11 @@
           "leading_version": true
         },
         "download_url": {
-          "universal": "https://static.idriveonlinebackup.com/downloads/121826/IDrive.dmg"
+          "universal": "https://static.idriveonlinebackup.com/downloads/121926/IDrive.dmg"
         },
         "installer_type": "pkg_in_dmg",
         "expected_team_id": "JWDCNYZ922",
-        "sha256_universal": "58034076bea6edf77f75b08cf83269f7ff2990f7449593fca7fadc7754ae1c17",
+        "sha256_universal": "07f9157f2593116f82318f0b3eb39032bbe84e6efa04f05f6af64f9961c1bde1",
         "blocking_processes": [
           "NONE"
         ],
@@ -9252,7 +9252,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "com.idrive.IDrive",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "iina",
@@ -9283,7 +9283,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "imazing",
@@ -9313,7 +9313,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "imazing-profile-editor",
@@ -9343,7 +9343,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "inkscape",
@@ -9375,7 +9375,7 @@
           "media"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "input-source-pro",
@@ -9405,7 +9405,7 @@
           "input-method"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "insomnia",
@@ -9436,7 +9436,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "instantview",
@@ -9468,7 +9468,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "intellij-idea",
@@ -9505,7 +9505,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "intellij-idea-ce",
@@ -9537,7 +9537,7 @@
           "java"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "istat-menus",
@@ -9567,7 +9567,7 @@
           "system-monitor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "iterm2",
@@ -9605,7 +9605,7 @@
           "iTerm"
         ],
         "published_at": "2026-12-11",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "itsycal",
@@ -9635,7 +9635,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "itsytv",
@@ -9648,11 +9648,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/nickustinov/itsytv-macos/releases/download/v1.11.1/Itsytv-1.11.1.dmg"
+          "universal": "https://github.com/nickustinov/itsytv-macos/releases/download/v1.11.2/Itsytv-1.11.2.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "R892A93W42",
-        "sha256_universal": "d12d640a80668e97639c02f8f9b2e3cb94abd5b2ddd793b1067d812552ec332c",
+        "sha256_universal": "5f56208c1c0496db136816646a4d54612423b7f2db30167b136b09868639aa65",
         "blocking_processes": [],
         "vendor": "Itsytv",
         "homepage_url": "https://itsytv.app/",
@@ -9665,7 +9665,7 @@
           "apple-tv"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "jabra-direct",
@@ -9695,7 +9695,7 @@
           "headset"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "jan",
@@ -9725,7 +9725,7 @@
           "llm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "jasp",
@@ -9755,7 +9755,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "java-21",
@@ -9791,7 +9791,7 @@
           "jdk"
         ],
         "channel": "lts",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "java-25",
@@ -9827,7 +9827,7 @@
           "jdk"
         ],
         "channel": "lts",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "java-8",
@@ -9863,7 +9863,7 @@
           "jdk"
         ],
         "channel": "lts",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "jellyfin",
@@ -9894,7 +9894,7 @@
           "media-server"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "jellyfin-media-player",
@@ -9924,7 +9924,7 @@
           "streaming"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "jetbrains-air",
@@ -9955,7 +9955,7 @@
           "ide"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "jetbrains-gateway",
@@ -10065,13 +10065,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
-          "x86_64": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.DMG"
+          "arm64": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27-arm64.DMG",
+          "x86_64": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27.DMG"
         },
         "installer_type": "dmg",
         "expected_team_id": "A9BXAFS6CT",
-        "sha256_arm64": "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e",
-        "sha256_x86_64": "62a567c1101d0dc9db64625987265026f36217ae163e851bfe7b687dca314d02",
+        "sha256_arm64": "0691a898fe0e4642121136a147d58ac3269acc493cf332968726a88dc4cf16ee",
+        "sha256_x86_64": "fe03293923fbb1bac883e5977ce5103cf55af549fa33b1acdb6de0e4dc59f8d0",
         "blocking_processes": [],
         "vendor": "Joplin",
         "homepage_url": "https://joplinapp.org/",
@@ -10084,7 +10084,7 @@
           "markdown"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "josm",
@@ -10116,7 +10116,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "jump-desktop",
@@ -10145,7 +10145,7 @@
           "remote-desktop"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kaku",
@@ -10174,7 +10174,7 @@
           "terminal"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kaleidoscope",
@@ -10205,7 +10205,7 @@
           "diff"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kap",
@@ -10236,7 +10236,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kate",
@@ -10266,7 +10266,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kde-connect",
@@ -10296,7 +10296,7 @@
           "integration"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kdenlive",
@@ -10359,7 +10359,7 @@
           "diff"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kdrive",
@@ -10388,7 +10388,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "keepassxc",
@@ -10425,7 +10425,7 @@
         "relaunch_apps": [
           "KeePassXC"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "keeper-password-manager",
@@ -10455,7 +10455,7 @@
           "git"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "keepingyouawake",
@@ -10485,7 +10485,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "keka",
@@ -10517,7 +10517,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "keybase",
@@ -10548,7 +10548,7 @@
           "identity"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "keyboardcleantool",
@@ -10577,7 +10577,7 @@
           "keyboard"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "keyclu",
@@ -10606,7 +10606,7 @@
           "shortcuts"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "keystore-explorer",
@@ -10636,7 +10636,7 @@
           "developer-tools"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kid3",
@@ -10668,7 +10668,7 @@
           "tagging"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kiro",
@@ -10730,7 +10730,7 @@
           "terminal"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kiwix",
@@ -10743,11 +10743,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://download.kiwix.org/release/kiwix-macos/kiwix-macos_3.19.0.dmg"
+          "universal": "https://download.kiwix.org/release/kiwix-macos/kiwix-macos_3.20.0.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "L7HWM3SP3L",
-        "sha256_universal": "5080cf2a25f9c13e4820e2775256d16feb02221152ea5c48e31e497a525b9b67",
+        "sha256_universal": "23d8edac80086c0b98a67c0b90e904c507358411217aacfe6abcb0ef8bbe1ff2",
         "blocking_processes": [],
         "vendor": "Kiwix",
         "homepage_url": "https://www.kiwix.org/",
@@ -10760,7 +10760,7 @@
           "wikipedia"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "klogg",
@@ -10789,7 +10789,7 @@
           "logs"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "knime",
@@ -10820,7 +10820,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "knockknock",
@@ -10848,7 +10848,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kodi",
@@ -10880,7 +10880,7 @@
           "streaming"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "kopiaui",
@@ -10911,7 +10911,7 @@
           "backup"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "krita",
@@ -10941,7 +10941,7 @@
           "art"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "laravel-herd",
@@ -10971,7 +10971,7 @@
           "web-server"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "latest",
@@ -11000,7 +11000,7 @@
           "app-updates"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "latexit",
@@ -11029,7 +11029,7 @@
           "latex"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "launchbar",
@@ -11058,7 +11058,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ledger-wallet",
@@ -11157,7 +11157,7 @@
           "documents"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "librewolf",
@@ -11217,7 +11217,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "linear",
@@ -11263,11 +11263,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://dl.linearmouse.org/v0.13.0/LinearMouse.dmg"
+          "universal": "https://dl.linearmouse.org/v0.14.0/LinearMouse.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "C5686NKYJ7",
-        "sha256_universal": "609276d5db79874034c9469a4eb56ccde6ed6fd01c52404f41fd4b493042789b",
+        "sha256_universal": "a70172bd0d3c32a375424d94ac8a2bfb49e0abab4122d1a3f4c04d0a621018d0",
         "blocking_processes": [],
         "vendor": "LinearMouse",
         "homepage_url": "https://linearmouse.org/",
@@ -11280,7 +11280,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "linphone",
@@ -11309,7 +11309,7 @@
           "voip"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "little-snitch",
@@ -11340,7 +11340,7 @@
           "network"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "llama",
@@ -11370,7 +11370,7 @@
           "llm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "lm-studio",
@@ -11384,11 +11384,11 @@
           "leading_version": true
         },
         "download_url": {
-          "arm64": "https://installers.lmstudio.ai/darwin/arm64/0.4.31-1/LM-Studio-0.4.31-1-arm64.dmg"
+          "arm64": "https://installers.lmstudio.ai/darwin/arm64/0.4.32-3/LM-Studio-0.4.32-3-arm64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "D65G88RHWN",
-        "sha256_arm64": "605a45463eec13c1229b2ec044f4a09f8a9f0b0d4fd250693207ceb9a7c2c3cd",
+        "sha256_arm64": "5b0eca578539512bfe88159b19c21ca808d44f8c6fe87295456afeeff19cefa2",
         "blocking_processes": [],
         "vendor": "Element Labs",
         "homepage_url": "https://lmstudio.ai/",
@@ -11402,7 +11402,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "localsend",
@@ -11431,7 +11431,7 @@
           "file-transfer"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "logmein-client",
@@ -11460,7 +11460,7 @@
           "remote-desktop"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "logseq",
@@ -11491,7 +11491,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "lookaway",
@@ -11553,7 +11553,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "loop",
@@ -11582,7 +11582,7 @@
           "window-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "loopback",
@@ -11612,7 +11612,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "losslesscut",
@@ -11644,7 +11644,7 @@
           "audio"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "lulu",
@@ -11673,7 +11673,7 @@
           "firewall"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "lunar",
@@ -11703,7 +11703,7 @@
           "brightness"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mac-mouse-fix",
@@ -11732,7 +11732,7 @@
           "mouse"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mac-sai",
@@ -11761,7 +11761,7 @@
           "system"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "maccy",
@@ -11793,7 +11793,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "macdown-3000",
@@ -11823,7 +11823,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "macpacker",
@@ -11852,7 +11852,7 @@
           "archive"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "macpass",
@@ -11882,7 +11882,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "macs-fan-control",
@@ -11912,7 +11912,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "macshot",
@@ -11942,7 +11942,7 @@
           "screen-recording"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mactools",
@@ -11971,7 +11971,7 @@
           "system"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mactracker",
@@ -12001,7 +12001,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "macusb",
@@ -12029,7 +12029,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "macvim",
@@ -12060,7 +12060,7 @@
           "vim"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "macwhisper",
@@ -12104,13 +12104,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6725/magpie-darwin-arm64.zip",
-          "x86_64": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6725/magpie-darwin-amd64.zip"
+          "arm64": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6975/magpie-darwin-arm64.zip",
+          "x86_64": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6975/magpie-darwin-amd64.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "LY7MVTUDZG",
-        "sha256_arm64": "4f08dc373b9e37321d19406f6cc228da07762d9ed76bea9471b23c55ee6caf0c",
-        "sha256_x86_64": "b3ff8372554c40ccd420fe83ab4591933a4bd7a97635203efbe34cdd2ffe9dfb",
+        "sha256_arm64": "71c93a8ce24941e2eac1ab4a5739b2f5801801d096995683ddfe531847edc213",
+        "sha256_x86_64": "db2222c0e0e250580b571cead1af3eaf1215b1dfcd041a525b2f28cf0613cbf4",
         "blocking_processes": [],
         "vendor": "Magpie",
         "homepage_url": "https://usemagpie.ai/",
@@ -12122,7 +12122,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "malwarebytes",
@@ -12181,7 +12181,7 @@
           "php"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "markdown-preview",
@@ -12239,7 +12239,7 @@
           "file-manager"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mattermost",
@@ -12299,7 +12299,7 @@
           "redis"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "meetily",
@@ -12357,7 +12357,7 @@
           "communication"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mendeley-reference-manager",
@@ -12387,7 +12387,7 @@
           "references"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "menumeters",
@@ -12416,7 +12416,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "meshlab",
@@ -12448,7 +12448,7 @@
           "mesh"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "miaoyan",
@@ -12478,7 +12478,7 @@
           "notes"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "microsoft-azure-storage-explorer",
@@ -12522,11 +12522,11 @@
           "leading_version": true
         },
         "download_url": {
-          "universal": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/a2ed5996-22a2-4652-9598-5fa86c4dd25c/Copilot-159.0.4402.55.pkg"
+          "universal": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/d8854026-873c-47bf-82bd-966a20710c9e/Copilot-159.0.4402.72.pkg"
         },
         "installer_type": "pkg",
         "expected_team_id": "UBF8T346G9",
-        "sha256_universal": "b5e5bdbaf199771633b338c68f57bce25ccbed532f67dffbcdbf7ee38ec2aa08",
+        "sha256_universal": "60152f5287fc97955fe77d769dee611417b75fe74cb88861b1a3f30a7603b973",
         "blocking_processes": [],
         "vendor": "Microsoft",
         "homepage_url": "https://www.microsoft.com/en-us/copilot/download-copilot-app",
@@ -12539,7 +12539,7 @@
           "copilot"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "microsoft-edge",
@@ -12798,7 +12798,7 @@
           "mouse"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "minisim",
@@ -12826,7 +12826,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "miro",
@@ -12858,7 +12858,7 @@
           "collaboration"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mist",
@@ -12890,7 +12890,7 @@
         "channel": "stable",
         "self_updating": true,
         "pkg_receipt_id": "com.ninxsoft.pkg.mist",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mixxx",
@@ -12903,11 +12903,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg"
+          "universal": "https://downloads.mixxx.org/releases/2.5.7/mixxx-2.5.7-macosarm.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "JBLRSP95FC",
-        "sha256_universal": "f724cd8b0048a60963f11694acbffb2438a89c1cf732117559ac3031f8486e27",
+        "sha256_universal": "1b29d72d7cce0848c39291ecd492e26a24dbeabe658d7e04caabdad2aef8fd59",
         "blocking_processes": [],
         "vendor": "Mixxx",
         "homepage_url": "https://www.mixxx.org/",
@@ -12918,7 +12918,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mkvtoolnix",
@@ -12950,7 +12950,7 @@
           "mkv"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mockoon",
@@ -12981,7 +12981,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "modern-csv",
@@ -13039,7 +13039,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mongodb-compass",
@@ -13103,7 +13103,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "moom",
@@ -13132,7 +13132,7 @@
           "window-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "motion",
@@ -13163,7 +13163,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "motrix",
@@ -13176,13 +13176,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-2.6.1-arm64.dmg",
-          "x86_64": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-2.6.1-x64.dmg"
+          "arm64": "https://github.com/agalwood/Motrix/releases/download/v2.7.1/Motrix-2.7.1-arm64.dmg",
+          "x86_64": "https://github.com/agalwood/Motrix/releases/download/v2.7.1/Motrix-2.7.1-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "7VMB56CA56",
-        "sha256_arm64": "2f76fdda9882ca960afcf1fa3819dc44ef8ae25308866d9a14a84fb04eedf88c",
-        "sha256_x86_64": "ab22c34e2b1f587cd0f207725da3c97888a45f00dae845d137ecb2816a421d93",
+        "sha256_arm64": "3801876be4a4c30a2a5d55a50c23f13c5e20abdacbfb3dd37a813d9c30d64b59",
+        "sha256_x86_64": "58ce4b186e3c404bedacd9f752692e3fede83ab5c915d709b5fccbe2d97e0ed0",
         "blocking_processes": [],
         "vendor": "Motrix",
         "homepage_url": "https://motrix.app/",
@@ -13194,7 +13194,7 @@
           "download-manager"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mountain-duck",
@@ -13255,7 +13255,7 @@
           "keyboard"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mp3tag",
@@ -13285,7 +13285,7 @@
           "tagging"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mps",
@@ -13315,7 +13315,7 @@
           "dsl"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mqttx",
@@ -13346,7 +13346,7 @@
           "mqtt"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mstystudio",
@@ -13378,7 +13378,7 @@
           "llm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mullvad-browser",
@@ -13408,7 +13408,7 @@
           "privacy"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mullvad-vpn",
@@ -13438,7 +13438,7 @@
           "privacy"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "multipass",
@@ -13502,7 +13502,7 @@
           "notation"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "musicbrainz-picard",
@@ -13535,7 +13535,7 @@
           "tagging"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "mysqlworkbench",
@@ -13565,7 +13565,7 @@
           "mysql"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "naps2",
@@ -13596,7 +13596,7 @@
           "scanner"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "native-access",
@@ -13627,7 +13627,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "neo4j-desktop",
@@ -13688,7 +13688,7 @@
           "system-monitor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "neovide",
@@ -13720,7 +13720,7 @@
           "neovim"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "netbeans",
@@ -13752,7 +13752,7 @@
           "java"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "netnewswire",
@@ -13811,7 +13811,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "nextcloud",
@@ -13900,7 +13900,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "node-lts",
@@ -13991,7 +13991,7 @@
         "channel": "stable",
         "self_updating": true,
         "pkg_receipt_id": "com.nordvpn.macos",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "notchi",
@@ -14020,7 +14020,7 @@
           "notch"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "notepad-exe",
@@ -14033,11 +14033,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/notepadhq/notepadexe-public/releases/download/1.6.11/Notepad.zip"
+          "universal": "https://github.com/notepadhq/notepadexe-public/releases/download/1.6.12/Notepad.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "67RAULRX93",
-        "sha256_universal": "f6b833c8d2dd5588ec34551f973bd0042a03f68aa4cdbf9b85352ec53f7fa663",
+        "sha256_universal": "b9616f2ade6af6caa4610bfdfb936b15d0eafbb9c8663038283f1ceeee3ffdde",
         "blocking_processes": [],
         "vendor": "Notepad.exe",
         "homepage_url": "https://notepadexe.com/",
@@ -14049,7 +14049,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "notesnook",
@@ -14081,7 +14081,7 @@
           "encryption"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "notion",
@@ -14150,7 +14150,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "nudge",
@@ -14182,7 +14182,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "com.github.macadmins.Nudge",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "numi",
@@ -14243,7 +14243,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "obsidian",
@@ -14281,7 +14281,7 @@
         "relaunch_apps": [
           "Obsidian"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ocenaudio",
@@ -14311,7 +14311,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "okta-advanced-server-access",
@@ -14340,7 +14340,7 @@
           "access"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "okta-verify",
@@ -14384,11 +14384,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/ollama/ollama/releases/download/v0.40.24/Ollama-darwin.zip"
+          "universal": "https://github.com/ollama/ollama/releases/download/v0.40.25/Ollama-darwin.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "3MU9H2V9Y9",
-        "sha256_universal": "7f807c95fc0cbe77c72addc94354777c87bb7db5490073bd7bb8eef344239e69",
+        "sha256_universal": "f5aef5fd69ab8da5d075bff558caaae58f663cc10894e7ca1f5ce854aa765c2d",
         "blocking_processes": [],
         "vendor": "Ollama",
         "homepage_url": "https://ollama.com/",
@@ -14403,7 +14403,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "omnidisksweeper",
@@ -14433,7 +14433,7 @@
           "storage"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "omnifocus",
@@ -14462,7 +14462,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "omnigraffle",
@@ -14492,7 +14492,7 @@
           "diagrams"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "omniwm",
@@ -14505,11 +14505,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/OmniNull/OmniWM/releases/download/v0.9.5/OmniWM-v0.9.5.zip"
+          "universal": "https://github.com/OmniNull/OmniWM/releases/download/v0.9.6/OmniWM-v0.9.6.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "VF8LDJRGFM",
-        "sha256_universal": "7fb1dbc89e8184593eeaeed463661953bb9a4361aafcabeafbd0778b9219242e",
+        "sha256_universal": "316f7ce0334c4ddf25f47506f17a60e32f52416621e9cbe86093875352e2bb25",
         "blocking_processes": [],
         "vendor": "OmniNull",
         "homepage_url": "https://omniwm.app/",
@@ -14521,7 +14521,7 @@
           "window-management"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "onedrive",
@@ -14557,7 +14557,7 @@
         "channel": "stable",
         "self_updating": true,
         "pkg_receipt_id": "com.microsoft.OneDrive",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "onionshare",
@@ -14586,7 +14586,7 @@
           "chat"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "onlyoffice",
@@ -14619,7 +14619,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "onlyswitch",
@@ -14632,11 +14632,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.9.1/OnlySwitch.dmg"
+          "universal": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.9.2/OnlySwitch.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "B22726TNGH",
-        "sha256_universal": "ff0417f20ec823db306accf38e6b2e85fdcb87a9188395335c75c7dc24d0feb0",
+        "sha256_universal": "2878e1297dc3955cce60c7cafca81430dfe8ca765c46c25d053633bca292ff37",
         "blocking_processes": [],
         "vendor": "Jack Landrin",
         "homepage_url": "https://github.com/jacklandrin/OnlySwitch",
@@ -14648,7 +14648,7 @@
           "system"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "open-design",
@@ -14680,7 +14680,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "open-webui",
@@ -14712,7 +14712,7 @@
           "llm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "openchamber",
@@ -14757,11 +14757,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/openclaw/openclaw/releases/download/v2026.12.15/OpenClaw-2026.12.15.dmg"
+          "universal": "https://github.com/openclaw/openclaw/releases/download/v2026.12.16/OpenClaw-2026.12.16.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "FWJYW4S8P8",
-        "sha256_universal": "e4f709aaffc1a2053f5944853ae9ffee36cba270d0c197ae8b5baae421a8ae49",
+        "sha256_universal": "fe39f388babb429348625e906a6384d043061a30c044b3997df6413e7dbea525",
         "blocking_processes": [],
         "vendor": "OpenClaw",
         "homepage_url": "https://openclaw.ai/",
@@ -14773,7 +14773,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "opencode",
@@ -14786,13 +14786,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://opencode.ai/files/bin/2.6.4/opencode-desktop-mac-arm64.dmg",
-          "x86_64": "https://opencode.ai/files/bin/2.6.4/opencode-desktop-mac-x64.dmg"
+          "arm64": "https://opencode.ai/files/bin/2.6.6/opencode-desktop-mac-arm64.dmg",
+          "x86_64": "https://opencode.ai/files/bin/2.6.6/opencode-desktop-mac-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "5NZ4Q7NXJ4",
-        "sha256_arm64": "c78ddc0d21a18069bd50035165b42deb6e7e720f1671c1f8b90b49dce80d8caf",
-        "sha256_x86_64": "e7939b6e8ce21b4414a0f164d6696d07f1fbe231b9c5e301ce5e6b1a39752856",
+        "sha256_arm64": "88aec3f129d94581ee702eef80a1a8587b14b761280d607eb32827175affca17",
+        "sha256_x86_64": "6a7742a3815435487baa1b887aeb101f7fdd219eaa1d141152d6306f28806dd0",
         "blocking_processes": [],
         "vendor": "OpenCode",
         "homepage_url": "https://opencode.ai/",
@@ -14807,7 +14807,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "openinterminal",
@@ -14837,7 +14837,7 @@
           "finder"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "openmtp",
@@ -14869,7 +14869,7 @@
           "file-transfer"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "opensuperwhisper",
@@ -14899,7 +14899,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "openusage",
@@ -14929,7 +14929,7 @@
           "usage"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "openvpn-connect",
@@ -14961,7 +14961,7 @@
           "vpn"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "opera",
@@ -15025,7 +15025,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "orcaslicer",
@@ -15098,11 +15098,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/osaurus-ai/osaurus/releases/download/1.0.23/Osaurus-1.0.23.dmg"
+          "universal": "https://github.com/osaurus-ai/osaurus/releases/download/1.0.24/Osaurus-1.0.24.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "4W8QF9VR2F",
-        "sha256_universal": "a4bee51bae20895765e957a72eee85020fffd840ca3f380d73fe320607e6f805",
+        "sha256_universal": "d3231689cd64194b3727fb69bae9c1c0a7a52ec572d394fa688e4993f6fb3a57",
         "blocking_processes": [],
         "vendor": "Osaurus",
         "homepage_url": "https://osaurus.ai/",
@@ -15114,7 +15114,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "otty",
@@ -15145,7 +15145,7 @@
           "terminal"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "packages",
@@ -15174,7 +15174,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "papers",
@@ -15206,7 +15206,7 @@
           "references"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "parallels-desktop",
@@ -15236,7 +15236,7 @@
           "virtualization"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pareto-security",
@@ -15299,7 +15299,7 @@
         "channel": "stable",
         "self_updating": true,
         "pkg_receipt_id": "tv.parsec.www",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "paseo",
@@ -15312,13 +15312,13 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "arm64": "https://github.com/getpaseo/paseo/releases/download/v0.22.0/Paseo-0.22.0-arm64.dmg",
-          "x86_64": "https://github.com/getpaseo/paseo/releases/download/v0.22.0/Paseo-0.22.0-x64.dmg"
+          "arm64": "https://github.com/getpaseo/paseo/releases/download/v0.22.1/Paseo-0.22.1-arm64.dmg",
+          "x86_64": "https://github.com/getpaseo/paseo/releases/download/v0.22.1/Paseo-0.22.1-x64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "99ZMJMKU9Y",
-        "sha256_arm64": "cb3c2008a55e552f45d90d3c07dade35119a57b4bd316c548aa63880933da150",
-        "sha256_x86_64": "2788560d4f94854775c29592802a08e5527b97892a74abf1ed2d12f9930fbb3a",
+        "sha256_arm64": "5ac6587d6429ec5283b3fa29fab54715af3bc1c40c5ce3e30dd48749b81a1a18",
+        "sha256_x86_64": "3dc16e1835fa25ce5cd0d12d0f2871d7b562f24f6debb50e75fe73fbe402861c",
         "blocking_processes": [],
         "vendor": "Paseo",
         "homepage_url": "https://paseo.sh/",
@@ -15330,7 +15330,7 @@
           "notes"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pdf-expert",
@@ -15361,7 +15361,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pdfcraft",
@@ -15390,7 +15390,7 @@
           "pdf"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pdfsam-basic",
@@ -15421,7 +15421,7 @@
           "pdf"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "peel",
@@ -15450,7 +15450,7 @@
           "media"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "perplexity",
@@ -15480,7 +15480,7 @@
           "search"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pgadmin4",
@@ -15512,7 +15512,7 @@
           "postgres"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "phoenix-code",
@@ -15572,7 +15572,7 @@
           "photos"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "phpstorm",
@@ -15636,7 +15636,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pingplotter",
@@ -15664,7 +15664,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pinta",
@@ -15696,7 +15696,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pixpin",
@@ -15754,7 +15754,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "plex",
@@ -15785,7 +15785,7 @@
           "streaming"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "plex-media-server",
@@ -15815,7 +15815,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "plistedit-pro",
@@ -15844,7 +15844,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pluginval",
@@ -15874,7 +15874,7 @@
           "testing"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "podman-desktop",
@@ -15907,7 +15907,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "popclip",
@@ -15938,7 +15938,7 @@
           "automation"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "popsql",
@@ -15970,7 +15970,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "porting-kit",
@@ -16002,7 +16002,7 @@
           "wine"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "postgres-app",
@@ -16032,7 +16032,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "postico",
@@ -16161,7 +16161,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "prism",
@@ -16190,7 +16190,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "privileges",
@@ -16255,7 +16255,7 @@
           "creative-coding"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "proton-drive",
@@ -16284,7 +16284,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "proton-mail",
@@ -16315,7 +16315,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "proton-mail-bridge",
@@ -16345,7 +16345,7 @@
           "encryption"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "proton-pass",
@@ -16358,11 +16358,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://proton.me/download/pass/macos/ProtonPass_1.45.0.dmg"
+          "universal": "https://proton.me/download/pass/macos/ProtonPass_1.46.0.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "2SB5Z68H26",
-        "sha256_universal": "c51c3eade4be5f0f5dbd7cf3ba70fadff711a8cb4a617246a278bf91bd8e01ef",
+        "sha256_universal": "dd2b7bcc62eb508a8e8c3087dbfe5467c00f85f9126392a22ec1d9bd57734a45",
         "blocking_processes": [],
         "vendor": "Proton",
         "homepage_url": "https://proton.me/pass",
@@ -16375,7 +16375,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "protonvpn",
@@ -16406,7 +16406,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "proxyman",
@@ -16438,7 +16438,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "prusaslicer",
@@ -16466,7 +16466,7 @@
           "developer-tools"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "pulsar",
@@ -16496,7 +16496,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "purge",
@@ -16595,7 +16595,7 @@
           "python"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "python-3.14",
@@ -16629,7 +16629,7 @@
           "python"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "python-3.15",
@@ -16663,7 +16663,7 @@
           "python"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "qcad",
@@ -16695,7 +16695,7 @@
           "cad"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "qlab",
@@ -16755,7 +16755,7 @@
           "markdown"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "qmk-toolbox",
@@ -16875,7 +16875,7 @@
           "video"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "r-app",
@@ -16906,7 +16906,7 @@
           "r"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "radix",
@@ -16935,7 +16935,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rambox",
@@ -16964,7 +16964,7 @@
           "messaging"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rancher",
@@ -16998,7 +16998,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rapidapi",
@@ -17027,7 +17027,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "raycast",
@@ -17119,7 +17119,7 @@
           "daw"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rectangle",
@@ -17241,7 +17241,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "remote-desktop-manager",
@@ -17308,7 +17308,7 @@
           "http"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rhino-app",
@@ -17337,7 +17337,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rider",
@@ -17398,7 +17398,7 @@
           "voip"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rocket-chat",
@@ -17460,7 +17460,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rstudio",
@@ -17491,7 +17491,7 @@
           "statistics"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rubymine",
@@ -17537,13 +17537,13 @@
           "json_pointer": "/tag_name"
         },
         "download_url": {
-          "arm64": "https://github.com/unstablebuild/rune/releases/download/v1.4.1/Rune-v1.4.1-darwin-arm64.dmg",
-          "x86_64": "https://github.com/unstablebuild/rune/releases/download/v1.4.1/Rune-v1.4.1-darwin-amd64.dmg"
+          "arm64": "https://github.com/unstablebuild/rune/releases/download/v1.4.2/Rune-v1.4.2-darwin-arm64.dmg",
+          "x86_64": "https://github.com/unstablebuild/rune/releases/download/v1.4.2/Rune-v1.4.2-darwin-amd64.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "YYZRWD888J",
-        "sha256_arm64": "822ff9f827e6a368d32ee3708c5e5725b0f097d7dc822a3e08b5876264481f1b",
-        "sha256_x86_64": "0318e6b989de32dfde8b58965c30c45dbbcd9f99fad1926efd7c6437aaad865d",
+        "sha256_arm64": "da1be7f92db28c103c8f212356e12fab22fe6c3118b92b8c1c17f41b3de8f627",
+        "sha256_x86_64": "b5a7fa5df2a8a6a36485082fa7e52d7d74c353a23623a79e21e93658a33642f3",
         "blocking_processes": [
           "rune"
         ],
@@ -17563,7 +17563,8 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-19"
+        "published_at": "2026-12-20",
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "rustdesk",
@@ -17594,7 +17595,7 @@
           "remote-desktop"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sabnzbd",
@@ -17623,7 +17624,7 @@
           "usenet"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "safe-exam-browser",
@@ -17653,7 +17654,7 @@
           "browser"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sanesidebuttons",
@@ -17682,7 +17683,7 @@
           "mouse"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "santa",
@@ -17711,7 +17712,7 @@
           "allowlisting"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "scapple",
@@ -17740,7 +17741,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "scenebuilder",
@@ -17772,7 +17773,7 @@
           "javafx"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "screaming-frog-seo-spider",
@@ -17804,7 +17805,7 @@
           "web"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "scribus",
@@ -17834,7 +17835,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "scroll-reverser",
@@ -17864,7 +17865,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sdm",
@@ -17895,7 +17896,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "secretive",
@@ -17925,7 +17926,7 @@
           "keys"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "selfcontrol",
@@ -17954,7 +17955,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sentinel",
@@ -17984,7 +17985,7 @@
           "safety"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sequel-ace",
@@ -18016,7 +18017,7 @@
           "mysql"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "session",
@@ -18174,7 +18175,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "shottr",
@@ -18205,7 +18206,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "signal",
@@ -18301,7 +18302,7 @@
           "system-monitor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "siyuan",
@@ -18333,7 +18334,7 @@
           "pkm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sketch",
@@ -18364,7 +18365,7 @@
           "design"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "slack",
@@ -18401,7 +18402,7 @@
         "relaunch_apps": [
           "Slack"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sloth",
@@ -18430,7 +18431,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "smartgit",
@@ -18495,7 +18496,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "smoothcsv",
@@ -18508,11 +18509,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/kohii/smoothcsv3/releases/download/v3.27.1/SmoothCSV_3.27.1_universal.dmg"
+          "universal": "https://github.com/kohii/smoothcsv3/releases/download/v3.27.2/SmoothCSV_3.27.2_universal.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "46PHP2W2TP",
-        "sha256_universal": "86b628dab1695b54bb5b8d5b77088cfbd7f92e3886272b6817abb682ba043617",
+        "sha256_universal": "e7f7c2beb498255e1c930ebfc4eb7b9ecd43aa048bcd65c8455c645f9ed960a2",
         "blocking_processes": [],
         "vendor": "SmoothCSV",
         "homepage_url": "https://smoothcsv.com/",
@@ -18524,7 +18525,7 @@
           "csv"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "snagit",
@@ -18553,7 +18554,7 @@
           "git"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "snapzy",
@@ -18611,7 +18612,7 @@
           "screenshot"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "solidcraft",
@@ -18624,11 +18625,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/tangency-labs/solidcraft/releases/download/v0.67.1/solidcraft-0.67.1-macos-universal.dmg"
+          "universal": "https://github.com/tangency-labs/solidcraft/releases/download/v0.68.0/solidcraft-0.68.0-macos-universal.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "G5QA5U5X2S",
-        "sha256_universal": "247cd8d93d2fe7767bde77f3383824bc58d62d86a6e91833860ed66047451a63",
+        "sha256_universal": "2f1fdf4069708cfd3f762c99edf88488d906ff494452a3d6393a0741c091562b",
         "blocking_processes": [],
         "vendor": "Tangency Labs",
         "homepage_url": "https://solidcraft.io/",
@@ -18641,7 +18642,7 @@
           "cad"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sonobus",
@@ -18704,7 +18705,7 @@
           "audio"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "soulseek",
@@ -18734,7 +18735,7 @@
           "music"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "soundsource",
@@ -18764,7 +18765,7 @@
           "audio"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sourcegit",
@@ -18795,7 +18796,7 @@
           "git"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sourcetree",
@@ -18826,7 +18827,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "spaceman",
@@ -18856,7 +18857,7 @@
           "display"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "spark-mail",
@@ -18916,7 +18917,7 @@
           "vpn"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "splashtop-business",
@@ -18945,7 +18946,7 @@
           "remote-desktop"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "splashtop-streamer",
@@ -18987,11 +18988,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://cdn.spokenly.app/releases/macos/Spokenly-2.36.9.dmg"
+          "universal": "https://cdn.spokenly.app/releases/macos/Spokenly-2.36.12.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "E225268FKL",
-        "sha256_universal": "f637e4b6a24fc90fbf452fb4dce80474dbecb279021deb6a38a6a613ec2d4f33",
+        "sha256_universal": "a77483d065e246dcd5b72eaf96e8bab5d9beb0ef2af269206024dcaede412306",
         "blocking_processes": [],
         "vendor": "Spokenly",
         "homepage_url": "https://spokenly.app/",
@@ -19004,7 +19005,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "spotify",
@@ -19041,7 +19042,7 @@
         "relaunch_apps": [
           "Spotify"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "squirrel",
@@ -19071,7 +19072,7 @@
           "input-method"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "stats",
@@ -19084,11 +19085,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg"
+          "universal": "https://github.com/exelban/stats/releases/download/v3.1.5/Stats.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "RP2S87B72W",
-        "sha256_universal": "93351889ad1bb2525aa239840c2c53e7f2a2f2381b806e38e87e39b0bb7dce1f",
+        "sha256_universal": "b4fb5f7a64ecb3e990d7b3158eb274acd113f0644c81babbb596b3a371cd6990",
         "blocking_processes": [],
         "vendor": "Stats",
         "homepage_url": "https://github.com/exelban/stats",
@@ -19103,7 +19104,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "stremio",
@@ -19135,7 +19136,7 @@
           "streaming"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "studio-3t",
@@ -19195,7 +19196,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sublime-text",
@@ -19228,7 +19229,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sunsama",
@@ -19291,7 +19292,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "super-productivity",
@@ -19351,7 +19352,7 @@
           "developer-tools"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "superwhisper",
@@ -19364,11 +19365,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://builds.superwhisper.com/v3.9.0/superwhisper.zip"
+          "universal": "https://builds.superwhisper.com/v3.9.1/superwhisper.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "XDP69BYUP9",
-        "sha256_universal": "182fba51235d78810e297b8ce2e1b0cea0b5869994391767b3a9474250ab4fc9",
+        "sha256_universal": "203f3e8491146cedc85e5a6264a98d6c24d93cbd49a9a9a03d4243d0451e7559",
         "blocking_processes": [],
         "vendor": "Superwhisper",
         "homepage_url": "https://superwhisper.com/",
@@ -19382,7 +19383,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "surfshark",
@@ -19444,7 +19445,7 @@
           "packages"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sweet-home-3d",
@@ -19474,7 +19475,7 @@
           "3d"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "swift-quit",
@@ -19503,7 +19504,7 @@
           "apps"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "swiftbar",
@@ -19533,7 +19534,7 @@
           "menu-bar"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "swiftdialog",
@@ -19565,7 +19566,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "au.csiro.dialogcli",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "switchhosts",
@@ -19596,7 +19597,7 @@
           "hosts"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sync",
@@ -19629,7 +19630,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "syntax-highlight",
@@ -19659,7 +19660,7 @@
           "syntax"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "t3-code",
@@ -19724,7 +19725,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tableau",
@@ -19820,7 +19821,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tablepro",
@@ -19911,7 +19912,7 @@
           "menu-bar"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "teamviewer",
@@ -19970,7 +19971,7 @@
           "remote-desktop"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "teamviewer-quicksupport",
@@ -19999,7 +20000,7 @@
           "remote-desktop"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "telegram",
@@ -20034,7 +20035,7 @@
         "relaunch_apps": [
           "Telegram"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tencent-meeting",
@@ -20097,7 +20098,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tex-live-utility",
@@ -20110,11 +20111,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/amaxwell/tlutility/releases/download/1.58/TeX.Live.Utility.app-1.58.zip"
+          "universal": "https://github.com/amaxwell/tlutility/releases/download/1.61/TeX.Live.Utility.app-1.61.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "966Z24PX4J",
-        "sha256_universal": "ddc70b940298ffcb919ce6f2c1467c5b17d2f54de62f143535441f93dd5a6e35",
+        "sha256_universal": "e115514f5c2a6c152960c692f5cda8b68eb942a8373610e486f5fdff79248ad5",
         "blocking_processes": [],
         "vendor": "GitHub",
         "homepage_url": "https://github.com/amaxwell/tlutility",
@@ -20126,7 +20127,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "texshop",
@@ -20156,7 +20157,7 @@
           "editor"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "textexpander",
@@ -20281,7 +20282,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "thebrowsercompany-dia",
@@ -20343,7 +20344,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "org.thonny.Thonny.component",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "thunderbird",
@@ -20373,7 +20374,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ticktick",
@@ -20403,7 +20404,7 @@
           "tasks"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tidal",
@@ -20466,7 +20467,7 @@
           "remote-desktop"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tiled",
@@ -20496,7 +20497,7 @@
           "maps"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "time-out",
@@ -20526,7 +20527,7 @@
           "wellness"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tinycast",
@@ -20586,7 +20587,7 @@
           "tasks"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tofu",
@@ -20615,7 +20616,7 @@
           "reader"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tolaria",
@@ -20646,7 +20647,7 @@
           "markdown"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "topnotch",
@@ -20676,7 +20677,7 @@
           "display"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tor-browser",
@@ -20707,7 +20708,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "touchdesigner",
@@ -20739,7 +20740,7 @@
           "design"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tower",
@@ -20800,7 +20801,7 @@
           "trading"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "trae",
@@ -20861,7 +20862,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "transmit",
@@ -20890,7 +20891,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "trex",
@@ -20903,11 +20904,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/amebalabs/TRex/releases/download/v2.0.0/TRex-2.0.0.zip"
+          "universal": "https://github.com/amebalabs/TRex/releases/download/v2.1.0/TRex-2.1.0.zip"
         },
         "installer_type": "zip",
         "expected_team_id": "X93LWC49WV",
-        "sha256_universal": "4e8defc680daa6e09cb2daba576aa243683c775b93a9510ce5f12544d222de4d",
+        "sha256_universal": "436e756e0fe1803eba6d8825ba9dc449f2d27f229ff007ef19aadc8fa3e1df21",
         "blocking_processes": [],
         "vendor": "GitHub",
         "homepage_url": "https://github.com/amebalabs/TRex/",
@@ -20918,7 +20919,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tunnelbear",
@@ -20980,7 +20981,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "tuple",
@@ -21042,7 +21043,7 @@
           "encryption"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "twine",
@@ -21071,7 +21072,7 @@
           "interactive-fiction"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "twingate",
@@ -21101,7 +21102,7 @@
         "channel": "stable",
         "self_updating": true,
         "pkg_receipt_id": "com.twingate.macos",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "typeface",
@@ -21131,7 +21132,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "typeless",
@@ -21225,7 +21226,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ua-connect",
@@ -21256,7 +21257,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ubersicht",
@@ -21286,7 +21287,7 @@
           "widgets"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ukelele",
@@ -21316,7 +21317,7 @@
           "unicode"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "ultimaker-cura",
@@ -21346,7 +21347,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "unity-hub",
@@ -21379,7 +21380,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "unnaturalscrollwheels",
@@ -21409,7 +21410,7 @@
           "scrolling"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "unsloth-desktop",
@@ -21422,11 +21423,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/unslothai/unsloth/releases/download/v0.1.937-beta/Unsloth-Desktop-MacOS.dmg"
+          "universal": "https://github.com/unslothai/unsloth/releases/download/v0.1.939-beta/Unsloth-Desktop-MacOS.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "4RAD85856P",
-        "sha256_universal": "d99c61e43e3085061831760b8eb71ac9048a94fae368e0a53ac1f0c5c5efeede",
+        "sha256_universal": "c25e41c0cc0cfd67724f1734c0c5ea9410fcfa4e9dafee9e4d653e2f4851e42c",
         "blocking_processes": [],
         "vendor": "Unsloth",
         "homepage_url": "https://unsloth.ai/",
@@ -21439,7 +21440,7 @@
           "llm"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "updatest",
@@ -21499,7 +21500,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "utm",
@@ -21530,7 +21531,7 @@
           "virtualization"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "uu-remote",
@@ -21588,7 +21589,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "com.idrix.pkg.veracrypt",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "vesktop",
@@ -21618,7 +21619,7 @@
           "discord"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "viber",
@@ -21648,7 +21649,7 @@
           "voice"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "vimcal",
@@ -21677,7 +21678,7 @@
           "calendar"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "virtualbox",
@@ -21742,7 +21743,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "viscosity",
@@ -21772,7 +21773,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "visualvm",
@@ -21802,7 +21803,7 @@
           "profiling"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "vlc",
@@ -21836,7 +21837,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "voiceink",
@@ -21866,7 +21867,7 @@
           "ai"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "vorssaint",
@@ -21897,7 +21898,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "vs-code",
@@ -21936,7 +21937,7 @@
         "relaunch_apps": [
           "Visual Studio Code"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "vscodium",
@@ -21972,7 +21973,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "vyprvpn",
@@ -22001,7 +22002,7 @@
           "vpn"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "vysor",
@@ -22031,7 +22032,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "wailbrew",
@@ -22129,7 +22130,7 @@
         "relaunch_apps": [
           "Warp"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "wave-terminal",
@@ -22160,7 +22161,7 @@
           "terminal"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "waves-central",
@@ -22189,7 +22190,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "weasis",
@@ -22221,7 +22222,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "webcatalog",
@@ -22250,7 +22251,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "webex",
@@ -22289,7 +22290,7 @@
         "relaunch_apps": [
           "Webex"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "webstorm",
@@ -22390,7 +22391,7 @@
           "terminal"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "whatcable",
@@ -22420,7 +22421,7 @@
           "diagnostics"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "whatsapp",
@@ -22488,7 +22489,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "winbox",
@@ -22517,7 +22518,7 @@
           "networking"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "windows-app",
@@ -22550,7 +22551,7 @@
         ],
         "channel": "stable",
         "pkg_receipt_id": "com.microsoft.rdc.macos",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "wireshark",
@@ -22644,7 +22645,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "xbar",
@@ -22673,7 +22674,7 @@
           "utility"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "xcode",
@@ -22733,7 +22734,7 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "xkey",
@@ -22763,7 +22764,7 @@
           "keyboard"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "xmind",
@@ -22794,7 +22795,7 @@
           "mind-map"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "xnview-mp",
@@ -22859,7 +22860,7 @@
         "self_updating": true,
         "pkg_receipt_id": "org.xquartz.X11",
         "requires_restart": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "yaak",
@@ -22891,7 +22892,7 @@
           "api"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "yandex-music",
@@ -22951,7 +22952,7 @@
           "productivity"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "yt-music",
@@ -22981,7 +22982,7 @@
           "streaming"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "yubico-authenticator",
@@ -23043,7 +23044,7 @@
           "proxy"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "zcode",
@@ -23126,11 +23127,11 @@
           "json_pointer": "/version"
         },
         "download_url": {
-          "universal": "https://github.com/zen-browser/desktop/releases/download/1.27b/zen.macos-universal.dmg"
+          "universal": "https://github.com/zen-browser/desktop/releases/download/1.27.1b/zen.macos-universal.dmg"
         },
         "installer_type": "dmg",
         "expected_team_id": "9V5K9TP787",
-        "sha256_universal": "ff3b283985274d34511696ff58fc28b90678ce25573277b9f8b4301f44ea2a83",
+        "sha256_universal": "b8fe12337a940662ce647684bb012dc11fcac5b2643163ded81d393ae9e47cdd",
         "blocking_processes": [],
         "vendor": "Zen",
         "homepage_url": "https://zen-browser.app/",
@@ -23142,7 +23143,7 @@
           "firefox"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-19"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "zeplin",
@@ -23171,7 +23172,7 @@
           "design"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "zerotier-one",
@@ -23201,7 +23202,7 @@
           "networking"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "zettlr",
@@ -23233,7 +23234,7 @@
           "notes"
         ],
         "channel": "stable",
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "zoom",
@@ -23271,7 +23272,7 @@
         "relaunch_apps": [
           "Zoom"
         ],
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "zotero",
@@ -23334,10 +23335,10 @@
         ],
         "channel": "stable",
         "self_updating": true,
-        "last_verified_at": "2026-12-13"
+        "last_verified_at": "2026-12-21"
       }
     ]
   },
-  "generated_at": "2026-12-19T16:11:05.085668Z",
-  "ml_dsa_65": "aa10e0d914177cb25fb2444f66f727a30cb96c59eb72ce76f4e033fa2195760e1a4143b2aa8763cb0dbc28d2e0fe0f66ca02ed392c2dd849f252d59ab9181831579b3ba3401e3eaa41af209e7fb354f0e22ffc4e2377f78f6e992b6438e9feb53aab21ce3fb1f940c456bea47335b4cc466737ca5dbc6bd5f1480bfae2ba7987b44a74c528abe5f065ef9f221c983cdfc848b93846c2280d00a2ee8aa0be5b01341bfebafdd3936a3823e808ae199b6e9e36af6cd5a81241effe862a76d1e202135381b2e0f089a2b2bbf990d5202f459a2b315d923cf09e5db348ccf897d283cd0e41697446969a1b7819e35cb93a7867f018defda44fadc77bc812ca50d1f5b43edb9ddd133d7e97e7e7d65e2f07ae9f629bff1603f9ca44c235f075b9fb9fb04ea4740564a6ea634d0f68816c029e5318d9a8289e83cf552e2841d2cc305ec9c625433f5f6d61f91bae6fb061aec6e9be88d4e76598c031bd1d5cec9f7f1a337746c375709267492f3740a29389478e650d1652604308b790f5d09b963c81217293814a1d574a9e93ea6c9de6fc0eb6b30a2cec412594f7220c6bfe1d9b440206ac35ce7e91c4da0777cfc71c11d851a68525b9fb734b4429660a40175ab1dad3ef8781a67501b31abf579a094ffb5a41391c88fad218e444fe7361bf4f789ba7069a55dc207a92aee7a64ac1a8a03afb0acc6ec6136920b7304117c21276b72a753705a7ad6ecb20d495dd5148be3170d734cde76a4951b7a532c50271e504584d8d6967c110820fb3e8bdb881677ef29e204123cbe33d2576b3bfedcdbea162ae565c87cfbd925428bb32f0489dc47e2c6cb941a040f36d32e1234b88718e21519bac2d2c04f18becc15946ad56856c60159b678884c2e47c0961bb7ccc4adef5e9b4e59c77fc4790bcbce5d8f29d9934b95748a79a504ecd8d555b2d6569fc18e5133d6f8a5a41d9cb348bcc02c8e2bc4ffc0778650018249ae590e492ce6593664220d14c8e2b9fa0c5fcd458aa9e971b54da5c395885ac0753f18c19315f13025fcf2704e5ac91ab45081a89ff954a06e75c331a14c58389b68554090a93689c87a011514c4d54df60743ffeccfae215b0c8929a268956aff4e09e892c547c2443352a89a43be07a5595246c4a9cbadb7522219f123ab6f48fe553c86baf8c0138f881f167edf6e54968e2ff958f7bbf958905825950696a0bffcf8d374715e9dfa1dc2d7aa0594bf8ba9e440d45bc3d5cec5c810db6d4937c3af85de4ed9ee65c12bb510317dac1f5a779c04e0b80503ce74a7722198bbd8c2216441ab54f15e9dae4a99f57134cd8eebedff2c3993c022ff1d6331daf8dd7aa3c6bea6dbb51d5d0451dc19e5e006ea8d6621ed66464a54f340db3f543266aa38eac43e7fb8fd8b1906520cd5adc16c7c75996711fa13039e9f0ff22cc604d3cd7e0281fee25ae587624cf3dc253b3fda4ed8e1aa268716631d6eb2d3078fd787b26041ef77fe342c3e121ffabe43711acd4b53d6d7ac5ba701922d777a837a1115be45bed7761c6c9360aba990485c4c97ba9405e6cba1a9ad08b21339d6e9f486c7f275c394f7ca3e836b28b3d9971f02c24e77f7a66d31d51791ad124fce9046eba468dec76bb77bd780b2eac6bb3e97895c432d8ef5eda9158490c685dae0ab366bdd143d4493339edb926e6422d77ca3031230759e58f437cbbf3cdbfbb91902d0535598d182e0c4f6b8673a96c46d86e74bd0cc42d78194b45abab4f192bc850dca7c6113b9c802d5827068f8eb7ce4a82469bb1d9ae99a5397baa34bfa25105febe265b8998c99ac0410649460729f31b44bef669a91a3da1ae364af3240d921ac0ace65a008f81eb1778d4401116e9213fbd167da30f74876661000d489592cf639d08a753b64f036cb0359e35dfe158b8dde445b455300484d6c5500b4ad926c069558eae110899ae20c6dcc3794ca5395d631d19d82ef29b753f857e740a63d9b75142843774f0a2b337b5db3160635825409e70d9e68eb6eed7d52a09be24c43beedce4307387b2a20d34b713445f78aa16837c764a80d0105fff9c7e8fff60d232b83c2b88a2d0794df5a10247e73877d67d4f229b37fd09e2af2d501bc4b94e4f05844bd6b0a729518727ba3ba6a542fe866f219ed68c33bb60f59bce8956b425dc19854236905e1e36686e1df2fb01f0a2df021ee97faabf6640c490998a304fd1026813e914f29d6aca1dc3d669e370b77f95af43d403ae9a957f28ceb7ccc69f490055ff1d32bfb099fe63c50c1614dd5b0c4bfb4e69a518d728e77415cd09ad309c5b584874b2c603c507b99575015d93b80142f094624ae276fd62c80fb82553e0f33d02e2f7e279145f7a80b4ae8448c52f87fa16ac3fde2c5aeb7f2720a220d81be085c0cc325615e6d0ea9036088f67e60b956a278dfad56cc1e286208a0d11d913906f30dae2f53878ee2916367c253aa2527275dae763f40a0c928874fd273922a1de4ec2ddae2466e44e8901068a6a3fab2263730889023b8b83032e003f467fb8dfde44c454ed6fe2675e26e72450f1084b6399b102e64bcf8f4202f924ad9a6aa1d537b3c5dcd2e50bae3c77bbc1f0ecd8c300e38893eddc32808c9272518e25a97172e0e8ad0d9310bbfbb0a025dc00a1018e124f010783f57b8c88bc05b69f6cf22fc831af7bba8dbc48147c589b1d1eaedeb724fbecc51e0284d2daa98e2537b0f8f3e008c31c7c13ee0ef60c398be12f451604e4ac3a18b094031953d0a7f9dbfade3d2c787ce8936cdcb8248918d9867f61011cf05a9e477830167fedc1bdc05a745a5b34a51b1c92e4642829fcb39474759454983eba9223d94245d1a732962b1db82cae09f2f8249c5c20aed6114cff2da9e2ac18789eebe4046b463d0b0766de899d733f775d8af910e06806f849b4ada79e435e1b9ed1cf915e1988f10eff125768878911a521374668a39a5e66e6b38ec9e6a7bb5547e7fdf73e744d1814a26b9a8fbef10b17c4199f69442132d13084dd08deb881151c0bc6a22c6aad3f26d56895f24695bf38af24cce46b0773ecf549cf29cdd82018f1aeaadfb6ff8605c5fc15a557595bd356f33c44a35ead86292242ee984428e288532797e0f5ee9f767f002a39b3c625000a235d97949bebb415f8de371128b795e5ef8872277e474224ed68650ce0efb4b4babdbfd761e9c546b78bc362b16385c6d5c03ee5fa1f90400fa9bb90e4970566d3f8e4606bed1e56eb5ec886d05132dac707b8d427c19e4d5af6de01920a6a3855f7aeb81bea76c9600c37a47a0fdb8bdc202be5026d0771c75fe25b6d4216af9a022f9931abea9decb70162cb840438db7d18ca2e9555af1b12d9e43fef2b52a47afb1652a4109daf66485c05533401ed2caffdd8aa78769aa1fc6e6d71a0aaab2141a63c5cb08a0a790b09f4c7ce3175b609ffdf53409bcd7c9f0eb66f5f4faa257e4819655a777aa170983372521ffcdfc45e2a7245d9e1ddfe1ebc75a5c2362bfaa2e6590d2ec0dae5989d130a9d448ad0d6a4b55c4055450ce7872195dd955dcfaa3402e54c4fa48c9d7a30d9aa8535e4d6d438a394f97a3465cdfa896a763949eb15bb6065bd0380c04cd945cda4b0e74de709e3471a6f1fb2dfba4595e9ae49e2920d93eae273a1edf59cbc465f7962cce3cf24a6d4602496af2e88ed33f132751aedd0831875ac5c5bd016990467f68790574bda46a3d5e353817c8992ed380682c096d057017c437f5164873df94dcf0f92e2776ff5e887c33374ca56ef5c82680c80d531eb0689747afc9656fadad4e6f5dcf8bbb0712f3d28138c4a30d9c526029e71183830ee33046f8be6c5637fc981a5a3cbf2842182489cdc384eeff9792495d400c27250b805305bbe7adfeab4741ef3b81bdbcaa9c288fb7819ca1450dca39114c4660f2eaf83dcf6b175742b56bca817242e44c4e9aca931014cd1a025f13b6477c0af3aa7c349db4e2bbc135370af191befa5efc3a8c215a9e773a35df38b0c68a459d61148001712a629b82a7cce0dac91949f7d49706be7e9b5608e17620804d67c7c1cb8dfeac10997faa32be76610d321895c5939aa1e6952133645f2e75404875a0e319ce0539c1069128069052042ff0804236440d812c03ddbbb44bcdb85e3e3d0390b25ae64b135df09ed4a6d8d271c51398a3aab4857f48aeca546b36f4d715c4e6dce2e51d0dc92cc675f23c2b2c7c49748dc6f8d17641d3aca8005020470fd16f0b8edc87325493425a5cf42f7cdd1111d3c2083c4078b9f11086873fb9936ff409cb79deac532d255f26637b99997f1e6f29d1bb6ba90c1841680acbfe6e3fa2cd06d861e34898a1b66dd6e364b07e2d93dc643fcca54ff6b3147bbd3f6b7f51b647ac4d31696964f86d2114dd80ad462aa40d55d216856ce5063b9f5c00fd81171327f28c48b493e6b49fee1239b400f90fee68b21bab24514babd6ea689907f2191d5ef97ddc50980774db17a8d7263a7c19f4ee3cab004bccbcd2c96113e6722317c3575e7f6b9f45edd1200d861ce657080e8c47ad6ab1aa97bb03c179a2f82067ef7c1726a1b364761647ca1ef031137d9f82759e1fc1f316d9aa7209dd5d8f70e4497c0edf2fafb0000000000000000000000000000000000000000080d11161b23"
+  "generated_at": "2026-12-21T00:45:51.792634952Z",
+  "ml_dsa_65": "3043a8071a50e9be8b73d320bbe98ed94b92363653b969a753c61ba07c3ac2ebeb4c5856e8e179516e4259508daa9301283799912ef04283fda0a4a2694e2ef22f9fad1d646a70c9c18aff5cbfa46fb483664b4b2cb1fb33e36b65b3e934a793de8fc3aa85272e9e682183b33b814dca77b6c81f66c1e4d7d3853c7f3b7955024fc2729c787b154e1eebe4a231c9c86fbb5c632423f631bf93df4dfe887a5fdc2367a6dd0155c51f1a0f9fdb5e1f1938b565216bc4e0941fac814fb7cf7823d0878e6c989517466f3f0891a88b8340a691b8c091f1b67af7d313b5940f70519610e72940cf55ceaa941c9df4a5f13d77462061bce1d0438b5198141c5a74464e47edfb828492a303da05737417514873332e49a4e735483d01cb2db1845db6a1ba2143cf5c180fbc70e090edf539c083fdfce2b23ea39c99c36e803cb0e638483b8c95e0b35dd2f18db0620345b7c325a64f596ca16f56a2897f0bdd44c8c25b564e3fed43c54936eb7d49c145976e1a5a7d3c603b453b17ddb023421963069a3e0eea24e921e0e18cdabfd782b010a3d895cbd86813be21e1ef9220085f11605b5754c0f3b81793b7a8f92d0004fbc2ec09db79b82a107eabed470e8ada3b8ff2e3f13c1482bb0c3a960e1ae4cb735478d40a1aae23ad500899fce0df695961abdaf35407fcc1b88a357a3635d8e18a766ac6fde2a642b18c1d487e6a70ccfe5957496c0ed0333f2d24acab705c8b2ff04551065cee04460f8cdcd4d4d3d9d02be42816a63ba740510c33cd6594d3d8e1e7d162e05b933a81925f365b9725f4618f5bfcbcc6c1d5bc4c4b3bce749b2f93281eb2ab050d380642f9510bd0e0728730750c76a71ca0e9a03de859b6737dcf9b9d2e00e25ce7a39068fe1d28e6df4e996fce5579553673d973a5325670cc71ffd08629957c6b380a03f4747d4dd9aba36117ed1417b489e2253d7d6bdaf92e2231f03fe7bda61d6e17d298e4c2f52739dba27ca964620ffa91f682e7dfd25c77bfaf3bfe51fc2cae935a42237966e1c8642a0514f999349deed56f646af1bde2e3c13e011e557c9d97c8727c1a503ef918ab7c6e6e7639882111f2a2f14ab2c303f2f0b2f0701b1efa05afa92cc0eb1ffb7b9759f1b4575f84238a3febc85fb8a7567f57fe4ca1bbc19e6cc2df6ee9bddf22f24bd2ed1f4f9f9d545c5170f2f9746a28e4ff4429ebd3d198386f65c2dea6eeb50d1beaebde3b0ac33c3605be3c79c40f7774600d3c6578a926f4e90160eff8360a029342b19a96bbc534f0c1c050e5ba3dfec344da60fd1baccbdc878d636022ff7a417fb84fa60248d67036929723e4816118f41119d5ba94687818fe19e4e1f67d539a015bc96f754acc0834112c18a7992e6236c39c6346351d905a03f71e7378376fbdb9553a4eb9c9fb48b7cfb40fa43cb16e32099417a8ee53b3f984ffed8d3e42c0481db80f5cab9e021898a4283637d442205e5aaa56ca409e8c9d102488a1a7f7e0de7a404c70cbdcc5db26cfa86dd12ac067baf77875ca671a26376fb2df634e9ea3c41c3b1ad0d1fdc2cf869c02ad35b77de94f66c83cc459b78e7f4767cd47f0b45f0d0479060cfbdf3485467737d0ede14e76637ec568274ff125ac2781590a82de02836d1831bc6240276bf6d29353d9f417c1b9d121668ace95d75372a741531090cb6cda40be3574eec422c92daab5ab1f6299951c37d16d01367eb2a7b9e1b98a519a1b45dca1dd746ee795f77a504afe08d850f00b6c813b1d5e948c6c5bd16204304023e03e6a54b2b0d0d4c48a7b7d3fc241b9f2d9b11cc9a8f5766dbee78934e109e1f563a0ce03aa694b19ebcbbfd1ba09db59665137eb401bd071c9bb488b72484749772f055ae0ae0b52a67f050cf683add2c6e828a4439d11627871881685139c4bb885fc58e902a802037c42dbbb4289673f1ccf68b1592df611e03fe606af82e8646e867bfe8a82bc3a2bf96b8ef5b78d0d5235cf43ecee3df5fb7116527b254b797ebed7e055be9e13cb06a6c354c38769d43168cc47d38e6914b922dadea6b54137ca673c1430f73dc902ee76fb566071cee95ba66764d2553368eebe5c4886859f6935cc5027bc91bb0092619d7c8191b2bac6b38b1498e9fe5576d7bb199966889cce51a2efbfb29f3c2d672ceebbd14edc07299d6f29dcfeefe422f2088d1980ddac6ff29390d2e36d1aaae252af570010e89f76b3af2a4545ea82ba3bd244a3100a783ebd935c01137625702bbe2e0569f2365dd29f3abe118bfebc43cc9fd6c2fe6afac9c64119a32f4abbba95d66dad30a2e8777cc09ed098bb3290ce963aea4251af6f6bbf3451260f71caa3945648498775fc123e164c0b425d27c18b146d245cc0c1ee34b5f0e53ebf15fe9438a1206dff85ec826f464b046a37dfab4bb429ac329667baecf08cdf6b40f0b7e3970e1fdc21f2e8bfa1eed06383de3804c73db2f7686a1a1a9262af82118ab690d068a9aeef879140a22e9041ed7b424e7e023dd2aaaad32eefec1b93f33f6c4d6840ff9057f2a6627184632a4fda01310f46f055edf4d84b635bb9b1cee218f334a0ac070d425b03953d3eac207881c3bcf94fd45166121ea78479ca7bdb6d95d15f1164b6553722036a62884b9aabbaadf9b52e234673969204dea690df40a0caf32b837923f1939119db5b115e534cd9118b3e0a05971053393d5d038c9623102660376babedfe12d7f2b36e5ad5221e15551acc899a4b8460e81f0bd3f454d73f469ea17e22dd4f8e8523be9ba7d196b02b16b27523e7986b3411227942afe4c91f134f4808b062a85421592481dad9c541c9a5934d543cbcbc3824c45edc1ef4f76698a07864065cb427b78ef5fc7cf5079a37d36b03558260c1077b5bfbb60ee5bd2a6a6c29a775d098e7405f44c1710f7eee92d89053a7da3ce741d35cbec5d397a803989183f02516397d14a8a5641f7ec1e374a082a1869c0dacae6ae1219448428df1e0f1b905c4c35bcfaac6a93c2227cf1d18c52be27fab581e2ccfeb936326cf5c97335ba706a609f9c04ec6232f17ea79a8293a01fba9916555ee8322f0d9235c14a38ffb596f48368202c4deb91b788ea4b4f4073ad3fcbb2e97fc21305216d70543caeab4ef269c58985144b2f7c7000e170891af3c58d5eedb7d890c4853f0ff740b395ca558972e73846dcbcc3827713d8dfc68edc34386e6686520dec573776e3b1541df88a54d039dbf644abc9b51a32a6b95a38835846ec8ded01f8068ee039317259a352b0df575cb07046235acddfc464d54bb1449c4d0879fc882a21e569e876f34be81ee535ffeb1a2cd390a5e2b3d68586065febae18e19fdb5979a4d658c1571e2660ff9544f5f7aba2f045fc48d3a6fe00088c768560df893176c6eddc00aa479607bc4849010ecfb0cb9e3bb0b6980badd719333ead71d861e060c5d28da824ae44932c12b8c780ad1e26193b8fa0f986d8c0c4f7c665a6af285686d3aef1d2e420ec9ed071d133c15e8e87e9704a947c8fa9348f8571fa1d30f58219831ca99701d7bd8efd766f17349f427993e1978036c1c9c00f0e1ac6c1f1f78c7ef79e61f69d29731a9413a55d4dbe94aa68401c08ad1e08d6530c59f118f4ba6a31a55840c9c32f2b894f34f2256426239035d64493c015912d0d7d15404d881b99b536fb840a81bcc654534a683059a1d0a30f8a387590aff8ed1f4e62823a9dacb1bcd54f4938b969f8f8f9ba0c01a7b8ae01d97b205f287ec8dedb2b440153fbff6b25ec348e3b548e2b6a2eb67d375427e664834e8cfb9125e6f885b9c27a901d2ac4d7ee5ae89403019c0fe3fec4d3f94fe5d7ba481ae5852365c3fa2bc65c87a18ab64e53d10a6b143e2c0a76eef43634adbcceeb07ebb497b4ee42fdfbe3083d3bebd6651522355454e55f4c373e7d6af1b17f62a28216ad77c88b67a6772838491d18d0a59f026831b6e691a0599e5013e212060e00e8e366b410fa48fc8b9de7454c31c12829e6bd7e957c9a65c866ec0bb20f40c924ab6f261ed78afba42d99eeb7e629b5188d3340cb0c6d6897acef127afee56b969da2fa7e3d7934ae27300ba948ce81a5fd7fb7b3ee7919f4a42473b48ec3c9a628f2c592960ac3498183ebe234141be8b9182030b191ba9bfb02935fac90b9c252406d9a3d591b20aab70206ce0bc7cf4f1ce452e5c33ba3f95e3e549e419e437aa402c4d31749f0571a52ffe52a3c6544d272fecaccf1bd640a21fb302a6a51ee46ca9bb979b63cf5efe8b24b0626d5ae43c3c7ba3a90d4ded62b2185d40e2d3101296ebb4e50852612d27ca94a2a73016a19117707906f48627402b68dad4595ffb4620953fa5599212242c8f45cce13aa58dd23c63c6736fe3718a7953d0d4ca4d770b95879a9a23891bc3c83a9ee25e2d1adece06c60006cb31604304b01686156b975c022d63ee4fd3d43a286eaae6936af8bb978081a90861264f7c99eee9499b266f9cbaac357c066adbbf57414b238008909b5937f13443a155ed0046d06cb3c238886e1981ab1ab2f18daa7e23c8c65f4bb20f5ac993902090dcd9a5f623768e600611134c61b3c6ced4e6eef6fd2c388187f301086c9aa1bf023f6cac25262e466e6f75788bb60a546c82b9cce1000000000000000000000d12181c262d"
 }

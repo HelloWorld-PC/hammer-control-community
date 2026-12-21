@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["Code", "Visual Studio Code"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Microsoft"
 homepage_url = "https://code.visualstudio.com/"
 support_url = "https://code.visualstudio.com/docs"

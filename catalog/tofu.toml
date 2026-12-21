@@ -11,7 +11,7 @@ category = "productivity"
 tags = ["productivity", "reader"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tofu.png"
 logo_sha256 = "c0ddb7dd3e3a4050ba8beb3e8ba33d6243f0a3774e982fda98323dd77c62957e"
 

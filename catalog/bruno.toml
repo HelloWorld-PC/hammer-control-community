@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "W7LPPWA48L"
 blocking_processes = ["Bruno"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Bruno"
 homepage_url = "https://www.usebruno.com/"
 category = "developer_tool"

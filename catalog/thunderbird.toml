@@ -7,7 +7,7 @@ install_path = "/Applications/Thunderbird.app"
 installer_type = "dmg"
 expected_team_id = "43AQ936H96"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "MZLA Technologies"
 homepage_url = "https://www.thunderbird.net/en-US/"
 category = "communication"

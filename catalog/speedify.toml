@@ -13,7 +13,7 @@ tags = ["security", "vpn"]
 channel = "stable"
 
 sha256_universal = "7087e137a7e14587b482cb504dab019fb73a12854f2294939b7b2334ac0ee5d3"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/speedify.png"
 logo_sha256 = "52729ec994e5f7975e5fab29e7927974fdf645db56f5076d09915d4a1b45afca"
 [download_url]

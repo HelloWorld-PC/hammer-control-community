@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "security", "packages"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/suspicious-package.png"
 logo_sha256 = "161f7faf052f52af565209b58b0c3b166d1e5fed9b7eed9574294b178b5b4bf7"
 

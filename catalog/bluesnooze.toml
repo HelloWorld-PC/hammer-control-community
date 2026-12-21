@@ -12,7 +12,7 @@ tags = ["utility", "bluetooth"]
 channel = "stable"
 
 sha256_universal = "075a8b7cf8f66d4f4002c62a1985a5d3fb043e3df09e7fd405e88ce24a96feb0"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bluesnooze.png"
 logo_sha256 = "7a959ecfec92cba1dca3dc854ea36f8185fa75affb41ed96d59a64e345662c68"
 [download_url]

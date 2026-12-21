@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mullvad-vpn.png"
 logo_sha256 = "54330b6b444302dba5e15d3bda93a49673fe4665641d31d40c27bac6c2692b75"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "c8c7dffed9d7f95d348dde3583d3264df683b22b7f3331d436a52a90807d93e6"
 [download_url]

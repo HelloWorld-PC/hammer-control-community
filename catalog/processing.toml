@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "creative-coding"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/processing.png"
 logo_sha256 = "2ee3a8d558efc1bd33e5e1352ee6bc675b73bfebd0d66d9b09f6648dca74a30d"
 

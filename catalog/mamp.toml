@@ -12,7 +12,7 @@ tags = ["developer-tools", "web-server", "php"]
 channel = "stable"
 
 sha256_universal = "b48ba5b42ad72e3167efa71e26306014996d6c948685ce9b840353e8132a452c"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mamp.png"
 logo_sha256 = "223621c62b37422adfea08a1811fd32d865f2efd6a3c5f49eb8582242cfc351a"
 [download_url]

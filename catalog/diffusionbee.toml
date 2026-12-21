@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "1c6deb9f4c745ca86631cc830951b69d5359a13bad13e87e34712617881c2977"
 sha256_x86_64 = "2917b6beeb1dc127a8ef041e2f29a96c74a09314b6baf95ae9a2b45ad0ae5fea"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/diffusionbee.png"
 logo_sha256 = "bc1225405e83b052669d6f5afb221b43f0d8e2751af773edd7f746dcd9c12c1c"
 [download_url]

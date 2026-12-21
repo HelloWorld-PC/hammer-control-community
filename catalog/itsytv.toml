@@ -11,12 +11,12 @@ category = "utility"
 tags = ["utility", "remote-control", "apple-tv"]
 channel = "stable"
 
-sha256_universal = "d12d640a80668e97639c02f8f9b2e3cb94abd5b2ddd793b1067d812552ec332c"
-last_verified_at = "2026-12-13"
+sha256_universal = "5f56208c1c0496db136816646a4d54612423b7f2db30167b136b09868639aa65"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/itsytv.png"
 logo_sha256 = "cd0cd08788000411944c1de4b58ec6ed1cb374122b508f9377b4d6176e5baa9f"
 [download_url]
-universal = "https://github.com/nickustinov/itsytv-macos/releases/download/v1.11.1/Itsytv-1.11.1.dmg"
+universal = "https://github.com/nickustinov/itsytv-macos/releases/download/v1.11.2/Itsytv-1.11.2.dmg"
 
 [version_source]
 type = "vendor_json"

@@ -14,7 +14,7 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gotiengviet.png"
 logo_sha256 = "99cfdeaf5f5baff69f7130d628b92c700f265774e40358c1f944e28b82674557"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "c3be5eb6ad582674489fee63b45bfd97b34bd5501f4c766616a818a002138c18"
 [download_url]

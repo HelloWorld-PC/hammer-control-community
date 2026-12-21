@@ -7,7 +7,7 @@ install_path = "/Applications/Inkscape.app"
 installer_type = "dmg"
 expected_team_id = "SW3D6BB6A6"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Inkscape"
 homepage_url = "https://inkscape.org/"
 category = "productivity"

@@ -11,7 +11,7 @@ category = "communication"
 tags = ["communication", "voip"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/8x8-work.png"
 logo_sha256 = "3b32abeac85bb9c5b9db0e414dd8ec690aa397ca0fb4fed225096b13a4eaed45"
 

@@ -9,7 +9,7 @@ installed_version_key = "command"
 version_command = ["/usr/local/bin/aws", "--version"]
 blocking_processes = []
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Amazon Web Services"
 homepage_url = "https://aws.amazon.com/cli/"
 category = "developer_tool"

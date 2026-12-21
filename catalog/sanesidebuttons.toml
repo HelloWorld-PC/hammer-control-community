@@ -12,7 +12,7 @@ tags = ["utility", "mouse"]
 channel = "stable"
 
 sha256_universal = "694a381e7dcef5a237e2eedb203c4fb63008faea7e3615c0070c437a53740403"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sanesidebuttons.png"
 logo_sha256 = "7fb3f3a2c237366abf059613ffe2db9edc2d89430851de0cba4269c322643c62"
 [download_url]

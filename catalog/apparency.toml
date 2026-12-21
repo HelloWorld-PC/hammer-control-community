@@ -14,7 +14,7 @@ tags = ["utility"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/apparency.png"
 logo_sha256 = "b4adf407b736f1da528a61b2687984ee235ee1625b2574935f2eaea419a67fb6"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "6c497a59b6258c50e57dd96312f392cfeb06518258c1e6f72d8c21dae54c5a6b"
 [download_url]

@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "AFJU4P8ZV4"
 blocking_processes = ["CleanShot X"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "MakeTheWeb"
 homepage_url = "https://cleanshot.com/"
 category = "utility"

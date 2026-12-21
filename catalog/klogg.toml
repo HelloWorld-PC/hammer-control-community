@@ -12,7 +12,7 @@ tags = ["utility", "logs"]
 channel = "stable"
 
 sha256_universal = "e5df7722d0d851852dd9cc3449dd42d1fef3e74edda8c20dc04b38cb852b0fec"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/klogg.png"
 logo_sha256 = "425501dd79b3797806fc01348cca887b1c0d866e68a0020778ca36a7e87430cf"
 [download_url]

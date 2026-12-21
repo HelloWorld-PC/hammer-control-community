@@ -13,11 +13,11 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zen-browser.png"
 logo_sha256 = "53e10a33a30daafde788358087e63fd6bac8829788a3f15a975d87399a5c0ba1"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-21"
 
-sha256_universal = "ff3b283985274d34511696ff58fc28b90678ce25573277b9f8b4301f44ea2a83"
+sha256_universal = "b8fe12337a940662ce647684bb012dc11fcac5b2643163ded81d393ae9e47cdd"
 [download_url]
-universal = "https://github.com/zen-browser/desktop/releases/download/1.27b/zen.macos-universal.dmg"
+universal = "https://github.com/zen-browser/desktop/releases/download/1.27.1b/zen.macos-universal.dmg"
 
 [version_source]
 type = "vendor_json"

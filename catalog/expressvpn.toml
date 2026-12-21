@@ -14,7 +14,7 @@ tags = ["security", "vpn"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/expressvpn.png"
 logo_sha256 = "6c29f7208f047ca8362c3bc348a30a4bac5602df19ebbaa76ee2438ba5e53e9e"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "b01703bbcf3e6f86a17852808ab4d1bda898069a72b59b73c18d851bba24ce4d"
 [download_url]

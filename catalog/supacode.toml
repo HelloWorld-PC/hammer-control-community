@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/supacode.png"
 logo_sha256 = "b8a0eb8e7d9f32f0819c3e3bc41700925e6dc79d77d53b5a5974744dba63f197"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "2c9269e85cd910ad32e7d2cf6faa2555c4cd123cff4f9cb5cbc97bd423af7deb"
 [download_url]

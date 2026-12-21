@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gqrx.png"
 logo_sha256 = "543061468e0b7d28d2a650643fdc026e51c4475bfa591306904640bd843ed0b4"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_arm64 = "772a826fd47f4deb099be8fe9204ab76ba7d234293a4bb8fb93003c55d4f4976"
 sha256_x86_64 = "f3743ac9ba3176f38522d90a7aa9cdab26f1c1d374217fe147c43363a1ced63d"

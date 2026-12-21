@@ -11,7 +11,7 @@ category = "productivity"
 tags = ["productivity", "design"]
 channel = "stable"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zeplin.png"
 logo_sha256 = "ba9e74e58b4f68807b38689fe1d6f89f91fa2573b8ba5d30fdf3bbd956ae94db"
 

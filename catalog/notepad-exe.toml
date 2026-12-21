@@ -11,12 +11,12 @@ category = "productivity"
 tags = ["productivity", "editor"]
 channel = "stable"
 
-sha256_universal = "f6b833c8d2dd5588ec34551f973bd0042a03f68aa4cdbf9b85352ec53f7fa663"
-last_verified_at = "2026-12-13"
+sha256_universal = "b9616f2ade6af6caa4610bfdfb936b15d0eafbb9c8663038283f1ceeee3ffdde"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/notepad-exe.png"
 logo_sha256 = "1b85452a57170cc77258209d847a28b6a8b604a02e4375156ca5228b266ed0a5"
 [download_url]
-universal = "https://github.com/notepadhq/notepadexe-public/releases/download/1.6.11/Notepad.zip"
+universal = "https://github.com/notepadhq/notepadexe-public/releases/download/1.6.12/Notepad.zip"
 
 [version_source]
 type = "vendor_json"

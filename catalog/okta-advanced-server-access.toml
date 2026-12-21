@@ -12,7 +12,7 @@ tags = ["security", "access"]
 channel = "stable"
 
 sha256_universal = "46d87a1442d31f9d104d2b2e4c23e3b2f36a5ad4aa18e02c1a6f39b00cfaefec"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/okta-advanced-server-access.png"
 logo_sha256 = "810c96ea1cd4c161e101300e733501b579a46ddfb3aa016d1e9df231971bd713"
 [download_url]

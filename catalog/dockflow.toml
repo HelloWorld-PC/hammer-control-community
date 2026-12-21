@@ -12,7 +12,7 @@ tags = ["utility", "dock"]
 channel = "stable"
 
 sha256_universal = "5e2deab5aff1acd7f869bdb9ad081984640dcaf127f7700e817c3409cbb4f4c7"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockflow.png"
 logo_sha256 = "1386de65965cb7df1089a5109a19ad1b40593809ca9498dfe0d21a7342c2c657"
 [download_url]

@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/transfer.png"
 logo_sha256 = "3aa57c312dc5c8307c0a9b27738ff95898fd6a23c652cc53cc3a40be621f4455"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "42853921d26c90419d2f34fefe7a20e9932e59baf3a2775bdfdecd334dc10471"
 [download_url]

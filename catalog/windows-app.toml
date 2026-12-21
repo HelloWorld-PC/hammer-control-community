@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["Windows App"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Microsoft"
 homepage_url = "https://learn.microsoft.com/windows-app/"
 category = "remote_access"

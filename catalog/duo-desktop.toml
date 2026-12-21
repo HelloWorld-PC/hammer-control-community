@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "FNN8Z5JMFP"
 blocking_processes = ["Duo Desktop"]
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Duo Security"
 homepage_url = "https://duo.com/docs/duo-desktop"
 category = "security_agent"

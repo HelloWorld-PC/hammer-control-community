@@ -12,7 +12,7 @@ tags = ["utility", "media"]
 channel = "stable"
 
 sha256_universal = "f8ad43ac407dd0e7c69543ada4047aaef1b34268c83f4011f31d1d70c9f28191"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/peel.png"
 logo_sha256 = "90420c8f1e6cf774b5e63b2a647877e72f5f8f593312fc30ffe909eb34994f2e"
 [download_url]

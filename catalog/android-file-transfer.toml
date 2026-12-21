@@ -14,7 +14,7 @@ tags = ["utility", "android", "file-transfer"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/android-file-transfer.png"
 logo_sha256 = "bbb5f0115202fe25a5a775b38413b5765a46c14b59386f301f555d0a2a3cfc43"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "b9249399a351e8146358ff1ddb546c68a63134b780be795ae64e0a4c2258bc61"
 [download_url]

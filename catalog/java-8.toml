@@ -11,7 +11,7 @@ installed_version_key = "java8"
 blocking_processes = ["java"]
 min_os = "10.13"
 
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 vendor = "Eclipse Adoptium"
 homepage_url = "https://adoptium.net/"
 category = "developer_tool"

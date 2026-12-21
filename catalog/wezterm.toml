@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wezterm.png"
 logo_sha256 = "a350b1af80519a22e506cb1425f87c0e8abf709e9c4892cd440bdc7082c464a6"
-last_verified_at = "2026-12-13"
+last_verified_at = "2026-12-21"
 
 sha256_universal = "e77388cad55f2e9da95a220a89206a6c58f865874a629b7c3ea3c162f5692224"
 [download_url]

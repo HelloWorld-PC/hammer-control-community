@@ -1,0 +1,25 @@
+id = "mace"
+name = "MACE"
+install_path = "/Applications/MACE.app"
+installer_type = "dmg"
+expected_team_id = "7U624389H9"
+
+min_os = "14.0"
+vendor = "GitHub"
+homepage_url = "https://github.com/MACE-App/MACE"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "com.mace.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mace.png"
+logo_sha256 = "b5e36a00beb573e42190aead22b07f0c5666a3ffa5700d3418f6a3259c292be4"
+sha256_universal = "63f46c841d5134bad4b44adbf249048db09acec78ffb18c71700eb790e30a15a"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/MACE-App/MACE/releases/download/v1.2.4/M.A.C.E.V1.2.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mace.json"
+json_pointer = "/version"

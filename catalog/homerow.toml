@@ -1,0 +1,26 @@
+id = "homerow"
+name = "Homerow"
+install_path = "/Applications/Homerow.app"
+installer_type = "zip"
+expected_team_id = "XDP69BYUP9"
+
+min_os = "13.0"
+vendor = "Homerow"
+homepage_url = "https://www.homerow.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.superultra.Homerow"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/homerow.png"
+logo_sha256 = "2d7f5ca342e18304de5b77d7c8f8113823a134d53d284cd975756cffa85e07a8"
+sha256_universal = "3590a02640fb22bdd0425df9967375fb135b0bd6aecb0b6c687e5a584acb3276"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://builds.homerow.app/v3.0.0/Homerow.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/homerow.json"
+json_pointer = "/version"

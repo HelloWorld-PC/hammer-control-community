@@ -1,0 +1,24 @@
+id = "overflow"
+name = "Overflow"
+install_path = "/Applications/Overflow 3.app"
+installer_type = "zip"
+expected_team_id = "7TK7YSGJFF"
+
+vendor = "Stuntsoftware"
+homepage_url = "https://stuntsoftware.com/overflow/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "com.stuntsoftware.Overflow3"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/overflow.png"
+logo_sha256 = "ef50df2ebfebf8e88060f7f93d59cf74c39941f1554dec32eb1b35cc77b685f7"
+sha256_universal = "61c40e5d497a0f0e26dfb4062fbb958cbb9a0ea7895a7fcff64edca3e265f034"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://stunt.s3.amazonaws.com/overflow_3.2.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/overflow.json"
+json_pointer = "/version"

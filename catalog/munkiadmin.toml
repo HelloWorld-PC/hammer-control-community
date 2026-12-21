@@ -1,0 +1,24 @@
+id = "munkiadmin"
+name = "MunkiAdmin"
+install_path = "/Applications/MunkiAdmin.app"
+installer_type = "dmg"
+expected_team_id = "8XXWJ76X9Y"
+
+vendor = "Github"
+homepage_url = "https://hjuutilainen.github.io/munkiadmin/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "com.hjuutilainen.MunkiAdmin"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/munkiadmin.png"
+logo_sha256 = "ab57c43ec4d36965958cd6e328f5461b3fa50f273feb9bc17b10c580064b0643"
+sha256_universal = "29a4c5ba0ba9cddde9045a78098d7426d1972ff516707af77cd43c3b82b2222f"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/hjuutilainen/munkiadmin/releases/download/v1.10.1/MunkiAdmin-1.10.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/munkiadmin.json"
+json_pointer = "/version"

@@ -1,0 +1,27 @@
+id = "nova"
+name = "Nova"
+install_path = "/Applications/Nova.app"
+installer_type = "zip"
+expected_team_id = "VE8FC488U5"
+
+min_os = "15.0"
+install_mode = "update_only"
+vendor = "Nova"
+homepage_url = "https://nova.app/"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.panic.Nova"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nova.png"
+logo_sha256 = "17f3e7e8ddcf2bb51a639f1ec73f19dd5343c6f5a3bc7b0ac879290747174965"
+sha256_universal = "80d090495a4b43b78e8558ddc161fd30adafdac287b7a8cafdd9c7fd9cc9940f"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://panic.com/download/nova/Nova%2014.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/nova.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "shield"
+name = "Shield"
+install_path = "/Applications/Shield.app"
+installer_type = "zip"
+expected_team_id = "33YRLYRBYV"
+
+vendor = "Github"
+homepage_url = "https://theevilbit.github.io/shield/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+bundle_id = "com.csaba.fitzl.shield"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/shield.png"
+logo_sha256 = "fbca0e510b846e9c258c1db6abcc825c22345c9576cfc7ebed09c76e4c7778a5"
+sha256_universal = "fa0162763caaf7e9bd2bbeae5a43ccd8193fdf9885f183590d1612479b267487"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/theevilbit/Shield/releases/download/1.2/Shield.app_1.2.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/shield.json"
+json_pointer = "/version"

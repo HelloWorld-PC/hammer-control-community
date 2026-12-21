@@ -1,0 +1,26 @@
+id = "disk-drill"
+name = "Disk Drill"
+install_path = "/Applications/Disk Drill.app"
+installer_type = "dmg"
+expected_team_id = "Z6C22PNU8R"
+
+vendor = "Cleverfiles"
+homepage_url = "https://www.cleverfiles.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.cleverfiles.DiskDrill"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/disk-drill.png"
+logo_sha256 = "0875cdcc74202814911afad5ec3023313fb18f9c92548726ddfab6d75fc9319e"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "d3a5de37c84d36a92f2f6cd1239d9fb3a4355e36cee5889132bb1ab4093a7471"
+
+[download_url]
+universal = "https://dl.cleverfiles.com/diskdrill.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/disk-drill.json"
+json_pointer = "/version"

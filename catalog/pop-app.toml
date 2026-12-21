@@ -1,0 +1,25 @@
+id = "pop-app"
+name = "Pop"
+install_path = "/Applications/Pop.app"
+installer_type = "dmg"
+expected_team_id = "2MUHEYXYSF"
+
+vendor = "Pop"
+homepage_url = "https://pop.com/"
+category = "utility"
+tags = ["utility", "remote-desktop", "ai"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.pop.pop.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pop-app.png"
+logo_sha256 = "1872eab5f4b442ede9e324871effeb905d52d2f80b4343b835f3f15b1079aec6"
+sha256_universal = "821aeb5b2106233623f68eecf0ed4ffe6955edfac18fe281ae8a4d62b6969c6f"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://download.pop.com/desktop-app/darwin/8.0.21/Pop.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pop-app.json"
+json_pointer = "/version"

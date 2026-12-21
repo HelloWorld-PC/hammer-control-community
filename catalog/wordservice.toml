@@ -1,0 +1,24 @@
+id = "wordservice"
+name = "WordService"
+install_path = "/Applications/WordService.app"
+installer_type = "zip"
+expected_team_id = "679S2QUWR8"
+
+vendor = "Devontechnologies"
+homepage_url = "https://www.devontechnologies.com/apps/freeware"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+bundle_id = "org.grunenberg.WordService"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wordservice.png"
+logo_sha256 = "9727e0a1db4fc97ad2cf9231c74f3ecb4c9cba98844f095692c7f189d747fb9a"
+sha256_universal = "35e553ec48d8dbae490142d184cd61396aed9a13e2c226580aba7683b1016d6e"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://download.devontechnologies.com/download/freeware/wordservice/2.8.3/WordService.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/wordservice.json"
+json_pointer = "/version"

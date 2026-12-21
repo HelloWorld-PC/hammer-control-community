@@ -1,0 +1,25 @@
+id = "dcp-o-matic"
+name = "DCP-o-matic 2"
+bundle_id = "com.dcpomatic"
+install_path = "/Applications/DCP-o-matic 2.app"
+installer_type = "dmg"
+expected_team_id = "R82DXSR997"
+
+blocking_processes = ["DCP-o-matic 2"]
+vendor = "Carl Hetherington"
+category = "utility"
+tags = ["utility", "video", "cinema"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dcp-o-matic.png"
+logo_sha256 = "2d29942cf28b4f69a8e52382dbf3e91faf9fc18b4a85805700a67ae33f488839"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "2337465f4438773dadb206c0d17f48f0fad31692aca5f7f321a590e9222f3fdf"
+
+[download_url]
+universal = "https://download.dcpomatic.com/dl.php?id=osx-10.10-main&version=2.19.4"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/dcp-o-matic.json"
+json_pointer = "/version"

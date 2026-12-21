@@ -1,0 +1,26 @@
+id = "muzzle"
+name = "Muzzle"
+bundle_id = "com.incident57.Muzzle"
+install_path = "/Applications/Muzzle.app"
+installer_type = "zip"
+expected_team_id = "49EYHPJ4Q3"
+
+self_updating = true
+blocking_processes = ["Muzzle"]
+vendor = "Incident57"
+category = "utility"
+tags = ["utility", "notifications", "privacy"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/muzzle.png"
+logo_sha256 = "d1c8c8b5874467a8d8cbfe5cba07ccb802d6aed1bf90f54e9cccb8816d47d03f"
+sha256_universal = "f1b4e3d75d8b8de5b6217594c627e58a35e43049267b4eb82716393adefc5fa5"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://muzzleapp.com/binaries/muzzle-426.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/muzzle.json"
+json_pointer = "/version"
+leading_version = true

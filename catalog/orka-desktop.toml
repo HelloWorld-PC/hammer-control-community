@@ -1,0 +1,25 @@
+id = "orka-desktop"
+name = "Orka Desktop"
+bundle_id = "com.macstadium.OrkaDesktop"
+install_path = "/Applications/Orka Desktop.app"
+installer_type = "dmg"
+expected_team_id = "23KP83Z488"
+
+min_os = "13.0"
+blocking_processes = ["Orka Desktop"]
+vendor = "MacStadium"
+category = "developer_tool"
+tags = ["developer-tools", "virtualization", "macos"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/orka-desktop.png"
+logo_sha256 = "f5a7c37523b7e8ced278885ed207de9a3e607cf640b916b9309c1a3a314190fa"
+sha256_universal = "9c3389511bc9fae3572a79c08f6a8dfaeb21f4b5ed79f7a0b428554659d44c51"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/macstadium/orka-desktop/releases/download/3.1.0/OrkaDesktop-3.1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/orka-desktop.json"
+json_pointer = "/version"

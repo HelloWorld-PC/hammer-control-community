@@ -1,0 +1,28 @@
+id = "workspaces"
+name = "Workspaces"
+bundle_id = "com.apptorium.Workspaces2-paddle"
+install_path = "/Applications/Workspaces.app"
+installer_type = "zip"
+expected_team_id = "94KV3E626L"
+
+min_os = "14.0"
+self_updating = true
+blocking_processes = ["Workspaces"]
+vendor = "Apptorium"
+category = "productivity"
+tags = ["productivity", "workspace", "launcher"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/workspaces.png"
+logo_sha256 = "a0cb2e54afc5168624250d110ae201f9428b3bf3666556a464f033bf0f9d0330"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "f479d12775836d749e1fc5a38e019bff8019362940a0d322c346383e3fc519ed"
+
+[download_url]
+universal = "https://www.apptorium.com/public/products/workspaces/releases/Workspaces-2.3.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/workspaces.json"
+json_pointer = "/version"

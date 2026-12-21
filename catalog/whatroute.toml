@@ -1,0 +1,26 @@
+id = "whatroute"
+name = "WhatRoute"
+bundle_id = "net.whatroute.whatroute2"
+install_path = "/Applications/WhatRoute.app"
+installer_type = "zip"
+expected_team_id = "H5879E8LML"
+
+min_os = "14.0"
+self_updating = true
+blocking_processes = ["WhatRoute"]
+vendor = "Bryan Christianson"
+category = "utility"
+tags = ["utility", "network", "diagnostics"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/whatroute.png"
+logo_sha256 = "5737af2486ae9f4d67a95f4dc7e90ae46432a078da78aac6827fd567dabd0539"
+sha256_universal = "89c8b5941e8491717e91b2e5199648100f421341d2ddf434562551fb1cf7c56c"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://www.whatroute.net/software/whatroute-2.8.2.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/whatroute.json"
+json_pointer = "/version"

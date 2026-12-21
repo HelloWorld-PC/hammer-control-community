@@ -1,0 +1,25 @@
+id = "pppc-utility"
+name = "PPPC Utility"
+bundle_id = "com.jamf.opensource.pppcutility"
+install_path = "/Applications/PPPC Utility.app"
+installer_type = "zip"
+expected_team_id = "483DWKW443"
+
+min_os = "13.0"
+blocking_processes = ["PPPC Utility"]
+vendor = "Jamf"
+category = "security_agent"
+tags = ["security", "privacy", "mdm", "tcc"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pppc-utility.png"
+logo_sha256 = "b2f028ae312d40be02f14c866f5ccb8d63c936ec8b40bff9b6c861658f62ddcd"
+sha256_universal = "acf3bf97f79f1a9cbd51b5bc13eb88e7608eb55a32b3e281042824b04a8a98c5"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/jamf/PPPC-Utility/releases/download/2.0.0/PPPC-Utility.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pppc-utility.json"
+json_pointer = "/version"

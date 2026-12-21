@@ -1,0 +1,25 @@
+id = "luna-display"
+name = "Luna Display"
+bundle_id = "com.astro-hq.LunaDisplayMac"
+install_path = "/Applications/Luna Display.app"
+installer_type = "dmg"
+expected_team_id = "8356ZZ8Y5K"
+
+blocking_processes = ["Luna Display"]
+vendor = "Astro HQ"
+category = "utility"
+tags = ["utility", "display", "remote"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/luna-display.png"
+logo_sha256 = "8426122b40197ae71c5649099b69f9bd4c3b5131c6ea936a5560cf6843ec7cc1"
+sha256_universal = "369ee92c1234c275035d2fd6b96e648bb4c156f86563621c165f2056fa8bd27e"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://downloads.astropad.com/luna/mac/LunaDisplay-5.3.10.5049.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/luna-display.json"
+json_pointer = "/version"
+leading_version = true

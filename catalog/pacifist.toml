@@ -1,0 +1,27 @@
+id = "pacifist"
+name = "Pacifist"
+bundle_id = "com.charlessoft.pacifist"
+install_path = "/Applications/Pacifist.app"
+installer_type = "dmg"
+expected_team_id = "HRLUCP7QP4"
+
+min_os = "12.0"
+self_updating = true
+blocking_processes = ["Pacifist"]
+vendor = "CharlesSoft"
+category = "utility"
+tags = ["utility", "archive", "installer"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pacifist.png"
+logo_sha256 = "d9a528e85be898236e077b90b2c351047dc204fe99864db30f10200aae244d0f"
+sha256_universal = "4d929772eb822b2e994e0876d6a0a0aa0067088f3cfadc595021dd79ddec1304"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://www.charlessoft.com/pacifist_download/Pacifist_4.1.6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pacifist.json"
+json_pointer = "/version"

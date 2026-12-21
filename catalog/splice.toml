@@ -1,0 +1,28 @@
+id = "splice"
+name = "Splice"
+bundle_id = "com.splice.Splice"
+install_path = "/Applications/Splice.app"
+installer_type = "zip"
+expected_team_id = "9962T6AKMH"
+
+min_os = "13.0"
+self_updating = true
+blocking_processes = ["Splice"]
+vendor = "Splice"
+category = "productivity"
+tags = ["productivity", "audio", "music", "creative"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/splice.png"
+logo_sha256 = "17b5f5c4043ede0880df4ee19e6e2795c2878de3cd335f5d7c16c71b5b16cb65"
+sha256_arm64 = "a691d24224d15e8fbc0c55cad59b6d38295a777af7279b50be968d58e599f8e7"
+sha256_x86_64 = "c0945dcf68545f557a01e634e2647bad2bea487765918ef5f01042d10421c243"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://desktop.splice.com/conveyor/stable/splice-5.5.1-mac-aarch64.zip"
+x86_64 = "https://desktop.splice.com/conveyor/stable/splice-5.5.1-mac-amd64.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/splice.json"
+json_pointer = "/version"

@@ -1,0 +1,30 @@
+id = "wordpress-studio"
+name = "WordPress Studio"
+bundle_id = "com.electron.studio"
+install_path = "/Applications/Studio.app"
+installer_type = "zip"
+expected_team_id = "2YLQ7PASUE"
+
+min_os = "13.0"
+self_updating = true
+blocking_processes = ["Studio"]
+vendor = "Automattic"
+homepage_url = "https://wordpress.studio/"
+category = "developer_tool"
+tags = ["developer-tools", "wordpress", "site-builder"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wordpress-studio.png"
+logo_sha256 = "3ce459d7ae26161cb17e7b7ec2053e4c63d5f4507fe60f560677d99f6a3d307b"
+sha256_arm64 = "8f2cd5be98ad4c0a1ede41842c7bf456178de22baca7999ad3ea6521d653041b"
+sha256_x86_64 = "ec44da2a9af263b7389ddf70416f8282e829e8ea7031f4134a59ec3d4b40ad5c"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://appscdn.wordpress.com/downloads/wordpress-com-studio/mac-silicon/v2.7.1/29329/update/studio-arm64-v2.7.1.zip"
+x86_64 = "https://appscdn.wordpress.com/downloads/wordpress-com-studio/mac-intel/v2.7.1/29329/update/studio-x64-v2.7.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/wordpress-studio.json"
+json_pointer = "/version"
+leading_version = true

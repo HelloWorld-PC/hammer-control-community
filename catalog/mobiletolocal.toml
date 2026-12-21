@@ -1,0 +1,26 @@
+id = "mobiletolocal"
+name = "Mobile to Local"
+install_path = "/Applications/Mobile to Local.app"
+installer_type = "zip"
+expected_team_id = "PS2F6S478M"
+
+vendor = "BIG-RAT"
+homepage_url = "https://github.com/BIG-RAT/mobile_to_local"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "pse.jamf.mobile-to-local"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mobiletolocal.png"
+logo_sha256 = "43443b0d0297bb5de422e3938f8ff1b9d611294b68563e79b3cff10cd6061f81"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "d685d2950040a56726881237240d3df9fa7176aef807a61a5d7558d2d4e0cd72"
+
+[download_url]
+universal = "https://github.com/BIG-RAT/mobile_to_local/releases/download/v4.0.4/Mobile.to.Local.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/BIG-RAT/mobile_to_local/releases/latest"
+json_pointer = "/tag_name"

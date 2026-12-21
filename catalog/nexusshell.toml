@@ -1,0 +1,26 @@
+id = "nexusshell"
+name = "Nexus Shell"
+install_path = "/Applications/Nexus Shell.app"
+installer_type = "dmg"
+expected_team_id = "5MBFAB57U2"
+
+vendor = "viewer12"
+homepage_url = "https://github.com/viewer12/Nexus-Shell-Releases"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+
+bundle_id = "sameral.Nexus-Shell"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nexusshell.png"
+logo_sha256 = "ed7ace810078843a56b0b1c3b3275051a93e6dd7f5d889f645539e6c614c5021"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "2a62a4e57bcba73723f07e7723fdc554282ee1fc6ea6983962bba79914289b06"
+
+[download_url]
+universal = "https://github.com/viewer12/Nexus-Shell-Releases/releases/download/v1.10.0/Nexus-Shell-v1.10.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/viewer12/Nexus-Shell-Releases/releases/latest"
+json_pointer = "/tag_name"

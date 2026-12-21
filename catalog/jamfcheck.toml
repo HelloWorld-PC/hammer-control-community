@@ -1,0 +1,26 @@
+id = "jamfcheck"
+name = "jamfcheck"
+install_path = "/Applications/jamfcheck.app"
+installer_type = "dmg"
+expected_team_id = "CLQKFNPCCP"
+
+vendor = "txhaflaire"
+homepage_url = "https://github.com/txhaflaire/JamfCheck"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+
+bundle_id = "com.txhaflaire.JamfCheck"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfcheck.png"
+logo_sha256 = "52ddcd51f9d94c769c87e7abf4426f8d7704cc21bc93b7ccf3e7a3e6d92c3e44"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "4ad920fe3573cf8e3c44f7fa33d5bd93b352689b1425e0a7a2adc85dcc68f061"
+
+[download_url]
+universal = "https://github.com/txhaflaire/JamfCheck/releases/download/v2.4.1/JamfCheck.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/txhaflaire/JamfCheck/releases/latest"
+json_pointer = "/tag_name"

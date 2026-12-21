@@ -1,0 +1,26 @@
+id = "intunelogwatch"
+name = "IntuneLogWatch"
+install_path = "/Applications/IntuneLogWatch.app"
+installer_type = "dmg"
+expected_team_id = "G4MQ57TVLE"
+
+vendor = "gilburns"
+homepage_url = "https://github.com/gilburns/IntuneLogWatch"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.gilburns.IntuneLogWatch"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/intunelogwatch.png"
+logo_sha256 = "dc94736682d056489da448c109c0aecc2d52ed348b117ea08bb2acc42d7f024c"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "06f68b2e0d8eb0be50168a363e76d802db0b6ec5ce8c01b8117f7665911f02aa"
+
+[download_url]
+universal = "https://github.com/gilburns/IntuneLogWatch/releases/download/2.0.1/IntuneLogWatch-20260922-2.0.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/gilburns/IntuneLogWatch/releases/latest"
+json_pointer = "/tag_name"

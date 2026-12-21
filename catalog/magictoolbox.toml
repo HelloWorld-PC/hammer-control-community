@@ -1,0 +1,26 @@
+id = "magictoolbox"
+name = "Magic Toolbox"
+install_path = "/Applications/Magic Toolbox.app"
+installer_type = "pkg"
+expected_team_id = "HFUN8K236G"
+
+vendor = "MDMMagic"
+homepage_url = "https://github.com/MDMMagic/Magic-Toolbox"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "au.mdmmagic.MagicToolbox"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/magictoolbox.png"
+logo_sha256 = "369a0135cebd83ee52e3405ec3c2339e0c41fc27e277a8da5c89cb413414e5c5"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "8917b6aca9536ea7cb55ad3cd88b469d618e94356fbffccdd38380d1cef62692"
+
+[download_url]
+universal = "https://github.com/MDMMagic/Magic-Toolbox/releases/download/1.2.0/MagicToolbox-1.2.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/MDMMagic/Magic-Toolbox/releases/latest"
+json_pointer = "/tag_name"

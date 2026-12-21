@@ -1,0 +1,26 @@
+id = "ibmdatashift"
+name = "IBM Data Shift"
+install_path = "/Applications/IBM Data Shift.app"
+installer_type = "zip"
+expected_team_id = "PETKK2G752"
+
+vendor = "IBM"
+homepage_url = "https://github.com/IBM/mac-ibm-migration-tool"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.ibm.cio.datashift"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ibmdatashift.png"
+logo_sha256 = "df8db32a19cd6e9fbf42453c98a6d61cd14b955c19fc80e8603953f4b4f3b45e"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "aaaabfaf6114d3023904145e42f0c849649a5f27b6fb2a8709ecc8f7e16ba556"
+
+[download_url]
+universal = "https://github.com/IBM/mac-ibm-migration-tool/releases/download/v-2.0.0-b-299/IBM.Data.Shift.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/IBM/mac-ibm-migration-tool/releases/latest"
+json_pointer = "/tag_name"

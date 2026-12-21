@@ -1,0 +1,25 @@
+id = "mural"
+name = "Mural"
+install_path = "/Applications/MURAL.app"
+installer_type = "dmg"
+expected_team_id = "823N8XU8B8"
+
+vendor = "Mural"
+homepage_url = "https://mural.co/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "co.mural.macOS"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mural.png"
+logo_sha256 = "799c68a45c1fa2b5740948087455500822eb8aee078e72a905d0bf5ea5225ead"
+sha256_universal = "7f92a2eb91e5824d6a5cd3eee8619cab2edb4fdce0da5a2bed7cf85a0a4846c9"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://download.mural.co/mac-app/Mural-3.0.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mural.json"
+json_pointer = "/version"

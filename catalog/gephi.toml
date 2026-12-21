@@ -1,0 +1,26 @@
+id = "gephi"
+name = "Gephi"
+install_path = "/Applications/Gephi.app"
+installer_type = "dmg"
+expected_team_id = "3D8H75J8UL"
+
+vendor = "Gephi"
+homepage_url = "https://gephi.org/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "org.gephi"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gephi.png"
+logo_sha256 = "e765e3feecf0efd4fb328a66142482c8a15e4aeee54f29312a48ed42e5fb0d86"
+sha256_arm64 = "77400998065042d3cd25c7d5be6a69bdf0ad6ac7b61216186d342f0ffdc9e598"
+sha256_x86_64 = "8c7aa77b9814350d32813d41f76a71e9c4c2e0591437d8cab2a2c9e17b674d72"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://github.com/gephi/gephi/releases/download/v0.11.4/gephi-0.11.4-macos-aarch64.dmg"
+x86_64 = "https://github.com/gephi/gephi/releases/download/v0.11.4/gephi-0.11.4-macos-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gephi.json"
+json_pointer = "/version"

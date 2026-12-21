@@ -1,0 +1,26 @@
+id = "smartsheet"
+name = "Smartsheet"
+install_path = "/Applications/Smartsheet.app"
+installer_type = "dmg"
+expected_team_id = "J89ET3PY68"
+
+vendor = "Smartsheet"
+homepage_url = "https://www.smartsheet.com/"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.smartsheet.desktopapp"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/smartsheet.png"
+logo_sha256 = "b652dd4c2fe52c067ae810215008d61644f692bbdf1e868256e3d129e037c617"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "4a108900a0d6316cbefb7202d3461dc8006fb262d6e83ae9bc90010241505ce0"
+
+[download_url]
+universal = "https://builds.desktopapp.smartsheet.com/public/darwin/Smartsheet-setup.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/smartsheet.json"
+json_pointer = "/version"

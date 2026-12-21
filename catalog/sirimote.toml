@@ -1,0 +1,27 @@
+id = "sirimote"
+name = "SiriMote"
+install_path = "/Applications/SiriMote.app"
+installer_type = "zip"
+expected_team_id = "G78RJ6NLJU"
+
+min_os = "12.0"
+vendor = "Eternalstorms"
+homepage_url = "https://eternalstorms.at/sirimote"
+category = "utility"
+tags = ["utility", "remote-desktop"]
+channel = "stable"
+self_updating = true
+bundle_id = "at.EternalStorms.SiriMote-nonappstore"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sirimote.png"
+logo_sha256 = "90791aee5d46ec969f01627531c42889636c311045f54d9df365173ac1071df7"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "26f98a905f93134cf9c69277ce83590ecc81bc6d3f060163b62abae2e36144aa"
+
+[download_url]
+universal = "https://eternalstorms.at/sirimote/SiriMote.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sirimote.json"
+json_pointer = "/version"

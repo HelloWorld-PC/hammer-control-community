@@ -1,0 +1,26 @@
+id = "intunepppcutility"
+name = "Intune PPPC Utility"
+install_path = "/Applications/Intune PPPC Utility.app"
+installer_type = "zip"
+expected_team_id = "G4MQ57TVLE"
+
+vendor = "gilburns"
+homepage_url = "https://github.com/gilburns/Intune-PPPC-Utility"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.gilburns.IntunePPPCUtility"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/intunepppcutility.png"
+logo_sha256 = "cef9cfa2f0758478c335ff78aa2089f5ae190cfe2c2e006a8a7b139b529e1bfc"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "4304b29136135ed828f41460c0283644c638a801a36ea4f908653f1d5fc0e94e"
+
+[download_url]
+universal = "https://github.com/gilburns/Intune-PPPC-Utility/releases/download/1.0/Intune.PPPC.Utility-20260228-1.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/gilburns/Intune-PPPC-Utility/releases/latest"
+json_pointer = "/tag_name"

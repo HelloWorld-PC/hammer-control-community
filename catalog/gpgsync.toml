@@ -1,0 +1,26 @@
+id = "gpgsync"
+name = "GPG Sync"
+install_path = "/Applications/GPG Sync.app"
+installer_type = "pkg"
+expected_team_id = "P24U45L8P5"
+
+vendor = "firstlookmedia"
+homepage_url = "https://github.com/firstlookmedia/gpgsync"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "org.firstlook.gpgsync"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gpgsync.png"
+logo_sha256 = "84e33f04b02b2da3fa509a43fa8d17880722ed3b532fffc81de113a6014bb9af"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "3517b53a9a8fd7312b6f5c7d5c425c9facc2cc6cbbadaabd2edb83e07c291c0d"
+
+[download_url]
+universal = "https://github.com/firstlookmedia/gpgsync/releases/download/v0.3.6/GPGSync-0.3.6.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/firstlookmedia/gpgsync/releases/latest"
+json_pointer = "/tag_name"

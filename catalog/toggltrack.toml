@@ -1,0 +1,26 @@
+id = "toggltrack"
+name = "Toggl Track"
+install_path = "/Applications/Toggl Track.app"
+installer_type = "dmg"
+expected_team_id = "B227VTMZ94"
+
+vendor = "toggl-open-source"
+homepage_url = "https://github.com/toggl-open-source/toggldesktop"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.toggl.toggldesktop.TogglDesktop"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/toggltrack.png"
+logo_sha256 = "7856257f23dd171f7785551118b3ee38532cf1119d881df6836d10d5cd80d559"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "eff4d6f27c555b93c5681788c9b93e5a31d3dff130f39e9227b432cf9455e4a9"
+
+[download_url]
+universal = "https://github.com/toggl-open-source/toggldesktop/releases/download/v7.5.363/TogglDesktop-7_5_363.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/toggl-open-source/toggldesktop/releases/latest"
+json_pointer = "/tag_name"

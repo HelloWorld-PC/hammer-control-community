@@ -1,0 +1,26 @@
+id = "jamfcpr"
+name = "Jamf CPR"
+install_path = "/Applications/jamfcpr.app"
+installer_type = "zip"
+expected_team_id = "PS2F6S478M"
+
+vendor = "BIG-RAT"
+homepage_url = "https://github.com/BIG-RAT/jamfcpr"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+
+bundle_id = "jamf.ie.jamfcpr"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfcpr.png"
+logo_sha256 = "72d5194ea4c11ae3d1339d6a7ef8d50f031cfd6b0b3d55069da352de0e97a039"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "d3c254866978b4502c7bd14d1d193cd49d5649983fe7148d2199f0abee418125"
+
+[download_url]
+universal = "https://github.com/BIG-RAT/jamfcpr/releases/download/v6.3.2/jamfcpr.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/BIG-RAT/jamfcpr/releases/latest"
+json_pointer = "/tag_name"

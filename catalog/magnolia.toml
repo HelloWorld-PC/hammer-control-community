@@ -1,0 +1,28 @@
+id = "magnolia"
+name = "Magnolia"
+install_path = "/Applications/Magnolia.app"
+installer_type = "dmg"
+expected_team_id = "DTRLLXT8T7"
+
+vendor = "caledavis"
+homepage_url = "https://github.com/caledavis/Magnolia"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.magnolia.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/magnolia.png"
+logo_sha256 = "afe8c9db3d613df9edffac8019ec2eddf978e480fc51ca93bc4802d0efd85aad"
+last_verified_at = "2026-12-21"
+
+sha256_arm64 = "1725f7dd9aa05ecda0dd14c0175cdefc8d76503a47ff764a2436efcb32f6522c"
+sha256_x86_64 = "e502fbe24904dae74ec163e3198f4491d541686636b5057ae1ff366cbadb01d5"
+
+[download_url]
+arm64 = "https://github.com/caledavis/Magnolia/releases/download/v2.4.2/Magnolia-mac-arm64.dmg"
+x86_64 = "https://github.com/caledavis/Magnolia/releases/download/v2.4.2/Magnolia-mac-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/caledavis/Magnolia/releases/latest"
+json_pointer = "/tag_name"

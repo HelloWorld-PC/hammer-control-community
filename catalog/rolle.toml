@@ -1,0 +1,26 @@
+id = "rolle"
+name = "Rolle"
+install_path = "/Applications/rolle.app"
+installer_type = "pkg"
+expected_team_id = "AMR56F4NQB"
+
+vendor = "nateships"
+homepage_url = "https://github.com/nateships/rolle"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.getrolle.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rolle.png"
+logo_sha256 = "e4423ab5347c76b52dffa628cd0306dc9eb4e4a933a41e93369650c6c5ad9006"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "95515c277c8ea8d8daea793d3aad07e3f1c15e17b6fe198591915b3322c6c070"
+
+[download_url]
+universal = "https://github.com/nateships/rolle/releases/download/v0.21.5/rolle.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/nateships/rolle/releases/latest"
+json_pointer = "/tag_name"

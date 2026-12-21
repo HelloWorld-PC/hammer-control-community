@@ -1,0 +1,28 @@
+id = "keepercommander"
+name = "Keeper Commander"
+install_path = "/Applications/Keeper Commander.app"
+installer_type = "pkg"
+expected_team_id = "234QNB7GCA"
+
+vendor = "Keeper-Security"
+homepage_url = "https://github.com/Keeper-Security/Commander"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.keepersecurity.commander.launcher"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keepercommander.png"
+logo_sha256 = "e81792427d3f6763d8db0c3c27b193c6aaa775627ebbcdbccce8690b035b7725"
+last_verified_at = "2026-12-21"
+
+sha256_arm64 = "119d18af18da0c0842237ae16452ea931a5f3dc60dc26b06d38e300655841f8e"
+sha256_x86_64 = "1c0c468b975a22c204ea8a5eb77fe55cd339b9ddacc924a678519179044bf3cb"
+
+[download_url]
+arm64 = "https://github.com/Keeper-Security/Commander/releases/download/v18.2.0/keeper-commander-mac-arm64-v18.2.0.pkg"
+x86_64 = "https://github.com/Keeper-Security/Commander/releases/download/v18.2.0/keeper-commander-mac-x86_64-v18.2.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/Keeper-Security/Commander/releases/latest"
+json_pointer = "/tag_name"

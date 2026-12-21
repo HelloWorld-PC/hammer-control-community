@@ -1,0 +1,28 @@
+id = "find-any-file"
+name = "Find Any File"
+install_path = "/Applications/Find Any File.app"
+installer_type = "zip"
+expected_team_id = "25856V4B4X"
+
+install_mode = "update_only"
+vendor = "Findanyfile"
+homepage_url = "https://findanyfile.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "org.tempel.findanyfile"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/find-any-file.png"
+logo_sha256 = "9c22f8dee0c175c986631fb8c933cadb6d026927a2d1ed51ee49b93842601dbb"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "e87ef59865bee7a13ca883d4c34b724a79185cc3a97c0c0e10abbc775ac0d37a"
+
+[download_url]
+universal = "https://s3.amazonaws.com/files.tempel.org/FindAnyFile_2.7.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/find-any-file.json"
+json_pointer = "/version"
+leading_version = true

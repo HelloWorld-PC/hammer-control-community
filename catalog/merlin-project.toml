@@ -1,0 +1,27 @@
+id = "merlin-project"
+name = "Merlin Project"
+install_path = "/Applications/Merlin Project.app"
+installer_type = "zip"
+expected_team_id = "9R6P9VZV27"
+
+min_os = "13.0"
+install_mode = "update_only"
+vendor = "Projectwizards"
+homepage_url = "https://www.projectwizards.net/en/products/merlin-project/what-is"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+bundle_id = "net.projectwizards.merlinproject"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/merlin-project.png"
+logo_sha256 = "72d361a89fbf9547a70f2fdb9a6a37078c72a8dfc9bcd091dc00e6825cd513e5"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "ce388101c1b0a7b9a671d70f42b5998d55579561a0b7832998141151223e40f6"
+
+[download_url]
+universal = "https://www.projectwizards.net/downloads/MerlinProject.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/merlin-project.json"
+json_pointer = "/version"

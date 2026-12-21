@@ -1,0 +1,25 @@
+id = "onyx"
+name = "OnyX"
+install_path = "/Applications/OnyX.app"
+installer_type = "dmg"
+expected_team_id = "T49MRBL8UL"
+
+vendor = "Titanium Software"
+homepage_url = "https://www.titanium-software.fr/en/onyx.html"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+bundle_id = "com.titanium.OnyX"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onyx.png"
+logo_sha256 = "14e043715f0d7c00408f3b0c73124183bf665bfd02b9519f82d718fa518b64b5"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "5c07ae58576c45efc25c618da9199ffed9fa50758a12aaad58fa90c1b3a98ac4"
+
+[download_url]
+universal = "https://www.titanium-software.fr/download/27/OnyX.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/onyx.json"
+json_pointer = "/version"

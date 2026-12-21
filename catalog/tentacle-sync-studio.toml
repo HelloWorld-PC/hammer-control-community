@@ -1,0 +1,24 @@
+id = "tentacle-sync-studio"
+name = "Tentacle Sync Studio"
+install_path = "/Applications/Tentacle Sync Studio.app"
+installer_type = "dmg"
+expected_team_id = "N3J7Y6A64Z"
+
+vendor = "Tentaclesync"
+homepage_url = "https://tentaclesync.com/"
+category = "developer_tool"
+tags = ["developer-tools", "sync", "video", "audio"]
+channel = "stable"
+bundle_id = "com.tentaclesync.Tentacle-Sync-Studio"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tentacle-sync-studio.png"
+logo_sha256 = "b7bc6420fd145eda580623034ce9d036b4f185ac123ef90ec2f7cf14979bcaa5"
+sha256_universal = "383cd519b647594254ffc6deb744e47c5f939932d96711a60158e6e40d2fe16e"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://cms.tentaclesync.com/assets/downloads/download-files/ttsyncstudio-v1_37.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tentacle-sync-studio.json"
+json_pointer = "/version"

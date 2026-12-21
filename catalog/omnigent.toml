@@ -1,0 +1,26 @@
+id = "omnigent"
+name = "Omnigent"
+install_path = "/Applications/Omnigent.app"
+installer_type = "dmg"
+expected_team_id = "8RMX4WU6F8"
+
+min_os = "13.0"
+vendor = "Omnigent"
+homepage_url = "https://omnigent.ai/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+bundle_id = "ai.omnigent.desktop"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnigent.png"
+logo_sha256 = "bac6236a338d89aa1c54452d6fe9e76019bbd8a9459b487712e7bd322c5cb487"
+sha256_universal = "0bb78e8e27061843432b0932e016f8cb76338e9cee7533b0fa1ee923473d34fc"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://omnigent.ai/download/mac/v0.26.0"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/omnigent.json"
+json_pointer = "/version"

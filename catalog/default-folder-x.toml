@@ -1,0 +1,27 @@
+id = "default-folder-x"
+name = "Default Folder X"
+install_path = "/Applications/Default Folder X.app"
+installer_type = "dmg"
+expected_team_id = "7HK42V8R9D"
+
+install_mode = "update_only"
+vendor = "Stclairsoft"
+homepage_url = "https://www.stclairsoft.com/DefaultFolderX/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.stclairsoft.DefaultFolderX5"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/default-folder-x.png"
+logo_sha256 = "fec6dcd832a7a7a567d8afba846b8925d2c9e2d2464f30c5150510937c41b1fa"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "a086d8824775fae4489b6ef9179e160593232f34d416ea673e05066c1f7fa0c4"
+
+[download_url]
+universal = "https://www.stclairsoft.com/download/DefaultFolderX-6.3.5.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/default-folder-x.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "4k-video-downloader"
+name = "4K Video Downloader"
+install_path = "/Applications/4K Video Downloader.app"
+installer_type = "dmg"
+expected_team_id = "GHQ37VJF83"
+
+vendor = "4Kdownload"
+homepage_url = "https://www.4kdownload.com/products/product-videodownloader"
+category = "developer_tool"
+tags = ["developer-tools", "video"]
+channel = "stable"
+bundle_id = "com.openmedia.4kvideodownloader"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/4k-video-downloader.png"
+logo_sha256 = "525a1fc837356f09cfecc9f09aaf1a34c7edebb6f03d647425d74d7e92dcd20b"
+sha256_x86_64 = "e16993ebb60f18612fa2444c8b60d95745f14d6fca226a00c5d10eee1fb8d78a"
+last_verified_at = "2026-12-21"
+
+[download_url]
+x86_64 = "https://dl.4kdownload.com/app/4kvideodownloader_4.33.5_x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/4k-video-downloader.json"
+json_pointer = "/version"

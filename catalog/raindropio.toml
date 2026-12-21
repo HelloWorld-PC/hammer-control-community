@@ -1,0 +1,28 @@
+id = "raindropio"
+name = "Raindrop.io"
+install_path = "/Applications/Raindrop.io.app"
+installer_type = "dmg"
+expected_team_id = "7459JWM5TY"
+
+min_os = "12.0"
+vendor = "Raindrop"
+homepage_url = "https://raindrop.io/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+bundle_id = "io.raindrop.macapp"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/raindropio.png"
+logo_sha256 = "9a450aefe8410113055f122d892604b5775857d713a649a38d48a24a64056561"
+sha256_arm64 = "3cdd90a0373d1b9ca2adb9af7105f7084dc045f9e41122f1f95cca1d91208cd6"
+sha256_x86_64 = "809f6dc8e47b89c2a38c008e51b95263c54759f94fc2148c93f03c2376fa1e2c"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://github.com/raindropio/desktop/releases/download/v5.8.7/Raindrop-arm64.dmg"
+x86_64 = "https://github.com/raindropio/desktop/releases/download/v5.8.7/Raindrop-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/raindropio.json"
+json_pointer = "/version"

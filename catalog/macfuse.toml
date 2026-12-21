@@ -1,0 +1,18 @@
+# Generated from Installomator label "macfuse" and Homebrew cask "macfuse".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "macfuse"
+name = "FUSE for macOS"
+bundle_id = "io.macfuse.preferencepanes.macfuse"
+install_path = "/Applications/FUSE for macOS.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "3T5GSNBU6W"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macfuse.png"
+logo_sha256 = "aa3372a2b8a5a9e97d4c3a6a319d673d7dbe065d0af396e7967ae09597161b41"
+[download_url]
+universal = "https://github.com/macfuse/macfuse/releases/download/macfuse-5.5.0/macfuse-5.5.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/macfuse.json"
+json_pointer = "/version"

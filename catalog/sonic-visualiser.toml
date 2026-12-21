@@ -1,0 +1,18 @@
+# Generated from Installomator label "sonicvisualiser" and Homebrew cask "sonic-visualiser".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "sonic-visualiser"
+name = "Sonic Visualiser"
+bundle_id = "org.sonicvisualiser.SonicVisualiser"
+install_path = "/Applications/Sonic Visualiser.app"
+installer_type = "dmg"
+expected_team_id = "73F996B92S"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sonic-visualiser.png"
+logo_sha256 = "adfdec27b31dad53c7f2919e65c794bd19498e067df001f80b9d0115b1e55874"
+[download_url]
+universal = "https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.3/Sonic.Visualiser.5.2.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sonic-visualiser.json"
+json_pointer = "/version"

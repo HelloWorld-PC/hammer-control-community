@@ -1,0 +1,19 @@
+# Generated from Installomator label "splice" and Homebrew cask "splice".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "splice"
+name = "Splice"
+bundle_id = "com.splice.Splice"
+install_path = "/Applications/Splice.app"
+installer_type = "zip"
+expected_team_id = "9962T6AKMH"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/splice.png"
+logo_sha256 = "a510adcb1eb3de9696ebeae93f8f53c42a4cd8e9a278fdb001e4c0d4fb6e194b"
+[download_url]
+arm64 = "https://desktop.splice.com/conveyor/stable/splice-5.5.1-mac-aarch64.zip"
+x86_64 = "https://desktop.splice.com/conveyor/stable/splice-5.5.1-mac-amd64.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/splice.json"
+json_pointer = "/version"

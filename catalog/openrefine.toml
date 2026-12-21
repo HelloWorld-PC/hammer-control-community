@@ -1,0 +1,18 @@
+# Generated from Installomator label "openrefine" and Homebrew cask "openrefine".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "openrefine"
+name = "OpenRefine"
+bundle_id = "com.google.refine.Refine"
+install_path = "/Applications/OpenRefine.app"
+installer_type = "dmg"
+expected_team_id = "P7W52F7J7L"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openrefine.png"
+logo_sha256 = "da525801b432b602ff250cedf35bc2e55f9dea8d17540ea86576e3267c4fba82"
+[download_url]
+universal = "https://github.com/OpenRefine/OpenRefine/releases/download/3.10.1/openrefine-mac-3.10.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/openrefine.json"
+json_pointer = "/version"

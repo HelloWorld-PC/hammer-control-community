@@ -1,0 +1,18 @@
+# Generated from Installomator label "focusritecontrol2" and Homebrew cask "focusrite-control-2".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "focusrite-control-2"
+name = "Focusrite Control 2"
+bundle_id = "com.focusrite.control"
+install_path = "/Applications/Focusrite Control 2.app"
+installer_type = "dmg"
+expected_team_id = "7VYBQV3T2Q"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/focusrite-control-2.png"
+logo_sha256 = "6dc5913719f59a2e5b193236c02abf45a02f934e8c23b85a68ac2dcd5e236b8f"
+[download_url]
+universal = "https://releases.focusrite.com/com.focusrite.focusrite-control/release/Focusrite-Control-2-1.1250.0.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/focusrite-control-2.json"
+json_pointer = "/version"

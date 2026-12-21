@@ -1,0 +1,18 @@
+# Generated from Installomator label "gfxcardstatus" and Homebrew cask "gfxcardstatus".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "gfxcardstatus"
+name = "gfxCardStatus"
+bundle_id = "com.codykrieger.gfxCardStatus"
+install_path = "/Applications/gfxCardStatus.app"
+installer_type = "zip"
+expected_team_id = "LF22FTQC25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gfxcardstatus.png"
+logo_sha256 = "ce0ed4c2617b975efba1ef9964dafd9525065db811d7ab02e5d1f81ea9e961a1"
+[download_url]
+universal = "https://github.com/codykrieger/gfxCardStatus/releases/download/v2.5/gfxCardStatus-2.5.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gfxcardstatus.json"
+json_pointer = "/version"

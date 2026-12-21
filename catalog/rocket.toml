@@ -1,0 +1,19 @@
+# Generated from Installomator label "rocket" and Homebrew cask "rocket".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "rocket"
+name = "Rocket"
+bundle_id = "net.matthewpalmer.Rocket"
+install_path = "/Applications/Rocket.app"
+installer_type = "dmg"
+expected_team_id = "Z4JV2M65MH"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rocket.png"
+logo_sha256 = "fe3255e7d2022502c6d331d202e62c0aa34c6769887611c5bb78b273cc9a7e1f"
+[download_url]
+universal = "https://macrelease.matthewpalmer.net/distribution/appcasts/Rocket-88.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rocket.json"
+json_pointer = "/version"
+leading_version = true

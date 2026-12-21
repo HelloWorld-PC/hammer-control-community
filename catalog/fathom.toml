@@ -1,0 +1,19 @@
+# Generated from Installomator label "fathom" and Homebrew cask "fathom".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "fathom"
+name = "Fathom"
+bundle_id = "video.fathom.electron"
+install_path = "/Applications/Fathom.app"
+installer_type = "dmg"
+expected_team_id = "JH7GAYKCUH"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fathom.png"
+logo_sha256 = "2b07dafb8872a8f175a4511cee7fa2ffd8cd69902cb93bb0e96a0ddfcc5b663f"
+[download_url]
+arm64 = "https://electron-update.fathom.video/download/file/Fathom-darwin-arm64-3.16.0.dmg"
+x86_64 = "https://electron-update.fathom.video/download/file/Fathom-darwin-x64-3.16.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fathom.json"
+json_pointer = "/version"

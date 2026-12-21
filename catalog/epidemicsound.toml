@@ -1,0 +1,27 @@
+id = "epidemicsound"
+name = "Epidemic Sound"
+install_path = "/Applications/Epidemic Sound.app"
+installer_type = "dmg"
+expected_team_id = "LE95XJ5KXM"
+vendor = "Epidemic Sound"
+category = "productivity"
+tags = ["productivity", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.electron.epidemic-sound"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/epidemicsound.png"
+logo_sha256 = "6ee42f1ff5472510a0c35fa8756aec1b79ae2fbeece05760b84a61db221ae671"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "d4e326778e5f0c793d9d298ef7ca91e38f911ec01d55e21eed627e5ab70687db"
+sha256_x86_64 = "695f0041307dc237af21481cb67913d021fea548278fef54ba4eee9b8166268d"
+
+[download_url]
+arm64 = "https://storage.googleapis.com/es-plugin-builds/desktop/darwin/arm64/latest/Epidemic%20Sound-arm64.dmg"
+x86_64 = "https://storage.googleapis.com/es-plugin-builds/desktop/darwin/x64/latest/Epidemic%20Sound-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://storage.googleapis.com/es-plugin-builds/desktop/darwin/arm64/RELEASES.json"
+json_pointer = "/currentRelease"

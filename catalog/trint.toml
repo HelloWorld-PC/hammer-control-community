@@ -1,0 +1,27 @@
+id = "trint"
+name = "Trint"
+install_path = "/Applications/Trint.app"
+installer_type = "zip"
+expected_team_id = "4SN3PJXHG2"
+vendor = "Trint"
+category = "productivity"
+tags = ["productivity", "transcription", "ai"]
+channel = "stable"
+
+bundle_id = "com.electron.trint"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/trint.png"
+logo_sha256 = "d750bc2f636ad90589079284de9c5a208883d6f3abe67d2c526b7369cf4026a4"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "400f7109b92d5d37f80af8bceb92480948d67d947c4e5ca4bbf00162eb2f9079"
+sha256_x86_64 = "1ccfca15279eaf7326c246f3c524a68bb84a1affa34b6cfda1b07e74b5124521"
+
+[download_url]
+arm64 = "https://desktopapp.trint.com/latest/darwin/arm64/Trint.zip"
+x86_64 = "https://desktopapp.trint.com/latest/darwin/x64/Trint.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://desktopapp.trint.com/updates/darwin/arm64/RELEASES.json"
+json_pointer = "/currentRelease"

@@ -1,0 +1,26 @@
+id = "pitch"
+name = "Pitch"
+install_path = "/Applications/Pitch.app"
+installer_type = "dmg"
+expected_team_id = "KUCN8NUU6Z"
+
+vendor = "Pitch"
+homepage_url = "https://pitch.com/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+min_os = "13.0"
+
+bundle_id = "io.pitch.pitch-macos"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pitch.png"
+logo_sha256 = "42d924ea3d834cb9343e649562f35ddca6b2721c67031e1e90c8821b8825706c"
+sha256_universal = "3609b2855d7515b3be80ad95fcd42b47652990e4d5842a7c517d12aaa0544b9d"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://desktop-app-builds.pitch.com/Pitch-2.158.0-stable.4-ci8781275.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pitch.json"
+json_pointer = "/version"
+leading_version = true

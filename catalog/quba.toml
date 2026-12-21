@@ -1,0 +1,24 @@
+id = "quba"
+name = "Quba"
+install_path = "/Applications/Quba.app"
+installer_type = "dmg"
+expected_team_id = "W92KCRC9LM"
+
+vendor = "Quba Viewer"
+homepage_url = "https://quba-viewer.org/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "org.quba.viewer.manager"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/quba.png"
+logo_sha256 = "09116c515f06511bc3162a4166e2dabb3ce411515723b153c6c5e9add145ff4f"
+sha256_arm64 = "d6a8e95eac923e69c77e5e137d20b34370a13a853f039193d11c8762b43f0dba"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://github.com/ZUGFeRD/quba-viewer/releases/download/v2.1.0/Quba-2.1.0-macos-arm64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/quba.json"
+json_pointer = "/version"

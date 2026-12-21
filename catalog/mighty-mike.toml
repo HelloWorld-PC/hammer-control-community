@@ -1,0 +1,24 @@
+id = "mighty-mike"
+name = "Mighty Mike"
+install_path = "/Applications/Mighty Mike.app"
+installer_type = "dmg"
+expected_team_id = "RVNL7XC27G"
+
+vendor = "Itch"
+homepage_url = "https://jorio.itch.io/mightymike"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "io.jor.mightymike"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mighty-mike.png"
+logo_sha256 = "a7ba37481d4849387ada0e69f858520113bdde695d26706190036d9cf8250bbe"
+sha256_universal = "7643e45f480ef148655ab76790b8fa5b7688f041bf174244f8741e285e6092d9"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/jorio/MightyMike/releases/download/v3.0.2/MightyMike-3.0.2-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mighty-mike.json"
+json_pointer = "/version"

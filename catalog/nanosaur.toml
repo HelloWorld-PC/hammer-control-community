@@ -1,0 +1,24 @@
+id = "nanosaur"
+name = "Nanosaur"
+install_path = "/Applications/Nanosaur.app"
+installer_type = "dmg"
+expected_team_id = "RVNL7XC27G"
+
+vendor = "Itch"
+homepage_url = "https://jorio.itch.io/nanosaur"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "io.jor.nanosaur"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nanosaur.png"
+logo_sha256 = "545bad943ea0ff26be0bfb29226b8bbf1c39d9532bbe57130349cc86b88834d6"
+sha256_universal = "fac89eae8f51d3b4462e6aae1c858f017ed7b2738b4d8a99852933b1d5d7dc12"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/jorio/Nanosaur/releases/download/v1.4.4/Nanosaur-1.4.4-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/nanosaur.json"
+json_pointer = "/version"

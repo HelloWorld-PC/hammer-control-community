@@ -1,0 +1,26 @@
+id = "sizeup"
+name = "SizeUp"
+install_path = "/Applications/SizeUp.app"
+installer_type = "zip"
+expected_team_id = "GVZ7RF955D"
+
+install_mode = "update_only"
+vendor = "Irradiatedsoftware"
+homepage_url = "https://www.irradiatedsoftware.com/sizeup/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.irradiatedsoftware.SizeUp"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sizeup.png"
+logo_sha256 = "b4e81a02097a3663f4cdb8f575ff32d03d8c709d8aec0ec80e339003d338bbb3"
+sha256_universal = "5f2e9514627c0dc867ece0665fef790f01f3874d7765cc459e3a7676b78a02cf"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://www.irradiatedsoftware.com/downloads/SizeUp_1.7.4.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sizeup.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "aquamacs"
+name = "Aquamacs"
+install_path = "/Applications/Aquamacs.app"
+installer_type = "dmg"
+expected_team_id = "DTBC5BX3L9"
+
+vendor = "Aquamacs"
+homepage_url = "https://aquamacs.org/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "org.gnu.Aquamacs"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aquamacs.png"
+logo_sha256 = "5d2d12fec1b3d64e162f0cdbf811a50a67b70240d1101b5251d2e1a0b52c1366"
+sha256_universal = "463ff60fffdd4e3c5d234b4aee3eaa1c91c286806cc32179f90ed2c2a52328d0"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/aquamacs-emacs/aquamacs-emacs/releases/download/aquamacs-3.6/Aquamacs-3.6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/aquamacs.json"
+json_pointer = "/version"

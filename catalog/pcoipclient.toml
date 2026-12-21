@@ -1,0 +1,25 @@
+id = "pcoipclient"
+name = "PCoIP Client"
+install_path = "/Applications/PCoIPClient.app"
+installer_type = "dmg"
+expected_team_id = "RU4LW7W32C"
+
+min_os = "14.0"
+vendor = "Hp"
+homepage_url = "https://anyware.hp.com/find/product/hp-anyware"
+category = "utility"
+tags = ["utility", "remote-desktop"]
+channel = "stable"
+bundle_id = "com.teradici.pcoipclient"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pcoipclient.png"
+logo_sha256 = "daa860af484873e1dc9b8b05a478a0168927c7567c1635a50d77f19009418c44"
+sha256_universal = "cc3818bea13d7b9de7bafa756a2497c988729f088c30523df2ee61637a32fc2a"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://dl.anyware.hp.com/pcoip-client/raw/names/pcoip-client-dmg/versions/26.05.7/pcoip-client_26.05.7.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pcoipclient.json"
+json_pointer = "/version"

@@ -1,0 +1,26 @@
+id = "rive"
+name = "Rive"
+install_path = "/Applications/Rive.app"
+installer_type = "dmg"
+expected_team_id = "NJ3JMFUNS9"
+
+min_os = "12.0"
+vendor = "Rive"
+homepage_url = "https://rive.app/"
+category = "productivity"
+tags = ["productivity", "design"]
+channel = "stable"
+self_updating = true
+bundle_id = "app.rive.editor"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rive.png"
+logo_sha256 = "ec05217253d9ef1128e744e26de2dc7ea1a1226dfd70855e929aa5b781e2d177"
+sha256_universal = "ec25cdcede317d02d5438637515cf97f6607a6d50b8e1e7476188a1415084771"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://releases.rive.app/macos/0.9.1224/Rive.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rive.json"
+json_pointer = "/version"

@@ -1,0 +1,26 @@
+id = "elgato-studio"
+name = "Elgato Studio"
+install_path = "/Applications/Elgato Studio.app"
+installer_type = "dmg"
+expected_team_id = "Y93VXCB8Q5"
+
+min_os = "15.0"
+vendor = "Elgato"
+homepage_url = "https://www.elgato.com/ww/en/s/downloads"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.elgato.studio"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/elgato-studio.png"
+logo_sha256 = "0200ac7d0d91e6fb763470e4ea36d9dfbcc525984e779702500cbd7853fd741b"
+sha256_universal = "e787dfa8b75afb43e024c466c5087ba8058a2af560951c22723e86f2ab8d4574"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://edge.elgato.com/egc/macos/estm/release/ElgatoStudio-2.1.0.2482.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/elgato-studio.json"
+json_pointer = "/version"

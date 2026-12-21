@@ -1,0 +1,24 @@
+id = "gotomeeting"
+name = "GoToMeeting"
+install_path = "/Applications/GoToMeeting.app"
+installer_type = "dmg"
+expected_team_id = "GFNFVT632V"
+
+vendor = "Goto"
+homepage_url = "https://www.goto.com/meeting"
+category = "communication"
+tags = ["communication", "video"]
+channel = "stable"
+bundle_id = "com.logmein.GoToMeeting"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gotomeeting.png"
+logo_sha256 = "38064eefc279a0e0ccc8b3b8dc9244282240e600bca1db4f36fb3382bd14c465"
+sha256_universal = "64c3b31b35f27027a93a092f3a1c36cf23d551b4bccd384fa45bdca4a672c91c"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://builds.cdn.getgo.com/builds/g2m/19950/GoToMeeting.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gotomeeting.json"
+json_pointer = "/version"

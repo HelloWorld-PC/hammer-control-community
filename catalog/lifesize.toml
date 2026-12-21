@@ -1,0 +1,25 @@
+id = "lifesize"
+name = "Lifesize"
+install_path = "/Applications/Lifesize.app"
+installer_type = "zip"
+expected_team_id = "L57M4NT7Y7"
+
+vendor = "Lifesize"
+homepage_url = "https://www.lifesize.com/"
+category = "developer_tool"
+tags = ["developer-tools", "video"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.lifesize.cloud"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lifesize.png"
+logo_sha256 = "51b90dde03207d27d35ccd27c8d2afb1ee0ffdc22cdd2071459443d61266857a"
+sha256_universal = "9b07d199a5ac304fb4edbaea31e027d5c8769aca56a10aa0ddd12670e9504c95"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://download.lifesizecloud.com/Lifesize-3.0.21-mac.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/lifesize.json"
+json_pointer = "/version"

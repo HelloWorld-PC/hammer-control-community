@@ -1,0 +1,29 @@
+id = "superhuman"
+name = "Superhuman"
+install_path = "/Applications/Superhuman.app"
+installer_type = "zip"
+expected_team_id = "6XHFYUTQGX"
+
+min_os = "13.0"
+install_mode = "update_only"
+vendor = "Superhuman"
+homepage_url = "https://superhuman.com/"
+category = "communication"
+tags = ["communication", "ai"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.superhuman.electron"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/superhuman.png"
+logo_sha256 = "afb1203aac5a8d7cc2d02b5594cd679769c333df3fffcc0d2560911031f6290a"
+sha256_arm64 = "d1146d20e5ae2ef77155fedfac151474cdc476b323b21b8a1a7519ec085a615b"
+sha256_x86_64 = "3c8a893ef616f52bc79a0e990f09985de83f078a52fdb6797fda26869785e7db"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://storage.googleapis.com/download.superhuman.com/supertron-update/Superhuman-1045.0.13-arm64-latest-mac.zip"
+x86_64 = "https://storage.googleapis.com/download.superhuman.com/supertron-update/Superhuman-1045.0.13-latest-mac.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/superhuman.json"
+json_pointer = "/version"

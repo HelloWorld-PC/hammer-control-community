@@ -1,0 +1,24 @@
+id = "xmenu"
+name = "XMenu"
+install_path = "/Applications/XMenu.app"
+installer_type = "zip"
+expected_team_id = "679S2QUWR8"
+
+vendor = "Devontechnologies"
+homepage_url = "https://www.devontechnologies.com/apps/freeware"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "com.devon-technologies.XMenu"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/xmenu.png"
+logo_sha256 = "8a37600c66f7d0a155571ee16a88c39d2a4161e45f7569fa39d1c1d579bb936b"
+sha256_universal = "dec29c0006cae59f2720df4628891a8f8d157a598897892b763521beb3f3105d"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://download.devontechnologies.com/download/freeware/xmenu/1.9.11/XMenu.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/xmenu.json"
+json_pointer = "/version"

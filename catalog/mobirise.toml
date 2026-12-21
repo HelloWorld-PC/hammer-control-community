@@ -1,0 +1,25 @@
+id = "mobirise"
+name = "Mobirise"
+install_path = "/Applications/Mobirise.app"
+installer_type = "dmg"
+expected_team_id = "UD4494E573"
+
+vendor = "Mobirise"
+homepage_url = "https://mobirise.com/"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+bundle_id = "com.mobirise.Mobirise"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mobirise.png"
+logo_sha256 = "2f34ed53d492a354fd360cd42667c5bd86b92b1ccbbf8be79caf4c6de7dba951"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "9a7ee684d40a0a3ecd3be364590fd0b46fc2fd2a071210e40504fcbc1255a34e"
+
+[download_url]
+universal = "https://download.mobirise.com/MobiriseSetup-m.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mobirise.json"
+json_pointer = "/version"

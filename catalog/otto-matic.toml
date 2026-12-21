@@ -1,0 +1,24 @@
+id = "otto-matic"
+name = "Otto Matic"
+install_path = "/Applications/Otto Matic.app"
+installer_type = "dmg"
+expected_team_id = "RVNL7XC27G"
+
+vendor = "Itch"
+homepage_url = "https://jorio.itch.io/ottomatic"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "io.jor.ottomatic"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/otto-matic.png"
+logo_sha256 = "7188704cd48bdfecc0b4a1d959764e653db542a87244254ade15546898235818"
+sha256_universal = "2936a98e6f7d44c31cd08be7ecd11c817a83feaf80c307f77863812083c477ca"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/jorio/OttoMatic/releases/download/4.0.1/OttoMatic-4.0.1-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/otto-matic.json"
+json_pointer = "/version"

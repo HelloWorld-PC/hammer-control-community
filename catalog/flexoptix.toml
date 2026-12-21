@@ -1,0 +1,29 @@
+id = "flexoptix"
+name = "FLEXOPTIX App"
+install_path = "/Applications/FLEXOPTIX App.app"
+installer_type = "dmg"
+expected_team_id = "C5JETSFPHL"
+
+min_os = "13.0"
+vendor = "Flexoptix"
+homepage_url = "https://www.flexoptix.net/en/flexoptix-app/#"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "net.flexoptix.flexoptix.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flexoptix.png"
+logo_sha256 = "611c942a94cdd539de71306bbbf424096072515eda8cef2c0a3d91cccbfd497c"
+sha256_arm64 = "41962b9739cf5c4d305da486f5a116cc93300875d0e0fd19da732608d42520b8"
+sha256_x86_64 = "b02c210d75bfccddfe3b3cd64733136645215d1e8ed77a2d4956c2cd3ac788fc"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://flexbox.reconfigure.me/download/electron/mac/arm64/FLEXOPTIX%20App-5.72.0-latest-arm64.dmg"
+x86_64 = "https://flexbox.reconfigure.me/download/electron/mac/x64/FLEXOPTIX%20App-5.72.0-latest.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/flexoptix.json"
+json_pointer = "/version"
+leading_version = true

@@ -1,0 +1,26 @@
+id = "audiopen"
+name = "AudioPen"
+install_path = "/Applications/AudioPen.app"
+installer_type = "dmg"
+expected_team_id = "WBFQ68C53U"
+
+vendor = "louispereira23"
+homepage_url = "https://github.com/louispereira23/AudioPen-Releases"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.nicheless.audiopenmac"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/audiopen.png"
+logo_sha256 = "fd4dae94b2d8fa80e699f77dd065599fce22a0bba2c0f55396e4e487e922a6d5"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "b2b2b63f8da814da053cc61fcbd05727049b52c26608d3e0e35caa1eb58cc7c1"
+
+[download_url]
+universal = "https://github.com/louispereira23/AudioPen-Releases/releases/download/v2.53/AudioPen-2.53.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/louispereira23/AudioPen-Releases/releases/latest"
+json_pointer = "/tag_name"

@@ -1,0 +1,26 @@
+id = "elevate24"
+name = "Elevate24"
+install_path = "/Applications/Elevate24.app"
+installer_type = "pkg"
+expected_team_id = "563MYW3H73"
+
+vendor = "Jigsaw24"
+homepage_url = "https://github.com/Jigsaw24/Elevate24"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.jigsaw24.Elevate24"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/elevate24.png"
+logo_sha256 = "71c228ca3cbd8d04d04cb044cbd47e8109337e04e02cae2e28750cf0051c697e"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "e09f54a7a486a6811e9b02434ca482fb099532f0a3fdbf21e89cf6fa84a04653"
+
+[download_url]
+universal = "https://github.com/Jigsaw24/Elevate24/releases/download/v2.6.2/Elevate24-2.6.2.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/Jigsaw24/Elevate24/releases/latest"
+json_pointer = "/tag_name"

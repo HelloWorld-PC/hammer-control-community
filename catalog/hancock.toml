@@ -1,0 +1,26 @@
+id = "hancock"
+name = "Hancock"
+install_path = "/Applications/Hancock.app"
+installer_type = "dmg"
+expected_team_id = "SWD2B88S58"
+
+vendor = "JeremyAgost"
+homepage_url = "https://github.com/JeremyAgost/Hancock"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.GroundControl.Hancock"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hancock.png"
+logo_sha256 = "1faf4b7132720f9354551d72b36690c42f2621e72a3842ef01b7fbb8952932dc"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "1e2334f6da60b6adf9654aa340d90d7cc5d26ed6622752f127f625fe88af4232"
+
+[download_url]
+universal = "https://github.com/JeremyAgost/Hancock/releases/download/v1.2.1/Hancock.1.2.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/JeremyAgost/Hancock/releases/latest"
+json_pointer = "/tag_name"

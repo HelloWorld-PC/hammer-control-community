@@ -1,0 +1,28 @@
+id = "netbird"
+name = "NetBird"
+install_path = "/Applications/NetBird.app"
+installer_type = "pkg"
+expected_team_id = "TA739QLA7A"
+
+vendor = "netbirdio"
+homepage_url = "https://github.com/netbirdio/netbird"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "io.netbird.client"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/netbird.png"
+logo_sha256 = "81bf57dbc9074e94a5b2527534907a53644a83ff4b5300427d8d79384fb7336d"
+last_verified_at = "2026-12-21"
+
+sha256_arm64 = "90bbb703011f2c9f012363c674dd5d456eabc4f24db72d0cdece9388da747849"
+sha256_x86_64 = "ad3a8527c432a831006b7c5348d757474a741a83badac9f1fa355ea130aef2ab"
+
+[download_url]
+arm64 = "https://github.com/netbirdio/netbird/releases/download/v0.85.2/netbird_0.85.2_darwin_arm64.pkg"
+x86_64 = "https://github.com/netbirdio/netbird/releases/download/v0.85.2/netbird_0.85.2_darwin_amd64.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/netbirdio/netbird/releases/latest"
+json_pointer = "/tag_name"

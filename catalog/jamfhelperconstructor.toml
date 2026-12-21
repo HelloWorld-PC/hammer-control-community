@@ -1,0 +1,26 @@
+id = "jamfhelperconstructor"
+name = "jhc"
+install_path = "/Applications/jhc.app"
+installer_type = "zip"
+expected_team_id = "PS2F6S478M"
+
+vendor = "BIG-RAT"
+homepage_url = "https://github.com/BIG-RAT/jhc"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.jamfpse.jhc"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfhelperconstructor.png"
+logo_sha256 = "0629efd434ff21c9aaa1494ba52b9f61384fdc4aac8401a55c557223e47b09f0"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "d1f60782bb52900d9a0ba02f4d14b85d54a9121fd3adae0f5e47f7d13a2eee94"
+
+[download_url]
+universal = "https://github.com/BIG-RAT/jhc/releases/download/v1.1.1/jhc.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/BIG-RAT/jhc/releases/latest"
+json_pointer = "/tag_name"

@@ -1,0 +1,26 @@
+id = "jamfpssoutility"
+name = "PSSO Utility"
+install_path = "/Applications/PSSO Utility.app"
+installer_type = "pkg"
+expected_team_id = "483DWKW443"
+
+vendor = "jamf-concepts"
+homepage_url = "https://github.com/jamf-concepts/psso-utility"
+category = "security_agent"
+tags = ["security"]
+channel = "stable"
+
+bundle_id = "com.jamf.concepts.psso-utility"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfpssoutility.png"
+logo_sha256 = "0f4b4e7b65ce3760652790562b2b7b0732876be8f49f9a79d9e33c04f540151a"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "e69b19c8f227b3f7453fd3a35a8a541f43f96df1c9390fc048456fb15e2f9d50"
+
+[download_url]
+universal = "https://github.com/Jamf-Concepts/psso-utility/releases/download/v1.2.6/PSSOUtility.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/jamf-concepts/psso-utility/releases/latest"
+json_pointer = "/tag_name"

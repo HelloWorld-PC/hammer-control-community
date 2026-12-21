@@ -1,0 +1,26 @@
+id = "kilobat"
+name = "Kilobat"
+install_path = "/Applications/Kilobat.app"
+installer_type = "dmg"
+expected_team_id = "HAR874R67J"
+
+vendor = "seifip"
+homepage_url = "https://github.com/seifip/kilobat-releases"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "co.seifi.kilobat"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kilobat.png"
+logo_sha256 = "6aa99c48501a2e241ee2031092bf209695cd53005fb72caaee206a274797f887"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "999ed5f67d3abc30560a1993b03210acd0f36b50b0be3daabecc4a6c2c837a1a"
+
+[download_url]
+universal = "https://github.com/72-Hands/kilobat-releases/releases/download/v1.64.2/Kilobat-1.64.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/seifip/kilobat-releases/releases/latest"
+json_pointer = "/tag_name"

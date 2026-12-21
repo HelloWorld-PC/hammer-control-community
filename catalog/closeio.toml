@@ -1,0 +1,25 @@
+id = "closeio"
+name = "Close.io"
+install_path = "/Applications/Close.io.app"
+installer_type = "dmg"
+expected_team_id = "WTNQ6773UC"
+
+vendor = "closeio"
+homepage_url = "https://github.com/closeio/closeio-desktop-releases"
+category = "utility"
+channel = "stable"
+tags = ["utility"]
+bundle_id = "Elastic.Close-io"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/closeio.png"
+logo_sha256 = "f65a9c8297b60782a768a636e028ca90a582cabeef68657b85a34f5101ccce32"
+last_verified_at = "2026-12-21"
+sha256_universal = "89c341854d2e790da1ff948bf17f42ff09e5293c8e8681c4a68474ebd67a3547"
+published_at = "2026-12-09"
+
+[download_url]
+universal = "https://github.com/closeio/closeio-desktop-releases/releases/download/v9.6.0/Close-9.6.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/closeio/closeio-desktop-releases/releases/latest"
+json_pointer = "/tag_name"

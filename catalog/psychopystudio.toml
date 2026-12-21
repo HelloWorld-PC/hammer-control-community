@@ -1,0 +1,27 @@
+id = "psychopystudio"
+name = "PsychoPy Studio"
+install_path = "/Applications/PsychoPy Studio.app"
+installer_type = "dmg"
+expected_team_id = "NM3SX67P2X"
+
+vendor = "psychopy"
+homepage_url = "https://github.com/psychopy/psychopy"
+category = "utility"
+channel = "stable"
+tags = ["utility"]
+bundle_id = "org.opensciencetools.psychopy"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/psychopystudio.png"
+logo_sha256 = "19a449e5ebc65c18bcf9a6732ab41ecdd417964c2b9861bf15298de7c5f32ad5"
+last_verified_at = "2026-12-21"
+sha256_arm64 = "dab49db09046e4d9c240385090c2fc4e784972492324c4d7d4cc1815b6d398e9"
+sha256_x86_64 = "345f2014f063bd74e9347b95fd703777b9627e179b7565dd2f739ffb3ede5184"
+published_at = "2026-10-26"
+
+[download_url]
+arm64 = "https://github.com/psychopy/psychopy/releases/download/2026.2.5/StandalonePsychoPy-2026.2.5post1-macOS-arm64-3.10.dmg"
+x86_64 = "https://github.com/psychopy/psychopy/releases/download/2026.2.5/StandalonePsychoPy-2026.2.5post1-macOS-x86_64-3.10.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/psychopy/psychopy/releases/latest"
+json_pointer = "/tag_name"

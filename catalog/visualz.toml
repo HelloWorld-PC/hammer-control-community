@@ -1,0 +1,27 @@
+id = "visualz"
+name = "Visualz"
+install_path = "/Applications/Visualz.app"
+installer_type = "dmg"
+expected_team_id = "6RLU6426R3"
+
+vendor = "madchops1"
+homepage_url = "https://github.com/madchops1/visualz-releases"
+category = "utility"
+channel = "stable"
+tags = ["utility"]
+bundle_id = "com.visualzstudio.visualz3"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/visualz.png"
+logo_sha256 = "8fcfbb38d4bcfbef8447685668a5eed4c6fe724b0909e8a066e735eeda05a900"
+last_verified_at = "2026-12-21"
+sha256_arm64 = "c895ee88edef4c36ed801d33697ccfb2c6dbdd34c49d6e645fbeaa5aa65ae5de"
+sha256_x86_64 = "1991c114bdca398479dfaa5e27f74209969144fd782cc75be2d3cb98ea27dabd"
+published_at = "2026-07-20"
+
+[download_url]
+arm64 = "https://github.com/madchops1/visualz-releases/releases/download/v3.0.11/Visualz-3.0.11-arm64.dmg"
+x86_64 = "https://github.com/madchops1/visualz-releases/releases/download/v3.0.11/Visualz-3.0.11-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/madchops1/visualz-releases/releases/latest"
+json_pointer = "/tag_name"

@@ -324,6 +324,115 @@ def refresh_rune() -> int:
     return changed
 
 
+GITHUB_RELEASE_RE = re.compile(
+    r"^https://api\.github\.com/repos/([^/]+)/([^/]+)/releases/latest$"
+)
+GITHUB_ARCH_TOKENS = {
+    "universal": ("universal",),
+    "arm64": ("arm64", "aarch64", "arm", "arm-"),
+    "x86_64": ("x86_64", "x64", "amd64", "x86-64", "intel"),
+}
+
+
+def github_asset_digest(asset: dict) -> str | None:
+    digest = str(asset.get("digest") or "")
+    if digest.startswith("sha256:"):
+        value = digest.split(":", 1)[1]
+        if valid_sha256(value):
+            return value
+    return None
+
+
+def pick_github_asset(
+    assets: list[dict],
+    arch: str,
+    old_url: str,
+    old_tag: str,
+    new_tag: str,
+) -> dict | None:
+    old_name = old_url.rsplit("/", 1)[-1]
+    by_name = {
+        str(asset.get("name")): asset
+        for asset in assets
+        if isinstance(asset.get("name"), str)
+    }
+    old_version = old_tag.lstrip("v")
+    new_version = new_tag.lstrip("v")
+    candidates = []
+    for old_token, new_token in (
+        (old_tag, new_tag),
+        (old_version, new_version),
+        (old_version.replace(".", "-"), new_version.replace(".", "-")),
+    ):
+        if old_token and old_token in old_name:
+            candidates.append(old_name.replace(old_token, new_token))
+    candidates.append(old_name)
+    for candidate in candidates:
+        if candidate in by_name:
+            return by_name[candidate]
+
+    extension = Path(old_name).suffix.lower()
+    tokens = GITHUB_ARCH_TOKENS.get(arch, ())
+    matches = []
+    for asset in assets:
+        name = str(asset.get("name") or "").lower()
+        if extension and not name.endswith(extension):
+            continue
+        if any(token in name for token in tokens):
+            matches.append(asset)
+    if len(matches) == 1:
+        return matches[0]
+    extension_matches = [
+        asset for asset in assets
+        if extension and str(asset.get("name") or "").lower().endswith(extension)
+    ]
+    return extension_matches[0] if len(extension_matches) == 1 else None
+
+
+def refresh_github_releases() -> int:
+    changed = 0
+    for path in sorted(CATALOG.glob("*.toml")):
+        data = parse_toml(path.read_text())
+        source = data.get("version_source") or {}
+        url = str(source.get("url") or "")
+        if not GITHUB_RELEASE_RE.match(url):
+            continue
+        try:
+            release = fetch_json(url)
+        except Exception as error:  # noqa: BLE001 - keep the rest moving
+            print(f"failed github {path.stem}: {error}")
+            continue
+        tag = str(release.get("tag_name") or "")
+        if not tag:
+            continue
+        assets = [
+            asset for asset in (release.get("assets") or [])
+            if isinstance(asset, dict) and isinstance(asset.get("browser_download_url"), str)
+        ]
+        if not assets:
+            continue
+        for arch, old_url in (data.get("download_url") or {}).items():
+            if not isinstance(old_url, str):
+                continue
+            old_tag_match = re.search(r"/releases/download/([^/]+)/", old_url)
+            old_tag = old_tag_match.group(1) if old_tag_match else ""
+            asset = pick_github_asset(assets, arch, old_url, old_tag, tag)
+            if asset is None:
+                print(f"github {path.stem}: no {arch} asset in {tag}")
+                continue
+            new_url = str(asset["browser_download_url"])
+            if new_url != old_url:
+                changed += update(path, "download_url", arch, new_url)
+            digest = github_asset_digest(asset)
+            if digest:
+                changed += update_top_level(path, f"sha256_{arch}", digest)
+        published = str(release.get("published_at") or "")[:10]
+        if published:
+            changed += update_top_level(path, "published_at", published)
+        print(f"github {path.stem}: {tag}")
+    return changed
+
+
 def update_download_urls(path: Path, cask: dict) -> int:
     """Update every architecture URL the entry already has."""
     urls = download_urls_for(cask, None)
@@ -483,6 +592,11 @@ def main(argv: list[str] | None = None) -> int:
         refresh_homebrew(failed)
     except Exception as error:  # noqa: BLE001 - report and keep going
         print(f"failed homebrew map: {error}")
+
+    try:
+        refresh_github_releases()
+    except Exception as error:  # noqa: BLE001 - report and keep going
+        print(f"failed github releases: {error}")
 
     refresh_published_dates()
 

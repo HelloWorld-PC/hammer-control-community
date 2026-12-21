@@ -269,5 +269,77 @@ json_pointer = "/tag_name"
         self.assertIn('published_at = "2027-01-02"', text)
 
 
+class GithubReleaseRefreshTests(unittest.TestCase):
+    def test_updates_versioned_assets_and_digests(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+sha256_arm64 = "1111111111111111111111111111111111111111111111111111111111111111"
+sha256_x86_64 = "2222222222222222222222222222222222222222222222222222222222222222"
+
+[download_url]
+arm64 = "https://github.com/example/sample/releases/download/v1.0.0/Sample-1.0.0-arm64.dmg"
+x86_64 = "https://github.com/example/sample/releases/download/v1.0.0/Sample-1.0.0-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/example/sample/releases/latest"
+json_pointer = "/tag_name"
+"""
+        release = {
+            "tag_name": "v2.0.0",
+            "published_at": "2027-02-03T10:00:00Z",
+            "assets": [
+                {
+                    "name": "Sample-2.0.0-arm64.dmg",
+                    "browser_download_url": "https://github.com/example/sample/releases/download/v2.0.0/Sample-2.0.0-arm64.dmg",
+                    "digest": "sha256:" + "a" * 64,
+                },
+                {
+                    "name": "Sample-2.0.0-x64.dmg",
+                    "browser_download_url": "https://github.com/example/sample/releases/download/v2.0.0/Sample-2.0.0-x64.dmg",
+                    "digest": "sha256:" + "b" * 64,
+                },
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            try:
+                with mock.patch.object(refresh, "fetch_json", return_value=release):
+                    changed = refresh.refresh_github_releases()
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertGreaterEqual(changed, 5)
+        self.assertIn("Sample-2.0.0-arm64.dmg", text)
+        self.assertIn("Sample-2.0.0-x64.dmg", text)
+        self.assertIn(f'sha256_arm64 = "{"a" * 64}"', text)
+        self.assertIn(f'sha256_x86_64 = "{"b" * 64}"', text)
+        self.assertIn('published_at = "2027-02-03"', text)
+
+    def test_matches_stable_asset_names_by_architecture(self) -> None:
+        assets = [
+            {"name": "Rune-darwin-arm64.dmg", "browser_download_url": "https://example/arm64.dmg", "digest": "sha256:" + "c" * 64},
+            {"name": "Rune-darwin-amd64.dmg", "browser_download_url": "https://example/amd64.dmg", "digest": "sha256:" + "d" * 64},
+        ]
+        asset = refresh.pick_github_asset(
+            assets,
+            "x86_64",
+            "https://github.com/example/rune/releases/download/v1.0.0/Rune-v1.0.0-darwin-amd64.dmg",
+            "v1.0.0",
+            "v2.0.0",
+        )
+        self.assertEqual(asset["name"], "Rune-darwin-amd64.dmg")
+
+
 if __name__ == "__main__":
     unittest.main()

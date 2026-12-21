@@ -1,0 +1,26 @@
+id = "macadminspython"
+name = "MacAdmins Python"
+install_path = "/Applications/MacAdmins Python.app"
+installer_type = "pkg"
+expected_team_id = "T4SK8ZXCXG"
+
+vendor = "macadmins"
+homepage_url = "https://github.com/macadmins/python"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "org.python.python"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macadminspython.png"
+logo_sha256 = "9673223a1efcd8ed00f7571f4d8cce24e5326a57aa94d25e5f57bd0e955900da"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "ef35f4eca74bf07ba84dfc4ad5dfe7961afcaf408b30cd6296f8f19e10ba2186"
+
+[download_url]
+universal = "https://github.com/macadmins/python/releases/download/v3.15.1.80795/python_recommended_signed-3.15.1.80795.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/macadmins/python/releases/latest"
+json_pointer = "/tag_name"

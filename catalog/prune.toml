@@ -1,0 +1,26 @@
+id = "prune"
+name = "Prune"
+install_path = "/Applications/Prune.app"
+installer_type = "zip"
+expected_team_id = "PS2F6S478M"
+
+vendor = "BIG-RAT"
+homepage_url = "https://github.com/BIG-RAT/Prune"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.jamf.pse.prune"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prune.png"
+logo_sha256 = "74cd4b528fae34055450ee04439bfd07e88f565836798ecf8bb54c3c58a5ab23"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "0cd51da38ded8bdb12d3fc8dfe4649e0e0da1701901c243fd9333de2490926ff"
+
+[download_url]
+universal = "https://github.com/BIG-RAT/Prune/releases/download/v4.0.3/Prune.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/BIG-RAT/Prune/releases/latest"
+json_pointer = "/tag_name"

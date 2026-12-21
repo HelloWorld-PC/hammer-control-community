@@ -1,0 +1,26 @@
+id = "icons"
+name = "Icons"
+install_path = "/Applications/Icons.app"
+installer_type = "pkg"
+expected_team_id = "7R5ZEU67FQ"
+
+vendor = "SAP"
+homepage_url = "https://github.com/SAP/macOS-icon-generator"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+
+bundle_id = "corp.sap.Icons"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/icons.png"
+logo_sha256 = "66a2ee8d67553aef0b1c5e74c207370e1d48373621b87eb83f6f5db83429f1fe"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "8b1501fe470817ec45522064c461e0a3ef870dbdd1cfa88b326b3f6557c6c211"
+
+[download_url]
+universal = "https://github.com/SAP/macOS-icon-generator/releases/download/2.3.1/Icons_2.3.1.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/SAP/macOS-icon-generator/releases/latest"
+json_pointer = "/tag_name"

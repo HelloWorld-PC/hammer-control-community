@@ -1,0 +1,26 @@
+id = "gary"
+name = "Gary"
+install_path = "/Applications/gary.app"
+installer_type = "pkg"
+expected_team_id = "82DMLR8WGF"
+
+vendor = "m4gg13"
+homepage_url = "https://github.com/m4gg13/gary"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.maggiezirnhelt.gary"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gary.png"
+logo_sha256 = "af8b1d5bbb6dd1c32891a236ae2ac7979cea7614ddda9b647414655f279ba8c7"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "ece8d0b30e7f551909ac2b991c655ac89601d384f4e8f08f0201fbe18ca48edd"
+
+[download_url]
+universal = "https://github.com/m4gg13/gary/releases/download/v.0.1.0-beta/gary.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/m4gg13/gary/releases/latest"
+json_pointer = "/tag_name"

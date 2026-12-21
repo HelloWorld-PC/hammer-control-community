@@ -1,0 +1,27 @@
+id = "nudgesuite"
+name = "Nudge Suite"
+install_path = "/Applications/Nudge Suite.app"
+installer_type = "pkg"
+expected_team_id = "T4SK8ZXCXG"
+blocking_processes = ["Nudge"]
+
+vendor = "macadmins"
+homepage_url = "https://github.com/macadmins/Nudge"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.github.macadmins.Nudge"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nudgesuite.png"
+logo_sha256 = "ce08627a2c0d21a24014de121743a5dfa611b46ec4fc3c2d6f3c515fed758536"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "731ee55c43b1fc91bd32f3a5783d439392aec4d602f7d854d89786d712e769cc"
+
+[download_url]
+universal = "https://github.com/macadmins/nudge/releases/download/v2.1.4.81863/Nudge_Suite-2.1.4.81863.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/macadmins/Nudge/releases/latest"
+json_pointer = "/tag_name"

@@ -1,0 +1,26 @@
+id = "jamfprintermanager"
+name = "Jamf Printer Manager"
+install_path = "/Applications/Jamf Printer Manager.app"
+installer_type = "zip"
+expected_team_id = "483DWKW443"
+
+vendor = "jamf"
+homepage_url = "https://github.com/jamf/jamf-printer-manager"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+
+bundle_id = "com.jamf.ce.printermanager"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfprintermanager.png"
+logo_sha256 = "d6845008172cc850366e2694f623686680d013ccbbfd1af14b169b21c9974237"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "00aef2be1b28bc9fd02b2c58ff27841aadfe56454625441ef9124104f8c56b05"
+
+[download_url]
+universal = "https://github.com/jamf/jamf-printer-manager/releases/download/v3.0.0/Jamf.Printer.Manager.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/jamf/jamf-printer-manager/releases/latest"
+json_pointer = "/tag_name"

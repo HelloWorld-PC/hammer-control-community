@@ -1,0 +1,26 @@
+id = "dockersbx"
+name = "Sbx"
+install_path = "/Applications/Sbx.app"
+installer_type = "dmg"
+expected_team_id = "9BNSXJN65R"
+
+vendor = "docker"
+homepage_url = "https://github.com/docker/sbx-releases"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.docker.sandboxes"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockersbx.png"
+logo_sha256 = "73f91ff591292917a3ae0d5084899632672bdb7e63a8ad078e4fc35f091ca4f3"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "3c90829a9eae2c0921c4cc63ff88f7a661ec1e24bf969ad4e06d01488bec6c93"
+
+[download_url]
+universal = "https://github.com/docker/sbx-releases/releases/download/v0.57.0/DockerSandboxes-darwin.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/docker/sbx-releases/releases/latest"
+json_pointer = "/tag_name"

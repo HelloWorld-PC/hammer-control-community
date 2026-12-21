@@ -1,0 +1,28 @@
+id = "microsoftpowershell"
+name = "PowerShell"
+install_path = "/Applications/PowerShell.app"
+installer_type = "pkg"
+expected_team_id = "UBF8T346G9"
+
+vendor = "PowerShell"
+homepage_url = "https://github.com/PowerShell/PowerShell"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+
+bundle_id = "com.microsoft.powershell"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftpowershell.png"
+logo_sha256 = "268389d4c52dfca7ee2df5f60a43b6efde114b5594b537e6005d106d8e1d55f7"
+last_verified_at = "2026-12-21"
+
+sha256_arm64 = "0fcd8b476277acba49521c1c7ef54aa01977efa92c02297361ab9c1bd8cb48d6"
+sha256_x86_64 = "4d859077718f1f09a6062e2a0681118b55a8b4811ad5c2fe19e8362bd529a8a2"
+
+[download_url]
+arm64 = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/powershell-7.7.1-osx-arm64.pkg"
+x86_64 = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/powershell-7.7.1-osx-x64.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/PowerShell/PowerShell/releases/latest"
+json_pointer = "/tag_name"

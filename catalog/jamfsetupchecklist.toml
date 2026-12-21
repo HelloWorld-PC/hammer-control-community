@@ -1,0 +1,27 @@
+id = "jamfsetupchecklist"
+name = "Jamf Setup Checklist"
+install_path = "/Applications/Setup Checklist.app"
+installer_type = "pkg"
+expected_team_id = "483DWKW443"
+blocking_processes = ["Setup Checklist"]
+
+vendor = "Jamf-Concepts"
+homepage_url = "https://github.com/Jamf-Concepts/Setup-Checklist"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+
+bundle_id = "com.jamf.setupchecklist"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfsetupchecklist.png"
+logo_sha256 = "e0fdfa2bf970768b0117aec40653af8d4321b7efc3489ba45fde04606b753337"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "bb7d54d293f2d386f2be41082e39206db47c973548312332835a8553038e3f73"
+
+[download_url]
+universal = "https://github.com/Jamf-Concepts/setup-checklist/releases/download/v1.1.2/Setup.Checklist-1.1.2-85.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/Jamf-Concepts/Setup-Checklist/releases/latest"
+json_pointer = "/tag_name"

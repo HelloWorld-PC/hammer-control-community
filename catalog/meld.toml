@@ -1,0 +1,27 @@
+id = "meld"
+name = "Meld for macOS"
+install_path = "/Applications/Meld.app"
+installer_type = "dmg"
+expected_team_id = "SW3D6BB6A6"
+
+vendor = "Gitlab"
+homepage_url = "https://gitlab.com/dehesselle/meld_macos"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "org.gnome.Meld"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meld.png"
+logo_sha256 = "ec313636d1a73d4c6b42f5bcb450d7eea630abe6e82197d50d82d16b3b45fb07"
+sha256_arm64 = "aea65bbe21842e9c2e72c547df996858abbe05b2610c583f5121215556009527"
+sha256_x86_64 = "db6be60ccf93f173851da8912b8b5cbf4a2aa6cdf419db4970c573f7fe0f7693"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://gitlab.com/api/v4/projects/51547804/packages/generic/meld_macos/3.22.3+105/Meld-3.22.3+105_arm64.dmg"
+x86_64 = "https://gitlab.com/api/v4/projects/51547804/packages/generic/meld_macos/3.22.3+105/Meld-3.22.3+105_x86_64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/meld.json"
+json_pointer = "/version"
+leading_version = true

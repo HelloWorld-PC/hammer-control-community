@@ -1,0 +1,25 @@
+id = "puremac"
+name = "PureMac"
+install_path = "/Applications/PureMac.app"
+installer_type = "zip"
+expected_team_id = "H3WXHVTP97"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/momenbasel/PureMac"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+min_os = "13.0"
+
+bundle_id = "com.puremac.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/puremac.png"
+logo_sha256 = "0e5de35c67deacf9c0cac270daa19477797ae34d67359c979fd0c1cbaaf7831f"
+sha256_universal = "d013cbaedf601c9aeb666b9685f4672410a023a2b2c89e1ed5def9d19b68ecff"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/momenbasel/PureMac/releases/download/v3.4.0/PureMac-3.4.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/puremac.json"
+json_pointer = "/version"

@@ -1,0 +1,28 @@
+id = "google-chrome-canary"
+name = "Google Chrome Canary"
+install_path = "/Applications/Google Chrome Canary.app"
+installer_type = "dmg"
+expected_team_id = "EQHXZ8M8AV"
+
+vendor = "Google"
+homepage_url = "https://www.google.com/chrome/canary/"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+min_os = "13.0"
+
+bundle_id = "com.google.Chrome.canary"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-chrome-canary.png"
+logo_sha256 = "a6960d53999734a1514f227ebfd1f652863464d1f7363199f2d26c2f45221a8a"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "8a98c1e59653913d9172c25a71b05f5c3bc7f6cc388faa757a09da3b1a7f3607"
+
+[download_url]
+universal = "https://dl.google.com/chrome/mac/universal/canary/googlechromecanary.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/google-chrome@canary.json"
+json_pointer = "/version"

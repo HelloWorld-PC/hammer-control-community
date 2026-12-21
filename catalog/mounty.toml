@@ -1,0 +1,24 @@
+id = "mounty"
+name = "Mounty for NTFS"
+install_path = "/Applications/Mounty.app"
+installer_type = "dmg"
+expected_team_id = "SG6DU88C24"
+
+vendor = "Mounty"
+homepage_url = "https://mounty.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.cu4uc.mounty"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mounty.png"
+logo_sha256 = "5e42be40fe4291c2250097ccacce2e77e916bea9711ce9259a7eb941b10a48d8"
+sha256_universal = "b5f0867af3ee034c61582bc40e6ebeae549cb4570381ba82d012aca8d5c72888"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://mounty.app/releases/Mounty-2.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mounty.json"
+json_pointer = "/version"

@@ -1,0 +1,28 @@
+id = "maestro"
+name = "Maestro"
+install_path = "/Applications/Maestro.app"
+installer_type = "dmg"
+expected_team_id = "4N4DQ24LED"
+
+vendor = "Runmaestro"
+homepage_url = "https://runmaestro.ai/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+min_os = "12.0"
+
+bundle_id = "com.maestro.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/maestro.png"
+logo_sha256 = "da561c590af1d766b848d7d6b4556586cebbadc51c474482c28571e7c8ad18cc"
+sha256_arm64 = "dab686a6798e1307de3bbfbb709a05dfe4ce4c704c0618c2adf7300c25de32c4"
+sha256_x86_64 = "f9f2044a782f7723376b9c3f81f274f85f2d784bfe5fb3b617bccb7efb283e33"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://github.com/pedramamini/Maestro/releases/download/v1.0.6/Maestro-1.0.6-arm64-mac.dmg"
+x86_64 = "https://github.com/pedramamini/Maestro/releases/download/v1.0.6/Maestro-1.0.6-x64-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/maestro.json"
+json_pointer = "/version"

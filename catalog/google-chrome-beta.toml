@@ -1,0 +1,28 @@
+id = "google-chrome-beta"
+name = "Google Chrome Beta"
+install_path = "/Applications/Google Chrome Beta.app"
+installer_type = "dmg"
+expected_team_id = "EQHXZ8M8AV"
+
+vendor = "Google"
+homepage_url = "https://www.google.com/chrome/beta/"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+min_os = "13.0"
+
+bundle_id = "com.google.Chrome.beta"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-chrome-beta.png"
+logo_sha256 = "ba00a641cbf6475fdc2c3319e563f52c6d4f983702e8917b0c055272c963242f"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "7350d29d9715fcbaa6338c43835b7f2e1860211f102dadb1c157879d203d7a88"
+
+[download_url]
+universal = "https://dl.google.com/chrome/mac/universal/beta/googlechromebeta.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/google-chrome@beta.json"
+json_pointer = "/version"

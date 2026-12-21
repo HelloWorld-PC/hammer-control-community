@@ -1,0 +1,27 @@
+id = "clash-verge-rev"
+name = "Clash Verge Rev"
+install_path = "/Applications/Clash Verge.app"
+installer_type = "dmg"
+expected_team_id = "JPH3Z7PPBB"
+
+vendor = "Clashverge"
+homepage_url = "https://www.clashverge.dev/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "io.github.clash-verge-rev.clash-verge-rev"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clash-verge-rev.png"
+logo_sha256 = "6d872b1555ef082a3b2c0ffc6c7f41eff840ef72ee6c081fca05723e56d2a553"
+sha256_arm64 = "e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4"
+sha256_x86_64 = "bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_aarch64.dmg"
+x86_64 = "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/clash-verge-rev.json"
+json_pointer = "/version"

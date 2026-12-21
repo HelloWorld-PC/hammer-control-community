@@ -1,0 +1,25 @@
+id = "airserver"
+name = "AirServer"
+install_path = "/Applications/AirServer.app"
+installer_type = "dmg"
+expected_team_id = "6C755KS5W3"
+
+vendor = "Airserver"
+homepage_url = "https://www.airserver.com/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.pratikkumar.airserver-mac"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/airserver.png"
+logo_sha256 = "aa099187946a0a756fefd021ef174bd30ea6c0e08549255cce2dcb51b814b86b"
+sha256_universal = "e8a6ecd95e5ce8fa1ec92e6107c737e7c3c3ef5eaff6f32cadf1ffa7515faeb0"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://dl.airserver.com/mac/AirServer-7.3.3.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/airserver.json"
+json_pointer = "/version"

@@ -1,0 +1,25 @@
+id = "skim"
+name = "Skim"
+install_path = "/Applications/Skim.app"
+installer_type = "dmg"
+expected_team_id = "J33JTA7SY9"
+
+vendor = "Sourceforge"
+homepage_url = "https://skim-app.sourceforge.io/"
+category = "productivity"
+tags = ["productivity", "pdf"]
+channel = "stable"
+self_updating = true
+bundle_id = "net.sourceforge.skim-app.skim"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/skim.png"
+logo_sha256 = "d33f3f470d3125f47337c764e61d287ff92d5caf1129fba93d0e424ccc12ccdc"
+sha256_universal = "52f38dd90f975dfa20c77f7e09f6deb9a85db02d8271cd7c792ccd376ad3da4b"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://downloads.sourceforge.net/skim-app/Skim/Skim-1.7.20/Skim-1.7.20.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/skim.json"
+json_pointer = "/version"

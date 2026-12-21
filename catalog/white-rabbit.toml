@@ -1,0 +1,27 @@
+id = "white-rabbit"
+name = "White Rabbit"
+install_path = "/Applications/White Rabbit.app"
+installer_type = "dmg"
+expected_team_id = "TRLMQKJQ97"
+
+min_os = "15.0"
+vendor = "Kadomaru"
+homepage_url = "https://kadomaru.app/white-rabbit/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "app.kadomaru.white-rabbit"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/white-rabbit.png"
+logo_sha256 = "9d074131e7aea210dc17a64c54c1f42a3aa926a82d83db1f05ef23b7c19bbd3f"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "5c69262a4525e18334f3f6e40bf8be71e66323b8b44a877ded53d51a5900c0e1"
+
+[download_url]
+universal = "https://delivery.kadomaru.app/white-rabbit/White%20Rabbit.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/white-rabbit.json"
+json_pointer = "/version"

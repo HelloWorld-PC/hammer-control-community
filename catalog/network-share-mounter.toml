@@ -1,0 +1,26 @@
+id = "network-share-mounter"
+name = "NetworkShareMounter"
+install_path = "/Applications/Network Share Mounter.app"
+installer_type = "dmg"
+expected_team_id = "C8F68RFW4L"
+
+min_os = "14.0"
+vendor = "Rrze"
+homepage_url = "https://www.nsm.faumac.rrze.de/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "de.fau.rrze.NetworkShareMounter"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/network-share-mounter.png"
+logo_sha256 = "0d43e0f7c5423a94218133c8ce3b4165dcffebc3a082a75c07c43a72ec3cd27f"
+sha256_universal = "43fe3dd2e8581277f06c0f9831209c3dc30124328ebc6cbab3a27679facd9a7a"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://gitlab.rrze.fau.de/api/v4/projects/506/packages/generic/networksharemounter/release-4.2.2/NetworkShareMounter-4.2.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/network-share-mounter.json"
+json_pointer = "/version"

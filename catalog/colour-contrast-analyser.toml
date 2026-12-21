@@ -1,0 +1,24 @@
+id = "colour-contrast-analyser"
+name = "Colour Contrast Analyser"
+install_path = "/Applications/Colour Contrast Analyser.app"
+installer_type = "dmg"
+expected_team_id = "34RS4UC3M6"
+
+vendor = "Tpgi"
+homepage_url = "https://www.tpgi.com/color-contrast-checker/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "com.electron.cca"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/colour-contrast-analyser.png"
+logo_sha256 = "30905b7ba41671c31be312cf83017c934a3f19dc368c51f478ab042dd8aaa25c"
+sha256_universal = "d0e0922642a05149dd95f57e5b8814049149e94a0c7ea89fc9d56dfb60a813d9"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/ThePacielloGroup/CCAe/releases/download/v3.5.5/CCA-3.5.5.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/colour-contrast-analyser.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "marathon"
+name = "Classic Marathon"
+install_path = "/Applications/Classic Marathon.app"
+installer_type = "dmg"
+expected_team_id = "E8K89CXZE7"
+
+vendor = "Lhowon"
+homepage_url = "https://alephone.lhowon.org/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "org.bungie.source.Marathon"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/marathon.png"
+logo_sha256 = "5ceff8c60433c4f0db5fc05884837d996ea5cad30df00e045d45353f72cc4c71"
+sha256_universal = "2506bf67ed463f937811114b4811d5c89cbce6ec69cad453c06f885b80279650"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-20260930/Marathon-20260930-Mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/marathon.json"
+json_pointer = "/version"

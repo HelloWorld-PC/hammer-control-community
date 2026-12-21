@@ -1,0 +1,27 @@
+id = "threat-dragon"
+name = "OWASP Threat Dragon"
+install_path = "/Applications/Threat-Dragon-ng.app"
+installer_type = "dmg"
+expected_team_id = "J8C9TX9747"
+
+vendor = "Owasp"
+homepage_url = "https://owasp.org/projects/threat-dragon"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "org.owasp.threatdragon"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/threat-dragon.png"
+logo_sha256 = "baf3f1873960e93f01f08772182be61e016cbc628104826f629713312a76a3a2"
+sha256_arm64 = "43c2d8564741bf11e4e8cc7b7400023a8085aaf5832c7e9c438b5d644d732d0b"
+sha256_x86_64 = "eaeeebfd3c33683c503e4ec27bebf51598689899af29193994929999006c8178"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://github.com/OWASP/threat-dragon/releases/download/v2.6.2/Threat-Dragon-ng-2.6.2-arm64.dmg"
+x86_64 = "https://github.com/OWASP/threat-dragon/releases/download/v2.6.2/Threat-Dragon-ng-2.6.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/threat-dragon.json"
+json_pointer = "/version"

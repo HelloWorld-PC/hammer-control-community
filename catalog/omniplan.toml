@@ -1,0 +1,26 @@
+id = "omniplan"
+name = "OmniPlan"
+install_path = "/Applications/OmniPlan.app"
+installer_type = "dmg"
+expected_team_id = "34YW5XSRB7"
+
+install_mode = "update_only"
+vendor = "Omnigroup"
+homepage_url = "https://www.omnigroup.com/omniplan/"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.omnigroup.OmniPlan4"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omniplan.png"
+logo_sha256 = "8eb49101663798ac6769be1ee179546f6acf7f82ea51f41bbb2577af61c074b3"
+sha256_universal = "8aef27a5f12fa83b6d8874ef2b853970473ea02e0939a225da6809d341f0c568"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://downloads.omnigroup.com/software/macOS/12/OmniPlan-4.11.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/omniplan.json"
+json_pointer = "/version"

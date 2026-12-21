@@ -1,0 +1,26 @@
+id = "rightfont"
+name = "RightFont"
+install_path = "/Applications/RightFont.app"
+installer_type = "zip"
+expected_team_id = "VABUY2Z595"
+
+vendor = "Rightfontapp"
+homepage_url = "https://rightfontapp.com/"
+category = "utility"
+tags = ["utility", "sync"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.rightfontapp.RightFont5"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rightfont.png"
+logo_sha256 = "0ee6dd44e974c4b7a111c3afc18e80aaffc68504911bba34545ce556e9579ace"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "8b7c16230949883046744da9834fcd42878c7f48a9a4601a135289efad58b2a6"
+
+[download_url]
+universal = "https://rightfontapp.com/update/rightfont.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rightfont.json"
+json_pointer = "/version"

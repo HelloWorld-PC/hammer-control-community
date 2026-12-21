@@ -1,0 +1,25 @@
+id = "buttercup"
+name = "Buttercup"
+install_path = "/Applications/Buttercup.app"
+installer_type = "dmg"
+expected_team_id = "9D8F4J769D"
+
+vendor = "Buttercup"
+homepage_url = "https://buttercup.pw/"
+category = "security_agent"
+tags = ["security"]
+channel = "stable"
+self_updating = true
+bundle_id = "pw.buttercup.desktop"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/buttercup.png"
+logo_sha256 = "49bae23711f79b59f5297f317a029829e47d8b872b0e890990bbacc59b93f5dd"
+sha256_x86_64 = "b2399d44f23dd39b851989e5aee2651fe1b1bdb37a525b7553a7ae8630a1b8e6"
+last_verified_at = "2026-12-21"
+
+[download_url]
+x86_64 = "https://github.com/buttercup/buttercup-desktop/releases/download/v2.28.1/Buttercup-mac-x64-2.28.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/buttercup.json"
+json_pointer = "/version"

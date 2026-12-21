@@ -1,0 +1,25 @@
+id = "gyazo"
+name = "Gyazo"
+bundle_id = "com.gyazo.mac"
+install_path = "/Applications/Gyazo.app"
+installer_type = "pkg"
+expected_team_id = "9647Y3B7A4"
+
+self_updating = true
+blocking_processes = ["Gyazo"]
+vendor = "Gyazo"
+category = "utility"
+tags = ["utility", "screenshot", "sharing"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gyazo.png"
+logo_sha256 = "5ae80d890195cbd5a38464a9d5ac2f8f1d79dd796ce3f38fee4a34e98cbda9ea"
+sha256_universal = "dd5d66f47ce51d8ed572d26aa38eb3263283507679d5b3a12ed93af56fc4ff47"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://files.gyazo.com/setup/Gyazo-11.4.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gyazo.json"
+json_pointer = "/version"

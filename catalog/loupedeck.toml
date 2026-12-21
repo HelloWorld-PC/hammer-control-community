@@ -1,0 +1,25 @@
+id = "loupedeck"
+name = "Loupedeck"
+bundle_id = "com.loupedeck.loupedeckApp"
+install_path = "/Applications/Loupedeck.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "M24R8BN5BK"
+
+min_os = "14.0"
+blocking_processes = ["Loupedeck"]
+vendor = "Loupedeck"
+category = "utility"
+tags = ["utility", "hardware", "editing"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/loupedeck.png"
+logo_sha256 = "0ffb5e6d4c996375506baeec12f0cc5382cbcfc32417be9d049006334fdefd88"
+sha256_universal = "d9004c552e04ac16932eb6c7f3c06960f146ecc8931aa184f3e109975f7cc269"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://support.loupedeck.com/hubfs/Knowledge%20Base/LD%20Software%20Downloads/6.5/LoupedeckInstaller_6.5.0.429.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/loupedeck.json"
+json_pointer = "/version"

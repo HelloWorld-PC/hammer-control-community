@@ -1,0 +1,25 @@
+id = "commandpost"
+name = "CommandPost"
+bundle_id = "org.latenitefilms.CommandPost"
+install_path = "/Applications/CommandPost.app"
+installer_type = "dmg"
+expected_team_id = "A5HDJTY9X5"
+
+self_updating = true
+blocking_processes = ["CommandPost"]
+vendor = "LateNite"
+category = "utility"
+tags = ["utility", "video", "automation"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/commandpost.png"
+logo_sha256 = "fdf93a4f931a0d01c02e3066b3d0cb14ffb62fe8214a4a540dd8d7bb51591d60"
+sha256_universal = "b1a3ca256053a083b59dd1d1db59b68d9b2ea8b83dc2e5214d0eba921eba5e64"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/CommandPost/CommandPost/releases/download/2.1.0/CommandPost_2.1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/commandpost.json"
+json_pointer = "/version"

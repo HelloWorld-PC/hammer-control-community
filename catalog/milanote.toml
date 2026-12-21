@@ -1,0 +1,26 @@
+id = "milanote"
+name = "Milanote"
+bundle_id = "com.milanote.app"
+install_path = "/Applications/Milanote.app"
+installer_type = "dmg"
+expected_team_id = "9T9DP69Z4A"
+
+min_os = "12.0"
+self_updating = true
+blocking_processes = ["Milanote"]
+vendor = "Milanote"
+category = "productivity"
+tags = ["productivity", "notes", "visual"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/milanote.png"
+logo_sha256 = "ad8dd75136b778019f792754a1041383541c887350fac01e622bf8cbb4a7bd62"
+sha256_universal = "7f82d7516cf3c3dddd2be9c921a021236d290b06f351d21cb991994a42b4a521"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://milanote-app-releases.s3.amazonaws.com/Milanote-3.18.158.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/milanote.json"
+json_pointer = "/version"

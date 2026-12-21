@@ -1,0 +1,28 @@
+id = "fission"
+name = "Fission"
+bundle_id = "com.rogueamoeba.Fission"
+install_path = "/Applications/Fission.app"
+installer_type = "zip"
+expected_team_id = "7266XEXAPM"
+
+min_os = "14.0"
+self_updating = true
+blocking_processes = ["Fission"]
+vendor = "Rogue Amoeba"
+category = "utility"
+tags = ["utility", "audio", "editing"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fission.png"
+logo_sha256 = "cf172ee22be5915f4485f0d187e40eecca5f9316863f5d5e532f97a7d3f6599b"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "ec35f8d8928862c7f973f021e8e8c312ef88833676e5347861d75f85bb6fc71e"
+
+[download_url]
+universal = "https://cdn.rogueamoeba.com/fission/download/Fission.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fission.json"
+json_pointer = "/version"

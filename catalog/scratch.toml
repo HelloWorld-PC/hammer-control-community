@@ -1,0 +1,25 @@
+id = "scratch"
+name = "Scratch"
+bundle_id = "edu.mit.scratch.scratch-desktop"
+install_path = "/Applications/Scratch 3.app"
+installer_type = "dmg"
+expected_team_id = "W7AR3WMP87"
+
+min_os = "12.0"
+blocking_processes = ["Scratch 3"]
+vendor = "Scratch Foundation"
+category = "developer_tool"
+tags = ["developer-tools", "education", "programming"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scratch.png"
+logo_sha256 = "14319d7023d892f48513fe507502324fb7ab89c115f0ea56da6707a434be6c4d"
+sha256_universal = "a0184df50e26ba3fbffd665b972108dfa3f0d7ce07b3fa7096a7c6749af3ff29"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://downloads.scratch.mit.edu/desktop/Scratch%203.32.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/scratch.json"
+json_pointer = "/version"

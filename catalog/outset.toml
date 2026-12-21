@@ -1,0 +1,23 @@
+id = "outset"
+name = "Outset"
+bundle_id = "io.macadmins.Outset"
+install_path = "/Applications/Outset.app"
+installer_type = "pkg"
+expected_team_id = "T4SK8ZXCXG"
+blocking_processes = ["Outset"]
+vendor = "MacAdmins"
+category = "utility"
+tags = ["utility", "automation", "setup"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/outset.png"
+logo_sha256 = "d6b94d1d93d9110fc4ffda17667fb1652b97cc4dd8a6a7971eafd4439dd8c6dc"
+sha256_universal = "f6e39f905b2877ccb5d7a2578e404282d76e7f228a4f8c17260a0ee88fb497c3"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/macadmins/outset/releases/download/v4.2.0.21973/Outset-4.2.0.21973.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/outset.json"
+json_pointer = "/version"

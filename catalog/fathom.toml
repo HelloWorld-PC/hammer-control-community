@@ -1,0 +1,28 @@
+id = "fathom"
+name = "Fathom"
+bundle_id = "video.fathom.electron"
+install_path = "/Applications/Fathom.app"
+installer_type = "dmg"
+expected_team_id = "JH7GAYKCUH"
+
+min_os = "12.0"
+self_updating = true
+blocking_processes = ["Fathom"]
+vendor = "Fathom Video"
+category = "productivity"
+tags = ["productivity", "meetings", "recording", "ai"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fathom.png"
+logo_sha256 = "714ea01615bf3940de1c22bf4641e744583ad08bae047f123e8545b82f478099"
+sha256_arm64 = "f9c3c7398b5a74849b999a57ecde3ab00b16c9ce5d0aed091ce85329ca6e7e7b"
+sha256_x86_64 = "53a03743cc96896648b82b75da44e2c13df0d2c37330d9e267d3a87b3f52d4fe"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://electron-update.fathom.video/download/file/Fathom-darwin-arm64-3.16.0.dmg"
+x86_64 = "https://electron-update.fathom.video/download/file/Fathom-darwin-x64-3.16.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fathom.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "netiquette"
+name = "Netiquette"
+bundle_id = "com.objective-see.Netiquette"
+install_path = "/Applications/Netiquette.app"
+installer_type = "zip"
+expected_team_id = "VBG97UB4TA"
+
+blocking_processes = ["Netiquette"]
+vendor = "Objective-See"
+category = "utility"
+tags = ["utility", "network", "monitor"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/netiquette.png"
+logo_sha256 = "3a537ab651da3e1a415377a4f73f42e0051df624f311dbdbbc087b11f61be137"
+sha256_universal = "e204ac0c268942b9005f4f17be78b97a7b2d3b19803330d432c196021a0e8d4a"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/objective-see/Netiquette/releases/download/v2.3.0/Netiquette_2.3.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/netiquette.json"
+json_pointer = "/version"

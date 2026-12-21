@@ -1,0 +1,27 @@
+id = "sonic-pi"
+name = "Sonic Pi"
+bundle_id = "net.sonic-pi.app"
+install_path = "/Applications/Sonic Pi.app"
+installer_type = "dmg"
+expected_team_id = "MM65S3L4NG"
+
+blocking_processes = ["Sonic Pi"]
+vendor = "Sonic Pi"
+category = "developer_tool"
+tags = ["developer-tools", "music", "coding"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sonic-pi.png"
+logo_sha256 = "f54c265056f3d572b833b6e4cfb010dd41c07b7bc38ac59d8b6264cc7503c1ad"
+last_verified_at = "2026-12-21"
+
+sha256_arm64 = "bad44de520451709cc7c60651d35d6e1c69ffcf010c6073bc05678067a9bb7c2"
+sha256_x86_64 = "fdfc51a69855d657d78c631904c788ee559a160b5121b3b7699c29b7e1722ebd"
+
+[download_url]
+arm64 = "https://sonic-pi.net/files/releases/v5.1.0/Sonic-Pi-for-Mac-arm64-v5.1.0.dmg"
+x86_64 = "https://sonic-pi.net/files/releases/v5.1.0/Sonic-Pi-for-Mac-x64-v5.1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sonic-pi.json"
+json_pointer = "/version"

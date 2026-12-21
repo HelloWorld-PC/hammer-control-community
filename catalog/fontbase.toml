@@ -1,0 +1,26 @@
+id = "fontbase"
+name = "FontBase"
+bundle_id = "com.dominiklevitsky.fontbase"
+install_path = "/Applications/FontBase.app"
+installer_type = "dmg"
+expected_team_id = "457B89RFCZ"
+
+min_os = "12.0"
+self_updating = true
+blocking_processes = ["FontBase"]
+vendor = "Dominik Levitsky"
+category = "utility"
+tags = ["utility", "fonts", "design"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fontbase.png"
+logo_sha256 = "67a97b82d5ae66f853e16f4a77b4e4ad4bc32ffc573c2576aba6e5626200795d"
+sha256_universal = "8d8d95086a5dd44c5263d2c87a942873b79a2ae334be530c0ab110d901b8e41f"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://releases.fontba.se/mac/FontBase-2026.7.4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fontbase.json"
+json_pointer = "/version"

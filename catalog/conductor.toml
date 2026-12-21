@@ -1,0 +1,19 @@
+# Generated from Installomator label "conductor" and Homebrew cask "conductor".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "conductor"
+name = "Conductor"
+bundle_id = "com.conductor.app"
+install_path = "/Applications/Conductor.app"
+installer_type = "dmg"
+expected_team_id = "27XN666UJ7"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/conductor.png"
+logo_sha256 = "d6d624ae603404e13ebc556e196632c8a9acb12484ed9aa38566d2c860f7d416"
+[download_url]
+universal = "https://cdn.crabnebula.app/asset/01MA5HZPTFDZ9T29C0XPG5PCZT"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/conductor.json"
+json_pointer = "/version"
+leading_version = true

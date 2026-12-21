@@ -1,0 +1,18 @@
+# Generated from Installomator label "forel" and Homebrew cask "forel".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "forel"
+name = "Forel"
+bundle_id = "com.lab421.forel"
+install_path = "/Applications/Forel.app"
+installer_type = "dmg"
+expected_team_id = "W8P3Z5M86T"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/forel.png"
+logo_sha256 = "17119c794e0714e4a8e76680c2da0c8653d4a9345508647c0eab9ae940ddc02f"
+[download_url]
+universal = "https://github.com/lab421/forel/releases/download/v1.3.0/Forel-v1.3.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/forel.json"
+json_pointer = "/version"

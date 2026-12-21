@@ -1,0 +1,19 @@
+# Generated from Installomator label "busycal" and Homebrew cask "busycal".
+# Review the bundle ID, Team ID and install path against a signed build before merging.
+id = "busycal"
+name = "BusyCal"
+bundle_id = "N4RA379GBW.com.busymac.busycal3.alarm"
+install_path = "/Applications/BusyCal.app"
+installer_type = "zip"
+expected_team_id = "N4RA379GBW"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/busycal.png"
+logo_sha256 = "9045a74a52cdcb7c84870e588eef61327107792af82a156e0e8c103674c82b79"
+[download_url]
+universal = "https://downloads.busymac.com/bcl-2026.4.9-2026-12-17-08-42-26.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/busycal.json"
+json_pointer = "/version"
+leading_version = true

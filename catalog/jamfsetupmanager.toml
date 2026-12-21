@@ -1,0 +1,26 @@
+id = "jamfsetupmanager"
+name = "Setup Manager"
+install_path = "/Applications/Setup Manager.app"
+installer_type = "pkg"
+expected_team_id = "483DWKW443"
+
+vendor = "jamf"
+homepage_url = "https://github.com/jamf/Setup-Manager"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.jamf.setupmanager"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfsetupmanager.png"
+logo_sha256 = "2a7643f18c3cfea15cd8f43016c6f32cdb3aa907a5ebb280d03194092e9a4292"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "d5734689ba2ed60e63042c6cf7f3deedc51d2fb68d76cb6dea1a2152095eaeb9"
+
+[download_url]
+universal = "https://github.com/jamf/Setup-Manager/releases/download/v1.5/Setup.Manager-1.5-666.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/jamf/Setup-Manager/releases/latest"
+json_pointer = "/tag_name"

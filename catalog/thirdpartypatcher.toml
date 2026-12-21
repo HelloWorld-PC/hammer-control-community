@@ -1,0 +1,26 @@
+id = "thirdpartypatcher"
+name = "Third Party Patcher"
+install_path = "/Applications/Available Software.app"
+installer_type = "pkg"
+expected_team_id = "G4MQ57TVLE"
+
+vendor = "gilburns"
+homepage_url = "https://github.com/gilburns/Third-Party-Patcher"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.gilburns.AvailableSoftware"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thirdpartypatcher.png"
+logo_sha256 = "30819dbcacbe56df066f42cff91bba2a61dda6cf36f84ac63e4bd580770ef674"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "7649357aad84cd5f227b9ddf18ae64e8bddb7ef19d2d12a56f09e5d9ae090721"
+
+[download_url]
+universal = "https://github.com/gilburns/Third-Party-Patcher/releases/download/1.5.5/Third_Party_Patcher-1.5.5.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/gilburns/Third-Party-Patcher/releases/latest"
+json_pointer = "/tag_name"

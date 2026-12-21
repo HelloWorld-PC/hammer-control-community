@@ -1,0 +1,26 @@
+id = "overlord"
+name = "Overlord"
+install_path = "/Applications/Overlord.app"
+installer_type = "dmg"
+expected_team_id = "4BF6YF8AAU"
+
+vendor = "battleaxedotco"
+homepage_url = "https://github.com/battleaxedotco/underling"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.battleaxe.Overlord"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/overlord.png"
+logo_sha256 = "4a7f4e4d19efa7977c99bc6b1c67d885364dc130de5b58d691c449d78cc21c46"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "4a00d5b7698bfc87900ca6c66b3e072803efc6fa52a6f1b84cee8eb0d28d040b"
+
+[download_url]
+universal = "https://github.com/battleaxedotco/underling/releases/download/v2.10.1/Overlord_2.10.1_universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/battleaxedotco/underling/releases/latest"
+json_pointer = "/tag_name"

@@ -1,0 +1,26 @@
+id = "jamfblueshift"
+name = "Blueshift"
+install_path = "/Applications/Blueshift.app"
+installer_type = "dmg"
+expected_team_id = "483DWKW443"
+
+vendor = "Jamf-Concepts"
+homepage_url = "https://github.com/Jamf-Concepts/blueshift"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.jamf.blueshift"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfblueshift.png"
+logo_sha256 = "039fba39a0d5d1b6141afc5d872a1b55910ddd01eb3c6c241994b4f33925d830"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "30e761a8ac084b90c03e7c786d2ed310340d5f7975960e32fdfc6bc7c76f955f"
+
+[download_url]
+universal = "https://github.com/Jamf-Concepts/blueshift/releases/download/v1.8.2/Blueshift-1.8.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/Jamf-Concepts/blueshift/releases/latest"
+json_pointer = "/tag_name"

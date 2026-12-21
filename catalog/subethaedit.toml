@@ -1,0 +1,25 @@
+id = "subethaedit"
+name = "SubEthaEdit"
+install_path = "/Applications/SubEthaEdit.app"
+installer_type = "zip"
+expected_team_id = "S76GCAG929"
+
+vendor = "Subethaedit"
+homepage_url = "https://subethaedit.net/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+bundle_id = "de.codingmonkeys.SubEthaEdit.MacFULL"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/subethaedit.png"
+logo_sha256 = "e4da7da55346078415ee5d95b1345b4fd28b2ac388447b146b9bbf7c7cdb637d"
+sha256_universal = "11f9cce3e33988a912f9c1df085ebd0d58b65fc856dc7806041b70bcd30c5043"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://subethaedit.net/Releases/SubEthaEdit-5.2.4.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/subethaedit.json"
+json_pointer = "/version"

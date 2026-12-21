@@ -1,0 +1,25 @@
+id = "sococo"
+name = "Sococo"
+install_path = "/Applications/Sococo.app"
+installer_type = "dmg"
+expected_team_id = "MR43LR5EJ4"
+
+vendor = "Sococo"
+homepage_url = "https://app.sococo.com/a/download"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "com.electron.sococo"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sococo.png"
+logo_sha256 = "e130146fe02946c40fd4854df6f5618ae9c55515192506cc852bb633dcb3b933"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "5f98f143fbbde959f35cb6d5fb3bab7caa5ec1659452fa5e82e5b306355f033a"
+
+[download_url]
+universal = "https://s.sococo.com/rs/client/mac/sococo-client-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sococo.json"
+json_pointer = "/version"

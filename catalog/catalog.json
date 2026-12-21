@@ -2082,6 +2082,34 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "aquamacs",
+        "name": "Aquamacs",
+        "bundle_id": "org.gnu.Aquamacs",
+        "install_path": "/Applications/Aquamacs.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/aquamacs.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/aquamacs-emacs/aquamacs-emacs/releases/download/aquamacs-3.6/Aquamacs-3.6.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "DTBC5BX3L9",
+        "sha256_universal": "463ff60fffdd4e3c5d234b4aee3eaa1c91c286806cc32179f90ed2c2a52328d0",
+        "blocking_processes": [],
+        "vendor": "Aquamacs",
+        "homepage_url": "https://aquamacs.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aquamacs.png",
+        "logo_sha256": "5d2d12fec1b3d64e162f0cdbf811a50a67b70240d1101b5251d2e1a0b52c1366",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "aquaskk",
         "name": "aquaskk",
         "bundle_id": "jp.sourceforge.inputmethod.aquaskk",
@@ -3723,6 +3751,34 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "bugdom",
+        "name": "Bugdom",
+        "bundle_id": "io.jor.bugdom",
+        "install_path": "/Applications/Bugdom.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/bugdom.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/jorio/Bugdom/releases/download/1.3.4/Bugdom-1.3.4-mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "RVNL7XC27G",
+        "sha256_universal": "9797091290e29336e74f8d3692589acd5accc53bccf085e6aeb8636552349644",
+        "blocking_processes": [],
+        "vendor": "Itch",
+        "homepage_url": "https://jorio.itch.io/bugdom",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bugdom.png",
+        "logo_sha256": "f9e03f85e036693c20dfdc4a2caddd01bf88202ef248fc97bd080e102f2db75d",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "bunch",
         "name": "Bunch",
         "bundle_id": "com.brettterpstra.Bunch",
@@ -4524,6 +4580,34 @@
           "communication",
           "chat",
           "voip"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "cisdem-document-reader",
+        "name": "Cisdem DocumentReader",
+        "bundle_id": "com.cisdem.documentreader",
+        "install_path": "/Applications/Cisdem Document Reader.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/cisdem-document-reader.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.cisdem.com/cisdem-documentreader.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5HGV8EX6BQ",
+        "sha256_universal": "ebf9da0c531959c2dacc798523040eb8cb8a4178a712fc82fb971625c67e0726",
+        "blocking_processes": [],
+        "vendor": "Cisdem",
+        "homepage_url": "https://www.cisdem.com/document-reader-mac.html",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cisdem-document-reader.png",
+        "logo_sha256": "959a0da02e138df75c880714981ace147f027ab5aab46008eb9637e4d2a893cf",
+        "category": "productivity",
+        "tags": [
+          "productivity"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
@@ -6536,6 +6620,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "dockside",
+        "name": "Dockside",
+        "bundle_id": "com.hachipoo.Dockside",
+        "install_path": "/Applications/Dockside.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/dockside.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/PrajwalSD/Dockside/releases/download/v2.9.49/Dockside.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "8T2DC9NRXS",
+        "sha256_universal": "8b264953a84cafb123db157412b1901a7c09b6fbeb8ab9d8cf7755f1b07b0c6b",
+        "blocking_processes": [],
+        "min_os": "13.0",
+        "vendor": "Hachipoo",
+        "homepage_url": "https://hachipoo.com/dockside-app",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockside.png",
+        "logo_sha256": "31ec5e8948416e290ac012263cb6095fbdf79e582581d1a302610485a03cc341",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "doubao",
         "name": "Doubao",
         "bundle_id": "com.bot.pc.doubao",
@@ -7065,6 +7179,36 @@
           "hardware"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "elgato-studio",
+        "name": "Elgato Studio",
+        "bundle_id": "com.elgato.studio",
+        "install_path": "/Applications/Elgato Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/elgato-studio.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://edge.elgato.com/egc/macos/estm/release/ElgatoStudio-2.1.0.2482.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Y93VXCB8Q5",
+        "sha256_universal": "e787dfa8b75afb43e024c466c5087ba8058a2af560951c22723e86f2ab8d4574",
+        "blocking_processes": [],
+        "min_os": "15.0",
+        "vendor": "Elgato",
+        "homepage_url": "https://www.elgato.com/ww/en/s/downloads",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/elgato-studio.png",
+        "logo_sha256": "0200ac7d0d91e6fb763470e4ea36d9dfbcc525984e779702500cbd7853fd741b",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-21"
       },
       {
@@ -7774,6 +7918,36 @@
         "relaunch_apps": [
           "Firefox"
         ],
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "firefox-developer-edition",
+        "name": "Firefox Developer Edition",
+        "bundle_id": "org.mozilla.firefoxdeveloperedition",
+        "install_path": "/Applications/Firefox Developer Edition.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/firefox@developer-edition.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://download-installer.cdn.mozilla.net/pub/devedition/releases/163.0b6/mac/en-US/Firefox%20163.0b6.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "43AQ936H96",
+        "sha256_universal": "24f3beff3434712a2af9ca2876544b0bed96353fdaa5bffc036fcdce30721b07",
+        "blocking_processes": [],
+        "vendor": "Mozilla",
+        "homepage_url": "https://www.mozilla.org/firefox/developer/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firefox-developer-edition.png",
+        "logo_sha256": "9ca1349ae47616bf10f6ac3ca542ef48e54434a1ca98e8c5bef90743f0334e67",
+        "category": "browser",
+        "tags": [
+          "browser"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-21"
       },
       {
@@ -9082,6 +9256,35 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "google-web-designer",
+        "name": "Google Web Designer",
+        "bundle_id": "com.google.WebDesigner",
+        "install_path": "/Applications/Google Web Designer.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/google-web-designer.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.google.com/webdesigner/mac/shell/googlewebdesigner_mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "sha256_universal": "177da082e2200f286d090e3ffbab12ca23bd1c7b3099072978b44874ae08e73a",
+        "blocking_processes": [],
+        "vendor": "Google",
+        "homepage_url": "https://www.google.com/webdesigner/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-web-designer.png",
+        "logo_sha256": "dc3bf67dcec4daea85778bb3fbfad827b0473cef57a0e48352e2111c6592809a",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "design"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "gotiengviet",
         "name": "GoTiengViet",
         "bundle_id": "com.trankynam.GoTiengViet",
@@ -10081,6 +10284,37 @@
           "developer-tools",
           "http",
           "debugging"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "hubstaff",
+        "name": "Hubstaff",
+        "bundle_id": "com.netsoft.Hubstaff",
+        "install_path": "/Applications/Hubstaff.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/hubstaff.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://app.hubstaff.com/download/12554-standard-mac-os-x-1-9-10-release/dmg?architecture=arm64",
+          "x86_64": "https://app.hubstaff.com/download/12554-standard-mac-os-x-1-9-10-release/dmg?architecture=x86_64"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "24BCJT3JW2",
+        "sha256_arm64": "29001d2694fddc86ad5ab6f5465737845b189fec4d56c1322732da3441fae430",
+        "sha256_x86_64": "0aa2e4379481a0f3a1896773b029a51ede8f41d1c1eff76b8ede7b264c165b14",
+        "blocking_processes": [],
+        "vendor": "Hubstaff",
+        "homepage_url": "https://hubstaff.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hubstaff.png",
+        "logo_sha256": "737d7c1c4d048a8e1ff2028d2b39bc168b1690f865b4b86a6b3a542b934840bc",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
@@ -12118,6 +12352,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "lastpass",
+        "name": "LastPass",
+        "bundle_id": "com.lastpass.lastpassmacdesktop",
+        "install_path": "/Applications/LastPass.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/lastpass.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.cloud.lastpass.com/mac/LastPass.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "N24REP3BMN",
+        "sha256_universal": "e57596149e25c5edc4f4997e12b553f1e02b790824cc9cf6ef3f270b5488ef8e",
+        "blocking_processes": [],
+        "vendor": "Lastpass",
+        "homepage_url": "https://www.lastpass.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lastpass.png",
+        "logo_sha256": "45011245c187fa6c53a615ff606f2ee256f176f16bcf52fdf47ed9805ce55829",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "password-manager"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "latest",
         "name": "Latest",
         "bundle_id": "com.max-langer.Latest",
@@ -13477,6 +13741,34 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "marathon-infinity",
+        "name": "Classic Marathon Infinity",
+        "bundle_id": "org.bungie.source.MarathonInfinity",
+        "install_path": "/Applications/Classic Marathon Infinity.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/marathon-infinity.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-20260930/MarathonInfinity-20260930-Mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "E8K89CXZE7",
+        "sha256_universal": "5feafec20d974b25f89b515006ba5c6d73e95de1c8f6725b6d4f44b375a8015e",
+        "blocking_processes": [],
+        "vendor": "Lhowon",
+        "homepage_url": "https://alephone.lhowon.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/marathon-infinity.png",
+        "logo_sha256": "19a140e572e5d717f3a8f7d6fb4b5061941c59075af5ab699689b08f9ef8d4e3",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "markdown-preview",
         "name": "Markdown Preview",
         "bundle_id": "sh.pluk.md-preview",
@@ -14151,6 +14443,34 @@
           "midi"
         ],
         "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "mighty-mike",
+        "name": "Mighty Mike",
+        "bundle_id": "io.jor.mightymike",
+        "install_path": "/Applications/Mighty Mike.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mighty-mike.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/jorio/MightyMike/releases/download/v3.0.2/MightyMike-3.0.2-mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "RVNL7XC27G",
+        "sha256_universal": "7643e45f480ef148655ab76790b8fa5b7688f041bf174244f8741e285e6092d9",
+        "blocking_processes": [],
+        "vendor": "Itch",
+        "homepage_url": "https://jorio.itch.io/mightymike",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mighty-mike.png",
+        "logo_sha256": "a7ba37481d4849387ada0e69f858520113bdde695d26706190036d9cf8250bbe",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
         "last_verified_at": "2026-12-21"
       },
       {
@@ -15102,6 +15422,34 @@
           "developer-tools",
           "database",
           "mysql"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "nanosaur",
+        "name": "Nanosaur",
+        "bundle_id": "io.jor.nanosaur",
+        "install_path": "/Applications/Nanosaur.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/nanosaur.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/jorio/Nanosaur/releases/download/v1.4.4/Nanosaur-1.4.4-mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "RVNL7XC27G",
+        "sha256_universal": "fac89eae8f51d3b4462e6aae1c858f017ed7b2738b4d8a99852933b1d5d7dc12",
+        "blocking_processes": [],
+        "vendor": "Itch",
+        "homepage_url": "https://jorio.itch.io/nanosaur",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nanosaur.png",
+        "logo_sha256": "545bad943ea0ff26be0bfb29226b8bbf1c39d9532bbe57130349cc86b88834d6",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
@@ -16156,6 +16504,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "omnioutliner",
+        "name": "OmniOutliner",
+        "bundle_id": "com.omnigroup.OmniOutliner6",
+        "install_path": "/Applications/OmniOutliner.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/omnioutliner.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.4.1.dmg"
+        },
+        "installer_type": "dmg",
+        "install_mode": "update_only",
+        "expected_team_id": "34YW5XSRB7",
+        "sha256_universal": "9750f93ec6e3ea66c53e1d41b89674b33777cb55cba74e64f1a51d6bf74f4cd8",
+        "blocking_processes": [],
+        "vendor": "Omnigroup",
+        "homepage_url": "https://www.omnigroup.com/omnioutliner/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnioutliner.png",
+        "logo_sha256": "5b02de4b530243701593da3e7ce3502d8856e8542311a4077b7e5531cf0b5026",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "omniplan",
         "name": "OmniPlan",
         "bundle_id": "com.omnigroup.OmniPlan4",
@@ -16433,6 +16811,38 @@
           "ai"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "open-video-downloader",
+        "name": "Open Video Downloader",
+        "bundle_id": "com.jelleglebbeek.youtube-dl-gui",
+        "install_path": "/Applications/Open Video Downloader.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/open-video-downloader.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/jely2002/youtube-dl-gui/releases/download/app-v3.2.1/Open.Video.Downloader_3.2.1_aarch64.dmg",
+          "x86_64": "https://github.com/jely2002/youtube-dl-gui/releases/download/app-v3.2.1/Open.Video.Downloader_3.2.1_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4YH4NYX6B6",
+        "sha256_arm64": "865e22e21c432bb779f547dd42a70815324745299059e7188b6d82f64eca4b15",
+        "sha256_x86_64": "1b202fe7123aa8408265c1ba795b734019feacbf179de081f9ca154b02ec37d1",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/jely2002/youtube-dl-gui",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/open-video-downloader.png",
+        "logo_sha256": "bf8047fc147d620d83cf1a0402103d315f0659e4436ec5aab0faaf79f3a5b9fa",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-21"
       },
       {
@@ -17231,6 +17641,36 @@
         "tags": [
           "productivity",
           "notes"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "pcoipclient",
+        "name": "PCoIP Client",
+        "bundle_id": "com.teradici.pcoipclient",
+        "install_path": "/Applications/PCoIPClient.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/pcoipclient.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://dl.anyware.hp.com/pcoip-client/raw/names/pcoip-client-dmg/versions/26.05.7/pcoip-client_26.05.7.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "RU4LW7W32C",
+        "sha256_universal": "cc3818bea13d7b9de7bafa756a2497c988729f088c30523df2ee61637a32fc2a",
+        "blocking_processes": [],
+        "min_os": "14.0",
+        "vendor": "Hp",
+        "homepage_url": "https://anyware.hp.com/find/product/hp-anyware",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pcoipclient.png",
+        "logo_sha256": "daa860af484873e1dc9b8b05a478a0168927c7567c1635a50d77f19009418c44",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "remote-desktop"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
@@ -19338,6 +19778,37 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "retrobatch",
+        "name": "Retrobatch",
+        "bundle_id": "com.flyingmeat.Retrobatch",
+        "install_path": "/Applications/Retrobatch.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/retrobatch.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://flyingmeat.com/download/Retrobatch-2.4.1.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "WZCN9HJ4VP",
+        "sha256_universal": "36d18c815292156351a94d9a22b67c7e342156e9b7411d019e0b4c401dc82de5",
+        "blocking_processes": [],
+        "min_os": "12.0",
+        "vendor": "Flyingmeat",
+        "homepage_url": "https://flyingmeat.com/retrobatch/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/retrobatch.png",
+        "logo_sha256": "950e8b57a327c84063917003ad0d8b07fd7e42daaf24ceafa6a89b0240ff577a",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "image-editing"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "rhino-app",
         "name": "Rhino 8",
         "bundle_id": "com.mcneel.rhinoceros.8",
@@ -19483,6 +19954,37 @@
           "utility"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "rive",
+        "name": "Rive",
+        "bundle_id": "app.rive.editor",
+        "install_path": "/Applications/Rive.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/rive.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://releases.rive.app/macos/0.9.1224/Rive.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "NJ3JMFUNS9",
+        "sha256_universal": "ec25cdcede317d02d5438637515cf97f6607a6d50b8e1e7476188a1415084771",
+        "blocking_processes": [],
+        "min_os": "12.0",
+        "vendor": "Rive",
+        "homepage_url": "https://rive.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rive.png",
+        "logo_sha256": "ec05217253d9ef1128e744e26de2dc7ea1a1226dfd70855e929aa5b781e2d177",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "design"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-21"
       },
       {
@@ -20512,6 +21014,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "sizeup",
+        "name": "SizeUp",
+        "bundle_id": "com.irradiatedsoftware.SizeUp",
+        "install_path": "/Applications/SizeUp.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/sizeup.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://www.irradiatedsoftware.com/downloads/SizeUp_1.7.4.zip"
+        },
+        "installer_type": "zip",
+        "install_mode": "update_only",
+        "expected_team_id": "GVZ7RF955D",
+        "sha256_universal": "5f2e9514627c0dc867ece0665fef790f01f3874d7765cc459e3a7676b78a02cf",
+        "blocking_processes": [],
+        "vendor": "Irradiatedsoftware",
+        "homepage_url": "https://www.irradiatedsoftware.com/sizeup/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sizeup.png",
+        "logo_sha256": "b4e81a02097a3663f4cdb8f575ff32d03d8c709d8aec0ec80e339003d338bbb3",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "sketch",
         "name": "Sketch",
         "bundle_id": "com.bohemiancoding.sketch3",
@@ -20847,6 +21379,34 @@
         "tags": [
           "utility",
           "screenshot"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "sococo",
+        "name": "Sococo",
+        "bundle_id": "com.electron.sococo",
+        "install_path": "/Applications/Sococo.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/sococo.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://s.sococo.com/rs/client/mac/sococo-client-mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MR43LR5EJ4",
+        "sha256_universal": "5f98f143fbbde959f35cb6d5fb3bab7caa5ec1659452fa5e82e5b306355f033a",
+        "blocking_processes": [],
+        "vendor": "Sococo",
+        "homepage_url": "https://app.sococo.com/a/download",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sococo.png",
+        "logo_sha256": "e130146fe02946c40fd4854df6f5618ae9c55515192506cc852bb633dcb3b933",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
@@ -21532,6 +22092,36 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-17"
+      },
+      {
+        "id": "subethaedit",
+        "name": "SubEthaEdit",
+        "bundle_id": "de.codingmonkeys.SubEthaEdit.MacFULL",
+        "install_path": "/Applications/SubEthaEdit.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/subethaedit.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://subethaedit.net/Releases/SubEthaEdit-5.2.4.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "S76GCAG929",
+        "sha256_universal": "11f9cce3e33988a912f9c1df085ebd0d58b65fc856dc7806041b70bcd30c5043",
+        "blocking_processes": [],
+        "vendor": "Subethaedit",
+        "homepage_url": "https://subethaedit.net/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/subethaedit.png",
+        "logo_sha256": "e4da7da55346078415ee5d95b1345b4fd28b2ac388447b146b9bbf7c7cdb637d",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "ai"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "sublime-merge",
@@ -22866,6 +23456,37 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-19"
+      },
+      {
+        "id": "thinlinc-client",
+        "name": "ThinLinc Client",
+        "bundle_id": "se.cendio.tlclient",
+        "install_path": "/Applications/ThinLinc Client.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/thinlinc-client.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://www.cendio.com/downloads/clients/tl-4.21.0_4588-client-macos.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "PHUT6TWL4H",
+        "sha256_universal": "e398bce58c233fc6626fc0ace72e467f313d21082734d8839d552a3124427ec6",
+        "blocking_processes": [],
+        "min_os": "13.0",
+        "vendor": "Cendio",
+        "homepage_url": "https://www.cendio.com/thinlinc/what-is-thinlinc/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thinlinc-client.png",
+        "logo_sha256": "c5a0d1b1bb6dba8f8630f9c79a4d8d7ff08f7b0454b051a52e5e248f100354e2",
+        "category": "remote_access",
+        "tags": [
+          "remote-access",
+          "remote-desktop"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "thonny",
@@ -24547,6 +25168,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "vpn-tracker-365",
+        "name": "VPN Tracker 365",
+        "bundle_id": "com.vpntracker.365mac",
+        "install_path": "/Applications/VPN Tracker 365.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/vpn-tracker-365.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://download.equinux.com/files/other/VPN%20Tracker%20365%20-%2026.9.98.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "MJMRT6WJ8S",
+        "sha256_universal": "dcb2b0e6b347e3ede033cd0bf1cfc4d77f57bcb5c579af1760844ed40600d330",
+        "blocking_processes": [],
+        "vendor": "Vpntracker",
+        "homepage_url": "https://vpntracker.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vpn-tracker-365.png",
+        "logo_sha256": "00877c281e0452f0a07d0702f0b732634533b993ede537a98770343868abfb15",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "vs-code",
         "name": "Visual Studio Code",
         "bundle_id": "com.microsoft.VSCode",
@@ -25454,6 +26105,38 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "wwdc",
+        "name": "WWDC",
+        "bundle_id": "io.wwdc.app",
+        "install_path": "/Applications/WWDC.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/wwdc.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/insidegui/WWDC/releases/download/7.5/WWDC_v7.5-1044.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "8C7439RJLG",
+        "sha256_universal": "539aead52153a6decde115ba75f5a60848cbbdbd7bca3472347e5fc9d449d20c",
+        "blocking_processes": [],
+        "min_os": "12.0",
+        "vendor": "Wwdc",
+        "homepage_url": "https://wwdc.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wwdc.png",
+        "logo_sha256": "c936df6be5846ef17b3f4a8e5ee3c18b34d67ccbb009ed9a65d7e8d239dff336",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "video"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "xattred",
         "name": "xattred",
         "bundle_id": "co.eclecticlight.xattred",
@@ -26234,6 +26917,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-21T12:44:10.319222Z",
-  "ml_dsa_65": "be8ce09258f1150cd0bd7ed80f185b06251d2d945a111a5d9729882c0c5b2debbdfba9220f765a015683010c1052ce6c9d6faaa708b62246b0bc6b8db3e3d691460d0f94431ddf1ed8392c4d4f6072d2eebe9f19331a134b43f92375c58d0f27cb45a6f564feaf5b70fdcf62e9172990830f98e25331aa30d01446ae75ec92e92494ff7522493a1222f660652b3dba0d42faec46fb85ec35bef7a713918173701ca18ae8ba46385adf9302e6513e4204c21de0f35f2cbbd0f0348a2322da1f523d99227fa65311eeffe11d82060167c4491d452807f7436ddc2a0e136af3b782d4ffc04b6da4ccc62498b36148f014d8f0604804e067ae89b851300c2a3ef59646eaef9df2141a672bc79406e3e271bc1723779dd86340d0fb4b0940a01547bfa9e4a4a9e76e937ea2ce5b10d0d3cb0b722ded4723278ca1739498babf5345ee45cabfa90431dc19ea365719156d829543886d85a8e61c41fb4224c42e9f85547776c2c9df5ecf764820cd721f76e9e54c3e2b10c05a8d0b22cd52fca61b44b7004a9331d4dde8d9961ae1a8643950f4a499e853954e48c21c4fbb5e84231585b0aad380ef3401f7ada3f2ede84f8b63119e0de0cf462c09a2886472411de41dc62dee9324ca5d6c2ff54d126ea2bee39251926942305dfb88aa7bd2a84ac1f0e91298540b94b4a724c0562e41bb1e2e5483317602b53e31e552c70d28f6bd6d65b5f31b2e7462c957dd4230633353ca7e405ae66d4e94d8b3b662593e8bd405acbdb4c7f606952d7dcd7ce961c3f40f52a218ecba20d47d3e4004262e46439ec5c79578e95794f4c54ae4f2863bc6f89fe35f5dd110ac18051dd20b8ddbed3335e6ca8ca17f48767e04847bbcd29c2c6d68e2cfbb22b6fbd6d22d6aae56b3ac7b75ea90383c8a9192b4417229714f5822b6a9f4ecd0e426e2bcdc5221dd990d54ce74c46c259d4758369fab08dea921bc20a534647e48d53dfd6d4f93bdceb36f3bbe55ef806638a9b16380946cd5e12e1c64055cdd7811448c677e3f46d407a42fb997d033ce44b4f6f5290ad6c9ad09ddd515029fd0c41f4363ce0d3d94a66244ee163a07d3442a39080ca7f336913d6ca41314c09e6740879669cae48e8956fedbb00a5277eee1f063ba93bca412de00bbdd820d135fc489bad3864aa8c3a2688d33eb8def7ce01596646504b30c5c14b427b3e3ede13ef07c4c0e6c8fb37a84daa020c8c494902ed01aac4b2ba983ef47ddacd01f8c77857f824e5fd31fcfc41d5573a235e89bf48cda94ecc16685d461506377bd6e9df9c4040b14cf97eb92702a711b10c35d49e9d3398ccefff0e7de081fc550f21c3a244f6f0fb9d4128f99fdedc19fe749b1b1f07f59237d52cee28b6c496cc2176ca65eda2d34d9e01663e029bfa56edd7ca3d3a30d3c05809d56086732faeec6e00e8f05162be5e6b2b5a2e276e1234ee1f7392743d75d544c2f6bc891aff1c8d2ff626674bbc6c06b59e8546577b1a26ea3f91f734b32a5cb208c158eb4b7a03ca5131ace4550c3b26376a4452b27f9ba13ba56baa617a2c316d6b1b819c12f5fcc0087c3aa3a24f87caca93211f5f2e143c953ca895cf09ddbab1667a1f13273158b18f3f6b819f5c163f2ee057af38ad712d8982eb18331e6ea5e08b994511055c09890f682b19129435422ae47d61926d7b062046f8614fa49762f99f5e445e3fe9de8cc091cb86e17a9b17c0ff89bdf6453c2fb03db342c868df000175494845a5c2dab7acaa175791ec13d2b6b9f568909928728d784bcfd6eb47f949ae8ed1b28be16a0a14d6131638b1fad145dae6a995a9c5aec9f4b6adcaad28d0b03b90611ee443b2033b57d6a24ee428a4c978ee2dedb19a82383b8ad2d9ce57db2e482508dca4cca701363aec919ca8af68c383a8b0b2cf00eefec242b69797dc4ec879d41033e058584b1adfcabd93c6392096b393996cceebef558c0e49b3a31b71e34042a4a007c11e6b08a6d4406e797387baebab90ec72204af13b2c22be4a283724dbeaf8347ae32c243a1cc0f5a04f4dbe45b20da91d55e411d37cc673c588b9868957d8049cb6e126224e85fcd7006e6e122fb89ca4b1b4af292f0c6ef3046bb66d12e7ab2e287e1b7db72640820993147e491827030fea41fae2d35798ba84a0614a6011ce185877ca2de8dd76a55d61e50641599e4be87b25d9d2a3fefcdb753427721dc1e64b3c15c993cedb27a3274f722c7f5e68cbad3d5064ff9e3cb904cace4b873e0b73633ebad14b1f7721b26807438c5a0ade171f455bf7050bf49007ce9a1b8034048b11ce534a9038ed522da1d15fd64dd2f56f92e6b7bbb95b0d2033cfd4e42d9090462d1bc7e6eecc64e1ff0510aa32907ee933c25a6e16b49fa2ba8c89c0ee27298eb21069d908efb810e6732981a6a3de0f2e70da1fe541309313a9481cc1b64daa55da25bee0e6128fdf9569a656d7082b9e8d9f65d1b562e4de6969adae14271c5a764a8e6128b104dd9d34bc9cc2269faa95b418698ed3f848036075575fb3aa1e8ac6078fb888f922f8987171cebe3dfe2aeee4f3fb3ee0410cecabd4615db9ba8aee9778bb7fb7d5c0da7a5673582d807bf76a2215e9e29d6f064f5591a68d6594c76f2eeda1437e2c1ee13e57f00ae2d4191f5c31998d7a5023ed22140e308ce7e54e97d2dd049228e7148d2b2491a305f108cdf585bd6614bbdf5a125483730395387f237357458c471c2fdb9e835f5a1e8e4ba3175593b726e69fde9358def7f9d47223b9b702c48ba745ccd6e3ea3a456b8dbc23648ec51ecb7a2b552aa4b083abc38523854edf4d5e16f5d27c8320251e62d6ea56c96541c1a2c49c31b26108dc841b75a2a20b1c0ee0d3c4e7fdf275cc9fd0d9e37f400497d854cdd4a6be86c82891f505ae9855c4780be077b1043ff1279efd63944c75ffa07d030bf29912988273841a20c09a3eeea87fe3667aa62968262718ac10904b2b83425ad7bc8f0b70eaceb1ad81aff2c875ce4d98aea94e98f0fc691ca153fd998b473f42a890fc6b4373d5a1e1733dd5a509855b18295cb24f442dfa3c7835561f0db0077778dadab24d61db6240677af3f69cf30464cc172a20bc1f973cc3b0dad2fd6457082efd6694db369fd8438e6370b2d8dfc637c7471fda99fa835ae7eaa217c124a70f411683d13c903ed90913322ea17eb4dbd6ba3236ddee118b816de3aea9885b3c84439bfb55832b602fa1a97820ca14129a3ce96ae5d19f89426cdc66721748f680b4c4944a88dc7247c20e537037e0c61de844d518bd77f21a2176a7d23c4de91378e983678c5371e8085786801217826852a99eebfc40f2d5b2c274fbd98875c8131d5f461fe1a8b57b2e9df4ae1e1d5e426edc565d96878ac54fc76794bfc9c335660c01459f4e7208b8ff5801eb1edfdd9f32d1516e2f598727235bd91d7f54d9b2fc52674a38d9ee99742ff3af745c7cf6a21d33200edd6858ae6198f288554f586635417f8c240fdbcfab2f5034da5b97669b74550b2922ccb2e59c1c4b131f5e829e4f556f94e99a899961d9e3bd703ac7268f03872095ce476aac05cd46b859f519f75f3f62cf082b1e0b2d93c4920327e5f0d9be2b6c155bbabc329d6a0752f8357b0e5947852c836cd102fc01ac59bceb87a9a77429f1cb1d79a733b1bb7f6f58cfd95ab9bf25fb17976f5d35db0feb13125acd6261a633d383de9343d67e6244a7ae29275dad0ac4bde9dbc4460d82ac635884d7012cb921a9f0d48f4bb635e2a01b664ec02c42d77783a184ed18a91d089d86ff59bdccc6fb2d4566752b6620555a79ed9aa1e778479deacbf774b4e7dba1656b9c9f35c6dbde5c35d0e78439061a9f25d65aaf6b2b7f8a934c735e6c865afef606e0f66109e17abad54eeb2f7ec02ecf86878ca87307e8361bc7da512d598ec60dcb741da5f4d776c8df5127b6981ae83ea856871cfe44dfd76bb865eee8481df192ed7bf2931a5a33452694611030961d9f79d2c17985b94b75f057a618776f666a7aab3fc9f500853875b8634fd64a17ba2b69f831d64729f08c7b6a5ad2d87d4e1c214028fd6c2c8ddb5e2b533f1aabc737ab9980834cbf5ab5f1304c0fa16779557229299607bce6f618827b48842ba0c45551406130281c650cbda734c5d659a342a3f968d35b48bb09b375af96f7f7c37021d1502778356aaed261aa9d00e0486760f2446be803e8f087262fdfbf0d165f8c80c7db1b648e295ea13f77d3ccb17b0b59a174002bd32ba5b36df6e092669df42a0c7f21ec5d3d33d2bef07185d6ef3cb633bc9c6ddce4e070f8b55a168ba61b712fec5991f28919a691ed7af893bffd7b01153777821809c388c6c2668d0f99b62bf780a4342ee2e4358e54ac75cf8f111f16953342496514d806e022eb12e4d5e1eef9b18e8ad14350bac3769fd21acfa62058ea6ac0be236fd5290138220c77babbb87c7ec800e38c4c8dd2df80185b35e2214b1a6a7c16a76ea7cca567ce40792b404fc16d3b4d032f1de0a963918d3e8cdaa12bf3c99049c0a32d416e7b7b3eabcdc0a0c39b865c8a9bcdb6170c7859b17ba8cbbc2258889a7b3b4c6c8233e4f657d0b38e3eced1e1f283625263e4c95c6ccd2f41e37445b6168a2abd3fa0000000000000000000000000000080d12161f29"
+  "generated_at": "2026-12-21T12:50:34.787269Z",
+  "ml_dsa_65": "238540623de66749cd0ddd1430762dbdb00f2d719ec59328b11d4dc31a7f099c1bd6f44c8ae3be38abb9a757b4a08994ef77d3767c55e9e10c3e1c902ac8a2c74fd51dba91b9cde2dde0f8544b5f163b8747809ca195b53bae264fca73e12cc3088b15cdbcef6d6adea86191bbda11d39267e87aceb2f41970b74b771594c3ef47e6c4bd38241830f32bbb92ba46ac208cf8d9e2321be12c14652bf65761f0e6d983d1643681c75ca6c96f123655d3091a85ba0c99b88f2c6d1ce0dc7be9e4c6c70e700fe7482e273a82adb02ff561caa2bb3cea2de5200d2e2340c274c1aacdc6458730c760fb618e65ae4c19ff00e834f8923de0163b3ea1a737a371269041f29b1e3bd7749918408c5f20793c965adb38413f390286a9a7764db109f2996ac499c7da552533532762f82c8a53f75c5c7ab51bfd0ff09aa158aafbbacf81479db024768d6000bf5909819178ed3407d875213f138b95c0973431727f7b97ddaab4c379d3b7bd7f1797420a9d850abc59d961a86153cc17d4f2572932559ee640136cba3ffe3f4e117fce4bd1d2e6ec2fe1360cf67847238c3e2781258088538e3cad90c904ab119c30dab0e949494cac2e8f862b5256946e2c817c61268927dff38324686de07ea4abaefd2eb7b982066c5ec9998187953da41d748e56dac04bceb95562d02957365f23a0b4a4a46d52e54c29cbd31b3479bcaeb3ab481e34812208bf8132916975798c4f1719961da41eea058c3034f69d2cc257bb336ef9393694d3a6407c0f552adef0c68b1d9dd115e039ad137d0798e2d151fd5794d2abedd0a09f0451fa34eab01ed9e537b13640f60184505c6e37aef8f7e6df0c2dfa823f19584815cb09485bb554f08a2376e20754e2ad6b8d66449d308b13bb2e5a8f141041c5435ec5f412b25597d61673d8e57550339105a7f9a0ac7088a707560043830992514c431be97a84326959c06b984c48d4cd3362ee6680fd1192992226dab61750d2ac0edf336d8a527521166bda0a9d8e4a896a9abebaf50379e9f8d3321a1b335970e60b795e69bbf83719a2ca7bc2b53b255effb21da8fdea7a5f5bf15228d2e2d92f6bfc107bf41c95d8d1f67dc1163a63b9aedfec97f64f566869099f34e910c613c2341289c61ca43724c7ba15b3e12103605aef550028f2a5793b1af23a8485b2c5b2f9487ac015de1a9a49908c6b630e4bbadb64233e429b25f5a80217e343d4fb7390d10b1a6d9cc22ab8fee68d654914976dda7ca270ae3e0dfb8041325a7b681e57f6f4bfd58f55718ac9da361715f7e626e5c303d6c991980613b57b1e6ca84e65fe2fa0d002e50cad9f640f18417b7520a5dd2c7246c88807f8637f652fceb0208d34ab254132184693c6e3ff38d410461c2de8614c970d4dd61264335c97c630d67dd3e8b562842a2da950ba33c7ba3d7477d7240b93b775fe7b9f4e18918a82767c6c930af69ca760e953152b7af98d697bcc1a8e2c41de654b5e2f3cce55a6955bdd02d9e4367c7fbeb9836948d99355010b24e3b68f6033a4d7ff873fb1b941665d9a59fdaa2accef242e469164c0f31b30f22e76cf5ac77cac219342ee78e3f32d28f8d52a17496c05c9c3a705a6865a2d38e433006b3fdac587c97ea6cc6e09bf10e077173c9c0b7db302d68511afc4e1c1bea0919edc2da9a7a15afea3cb4d3f776447289b10abdc81bd2434681cb528ccf856dfa617a6f5c2870562299fcbea7c2c1dd203478752364557d1bd01209e39b6f9e241c01cd188316f2092375b1ec179cb8a818201a23821754b9c4613beaae15c881e200597e1e0ef4259d950fd5652b5055b12035c14cb54c76c27ef2c91e8a904d4c3bbe47e73966e54594e88be591a3f5a2d2a2e9a3026d00ad501bea3a64610c34d4b044d645e69a4f87cfe4e3f6798e70bb2d7f7d31395bacfb75f1cc5f786c90be450f108539ba5b5263eb71dc7db90ed82b72c4b5fc360a3e01e2ba829006674345473361792534a9b3f7fb4a14c72fac51cbfad5cd7d31a6c9ee64fe9772e8ea9fb9c5662fa1c524e2f23aea547e5a71c5cc0098b167861d489ab3e9a5509b0a604c6b5cfbac572ebee1fbf33f35535a37457017252cb3a4b5d672fd1dc5d6f452c9655098cf74a5f2d59e6ad3efe4da34fa413024bc0737cdbd3a90e83259c43f5b9da281a025410180fecc9a14aa28e0683381e1a5ee58d88666d11d894500846d85313cc95f2bce16b3504759133c18136f11cc95593509fcec558b1e36ae9ebb7dcec89bbe543c97babc57ac4a74de3e172c08c512a44061a014adb6debca4fc74be55dd177ac26c5be06bad7dcef2fb8524cb1e2928b7b9392071897f9b58e74b0f18dab0e67aa14ae77c75fcc5ae2d29c9a9c56b7a48481da4297eb0cbd8ec17b0684195db59c1daa26be11c069f2aa72d64dd46d61a6747b2d3c3cf80cb3eaab11dc9224886d7356bd5ca75dc7a6ea6211db7be9b584f5ab7e6a25c294dfedce61bfe25702d632593da7012beaf1b4787ac015626ba94c6448ac5bb0b1dedf0124c08f1e1494fd5a77cdb0674cc0f1139cb8fe19b0bd35610515ee84d17d64f9be58755ca2adfc213e00e86452a03b2d7fb5b6fc8e05ca7f10eb0d37f27d21627ea6b3095f6f23ef276f6fb8a973c67118cde70a4d25423589a274435f2a90e0e2a5364c6bf11846794ef92deb925d694b02c14fc5c3a42e12dce8ddfb20ea00a2eb770f655870cb7f0ecc5b49fc1563115f2dda503ec4e041fc4f7892dd3de74fe76aeae7d80501bfe11c8e4f1847e695d5acac7170ede304456427c620983c692b5043c76e70bc20c0e23129e2661d3ed9f98b977ec75074232117635d08019cf4cb6411a7a3bc60bd2b1c5cbb4735c5c3e2d04620bc95f92152ad0c1db627b5e0c731aea8f48c04b70243330ceeeee0af132bf1fb788cb2706ecfdcda395e273200fe356e0135c890c4385bd8157b3b6f80003e47e27f6607010287ffd04016825166711c71f4abbe8ecbd3c39836e76fc674e12c935032c8057d6f7e1f551c5e6bdc925a5253ca5a70d2f58abc2885381ce8b4132b531f7e7703c8ebeb937eee0d65a55a6278ea5b1bf5255bfce52cdceb92a5ee3af7da1c95d4e55dc3ed898ecb9a67d27eb49380e4462a9886dc063a0239e97f431d3ea455564de5d1b100e611fd9608006e42f614517dfb1b6fe49325ce1c9bd0b127477cb5ad22d308050b05eee2e2949413400b31fb2afb4c3112fb0f5839daae50b1003d605433314fa3e3f6c37c4c1b97e642643f112d2d0c4bc0b81ab98f59ce841cd5c122e9478a5cb2b40e73a552b793217893c7b30b91703b343d9d60a2a27edce0fccaf70b0f1be606237092a9b61ed15321c0744efe2e9db3f3a0fc88e92642de25b131523cc81edf14d64a7888fd004397daf32e3be36afcb73f982373d59076adbc3fb451763b1bc4409cdb85aaa3f3d0cfef861394bdc666d5d1367fddf062c95a5ed934b2f764ce5b6d838e8545010b1a016a543052dc89b59af27ecc18835563f36b03f5599f4e0c9e30b03f8f99de01ac0e4982a7c71bfbae5b6d86805a1a10469b9ef94cfc25b160dd6357a3677dc893659238d158dfa01ea6569a4f8fd4bb2086d1af7162a9726ae9f99d4a8430ff5e788907fb6c40da326d1301caca87094b9d1ea49846c8a9c613d5c572f98f48b27d3718cbd158f4d1a804e4aff0b1736e75bcaaae6eb7baa70f86297e804977fff54c4ee129e2e28dc35635fff0fa59538cad35eeceef15f7d63beb20024d09048ed45e8627047e5a2931fa887fcca8355761806a20d20103a0153d830b09fbdac8a5e4729fed079113e885e4e7226a83cc1e198df02cad6ec49b7c620d5306201b049359e16dd8fcc60c36ade02d98cc80754c46f4db86c12f3d7d2e38f7b2621604bf916fe817163e74c5ca4642c24a1c5d2e184088f44131e28b0c5e8a69e444178aae516c8bed5b545b779905bed0605b7c55a18b4b80eec247d84b7ff8a375c650b94666802792f7ff61bb9db3aaf26aa6e45f468f0e236f87d0b784b73ab81ce90e09359ef63f84a3ae7e2dc1e48013a6bccac5925d83a57fd36e56d1c4be1519381684ffff395638c16fa4b53ddf27d5021dc5e3fc13146c220e32746218da714d3e6e410dcaacfe5253607fde7ce33c8822ab1651c1c9d8e3326b9ddced6d22dd3861f7d7a819a903219c9480a8546b6a1a630f8ada09ffe133e135993a7d6f9fae213844716138c75c38cfc952a5124bd80efeae72eb4fe92800a396f7250c504a0d02079f68956c26a56c37813c97d056505789dcb04e9cf743b82fda36515fd737f812b9d9b1a3cdae874482b4f8436dd1ecec7c8b86d7e45cccac8d2ac05532cc303c96bec2e1c380860a78d090762ffeeeb824941e5fc0a3a06399576b39aeb90d0e7d2475cf0d2604f9171cf6ef00a341d1e80ee99f434af44a4e566627a8c3c79559808c6f1690464ac48701fa317fbcebb507163baede2a91837ab70e8742f5c3b8a4562b1c14a4375e622ecfbc704d78e4653b0dcb35c6472f7fbae0d1cb597358d06a042744b5510bfaa0b5de3d063d345892dd1e3e40415d70727bb0b4e4f70415485b6075767f823b44889397c9cae15787b2c6f22963686a9da9b6c0c1000000000000000004101921262f"
 }

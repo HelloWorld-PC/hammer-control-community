@@ -1,0 +1,27 @@
+id = "dockside"
+name = "Dockside"
+install_path = "/Applications/Dockside.app"
+installer_type = "dmg"
+expected_team_id = "8T2DC9NRXS"
+
+min_os = "13.0"
+vendor = "Hachipoo"
+homepage_url = "https://hachipoo.com/dockside-app"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.hachipoo.Dockside"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockside.png"
+logo_sha256 = "31ec5e8948416e290ac012263cb6095fbdf79e582581d1a302610485a03cc341"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "8b264953a84cafb123db157412b1901a7c09b6fbeb8ab9d8cf7755f1b07b0c6b"
+
+[download_url]
+universal = "https://github.com/PrajwalSD/Dockside/releases/download/v2.9.49/Dockside.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/dockside.json"
+json_pointer = "/version"

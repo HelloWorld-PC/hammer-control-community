@@ -1,0 +1,26 @@
+id = "firefox-developer-edition"
+name = "Firefox Developer Edition"
+install_path = "/Applications/Firefox Developer Edition.app"
+installer_type = "dmg"
+expected_team_id = "43AQ936H96"
+
+vendor = "Mozilla"
+homepage_url = "https://www.mozilla.org/firefox/developer/"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+bundle_id = "org.mozilla.firefoxdeveloperedition"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firefox-developer-edition.png"
+logo_sha256 = "9ca1349ae47616bf10f6ac3ca542ef48e54434a1ca98e8c5bef90743f0334e67"
+sha256_universal = "24f3beff3434712a2af9ca2876544b0bed96353fdaa5bffc036fcdce30721b07"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://download-installer.cdn.mozilla.net/pub/devedition/releases/163.0b6/mac/en-US/Firefox%20163.0b6.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/firefox@developer-edition.json"
+json_pointer = "/version"
+leading_version = true

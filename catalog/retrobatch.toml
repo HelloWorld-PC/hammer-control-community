@@ -1,0 +1,26 @@
+id = "retrobatch"
+name = "Retrobatch"
+install_path = "/Applications/Retrobatch.app"
+installer_type = "zip"
+expected_team_id = "WZCN9HJ4VP"
+
+min_os = "12.0"
+vendor = "Flyingmeat"
+homepage_url = "https://flyingmeat.com/retrobatch/"
+category = "utility"
+tags = ["utility", "image-editing"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.flyingmeat.Retrobatch"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/retrobatch.png"
+logo_sha256 = "950e8b57a327c84063917003ad0d8b07fd7e42daaf24ceafa6a89b0240ff577a"
+sha256_universal = "36d18c815292156351a94d9a22b67c7e342156e9b7411d019e0b4c401dc82de5"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://flyingmeat.com/download/Retrobatch-2.4.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/retrobatch.json"
+json_pointer = "/version"

@@ -1,0 +1,25 @@
+id = "cisdem-document-reader"
+name = "Cisdem DocumentReader"
+install_path = "/Applications/Cisdem Document Reader.app"
+installer_type = "dmg"
+expected_team_id = "5HGV8EX6BQ"
+
+vendor = "Cisdem"
+homepage_url = "https://www.cisdem.com/document-reader-mac.html"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+bundle_id = "com.cisdem.documentreader"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cisdem-document-reader.png"
+logo_sha256 = "959a0da02e138df75c880714981ace147f027ab5aab46008eb9637e4d2a893cf"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "ebf9da0c531959c2dacc798523040eb8cb8a4178a712fc82fb971625c67e0726"
+
+[download_url]
+universal = "https://download.cisdem.com/cisdem-documentreader.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cisdem-document-reader.json"
+json_pointer = "/version"

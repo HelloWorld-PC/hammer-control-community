@@ -1,0 +1,24 @@
+id = "marathon-infinity"
+name = "Classic Marathon Infinity"
+install_path = "/Applications/Classic Marathon Infinity.app"
+installer_type = "dmg"
+expected_team_id = "E8K89CXZE7"
+
+vendor = "Lhowon"
+homepage_url = "https://alephone.lhowon.org/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+bundle_id = "org.bungie.source.MarathonInfinity"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/marathon-infinity.png"
+logo_sha256 = "19a140e572e5d717f3a8f7d6fb4b5061941c59075af5ab699689b08f9ef8d4e3"
+sha256_universal = "5feafec20d974b25f89b515006ba5c6d73e95de1c8f6725b6d4f44b375a8015e"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-20260930/MarathonInfinity-20260930-Mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/marathon-infinity.json"
+json_pointer = "/version"

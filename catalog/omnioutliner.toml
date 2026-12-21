@@ -1,0 +1,26 @@
+id = "omnioutliner"
+name = "OmniOutliner"
+install_path = "/Applications/OmniOutliner.app"
+installer_type = "dmg"
+expected_team_id = "34YW5XSRB7"
+
+install_mode = "update_only"
+vendor = "Omnigroup"
+homepage_url = "https://www.omnigroup.com/omnioutliner/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.omnigroup.OmniOutliner6"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnioutliner.png"
+logo_sha256 = "5b02de4b530243701593da3e7ce3502d8856e8542311a4077b7e5531cf0b5026"
+sha256_universal = "9750f93ec6e3ea66c53e1d41b89674b33777cb55cba74e64f1a51d6bf74f4cd8"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.4.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/omnioutliner.json"
+json_pointer = "/version"

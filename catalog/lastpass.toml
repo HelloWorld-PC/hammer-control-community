@@ -1,0 +1,26 @@
+id = "lastpass"
+name = "LastPass"
+install_path = "/Applications/LastPass.app"
+installer_type = "dmg"
+expected_team_id = "N24REP3BMN"
+
+vendor = "Lastpass"
+homepage_url = "https://www.lastpass.com/"
+category = "security_agent"
+tags = ["security", "password-manager"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.lastpass.lastpassmacdesktop"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lastpass.png"
+logo_sha256 = "45011245c187fa6c53a615ff606f2ee256f176f16bcf52fdf47ed9805ce55829"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "e57596149e25c5edc4f4997e12b553f1e02b790824cc9cf6ef3f270b5488ef8e"
+
+[download_url]
+universal = "https://download.cloud.lastpass.com/mac/LastPass.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/lastpass.json"
+json_pointer = "/version"

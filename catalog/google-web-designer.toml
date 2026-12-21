@@ -1,0 +1,25 @@
+id = "google-web-designer"
+name = "Google Web Designer"
+install_path = "/Applications/Google Web Designer.app"
+installer_type = "dmg"
+expected_team_id = "EQHXZ8M8AV"
+
+vendor = "Google"
+homepage_url = "https://www.google.com/webdesigner/"
+category = "productivity"
+tags = ["productivity", "design"]
+channel = "stable"
+bundle_id = "com.google.WebDesigner"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/google-web-designer.png"
+logo_sha256 = "dc3bf67dcec4daea85778bb3fbfad827b0473cef57a0e48352e2111c6592809a"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "177da082e2200f286d090e3ffbab12ca23bd1c7b3099072978b44874ae08e73a"
+
+[download_url]
+universal = "https://dl.google.com/webdesigner/mac/shell/googlewebdesigner_mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/google-web-designer.json"
+json_pointer = "/version"

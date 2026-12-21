@@ -1,0 +1,24 @@
+id = "microsoftremotehelp"
+name = "Microsoft Remote Help"
+install_path = "/Applications/Microsoft Remote Help.app"
+installer_type = "pkg"
+expected_team_id = "UBF8T346G9"
+install_mode = "update_only"
+vendor = "Microsoft"
+category = "utility"
+tags = ["remote-access", "support"]
+channel = "stable"
+
+bundle_id = "com.microsoft.remotehelp"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftremotehelp.png"
+logo_sha256 = "49050a43cd9e1cfa9301822899fdf233ce52492779e0aa766da4fe1ad7bbf0dd"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "9199369e1351d9c2796d7b86946aa76d9aef2e832128121537a96357b9a0ee8a"
+
+[download_url]
+universal = "https://aka.ms/downloadremotehelpmacos"
+
+[version_source]
+type = "redirect_header"
+url = "https://aka.ms/downloadremotehelpmacos"

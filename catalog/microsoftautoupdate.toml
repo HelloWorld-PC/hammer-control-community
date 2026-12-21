@@ -1,0 +1,24 @@
+id = "microsoftautoupdate"
+name = "Microsoft AutoUpdate"
+install_path = "/Applications/Microsoft AutoUpdate.app"
+installer_type = "pkg"
+expected_team_id = "UBF8T346G9"
+install_mode = "update_only"
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "updater"]
+channel = "stable"
+
+bundle_id = "com.microsoft.autoupdate2"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftautoupdate.png"
+logo_sha256 = "071b3f31899a5a31e806f11441189779c2c220b3b06be2f64c46e261b23c9c64"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "1c46ce6153986c9edc72c247d49c46ead0aa7553680ac00611bd6ec7b93c6445"
+
+[download_url]
+universal = "https://go.microsoft.com/fwlink/?linkid=830196"
+
+[version_source]
+type = "redirect_header"
+url = "https://go.microsoft.com/fwlink/?linkid=830196"

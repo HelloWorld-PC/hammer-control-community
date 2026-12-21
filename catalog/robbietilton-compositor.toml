@@ -1,0 +1,25 @@
+id = "robbietilton-compositor"
+name = "Compositor"
+install_path = "/Applications/Compositor.app"
+installer_type = "dmg"
+expected_team_id = "3E4X3B9Z9T"
+
+vendor = "Robbietilton"
+homepage_url = "https://robbietilton.com/compositor"
+category = "utility"
+tags = ["utility", "photo"]
+channel = "stable"
+min_os = "26.0"
+
+bundle_id = "com.wonderassembly.compositor"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/robbietilton-compositor.png"
+logo_sha256 = "2643dca502599f373b9cd6e3746a2ce350f3ad4521e511d23911ebd2f496680b"
+sha256_universal = "88cf83fc9ba33f4bfc4cf559c1cbb8999ea3c7d7eb50e73bb1149e9b42e65d31"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/robbietilton/Compositor/releases/download/v1.9.5/Compositor.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/robbietilton-compositor.json"
+json_pointer = "/version"

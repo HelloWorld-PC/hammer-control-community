@@ -1,0 +1,27 @@
+id = "nvidia-geforce-now"
+name = "NVIDIA GeForce NOW"
+install_path = "/Applications/GeForceNOW.app"
+installer_type = "dmg"
+expected_team_id = "6KR3T733EC"
+
+vendor = "Nvidia"
+homepage_url = "https://www.nvidia.com/en-us/geforce-now/download/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "com.nvidia.gfnpc.mall"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nvidia-geforce-now.png"
+logo_sha256 = "7889ca8521c1d7f45b222986f7d32c01ebcb688a2aa4830fca5c89aadb6692ba"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "a44f84ee09793152e4a9597388659ec66a507e948a3cca4dff16d6cc717d076a"
+
+[download_url]
+universal = "https://download.nvidia.com/gfnpc/GeForceNOW-release.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/nvidia-geforce-now.json"
+json_pointer = "/version"

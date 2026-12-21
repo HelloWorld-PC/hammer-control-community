@@ -1,0 +1,26 @@
+id = "fluidvoice"
+name = "FluidVoice"
+install_path = "/Applications/FluidVoice.app"
+installer_type = "dmg"
+expected_team_id = "V4J43B279J"
+
+vendor = "Altic"
+homepage_url = "https://altic.dev/fluid"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+min_os = "15.0"
+
+bundle_id = "com.FluidApp.app"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fluidvoice.png"
+logo_sha256 = "a9729d470f0b0706865b2b7613dd0a0289fa31680f2496b4b5c8c388b2417266"
+sha256_universal = "4abc0e150f6b6f80279bac6c1a64fa523ebc0e3bcbb1c692621a4b6b5853da19"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/altic-dev/FluidVoice/releases/download/v1.6.15/Fluid-oss-1.6.15.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fluidvoice.json"
+json_pointer = "/version"

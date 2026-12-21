@@ -1,0 +1,26 @@
+id = "bluebubbles"
+name = "BlueBubbles"
+install_path = "/Applications/BlueBubbles.app"
+installer_type = "dmg"
+expected_team_id = "WPV275H8W7"
+
+vendor = "Bluebubbles"
+homepage_url = "https://bluebubbles.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.BlueBubbles.BlueBubbles-Server"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bluebubbles.png"
+logo_sha256 = "9a4a6fffaf0cae69d4411fbbfce9a7ef2a3453aa2716169ada9e9bbe667b9493"
+sha256_arm64 = "923b562d2c945e7bb587576902f39af1456ec746b041090a397296e0786d5d43"
+sha256_x86_64 = "6858a914e3d2e7fd40b1ecf5d24ea4789ea0e33af6b3ad2bf1a940e090abff57"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://github.com/BlueBubblesApp/bluebubbles-server/releases/download/v1.9.12/BlueBubbles-1.9.12-arm64.dmg"
+x86_64 = "https://github.com/BlueBubblesApp/bluebubbles-server/releases/download/v1.9.12/BlueBubbles-1.9.12.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/bluebubbles.json"
+json_pointer = "/version"

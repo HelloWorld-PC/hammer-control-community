@@ -1,0 +1,23 @@
+id = "remotixagent"
+name = "Acronis Cyber Protect Connect Agent"
+install_path = "/Applications/AcronisCyberProtectConnectAgent.app"
+installer_type = "pkg"
+expected_team_id = "ZU2TV78AA6"
+vendor = "Acronis"
+category = "utility"
+tags = ["remote-access", "remote-desktop", "agent"]
+channel = "stable"
+
+bundle_id = "com.nulana.rxagentmac"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/remotixagent.png"
+logo_sha256 = "972ac2a0ba91506226af840d7bf2ebbd079894c17e0597d206c6e3aa0e704526"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "708ffdf9e2b3ba5d857169bb1573afba85b006cb2e49c6fd8698b4e6f27e4752"
+
+[download_url]
+universal = "https://go.acronis.com/AcronisCyberProtectConnect_AgentForMac"
+
+[version_source]
+type = "redirect_header"
+url = "https://go.acronis.com/AcronisCyberProtectConnect_AgentForMac"

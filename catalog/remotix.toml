@@ -1,0 +1,23 @@
+id = "remotix"
+name = "Acronis Cyber Protect Connect"
+install_path = "/Applications/AcronisCyberProtectConnect.app"
+installer_type = "dmg"
+expected_team_id = "ZU2TV78AA6"
+vendor = "Acronis"
+category = "utility"
+tags = ["remote-access", "remote-desktop"]
+channel = "stable"
+
+bundle_id = "com.nulana.remotixmacwild"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/remotix.png"
+logo_sha256 = "0f5a11bc21a4ef4ec4e0dcaa6cc6ceed464b0709e492ab3861715005c841db09"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "56b8d3f281279fbc9a6aadb0462d205f2c194f64d9a69d4f1b420f825cdcec24"
+
+[download_url]
+universal = "https://go.acronis.com/AcronisCyberProtectConnect_ForMac"
+
+[version_source]
+type = "redirect_header"
+url = "https://go.acronis.com/AcronisCyberProtectConnect_ForMac"

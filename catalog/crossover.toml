@@ -1,0 +1,25 @@
+id = "crossover"
+name = "CrossOver"
+install_path = "/Applications/CrossOver.app"
+installer_type = "zip"
+expected_team_id = "9C6B7X7Z8E"
+
+vendor = "Codeweavers"
+homepage_url = "https://www.codeweavers.com/products/crossover-mac/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "com.codeweavers.CrossOver"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/crossover.png"
+logo_sha256 = "38d61e34a76476ee852f6aecb357ac0db9e7a8e4f9849fac38cea151c4155724"
+sha256_universal = "8688e0848c4e5f79f1cc351cb52d32447da00c6c00cfd3b4bb2d164d44589a26"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://media.codeweavers.com/pub/crossover/cxmac/demo/crossover-26.3.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/crossover.json"
+json_pointer = "/version"

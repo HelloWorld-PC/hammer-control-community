@@ -1,0 +1,24 @@
+id = "aleph-one"
+name = "Aleph One"
+bundle_id = "org.bungie.source.AlephOne"
+install_path = "/Applications/Aleph One.app"
+installer_type = "dmg"
+expected_team_id = "E8K89CXZE7"
+
+blocking_processes = ["Aleph One"]
+vendor = "Aleph One"
+category = "utility"
+tags = ["utility", "game", "open-source"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aleph-one.png"
+logo_sha256 = "d64e8fe81531e595f9864ba95ab19e37b6fc61de02e64de72752a9ea274860df"
+sha256_universal = "5029dd771344a76a9897b17e4726c071292c8168d655c6a7fda10076b618f464"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-20260930/AlephOne-20260930-Mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/aleph-one.json"
+json_pointer = "/version"

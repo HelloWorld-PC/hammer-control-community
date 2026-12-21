@@ -1,0 +1,27 @@
+id = "arctic"
+name = "Arctic"
+bundle_id = "video.hedge.Arctic.Mac"
+install_path = "/Applications/Arctic.app"
+installer_type = "zip"
+expected_team_id = "A43D9X8EYU"
+
+min_os = "12.0"
+self_updating = true
+blocking_processes = ["Arctic"]
+vendor = "Hedge"
+category = "utility"
+tags = ["utility", "video", "storage", "media"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/arctic.png"
+logo_sha256 = "c0c08ed0a5d1000ded8c134e198731d4157a694cf30dcdfce75336df304d1ed9"
+sha256_universal = "286529c474b2ae5660fa5649aa00878513389100ce0b4677d98197d7ecc274f6"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://updates.hedge.video/arctic/macos/updates/production/Arctic_20261118164300_v26.2.0b76/Arctic-76.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/arctic.json"
+json_pointer = "/version"
+leading_version = true

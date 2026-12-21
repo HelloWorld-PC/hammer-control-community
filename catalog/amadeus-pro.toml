@@ -1,0 +1,27 @@
+id = "amadeus-pro"
+name = "Amadeus Pro 3"
+bundle_id = "com.HairerSoft.AmadeusPro3"
+install_path = "/Applications/Amadeus Pro 3.app"
+installer_type = "zip"
+expected_team_id = "FWDH9W45C2"
+
+min_os = "13.0"
+blocking_processes = ["Amadeus Pro 3"]
+vendor = "HairerSoft"
+category = "utility"
+tags = ["utility", "audio", "editing"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amadeus-pro.png"
+logo_sha256 = "9d6d33691560467aec3b69c4cca741e109f9a1689f86a617106ec1b9ffeca7cb"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "119ef7fa66939f6ebb26dd794230ac5e76ee9f2faaa41800602562a219de0647"
+
+[download_url]
+universal = "https://s3.amazonaws.com/HairerSoftPublic/AmadeusPro3/AmadeusPro.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/amadeus-pro.json"
+json_pointer = "/version"

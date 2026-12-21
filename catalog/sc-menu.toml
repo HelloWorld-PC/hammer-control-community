@@ -1,0 +1,25 @@
+id = "sc-menu"
+name = "SC Menu"
+bundle_id = "com.ttinc.sc-menu"
+install_path = "/Applications/SC Menu.app"
+installer_type = "dmg"
+expected_team_id = "2WUMX954UB"
+
+min_os = "14.0"
+blocking_processes = ["SC Menu"]
+vendor = "ttinc"
+category = "utility"
+tags = ["utility", "menu-bar"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sc-menu.png"
+logo_sha256 = "64db34a6c4a8d32ba392cbee5010ada8b0debc5244278b4708b447703343008a"
+sha256_universal = "482341d649c72d13c8ee266456325e74e498bc848c7f6af03609549d022aaff3"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/boberito/sc_menu/releases/download/2.2/SC_Menu.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sc-menu.json"
+json_pointer = "/version"

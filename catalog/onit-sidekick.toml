@@ -1,0 +1,26 @@
+id = "onit-sidekick"
+name = "Sidekick"
+bundle_id = "inc.synth.onit.sidekick"
+install_path = "/Applications/SideKick.app"
+installer_type = "dmg"
+expected_team_id = "N975558CUS"
+
+min_os = "14.0"
+self_updating = true
+blocking_processes = ["SideKick"]
+vendor = "Onit"
+category = "productivity"
+tags = ["productivity", "ai", "assistant"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onit-sidekick.png"
+logo_sha256 = "735750eaedb27688092723ac96500449aabffc5054a0a57ae937d391ff303470"
+sha256_universal = "1aaeee17ffb4b05ca2a9168a2319dd9b4d31f485868433a858acfda86a23a4d8"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/synth-inc/onit/releases/download/v3.0/SideKick-3.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/onit-sidekick.json"
+json_pointer = "/version"

@@ -1,0 +1,25 @@
+id = "raspberry-pi-imager"
+name = "Raspberry Pi Imager"
+install_path = "/Applications/Raspberry Pi Imager.app"
+installer_type = "dmg"
+expected_team_id = "8RDZTRXE62"
+
+vendor = "Raspberrypi"
+homepage_url = "https://www.raspberrypi.com/software/"
+category = "browser"
+tags = ["browser", "image-editing"]
+channel = "stable"
+min_os = "14.0"
+
+bundle_id = "com.raspberrypi.rpi-imager"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/raspberry-pi-imager.png"
+logo_sha256 = "befd536a104371dc13b8c9affe6762c5413495b6c4a7dbc035c91d72ef580a37"
+sha256_universal = "3632c03a55bf31a3d061ce344a70f4bdd5a86104e01605fae4ec2e6a8001a8b8"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/raspberrypi/rpi-imager/releases/download/v2.1.0/imager_2.1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/raspberry-pi-imager.json"
+json_pointer = "/version"

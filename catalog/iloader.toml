@@ -1,0 +1,25 @@
+id = "iloader"
+name = "iloader"
+install_path = "/Applications/iloader.app"
+installer_type = "dmg"
+expected_team_id = "42Q7QX86GV"
+
+vendor = "Iloader"
+homepage_url = "https://iloader.app/"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "me.nabdev.iloader"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/iloader.png"
+logo_sha256 = "1a15e55884d68a1db8d8ba8679bf12b68ea37cc6f39089cce6ed3ba4314fbfd5"
+sha256_universal = "248a6aab7d4815664d893af28bd1e191dadb7a0f0d4742e36eba019cfda7da47"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/nab138/iloader/releases/download/v2.4.5/iloader-darwin-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/iloader.json"
+json_pointer = "/version"

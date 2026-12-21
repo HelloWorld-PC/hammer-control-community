@@ -1,0 +1,25 @@
+id = "stirling-pdf"
+name = "Stirling PDF"
+install_path = "/Applications/Stirling PDF.app"
+installer_type = "dmg"
+expected_team_id = "8RGUXHA368"
+
+vendor = "Stirling"
+homepage_url = "https://stirling.com/"
+category = "productivity"
+tags = ["productivity", "pdf"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "stirling.pdf.dev"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/stirling-pdf.png"
+logo_sha256 = "9d64af4b8f33e891fe92a3a96b78e30e2c88f8a7c664c2f7fc83e706b60d257a"
+sha256_universal = "85934b9c98b0197eadc49f2780e4249b6223b23f4e1ad6c3fcea0668495a1e9c"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.2/Stirling-PDF-macos-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/stirling-pdf.json"
+json_pointer = "/version"

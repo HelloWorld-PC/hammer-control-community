@@ -1,0 +1,25 @@
+id = "prismlauncher"
+name = "Prism Launcher"
+install_path = "/Applications/Prism Launcher.app"
+installer_type = "zip"
+expected_team_id = "MZM5U2NVNH"
+
+vendor = "Prismlauncher"
+homepage_url = "https://prismlauncher.org/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "org.prismlauncher.PrismLauncher"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prismlauncher.png"
+logo_sha256 = "6b8e3d41ecb09fc0dea4ef85f32ca2beb591ba55e4d97797caaab4518f68a3bc"
+sha256_universal = "b39642404030a6200d3b064a5975a47c3dc32bc863e13554c46149a79d6b808b"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-macOS-12.0.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/prismlauncher.json"
+json_pointer = "/version"

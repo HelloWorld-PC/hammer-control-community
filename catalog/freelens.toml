@@ -1,0 +1,27 @@
+id = "freelens"
+name = "Freelens"
+install_path = "/Applications/Freelens.app"
+installer_type = "dmg"
+expected_team_id = "TFR6NT55MB"
+
+vendor = "Freelens"
+homepage_url = "https://freelens.app/"
+category = "developer_tool"
+tags = ["developer-tools", "kubernetes"]
+channel = "stable"
+min_os = "13.0"
+
+bundle_id = "app.freelens.Freelens"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/freelens.png"
+logo_sha256 = "202138839236b90b8b558663c290d3c0b732475603dd5a78d3f5b8502e24d7d0"
+sha256_arm64 = "d4e0155c429e828edd5c0fdd111e0dfd21810e638d2baac951a677f7d89e6300"
+sha256_x86_64 = "f283b3dea60206e0bc60b1941091aa63635a909d424e5fc89c2c115e2c3791b3"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-arm64.dmg"
+x86_64 = "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-amd64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/freelens.json"
+json_pointer = "/version"

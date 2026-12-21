@@ -1,0 +1,28 @@
+id = "wispr-flow"
+name = "Wispr Flow"
+install_path = "/Applications/Wispr Flow.app"
+installer_type = "dmg"
+expected_team_id = "C9VQZ78H85"
+
+vendor = "Wisprflow"
+homepage_url = "https://wisprflow.ai/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+min_os = "12.0"
+
+bundle_id = "com.electron.wispr-flow"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wispr-flow.png"
+logo_sha256 = "807f2819ed249c6a590dafc4a48f00ec15fd0d59ee69c30f48feb8c00c2b6aa7"
+sha256_arm64 = "9bfba698cd9b27caa7f438832bb1dcd9afe5298771ea0f95607870d7c16be6ac"
+sha256_x86_64 = "96267ec88dab6eaaccbc7bd364773795a9b0edde33d94c0062378dcbf5ee436d"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://dl.wisprflow.com/wispr-flow/darwin/arm64/dmgs/Flow-v1.6.1882.dmg"
+x86_64 = "https://dl.wisprflow.com/wispr-flow/darwin/x64/dmgs/Flow-v1.6.1882.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/wispr-flow.json"
+json_pointer = "/version"

@@ -1,0 +1,27 @@
+id = "vernier-spectral-analysis"
+name = "Vernier Spectral Analysis"
+install_path = "/Applications/Vernier Spectral Analysis.app"
+installer_type = "dmg"
+expected_team_id = "75WN2B2WR8"
+
+vendor = "Vernier"
+homepage_url = "https://www.vernier.com/product/spectral-analysis/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+min_os = "12.0"
+
+bundle_id = "Vernier.SpectralAnalysis"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vernier-spectral-analysis.png"
+logo_sha256 = "8ee8587a5485f7491f6905eea8d5c87ac0b93252e094747cd38200474f35bba2"
+sha256_universal = "afd7f5c5b62b4c989b08c0166af2f652c2843592dbd2c48386bef317872da554"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://software-releases.graphicalanalysis.com/sa/mac/release/Vernier-Spectral-Analysis-5.1.0-2993.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vernier-spectral-analysis.json"
+json_pointer = "/version"
+leading_version = true

@@ -1,0 +1,25 @@
+id = "asymmetrickeygenerator"
+name = "AsymmetricKeyGenerator"
+install_path = "/Applications/AsymmetricKeyGenerator.app"
+installer_type = "dmg"
+expected_team_id = "89H83DPVB8"
+
+vendor = "binance"
+homepage_url = "https://github.com/binance/asymmetric-key-generator"
+category = "utility"
+channel = "stable"
+tags = ["utility"]
+bundle_id = "asymmetric-key-generator"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/asymmetrickeygenerator.png"
+logo_sha256 = "a7bd7fb3f1c684a5d0cb75669e093e5f7b7e73be7fff61528be47fa877c39472"
+last_verified_at = "2026-12-21"
+sha256_universal = "a2f6baee7e4aa7aad079debef7c22efeed303e3a5050f71f17bdf70850eb93fb"
+published_at = "2026-11-02"
+
+[download_url]
+universal = "https://github.com/binance/asymmetric-key-generator/releases/download/v1.1.8/AsymmetricKeyGenerator-v1.1.8-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/binance/asymmetric-key-generator/releases/latest"
+json_pointer = "/tag_name"

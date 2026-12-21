@@ -1,0 +1,27 @@
+id = "cytoscape"
+name = "Cytoscape"
+install_path = "/Applications/Cytoscape.app"
+installer_type = "dmg"
+expected_team_id = "35LDCJ33QT"
+
+vendor = "cytoscape"
+homepage_url = "https://github.com/cytoscape/cytoscape"
+category = "utility"
+channel = "stable"
+tags = ["utility"]
+bundle_id = "com.install4j.5211-3645-3154-2580.750"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cytoscape.png"
+logo_sha256 = "a0dd255c95d9e2d6f820649196bb9f98844ba31f5bbe19704a2e68564d7c4840"
+last_verified_at = "2026-12-21"
+sha256_arm64 = "0182e1551e19ba332c76e673bf618f2106f5655c8b2e1b09deb1706d2bc35a0d"
+sha256_x86_64 = "9efd8f93e6ad97c90ae9baa647cfe3b5a4b81cb80e4286cc927b5cf731d137ac"
+published_at = "2026-09-29"
+
+[download_url]
+arm64 = "https://github.com/cytoscape/cytoscape/releases/download/3.10.5/Cytoscape_3_10_5_macos_aarch64.dmg"
+x86_64 = "https://github.com/cytoscape/cytoscape/releases/download/3.10.5/Cytoscape_3_10_5_macos_x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/cytoscape/cytoscape/releases/latest"
+json_pointer = "/tag_name"

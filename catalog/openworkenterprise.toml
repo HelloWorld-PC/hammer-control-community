@@ -1,0 +1,27 @@
+id = "openworkenterprise"
+name = "OpenWork Enterprise"
+install_path = "/Applications/OpenWork Enterprise.app"
+installer_type = "dmg"
+expected_team_id = "F5DJWB4CCV"
+
+vendor = "different-ai"
+homepage_url = "https://github.com/different-ai/openwork"
+category = "utility"
+channel = "stable"
+tags = ["utility"]
+bundle_id = "com.differentai.openwork"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openworkenterprise.png"
+logo_sha256 = "caaa7eae68bce228f5268f4b23b82549df4629cb1885c3dada38a25b2cb1d59f"
+last_verified_at = "2026-12-21"
+sha256_arm64 = "a09bf3de9af5499655843594cb640eada033825bece4265082dbb96afb4b445a"
+sha256_x86_64 = "2a282fb4422c36bc253741f9564f377780ecb6c42caef84b83ba739c422e6402"
+published_at = "2026-12-15"
+
+[download_url]
+arm64 = "https://github.com/different-ai/openwork/releases/download/v0.18.81/openwork-cloud-mac-arm64-0.18.81.dmg"
+x86_64 = "https://github.com/different-ai/openwork/releases/download/v0.18.81/openwork-cloud-mac-x64-0.18.81.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/different-ai/openwork/releases/latest"
+json_pointer = "/tag_name"

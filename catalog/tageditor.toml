@@ -1,0 +1,26 @@
+id = "tageditor"
+name = "Tag Editor"
+bundle_id = "com.amvidia.Tag-Editor-FS"
+install_path = "/Applications/Tag Editor.app"
+installer_type = "dmg"
+expected_team_id = "F2TH9XX9CJ"
+
+blocking_processes = ["Tag Editor"]
+vendor = "Amvidia"
+category = "utility"
+tags = ["utility", "audio", "tags"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tageditor.png"
+logo_sha256 = "6b43311ba04bf70e9c69a39ca9cfb700c090ba7502832ab79e3411abc6388f4b"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "fe431a6c354258eba585e30c522d053beb2b9324a8ed1a71b6f8a377f5d8e914"
+
+[download_url]
+universal = "https://amvidia.com/downloads/tag-editor-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/tageditor.json"
+json_pointer = "/version"
+leading_version = true

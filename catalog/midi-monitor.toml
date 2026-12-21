@@ -1,0 +1,25 @@
+id = "midi-monitor"
+name = "MIDI Monitor"
+bundle_id = "com.snoize.MIDIMonitor"
+install_path = "/Applications/MIDI Monitor.app"
+installer_type = "dmg"
+expected_team_id = "YDJAW5GX9U"
+
+self_updating = true
+blocking_processes = ["MIDI Monitor"]
+vendor = "Snoize"
+category = "utility"
+tags = ["utility", "audio", "midi"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/midi-monitor.png"
+logo_sha256 = "8dad43349c7b57799dc4e4029b6e660fb96cd0f3948bee7e359b0d29d0e8a307"
+sha256_universal = "6deea9673e2947c59ef4f2c57446366930989ea2688cc5d5b8265401a38a3971"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://www.snoize.com/MIDIMonitor/MIDIMonitor_1_5_4.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/midi-monitor.json"
+json_pointer = "/version"

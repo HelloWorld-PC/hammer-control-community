@@ -1,0 +1,26 @@
+id = "fellow"
+name = "Fellow"
+bundle_id = "com.electron.fellow"
+install_path = "/Applications/Fellow.app"
+installer_type = "dmg"
+expected_team_id = "2NF46HY8D8"
+
+min_os = "13.0"
+self_updating = true
+blocking_processes = ["Fellow"]
+vendor = "Fellow"
+category = "productivity"
+tags = ["productivity", "meetings", "notes"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fellow.png"
+logo_sha256 = "dd5f52260575e5ce5778323027b720ac086565beaaa8678550aa6ce1a364a319"
+sha256_universal = "bdc96f91256f32ab15451bfd81b0955219dc99bb25afeadfe78e1da60ecd3692"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://cdn.fellow.app/desktop/5.7.37/darwin/stable/universal/Fellow-5.7.37-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fellow.json"
+json_pointer = "/version"

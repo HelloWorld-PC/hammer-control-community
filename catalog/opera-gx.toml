@@ -1,0 +1,26 @@
+id = "opera-gx"
+name = "Opera GX"
+install_path = "/Applications/Opera GX.app"
+installer_type = "dmg"
+expected_team_id = "A2P9LX4JPN"
+
+vendor = "Opera"
+homepage_url = "https://www.opera.com/gx"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+min_os = "13.0"
+
+bundle_id = "com.operasoftware.OperaGX"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/opera-gx.png"
+logo_sha256 = "7cc6da2eef686b66b8706032e7908b7ab5086355eed1846fd6e79d5fb9e1b895"
+sha256_universal = "4b9e1c1f3e5fa906ef94501f8db5d108c88fa84d5587c15060e4b209431e70c0"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://get.geo.opera.com/pub/opera_gx/142.0.6098.52/mac/Opera_GX_142.0.6098.52_Setup.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/opera-gx.json"
+json_pointer = "/version"

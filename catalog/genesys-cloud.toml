@@ -1,0 +1,27 @@
+id = "genesys-cloud"
+name = "Genesys Cloud"
+install_path = "/Applications/Genesys Cloud.app"
+installer_type = "dmg"
+expected_team_id = "9U57N843V9"
+
+vendor = "Mypurecloud"
+homepage_url = "https://apps.mypurecloud.com/directory-mac/"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+min_os = "12.0"
+
+bundle_id = "com.inin.purecloud.directory"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/genesys-cloud.png"
+logo_sha256 = "51dd40aff777aea5dc14d8251d6181d85a84de3ce86954256eff488ce4a4de1b"
+sha256_universal = "7e0d15f157f7382a8e7e0db3e5382fe0a6328f7a461e3c9df11ef78b91ebf1a3"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://app.mypurecloud.com/directory-mac/build-assets/2.58.68-223/genesys-cloud-mac-2.58.68.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/genesys-cloud.json"
+json_pointer = "/version"
+leading_version = true

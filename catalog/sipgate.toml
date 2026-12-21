@@ -1,0 +1,26 @@
+id = "sipgate"
+name = "Sipgate"
+install_path = "/Applications/sipgate.app"
+installer_type = "zip"
+expected_team_id = "K4L4M6DD76"
+
+vendor = "Sipgate"
+homepage_url = "https://www.sipgate.de/app"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+min_os = "13.0"
+
+bundle_id = "com.sipgate.desktop"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sipgate.png"
+logo_sha256 = "f72c10fb7ff2dc0f1ec7800cd468874acbc880c98989f5cf0e33fd9ec9712333"
+sha256_universal = "252f5447260f08d14a17f14e4e8e468d33bc515086fa8b5d828f930f2b03ed99"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://s3-eu-central-1.amazonaws.com/desktop.download.sipgate.com/sipgate-2.46.2.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sipgate.json"
+json_pointer = "/version"

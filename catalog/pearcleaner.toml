@@ -1,0 +1,28 @@
+id = "pearcleaner"
+name = "Pearcleaner"
+install_path = "/Applications/Pearcleaner.app"
+installer_type = "zip"
+expected_team_id = "BK8443AXLU"
+
+vendor = "Itsalin"
+homepage_url = "https://itsalin.com/appInfo/?id=pearcleaner"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+min_os = "13.0"
+
+bundle_id = "com.alienator88.Pearcleaner"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pearcleaner.png"
+logo_sha256 = "19edd680f8bca089c27aa9c2d027e7de61c4941c67d6d7553ab1067dd0efab66"
+sha256_arm64 = "f4554e69e1179cfcd908873018423f2d7e2b588d3556cbecdd78788866d97aab"
+sha256_x86_64 = "17e71001ab6a8116378bf026e80344622fdcb37c2cc07ca06415ac70fccb1321"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://github.com/alienator88/Pearcleaner/releases/download/5.4.3/Pearcleaner-arm.zip"
+x86_64 = "https://github.com/alienator88/Pearcleaner/releases/download/5.4.3/Pearcleaner-intel.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/pearcleaner.json"
+json_pointer = "/version"

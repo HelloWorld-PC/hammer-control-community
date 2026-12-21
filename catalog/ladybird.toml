@@ -1,0 +1,26 @@
+id = "ladybird"
+name = "Ladybird"
+install_path = "/Applications/Ladybird.app"
+installer_type = "dmg"
+expected_team_id = "KQT83NTQL8"
+
+vendor = "Ladybird"
+homepage_url = "https://ladybird.org/"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+min_os = "14.0"
+
+bundle_id = "org.ladybird.Ladybird"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ladybird.png"
+logo_sha256 = "d519cfa00804273ab21a6fbd0eccea8395ed22991887d80bb7fd141aca95bf8f"
+sha256_arm64 = "7a7834b15ea0b2f65c9be26799f580efdae5d62b362d45bcf95695a949612b09"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://download.ladybird.org/macos/2026.51.1/ladybird-2026.51.1-macOS-arm64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ladybird.json"
+json_pointer = "/version"

@@ -1,0 +1,25 @@
+id = "reader"
+name = "Readwise Reader"
+install_path = "/Applications/Reader.app"
+installer_type = "dmg"
+expected_team_id = "QV36BMA4LN"
+
+vendor = "Readwise"
+homepage_url = "https://readwise.io/read/"
+category = "productivity"
+tags = ["productivity", "notes"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "io.readwise.read"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/reader.png"
+logo_sha256 = "b093300e27b7dc639a40cf4e9c862d717773bf0db188be00ccbd087255957c32"
+sha256_universal = "f90d47684236f7cf2b56959a6d68ab413c4fc4690ad959d8de594c1666c0e0d1"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/readwiseio/reader-desktop-releases/releases/download/reader-desktop-v0.1.3804/Reader_0.1.3804_universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/reader.json"
+json_pointer = "/version"

@@ -1,0 +1,29 @@
+id = "antigravity-ide"
+name = "Google Antigravity IDE"
+install_path = "/Applications/Antigravity IDE.app"
+installer_type = "dmg"
+expected_team_id = "EQHXZ8M8AV"
+
+vendor = "Antigravity"
+homepage_url = "https://antigravity.google/product/antigravity-ide"
+category = "developer_tool"
+tags = ["developer-tools", "ai"]
+channel = "stable"
+self_updating = true
+min_os = "12.0"
+
+bundle_id = "com.google.antigravity-ide"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/antigravity-ide.png"
+logo_sha256 = "71cf6d8d4725a026aa34d360af59926df2c1f76f0022fcf0ae9e49e9585dbbaa"
+sha256_arm64 = "567d707eab46ac554effe2aaa316a62294d41c185afec6ea342dc00ad87cd832"
+sha256_x86_64 = "f971d3a950f9ef0c647b7afbca2c56c4ce3b07b0c01cfdd377535e1d93f84882"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/darwin-arm/Antigravity%20IDE.dmg"
+x86_64 = "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/darwin-x64/Antigravity%20IDE.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/antigravity-ide.json"
+json_pointer = "/version"
+leading_version = true

@@ -1,0 +1,26 @@
+id = "missive"
+name = "Missive"
+install_path = "/Applications/Missive.app"
+installer_type = "dmg"
+expected_team_id = "PXGQRRXCJN"
+
+vendor = "Missiveapp"
+homepage_url = "https://missiveapp.com/"
+category = "communication"
+tags = ["communication", "chat"]
+channel = "stable"
+self_updating = true
+min_os = "13.0"
+
+bundle_id = "com.missiveapp.osx"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/missive.png"
+logo_sha256 = "b60bf6af81f8589b22268daafce7e0e423d26a947039d3a4335a9000d9c9da7a"
+sha256_universal = "12b59e67373fd180a6b64d7697ba76f34ee8afffee9010b358ff5979086e224f"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://downloads.missiveapp.com/11.41.0/Missive-11.41.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/missive.json"
+json_pointer = "/version"

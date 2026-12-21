@@ -1,0 +1,26 @@
+id = "mdmreportingtool"
+name = "MDM Reporting Tool"
+install_path = "/Applications/MDM Reporting Tool.app"
+installer_type = "pkg"
+expected_team_id = "HFUN8K236G"
+
+vendor = "MDMMagic"
+homepage_url = "https://github.com/MDMMagic/MDM-Reporting-Tool"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "au.mdmmagic.MDMReportingTool"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mdmreportingtool.png"
+logo_sha256 = "75b270b2780d31fc72b1679ff5cb9b41d2188268d0355fb100cbbbe95283af82"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "0708608dffd2bf74748a3db2645f6cd407ab31451cb74d49da43b79f471cf953"
+
+[download_url]
+universal = "https://github.com/MDMMagic/MDM-Reporting-Tool/releases/download/1.0.6/MDMReportingTool-1.0.6.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/MDMMagic/MDM-Reporting-Tool/releases/latest"
+json_pointer = "/tag_name"

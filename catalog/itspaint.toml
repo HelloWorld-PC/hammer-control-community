@@ -1,0 +1,26 @@
+id = "itspaint"
+name = "ItsPaint"
+install_path = "/Applications/ItsPaint.app"
+installer_type = "dmg"
+expected_team_id = "H87MY889P5"
+
+vendor = "joshlin2201"
+homepage_url = "https://github.com/joshlin2201/itspaint"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.joshlin.itspaint"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/itspaint.png"
+logo_sha256 = "0c60f8f880899046a8cf8283b7696dac600842d09906b005261b623e8ce2b6a2"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "560e1775290824a687f7ae2507e04c21a386fb65f2f5dc4d6976f4050addd081"
+
+[download_url]
+universal = "https://github.com/joshlin2201/itspaint/releases/download/v0.26.0-2/ItsPaint-0.26.0-2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/joshlin2201/itspaint/releases/latest"
+json_pointer = "/tag_name"

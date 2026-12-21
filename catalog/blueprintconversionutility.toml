@@ -1,0 +1,26 @@
+id = "blueprintconversionutility"
+name = "Blueprint Conversion Utility"
+install_path = "/Applications/Blueprint Conversion Utility.app"
+installer_type = "pkg"
+expected_team_id = "PU669FP3N7"
+
+vendor = "jawheelr"
+homepage_url = "https://github.com/jawheelr/Blueprint-Conversion-Utility"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.jawheelr.blueprintcreator"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/blueprintconversionutility.png"
+logo_sha256 = "646d872232f518feb08ca1dde638d027484e7245788285fd83cf02b21441b4f6"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "d3d2d6bbd5012cc3e85f51ed767364c1fbf4054161399dab76f091483aa0c78d"
+
+[download_url]
+universal = "https://github.com/jawheelr/Blueprint-Conversion-Utility/releases/download/v3.5.13/Blueprint-Conversion-Utility-3.5.13.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/jawheelr/Blueprint-Conversion-Utility/releases/latest"
+json_pointer = "/tag_name"

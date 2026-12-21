@@ -1,0 +1,26 @@
+id = "lowprofile"
+name = "Low Profile"
+install_path = "/Applications/Low Profile.app"
+installer_type = "dmg"
+expected_team_id = "7K3HVCLV7Z"
+
+vendor = "ninxsoft"
+homepage_url = "https://github.com/ninxsoft/LowProfile"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.ninxsoft.lowprofile"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lowprofile.png"
+logo_sha256 = "eaf6052de0c778dc23bfc373c5a8f5dc3ad2e396d346e875a9223b36569ed017"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "a24e51cd9b3ec28e8f748b3c895fcb3c99e6c14d0f4b02df7ac63edc8211f4e0"
+
+[download_url]
+universal = "https://github.com/ninxsoft/LowProfile/releases/download/v5.0.0/Low.Profile.5.0.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/ninxsoft/LowProfile/releases/latest"
+json_pointer = "/tag_name"

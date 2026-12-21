@@ -1,0 +1,26 @@
+id = "backgroundmusic"
+name = "BackgroundMusic"
+install_path = "/Applications/BackgroundMusic.app"
+installer_type = "pkg"
+expected_team_id = "PR7PXC66S5"
+
+vendor = "kyleneideck"
+homepage_url = "https://github.com/kyleneideck/BackgroundMusic"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.bearisdriving.BGM.App"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/backgroundmusic.png"
+logo_sha256 = "e2e5f1bbc88fd5c44783896c8706fe56b747e31355bd469702733765c07d5b18"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef"
+
+[download_url]
+universal = "https://github.com/kyleneideck/BackgroundMusic/releases/download/v0.5.0/BackgroundMusic-0.5.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/kyleneideck/BackgroundMusic/releases/latest"
+json_pointer = "/tag_name"

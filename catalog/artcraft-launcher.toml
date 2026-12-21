@@ -1,0 +1,25 @@
+id = "artcraft-launcher"
+name = "ArtCraft Launcher"
+install_path = "/Applications/ArtCraft Launcher.app"
+installer_type = "dmg"
+expected_team_id = "DJ6XS33FX8"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/storytold/craft-launcher"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "ai.storyteller.artcraft-launcher"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/artcraft-launcher.png"
+logo_sha256 = "9d317dae27ef366af63839167826aa204ebed75785ac4db53f7cd8cd82307c22"
+sha256_universal = "abab581fb8933f8f0ab882475f10f187a244faca4e2834817a2682ad50c3e313"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-macos-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/artcraft-launcher.json"
+json_pointer = "/version"

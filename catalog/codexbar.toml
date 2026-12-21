@@ -1,0 +1,25 @@
+id = "codexbar"
+name = "CodexBar"
+install_path = "/Applications/CodexBar.app"
+installer_type = "zip"
+expected_team_id = "Y5PE65HELJ"
+
+vendor = "Codexbar"
+homepage_url = "https://codexbar.app/"
+category = "developer_tool"
+tags = ["developer-tools"]
+channel = "stable"
+min_os = "14.0"
+
+bundle_id = "com.steipete.codexbar"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/codexbar.png"
+logo_sha256 = "8012d19702d742437684882ca9af2f462ba47e16ef58f02ad7e32353f510c90a"
+sha256_universal = "1f0bd109912e74261b6830da08da0f8f615fed7742a19a6ac89a4552c8153572"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/steipete/CodexBar/releases/download/v0.87.0/CodexBar-macos-universal-0.87.0.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/codexbar.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "notunes"
+name = "noTunes"
+install_path = "/Applications/noTunes.app"
+installer_type = "zip"
+expected_team_id = "JP6WW46Y42"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/tombonez/noTunes"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+
+bundle_id = "digital.twisted.noTunes"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/notunes.png"
+logo_sha256 = "77d66b9ada02c157f7e874873ab71df3ac150dcda0a4ead0a91f57c2a39c5992"
+sha256_universal = "07835cf9f3bf314d11f2ebe528072a200ffa2d55f38de59085979c2d476ea3d5"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/tombonez/noTunes/releases/download/v3.5/noTunes-3.5.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/notunes.json"
+json_pointer = "/version"

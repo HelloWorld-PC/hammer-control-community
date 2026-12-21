@@ -1,0 +1,27 @@
+id = "lm-studio-bionic"
+name = "LM Studio Bionic"
+install_path = "/Applications/Bionic.app"
+installer_type = "dmg"
+expected_team_id = "D65G88RHWN"
+
+vendor = "Lmstudio"
+homepage_url = "https://lmstudio.ai/"
+category = "utility"
+tags = ["utility", "ai"]
+channel = "stable"
+self_updating = true
+min_os = "12.0"
+
+bundle_id = "ai.elementlabs.bionic"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lm-studio-bionic.png"
+logo_sha256 = "3c281df7728ec28de2019280f4f237a7bd529372f11529531044ef633439127e"
+sha256_arm64 = "63038b87b4baf1f1dc3020623f97f707254905ba64267c1f1ec8aa1477373d4f"
+last_verified_at = "2026-12-21"
+[download_url]
+arm64 = "https://bionic-installers.lmstudio.ai/darwin/arm64/1.2.6-2/Bionic-1.2.6-2-arm64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/lm-studio-bionic.json"
+json_pointer = "/version"
+leading_version = true

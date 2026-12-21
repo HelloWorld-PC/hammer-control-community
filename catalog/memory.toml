@@ -1,0 +1,26 @@
+id = "memory"
+name = "Memory"
+install_path = "/Applications/Memory.app"
+installer_type = "zip"
+expected_team_id = "NGR7G7F269"
+
+vendor = "Memory"
+homepage_url = "https://memory.ai/timely/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.timeapp.devlpmp.Timely-Mac-Tracker"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/memory.png"
+logo_sha256 = "c57e2b466fa4043b880801bc90db0863e7382a80adf69c721c226cb881b0a788"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "68b9f675ebe9e9063e7d0817f6aa72d2f7e58ebe40575b75e9d37d88086b877c"
+
+[download_url]
+universal = "https://memorymacapp.s3.amazonaws.com/Memory.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/memory.json"
+json_pointer = "/version"

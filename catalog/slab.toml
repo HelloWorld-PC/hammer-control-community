@@ -1,0 +1,28 @@
+id = "slab"
+name = "Slab"
+install_path = "/Applications/Slab.app"
+installer_type = "dmg"
+expected_team_id = "Q67SW996Z5"
+
+min_os = "13.0"
+vendor = "Slab"
+homepage_url = "https://slab.com/"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.slab.slab"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/slab.png"
+logo_sha256 = "e9447c28ab7116122fbff12eda9c6cdb27998eff9d53893fc398163523410f6f"
+sha256_arm64 = "d11ed9ee57487132d098e8d424bba0ccca0c67c13cee4c1a6709174b5ea729a7"
+sha256_x86_64 = "0824be292d1ed911b85e39635fa015de80ecf1d86c178d2263772d2c1ca2cc0a"
+last_verified_at = "2026-12-21"
+
+[download_url]
+arm64 = "https://github.com/slab/desktop-releases/releases/download/v1.8.0/Slab-1.8.0-darwin-arm64.dmg"
+x86_64 = "https://github.com/slab/desktop-releases/releases/download/v1.8.0/Slab-1.8.0-darwin-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/slab.json"
+json_pointer = "/version"

@@ -1,0 +1,27 @@
+id = "daruma"
+name = "Daruma"
+install_path = "/Applications/Daruma.app"
+installer_type = "dmg"
+expected_team_id = "TRLMQKJQ97"
+
+min_os = "15.0"
+vendor = "Kadomaru"
+homepage_url = "https://kadomaru.app/daruma/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "app.kadomaru.daruma"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/daruma.png"
+logo_sha256 = "3c0a654ba5ed7c7986badf0fa724396aa5a1534ecbe342fcd9368c1c7e488804"
+last_verified_at = "2026-12-21"
+
+sha256_universal = "6c95abf9a46b7a273237621617308ca0ed3d695c330f204c66e5f7e3c375d0ca"
+
+[download_url]
+universal = "https://delivery.kadomaru.app/daruma/Daruma.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/daruma.json"
+json_pointer = "/version"

@@ -1,0 +1,28 @@
+id = "taskpaper"
+name = "TaskPaper"
+install_path = "/Applications/TaskPaper.app"
+installer_type = "dmg"
+expected_team_id = "64A5CLJP5W"
+
+min_os = "27.0"
+install_mode = "update_only"
+vendor = "Hogbaysoftware"
+homepage_url = "https://www.hogbaysoftware.com/taskpaper/"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.hogbaysoftware.TaskPaper3.direct"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/taskpaper.png"
+logo_sha256 = "d686dcf44dfa323d21895d399c8911525ec1737ced9da4ff67be787e359f043f"
+sha256_universal = "57531b499a9b4d68fdc9de38598db8c9dbf563e945e24e7a5fc27540bbba469e"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://www.hogbaysoftware.com/taskpaper/releases/488.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/taskpaper.json"
+json_pointer = "/version"
+leading_version = true

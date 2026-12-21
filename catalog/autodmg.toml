@@ -1,0 +1,24 @@
+id = "autodmg"
+name = "AutoDMG"
+install_path = "/Applications/AutoDMG.app"
+installer_type = "dmg"
+expected_team_id = "5KQ3D3FG5H"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/MagerValp/AutoDMG"
+category = "utility"
+tags = ["utility", "image-editing"]
+channel = "stable"
+bundle_id = "se.gu.it.AutoDMG"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/autodmg.png"
+logo_sha256 = "1d4e23dc075a48afae54a01f8cfea59eda6a33ac523af93b61d12b0cf74c5079"
+sha256_universal = "92c10590ef5569797f1879f3b123e0a1f5a0434654a9cc6f6dbb517e779e6a79"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/MagerValp/AutoDMG/releases/download/v1.9/AutoDMG-1.9.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/autodmg.json"
+json_pointer = "/version"

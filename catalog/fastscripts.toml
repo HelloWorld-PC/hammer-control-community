@@ -1,0 +1,26 @@
+id = "fastscripts"
+name = "FastScripts"
+install_path = "/Applications/FastScripts.app"
+installer_type = "zip"
+expected_team_id = "493CVA9A35"
+
+install_mode = "update_only"
+vendor = "Redsweater"
+homepage_url = "https://redsweater.com/fastscripts/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+bundle_id = "com.red-sweater.fastscripts3"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fastscripts.png"
+logo_sha256 = "688fb8866546a856d94f590b9cb7db76ed91eeb649e651c248639a3f92ae684a"
+sha256_universal = "9f92dbe3d899982a2a34f155ed2ecd94de1b0803a8057c6503600427996a5534"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://redsweater.com/fastscripts/FastScripts3.3.9.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fastscripts.json"
+json_pointer = "/version"

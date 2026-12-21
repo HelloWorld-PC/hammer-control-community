@@ -1,0 +1,27 @@
+id = "connect-fonts"
+name = "Connect Fonts"
+bundle_id = "com.extensis.SuitcaseFusion"
+install_path = "/Applications/Connect Fonts.app"
+installer_type = "dmg"
+expected_team_id = "J6MMHGD9D6"
+
+min_os = "12.0"
+self_updating = true
+blocking_processes = ["Connect Fonts"]
+vendor = "Extensis"
+category = "utility"
+tags = ["utility", "fonts", "design"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/connect-fonts.png"
+logo_sha256 = "54c7edeee4ea23b2745084558cae903ea382ba274cffc3990f52e091fd9903af"
+sha256_universal = "ee7603cf107adc107768ec7d4bb91106375575385b2a23a3195c0ce18fb5370e"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://bin.extensis.com/ConnectFonts-M-29-0-1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/connect-fonts.json"
+json_pointer = "/version"

@@ -1,0 +1,24 @@
+id = "support"
+name = "Support"
+bundle_id = "nl.root3.support"
+install_path = "/Applications/Support.app"
+installer_type = "zip"
+expected_team_id = "98LJ4XBGYK"
+blocking_processes = ["Support"]
+min_os = "14.0"
+vendor = "Root3"
+category = "utility"
+tags = ["utility", "menu-bar", "system"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/support.png"
+logo_sha256 = "a78b955e4950b4db0d232962db908fe31c959dcbea5f43adc966080bc0879b22"
+sha256_universal = "b19fde9f2e86d84a335d6f550dae2cc9b662b4311f9ef0f31eb7ff40610460cf"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://github.com/root3nl/SupportApp/releases/download/v3.0.5/Support.3.0.5.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/support.json"
+json_pointer = "/version"

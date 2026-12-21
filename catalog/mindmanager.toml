@@ -1,0 +1,27 @@
+id = "mindmanager"
+name = "MindManager"
+bundle_id = "com.mindjet.mindmanager.26"
+install_path = "/Applications/MindManager.app"
+installer_type = "dmg"
+expected_team_id = "ZF6ZZ779N5"
+
+min_os = "13.0"
+self_updating = true
+blocking_processes = ["MindManager"]
+vendor = "Corel"
+category = "productivity"
+tags = ["productivity", "mind-map", "planning"]
+install_mode = "update_only"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mindmanager.png"
+logo_sha256 = "2b33be27251937b46b9081f5dc9fdcb58da325aa7fbddf2708fad5920479be2a"
+sha256_universal = "e87745a0890d69c67a4b34ea7e6900e3fa610431a83df7ce1f3b240ffe68e397"
+last_verified_at = "2026-12-21"
+
+[download_url]
+universal = "https://download.mindjet.com/MindManager_Mac_26.0.111.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mindmanager.json"
+json_pointer = "/version"

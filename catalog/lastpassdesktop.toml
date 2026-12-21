@@ -1,0 +1,26 @@
+id = "lastpassdesktop"
+name = "LastPass for Desktop"
+install_path = "/Applications/LastPass for Desktop.app"
+installer_type = "dmg"
+expected_team_id = "RNDLY9ZML8"
+install_mode = "update_only"
+vendor = "LastPass"
+category = "security_agent"
+tags = ["security", "password-manager"]
+channel = "stable"
+
+bundle_id = "com.lastpass.lastpass-electron"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lastpassdesktop.png"
+logo_sha256 = "b5d4b27b4364385ad2ee6c258e34e0e1bdaf5d1d4d9ba9ad2b4dad678153a04a"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "5bb246062fe30d1bc001c58f5d3e65c038c13e125e6c6064ab72bce3c41c6b0f"
+
+[download_url]
+universal = "https://download.cloud.lastpass.com/lastpass-for-desktop-macos/universal/LastPassForDesktopMac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://download.cloud.lastpass.com/lastpass-for-desktop-macos/universal/releases.json"
+json_pointer = "/currentRelease"

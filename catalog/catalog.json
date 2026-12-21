@@ -4435,6 +4435,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "caskhub",
+        "name": "CaskHub",
+        "bundle_id": "com.mag.caskhub",
+        "install_path": "/Applications/CaskHub.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/caskhub.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/alielsokary/CaskHub/releases/download/0.10.2/CaskHub-0.10.2.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "USYCM7BRK3",
+        "sha256_universal": "40f062cd8bffec9102f4d74ca3bc8a56491149577bc21357839f0fa3bf978798",
+        "blocking_processes": [],
+        "min_os": "15.0",
+        "vendor": "Caskhub",
+        "homepage_url": "https://caskhub.app/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/caskhub.png",
+        "logo_sha256": "d5c90dea2d7f6925086d1ab118630ee8d404971d03a48282615e24b7b144cfd0",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "cc-switch",
         "name": "CC Switch",
         "bundle_id": "com.ccswitch.desktop",
@@ -5783,6 +5813,35 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-18"
+      },
+      {
+        "id": "crossover",
+        "name": "CrossOver",
+        "bundle_id": "com.codeweavers.CrossOver",
+        "install_path": "/Applications/CrossOver.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/crossover.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://media.codeweavers.com/pub/crossover/cxmac/demo/crossover-26.3.0.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "9C6B7X7Z8E",
+        "sha256_universal": "8688e0848c4e5f79f1cc351cb52d32447da00c6c00cfd3b4bb2d164d44589a26",
+        "blocking_processes": [],
+        "vendor": "Codeweavers",
+        "homepage_url": "https://www.codeweavers.com/products/crossover-mac/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/crossover.png",
+        "logo_sha256": "38d61e34a76476ee852f6aecb357ac0db9e7a8e4f9849fac38cea151c4155724",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
       },
       {
         "id": "cryptomator",
@@ -8333,6 +8392,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "firefox-nightly",
+        "name": "Mozilla Firefox Nightly",
+        "bundle_id": "org.mozilla.nightly",
+        "install_path": "/Applications/Firefox Nightly.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/firefox@nightly.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-18-09-58-47-mozilla-central/firefox-164.0a1.en-US.mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "43AQ936H96",
+        "sha256_universal": "940c41da8e4a609df911da02124c869bc231977438054390ba71a09c07644ad6",
+        "blocking_processes": [],
+        "vendor": "Mozilla",
+        "homepage_url": "https://www.mozilla.org/firefox/channel/desktop/#nightly",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firefox-nightly.png",
+        "logo_sha256": "ceb1c7cc3559744329ae10243c44d94e214ed2897c82a7e06bbc3336137ea05c",
+        "category": "browser",
+        "tags": [
+          "browser"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "fission",
         "name": "Fission",
         "bundle_id": "com.rogueamoeba.Fission",
@@ -10452,6 +10541,38 @@
           "kubernetes"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "helium-browser",
+        "name": "Helium",
+        "bundle_id": "net.imput.helium",
+        "install_path": "/Applications/Helium.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/helium-browser.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/imputnet/helium-macos/releases/download/0.23.4.1/helium_0.23.4.1_arm64-macos.dmg",
+          "x86_64": "https://github.com/imputnet/helium-macos/releases/download/0.23.4.1/helium_0.23.4.1_x86_64-macos.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "S4Q33XPHB4",
+        "sha256_arm64": "58cfa73de95d0a0ee843680797baa93819bd82e33dff40a266162f550ef85337",
+        "sha256_x86_64": "f824ecced3350b65df7c2a21e2259a63418dcfcc4097a6708ceb99be08648e41",
+        "blocking_processes": [],
+        "min_os": "13.0",
+        "vendor": "Helium",
+        "homepage_url": "https://helium.computer/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/helium-browser.png",
+        "logo_sha256": "d78f0da83964255ecee60b50c229be8ced64c266b6afd8acbd474788cca6ee7a",
+        "category": "browser",
+        "tags": [
+          "browser"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-21"
       },
       {
@@ -13054,6 +13175,35 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "keycastr",
+        "name": "KeyCastr",
+        "bundle_id": "io.github.keycastr",
+        "install_path": "/Applications/KeyCastr.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/keycastr.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/keycastr/keycastr/releases/download/v0.11.1/KeyCastr.app.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "68TUCLNAPS",
+        "sha256_universal": "71fb7dd90a9bb96de2990499da280ce03e13cbd559a77477515191864977a65c",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/keycastr/keycastr",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keycastr.png",
+        "logo_sha256": "db8925ed82d6b7953f8eb16d1af1957f957731f35db31da54939dbab1da1c968",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "keyclu",
         "name": "KeyClu",
         "bundle_id": "com.0804Team.KeyClu",
@@ -15154,6 +15304,35 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "markedit",
+        "name": "MarkEdit",
+        "bundle_id": "app.cyan.markedit",
+        "install_path": "/Applications/MarkEdit.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/markedit.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/MarkEdit-app/MarkEdit/releases/download/v1.38.0/MarkEdit-1.38.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "TCKG8FBVG6",
+        "sha256_universal": "71719c97dcc4e8642721e74c84004918f76d4b1b318bb97638006cca47c81ada",
+        "blocking_processes": [],
+        "min_os": "26.0",
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/MarkEdit-app/MarkEdit",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/markedit.png",
+        "logo_sha256": "da36c48c06b16228b044eeb796d3a0b6715118a16009331842960a4bf5523998",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "marta",
         "name": "Marta",
         "bundle_id": "org.yanex.marta",
@@ -16432,6 +16611,36 @@
           "utility"
         ],
         "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "mos",
+        "name": "Mos",
+        "bundle_id": "com.caldis.Mos",
+        "install_path": "/Applications/Mos.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/mos.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/Caldis/Mos/releases/download/4.4.1/Mos.Versions.4.4.1-20261204.4.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "N7Z52F27XK",
+        "sha256_universal": "afe26832ecc154bf85d7c44e112f6c2baf3d6a42adcea9fed3e2603b0caf6c35",
+        "blocking_processes": [],
+        "vendor": "Caldis",
+        "homepage_url": "https://mos.caldis.me/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mos.png",
+        "logo_sha256": "6d437c8b4afe30a84ff75ccd117fd14c6af3d42faed267e48e9e567f5e4b4422",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
         "last_verified_at": "2026-12-21"
       },
       {
@@ -18708,6 +18917,39 @@
         "tags": [
           "developer-tools",
           "kubernetes"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "openlogi",
+        "name": "OpenLogi",
+        "bundle_id": "org.openlogi.openlogi",
+        "install_path": "/Applications/OpenLogi.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/openlogi.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://updates.openlogi.org/releases/v0.9.0/OpenLogi-v0.9.0-macos-arm64.dmg",
+          "x86_64": "https://updates.openlogi.org/releases/v0.9.0/OpenLogi-v0.9.0-macos-x86_64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "8U3ZJ258K9",
+        "sha256_arm64": "308b676d94be48c8a55f4953cd81699945d0d8740da06881d986a9f289837012",
+        "sha256_x86_64": "49b5e36e1d3c6887f2b9568646714fc5a64d99adf4ae370e734ad6880eb3ec19",
+        "blocking_processes": [],
+        "min_os": "13.0",
+        "vendor": "Openlogi",
+        "homepage_url": "https://openlogi.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openlogi.png",
+        "logo_sha256": "da1be5c7b63d0f80c3fa87c6a86bfe1890463445bfe10aa63a720f4082e99f45",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -21962,6 +22204,38 @@
         "tags": [
           "productivity",
           "design"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "roblox",
+        "name": "Roblox",
+        "bundle_id": "com.roblox.RobloxPlayer",
+        "install_path": "/Applications/Roblox.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/roblox.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://setup.rbxcdn.com/mac/arm64/version-946bb971ab374656-RobloxPlayer.zip",
+          "x86_64": "https://setup.rbxcdn.com/mac/version-946bb971ab374656-RobloxPlayer.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "2CFABCH843",
+        "sha256_arm64": "97bc653b6e7d6fc1ce1826a1c4b3eaa82416781d76eafaa298aac4cee168c702",
+        "sha256_x86_64": "20cf49ecc68ce9b2da699ce5397d67076bd9ab2c7c220e5f3c4189edd6d79396",
+        "blocking_processes": [],
+        "vendor": "Roblox",
+        "homepage_url": "https://www.roblox.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/roblox.png",
+        "logo_sha256": "a986f368df5b63e71a7c3abe66e4179991667c22f5a0d55d4079c6b5351496b8",
+        "category": "utility",
+        "tags": [
+          "utility"
         ],
         "channel": "stable",
         "self_updating": true,
@@ -25280,6 +25554,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "tencent-lemon",
+        "name": "Tencent Lemon Cleaner",
+        "bundle_id": "com.tencent.Lemon",
+        "install_path": "/Applications/Tencent Lemon.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/tencent-lemon.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://pm.myapp.com/invc/xfspeed/qqpcmgr/module_update/F1D99DA89D601F2E45F68AADA4E8D867/Lemon5.3.11.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "88L2Q4487U",
+        "sha256_universal": "8ba5d03da23ac4643923ebb3524845b00a026131392dce0ee81e659928d47432",
+        "blocking_processes": [],
+        "vendor": "Qq",
+        "homepage_url": "https://lemon.qq.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tencent-lemon.png",
+        "logo_sha256": "41e592c629a143c951367a58ac1f429574ffc3e404d3fd1186279ae7901edb9a",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "self_updating": true,
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "tencent-meeting",
         "name": "Tencent Meeting",
         "bundle_id": "com.tencent.meeting",
@@ -26831,6 +27135,38 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "ungoogled-chromium",
+        "name": "Ungoogled Chromium",
+        "bundle_id": "io.ungoogled-software.ungoogled-chromium",
+        "install_path": "/Applications/Chromium.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ungoogled-chromium.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "arm64": "https://github.com/ungoogled-software/ungoogled-chromium-macos/releases/download/159.0.8154.107-1.1/ungoogled-chromium_159.0.8154.107-1.1_arm64-macos.dmg",
+          "x86_64": "https://github.com/ungoogled-software/ungoogled-chromium-macos/releases/download/159.0.8154.107-1.1/ungoogled-chromium_159.0.8154.107-1.1_x86_64-macos.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "B9A88FL5XJ",
+        "sha256_arm64": "a8317876f4aa44ea96097ad82989ac209b059c3055c84799a45126946d6539bb",
+        "sha256_x86_64": "87daaaa63068967e469b3769263fd21d9257cdace246301715cfa8f74b4fa3fd",
+        "blocking_processes": [],
+        "min_os": "13.0",
+        "vendor": "Github",
+        "homepage_url": "https://ungoogled-software.github.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ungoogled-chromium.png",
+        "logo_sha256": "db6c3928bb5cb619f59ed17251ca0e70950a57bd9dc84bed137d4b279b5b0a64",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "unity-hub",
         "name": "Unity Hub",
         "bundle_id": "com.unity3d.unityhub",
@@ -28285,6 +28621,34 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "wordcraft",
+        "name": "WordCraft",
+        "bundle_id": "ai.storyteller.wordcraft",
+        "install_path": "/Applications/WordCraft.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/wordcraft.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-macos-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "DJ6XS33FX8",
+        "sha256_universal": "e08639baa1e45eed3341e4a91bab37e76b5cfbc259dd856bf2881a0264823cfa",
+        "blocking_processes": [],
+        "vendor": "GitHub",
+        "homepage_url": "https://github.com/storytold/wordcraft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wordcraft.png",
+        "logo_sha256": "42f31c680d4842848c6d96ba6b90eaf07e19ce4b37abd00d80e9320cd7004e8e",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-21"
+      },
+      {
         "id": "wordpress-studio",
         "name": "WordPress Studio",
         "bundle_id": "com.electron.studio",
@@ -29256,6 +29620,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-21T14:29:19.848722Z",
-  "ml_dsa_65": "e82d3ac646d7969f3d8f2c1309ab57ee54f26c8c90691e4041b840f126968e29b34733129a00e036de4acaea290e145a5ddfdc9369bf8cb274d784087a8ec6dce1b7383d9063b194767ddc32d021701ec4dd486d0b766829dae2ac26759288d7fdbf8e6a44a6657ca76c2d9974495ea4fcf889cef154f5debb3a22d007bb58dae1b3faba2f4054c850e494cc891533995ad47895fd49d46e2697758eec775441cb16a71706e36278fc96a547ee4fadcb0c8aa3eaa6dfa580537b8251217c8e1603f4e91c6cee1daa77f2aec809f93b2a928746decb2238e868285e498caed1f3e444baa83452c0a0e287d3402fde8b9a8f2a3638ab09f62dc23a5391e45908ea841f0acee65eec126b06d98cc56a445cd6bd1781115d73b5b3b85ed5f19eda70fb935bc472d1ebe83b3aa1187978418f21ff779827b64a8ae5e6db6159efecc6271d14ae301794a944d74f3b7c91caf1f490620ed79d06a201759f2490270df932e38f2f1f1f635a45db5de2b5de6acb834ff39b5a729e9c5229c53ee6690464cb1ad835ce9bcc59d1692550a8b0ae4f8c502030962c922db4b9d94cf7e156264c9e679bb534ef675ad01d750ca361cbd5c67660118335f5bfdaffbabb73e57c44a65b1397db6585b279ad510cd2e9baba543b10d7b261f6208355799115e04439449e973a598fa7d4f715288e3c2d32f48f2d238de2cfb553ed5fa9c32b128f924d2b0c021bc0d35ceaa018a9a916b6f1128e02d802ce20add8a3361413c29db7ecafe63011e844d02f39f57d7ff5cfc2371e36505360d1950c65da5c3e3912fe977cd47e87e10e2ff3840bfb3b1874d9c0d47d170b7b3686fb62242036ef79f415f25f22a5ad72df27fbd49b559ad9b846df5c911d1dac8f8f1dab292bb43725f3928eb51e7759aade3bdac71a6c354eb37e3023d0dea97adb1210d8f48c1328cb20194030d4f97b5c54b19a0d6e383515798ce4a539c1e4eaacc4378c00e1eb6c82cae19d9ece77fd585473ee31e323bcf5097e40d01fda17f4583653aa2440730d7e8fdca38f17d97dd428a0cd4e34bebe4104ad3e3dc0c3aebc0c269d91625fcf7bbec38b64af2924cd48ac56e7f556b9470c7d643d84f5ce87f05bdb368fa104a9bcb9689d6a690e340a95eaf570f83e763d18b78b242a3b3ec65812c0f2fe697a9112fbffc3e76c4160609b3b37395bab0e133de388d5745bb050c831974408570b92c81dbe7296d0087bc9af95628fbc5c7efce3ba1771b8545b99782de530939a8f59cb22d373a1ac4176a4b89500c133212cd6426bc2bbbb398938d17054e61b91d9554f0b88b41e7907849b7b614886dd6e175a3b2ff619f26ee2ce5117293f3aa3e50a561d2723264201d03590dd6e3441b6affeee1cf5fc423749b5630f690671cb81fa99eca91a5edbd8a0aa80e24e669b50d8ddd1d0dc89edfcfa4f9965b3905bcbd72929467e84f174cac0351caefd7e3d026318b7cc8dfc7786ce4d4313474677330948578b55f45653a2f0b5739d6b474f72826ea7b7d77b9e814db44e6af1b2a3c4a56a7bc33a6a9a71cb23f0a8874c2e1e75befe4f2b1c6fad85e8d50b457cbc00381df84b52401bac317e872ba29c115ebff06dcf988d4fd61450180beffe21bf45e0dd270e34e1b688cf8e301df250e49e026bae423e0d2478f21d69ed1eacbda45bbf2b08b0ab40a0de3cd22a8cbd21cbfbed2749d335e8d5cfefbe1aad955930c1c4de8465430124774449b967df7989b0d574c37ff69542bb24d965f01110ac9850b7827bf8583c5c4087f1c0a830c6ef29d1e7b70b80e3de666204b49cec1179e0722ce189a84551fc497ad250a53ebd1fd34bd275c726a047087b3a13f929ff727b742d1d417ec7ed6a8686400e02c3838214d3a802bc375aa009f8ba84a047fd587052d19149fb9ad8da38ca5fbb24da3b8fa15252a2240718966f6fcb13a27d9f7cda086241ee95a10143bf1d461230975ccbd4327291e6765d939c35e47f23a6ae7c504195c7c30ff00dcdaec4f5d701084c642f63b421a8597d8b4ebdb7e31a874e6c974e239b92c16e2ae7f4b1659c21e026d1a9dffe651cb5a9f5c7483f00e53b4f87b3949dbb7935a75d8d3648b49dc052d8d5808d06b3e2bb7c6c1f3ba857dcc599abec77e6a85e214ca63372778c0fcdb7252711e5f13ae4c0bdcd7424e28e9c2338a4815cfc110cdc4bccee4e506bc8f552e66158d854898825cb74c27c29d2c9087cbb07843aa13f59e02ab34add4c4e3c631b32bbe0bcf6189b660f88588d68c0afb255d210465d13d4b3dfa74ab69dc2b939a159c3a2bf5a0558300ba8cebcd75f0f4aaf8ec8e1df78b652a0c19559824bd624c63dfeba7cfc6eb987c4f32090015dcccc2f3a8526e7486ea80aaf19736603215874840626961c2ee6b00a70e50caaf497f32848c4827be1f7dc9e3b24068f455a2ddca05681f7f2b5562dea32144128cb5a6660985a573c9f0132009d6c00afaa6a212022fcd8a91c153802648b81905afc9379749361e576b4d78fc778be97e31c19c5043922a7ee27d5423ff47c4c600b577aef3eb4955fdcb4ed9b44d342d29554266be917e40493ed3207303db5bbcfabd4b5dc2ab42448065cd0cced3a3e840b80940ab02cd875687699187784e86425abaaec5ed4ed8ce92f7772d00349cfc5dd10e88e1a51cbe99e2e89752ce71dfb199a2b54ab13520d6e108f8de9a6dae4fab60446177d498c2e2dcf69d03a03b4e8bfdbe454fb89810985dfa20d22394d3f3173527a3af062c4ffc05045be19febcaa222166c55ed6fe21fbbfbc5cf6f60f21f8531500ea0447cade6bc71d64df1e093abc926d3e425a69f1602a04d9e5b95f54d3f774e670de32bb3988c19445accd0d20bfeae1410f2b6efe542756b646a8205ad86b36a301bdf4c216a42fb68b71b47df16ac7e695f40cd48aa4280118320c778e09c35393c3c706b1302d013752c0b4b4d27bdb55c38c9b17cf57c95130e31d5fb73909c4b004256922dcae2eaa2a8afd7d21529480b1814126b2485f46c26c62e01e99f0606d0c6f1e9333c2e6f060e6aa414f1488d369ff19be3e5c8daccd06132e08fc8f983f4364ed8f410d61078022a0c2b5d21a3312ef3dcbef90f769bb2c188c8de9fa0b6d3450a098e9864185e77e4988886b731746e4ec1a8d715c0eece36dcc0b08b16d34aa36583ef6156df98e60d76f52b157e3031a9449eeeb6c5f8246b036bbc37e87004b75df4ea89eb6b5520b32d269f7bc61c0472722ae490908aa7a778484dff19ebbb70116961c505678b48f00ce8e4607948d3a83d628dac3cfe607aacb8c17191c083f797740a1a92d15023d17fca6796f9cc7952b1d8c2ec6be7df940b263129187cf4a355adea206a51379445aaae448d2fe6d67e25b45115d2633b795036ac171f68975518f2175e4f528e5d4c9d865e4d80d60fcca98655367945c3738bdc6cd8c96d58279db1cbf7734592be1711db4d53b25cc52ec94806de228d791fdd0fe90005fc191b0731c687a3068800988cbae3445fb15e0ef789c089437c26d8754e659cd595918d58e718650caa44b4faeac98d386ee661cceacfce9748a9ad6b5e18efc926a22f198e1d02c8759f395655bccf65f898037653371bcfc4c1c3a6210146f18c15901672157bdfcd68e0fdf97974e274fa4b69abc0c488c6bd8a2b6e26f54e635ce572f10405226df933c70ecadd80620e7a2b662487abe430be7977de70d4ab2260569496e2af0abe878a1a20778266bcefe525b0d496543a9c2b36931bfa2db462118ee50a3e26c2e044c714ea5f4585f8b171a7589a06ed51942dbe0785cc4b79ea4ce16343af7a4503a8bf1b527a2b227959c7ef69a68c3d89832c41f3546681af475e09c53af2cc31d6dddbb765fa8426b9df34ae63cce61433fad9ecbebd711cb2191f6a88ce04b1fa59e2b14fb1e73c02eb36f26d8a5a4d8f1e44d656f9bdae351f9e7c14ab780403ed3d447a9674b23a81ce611263b9f1d6d37e79fe6381a2884204c25e9c6388e04dbc476ab8111e8a5f19c85b815620a6661bccb60a0dc1f3a18bae9b863680b80f1c4ee8a2b731b3ef97076fb25f106e750d54aa8e20f544de41932c7cb409ba96c2587f82c2cd128d02b0e26be233be4b61777b7792e35373f9ed58d8d108ffc8f041df8c128437df8e388d3042e403a60ef44f1a91a11c03ff525fe2f32f7574c28e28423d081435dbebad0d96d4ee445d2f174d59a37ac09c679bbab8759077d4ab37bfb0119af83e600c6cda268d518c7ad15e71a27013454ea20fac179506ae30cf2e56ceff1c4775e4c3a26be4e19ff355b45d6a208ad8af161e53f6f53ce4d2a340e0c4f6884c61b73a5906c1c1d9aef0a0a3ecf0a8fa3f113503f9fc0ec8d1d109816497434f591122f51c3229547f67b16f3e804b2dad1304a09d6e721c9387f974ffee68fc555a3020b64ceae52a935620328d0d02eb281f3ffad0f72ae83d7a3dee6f56edabc168f74698a4df1a4b1adc33ee194c13dfd143170cec95f73c2444df15291f705c9bb2fdcc13504df4318b7220a76dfa1dee0ac5fc6ee6c56d92b2c4e53a9c6e2265256bec7293fee265161868ab7127da22c3f5e6d7b98b3b4bee7ef0000000000000000000000000000000000000000070c0f151823"
+  "generated_at": "2026-12-21T14:36:47.276918Z",
+  "ml_dsa_65": "ee12d0d5f363c9cdbd5558ca147385d507b23f20ed624aa1ec33833454d1518093d68c09df87758b59eae9f478304296e1a05b617c00868961009d66d641646260d43447a32aa002e472775be8e12ecc82540ec83a402aafc36f17601da6aa4e95af7141d7f70ed25dee327722e6c8f244dadd0b9ef8403976091a2cd641f0a409a71f09b99981b9283273d693dfc3f96b86e5a42ecba04cd8daa527cac99cd3fa27ab67e1c57d2d3af4e8ba89034faaf31e5fd793d959d99d34b7f935ab84bd03230df47f66850c046a3597949d14096d04955a7434d862a6042c88a1332f2dc83cc658fb9f033d8677d83fb066b2cffe966bd4d91b4834c627bc0e8daf575445bc97304e33e25a3412f49019180f14fe102fd0c79e8d9a39855c6b2191cd6c9a055a6d0f8672e101f2bdab12b1fb1e817403f1e9068c0168f0534369305bf5e05d31fb738d0782eb578984086151915d469134e07efea30236a4ac23e2547ac74b9adc63dead5269d93d32257a75f3585d35b73b3f28b816590a3b6704b4aa39d7a4df4b3e9a1ddb279497c1c5f047dc90ec534bbb30bbc7ead4c6480b0affef511f8e9b5110e147a9e7ee603e4ff5cf064f081babc089bbd10bb93d6b6a2f69a6999f9278373f15c7cafbfef7bdc2f028685f233fb30a785f2354bb3d5e497ab5b8d934704e9a0338b71f8b86931d3fb77d5be31d17934f23b3150fdb699cba3b3dfc508569bb209aea61bbcf22a3130324c03ec33c895874934db3ce3a7a6874b0e90041dddbd14e0ea0709b9aaafc4a52ed8efb12508a3b55b8cd4e853a96cf3465c4ea8fd92d000d21b59728c5adb13eb42e9ab42a812a1c574592ed59478df2de0ac8cdc9fe2e8895f39be1d76a476a5c3d7be4477f56ec0773fa9c669cc9904bc495a8bad3ac0c724c0bc0a90c7425510745e1f75e5f5a3b067a901a9eb0a5c43edb87cdb8ccb684178d2a081a8a8252d8324d4e2eff5c96a690773198f490bda5d662cad0bed5a86d3dcd254e5056929781e884d5edea12d838b256cf5c8bbf0620e7f8aead3168389b06b28204dad0dbeef815a6825a26a3a18328c457c5f077e5bb11f4a2f7434519b7f4cef94febab125aaab24ca9908af383299ee0db80c747e11b23d4cf7f1852427ef0359727ea492b69559764dc7f1750f4c249eacc33c01e47057e45b57a955f18704647a85e3dba8df2968a13c01ee000600e1de9503eaa336910933cd9c0ec346550f7d52dae7a4a302eaad69aa52273501dc4b6ab493ac5a43a7bb15cec7e0ea9045625bc1a03156f36b8a45254bf9bbdfa1c228131a48bb5fe84dfeaaf09b624ca9320a55543e0390e34e35c2c6be8104ea8e7eb228267b07ce2821a36df696d0909b510bcc159dca05c1a201a23d97096abdd791e087c4ca629038d3c1af93ce8a1af9544a4ea352dbc15a40f29cacd3d3baa6a9239cde6ac7e30a15bc3098e7544d2d11473f95419e6052c1c0e5c1c5c09ffea1325761f54c84dd676c44e7589da806cec9030e97cce2ba9cd11c75285ed475097de869536a3a00cdfe47810a0cd307c31abfa4c62c5a66d50ca93aed6dfdd727f60e4966dc36164e03fb088646329b7ac25892417f92796e238b0b6b667a13c0000a5cca7bcc821a4303c72cd495782e685a2bbe65fb1d5169843aa3d0144e1172fdfb543ec6f1caa8f345e05725d887d1d8e62c4e5eaf96c2e44b46b09dccca6bbe1707fb1aaa56f32b6d7294a550d9e11ad4eeefb3893093a140c4d6f8bf41bcdef19e628fc6f345308e8feaa748a3d44f4fe8e7c854945017c61929559fa1df676bc427ed3a4ff13c9c6bfa4dd5d4b40aa6b289807bd2dcb099d4ede5a5df5137410c92803e5dedd298c37c7d1dee2f355932c99ae648603084f81347f2310b75c69fd1957399da7534b0d8738575a48fc92d85e876d533fbeced1211dab2cb8ab6b44d0f279cd48a59fbcd72c861dcf0d134f565f231aad90ca6e7a5269736a590b625a83348d4ff5a0a6962727cb2e1d545618d621962056e6d57b1ec0550216938a13aede36bff8dc5d2a17f290bcdfc7faa59b7d73454a0d15c0074c3819d173c8126b770b32fc9629ea711947e41e4e25e252e5169e504be7b6236eebe1aa8ac6c6f8e8111aef7be238036e19c184b0238b4bc1356d6c351bb156ba58eca4b811ddae7a3f4db0aa1aa80327921a64a5e2f57854088b60b942b2e4c3d8f328b92f87a3e86a21d4214eb19e04f424f86aedd8ce104d4e765fb676cd330dc64d49e6b55b450adef49d6fd682913fa449077d755acdb81801feec1ba5bdfb32b18e6e68bf74e79280de759df300e6664e8b3c3d059faf088a9722ed26defdbf40c83c16fc52bd0becb97cfbf08a66dda03c16aa01ee40c485d1e57a74ec3e3bd51d5e1026be789ecc0c9a67654e1f3c60718cdd9430ed20a6044f4312f55cc2f8bbb9acefe40d5f6ab5bf34a402f7020a22f5a49a3e488bb2669c5c19666e45088af852d5b6707aea637147824ffa0161ccaaef3bb094bb9841f5566c1b47363e6ca6bbafb2ffc41e71c7d9c808b4db614af2cca045abd943d9492c171e4df4017dd0f95996fbe0d70dba07527ee79477546a7be0cab7e1cef909686579b89399355f68257e2058b0288b0ad91a1d5248158216a73bd4f18cfe6f6378a3208a6df29a1cadf53a69fc3ea6cd131c5fbf693bab016244ff1902bb53e7dd4ab643123ab46292525e3cec15abe4ee604b12defb6615a53c7b4f4d751584f0e13b8c9913f7925129c136308865fca34cacfefc945907f58a48c99cc99e2a241e67ac2646de478b931736198ea67016d396326660d027e71de68b18b78d12ed186792b6675da13f1c6ad8baeed39f6b343d96a65599c2fe691b708dea6f3f01f30307851acc422519df2d2d3c2da41a570619fb21292e60a9f12a2ab04d47564ba3f19e2dcf18bc72ec2741ce0da06623988cfb3fa13996cb5e952ef8bde378c6b8f31ca2e25c8b57a5c030e37aecc305459fb692e10cc926ae1d012c3fd125e6c15759789700232c557c9422eb51730920fc7f8e9f971167e50daa9114672a026719342c8020edb022c125cc0cf07d4e88d67c61dc27db4c735661adf734138ad0b43acfe5cd9aeb4c4a18dd7e4933ab3463ebe38e20b1d1f51c6855c7cf4ce6388d46b8254129960392712b1ed2c65fda914ba744fd7d9c412b6af49767667efb59ef9a5573c3638d84ca5f29dae0e8cdd8191a41239873e60c8995af13eeab2e344af7428a06ac77b69988f832c609e53cacfe7563d93a27e73b586e998d9b41695b6ceedf87177742d65b558cf416f052dfec13c73ffd0cd05b25def866f0bad16b85dbf744704039a376d57b8c70fc7238938c21672c8e4e9b85a887e63aab23019bc55a99036a0eb2b7c5f19dbee393349dcb0d709721786bb84dac8174377deca059065c74ebc5b5e730048ab84dc601645c01354f4727ce7ef8ef48f86fd21d7c27cfbba0b18fb2b66abeca510a7712887e99343d60fe26d87ac2f17d82d1bab51b9c93a5a11d4b394283a1a128674c92c45426719c6138dd9d5b439febf4459aabf504f7aac8a09b3d59aa51cdb7e9a12310d319335c380610b7e3af2c0252faabb447f756c7fc25072c3c8f58c1d7831f262fb8d99ce1ffad4be6b4ed6e14ff1f1934a35ec1bb297fcc94ba718505f4b45b8028f9d3129e2e63e798b4b52414e93abebddf12752f71dec0ea96a599151c7504bd4556ecf28e38c51e02fcd9326e3fe8716f8db4a458d4fa64af1d9df1624771ff29d2c3df28f0b8ac299a4a75fc4d26fcadf3864d022b27ec19abedf9955adcd8e033387869768c3f6e02d3f0cb700f0016c7181e36b490e0a94212c2fc58ff97a07195b439cefa38a5074c10418efd980206e4b05b5362f15a5b59de6b3b10b2617565f06fa94b258953803294f49a6a02122ab8e8570eed33a02a0daf761781fbdc5629d052707553afc5aa3667aa7c465d9f01f699ba247a25719eb80b5f4c07cc2ebbe88aae49fdfbc2a530dcffbbf0f2693bc9119be5f8dc859601b0c6d08436d6cee6e8b1007acff4148dc664f4bcd8babeb488c0fb21efbd0dff0a2cba2b2955133066b92217d4cb08c2049e1528b76df1a6e1dec48fa3c81247bb4361681f5e5acd94ca161fc9995ea53e95b68191380ed482ef657f47950e8ac41b28740927b946dbf09a4e6db2f3853ad16b3f77e6db04b9cf4207c3062a8db5ca4dd82dade2ca6a1468900cf5a34c65420fb4539d1fb22d3b8f3d0ec1602a7b2d24ec712211327ad331b162b25f548d56e758ba743c6572676eb7c5b0e10e7018c6cd40bdc760bbd49f12e1b85c960fe1ac7d3cff4db756da7bf7bddf1fee2655f652f56500bb28505a5ab42b89edd2656879ef023784302573dccd371355862884e09435c474bda99a8b249048e5fb9901ca6eb83b327a172ada12a6066ecd3d3f5707c3a262bf8d19ce12a4dec4e4f7fb81977aebdd4e5d283c3c27fc5d423e6f6ca457dbbec5c11c7f6d320990181814753ddb28e6bea1c3119d4ea961aa60295d518bbbf423bc7466ee8a60643ec59e7b76c5171d38636d7e7f87911c57898bd51673768789a828384f55586c7c87a3bc1f526f8f909de3fd7d97000000000000000000000000000000090e141e2628"
 }

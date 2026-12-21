@@ -1,0 +1,25 @@
+id = "keycastr"
+name = "KeyCastr"
+install_path = "/Applications/KeyCastr.app"
+installer_type = "zip"
+expected_team_id = "68TUCLNAPS"
+
+vendor = "GitHub"
+homepage_url = "https://github.com/keycastr/keycastr"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "io.github.keycastr"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keycastr.png"
+logo_sha256 = "db8925ed82d6b7953f8eb16d1af1957f957731f35db31da54939dbab1da1c968"
+sha256_universal = "71fb7dd90a9bb96de2990499da280ce03e13cbd559a77477515191864977a65c"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/keycastr/keycastr/releases/download/v0.11.1/KeyCastr.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/keycastr.json"
+json_pointer = "/version"

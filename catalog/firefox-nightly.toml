@@ -1,0 +1,26 @@
+id = "firefox-nightly"
+name = "Mozilla Firefox Nightly"
+install_path = "/Applications/Firefox Nightly.app"
+installer_type = "dmg"
+expected_team_id = "43AQ936H96"
+
+vendor = "Mozilla"
+homepage_url = "https://www.mozilla.org/firefox/channel/desktop/#nightly"
+category = "browser"
+tags = ["browser"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "org.mozilla.nightly"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firefox-nightly.png"
+logo_sha256 = "ceb1c7cc3559744329ae10243c44d94e214ed2897c82a7e06bbc3336137ea05c"
+sha256_universal = "940c41da8e4a609df911da02124c869bc231977438054390ba71a09c07644ad6"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-18-09-58-47-mozilla-central/firefox-164.0a1.en-US.mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/firefox@nightly.json"
+json_pointer = "/version"
+leading_version = true

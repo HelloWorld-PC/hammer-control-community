@@ -1,0 +1,26 @@
+id = "caskhub"
+name = "CaskHub"
+install_path = "/Applications/CaskHub.app"
+installer_type = "zip"
+expected_team_id = "USYCM7BRK3"
+
+vendor = "Caskhub"
+homepage_url = "https://caskhub.app/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+min_os = "15.0"
+
+bundle_id = "com.mag.caskhub"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/caskhub.png"
+logo_sha256 = "d5c90dea2d7f6925086d1ab118630ee8d404971d03a48282615e24b7b144cfd0"
+sha256_universal = "40f062cd8bffec9102f4d74ca3bc8a56491149577bc21357839f0fa3bf978798"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/alielsokary/CaskHub/releases/download/0.10.2/CaskHub-0.10.2.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/caskhub.json"
+json_pointer = "/version"

@@ -1,0 +1,26 @@
+id = "mos"
+name = "Mos"
+install_path = "/Applications/Mos.app"
+installer_type = "zip"
+expected_team_id = "N7Z52F27XK"
+
+vendor = "Caldis"
+homepage_url = "https://mos.caldis.me/"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+self_updating = true
+
+bundle_id = "com.caldis.Mos"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mos.png"
+logo_sha256 = "6d437c8b4afe30a84ff75ccd117fd14c6af3d42faed267e48e9e567f5e4b4422"
+sha256_universal = "afe26832ecc154bf85d7c44e112f6c2baf3d6a42adcea9fed3e2603b0caf6c35"
+last_verified_at = "2026-12-21"
+[download_url]
+universal = "https://github.com/Caldis/Mos/releases/download/4.4.1/Mos.Versions.4.4.1-20261204.4.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/mos.json"
+json_pointer = "/version"
+leading_version = true

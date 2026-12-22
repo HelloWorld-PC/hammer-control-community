@@ -1,0 +1,29 @@
+id = "amazoncorretto17jdk"
+name = "Java 17 (Corretto)"
+bundle_id = "com.amazon.corretto.17"
+install_path = "/Library/Java/JavaVirtualMachines/amazon-corretto-17.jdk"
+installer_type = "pkg"
+expected_team_id = "94KV3E626L"
+installed_version_key = "bundle"
+blocking_processes = ["java"]
+vendor = "Amazon Corretto"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
+
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "1efbae722a9252160db779fa1a6f3b6aa8cd8958dae33520099b85d5d81b16bb"
+sha256_x86_64 = "a7f0a0d8ce4248a8ba44747eb68d2167dd7172ffd093185f64db12b632fd84d6"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto17jdk.png"
+logo_sha256 = "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+
+[download_url]
+arm64 = "https://corretto.aws/downloads/resources/17.0.21.1.2/amazon-corretto-17.0.21.1.2-macosx-aarch64.pkg"
+x86_64 = "https://corretto.aws/downloads/resources/17.0.21.1.2/amazon-corretto-17.0.21.1.2-macosx-x64.pkg"
+
+[version_source]
+type = "redirect_header"
+url = "https://corretto.aws/downloads/latest/amazon-corretto-17-aarch64-macos-jdk.pkg"
+header = "location"

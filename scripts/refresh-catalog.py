@@ -577,7 +577,7 @@ def fetch_vendor_json(source: dict):
 
 
 def refresh_vendor_json_downloads(failed: set[str]) -> int:
-    """Follow download_url_pointer values in vendor JSON responses."""
+    """Follow vendor JSON download pointer and template values."""
     changed = 0
     cache: dict[tuple[str, str, str], object] = {}
     for path in sorted(CATALOG.glob("*.toml")):
@@ -586,7 +586,10 @@ def refresh_vendor_json_downloads(failed: set[str]) -> int:
         if source.get("type") != "vendor_json":
             continue
         pointer = source.get("download_url_pointer")
-        if not isinstance(pointer, str) or not pointer:
+        template = source.get("download_url_template")
+        has_pointer = isinstance(pointer, str) and bool(pointer)
+        has_template = isinstance(template, str) and bool(template)
+        if not has_pointer and not has_template:
             continue
         app_id = str(data.get("id") or path.stem)
         urls = data.get("download_url") or {}
@@ -602,13 +605,23 @@ def refresh_vendor_json_downloads(failed: set[str]) -> int:
         try:
             if cache_key not in cache:
                 cache[cache_key] = fetch_vendor_json(source)
-            value = json_pointer_get(cache[cache_key], pointer)
+            if has_pointer:
+                value = json_pointer_get(cache[cache_key], pointer)
+            else:
+                raw = json_pointer_get(
+                    cache[cache_key], str(source.get("json_pointer") or "")
+                )
+                if isinstance(raw, bool) or not isinstance(raw, (str, int, float)):
+                    raise ValueError(
+                        f"json_pointer value is not a string or number: {raw!r}"
+                    )
+                value = template.replace("{version}", str(raw))
         except Exception as error:  # noqa: BLE001 - report and keep going
             failed.add(app_id)
             print(f"failed vendor_json {app_id}: {error}")
             continue
         if not isinstance(value, str) or not value.startswith("https://"):
-            print(f"vendor_json {app_id}: pointer {pointer} is not an https URL")
+            print(f"vendor_json {app_id}: resolved download URL is not https")
             continue
         if value == old_url:
             print(f"vendor_json {app_id}: unchanged")

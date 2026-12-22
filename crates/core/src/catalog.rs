@@ -469,6 +469,10 @@ pub enum VersionSource {
         /// JSON Pointer to a download URL the nightly refresh should follow.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         download_url_pointer: Option<String>,
+        /// HTTPS download URL template with a `{version}` placeholder filled
+        /// from the raw value at `json_pointer` by the nightly refresh.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        download_url_template: Option<String>,
     },
     /// Read the first item of a Sparkle appcast.
     SparkleFeed {
@@ -502,6 +506,7 @@ impl VersionSource {
                 body,
                 leading_version: _,
                 download_url_pointer,
+                download_url_template,
             } => {
                 if !json_pointer.is_empty() && !json_pointer.starts_with('/') {
                     return Err(
@@ -512,6 +517,20 @@ impl VersionSource {
                     if !pointer.starts_with('/') {
                         return Err(format!(
                             "{app_id}: vendor_json download_url_pointer must start with '/'"
+                        )
+                        .into());
+                    }
+                }
+                if let Some(template) = download_url_template {
+                    if !template.starts_with("https://") {
+                        return Err(format!(
+                            "{app_id}: vendor_json download_url_template must start with https://"
+                        )
+                        .into());
+                    }
+                    if !template.contains("{version}") {
+                        return Err(format!(
+                            "{app_id}: vendor_json download_url_template must contain {{version}}"
                         )
                         .into());
                     }
@@ -666,6 +685,7 @@ mod tests {
                 body: None,
                 leading_version: false,
                 download_url_pointer: None,
+                download_url_template: None,
             })
         );
     }

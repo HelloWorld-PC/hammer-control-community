@@ -505,6 +505,49 @@ download_url_pointer = "/current/url"
         self.assertIn("https://example.test/Sample-2.0.dmg", text)
         self.assertIn(f'sha256_universal = "{"a" * 64}"', text)
 
+    def test_builds_download_url_from_template(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+sha256_universal = "1111111111111111111111111111111111111111111111111111111111111111"
+
+[download_url]
+universal = "https://example.test/App-1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://example.test/releases.json"
+json_pointer = "/current/version"
+download_url_template = "https://example.test/App-{version}.dmg"
+"""
+        payload = {"current": {"version": "2.0"}}
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(
+                    refresh, "fetch_json", return_value=payload
+                ), mock.patch.object(
+                    refresh, "download_sha256", return_value="c" * 64
+                ):
+                    changed = refresh.refresh_vendor_json_downloads(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 2)
+        self.assertEqual(failed, set())
+        self.assertIn("https://example.test/App-2.0.dmg", text)
+        self.assertIn(f'sha256_universal = "{"c" * 64}"', text)
+
     def test_caches_shared_vendor_json_and_ignores_unchanged_url(self) -> None:
         from unittest import mock
 

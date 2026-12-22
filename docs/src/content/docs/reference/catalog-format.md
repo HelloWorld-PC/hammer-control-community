@@ -297,6 +297,16 @@ json_pointer = "/current/version"
 download_url_pointer = "/current/download_url"
 ```
 
+If the download URL is a predictable path based on the version value, use `download_url_template` instead. The raw value at `json_pointer` (before `leading_version` extraction) replaces `{version}`:
+
+```toml
+[version_source]
+type = "vendor_json"
+url = "https://example.com/releases.json"
+json_pointer = "/current/version"
+download_url_template = "https://example.com/downloads/App-{version}.dmg"
+```
+
 Some vendors publish a build or channel suffix, such as `9.6.0,46406` or `4.42,2026-12`. Set `leading_version = true` to compare only the first dotted version:
 
 ```toml

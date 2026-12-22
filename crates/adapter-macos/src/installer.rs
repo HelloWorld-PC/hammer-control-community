@@ -103,6 +103,7 @@ pub fn install(app: &App, artifact: &Path, user_mode: bool) -> Result<InstallOut
         InstallerType::Zip => install_zip(app, artifact),
         InstallerType::Pkg => install_pkg(app, artifact),
         InstallerType::PkgInDmg => install_pkg_in_dmg(app, artifact),
+        InstallerType::TarGz => install_tar_gz(app, artifact),
     }
 }
 
@@ -152,6 +153,25 @@ fn install_zip(app: &App, zip: &Path) -> Result<InstallOutcome> {
     })
 }
 
+fn install_tar_gz(app: &App, archive: &Path) -> Result<InstallOutcome> {
+    let extract = extract_tar_gz(archive)?;
+    let source = find_app(&extract, &app.bundle_id)?;
+    verify_app(&source, &app.expected_team_id)?;
+    let dest = app.install_path(true)?;
+    let new_path = copy_app(&source, &dest)?;
+    if let Err(error) = verify_app(&new_path, &app.expected_team_id) {
+        let _ = std::fs::remove_dir_all(&new_path);
+        return Err(error);
+    }
+    swap_app(&new_path, &dest)?;
+    let version = installed_version(app, true)?;
+    let _ = std::fs::remove_dir_all(&extract);
+    Ok(InstallOutcome::Installed {
+        path: dest,
+        version,
+    })
+}
+
 fn install_pkg(app: &App, pkg: &Path) -> Result<InstallOutcome> {
     verify_pkg(pkg, &app.expected_team_id)?;
     Ok(InstallOutcome::RequiresHelper {
@@ -184,6 +204,7 @@ pub fn verify_artifact(spec: &InstallSpec, artifact: &Path) -> Result<()> {
         InstallerType::PkgInDmg => verify_pkg_in_dmg(spec, artifact),
         InstallerType::Dmg => verify_dmg(spec, artifact),
         InstallerType::Zip => verify_zip(spec, artifact),
+        InstallerType::TarGz => verify_tar_gz(spec, artifact),
     }
 }
 
@@ -210,6 +231,14 @@ fn verify_zip(spec: &InstallSpec, zip: &Path) -> Result<()> {
     Ok(())
 }
 
+fn verify_tar_gz(spec: &InstallSpec, archive: &Path) -> Result<()> {
+    let extract = extract_tar_gz(archive)?;
+    let source = find_app(&extract, &spec.bundle_id)?;
+    verify_app(&source, &spec.expected_team_id)?;
+    let _ = std::fs::remove_dir_all(&extract);
+    Ok(())
+}
+
 fn verify_pkg_in_dmg(spec: &InstallSpec, dmg: &Path) -> Result<()> {
     let mount = MountedDmg::attach(dmg)?;
     let pkg = find_pkg(mount.path())?;
@@ -224,6 +253,7 @@ pub fn install_root(spec: &InstallSpec, artifact: &Path, cache: &Path) -> Result
         InstallerType::PkgInDmg => install_pkg_in_dmg_root(spec, artifact, cache),
         InstallerType::Dmg => install_dmg_root(spec, artifact, cache),
         InstallerType::Zip => install_zip_root(spec, artifact),
+        InstallerType::TarGz => install_tar_gz_root(spec, artifact),
     }
 }
 
@@ -245,6 +275,15 @@ fn install_zip_root(spec: &InstallSpec, zip: &Path) -> Result<InstallOutcome> {
             .arg(&extract),
         "ditto -x",
     )?;
+    let source = find_app(&extract, &spec.bundle_id)?;
+    verify_app(&source, &spec.expected_team_id)?;
+    let outcome = install_verified_app(spec, &source);
+    let _ = std::fs::remove_dir_all(&extract);
+    outcome
+}
+
+fn install_tar_gz_root(spec: &InstallSpec, archive: &Path) -> Result<InstallOutcome> {
+    let extract = extract_tar_gz(archive)?;
     let source = find_app(&extract, &spec.bundle_id)?;
     verify_app(&source, &spec.expected_team_id)?;
     let outcome = install_verified_app(spec, &source);
@@ -322,6 +361,21 @@ fn finish_install(spec: &InstallSpec, dest: &Path) -> Result<InstallOutcome> {
         path: dest.to_path_buf(),
         version,
     })
+}
+
+fn extract_tar_gz(archive: &Path) -> Result<PathBuf> {
+    let extract = extraction_dir(archive);
+    let _ = std::fs::remove_dir_all(&extract);
+    std::fs::create_dir_all(&extract).map_err(|e| format!("{}: {e}", extract.display()))?;
+    run(
+        Command::new("tar")
+            .args(["-xzf"])
+            .arg(archive)
+            .arg("-C")
+            .arg(&extract),
+        "tar -xzf",
+    )?;
+    Ok(extract)
 }
 
 fn extraction_dir(zip: &Path) -> PathBuf {

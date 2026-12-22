@@ -454,10 +454,12 @@ def sparkle_item_value(item: ET.Element, tag: str) -> str | None:
     return None
 
 
-def sparkle_latest(xml: str, prefer_build_version: bool) -> tuple[str, str | None]:
-    """Return the newest item's version and enclosure URL."""
+def sparkle_latest(
+    xml: str, prefer_build_version: bool
+) -> tuple[str, str | None, str | None]:
+    """Return the newest item's version, enclosure URL and publish date."""
     root = ET.fromstring(xml)
-    best: tuple[tuple[int, ...], str, str | None] | None = None
+    best: tuple[tuple[int, ...], str, str | None, str | None] | None = None
     for item in root.iter():
         if sparkle_local_name(item.tag) != "item":
             continue
@@ -470,17 +472,24 @@ def sparkle_latest(xml: str, prefer_build_version: bool) -> tuple[str, str | Non
         if not version:
             continue
         enclosure = None
+        published = None
         for child in item.iter():
-            if sparkle_local_name(child.tag) == "enclosure":
+            name = sparkle_local_name(child.tag)
+            if name == "enclosure" and enclosure is None:
                 enclosure = child.attrib.get("url")
-                if enclosure:
-                    break
+            elif name == "pubDate" and published is None:
+                text = (child.text or "").strip()
+                if text:
+                    try:
+                        published = parsedate_to_datetime(text).date().isoformat()
+                    except (TypeError, ValueError):
+                        pass
         key = sparkle_version_key(version)
         if best is None or key > best[0]:
-            best = (key, version, enclosure)
+            best = (key, version, enclosure, published)
     if best is None:
         raise ValueError("sparkle feed has no version")
-    return best[1], best[2]
+    return best[1], best[2], best[3]
 
 
 def download_sha256(url: str, timeout: int = 900) -> str:
@@ -511,7 +520,7 @@ def refresh_sparkle_feeds(failed: set[str]) -> int:
             continue
         try:
             xml = fetch(url)
-            version, enclosure = sparkle_latest(
+            version, enclosure, published = sparkle_latest(
                 xml, bool(source.get("prefer_build_version"))
             )
         except Exception as error:  # noqa: BLE001 - report and keep going
@@ -526,7 +535,8 @@ def refresh_sparkle_feeds(failed: set[str]) -> int:
             print(f"sparkle {app_id}: expected one download_url, found {len(urls)}")
             continue
         architecture, old_url = next(iter(urls.items()))
-        if enclosure == old_url:
+        old_published = data.get("published_at")
+        if enclosure == old_url and (not published or published == old_published):
             print(f"sparkle {app_id}: {version}")
             continue
         try:
@@ -535,7 +545,8 @@ def refresh_sparkle_feeds(failed: set[str]) -> int:
             failed.add(app_id)
             print(f"failed sparkle download {app_id}: {error}")
             continue
-        changed += update(path, "download_url", architecture, enclosure)
+        if enclosure != old_url:
+            changed += update(path, "download_url", architecture, enclosure)
         changed += update_top_level(path, f"sha256_{architecture}", digest)
         print(f"sparkle {app_id}: {version} ({enclosure})")
     return changed

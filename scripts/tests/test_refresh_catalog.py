@@ -418,6 +418,56 @@ use_enclosure_url = true
         self.assertIn("https://example.test/Sample-2.1.zip", text)
         self.assertIn(f'sha256_universal = "{"a" * 64}"', text)
 
+    def test_rehashes_same_enclosure_when_feed_pub_date_changes(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+published_at = "2026-01-01"
+sha256_universal = "1111111111111111111111111111111111111111111111111111111111111111"
+
+[download_url]
+universal = "https://example.test/Sample-latest.dmg"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://example.test/appcast.xml"
+use_enclosure_url = true
+"""
+        feed = """<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <item>
+      <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
+      <pubDate>Mon, 02 Feb 2026 10:00:00 +0000</pubDate>
+      <enclosure url="https://example.test/Sample-latest.dmg" />
+    </item>
+  </channel>
+</rss>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(
+                    refresh, "fetch", return_value=feed
+                ), mock.patch.object(
+                    refresh, "download_sha256", return_value="c" * 64
+                ):
+                    changed = refresh.refresh_sparkle_feeds(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 1)
+        self.assertEqual(failed, set())
+        self.assertIn(f'sha256_universal = "{"c" * 64}"', text)
+
     def test_skips_entries_without_enclosure_opt_in(self) -> None:
         from unittest import mock
 
@@ -459,10 +509,10 @@ url = "https://example.test/appcast.xml"
     </item>
   </channel>
 </rss>"""
-        version, url = refresh.sparkle_latest(feed, True)
+        version, url, _published = refresh.sparkle_latest(feed, True)
         self.assertEqual(version, "200")
         self.assertEqual(url, "https://example.test/200.dmg")
-        version, url = refresh.sparkle_latest(feed, False)
+        version, url, _published = refresh.sparkle_latest(feed, False)
         self.assertEqual(version, "9.9")
         self.assertEqual(url, "https://example.test/100.dmg")
 

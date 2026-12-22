@@ -240,6 +240,7 @@ fn extension(installer: InstallerType) -> &'static str {
         InstallerType::Dmg | InstallerType::PkgInDmg => "dmg",
         InstallerType::Pkg => "pkg",
         InstallerType::Zip => "zip",
+        InstallerType::TarGz => "tar.gz",
     }
 }
 

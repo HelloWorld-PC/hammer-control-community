@@ -1581,6 +1581,40 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "amazoncorretto11jdk",
+        "name": "Java 11 (Corretto)",
+        "bundle_id": "com.amazon.corretto.11",
+        "install_path": "/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://corretto.aws/downloads/latest/amazon-corretto-11-aarch64-macos-jdk.pkg",
+          "header": "location"
+        },
+        "download_url": {
+          "arm64": "https://corretto.aws/downloads/resources/11.0.33.1.1/amazon-corretto-11.0.33.1.1-macosx-aarch64.pkg",
+          "x86_64": "https://corretto.aws/downloads/resources/11.0.33.1.1/amazon-corretto-11.0.33.1.1-macosx-x64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "94KV3E626L",
+        "installed_version_key": "bundle",
+        "sha256_arm64": "2387cbf13ed4e87c40f8dbcfe2f912afb92d09a1c17ef472fa7abaaad8c8b3f2",
+        "sha256_x86_64": "a12995cafceade7e8806b884a4dcf0ca0de4db93ec9a9ca2b6b4e31495f12665",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Amazon Corretto",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto11jdk.png",
+        "logo_sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-22"
+      },
+      {
         "id": "amazoncorretto17jdk",
         "name": "Java 17 (Corretto)",
         "bundle_id": "com.amazon.corretto.17",
@@ -1649,6 +1683,74 @@
         "last_verified_at": "2026-12-22"
       },
       {
+        "id": "amazoncorretto22jdk",
+        "name": "Java 22 (Corretto)",
+        "bundle_id": "com.amazon.corretto.22",
+        "install_path": "/Library/Java/JavaVirtualMachines/amazon-corretto-22.jdk",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://corretto.aws/downloads/latest/amazon-corretto-22-aarch64-macos-jdk.pkg",
+          "header": "location"
+        },
+        "download_url": {
+          "arm64": "https://corretto.aws/downloads/resources/22.0.2.9.1/amazon-corretto-22.0.2.9.1-macosx-aarch64.pkg",
+          "x86_64": "https://corretto.aws/downloads/resources/22.0.2.9.1/amazon-corretto-22.0.2.9.1-macosx-x64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "94KV3E626L",
+        "installed_version_key": "bundle",
+        "sha256_arm64": "bc8baf44d0dbfdb573cb7d1fd291fc156ba3f9adefff2381f0acc153ae02294d",
+        "sha256_x86_64": "e8ffd18e4472b2fe9d971ca22d77f39adf477f309440ab86e1f43deac336c477",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Amazon Corretto",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto22jdk.png",
+        "logo_sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-22"
+      },
+      {
+        "id": "amazoncorretto23jdk",
+        "name": "Java 23 (Corretto)",
+        "bundle_id": "com.amazon.corretto.23",
+        "install_path": "/Library/Java/JavaVirtualMachines/amazon-corretto-23.jdk",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://corretto.aws/downloads/latest/amazon-corretto-23-aarch64-macos-jdk.pkg",
+          "header": "location"
+        },
+        "download_url": {
+          "arm64": "https://corretto.aws/downloads/resources/23.0.2.7.1/amazon-corretto-23.0.2.7.1-macosx-aarch64.pkg",
+          "x86_64": "https://corretto.aws/downloads/resources/23.0.2.7.1/amazon-corretto-23.0.2.7.1-macosx-x64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "94KV3E626L",
+        "installed_version_key": "bundle",
+        "sha256_arm64": "0ca62cf1d07213ca3d396360a7644e89fa11165df4061dc896e635d11d8bd24b",
+        "sha256_x86_64": "d4b6513aa0bbdd860b5c481369f898dd911789ffe53578ca24db82a06294060d",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Amazon Corretto",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto23jdk.png",
+        "logo_sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-22"
+      },
+      {
         "id": "amazoncorretto25jdk",
         "name": "Java 25 (Corretto)",
         "bundle_id": "com.amazon.corretto.25",
@@ -1672,6 +1774,74 @@
         ],
         "vendor": "Amazon Corretto",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto25jdk.png",
+        "logo_sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-22"
+      },
+      {
+        "id": "amazoncorretto27jdk",
+        "name": "Java 27 (Corretto)",
+        "bundle_id": "com.amazon.corretto.27",
+        "install_path": "/Library/Java/JavaVirtualMachines/amazon-corretto-27.jdk",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://corretto.aws/downloads/latest/amazon-corretto-27-aarch64-macos-jdk.pkg",
+          "header": "location"
+        },
+        "download_url": {
+          "arm64": "https://corretto.aws/downloads/resources/27.0.1.1.4/amazon-corretto-27.0.1.1.4-macosx-aarch64.pkg",
+          "x86_64": "https://corretto.aws/downloads/resources/27.0.1.1.4/amazon-corretto-27.0.1.1.4-macosx-x64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "94KV3E626L",
+        "installed_version_key": "bundle",
+        "sha256_arm64": "c273c1965f3019f399854933557653e0243feeefffb6b94117ef47c37aee37cf",
+        "sha256_x86_64": "cff8abe8eaa407ee60468b85e5ed443dfafecf0b56137ea3052e51d15242130f",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Amazon Corretto",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto27jdk.png",
+        "logo_sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-22"
+      },
+      {
+        "id": "amazoncorretto8jdk",
+        "name": "Java 8 (Corretto)",
+        "bundle_id": "com.amazon.corretto.8",
+        "install_path": "/Library/Java/JavaVirtualMachines/amazon-corretto-8.jdk",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://corretto.aws/downloads/latest/amazon-corretto-8-aarch64-macos-jdk.pkg",
+          "header": "location"
+        },
+        "download_url": {
+          "arm64": "https://corretto.aws/downloads/resources/8.514.01.1/amazon-corretto-8.514.01.1-macosx-aarch64.pkg",
+          "x86_64": "https://corretto.aws/downloads/resources/8.514.01.1/amazon-corretto-8.514.01.1-macosx-x64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "94KV3E626L",
+        "installed_version_key": "bundle",
+        "sha256_arm64": "280059a73ec38ea6ec2af308fb299e48253ba1fd4bdd1f859ca05c2032a469c2",
+        "sha256_x86_64": "1185cb36056d71240d48f99bc5db3e1dd6dc7548f6682cd7a35c84722662a7c3",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Amazon Corretto",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto8jdk.png",
         "logo_sha256": "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373",
         "category": "developer_tool",
         "tags": [
@@ -33894,6 +34064,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-22T19:32:51.273882Z",
-  "ml_dsa_65": "4e436f68e1061c588b946a5ba878650e42f18f640bb3ff1620c9e7a0e185e07e50605cbd29712a1c3d1b4bc15ce5c53578cb717bf84be13957fe10612ef38a1194844ce9109cd03fdc20905eaa8de60cd2b855fc45ec6ff84dcfd5fce21bfb5c107694d78d49ec4af091a6dd30721d19bd83d7776a52c2b4a0944b741d3cacd4afa8bbd906bd74284089cd949bd2ae864a14492343a58d0ddd9b9d17349e0e961cecf9a4f3bbf77900dda70d7d4a37b6109d8a85359bfef947624e8f8b189d0efccbd4c25d1cd6dd631788a1e7385cb853902bb957ce123ed1629cf8f8baf82d604cf29d3af95844a8d122b7d5e893abb8fac1e036b12308a448367ff26a55d41e05247b009e9c24a7b9886f60af53a9ceee6737157c1537f12437153103da90e2ca6744ca6e56d61cc39b7bc49a849259158231f26512be30e326f3cdf30b9a841b6697db6591f2612542cd5d624112a54a6f14a6061d9e179ea6454820f74f2b4ea16a068ef02d227b5297b80fdbfd5f9db00a360a4b4c02a3eb1fceeb2eda721719cb1b8ebccef7d3864a3ec8b11bc66d19ba69385c615e18678cc7c5c810b483adb4de11db36cebb159342002eadc5cb0b5b4cc2888d07cded442af743514393cfe8c8d021016268d004bd87df92850e5be769f586d04fdf2528d7c21d9987f17c69556b373cb65163c1c92e7aa8410a973d44c223f97f42215eae0ac1ae046f48d1fafde35fb16b07fefc38d43e5bba41d5fc4af80490867d7ef9dea03d3448573a8857dbcecd266ee6fe05cca94597b28773842e8884fea5ab3fff7ec460dc9d1a00fe6aafd3833d260cd8be6995d2a4256642f7eb8de8bbd8cb0667eff7637c42c7a773c3c6789c8e08052c9fc8ceb90475e261f5efefe067215312cea1dbffae588c127e049e6264ec012e7a03830e2dd7043632a06433fe2b76d1afa1cb80ed46bbb5a14be7184a45eee73c57d12c7fc78e7557c469779384f333ca4bc7e57e2aea15223b39c00a60275d3d43bf001ad32820e3f927b6632d5455224579db3c060eb34f437ae2818b27d80eb78dbeeca006eec6eb175793138c3d87eb80ae772b58004f211fa9b84a8783ffef149a2ba87838bbc3d4364839c2b91ac31b26bf3bda4cf63c3e9b4cef9f8f4ead5dc6fff5f001d1cdc39039bfc18a2ef17d70f59b88de95341a142631858473910016504b153b33c5d0f6e69674db97f0954dc46d42f0ccea7bc768fff9a9279a433a228a671e2248aec6ab6a1b1935c180d3e807e7783bcf4c6545fd951e699af09465517803601bcd5fa23d89335d3550b62798796f6b4868430b9abfe81b78832ed03f091d120e3c23cdaf0314f827e42365d6fc9974814af6ee5482ecbd75d63a72895013d20812da82785f96373ea055fad48733859f700a7e86e90c0299d1c588c3ddb5c339db9a036d5b8e5956fc8c0aa5226121cef2673555e838ad21ab124294a8c3597ea34475fae9c438485c19f042cb1c007d702aeb970f3f8aa23b774113f060c0e2d48ca6ac067b779f216b12ac13c5063cb109c720c3229f2c9bdae5aebd9fc9cd7e6c83e4907138fffd9f06ea7bdd43d8ede3cbbd68ea8ee65a9497904f8ae4bbf5ced83be1e7d66173f32db9431899f37bd74d41df4840493e9e06f2b5fba5fdcf84e53f039394cc622ea1146e3dc69e4f1f7153107e97ded33e05a63e449a514396d4249d39f665adc00fd480a35da63d786319883cd14ff0bffd2bb4f430ea3828b996ffd3103728fd8451c35851c3a696963f4b41dcb46f16854e4f5fd87f9eec4c7e7f0309d60385efcf6d69dc6282dac1093213e8dc2b75aa01942dc01f14c66a0d358a745b83a8f227fa2c6d2e3140c709b5bdf2a061012d864cd6096675f1524fe696335ac96f3e3a88873283c343db3ecd7090068558d616cda4cc5781ae4df1992af6c2dcfdab97d11584cf2c197b9b8058e183a90efa462e829d7113ac3fafb2abde0b8e9ffd3732b6423cff895626368418ed60fd30e0a116d872d79f549b07130bd71caf119a26f4d0850a37333e188fc631b1a250851705625a1c5d3778fcee645adc6079848f79e6205a070c71071e9072b695364f999cf70ba24a36f69ffd4cb4720d4d6f76e8bb19a86a6c543bae4877a3ee606af3d181902fa5445d20918556a712e11ed14d44053eca8e76a4790898fbd160b0a7021d9f0275404fbfb3304be0d47fbba467a80f710299ca13e416054de4752d75f967c7eaa53fe0bd5e889c06ab5ff8bad4806c98ec970b00996e9cf9b6d916efcf79280fc0e6e106841cd101d341147c42351ec1e0693897a91ae45dc94263d1b2b3cc150786ff3f8d0695c7197abc365a448dc57615fe03110678ef908d7e7921fc0bd02c82e9417d8c0f26f021e0f86f86fec8eef335f5ba3c09851bdaf8c36d17b236cb67c538f7b04e0e6a753d29e6f0e602e45022bcea5c4561bb8678e4be4cd32310dc101bda4e268cfc61a307ee68ef8982aaa706d5b40746eaa9c86a64e835b14743471c3d750a9ebd58e6c453f935741d675debdb0b626dde1c51a4c94451d5705b43dbbbd06d43336ef851a31f5e93a1551546ac1b1b6fe3e41df00d96a50dd43878e3b7814a085e40a898b03af70d0f240e534640950ae7b13bcb8dcd8784919b9f46c50b1b44651680a830baf0ebc475558f22d88b6cc31ec8ae493667b554deab7c064dc84b2865a77ff0036d1ff1b78a10b3571c0fcb1da1c7e9fafeff9eb9421f99568a7def22af8f8d78e7c53cfcdb8b37ffdb7418b456c5577bb8a3a1675efc09bbad9f932dde49baaecd85e15a8c5db25d5c4a4e37ca67493af3fc456d52ecba12493b44ed8fd0e84496539894d815f1f7c312b2c8c519f9d1263a004460ddc51d4b3c2fa8e4fc510f0d9ef5e90c9c6426c068e54c27a0985f891e448581fdf7371f9646bb0a6aa7f840ae161882aaeb42c49f3e6c8d7e148859242d7d862b5bb9f4befface4489db6db4bdb646ddddabdfd994d6e61d04186f689d3bbc2ba483a6208096a66a5ad75c1ba7db798832cd60f88bffd8cf32182e3ca9a7e3b2f5b0fd0b04db586d373aa162a2215239b855cd8a3f0654d57dbc8f6998fe9b5752672e31442199e6533ed436acffd9f0a2c05053b2d587aacdc09bc394f2ed9367824be361efaac05e8fb5ea5749bb1fccf75183d05e7ee0cf2774089ceaab2f499ef074bd3b338abc48f966d652a793583324f357a1725a2841e55622494099b875382f3c7defe03450e5d0d55b43cafbd3b18ac2ea11bb60219f8f4e2928293d452c2860079aac6b19a8849204038f3ad3f8df40e1b8cebcc5f41a868713d94bac635a15e88d25cb322df41d3ac3d4581f4ae232fccc6f90cfc6bee6c2d5158f27b39514037094d94e7baf9e87497d74dfc1ef11874abd07e2efd12eb463bb6bcf10cdfccaca11ba145f27fcf51a323cb96889fe1e1e824a36968301a317c039f49bff4529688f7e63627b42a5d9ece319171cdf43c6ffbfc34ec412aecaec7f9bc719ca6189b93c9439d81f79bd1e5d728144d02237b89947f430d3306cf6009dea545cda3e6450d3455f277af838aa31b905c2bb77189cdb850df98a441298fc89946f42112128272c2b65a1e42f91a266cd708db36926f95766250523237b2dc8c1d60bf2fa35dad8afc5916d3a718002c717a499c7218f9cdc67dbd261bcef90ea3470ddd7d2043887232163a383162623d0d25acc2de5aba3fa042d23791778e61d0225b4a223d08b36668b8cfbb8ae50b0197a9f9cf60332b068c3dbb8acd5c77cdfeba29616789b2e78a9cdc3e9351e05805797e26fafba432633695a0aa42a20246c40c59f383fd3b3e5b2fc7eba97d2004111a7486b9c93bb087c7f4246cc160cce9e15fe78887e3fd5c7dca05eb4ee11113fff261ea0408cf6fcaec58cb2ece492d0af6bda373941b834fbae2881933240cab1d3768244981cfcb20e3730f0c587419d0ed4be9ad4487609f8cb00f62958f1a27d7f5f28343b9da24cfb3c617aaebce100ba247cf2f4032b92159d29fa6f91d2ce3fcf5757aadff26223db809371a7bde92e2df7d7916dde0541cf67a87d5066053018f882fba747012ee202fbaa2e9dd29d9e975e95f6fdcf0e1f00b2754691456fbc19714ef3fbb032c85ccac6d0a3df6bd9b3c93509e82f414bcd5d49fce42f357475f505a323b9950c5bb681fe8b7b5d810790bb67015a1a5ce99a143b646461199381a3102365efdf8f4d813ee1c0f9dfd7b8c4168c7a9fdddfbe6fd0888387e5f9c38ad139651232326ff7880b04ece20d8340ea35d3a6e853097ea8dfaa90c4750fb23eac9d4cd623b2d544245b6581c8e169c8cc90d5d6593af546f8241c4a48633c5e3085ca3b2884213a60fa6aa7272f1aec171aa8d940236be1a677425b6dc742831bfe63bdb5908a55c19c70e36a85dea4fbeb7486ff5bc39a01e9fe2c0d7a4549f3c25735d0beb16d6e3c95ede85bc71c0c5654d1f9d255b9ea38480e3c46bf81c92f83ae1ff087e0f1af47ef33dea113fe398fe4893f066b976ff25e99a5207be1b5c67a9b53012b2228851b3ce20787233a31e2d5061668db1c4c5d4ebf600131b3386dcf20a2694a0a9bdc1ef6e93b8d6dddef00442a709135b616e8df600000000000000000000000c131b22252c"
+  "generated_at": "2026-12-22T19:52:46.483945Z",
+  "ml_dsa_65": "f583f3abebb5582da124f034fdfaa63da9c4a5959abf7a6d46004de5974a20ca0a075060ce9173cabaab9e9e433f2e871e34ec33e20292c0e4f02cf2b5b40ac51cf83676d815cbb56b2fa818ae79cb4c260db508647b0ccb07600001e84c11bc8049c3a348c77a55f82541ede03900ec79b9253492b50807066bd4a645738b22099dc50dfe78b2885bb38a1fb9ef90e68f9125244eda2bc4f9ae9c359738d7e02380858236bdc5baa5b14b44e2824874cbb4fd98399d8c05cd1a5b6e5a84f1ef5d49e85ffec4acd41f2dc2ed057e12354bfd3e0c1ae95f9f55b9cf5657140c86323d24d603f54025f900874a981d9013de5a77c3a2b9d4252f8f607d1c423734b757d2187e0e4f0edb3c9c6fd1775330d308cbfd5363c9d2a831f116165ea11c1a67b4bdff6dab72efe1cc35400792569db35cb4e1848e1633a69856ade54548736250aaa26adc604c79df086cb2ae9b32a1a00ef307bc7cb46cf1c277f76b048ab8e66a622afbcf39d44703bdf571e757d14a470c87b14c11275eb8ce1a605da5c289062c08e0c44d19860baf909cfa324fd39a723e61de784cf320cb039847499fdae880cf165034ca409f26b34463c3fd1678a75bdf3ca26f0e96501383a74e9cb55612e310c2afff28e0528915f56e8ca32dd676a50362e261abacb3d570bcbf32fbf8bed65b34517f1911b8616cf66b5fb9607dadad97d532ba8f61a795ac7f1ed4e96da6300447d852f87fd0e06687a349ad5a7412fd4fdb322ae5a0b673cc225c522d73c5cc0d438ff17fca0766efba95730f6f7483cfba227c94fb034c24bc71635b3beaab2c92babc4fbd00646b5cbb6c874e3d6ba0452bc18d734c8c0d3d491ac4ba2e332f45b272e437c770403b615e8fe8ca18bbb36cda997e50f14559008eefa2a884c3d622366bf4ecb2b5fbcaa908338fc69c6a43450f72960675afc4ecce1b3523f59e6e92a3f777361c67a7d256724d8d1ee666e3d8d1e02dce20cd6a06eccf7641070fd5fbc82d6581a5d1969ad9ecc183a115035f7f0b2285bf5959e0554fe11024e39d5cd70b2151160c7d7fed7042cab57df67aa3fe340c5c471cc349dbabfb0ac68bfaee243f558a1a4584d873e1254466f31e45a3cdf388965dcecaadcf625d1a3319fad65e0646d74e2e997bbe66331d76d0750cb0b5ac9831e6c5ccfeb37a6f8e51d4cc170eb88b4a132b4768fdfc4b520fbb0d28fd9b4959d92bfdd35576f6b2594b3892cfc24c81698de6a62d9ae1f95f9f38579e2779c975932c08c7787fe7e074ea14eb04a91753ff6a4a9781ea6d5fabc2b10a151a2549689b2c4cad20eea24aac1f047b753d4acc9c19471d8dc2846ffec1e7a53ea666784dbc31425d753a8cd8f0ba165f763c095bf942ef0c03cd571a6f95aecfdd2e81b7809d4615656111ec8968e8e8f7eb4a405bc1ca4c437fb347a89b4eb55ecfe4db2cf68c2ceaf4a9fba811c92ad4a2cd4092526f09e912e548df00f0a639821500a64fdb37d1b7f83232a9c2d739f53320e81c2e9ba0c5d8b0cbf501c95a8c3883044210bc45252c6d7256f434f54aa2147a58de94d314a6b222614a17d0c33cb9aca88afca8d1720c17f1d40881ac870eaa9a1d348de0d91d54e76b21a085557ff7db7ab3166bbc652ca5b7be97efe0c6782324c1431b2c19195aa56302d00f2ebddb06edc153867d54d4ada23b5571f768069471cd77a5e4b4c15eb2e988867b7b1a0f08a0d9e291c6a59b5e38c0ab0a597709a3db8d4eb95cda6ab06b91e9d18b7c5cf786fac28322383cff61d5a787f7cd5e52fa4a9ec6eaa9fee0af5ecd8ac7f19873a025af60f0ba0ffb58bd2a1193a8ff8ebe96761e59f821d32dd43ca6f0d65cf10936fac12ce7084838db8d14f2f2a830464496a8328b573fcf7417ca04d41b1d476ff2696f5d5be3b582c745981bbaddbc3ea3ef403671683cf0965874d1e395a48a5349f905f959cdfc40821c7c874fc775605c2d7f3a104d6aa188511f9ea3a6daa7d4bbdeab7facb7dec6e490b05c7e97d2e2a430ac6ee44beed57ea811c537b962209f698337db5881e3776015548db1503cfcb09427a7af10703e148a0df47e90349bf0252934d347537fbbc005e27710d6e996413f6bc6ceaa124938de9f2a6083efebb2edc8540c5ae748efd74fdcc2fe5c28cc9edfd11451a815989118b321a98d66010910fa86cf0e0b19bb503af50103b61748ab813a571d39011b65a50e954ae3c14e1d6a2d7d0446d9ed9a1e8ac36f5662770f2d5b836175ecf4f5c3f1c9a2b317b3765838c0e2978fa9598b6a548b9f42e10698829026cf677dede6118ea5800c624fc262c8a463475ece391fcc2fa1aff37ba0fde75bf8e2052f81977749cddd4fe9d2719d38b0331dfba8d087614333d0da180d694e6478fd54fa74e09a9a6ef44d17f185b67ef5dc0b86eac1b4eef5001f4d924a7f7796f6671a0f996146d4fc3945cd4a70a26fc911e41358e473fcca592313c34c87cd136850e6bad7697f7f42a9e1931cfb63a3f5a8544796228425e087c65e4c970a702066f5dc5503b503e161b9212838e62f82964fe98b5744a0a73f6e55d56949b8ad1430d2b85f8beb1931694e542658eebd5f0cabc61f2d6fe39c5b303841186c47f6e1ca1c49463cc51af269296366cbb2a85ca793be614461057c12dad3e09599d6e4a57c9d8bb45b27eec67ed1d32193d94e98bf682853f37a6f582cfbb13f7e1e02cdb70acb3341f5db7e3e22f0e031648dabb966fc699ed4ede996f3ca15257c1503606c5d3c63dc076178b93ca7e06f087c660e16e0a11b5bd5c833057c08dd7c867b71e690bcc1f3b25d9346ca02651215dc0a028bd5d744074a0e31f375573f2bd93c53c6f706e087d0033c2c968338ccd00fecc47316f8ef31118b3816891818c0e3881141d62b57ca848283bb3c0f0934996ffa5e4896a42d2a3aa78218e8e04dcae8af8b690534670ce94bcf63933c09216ca7b3ec89f64f459c5baa2864d5a64ff7407efd60485de342e44f2afed0ca7085bb0ad26217291858b270406260ed9f2e9470d5db50d053ccb6b356fda692132648a145639de11c38e5df8a7c4808d03793f3b277933b03f22b9235517d903b0e06b8fd49104487a272b1fe1ce4a0ad3499ae68754d2e0ea9d94735b185d055a89176bd5677d4859d33a37359a9f9d157c8e63144c0ac1c7628eb52d53a6ffe28d3e08a20b51f9d2f790e2c7f78097986360f167debaf84947b2f07a176eb17540e3e04b73ccfbe1f4cc07c1d47461bcb6b9534edc8349f2f46c1c985f44625d1fa705b5020ccd24c0a5721c931d7368fd544553be8f46432096cfd93753a1f2dc193659f8119972dd331d51ee5138f172fd0983bb5d5a5e1621024c113da0229f620a87182b8e3540037e2c65c9c91982631c91a36a5c08df20decb486ea20814574cf0066470d0065c1da9a24b03fb1531b456f458133f7587c8620010be6600e33337b5cd1bc5ddd4b91ddf5a85c07f1e9f053d18675a3a5be653bf2baeebb5388ad0131b8f12719a3175bdf36b6d51daa0e45fc0f4232489e873a9bb45850e75b4842bafee9ef817170a4c7183d6b72fe09ac6fa02d49eaaea4667d92e9537cca6941fb5e2e9981def62b972e882f066aaf359872823612129464aafe5cf52fdfc88cf7b521fdc419b39ba299d84e3258da020183820aaeacffe5dadfa457f48dcd9a2da5265bc2ac3e00eacff685f15e6484064ac7163417b436852128107b93e530ded6bb7643337c6beff577436c0af09d2ac888e2d1d47fafbdd4cfa76679288358727399a97632e29540cbe28f79fd495354cce83b5efc9ca2623ec8053798e4ebf0c0e317d5c6a7d0fd1356671c18b1a1a1abf375b257c04a3385e4fd3623c5a7e675a6f1f0377b47189d5fe1270308869cc555b19eeb0e45353e604047b6bcf787109ddeb8a224cca6dbcd9aea47797b2ba0be281697b96e64c9fb0369d58254c2dafbd4349ebb6ccca2fd36e7ac2ce8f25f193228a46e8edc7e60950ae2df41db480a7ff149cb17ddd06cdd3efc31af606efb949aa46d2928fc55b17154f972edc5839d107b6f9386f56e5a8210a4d5c90958b6ccf252630c04bf7b70379fd7c590fcef38199efdd56bb70cab170b0d689a2b93e38f6a674c4088a55ef19e33e7c328b363e957fa917ff4f0aa33ccd1638062cb9b09052b2b138832cf678541a9785cc01d09c3b2ff8e211018dc2eca2ab1eba052d7c6994db2f8d5fe6590e68de1ef87f1e596dab386787809a9c86467aaae933e66c558a1bd7a7496de2f92f34e83e5d07f9764e2455b9c09aedc1fe9883218023aa50b977c74cc74b1ca77098100795a41b0afcf6066c6f4e1a8a2b8ffbbcdd1b1a942865d80c67da43af92268eda5afb3440dbedec5d326ff0fd7f3d8f06b4abff4c68bc2633563c3a2b9c6126e467e7d710b9ffe8ff32a6044b0ba9c99ef5383b6da8ace894bb37ab5a1a1cd057a2d50a3c29601244f246e4997eae35289d04845b3f322f2075d72258d8debbd04549910210f78f324777ceaac210e0a20b230f22c3573c7980df770d970fad981bd29fb1313151c698287adc7eaed78a0e304095a6386bdeced7c839da1b0b4d424449fa2dc43506791959bb6cd00000000000000000000000000000a0d151c2129"
 }

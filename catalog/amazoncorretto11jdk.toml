@@ -1,0 +1,28 @@
+id = "amazoncorretto11jdk"
+name = "Java 11 (Corretto)"
+bundle_id = "com.amazon.corretto.11"
+install_path = "/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk"
+installer_type = "pkg"
+expected_team_id = "94KV3E626L"
+installed_version_key = "bundle"
+blocking_processes = ["java"]
+vendor = "Amazon Corretto"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto11jdk.png"
+logo_sha256 = "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "2387cbf13ed4e87c40f8dbcfe2f912afb92d09a1c17ef472fa7abaaad8c8b3f2"
+sha256_x86_64 = "a12995cafceade7e8806b884a4dcf0ca0de4db93ec9a9ca2b6b4e31495f12665"
+
+[download_url]
+arm64 = "https://corretto.aws/downloads/resources/11.0.33.1.1/amazon-corretto-11.0.33.1.1-macosx-aarch64.pkg"
+x86_64 = "https://corretto.aws/downloads/resources/11.0.33.1.1/amazon-corretto-11.0.33.1.1-macosx-x64.pkg"
+
+[version_source]
+type = "redirect_header"
+url = "https://corretto.aws/downloads/latest/amazon-corretto-11-aarch64-macos-jdk.pkg"
+header = "location"

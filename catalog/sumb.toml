@@ -1,0 +1,26 @@
+id = "sumb"
+name = "SUMB"
+install_path = "/Applications/SUMB.app"
+installer_type = "pkg"
+expected_team_id = "73MS2PM6D7"
+vendor = "SUMB"
+category = "utility"
+tags = ["utility", "mac-management", "backup"]
+channel = "stable"
+
+bundle_id = "fr.jeremyb.sumb"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sumb.png"
+logo_sha256 = "18c10ee7983f3ec3ac2462aafbfcc32bccde3bb08e7345eba155273908664b8b"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "b0c44bc19e41484eea3cf9117ca042e718297dc5481cee0d7d4e494638dba4a2"
+
+[download_url]
+universal = "https://github.com/jeremy4971/sumb_public/releases/download/v2.1.0/SUMB-2.1.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/jeremy4971/sumb_public/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

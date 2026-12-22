@@ -1,0 +1,28 @@
+id = "glpiagent"
+name = "GLPI-agent"
+install_path = "/Applications/GLPI-Agent"
+installer_type = "pkg"
+expected_team_id = "H7XJV96LX2"
+vendor = "Teclib"
+category = "security_agent"
+tags = ["security", "inventory", "asset-management"]
+channel = "stable"
+
+bundle_id = "com.teclib.glpi-agent"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/glpiagent.png"
+logo_sha256 = "a0050d2c3d90be119e95bedf00cf4b84ad7bdd03eeb7358fb8eaca0df87d3bab"
+
+sha256_arm64 = "4c907927f06cb9b4b64fba908fa3697e9d601b861f99a7f893ca270be3257be0"
+sha256_x86_64 = "217a452ea05d84b467b578fa7d1e0974cc476f1031aa7bda5d8ceb97603c85a5"
+
+last_verified_at = "2026-12-22"
+[download_url]
+arm64 = "https://github.com/glpi-project/glpi-agent/releases/download/1.22/GLPI-Agent-1.22_arm64.pkg"
+x86_64 = "https://github.com/glpi-project/glpi-agent/releases/download/1.22/GLPI-Agent-1.22_x86_64.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/glpi-project/glpi-agent/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

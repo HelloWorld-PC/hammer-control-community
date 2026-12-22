@@ -1,0 +1,25 @@
+id = "ape"
+name = "ApE"
+install_path = "/Applications/ApE.app"
+installer_type = "dmg"
+expected_team_id = "F5459JB4SG"
+vendor = "Utah"
+category = "utility"
+tags = ["utility", "science", "biology"]
+channel = "stable"
+
+bundle_id = "com.tcltk.ape"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ape.png"
+logo_sha256 = "e6db2074d56891a2a7254397c0e1e4cdbf100d318579a25dcb01cbd30ed0a7c6"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "34f1487d98e8b4100e0fb3abc4e3fb64d2ddc07c0427326b47bc8a862e745567"
+
+[download_url]
+universal = "https://jorgensen.biology.utah.edu/wayned/ape/Download/Mac/ApE_OSX_modern_current.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ape.json"
+json_pointer = "/version"

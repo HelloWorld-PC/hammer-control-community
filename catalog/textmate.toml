@@ -1,0 +1,25 @@
+id = "textmate"
+name = "TextMate"
+install_path = "/Applications/TextMate.app"
+installer_type = "tar"
+expected_team_id = "45TL96F76G"
+vendor = "MacroMates"
+category = "developer_tool"
+tags = ["developer-tools", "editor", "text"]
+channel = "stable"
+
+bundle_id = "com.macromates.TextMate"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/textmate.png"
+logo_sha256 = "65b27f5a2d69327077aef68998c2e9359021444ddb1aa840f6c1914456aabb23"
+
+sha256_universal = "f8dba933209bd01070028892474bf0b72f36c673f7bcb8da5973f93ddc387420"
+
+[download_url]
+universal = "https://github.com/textmate/textmate/releases/download/v2.0.23/TextMate_2.0.23.tbz"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/textmate.json"
+json_pointer = "/version"

@@ -264,7 +264,7 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(record.status, "ignored")
 
     def test_unsupported_installer_type_is_reported(self) -> None:
-        label = coverage.parse_label_text(LABEL.replace('type="dmg"', 'type="tbz"'), "ghostty")
+        label = coverage.parse_label_text(LABEL.replace('type="dmg"', 'type="bz2"'), "ghostty")
         records = coverage.classify(
             {"ghostty": label},  # type: ignore[dict-item]
             self.catalog,

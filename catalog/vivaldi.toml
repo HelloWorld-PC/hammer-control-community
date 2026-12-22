@@ -1,0 +1,25 @@
+id = "vivaldi"
+name = "Vivaldi"
+install_path = "/Applications/Vivaldi.app"
+installer_type = "tar"
+expected_team_id = "4XF3XNRN6Y"
+vendor = "Vivaldi Technologies"
+category = "browser"
+tags = ["browser", "chromium"]
+channel = "stable"
+
+bundle_id = "com.vivaldi.Vivaldi"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vivaldi.png"
+logo_sha256 = "525f158c01efdc87a72dd14275c6d76ebb4f01be6382ad08a3368a08a2fd013c"
+
+sha256_universal = "219a0122a94d5d0f8eb49c75f4fe5ba0914570b33da092b12f11c1b292574e5e"
+
+[download_url]
+universal = "https://downloads.vivaldi.com/stable-auto/Vivaldi.8.3.4191.64.universal.tar.xz"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vivaldi.json"
+json_pointer = "/version"

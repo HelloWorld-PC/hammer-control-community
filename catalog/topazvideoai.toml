@@ -1,0 +1,23 @@
+id = "topazvideoai"
+name = "Topaz Video AI"
+install_path = "/Applications/Topaz Video AI.app"
+installer_type = "dmg"
+expected_team_id = "3G3JE37ZHF"
+vendor = "Topaz Labs"
+category = "productivity"
+tags = ["productivity", "video", "ai"]
+channel = "stable"
+
+bundle_id = "com.topazlabs.Topaz-Video-AI"
+sha256_universal = "5db0cd5bb1c5c10d8a419c5d61ce2d6c6c233fb9c68f6bfa21239c1a84c8c7eb"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazvideoai.png"
+logo_sha256 = "5db0cd5bb1c5c10d8a419c5d61ce2d6c6c233fb9c68f6bfa21239c1a84c8c7eb"
+last_verified_at = "2026-12-22"
+[download_url]
+universal = "https://downloads.topazlabs.com/deploy/TopazVideoAI/7.1.5/TopazVideoAI-7.1.5.dmg"
+
+[version_source]
+type = "redirect_header"
+url = "https://topazlabs.com/d/tvai/latest/mac/full"
+header = "location"

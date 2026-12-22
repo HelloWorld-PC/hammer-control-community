@@ -1,0 +1,23 @@
+id = "aapconfigurationhelper"
+name = "App Auto-Patch Configuration Helper"
+install_path = "/Applications/App Auto-Patch Configuration Helper.app"
+installer_type = "pkg"
+expected_team_id = "4XSYV3BTMX"
+vendor = "App Auto-Patch"
+category = "utility"
+tags = ["utility", "mac-management", "configuration"]
+channel = "stable"
+
+bundle_id = "xyz.techitout.aapConfigurationHelper"
+sha256_universal = "dc1cffd61e0fe23caa3a7ab4f2192828e6bf3c9a00500a55c7e83994e4f1d58b"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aapconfigurationhelper.png"
+logo_sha256 = "03114b7082ff90a41dc76208230fff25e80d9ce3d853837b3466526a825d2009"
+last_verified_at = "2026-12-22"
+[download_url]
+universal = "https://github.com/App-Auto-Patch/Configuration-Helper-Releases/releases/download/1.0.7.21/AAPConfigurationHelper-1.0.7.21.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/App-Auto-Patch/Configuration-Helper-Releases/releases/latest"
+json_pointer = "/tag_name"

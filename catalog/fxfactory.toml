@@ -1,0 +1,27 @@
+id = "fxfactory"
+name = "FxFactory"
+install_path = "/Applications/FxFactory.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "AZLNLGPTT3"
+vendor = "Noise Industries"
+category = "productivity"
+tags = ["productivity", "video", "plugins"]
+blocking_processes = ["FxFactory", "Final Cut Pro", "Motion"]
+channel = "stable"
+
+bundle_id = "com.fxfactory.FxFactory"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fxfactory.png"
+logo_sha256 = "221617f854045c8e8e74a70bbf4e0b9f2f91b2459faf244e5036d1a2efdcc291"
+
+sha256_universal = "bc27ba76619b7207b4f89027ff6ad4bb979a36a207e55c37ea52445968121d16"
+
+[download_url]
+universal = "https://files.fxfactory.com/fxfactory/FxFactory-9.0.8-8801.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/fxfactory.json"
+json_pointer = "/version"
+leading_version = true

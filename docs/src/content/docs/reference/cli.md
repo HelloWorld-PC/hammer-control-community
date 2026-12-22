@@ -316,6 +316,44 @@ The command reads `control_plane_url` and `ingest_token` from the managed
 profile. `HAMMER_URL` and `HAMMER_INGEST_TOKEN` are development fallbacks only.
 The report is idempotent for one `report_id`; retries reuse it.
 
+## `pq-report`
+
+Runs the local `pq-doctor scan --json` and pushes the report to the control
+plane when a target is configured. The package bundles `pq-doctor`; the command
+prefers the bundled copy, then `HAMMER_PQ_DOCTOR`, Homebrew and `PATH`.
+
+```console
+$ hammer-control pq-report
+pushed /Users/you/Library/Application Support/hammer-control-community/pq-report.json to https://api.hammercontrol.com/v1/reports
+```
+
+The hourly `pq-report` LaunchAgent runs the same command. `HAMMER_URL` and
+`HAMMER_INGEST_TOKEN` are development fallbacks when the profile is absent.
+
+## `pq-attest`
+
+Builds a signed `pq-doctor` readiness attestation for this Mac and uploads it to
+`/v1/attestations` when the profile has a control plane target. The first run
+creates an Ed25519 and an ML-DSA-65 PKCS#8 signing key in the edition state
+directory with mode `0600`; later runs reuse the same pair.
+
+```console
+$ hammer-control pq-attest \
+  --supplier "Acme Payments" \
+  --owner "Platform Security" \
+  --environment production \
+  --asset "Acme Payments API" \
+  --valid-days 90
+generated pq-doctor attestation keys in /Users/you/Library/Application Support/hammer-control-community
+Wrote /Users/you/Library/Application Support/hammer-control-community/pq-attestation.zip
+uploaded pq-doctor attestation ... to https://api.hammercontrol.com/v1/attestations
+```
+
+Options: `--valid-days` (1 to 3650, default 90), `--nonce`, `--asset`,
+`--supplier`, `--owner`, `--environment`, repeatable `--target` and `--output`.
+Without a target it saves the pack locally. `--dry-run` prints the planned
+command and destination without creating keys or files.
+
 ## `pq keygen`
 
 ```console

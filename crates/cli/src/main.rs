@@ -9,6 +9,8 @@ mod install_cmd;
 mod license_cmd;
 mod logging;
 mod os;
+#[cfg(target_os = "macos")]
+mod pq_attest_cmd;
 mod pq_cmd;
 #[cfg(target_os = "macos")]
 mod pq_report_cmd;
@@ -137,6 +139,33 @@ enum Command {
         #[arg(long)]
         force: bool,
     },
+    /// Sign and upload a pq-doctor readiness attestation for this Mac
+    PqAttest {
+        /// How many days the attestation is valid
+        #[arg(long, default_value_t = 90, value_parser = clap::value_parser!(u16).range(1..=3650))]
+        valid_days: u16,
+        /// Optional verifier challenge nonce
+        #[arg(long)]
+        nonce: Option<String>,
+        /// Subject asset name; defaults to this Mac's hostname
+        #[arg(long)]
+        asset: Option<String>,
+        /// Supplier label
+        #[arg(long)]
+        supplier: Option<String>,
+        /// Owner label
+        #[arg(long)]
+        owner: Option<String>,
+        /// Environment label
+        #[arg(long)]
+        environment: Option<String>,
+        /// Also probe an endpoint; repeatable
+        #[arg(long = "target", value_name = "TARGET")]
+        targets: Vec<String>,
+        /// Output attestation pack; defaults to pq-attestation.zip in the state directory
+        #[arg(long, value_name = "FILE")]
+        output: Option<std::path::PathBuf>,
+    },
     /// Verify an enterprise license signature with ML-DSA-65
     LicenseVerify {
         /// Signed payload string, exactly as the issuer built it
@@ -223,6 +252,47 @@ async fn run(cli: Cli) -> Result<()> {
             {
                 let _ = force;
                 Err("pq-report is macOS-only".into())
+            }
+        }
+        Command::PqAttest {
+            valid_days,
+            nonce,
+            asset,
+            supplier,
+            owner,
+            environment,
+            targets,
+            output,
+        } => {
+            #[cfg(target_os = "macos")]
+            {
+                pq_attest_cmd::run(
+                    pq_attest_cmd::Options {
+                        valid_days,
+                        nonce,
+                        asset,
+                        supplier,
+                        owner,
+                        environment,
+                        targets,
+                        output,
+                    },
+                    cli.dry_run,
+                )
+            }
+            #[cfg(not(target_os = "macos"))]
+            {
+                let _ = (
+                    valid_days,
+                    nonce,
+                    asset,
+                    supplier,
+                    owner,
+                    environment,
+                    targets,
+                    output,
+                );
+                Err("pq-attest is macOS-only".into())
             }
         }
         Command::Plan { app, json } => {

@@ -1,0 +1,26 @@
+id = "lightkey"
+name = "Lightkey"
+install_path = "/Applications/Lightkey.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "9466VHH352"
+vendor = "Lightkey"
+category = "productivity"
+tags = ["productivity", "writing", "autocomplete"]
+blocking_processes = ["Lightkey", "Lightkey Graphics and Media", "Lightkey Networking", "Lightkey Web Content"]
+channel = "stable"
+
+bundle_id = "de.monospc.Lightkey"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lightkey.png"
+logo_sha256 = "e150f850212aadc2099ea5ed22952d85692088363294f25580cdca1be67afb89"
+
+sha256_universal = "40242881e3a3c1d1a7facf245f3382881e187131cb5b1dd2b98b55110b0f48bf"
+
+[download_url]
+universal = "https://lightkeyapp.com/download/Lightkey-6-2-1/LightkeyInstaller.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/lightkey.json"
+json_pointer = "/version"

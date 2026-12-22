@@ -1,0 +1,27 @@
+id = "teamwire"
+name = "Teamwire"
+install_path = "/Applications/Teamwire.app"
+installer_type = "dmg"
+expected_team_id = "2JCSJ44B3U"
+vendor = "Teamwire"
+category = "communication"
+tags = ["communication", "messaging", "enterprise"]
+channel = "stable"
+
+bundle_id = "eu.teamwire.app"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamwire.png"
+logo_sha256 = "6f9dc505dfca7726397592638fa61e0f0ca54c94cdb008b920f478c64e5c2c29"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "919ae27b17f4f72ff8fcbb9243529e59e5d37e0a4f568fc5d71195bfc72a0e71"
+sha256_x86_64 = "02982f6bc8063f00d216c3edbfe8a108eb4168fd26e5179c616c0eeb79483559"
+
+[download_url]
+arm64 = "https://desktop.teamwire.eu/dist/v5.1.0/teamwire-5.1.0-mac-arm64.dmg"
+x86_64 = "https://desktop.teamwire.eu/dist/v5.1.0/teamwire-5.1.0-mac-x64.dmg"
+
+[version_source]
+type = "redirect_header"
+url = "https://desktop.teamwire.eu/download.php?platform=darwinArm64"
+header = "location"

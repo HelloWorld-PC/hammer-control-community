@@ -1,0 +1,24 @@
+id = "cakebrew"
+name = "Cakebrew"
+install_path = "/Applications/Cakebrew.app"
+installer_type = "zip"
+expected_team_id = "R85D3K8ATT"
+vendor = "Cakebrew"
+category = "developer_tool"
+tags = ["developer-tools", "homebrew"]
+channel = "stable"
+
+bundle_id = "com.brunophilipe.Cakebrew"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cakebrew.png"
+logo_sha256 = "f52ab7cc7a361a7ac211720629a170e0bca7beb6ce0f45e52af097b7f0f6f3bc"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "a83fc72bd0b4dd62b716adfdfccb0fce3a589b3cba16bea7e2d55d829918e300"
+
+[download_url]
+universal = "https://cakebrew-377a.kxcdn.com/cakebrew-1.3.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://www.cakebrew.com/appcast/profileInfo.php"

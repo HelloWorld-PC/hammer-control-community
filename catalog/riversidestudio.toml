@@ -1,0 +1,25 @@
+id = "riversidestudio"
+name = "Riverside Studio"
+install_path = "/Applications/Riverside.app"
+installer_type = "dmg"
+expected_team_id = "LH94UTHM4U"
+install_mode = "update_only"
+vendor = "Riverside"
+category = "productivity"
+tags = ["productivity", "podcast", "recording"]
+channel = "stable"
+
+bundle_id = "RVS-Riverside.fm-Mac"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/riversidestudio.png"
+logo_sha256 = "8a7baa20dfc63e02cbf5d418e3068ae096ef83bb39445694a7c43141c0ea5c26"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "69b9c8b3e8cc814d285704414880878407d7ebcc9af1efe0ced6e14862c78dc8"
+
+[download_url]
+universal = "https://assets.riverside.fm/mac-desktop-app/current-release/RiversideStudio.dmg"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://assets.riverside.fm/mac-desktop-app/current-release/appcast.xml"

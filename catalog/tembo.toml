@@ -1,0 +1,24 @@
+id = "tembo"
+name = "Tembo"
+install_path = "/Applications/Tembo.app"
+installer_type = "zip"
+expected_team_id = "DKGQD8H8ZY"
+vendor = "Houdah Software"
+category = "utility"
+tags = ["utility", "search", "files"]
+channel = "stable"
+
+bundle_id = "com.houdah.Tembo2"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tembo.png"
+logo_sha256 = "2fbae8092f2c44ded3ec521b3578998f254b247c0747ebd7d84d8f03ee1b7fb2"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "1aaa7cfe2553b81cd8cbb768e1e3543b4d69e41741097404dc4d216dbe64f6d2"
+
+[download_url]
+universal = "https://dl.houdah.com/tembo/updates/cast2_assets/0403f4fe-cdca-4969-8815-31c90d1b1f22/Tembo2.7.3.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://www.houdah.com/tembo/updates/cast2.xml"

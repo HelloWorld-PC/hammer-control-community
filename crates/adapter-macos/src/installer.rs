@@ -104,6 +104,7 @@ pub fn install(app: &App, artifact: &Path, user_mode: bool) -> Result<InstallOut
         InstallerType::Pkg => install_pkg(app, artifact),
         InstallerType::PkgInDmg => install_pkg_in_dmg(app, artifact),
         InstallerType::TarGz => install_tar_gz(app, artifact),
+        InstallerType::PkgInZip => install_pkg_in_zip(app, artifact),
     }
 }
 
@@ -150,6 +151,20 @@ fn install_zip(app: &App, zip: &Path) -> Result<InstallOutcome> {
     Ok(InstallOutcome::Installed {
         path: dest,
         version,
+    })
+}
+
+fn install_pkg_in_zip(app: &App, archive: &Path) -> Result<InstallOutcome> {
+    let extract = extract_zip(archive)?;
+    let pkg = find_pkg(&extract)?;
+    verify_pkg(&pkg, &app.expected_team_id)?;
+    let _ = std::fs::remove_dir_all(&extract);
+    Ok(InstallOutcome::RequiresHelper {
+        reason: format!(
+            "{} is distributed as a pkg inside a zip and user mode cannot install it; \
+             run without --user-mode to use the root helper",
+            app.name
+        ),
     })
 }
 
@@ -205,6 +220,7 @@ pub fn verify_artifact(spec: &InstallSpec, artifact: &Path) -> Result<()> {
         InstallerType::Dmg => verify_dmg(spec, artifact),
         InstallerType::Zip => verify_zip(spec, artifact),
         InstallerType::TarGz => verify_tar_gz(spec, artifact),
+        InstallerType::PkgInZip => verify_pkg_in_zip(spec, artifact),
     }
 }
 
@@ -227,6 +243,14 @@ fn verify_zip(spec: &InstallSpec, zip: &Path) -> Result<()> {
     )?;
     let source = find_app(&extract, &spec.bundle_id)?;
     verify_app(&source, &spec.expected_team_id)?;
+    let _ = std::fs::remove_dir_all(&extract);
+    Ok(())
+}
+
+fn verify_pkg_in_zip(spec: &InstallSpec, archive: &Path) -> Result<()> {
+    let extract = extract_zip(archive)?;
+    let pkg = find_pkg(&extract)?;
+    verify_pkg(&pkg, &spec.expected_team_id)?;
     let _ = std::fs::remove_dir_all(&extract);
     Ok(())
 }
@@ -254,6 +278,7 @@ pub fn install_root(spec: &InstallSpec, artifact: &Path, cache: &Path) -> Result
         InstallerType::Dmg => install_dmg_root(spec, artifact, cache),
         InstallerType::Zip => install_zip_root(spec, artifact),
         InstallerType::TarGz => install_tar_gz_root(spec, artifact),
+        InstallerType::PkgInZip => install_pkg_in_zip_root(spec, artifact),
     }
 }
 
@@ -280,6 +305,22 @@ fn install_zip_root(spec: &InstallSpec, zip: &Path) -> Result<InstallOutcome> {
     let outcome = install_verified_app(spec, &source);
     let _ = std::fs::remove_dir_all(&extract);
     outcome
+}
+
+fn install_pkg_in_zip_root(spec: &InstallSpec, archive: &Path) -> Result<InstallOutcome> {
+    let extract = extract_zip(archive)?;
+    let pkg = find_pkg(&extract)?;
+    verify_pkg(&pkg, &spec.expected_team_id)?;
+    run(
+        Command::new("installer")
+            .args(["-pkg"])
+            .arg(&pkg)
+            .args(["-target", "/"]),
+        "installer",
+    )?;
+    let _ = std::fs::remove_dir_all(&extract);
+    let dest = spec.install_path();
+    finish_install(spec, &dest)
 }
 
 fn install_tar_gz_root(spec: &InstallSpec, archive: &Path) -> Result<InstallOutcome> {
@@ -333,7 +374,7 @@ fn install_pkg_in_dmg_root(spec: &InstallSpec, dmg: &Path, cache: &Path) -> Resu
 fn finish_install(spec: &InstallSpec, dest: &Path) -> Result<InstallOutcome> {
     let pkg_install = matches!(
         spec.installer_type,
-        InstallerType::Pkg | InstallerType::PkgInDmg
+        InstallerType::Pkg | InstallerType::PkgInDmg | InstallerType::PkgInZip
     );
     // A verified pkg may install outside /Applications (Java, Python, Node).
     // dmg/zip installs always verify the extracted app, wherever it lives.
@@ -361,6 +402,20 @@ fn finish_install(spec: &InstallSpec, dest: &Path) -> Result<InstallOutcome> {
         path: dest.to_path_buf(),
         version,
     })
+}
+
+fn extract_zip(archive: &Path) -> Result<PathBuf> {
+    let extract = extraction_dir(archive);
+    let _ = std::fs::remove_dir_all(&extract);
+    std::fs::create_dir_all(&extract).map_err(|e| format!("{}: {e}", extract.display()))?;
+    run(
+        Command::new("ditto")
+            .args(["-x", "-k"])
+            .arg(archive)
+            .arg(&extract),
+        "ditto -x",
+    )?;
+    Ok(extract)
 }
 
 fn extract_tar_gz(archive: &Path) -> Result<PathBuf> {

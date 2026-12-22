@@ -246,6 +246,7 @@ fn staged_name(installer_type: InstallerType) -> &'static str {
         InstallerType::Dmg | InstallerType::PkgInDmg => "artifact.dmg",
         InstallerType::Zip => "artifact.zip",
         InstallerType::TarGz => "artifact.tar.gz",
+        InstallerType::PkgInZip => "artifact.zip",
     }
 }
 
@@ -433,5 +434,6 @@ mod tests {
         assert_eq!(staged_name(InstallerType::PkgInDmg), "artifact.dmg");
         assert_eq!(staged_name(InstallerType::Zip), "artifact.zip");
         assert_eq!(staged_name(InstallerType::TarGz), "artifact.tar.gz");
+        assert_eq!(staged_name(InstallerType::PkgInZip), "artifact.zip");
     }
 }

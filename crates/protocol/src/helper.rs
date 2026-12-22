@@ -76,7 +76,7 @@ impl InstallRequest {
             return Err("artifact_path must be absolute".into());
         }
         match self.installer_type.as_str() {
-            "dmg" | "pkg" | "zip" | "pkg_in_dmg" | "tar_gz" => {}
+            "dmg" | "pkg" | "zip" | "pkg_in_dmg" | "tar_gz" | "pkg_in_zip" => {}
             other => return Err(format!("unsupported installer_type {other:?}")),
         }
         if !SUPPORTED_INSTALLED_VERSION_KEYS.contains(&self.installed_version_key.as_str()) {

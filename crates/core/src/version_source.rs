@@ -86,6 +86,8 @@ impl Fetcher {
                 leading_version,
                 download_url_pointer: _,
                 download_url_template: _,
+                download_url_templates: _,
+                download_url_pointers: _,
             } => {
                 let text = if method
                     .as_deref()

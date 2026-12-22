@@ -570,6 +570,102 @@ download_url_template = "https://example.test/App-{version}.dmg"
         self.assertIn("https://example.test/App-2.0.dmg", text)
         self.assertIn(f'sha256_universal = "{"c" * 64}"', text)
 
+    def test_updates_per_architecture_pointers_and_templates(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+sha256_arm64 = "1111111111111111111111111111111111111111111111111111111111111111"
+sha256_x86_64 = "2222222222222222222222222222222222222222222222222222222222222222"
+
+[download_url]
+arm64 = "https://example.test/1.0/app-1.0-arm.dmg"
+x86_64 = "https://example.test/1.0/app-1.0-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://example.test/releases.json"
+json_pointer = "/version"
+download_url_templates = { arm64 = "https://example.test/{version}/app-{version}-arm.dmg", x86_64 = "https://example.test/{version}/app-{version}-x64.dmg" }
+"""
+        payload = {"version": "2.0"}
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(
+                    refresh, "fetch_json", return_value=payload
+                ), mock.patch.object(
+                    refresh, "download_sha256",
+                    side_effect=lambda url: "a" * 64 if "arm" in url else "b" * 64,
+                ):
+                    changed = refresh.refresh_vendor_json_downloads(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 4)
+        self.assertEqual(failed, set())
+        self.assertIn("https://example.test/2.0/app-2.0-arm.dmg", text)
+        self.assertIn("https://example.test/2.0/app-2.0-x64.dmg", text)
+        self.assertIn(f'sha256_arm64 = "{"a" * 64}"', text)
+        self.assertIn(f'sha256_x86_64 = "{"b" * 64}"', text)
+
+    def test_updates_per_architecture_pointer_urls(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+
+[download_url]
+arm64 = "https://example.test/1.0/arm.dmg"
+x86_64 = "https://example.test/1.0/x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://example.test/releases.json"
+json_pointer = "/version"
+download_url_pointers = { arm64 = "/arm", x86_64 = "/x64" }
+"""
+        payload = {
+            "version": "2.0",
+            "arm": "https://example.test/2.0/arm.dmg",
+            "x64": "https://example.test/2.0/x64.dmg",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(
+                    refresh, "fetch_json", return_value=payload
+                ), mock.patch.object(
+                    refresh, "download_sha256",
+                    side_effect=lambda url: "c" * 64 if "arm" in url else "d" * 64,
+                ):
+                    changed = refresh.refresh_vendor_json_downloads(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 4)
+        self.assertEqual(failed, set())
+        self.assertIn("https://example.test/2.0/arm.dmg", text)
+        self.assertIn("https://example.test/2.0/x64.dmg", text)
+
     def test_caches_shared_vendor_json_and_ignores_unchanged_url(self) -> None:
         from unittest import mock
 

@@ -1,6 +1,6 @@
 //! Catalog of apps the engine can keep up to date. One TOML file per app.
 
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::path::{Component, Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
@@ -473,6 +473,12 @@ pub enum VersionSource {
         /// from the raw value at `json_pointer` by the nightly refresh.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         download_url_template: Option<String>,
+        /// Per-architecture download URL templates (`arm64`, `x86_64`, `universal`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        download_url_templates: Option<BTreeMap<String, String>>,
+        /// Per-architecture JSON Pointers to download URLs (or template values).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        download_url_pointers: Option<BTreeMap<String, String>>,
     },
     /// Read the first item of a Sparkle appcast.
     SparkleFeed {
@@ -507,6 +513,8 @@ impl VersionSource {
                 leading_version: _,
                 download_url_pointer,
                 download_url_template,
+                download_url_templates,
+                download_url_pointers,
             } => {
                 if !json_pointer.is_empty() && !json_pointer.starts_with('/') {
                     return Err(
@@ -522,17 +530,35 @@ impl VersionSource {
                     }
                 }
                 if let Some(template) = download_url_template {
-                    if !template.starts_with("https://") {
+                    validate_download_template(app_id, template)?;
+                }
+                if let Some(templates) = download_url_templates {
+                    if templates.is_empty() {
                         return Err(format!(
-                            "{app_id}: vendor_json download_url_template must start with https://"
+                            "{app_id}: vendor_json download_url_templates is empty"
                         )
                         .into());
                     }
-                    if !template.contains("{version}") {
+                    for (arch, template) in templates {
+                        validate_arch(app_id, "download_url_templates", arch)?;
+                        validate_download_template(app_id, template)?;
+                    }
+                }
+                if let Some(pointers) = download_url_pointers {
+                    if pointers.is_empty() {
                         return Err(format!(
-                            "{app_id}: vendor_json download_url_template must contain {{version}}"
+                            "{app_id}: vendor_json download_url_pointers is empty"
                         )
                         .into());
+                    }
+                    for (arch, pointer) in pointers {
+                        validate_arch(app_id, "download_url_pointers", arch)?;
+                        if !pointer.starts_with('/') {
+                            return Err(format!(
+                                "{app_id}: vendor_json download_url_pointers.{arch} must start with '/'"
+                            )
+                            .into());
+                        }
                     }
                 }
                 if let Some(method) = method {
@@ -583,6 +609,31 @@ impl VersionSource {
         }
         Ok(())
     }
+}
+
+fn validate_arch(app_id: &str, field: &str, arch: &str) -> Result<()> {
+    if !matches!(arch, "arm64" | "x86_64" | "universal") {
+        return Err(
+            format!("{app_id}: vendor_json {field} has unknown architecture {arch:?}").into(),
+        );
+    }
+    Ok(())
+}
+
+fn validate_download_template(app_id: &str, template: &str) -> Result<()> {
+    if !template.starts_with("https://") {
+        return Err(format!(
+            "{app_id}: vendor_json download URL template must start with https://"
+        )
+        .into());
+    }
+    if !template.contains("{version}") {
+        return Err(format!(
+            "{app_id}: vendor_json download URL template must contain {{version}}"
+        )
+        .into());
+    }
+    Ok(())
 }
 
 fn default_location_header() -> String {
@@ -686,6 +737,8 @@ mod tests {
                 leading_version: false,
                 download_url_pointer: None,
                 download_url_template: None,
+                download_url_templates: None,
+                download_url_pointers: None,
             })
         );
     }

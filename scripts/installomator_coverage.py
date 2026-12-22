@@ -237,6 +237,45 @@ def _split_array(value: str) -> list[str]:
     return [_parse_string(part) for part in parts if part.strip()]
 
 
+def _parse_inline_table(value: str) -> dict[str, Any]:
+    inner = value.strip()[1:-1].strip()
+    if not inner:
+        return {}
+    parts: list[str] = []
+    current: list[str] = []
+    quote = None
+    escaped = False
+    for character in inner:
+        if escaped:
+            current.append(character)
+            escaped = False
+            continue
+        if character == "\\" and quote == '"':
+            current.append(character)
+            escaped = True
+            continue
+        if character in ('"', "'"):
+            if quote is None:
+                quote = character
+            elif quote == character:
+                quote = None
+            current.append(character)
+            continue
+        if character == "," and quote is None:
+            parts.append("".join(current).strip())
+            current = []
+            continue
+        current.append(character)
+    parts.append("".join(current).strip())
+    table: dict[str, Any] = {}
+    for part in parts:
+        if "=" not in part:
+            continue
+        key, raw_value = part.split("=", 1)
+        table[key.strip().strip('"')] = _parse_string(raw_value)
+    return table
+
+
 def parse_toml(text: str) -> dict[str, Any]:
     data: dict[str, Any] = {}
     section: str | None = None
@@ -253,7 +292,9 @@ def parse_toml(text: str) -> dict[str, Any]:
         key, raw_value = line.split("=", 1)
         key = key.strip()
         raw_value = _strip_comment(raw_value)
-        if raw_value.startswith("[") and raw_value.endswith("]"):
+        if raw_value.startswith("{") and raw_value.endswith("}"):
+            value: Any = _parse_inline_table(raw_value)
+        elif raw_value.startswith("[") and raw_value.endswith("]"):
             value: Any = _split_array(raw_value)
         elif raw_value in ("true", "false"):
             value = raw_value == "true"

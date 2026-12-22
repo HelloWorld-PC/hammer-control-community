@@ -578,6 +578,50 @@ def fetch_vendor_json(source: dict):
     return fetch_json(url)
 
 
+def resolve_vendor_json_downloads(source: dict, document, urls: dict) -> dict[str, str]:
+    pointer = source.get("download_url_pointer")
+    pointers = source.get("download_url_pointers")
+    template = source.get("download_url_template")
+    templates = source.get("download_url_templates")
+    json_pointer = str(source.get("json_pointer") or "")
+    resolved: dict[str, str] = {}
+    for arch in urls:
+        arch_pointer = None
+        if isinstance(pointers, dict) and isinstance(pointers.get(arch), str):
+            arch_pointer = pointers[arch]
+        elif isinstance(pointer, str) and pointer and len(urls) == 1:
+            arch_pointer = pointer
+        arch_template = None
+        if isinstance(templates, dict) and isinstance(templates.get(arch), str):
+            arch_template = templates[arch]
+        elif isinstance(template, str) and template and len(urls) == 1:
+            arch_template = template
+        if arch_pointer:
+            raw = json_pointer_get(document, arch_pointer)
+            if isinstance(raw, bool) or not isinstance(raw, (str, int, float)):
+                raise ValueError(
+                    f"download pointer {arch_pointer} is not a string or number: {raw!r}"
+                )
+            value = (
+                arch_template.replace("{version}", str(raw))
+                if arch_template
+                else str(raw)
+            )
+        elif arch_template:
+            raw = json_pointer_get(document, json_pointer)
+            if isinstance(raw, bool) or not isinstance(raw, (str, int, float)):
+                raise ValueError(
+                    f"json_pointer value is not a string or number: {raw!r}"
+                )
+            value = arch_template.replace("{version}", str(raw))
+        else:
+            continue
+        if not value.startswith("https://"):
+            raise ValueError(f"{arch} download URL is not https: {value}")
+        resolved[arch] = value
+    return resolved
+
+
 def refresh_vendor_json_downloads(failed: set[str]) -> int:
     """Follow vendor JSON download pointer and template values."""
     changed = 0
@@ -587,18 +631,21 @@ def refresh_vendor_json_downloads(failed: set[str]) -> int:
         source = data.get("version_source") or {}
         if source.get("type") != "vendor_json":
             continue
-        pointer = source.get("download_url_pointer")
-        template = source.get("download_url_template")
-        has_pointer = isinstance(pointer, str) and bool(pointer)
-        has_template = isinstance(template, str) and bool(template)
-        if not has_pointer and not has_template:
+        has_rules = any(
+            source.get(key)
+            for key in (
+                "download_url_pointer",
+                "download_url_template",
+                "download_url_templates",
+                "download_url_pointers",
+            )
+        )
+        if not has_rules:
             continue
         app_id = str(data.get("id") or path.stem)
         urls = data.get("download_url") or {}
-        if len(urls) != 1:
-            print(f"vendor_json {app_id}: expected one download_url, found {len(urls)}")
+        if not urls:
             continue
-        architecture, old_url = next(iter(urls.items()))
         cache_key = (
             str(source.get("url") or ""),
             str(source.get("method") or "get").lower(),
@@ -607,38 +654,30 @@ def refresh_vendor_json_downloads(failed: set[str]) -> int:
         try:
             if cache_key not in cache:
                 cache[cache_key] = fetch_vendor_json(source)
-            if has_pointer:
-                value = json_pointer_get(cache[cache_key], pointer)
-            else:
-                raw = json_pointer_get(
-                    cache[cache_key], str(source.get("json_pointer") or "")
-                )
-                if isinstance(raw, bool) or not isinstance(raw, (str, int, float)):
-                    raise ValueError(
-                        f"json_pointer value is not a string or number: {raw!r}"
-                    )
-                value = template.replace("{version}", str(raw))
+            resolved = resolve_vendor_json_downloads(source, cache[cache_key], urls)
         except Exception as error:  # noqa: BLE001 - report and keep going
             failed.add(app_id)
             print(f"failed vendor_json {app_id}: {error}")
             continue
-        if not isinstance(value, str) or not value.startswith("https://"):
-            print(f"vendor_json {app_id}: resolved download URL is not https")
+        if not resolved:
+            print(f"vendor_json {app_id}: no per-architecture download rule matched")
             continue
-        if value == old_url:
-            print(f"vendor_json {app_id}: unchanged")
-            continue
-        try:
-            digest = download_sha256(value)
-        except Exception as error:  # noqa: BLE001 - keep the rest moving
-            failed.add(app_id)
-            print(f"failed vendor_json download {app_id}: {error}")
-            continue
-        changed += update(path, "download_url", architecture, value)
-        changed += update_top_level(path, f"sha256_{architecture}", digest)
-        print(f"vendor_json {app_id}: {value}")
+        for architecture, value in resolved.items():
+            old_url = urls.get(architecture)
+            if value == old_url:
+                continue
+            try:
+                digest = download_sha256(value)
+            except Exception as error:  # noqa: BLE001 - keep the rest moving
+                failed.add(app_id)
+                print(
+                    f"failed vendor_json download {app_id} [{architecture}]: {error}"
+                )
+                continue
+            changed += update(path, "download_url", architecture, value)
+            changed += update_top_level(path, f"sha256_{architecture}", digest)
+            print(f"vendor_json {app_id} [{architecture}]: {value}")
     return changed
-
 
 def update_download_urls(path: Path, cask: dict) -> int:
     """Update every architecture URL the entry already has."""

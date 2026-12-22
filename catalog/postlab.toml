@@ -1,0 +1,25 @@
+id = "postlab"
+name = "PostLab"
+install_path = "/Applications/PostLab.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "A43D9X8EYU"
+install_mode = "update_only"
+vendor = "Hedge"
+category = "utility"
+tags = ["utility", "video", "post-production"]
+channel = "stable"
+
+bundle_id = "video.hedge.PostLab.Mac"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/postlab.png"
+logo_sha256 = "abdea97b4de0b929b09581b3cdefa798a3f8251534676df3ccc590f63e6fd385"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "f030557eea9000e5228938947c9c3fc7f0ccf22fd77eddae9a877b3dc78693c6"
+
+[download_url]
+universal = "https://updates.hedge.video/postlab/macos/updates/production/PostLab_20261126141743_v26.2.1b278/PostLab_20261126141743_v26.2.1b278.dmg"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://updates.hedge.video/postlab/macos/appcast/postlab-prod.xml"

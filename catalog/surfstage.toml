@@ -1,0 +1,24 @@
+id = "surfstage"
+name = "SurfStage"
+install_path = "/Applications/SurfStage.app"
+installer_type = "zip"
+expected_team_id = "4U85R8YXNR"
+vendor = "SurfStage"
+category = "productivity"
+tags = ["productivity", "browser", "web-development"]
+channel = "stable"
+
+bundle_id = "app.surfstage.mac"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/surfstage.png"
+logo_sha256 = "bc8822e8b369802d853ebccc04699925cdf1b7fba7dde08b12c379981050d356"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "118ab519d902ec9ecce9471c6dbf9607257bc3611fb9e120852e33d012180c46"
+
+[download_url]
+universal = "https://releases.surfstage.co/updates/SurfStage-0.6.0-beta.4.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://releases.surfstage.co/appcast.xml"

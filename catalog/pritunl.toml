@@ -1,0 +1,26 @@
+id = "pritunl"
+name = "Pritunl"
+install_path = "/Applications/Pritunl.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "U22BLATN63"
+pkg_receipt_id = "com.pritunl.pkg.Pritunl"
+vendor = "Pritunl"
+category = "security_agent"
+tags = ["security", "vpn", "networking"]
+channel = "stable"
+
+bundle_id = "com.electron.pritunl"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pritunl.png"
+logo_sha256 = "dce90b42557a658ed08cef5231d3b8098cbfc2694d3a643b511b992d301ae80c"
+last_verified_at = "2026-12-23"
+
+sha256_universal = "31c26a1866a0917950d6ba2130011f412601429e443a6590db6d98ea14f7329f"
+
+[download_url]
+universal = "https://github.com/pritunl/pritunl-client/releases/download/1.4.4823.50/Pritunl.pkg.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/pritunl/pritunl-client-electron/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

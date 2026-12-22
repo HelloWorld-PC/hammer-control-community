@@ -293,6 +293,24 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path, 
             render_app_icon(app, output, work)
         return app, actual, actual_team
 
+    if installer == "pkg_in_zip":
+        extracted = work / "zip"
+        extracted.mkdir()
+        run(["ditto", "-x", "-k", str(artifact), str(extracted)])
+        packages = sorted(extracted.rglob("*.pkg"))
+        if not packages:
+            raise RuntimeError("no .pkg in zip")
+        expanded = work / "pkg"
+        expand_pkg(packages[0], expanded)
+        app = find_app(expanded, preferred_names(data))
+        if not app:
+            raise RuntimeError("no .app in pkg_in_zip")
+        actual = bundle_id_from_app(app)
+        actual_team = team_id_from_app(app)
+        if render:
+            render_app_icon(app, output, work)
+        return app, actual, actual_team
+
     if installer == "pkg_in_dmg":
         mount = work / "mount"
         mount.mkdir()

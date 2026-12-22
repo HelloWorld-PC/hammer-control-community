@@ -364,6 +364,8 @@ def pick_github_asset(
         (old_tag, new_tag),
         (old_version, new_version),
         (old_version.replace(".", "-"), new_version.replace(".", "-")),
+        (old_tag.replace("_", "."), new_tag.replace("_", ".")),
+        (old_tag.replace("_", "-"), new_tag.replace("_", "-")),
     ):
         if old_token and old_token in old_name:
             candidates.append(old_name.replace(old_token, new_token))

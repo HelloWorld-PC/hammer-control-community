@@ -1,0 +1,25 @@
+id = "lucidlink"
+name = "Lucid"
+install_path = "/Applications/Lucid.app"
+installer_type = "pkg"
+expected_team_id = "Y4KMJPU2B4"
+vendor = "LucidLink"
+category = "utility"
+tags = ["utility", "cloud-storage", "collaboration"]
+channel = "stable"
+
+bundle_id = "com.lucidlink"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lucidlink.png"
+logo_sha256 = "a6cb32170f1a5fe0c429a823136fef9b4190607368e4bd0c27cbf5c0256bf237"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "19daecd4d3577c849c1cb817f8944c5124f7a0c572170c91e8db075b0e3d71ce"
+
+[download_url]
+universal = "https://d3il9duqikhdqy.cloudfront.net/latest/osx/lucid-2.10.9190.pkg"
+
+[version_source]
+type = "redirect_header"
+url = "https://www.lucidlink.com/download/latest/osx/stable"
+header = "location"

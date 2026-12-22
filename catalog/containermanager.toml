@@ -1,0 +1,26 @@
+id = "containermanager"
+name = "ContainerManager"
+install_path = "/Applications/ContainerManager.app"
+installer_type = "dmg"
+expected_team_id = "N8GJ2Y5Z9T"
+vendor = "ContainerManager"
+category = "developer_tool"
+tags = ["developer-tools", "containers", "docker"]
+channel = "stable"
+
+bundle_id = "com.bartreardon.ContainerManager"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/containermanager.png"
+logo_sha256 = "3321bb7661f7b36dd861ec6ff17879c500eb4ba0f9f4693156f7911edfc560f4"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "b8e00c65a9812fcbcff95cfa62c7eceb67528d06b048a7fe409f2df72acfad46"
+
+[download_url]
+universal = "https://github.com/bartreardon/ContainerManager-App/releases/download/v1.2.0/ContainerManager.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/bartreardon/ContainerManager-App/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

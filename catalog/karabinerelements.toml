@@ -1,0 +1,26 @@
+id = "karabinerelements"
+name = "Karabiner-Elements"
+install_path = "/Applications/Karabiner-Elements.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "G43BCU2T37"
+vendor = "pqrs.org"
+category = "utility"
+tags = ["utility", "keyboard", "customization"]
+channel = "stable"
+
+bundle_id = "org.pqrs.Karabiner-Elements.Settings"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/karabinerelements.png"
+logo_sha256 = "5d9ea5ebe3b3be560ccece9ff5d6b19e5b9072b7fa8d9507604e5efa18fc51ea"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "97730c7d4dc831cf2fb5b5ee534ed19f885b205bf8470bf6b201f932046a53aa"
+
+[download_url]
+universal = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v17.0.0/Karabiner-Elements-17.0.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/pqrs-org/Karabiner-Elements/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

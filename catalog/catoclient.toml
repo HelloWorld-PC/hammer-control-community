@@ -1,0 +1,27 @@
+id = "catoclient"
+name = "CatoClient"
+install_path = "/Applications/CatoClient.app"
+installer_type = "pkg"
+expected_team_id = "CKGSB8CH43"
+vendor = "Cato Networks"
+category = "security_agent"
+tags = ["security", "vpn", "zero-trust"]
+channel = "stable"
+
+bundle_id = "com.catonetworks.mac.CatoClient"
+installed_version_key = "command"
+version_command = ["/bin/sh", "-c", "v=$(/usr/bin/defaults read '/Applications/CatoClient.app/Contents/Info.plist' CFBundleShortVersionString 2>/dev/null); b=$(/usr/bin/defaults read '/Applications/CatoClient.app/Contents/Info.plist' CFBundleVersion 2>/dev/null); [ -n \"$v\" ] && echo \"$v.$b\""]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/catoclient.png"
+logo_sha256 = "5f6d9efb380c5d2bdd26592a8846470a63a481b9731945f245a8b90e2a18108a"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "14db2d1e825d7e68df5aaf0c8899b840bc694130fc5549ba6000f8ca0c329116"
+
+[download_url]
+universal = "https://clients.catonetworks.com/macos/6.3.1.15099/CatoClient.pkg"
+
+[version_source]
+type = "redirect_header"
+url = "https://clientdownload.catonetworks.com/public/clients/CatoClient.pkg"
+header = "location"

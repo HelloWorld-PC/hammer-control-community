@@ -1,0 +1,28 @@
+id = "amazoncorretto27jdk"
+name = "Java 27 (Corretto)"
+bundle_id = "com.amazon.corretto.27"
+install_path = "/Library/Java/JavaVirtualMachines/amazon-corretto-27.jdk"
+installer_type = "pkg"
+expected_team_id = "94KV3E626L"
+installed_version_key = "bundle"
+blocking_processes = ["java"]
+vendor = "Amazon Corretto"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto27jdk.png"
+logo_sha256 = "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "c273c1965f3019f399854933557653e0243feeefffb6b94117ef47c37aee37cf"
+sha256_x86_64 = "cff8abe8eaa407ee60468b85e5ed443dfafecf0b56137ea3052e51d15242130f"
+
+[download_url]
+arm64 = "https://corretto.aws/downloads/resources/27.0.1.1.4/amazon-corretto-27.0.1.1.4-macosx-aarch64.pkg"
+x86_64 = "https://corretto.aws/downloads/resources/27.0.1.1.4/amazon-corretto-27.0.1.1.4-macosx-x64.pkg"
+
+[version_source]
+type = "redirect_header"
+url = "https://corretto.aws/downloads/latest/amazon-corretto-27-aarch64-macos-jdk.pkg"
+header = "location"

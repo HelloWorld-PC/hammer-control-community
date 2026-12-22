@@ -1,0 +1,25 @@
+id = "ltspice"
+name = "LTspice"
+install_path = "/Applications/LTspice.app"
+installer_type = "pkg"
+expected_team_id = "6ZM4J3A422"
+vendor = "Analog Devices"
+category = "utility"
+tags = ["utility", "electronics", "simulation"]
+channel = "stable"
+
+bundle_id = "com.analog.ltspice"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ltspice.png"
+logo_sha256 = "cd7df02ccb4dbd107fe49b47e4f7f50d5271ab44d7d455083dd1d083808091ba"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "599cd9e506610c9f4293d06ac2a7577257e7121975ea7dc2fc3ca6d053e4a80f"
+
+[download_url]
+universal = "https://ltspice.analog.com/software/LTspice_26.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ltspice.json"
+json_pointer = "/version"

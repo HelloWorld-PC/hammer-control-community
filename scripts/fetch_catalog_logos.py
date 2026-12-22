@@ -105,6 +105,8 @@ def download(url: str, destination: Path) -> None:
             "20",
             "--max-time",
             "1800",
+            "-A",
+            "hammer-control-catalog/1",
             "-o",
             str(destination),
             url,

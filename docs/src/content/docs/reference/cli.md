@@ -233,7 +233,7 @@ hammer-control doctor 0.4.11 (aarch64)
 summary: 5 ok, 5 warn, 0 fail
 ```
 
-The checks are: platform, embedded or overridden catalog key, catalog load/verify, swiftDialog, console user, helper socket and daemon, state file, managed profile, `HOME`, and the engine code signature.
+The checks are: platform, embedded or overridden catalog key, catalog load/verify, swiftDialog, console user, helper socket and daemon, bundled or installed pq-doctor, state file, managed profile, `HOME`, and the engine code signature.
 
 `--json` prints the same data:
 

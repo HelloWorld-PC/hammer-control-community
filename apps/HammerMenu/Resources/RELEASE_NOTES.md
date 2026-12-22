@@ -1,7 +1,12 @@
-# Hammer Control 0.4.11
+# Hammer Control 0.4.12
 
 ### Added
 
-- Status reports include each app's install source and flag duplicate copies on disk.
-- Pending updates show why they are waiting: app running, call active, screen sharing or Focus.
-- Update failures say why a package version could not be read.
+- The package bundles pq-doctor 0.29.0 and `doctor` reports it.
+- `hammer-control pq-attest` creates and uploads a signed post-quantum readiness attestation for this Mac.
+- The Post-quantum panel in the menu app has a **Create attestation** action.
+- The catalog includes the latest apps and vendor JSON download pointers.
+
+### Changed
+
+- `pq-report` and `pq-attest` prefer the bundled pq-doctor binary.

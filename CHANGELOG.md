@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.12] - 2026-12-22
+
+### Added
+
+- The macOS package bundles pq-doctor 0.29.0, and `doctor` reports it as a check.
+- `hammer-control pq-attest` creates a signed Ed25519 and ML-DSA-65 pq-doctor readiness attestation for this Mac, saves `pq-attestation.zip` and uploads it to `/v1/attestations` when a target is configured.
+- The Hammer Control menu app Post-quantum panel has a **Create attestation** action.
+- The catalog adds the latest Installomator entries and supports vendor JSON download URL pointers during refresh.
+
+### Changed
+
+- `pq-report` and `pq-attest` prefer the bundled pq-doctor binary, then `HAMMER_PQ_DOCTOR`, Homebrew and `PATH`.
+
 ## [0.4.11] - 2026-12-18
 
 ### Added

@@ -13,7 +13,8 @@ sudo installer -pkg HammerControl-Community.pkg -target /
 ```
 
 That one install writes the menu bar app, the engine, the root helper, the
-helper daemon, the per-user agent and the private swiftDialog copy. The app
+helper daemon, the per-user agent, the bundled pq-doctor binary and the private
+swiftDialog copy. The app
 opens in the menu bar; there is no second package and no engine path setup.
 
 :::note[Network access]

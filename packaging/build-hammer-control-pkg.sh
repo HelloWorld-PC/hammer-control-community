@@ -11,6 +11,8 @@
 # Optional:
 #   HAMMER_CONTROL_BIN    path to the signed hammer-control binary
 #   HAMMER_CONTROL_HELPER path to the signed hammer-control-helper binary
+#   PQ_DOCTOR_BIN       path to the universal pq-doctor binary; defaults to
+#                       build/pq-doctor-universal from packaging/fetch-pq-doctor.sh
 #   DIALOG_APP          path to a swiftDialog Dialog.app bundle
 #   UNIVERSAL=1         build the menu bar app for arm64 and x86_64
 #   CODESIGN_IDENTITY   Developer ID Application identity
@@ -55,6 +57,7 @@ trap 'rm -rf "$STAGE"' EXIT
 
 ENGINE_BIN="${HAMMER_CONTROL_BIN:-$ROOT_DIR/target/release/hammer-control}"
 HELPER_BIN="${HAMMER_CONTROL_HELPER:-$ROOT_DIR/target/release/hammer-control-helper}"
+PQ_DOCTOR_BIN="${PQ_DOCTOR_BIN:-$BUILD/pq-doctor-universal}"
 DIALOG_APP="${DIALOG_APP:-/Library/Application Support/Dialog/Dialog.app}"
 
 # One namespace per edition: paths, launchd labels and engine state never
@@ -78,6 +81,12 @@ for binary in "$ENGINE_BIN" "$HELPER_BIN"; do
         exit 1
     fi
 done
+
+if [ ! -x "$PQ_DOCTOR_BIN" ]; then
+    echo "missing executable: $PQ_DOCTOR_BIN" >&2
+    echo "run packaging/fetch-pq-doctor.sh first or set PQ_DOCTOR_BIN" >&2
+    exit 1
+fi
 
 engine_version=$("$ENGINE_BIN" --version 2>/dev/null | awk '{print $2}')
 if [ "$engine_version" != "$VERSION" ]; then
@@ -183,6 +192,7 @@ mkdir -p \
 ditto "$APP" "$STAGE/Applications/$APP_NAME.app"
 install -m 755 "$ENGINE_BIN" "$STAGE$LIBEXEC_DIR/hammer-control"
 install -m 755 "$HELPER_BIN" "$STAGE$LIBEXEC_DIR/hammer-control-helper"
+install -m 755 "$PQ_DOCTOR_BIN" "$STAGE$LIBEXEC_DIR/pq-doctor"
 ln -s "$LIBEXEC_DIR/hammer-control" "$STAGE$CLI_BIN"
 
 cat > "$STAGE/Library/LaunchDaemons/$BASE_ID.helper.plist" <<PLIST
@@ -326,9 +336,10 @@ ditto "$DIALOG_APP" "$STAGE$SUPPORT_DIR/Dialog.app"
 cp "$ROOT_DIR/packaging/THIRD_PARTY_NOTICES.md" "$STAGE$SUPPORT_DIR/THIRD_PARTY_NOTICES.md"
 printf '%s\n' "$VERSION" > "$STAGE$SUPPORT_DIR/VERSION"
 
-for binary in "$STAGE$LIBEXEC_DIR/hammer-control" "$STAGE$LIBEXEC_DIR/hammer-control-helper"; do
+for binary in "$STAGE$LIBEXEC_DIR/hammer-control" "$STAGE$LIBEXEC_DIR/hammer-control-helper" "$STAGE$LIBEXEC_DIR/pq-doctor"; do
     case "$(basename "$binary")" in
         hammer-control-helper) identifier="$BASE_ID.helper" ;;
+        pq-doctor) identifier="com.helloworldpc.hammer-control.pq-doctor" ;;
         *) identifier="com.helloworldpc.hammer-control" ;;
     esac
 

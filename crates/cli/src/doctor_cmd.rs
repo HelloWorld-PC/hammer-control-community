@@ -81,6 +81,7 @@ pub async fn run(
         dialog_check(),
         console_check(),
         helper_check(user_mode),
+        pq_doctor_check(),
         state_check(),
         profile_check(),
         schedule_result,
@@ -182,6 +183,40 @@ fn platform_check() -> Check {
             std::env::consts::ARCH
         ),
     )
+}
+
+#[cfg(target_os = "macos")]
+fn pq_doctor_check() -> Check {
+    match crate::pq_report_cmd::find_pq_doctor() {
+        Ok(path) => match Command::new(&path).arg("--version").output() {
+            Ok(output) if output.status.success() => Check::ok(
+                "pq-doctor",
+                format!(
+                    "{} ({})",
+                    String::from_utf8_lossy(&output.stdout).trim(),
+                    path.display()
+                ),
+            ),
+            Ok(output) => Check::warn(
+                "pq-doctor",
+                format!(
+                    "{} --version failed: {}",
+                    path.display(),
+                    String::from_utf8_lossy(&output.stderr).trim()
+                ),
+            ),
+            Err(error) => Check::warn(
+                "pq-doctor",
+                format!("{} could not run: {error}", path.display()),
+            ),
+        },
+        Err(error) => Check::warn("pq-doctor", error.to_string()),
+    }
+}
+
+#[cfg(not(target_os = "macos"))]
+fn pq_doctor_check() -> Check {
+    Check::warn("pq-doctor", "pq-doctor reporting is macOS-only")
 }
 
 fn catalog_key_check(override_key: Option<&Path>) -> Check {

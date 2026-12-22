@@ -1,0 +1,28 @@
+id = "deon"
+name = "Deon"
+install_path = "/Applications/DEON.app"
+installer_type = "dmg"
+expected_team_id = "EW9H238RWQ"
+vendor = "Deon"
+category = "productivity"
+tags = ["productivity", "documents", "pdf"]
+channel = "stable"
+
+bundle_id = "de.deon.macos"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deon.png"
+logo_sha256 = "3ab9277534e44275a8e7ca4f094f86bf05e579b4e797a0bfdf8b23f8ef5a8754"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "d7e3a34a7b8ee2cc7bb0ab98bb27f8204e5036bbe403aee1abc006c00dbc4f33"
+sha256_x86_64 = "d372d16a8e3839fb0038fae82230d279ffa78170f9c0601894318752c795fecd"
+
+[download_url]
+arm64 = "https://download.deon.de?action=2&product=Mac&channel=wpf&version=2.12.2345&filename=DEON_Silicon_2.12.2345.12063.dmg"
+x86_64 = "https://download.deon.de?action=2&product=Mac&channel=wpf&version=2.12.2345&filename=DEON_Intel_2.12.2345.12063.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://download.deon.de/index.php?action=1&product=Mac&channel=wpf"
+json_pointer = "/version"
+download_url_pointers = { arm64 = "/uris/1", x86_64 = "/uris/0" }

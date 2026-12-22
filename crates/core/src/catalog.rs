@@ -466,6 +466,9 @@ pub enum VersionSource {
         /// comparable version and drops the build suffix.
         #[serde(default, skip_serializing_if = "is_false")]
         leading_version: bool,
+        /// JSON Pointer to a download URL the nightly refresh should follow.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        download_url_pointer: Option<String>,
     },
     /// Read the first item of a Sparkle appcast.
     SparkleFeed {
@@ -498,11 +501,20 @@ impl VersionSource {
                 method,
                 body,
                 leading_version: _,
+                download_url_pointer,
             } => {
                 if !json_pointer.is_empty() && !json_pointer.starts_with('/') {
                     return Err(
                         format!("{app_id}: vendor_json json_pointer must start with '/'").into(),
                     );
+                }
+                if let Some(pointer) = download_url_pointer {
+                    if !pointer.starts_with('/') {
+                        return Err(format!(
+                            "{app_id}: vendor_json download_url_pointer must start with '/'"
+                        )
+                        .into());
+                    }
                 }
                 if let Some(method) = method {
                     match method.to_ascii_lowercase().as_str() {
@@ -653,6 +665,7 @@ mod tests {
                 method: None,
                 body: None,
                 leading_version: false,
+                download_url_pointer: None,
             })
         );
     }

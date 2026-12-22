@@ -539,6 +539,92 @@ def refresh_sparkle_feeds(failed: set[str]) -> int:
     return changed
 
 
+def json_pointer_get(document, pointer: str):
+    if pointer == "":
+        return document
+    if not pointer.startswith("/"):
+        raise ValueError(f"JSON pointer must start with '/': {pointer!r}")
+    current = document
+    for raw in pointer[1:].split("/"):
+        token = raw.replace("~1", "/").replace("~0", "~")
+        if isinstance(current, dict):
+            if token not in current:
+                raise KeyError(f"{pointer}: missing key {token!r}")
+            current = current[token]
+        elif isinstance(current, list):
+            try:
+                current = current[int(token)]
+            except (ValueError, IndexError) as error:
+                raise KeyError(f"{pointer}: bad index {token!r}") from error
+        else:
+            raise KeyError(f"{pointer}: cannot descend into {type(current).__name__}")
+    return current
+
+
+def fetch_vendor_json(source: dict):
+    url = str(source.get("url") or "")
+    method = str(source.get("method") or "get").lower()
+    if method == "post":
+        request = urllib.request.Request(
+            url,
+            data=str(source.get("body") or "").encode("utf-8"),
+            headers={**request_headers(url), "Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.loads(response.read().decode("utf-8"))
+    return fetch_json(url)
+
+
+def refresh_vendor_json_downloads(failed: set[str]) -> int:
+    """Follow download_url_pointer values in vendor JSON responses."""
+    changed = 0
+    cache: dict[tuple[str, str, str], object] = {}
+    for path in sorted(CATALOG.glob("*.toml")):
+        data = parse_toml(path.read_text())
+        source = data.get("version_source") or {}
+        if source.get("type") != "vendor_json":
+            continue
+        pointer = source.get("download_url_pointer")
+        if not isinstance(pointer, str) or not pointer:
+            continue
+        app_id = str(data.get("id") or path.stem)
+        urls = data.get("download_url") or {}
+        if len(urls) != 1:
+            print(f"vendor_json {app_id}: expected one download_url, found {len(urls)}")
+            continue
+        architecture, old_url = next(iter(urls.items()))
+        cache_key = (
+            str(source.get("url") or ""),
+            str(source.get("method") or "get").lower(),
+            str(source.get("body") or ""),
+        )
+        try:
+            if cache_key not in cache:
+                cache[cache_key] = fetch_vendor_json(source)
+            value = json_pointer_get(cache[cache_key], pointer)
+        except Exception as error:  # noqa: BLE001 - report and keep going
+            failed.add(app_id)
+            print(f"failed vendor_json {app_id}: {error}")
+            continue
+        if not isinstance(value, str) or not value.startswith("https://"):
+            print(f"vendor_json {app_id}: pointer {pointer} is not an https URL")
+            continue
+        if value == old_url:
+            print(f"vendor_json {app_id}: unchanged")
+            continue
+        try:
+            digest = download_sha256(value)
+        except Exception as error:  # noqa: BLE001 - keep the rest moving
+            failed.add(app_id)
+            print(f"failed vendor_json download {app_id}: {error}")
+            continue
+        changed += update(path, "download_url", architecture, value)
+        changed += update_top_level(path, f"sha256_{architecture}", digest)
+        print(f"vendor_json {app_id}: {value}")
+    return changed
+
+
 def update_download_urls(path: Path, cask: dict) -> int:
     """Update every architecture URL the entry already has."""
     urls = download_urls_for(cask, None)
@@ -708,6 +794,11 @@ def main(argv: list[str] | None = None) -> int:
         refresh_sparkle_feeds(failed)
     except Exception as error:  # noqa: BLE001 - report and keep going
         print(f"failed sparkle feeds: {error}")
+
+    try:
+        refresh_vendor_json_downloads(failed)
+    except Exception as error:  # noqa: BLE001 - report and keep going
+        print(f"failed vendor json downloads: {error}")
 
     refresh_published_dates()
 

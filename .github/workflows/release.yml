@@ -264,12 +264,19 @@ jobs:
           ditto "$app" "$RUNNER_TEMP/Dialog.app"
           hdiutil detach "$RUNNER_TEMP/swiftDialog"
           codesign --verify --deep --strict "$RUNNER_TEMP/Dialog.app"
+      - name: Fetch and verify the bundled pq-doctor
+        run: |
+          set -euo pipefail
+          packaging/fetch-pq-doctor.sh
+          build/pq-doctor-universal --version
+          lipo -info build/pq-doctor-universal
       - name: Build, sign and notarize Hammer Control
         env:
           CODESIGN_IDENTITY: ${{ vars.HAMMER_CONTROL_DEVELOPER_ID_APPLICATION }}
           INSTALLER_IDENTITY: ${{ vars.HAMMER_CONTROL_INSTALLER_IDENTITY }}
           NOTARY_PROFILE: hammer-control-notary
           DIALOG_APP: ${{ runner.temp }}/Dialog.app
+          PQ_DOCTOR_BIN: ${{ github.workspace }}/build/pq-doctor-universal
           UNIVERSAL: "1"
           FLAVOR: community
         run: |

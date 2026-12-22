@@ -158,8 +158,8 @@ fn local_report_path() -> Result<PathBuf> {
     Ok(directory.join("pq-report.json"))
 }
 
-/// Prefer a pinned install path, then the scheduler's PATH. The package does
-/// not bundle pq-doctor yet, so a clear error is better than a silent skip.
+/// Prefer the explicit override, the binary bundled with this edition, then
+/// Homebrew and the scheduler's PATH.
 pub(crate) fn find_pq_doctor() -> Result<PathBuf> {
     if let Some(path) = std::env::var_os("HAMMER_PQ_DOCTOR") {
         let path = PathBuf::from(path);
@@ -168,6 +168,12 @@ pub(crate) fn find_pq_doctor() -> Result<PathBuf> {
         }
 
         return Err(format!("HAMMER_PQ_DOCTOR is not executable: {}", path.display()).into());
+    }
+
+    for path in bundled_candidates() {
+        if is_executable(&path) {
+            return Ok(path);
+        }
     }
 
     for candidate in [
@@ -190,7 +196,27 @@ pub(crate) fn find_pq_doctor() -> Result<PathBuf> {
         }
     }
 
-    Err("pq-doctor is not installed; install it with brew install pq-doctor".into())
+    Err(
+        "pq-doctor is not installed; reinstall Hammer Control or install it with brew install pq-doctor"
+            .into(),
+    )
+}
+
+fn bundled_candidates() -> Vec<PathBuf> {
+    let mut candidates = Vec::new();
+
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(directory) = exe.parent() {
+            candidates.push(directory.join("pq-doctor"));
+        }
+    }
+
+    let edition = hammer_control_core::edition::edition();
+    candidates.push(PathBuf::from(format!(
+        "/usr/local/libexec/hammer-control-{edition}/pq-doctor"
+    )));
+
+    candidates
 }
 
 fn is_executable(path: &Path) -> bool {
@@ -232,6 +258,17 @@ mod tests {
         assert_eq!(report["serial"], "H52DT2XGHL");
         assert_eq!(report["model"], "MacBook Pro");
         assert_eq!(report["os"], "macOS 27.2.1");
+    }
+
+    #[test]
+    fn includes_the_edition_bundled_pq_doctor_path() {
+        let candidates = bundled_candidates();
+        let edition = hammer_control_core::edition::edition();
+        let expected = PathBuf::from(format!(
+            "/usr/local/libexec/hammer-control-{edition}/pq-doctor"
+        ));
+
+        assert!(candidates.contains(&expected));
     }
 
     #[test]

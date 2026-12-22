@@ -2079,6 +2079,37 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "appautopatch4",
+        "name": "App Auto-Patch",
+        "bundle_id": "xyz.techitout.appAutoPatch",
+        "install_path": "/Applications/App Auto-Patch.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://downloads.appautopatch.app/latest.json",
+          "json_pointer": "/build",
+          "download_url_pointer": "/url"
+        },
+        "download_url": {
+          "universal": "https://downloads.appautopatch.app/AppAutoPatch-4.1.1-163.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "VRP7YQ5V7J",
+        "installed_version_key": "bundle",
+        "sha256_universal": "75cbd6000cf2fefad7a12e551bdfd1b7c26f7104a1883a14761a24a3fbfc6137",
+        "blocking_processes": [],
+        "vendor": "App Auto-Patch",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/appautopatch4.png",
+        "logo_sha256": "2a9e3f0443e76bd49b202294781d3ca9c9975833d53b262d152d122b643e52c9",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mac-management",
+          "automation"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-22"
+      },
+      {
         "id": "appcleaner",
         "name": "AppCleaner",
         "bundle_id": "net.freemacsoft.AppCleaner",
@@ -7666,6 +7697,36 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "druvainsync",
+        "name": "Druva inSync",
+        "bundle_id": "com.druva.inSync",
+        "install_path": "/Applications/Druva inSync.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://downloads.druva.com/insync/js/data.json",
+          "json_pointer": "/1/supportedVersions/0",
+          "download_url_pointer": "/1/installerDetails/0/downloadURL"
+        },
+        "download_url": {
+          "universal": "https://downloads.druva.com/downloads/inSync/MAC/8.2.1/inSync-8.2.1-r111006.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "JN6HK3RMAP",
+        "sha256_universal": "2ef80d94ab158a097d9d8c3eeb02b7cfc7a17dfa68ced3109d4ea6a06bc5200f",
+        "blocking_processes": [],
+        "vendor": "Druva",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/druvainsync.png",
+        "logo_sha256": "192634c07c71c6a426d527077a8b034cca2236b296d87e56eb0078496a521989",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "backup",
+          "endpoint"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-22"
+      },
+      {
         "id": "duckduckgo",
         "name": "DuckDuckGo",
         "bundle_id": "com.duckduckgo.macos.browser",
@@ -8092,6 +8153,42 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "elgatocamerahub",
+        "name": "Elgato Camera Hub",
+        "bundle_id": "com.elgato.CameraHub",
+        "install_path": "/Applications/Camera Hub.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://gc-updates.elgato.com/mac/echm-update/final/app-version-check.json",
+          "json_pointer": "/Automatic/Version",
+          "download_url_pointer": "/Automatic/fileURL"
+        },
+        "download_url": {
+          "universal": "https://edge.elgato.com/egc/macos/echm/2.3.0/CameraHub_2.3.0.7295.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "Y93VXCB8Q5",
+        "installed_version_key": "command",
+        "version_command": [
+          "/bin/sh",
+          "-c",
+          "v=$(/usr/bin/defaults read '/Applications/Camera Hub.app/Contents/Info.plist' CFBundleShortVersionString 2>/dev/null); b=$(/usr/bin/defaults read '/Applications/Camera Hub.app/Contents/Info.plist' CFBundleVersion 2>/dev/null); [ -n \"$v\" ] && echo \"$v.$b\""
+        ],
+        "sha256_universal": "15d91783adf197d356515e604167597853bb1cba77fc73d6485b55d49842dcee",
+        "blocking_processes": [],
+        "vendor": "Elgato",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/elgatocamerahub.png",
+        "logo_sha256": "ced82cf883ee594f5f9a2222d9c97326740c71e8037d4fbf8a6f53efe3ceb7dd",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "video",
+          "webcam"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-22"
       },
       {
         "id": "emdash",
@@ -9987,6 +10084,37 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "gentilhomme",
+        "name": "Gentilhomme",
+        "bundle_id": "fr.it42.Gentilhomme",
+        "install_path": "/Applications/Gentilhomme.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://apps.perto.is/gentilhomme/gentilhomme.json",
+          "json_pointer": "/releases/0/version",
+          "download_url_pointer": "/releases/0/url"
+        },
+        "download_url": {
+          "universal": "https://apps.perto.is/gentilhomme/downloads/Gentilhomme.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "V9R6UZHP7R",
+        "sha256_universal": "10ac157def08d87bf64f97394a0f1fd9b31e86187a7eeb25217685f943357e2c",
+        "blocking_processes": [],
+        "min_os": "26.0",
+        "vendor": "Perto",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gentilhomme.png",
+        "logo_sha256": "98e55568835add64da0c664b1a7c412e642de6bd76ef41675a6bc6023149ba01",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "files",
+          "screenshots"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-22"
       },
       {
         "id": "gephi",
@@ -18023,6 +18151,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "morisawadesktopmanager",
+        "name": "Morisawa Desktop Manager",
+        "bundle_id": "jp.co.morisawa.MorisawaDesktopManager",
+        "install_path": "/Applications/Morisawa Desktop Manager.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://morisawafonts.com/resources/dm/mf_updates.mac.json",
+          "json_pointer": "/latest_version",
+          "download_url_pointer": "/latest_url"
+        },
+        "download_url": {
+          "universal": "https://morisawafonts.com/resources/dm/3.2.0/mac/site/MorisawaDesktopManager_3.2.0.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "662PVPVA3N",
+        "sha256_universal": "7e1f81aab5faab5caaf9ffef5eda6c7afcfe66721e698bf23b58a18e85eaba7a",
+        "blocking_processes": [],
+        "vendor": "Morisawa",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/morisawadesktopmanager.png",
+        "logo_sha256": "913c6c5d44bce69c3492e4ad5ebaad0885caf1fd689a55f4121b457c2cbb57ae",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "fonts",
+          "design"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-22"
+      },
+      {
         "id": "mos",
         "name": "Mos",
         "bundle_id": "com.caldis.Mos",
@@ -22087,6 +22245,39 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "polylens",
+        "name": "Lens Desktop",
+        "bundle_id": "com.poly.lens.client.app",
+        "install_path": "/Applications/Poly Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.silica-prod01.io.lens.poly.com/graphql",
+          "json_pointer": "/data/availableProductSoftwareByPid/version",
+          "method": "post",
+          "body": "{\"operationName\":\"LensSoftwareUpdateAvailable\",\"variables\":{\"productId\":\"lens-desktop-mac\",\"releaseChannel\":null},\"query\":\"query LensSoftwareUpdateAvailable($productId: ID!, $releaseChannel: String) {availableProductSoftwareByPid(pid: $productId, releaseChannel: $releaseChannel) {version productBuild {build archiveUrl __typename} __typename}}\"}",
+          "download_url_pointer": "/data/availableProductSoftwareByPid/productBuild/archiveUrl"
+        },
+        "download_url": {
+          "universal": "https://swupdate.lens.poly.com/lens-desktop-mac/5.2.0.2181/5.2.0.2181/PolyStudio-5.2.0.2181.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "6HB5Y2QTA3",
+        "installed_version_key": "bundle",
+        "sha256_universal": "e46484d10542c888e507424f1a6bbb636cd7cc6e411c86fbe8eeb943ae9a1ba7",
+        "blocking_processes": [],
+        "vendor": "Poly",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/polylens.png",
+        "logo_sha256": "c0267816f8a9753792e9167a4b33346e5284b9dc1ba3e4f0e24cea0298868a76",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "video",
+          "webcam"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-22"
       },
       {
         "id": "pop-app",
@@ -32366,6 +32557,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-22T13:16:28.002231Z",
-  "ml_dsa_65": "d6502308e27224f530e6380f71e134cfcf289ed3b900db98f2531fcb8773d3c4a875255381f420a5a51462722f75be6bfd25c0eca92532065f0bc1ed838eca0acf7dcef28974b33fbadc5e31132fea27619853fd8efac2b07781ed01ed7370ab15ec2de9f918232b27761a344fd66959fbbfd4e7b21675b221415b35d96ed5298f65243b8874e3afec748529382cec6a9ba18ac6151ffa8be7b0cec2fbface81547b03fede37c05df3fdd7ff86956fe5b352da212c325274ad93bcdc9c077f52e630ead83bee8e5fb711c58f270b8218b06d1cca6dd69fbe5ec4ee861cf76f64d245311fa89cc3f6e7a9032159c3f5c680a0f11085e0e49688c541635811ac0553239a37d168126b60651be848dc20f8cb2bda58526bba057ec9631d3a31aca238925c6c67983052a90072815e692d3a3b3193ece35beb4c1b4b0580ecc0094953ca4ff62885a9c2f6a10589bedf8b4e330e97c6065abb442952b14fbba3f519b239a18c9173179812a7c2cccae3cd4b8c800da20bd2abb286d1802da404851a837a6f7c3a81cc3403a88813a0de7f797b6b3411dd89172f84c92d1bceaab9881829b476e4d376c8680aabc93b9423894b569998a259756870c7dc539c79697f2bd6c12bec7c4f15994ecbf7b7cb397f33aedc15dae4f55437777b8f5441d51ccf98f1514b4f0506404897338e0d1e2ba3ba75eff46c526618e30e8d4f2ae6f1213d27ca8d7cc5fcdde792dd79c6e0f659cddf8004579e96c17c4c8ec4225bb684cba16b54e6cb657bbf58935279021c5ec39b995352f7abb4ea335feaafedc8d23b1973b44cf7916c246efb050af09fe8b3f2319d6c79a3712c1be989234eb391777119fae0b4a760e2cc1be6a7b059143bba5527c73d9fd92ad2810367b46908a077190609636f239ff2cd14c5121e3c82549f7b235a69d8c02590a1ac3352cf6d617874115bbc93822c688e8767030a9d194156ac1a05ecb16fc0fba37b430f1e6a98d82e641aa428d07ca16c7fd29edb80b8b041fcd12588ff36f2aed2a45ec244f97a1822931825a1d100706b027902022e77bbfeac2515dac52f7fd0029971cebb3dc25eef9ff3c90b05d3430d30dba28c22d655a7543e58d24adae4adcaed14c4503bb5d5e02680a1364ccb1d71945cbc394d89c188e9c4f83a48e5eac6623e9c9b849501b007d33e00c456771529a4bbeb05e718af1677b51723433ff7976eef72a3a4e2a5ebb9b3165e003c498a2b99cf9ee8e609136ee2352462bdde095fa542584a3f9f55f397454e966b33aaf7c3e49ac59ef9e2ddf4cbdd5ffd2e5aa4744d63f2ad804c19ca2c687b07168b20d3c978792e0178a5f5c0160e4501164bd4dcb061103fb8923009fefd8e4bbb90180f685c435b25605439c967c773d331763ec685058fcda24c73b9f01286287424575699e2bb435401fc456302134534d8e6581afdbb123b59816b4e4d8549d4187881ad46903798c6f68a146bd83ff6d36cfb16f04c0c7f8e81a3fb8882323ae9c0328b16638b53f0813eadccfc7afa332fb620f3c50cebc6975955cca3c302797e7d380a33512942e1d02b6c12cdc22b53658ebf389e68a131b1e7d0a846613b79663e5b2565a3b43693c3cf05a0851fbb149931cd650e55201c79bcf7b1ac0914d1a2c8a600f5da890db6e36c44d22ba11059bbb12c20fc2d0706409d63eeba0a35434fd358809d42b7fec9fa74b982e54f0531dff3241fd5f539c7487ece124f78c0555e8e0dfba7be715480557bd7bc3d59e956e724032803a58dbe59962d21eb6314da955d92642763bccb5e4a56a6b7b277914b64e8672f842f7fd065fdc794525deb50c4c1daa6bea2dae1084310fa37cb5ae3b39c05e60ae67d6479c64573769222bf7c79b77d4c2c1e65940c61103f4ad22bf0b0193863717a2a9116938513b514591017a7524ad87a7cf582c466cf5a6bd38779e97f6c7e3c7053edff65c36ae6605d7eee4ba5f1e94be5883721e53056d861528ca399198b01e5a7707c3549730f64c9994a973f1869490b51cc3eb12e4bad99942e60bbd058b3cfe67c9f759d261bb5dcf9ea7fd2f9aa31d2a55eeb59377d509e0e356fc16e2de4f3f79d4357e0dc3ccfbc729c5033a251be029782e944a16c2e72bbbe28be7bb2d8b717f67b4213a6aaf5ccf32b3333fcb642564b56d10a9ae7900bfe17e1591bde498e70d86eb27861f3ed646be9bc78831dcb81daf5d8dc3cd4c23f263f8cd7ea701edd9ba067e60679149e396046bdff0e7c6e2e915acd5a2a0a4c413689433e8d7a402e1b0de174d53e01e8a8ae3bd1c8d4810e5fc110d9c745fe695f0a27172e98e0cd85866a6b672ad2828313eeff0d1bd7b333fe53fa3b78b8904f24aee37ff081d49687854eadcfc5c8de64519e7969e2a0ad14e314818c61a2f32bcf4e3378287a86e13b898cf933f64f879e77fb52822d26526f1992f15eba4c5253572eabd1088083028db9399e69ace6d7cdd97126c9ea1f6c859ffeb9b2ea3d67711adb19bb6952cfc47e1a01b80f26e3f1f9aeb65c67eb6abe67de75a358a9b1f21f51a5dbb7f31e29a0dc3cdba213208bde5e2cb19ae480aaba6e6898bbe4eb8399a2abf6ffb1c04e6097caccadb6d1032112bdd6173aa3295704d0b43c2bf9e2f2045949641d6f850bfb35cbd7bf687639d03cff677df871c6c47d2c4b09363d01314777c949ca052a420aec6fdc374b83afaa6d8a653de71e87e3c7d466f9e4a75cc5b2b6713128d701c3cd9e0c714179a015783fe20fb484a01a3c6ef6d7d53a6c5ff81c3b6225618bbc4aa52791add14d2fd7e275ef19ebc1910606a926f61aa43845cbed6e121ba272551f8103b597db9da6f8b3c262a6b1bd1cf5385f0e876cb68b676c001a7cbe242a55999e6464bf3aafd3131acce777f47a4986a18f367f1bee0bdcb060eeaa09776b8610b479ec09d1340acc909a0d96237beff46f4464bda6489f36800568cb2d6dc38e40c671c9ac2292bb9e62b0f44de4ae5caeca79045e50097362200218c750027344547542228ef963d06ec154c329ff09debea25ca73f3deb0581603db0b36dc5f29746897e56369bc7142c442e4b6257d9858b5306c52b9d7a2795d5dcff21b7b95e29ef2e9bc550aadc20f33634769d6d046f41702347acf00d4abf987b520af0daf7a39d79b366c6909208814a9f2e040e3801a17ef60771679462b7158c60b063f8c865113c30ece098b4034fff61f96d5cf46799e69b2398bc6dbb1505a3044acfd9128b726b60bb21b909edb3d447740038d1a707678de93a4f80430c7519a0ca864543da3698dfef2afeb0924b0cdc810b99c3b70893d7e91a9e7e0d0234e361d3c4219b8b8013766dd48ce832d27967413dcadcad5c8a302418c6d447867c2cf4f178c174bd57c12af0e158f2ce2d0af295e99342aabafdc752b5be83b19e6239bf7dd3e1c9bbb1a9d55bf7418fb5aa3d5af5709bb779d64c7f7276d78fd8769721a1b7b1ef6ccd4ad64dcd64a6b7628929a72d28cf8c07649608776da9f9aaced08cf2ba21f5f4e4deb3b6e69fc90096eb03b821acf88842bcf14e701b87caff060556931a1c5f29de7b363a35fba4165cd9109b870b242973a36a9ee5ec96ddfa1dc962d8afd20b8d6186ac702cd00fcdcf9c3ed3c58b727b3648a829508865abe385fc4d962fb92241362bbf1deea279069d547b0cdedf98dd9057bd3e6a1f35b652598aea20da136eae00dfee204865d16c4b93d7a874cefc3fbf5368722f30a370d8582f9155e7142ac04a5edfc049a2270c3944487b3a28ebfcdbdf4d8474acf59d86f82b8cb9cc9fa232945f38673e94d892b54a2c8e21c7858e89525cd9eee1a3d82eba1f9aa238f8866811ebeaf8091b181eb069f96cec1f5969f4074712a8f2ccdc4286a5f7e805047067123b54af84f417c60af6a0307d9676304147434f51d612dd49766fa95e79546b5a8cf00f3a4a0d26ce1c1fc37560814db980f32b980b24e1f79716509440a89287ad1698a98c981b550219a961ffa8054c034d5e4aba0e3fe75b82f759e4cf6a63891c55d29fdf4d8f502f94730e3c70693ab84af1813e137e732e18958a1062f1c4f78634a781539bfd92b8c93bc19403add9b318f7e1e221c2cc547e07a7321b1a05ea2991746fc12181a22ed923d171289844e100e35959489c2c73d705633e37ac8dd8557cec1d661ceaae6111b4b7c3d3654778f4321a7345b6181c984b09843ed843d0bf8c72f4e1ba383bea5f1089a568b13c0a8f9579d4f3f09b7ad3718d54b1807008bd37b6ba0e0f76e94a5cde25ad688f44c59c659318b66f08b2299e60430434a828a60e5c1d680073d54a66c9777f80399e4dbd41afeffc6c35074bea233e83534ea50c0992a4704a701ecaf4ddce47e7c7dd747606fee21c03597e7f496ab99090b4f23745084f7c11423a8b9da2e9d3832c3553c54d38281a79e3fc95da2c94de5c0e0d8296f09cf207551cc8e5f2eb906b989f4b38cddb57217c1a5d20da4a121f1d35605a118be0564b5a3d43e17665918e93dfcd74b9cee94e4d215971edfce041ca3958506b7412aa50e83eb04a2f473e517ea1d64d545ca7b1b9c0cd51da15283c6c6e0e165c65889cbbfa02bed1000000000000000000000000000000000000000000000000050d0f141c1f"
+  "generated_at": "2026-12-22T13:22:16.752086Z",
+  "ml_dsa_65": "eb6b9c9ae3129b656d535b6a696a38275948221e624a9b5bc48ca8657e7e095b5a6613ea74dae985f0f89580c70bb14ba8895527dedaca1cc0495e64fe2df5b6845bc0e7eba41abe7d4f2f08f3d054795f6b2013a74cd50208443df7600dd06107f4eb8d5161a50ba4796314ce737b10c8958b4631c82b9c4417355c058ea88cbb9fc75d7387b69ad9871547ddfd9663c6668a894480443215d9ea596b48faf276f21a6c31449c6714513169890cb846178f4446a17e238f6210c462fd37578d1e019648bad20cb7a5fcd409287c6e1e2601e1bcff1ab288e007279bf35a9743c79345e8db868c0837cf0880f5f1346e8f6fd7e682347f8625b9c623485a7b2112b7e4ba05e043d9ce6c0005b1bcb253b05607862f5248fdb5654f6d6e2bd9dc0fd862247de5648a246039a323d5e0587d5fe0e34647050269036eabe40685128d3286b7f0fd46bb8938a69180d6f1bd473c5a6cae1fc160c5d936e3826d22e17872869c04515af2398ea20733697ecaf79f92777dac951dca8ade6c857445bd7f170124209a6d31569c256770ef0eee08931b63fb6f9c6d333407fa38815c56895bbfb2ad6e2c70c501c907188fed794abae34094fd053aad0bfb80be2ba06f4959d1e39851159592a01369b38f15d6923fda3bfa92433ccf2c7e3f17804702bdb13ab1d0e8f3c07703ebe936022491afde6e3d54352885896f8e84fb006603ef11590a7c587142e819f58189ce17870c8d37c5e615c188f51bd5c727bcdd0734f6b62a47beb627543e390eef185ddee80ef785512fa1454771c8beea94680b385729206c351beef4d3dc008f16eb093c5e1f45784c5d202b4416cb1e9d15c3861d04e0f27090e2a298d15ac86a3f9e7424968241738f5a57c111686e4118836135c572f891a2c7a90d524bcfc041aa582ce83cdf9985378aa93f2a37b876821feb1206ce8a6527f06d588126ae863a619f494ad0b0259763d43b8cb997bf8e78ad41d1b7dd2ef0d7e8642b6eedce7ba3bbe6bc94401ef162d52d10991b47f93046dcd92164c21f39e30795ea7b9620f7115dca924de5fa400f862ef7e500827a6ccb0819a7159384bd6dd228d0b9b04dbff577917b42ec284466b05a107f745a4aa594dfaf301c838c8530e72421489f1a685eb2403b9bd9949ca391b6d0ee9a8bd090edae7b0e151045aeb94248440910a27fc16968946d708814de54482688689d9390836d8db933304a03cc72ef35029cb1196c7288be2a2c82f8ac5c71b0c0467ee34e61a6c2161edcbbab9ef0885d2fd0c3bd37f885120aa335aedf404f1cc601c5c7733270583b838a34f6bcf839df9f7f27315420a5270e9d444288a47c1c8fd837a47bc2af21dd0e6970565d45ae31c572889cc750c9d8d4cab328181cc4266a045062e896edadcc564544a67f725770d0c72c023c44a804e6540ccf1680b9a4f7762315a8cae458b17446cd4a83acdfb05a0bc54558d4e4606268bcae523a77e3d8010e36b8bed493fd82f9f236744794d1901e8451f112aea0d0cb0b6f9134a1083c64a127e9ebfae26a53b43d5d41429ce3e6ded60a26116aa9e47f840513aa6796f253c5ea455f63a67409bbe9e743c5b68d641d47b2f242730d0398eb26f2f7eb364b8d50d28c39724b5d683c161479e71d92410a46107e7b0deb5b0df05efe31b6b6b0a4d3de0cdb587703375830d9cb7397d27e0b6d8a8ab70bfb23d768d8941feb5ec9f95c7cb1eb2b8909da24d5021b1d23f8dddee580e7296742124ac6ae5dc400f973939061ccda4a3149ab4fcad66849b605cde0e94bc54639d5daef2fb44519d3d9a65d6b49fd54efa8b74a1723cbd1121e1f82c7b6380442f1e64ce12a56f772bdcbd3e538f342e4f68dd883a7db1f54d870285ebc7bac0a643161e5d62a5f58d70744452d4a04c1474e4cf7163f1595d39999a2dbea42bd0ad6fdc9f6e379938762c80ff53dfe6a5ea6f88842c637455c216c42c94ce82db83d4eb57aacccba87263426d03336be9247d3f4de6e294b9e2e29616863fc19cadc3ea6aee84dc07e30894c6c89e2b257330702cf035b6366bd8c4c86e44d7a5217cb56dd36f0945c223d4586857a9084e95cda9b8044fc4764cb9f9f7f8534bbd9ae65990b84545824ae75c129ec0da03a49cd8f1815d392a868716bd504273f54f025a649d8ba818abb8eb05686ca5118660601e901f6cb020814d416c0fcf7a1626bb1e1d229b817bed3c967ddd712b0371beb037c6b6227ab8de722888b02bdac2055f367dcac404ce0b2304ee33fbd2e27ba20310ee28907c11203e9d36201b02b37f3bdc64e414c470c03ec8fc05c33ef6012c90978646fd8f6ecf2848943dbb40f89ed8b500bea5d9f3b316a307b9e991c958d4ea17ce24127d7c6d5429315300a77f2271993dc110f690a2241bd3501f2864327aa72097d47b6bc794cad071b7df9226febe0e6e7ef17f34d67415cb416b73bd359615a46bfb69823ce242a2f67d90e3f6bedca70f4b68228f57c2271b49347a72be01cfeee69de7897f8c0d48eb5ac704f804cb84953b001a77415ecf45926f2e46703c021e528cd89a5c9794979b41851b722c851bcfb2fabc2f06122990db16813af4e28dab5a97d4a7fa9a76835e8c0023793083fe3486dc780b545b736326a1415a43ba81563539e796286c0e4d1ebc63d7874146990087f60de84a56b7f7e3045c31aa8d11788bb86e9dbc83ba7ce7d2bde7d96dc5bbd18c31b031eb0b5438cbd161d0fb0055095e3fd9a84112dcb9dfcf8f9192b4d29a97309ab31475c6be77ea65f69dbe81b4ff93fb8e6853e4ba6c7418d5cd9ff2d05f7f96874b5f6732e00d25cd1a5224acacf7cf17e3ef0cd1b85d472e4d32a8ef96bb60bd46ae3ab66da0663422ce809e5c162c6047016398e762e00552c41cb94de21c032dfe66bf1a594f27473511b2fad377ca22e70bd7b1f75824504b8d67297c018a0c0895a3ba50615117720a53ba9083153e0a66abf3ca62fb5ac08f5b7af829accca492d23d16499c2685849e073a860c34e8225c9304c852aad40d71352f505c8e445b2ad85042da4ae45ed25ca7a0522fb97cc6b200674b87e428423e27f8bccfa716f81991c62d80b4224ee37b422975bfa85baabe06056fab67373c38e849234a4c77f57ae865481a465ddf9ce8f68b8c434dd25135bdfe0bea00234b06e62b68721c44baa5df70a96a785e3e095b4c7f657b00a35eb66e11fcabd9051e016ce813e2011bdb7714b296c2e6a5d6c36c69c0a35ab4acfef78bad17f2168c10a49013c19fb7a4160a068953474ecc27bc1585dad65381daa99e587bb646063a6da344cbda57e8039e80821fe3e6ad68137cdc82562ba27326365fcc5959e93a1bfd9dc3e98fd3d92c8d8806644aaa1da18a78c35233c3f29ff0b1608bff2436f74d9e41e6f2a0a250950db51450709f8a5fb5b15964fa42520113047f9243d5846ab94f94db90e1473b81d52107473e34a742d935abf66281853fed3efa533ff33b14430676433df0c9e926d8d28007c0352ba4b606c4880f915826085a9771c1433c03939d7c1da6fab3626458654901a6e9e12e1da930c45715eed9de7aa99a9492a3624cedfe9c1060b40c6da7a08756e0c2e30d496ba5c7055dae8603071c2c38725efb7c9da0a86399aebb7a6535f03b22f67a21d6bb680971c23b8781108d0f1ad7c3f82b6c47e22f5416b987e35b9f9f6d50ac18cc568abe3950fd93c565df1d95efea33e56836c0c9b05046a49e8e0566d4a640db35c515a80fbbff5a4a67e4b50ec780cb18741e94ff9043862aee69494d9e57bbd2256af20d31c7f1f70f3171f55681194333e3b0429b0781dc757a9a5fd7ac2b3087a3128c2a093f32d3da827e2acc1731a85d293e2d3e2fa99362f62c1c86962952c3f1627c57c418fa6911a9299f58e05d8964b46f06057b95b121498ab35aa0daafca25d63a57387d2f72ee25c70aa94012d1de03078f50befbf43700052face3ee0fabf041a90c0c35890000107ceeccb95f5f8a333dcf8b048562cc1c9c5760c9a1da4145b5ab9a9dd99b2f914a1f67a950557ba35c8909b3ed869411e642105f39933a04ec53009d3688b361ee3b83d320d73f99242fd71e575cc0a4221afc5ad5977121b8da49a2771e62ca63e0c3967901f689d9b38e8ccd9320458d7b4ef261af4b4e5025604f6773d6ae67a2578c73fc286b2eb630543c7ff08f92e08ecd108f3f8d05f26c2797c0f04f94fd3736f29f1489bfab599980d7fd49770bd36f486e72daaaf813b7e5f9226af6b717adb7d651d0bfc99dc7112099462f2e2470be770ee7b14bd550812c4ae84c03be1f82a430ffcd63c99dc139290358f7fd441bfefa7e00d8e06580f4b810da9a29ecf19ce0198335a7869f79e06942e63e5e894500b7892c46fb09dbc91deaccc60b71f5a232813173b45c90552e024c89ef6372b2e5fdbec8631f5c9244b42ce2bcabefa50f5199ccdb50e3b6320b729f0944d9c558b78754d5e4da08f57ffeb4996d452b1961a282935854b9a4878fee7d20956159c8a7d757165a2ed60e4e73588fb3c2b3b2716a6fc6340154cc00510374260a9b61f23313ba6ab5d727778d3edee171c353e46759cd9f5f6f90b34629dd200000000000000000000000000000000030a10172227"
 }

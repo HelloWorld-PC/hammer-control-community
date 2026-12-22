@@ -1,0 +1,26 @@
+id = "morisawadesktopmanager"
+name = "Morisawa Desktop Manager"
+install_path = "/Applications/Morisawa Desktop Manager.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "662PVPVA3N"
+vendor = "Morisawa"
+category = "utility"
+tags = ["utility", "fonts", "design"]
+channel = "stable"
+
+bundle_id = "jp.co.morisawa.MorisawaDesktopManager"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/morisawadesktopmanager.png"
+logo_sha256 = "913c6c5d44bce69c3492e4ad5ebaad0885caf1fd689a55f4121b457c2cbb57ae"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "7e1f81aab5faab5caaf9ffef5eda6c7afcfe66721e698bf23b58a18e85eaba7a"
+
+[download_url]
+universal = "https://morisawafonts.com/resources/dm/3.2.0/mac/site/MorisawaDesktopManager_3.2.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://morisawafonts.com/resources/dm/mf_updates.mac.json"
+json_pointer = "/latest_version"
+download_url_pointer = "/latest_url"

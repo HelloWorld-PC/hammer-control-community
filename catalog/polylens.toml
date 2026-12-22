@@ -1,0 +1,29 @@
+id = "polylens"
+name = "Lens Desktop"
+install_path = "/Applications/Poly Studio.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "6HB5Y2QTA3"
+vendor = "Poly"
+category = "utility"
+tags = ["utility", "video", "webcam"]
+channel = "stable"
+
+bundle_id = "com.poly.lens.client.app"
+installed_version_key = "bundle"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/polylens.png"
+logo_sha256 = "c0267816f8a9753792e9167a4b33346e5284b9dc1ba3e4f0e24cea0298868a76"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "e46484d10542c888e507424f1a6bbb636cd7cc6e411c86fbe8eeb943ae9a1ba7"
+
+[download_url]
+universal = "https://swupdate.lens.poly.com/lens-desktop-mac/5.2.0.2181/5.2.0.2181/PolyStudio-5.2.0.2181.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.silica-prod01.io.lens.poly.com/graphql"
+json_pointer = "/data/availableProductSoftwareByPid/version"
+download_url_pointer = "/data/availableProductSoftwareByPid/productBuild/archiveUrl"
+method = "post"
+body = '{"operationName":"LensSoftwareUpdateAvailable","variables":{"productId":"lens-desktop-mac","releaseChannel":null},"query":"query LensSoftwareUpdateAvailable($productId: ID!, $releaseChannel: String) {availableProductSoftwareByPid(pid: $productId, releaseChannel: $releaseChannel) {version productBuild {build archiveUrl __typename} __typename}}"}'

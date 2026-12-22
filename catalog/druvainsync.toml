@@ -1,0 +1,26 @@
+id = "druvainsync"
+name = "Druva inSync"
+install_path = "/Applications/Druva inSync.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "JN6HK3RMAP"
+vendor = "Druva"
+category = "security_agent"
+tags = ["security", "backup", "endpoint"]
+channel = "stable"
+
+bundle_id = "com.druva.inSync"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/druvainsync.png"
+logo_sha256 = "192634c07c71c6a426d527077a8b034cca2236b296d87e56eb0078496a521989"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "2ef80d94ab158a097d9d8c3eeb02b7cfc7a17dfa68ced3109d4ea6a06bc5200f"
+
+[download_url]
+universal = "https://downloads.druva.com/downloads/inSync/MAC/8.2.1/inSync-8.2.1-r111006.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://downloads.druva.com/insync/js/data.json"
+json_pointer = "/1/supportedVersions/0"
+download_url_pointer = "/1/installerDetails/0/downloadURL"

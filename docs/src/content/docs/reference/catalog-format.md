@@ -287,6 +287,16 @@ url = "https://example.com/releases.json"
 json_pointer = "/current/version"
 ```
 
+When the same JSON response also contains an absolute download URL, set `download_url_pointer` to its JSON Pointer. The nightly refresh follows that URL, updates `download_url`, and hashes the new artifact when the URL changes:
+
+```toml
+[version_source]
+type = "vendor_json"
+url = "https://example.com/releases.json"
+json_pointer = "/current/version"
+download_url_pointer = "/current/download_url"
+```
+
 Some vendors publish a build or channel suffix, such as `9.6.0,46406` or `4.42,2026-12`. Set `leading_version = true` to compare only the first dotted version:
 
 ```toml

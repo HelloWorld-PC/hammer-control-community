@@ -1,0 +1,25 @@
+id = "steinbergactivationmanager"
+name = "Steinberg Activation Manager"
+install_path = "/Applications/Steinberg Activation Manager.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "5PMY476BJ6"
+vendor = "Steinberg"
+category = "utility"
+tags = ["utility", "audio", "license-management"]
+channel = "stable"
+
+bundle_id = "com.steinberg.SteinbergActivationManager"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/steinbergactivationmanager.png"
+logo_sha256 = "d690d3c0a52c6c317305b124302c5815197a5a9823db776c9ccffefe765dd00f"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "7836faf2d04d5ac20a9ef86318dd059d82a599feeceae4a8d1bdea99a6073653"
+
+[download_url]
+universal = "https://download.steinberg.net/static_content/runtime-components/steinberg-activation-manager/1.10.0.1489-68f77abf-a4d9-36cb-8be3-b50f96446ef9/Steinberg_Activation_Manager_Installer_mac.dmg"
+
+[version_source]
+type = "redirect_header"
+url = "https://r.mb.steinberg.net/rc-sam-mac"
+header = "location"

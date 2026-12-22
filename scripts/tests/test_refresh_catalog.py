@@ -341,5 +341,109 @@ json_pointer = "/tag_name"
         self.assertEqual(asset["name"], "Rune-darwin-amd64.dmg")
 
 
+class SparkleRefreshTests(unittest.TestCase):
+    def test_follows_the_latest_enclosure_and_digest(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "zip"
+expected_team_id = "TEAM123456"
+sha256_universal = "1111111111111111111111111111111111111111111111111111111111111111"
+
+[download_url]
+universal = "https://example.test/Sample-1.0.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://example.test/appcast.xml"
+use_enclosure_url = true
+"""
+        feed = """<?xml version="1.0"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <item>
+      <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+      <enclosure url="https://example.test/Sample-1.0.zip" />
+    </item>
+    <item>
+      <sparkle:shortVersionString>2.1</sparkle:shortVersionString>
+      <enclosure url="https://example.test/Sample-2.1.zip" />
+    </item>
+  </channel>
+</rss>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(
+                    refresh, "fetch", return_value=feed
+                ), mock.patch.object(
+                    refresh, "download_sha256", return_value="a" * 64
+                ):
+                    changed = refresh.refresh_sparkle_feeds(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 2)
+        self.assertEqual(failed, set())
+        self.assertIn("https://example.test/Sample-2.1.zip", text)
+        self.assertIn(f'sha256_universal = "{"a" * 64}"', text)
+
+    def test_skips_entries_without_enclosure_opt_in(self) -> None:
+        from unittest import mock
+
+        entry = """id = "fixed"
+name = "Fixed"
+bundle_id = "com.example.fixed"
+install_path = "/Applications/Fixed.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+
+[download_url]
+universal = "https://example.test/Fixed.dmg"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://example.test/appcast.xml"
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            (catalog / "fixed.toml").write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            try:
+                with mock.patch.object(refresh, "fetch") as fetch:
+                    changed = refresh.refresh_sparkle_feeds(set())
+            finally:
+                refresh.CATALOG = original
+        self.assertEqual(changed, 0)
+        fetch.assert_not_called()
+
+    def test_prefers_build_version_when_requested(self) -> None:
+        feed = """<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <item sparkle:version="100" sparkle:shortVersionString="9.9">
+      <enclosure url="https://example.test/100.dmg" />
+    </item>
+    <item sparkle:version="200" sparkle:shortVersionString="1.0">
+      <enclosure url="https://example.test/200.dmg" />
+    </item>
+  </channel>
+</rss>"""
+        version, url = refresh.sparkle_latest(feed, True)
+        self.assertEqual(version, "200")
+        self.assertEqual(url, "https://example.test/200.dmg")
+        version, url = refresh.sparkle_latest(feed, False)
+        self.assertEqual(version, "9.9")
+        self.assertEqual(url, "https://example.test/100.dmg")
+
+
 if __name__ == "__main__":
     unittest.main()

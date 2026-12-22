@@ -23,3 +23,4 @@ universal = "https://static.culturedcode.com/things/Things_32500008.zip"
 [version_source]
 type = "sparkle_feed"
 url = "https://static.culturedcode.com/things/sparkle-things3-unified/sparkle_en.xml"
+use_enclosure_url = true

@@ -22,3 +22,4 @@ universal = "https://downloads.littlekeebo.app/releases/1.0.7/LittleKeebo-1.0.7.
 [version_source]
 type = "sparkle_feed"
 url = "https://downloads.littlekeebo.app/feeds/appcast.xml"
+use_enclosure_url = true

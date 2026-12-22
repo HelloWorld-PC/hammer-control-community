@@ -22,3 +22,4 @@ universal = "https://dl.houdah.com/tembo/updates/cast2_assets/0403f4fe-cdca-4969
 [version_source]
 type = "sparkle_feed"
 url = "https://www.houdah.com/tembo/updates/cast2.xml"
+use_enclosure_url = true

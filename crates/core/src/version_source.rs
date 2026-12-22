@@ -108,6 +108,7 @@ impl Fetcher {
             VersionSource::SparkleFeed {
                 url,
                 prefer_build_version,
+                use_enclosure_url: _,
             } => {
                 let body = self.text(url).await?;
                 if *prefer_build_version {

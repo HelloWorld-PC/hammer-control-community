@@ -21,3 +21,4 @@ universal = "https://hennig.nu/repo/installomatormate/InstallomatorMate.zip"
 [version_source]
 type = "sparkle_feed"
 url = "https://hennig.nu/repo/installomatormate/appcast.xml"
+use_enclosure_url = true

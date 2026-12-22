@@ -1,0 +1,25 @@
+id = "osquery"
+name = "osquery"
+install_path = "/opt/osquery/lib/osquery.app"
+installer_type = "pkg"
+expected_team_id = "3522FA9PXF"
+vendor = "osquery"
+category = "security_agent"
+tags = ["security", "endpoint", "monitoring"]
+channel = "stable"
+
+bundle_id = "io.osquery.agent"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/osquery.png"
+logo_sha256 = "45e0eb73314bfa042e8b63cb4b767132dc0f742f37355b5a5ffcab858fc85e9f"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "950cc119f68c4d292f3e9407171205633e7174e13fc14ab593f48c75d907bd4f"
+
+[download_url]
+universal = "https://github.com/osquery/osquery/releases/download/5.24.1/osquery-5.24.1.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/osquery/osquery/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

@@ -1,0 +1,25 @@
+id = "browserstacklocal"
+name = "BrowserStackLocal"
+install_path = "/Applications/BrowserStackLocal.app"
+installer_type = "tar_gz"
+expected_team_id = "YQ5FZQ855D"
+vendor = "BrowserStack"
+category = "developer_tool"
+tags = ["developer-tools", "testing", "local-testing"]
+channel = "stable"
+published_at = "2026-12-16"
+
+bundle_id = "com.browserstack.local"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/browserstacklocal.png"
+logo_sha256 = "f9bc2eed18c504367ba0d5c09afc10fb96a8914ff5fe8ad3f68fdbdc964fca7f"
+sha256_universal = "fdb096cb9e320c4f727daf4088ca11c5f6b5f544556163d7e4564bb4f040c703"
+last_verified_at = "2026-12-23"
+
+[download_url]
+universal = "https://www.browserstack.com/local-testing/downloads/native-app/BrowserStackLocal.tar.gz"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://www.browserstack.com/local-testing/downloads/native-app/mac/appcast.xml"
+use_enclosure_url = true

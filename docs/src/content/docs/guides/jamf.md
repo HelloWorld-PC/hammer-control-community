@@ -16,8 +16,14 @@ Run from the repo root on a Mac:
 
 ```sh
 cargo build --release -p hammer-control -p hammer-control-helper
+UNIVERSAL=1 packaging/fetch-pq-doctor.sh
 UNIVERSAL=1 packaging/build-hammer-control-pkg.sh 0.4.11
 ```
+
+`packaging/fetch-pq-doctor.sh` downloads the pinned pq-doctor macOS releases,
+verifies both SHA-256 checksums and combines them into one universal binary at
+`build/pq-doctor-universal`. Pass `PQ_DOCTOR_BIN=/path/to/pq-doctor` to use a
+local build instead.
 
 The script produces one `HammerControl-Community-0.4.11.pkg` with:
 
@@ -25,7 +31,9 @@ The script produces one `HammerControl-Community-0.4.11.pkg` with:
 | --- | --- |
 | `/Applications/Hammer Control Community.app` | The Community menu bar app |
 | `/usr/local/bin/hammer-control-community` | The CLI and agent |
+| `/usr/local/libexec/hammer-control-community/hammer-control` | The engine and agent binary |
 | `/usr/local/libexec/hammer-control-community/hammer-control-helper` | The root helper |
+| `/usr/local/libexec/hammer-control-community/pq-doctor` | Bundled universal pq-doctor 0.29.0 |
 | `/Library/LaunchDaemons/com.helloworldpc.hammer-control.community.helper.plist` | Helper daemon, `RunAtLoad` |
 | `/Library/LaunchAgents/com.helloworldpc.hammer-control.community.agent.plist` | Per-user `run` agent, at login and every 4 hours |
 | `/Library/LaunchAgents/com.helloworldpc.hammer-control.community.report.plist` | Per-user reporting agent |

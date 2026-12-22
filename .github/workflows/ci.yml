@@ -94,6 +94,11 @@ jobs:
               "target/x86_64-apple-darwin/release/$bin"
           done
           lipo -info dist/hammer-control dist/hammer-control-helper
+      - name: Fetch and verify bundled pq-doctor
+        run: |
+          packaging/fetch-pq-doctor.sh
+          build/pq-doctor-universal --version
+          lipo -info build/pq-doctor-universal
 
   release-catalog:
     runs-on: ubuntu-latest

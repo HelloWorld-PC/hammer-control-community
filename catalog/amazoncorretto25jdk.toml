@@ -1,0 +1,29 @@
+id = "amazoncorretto25jdk"
+name = "Java 25 (Corretto)"
+bundle_id = "com.amazon.corretto.25"
+install_path = "/Library/Java/JavaVirtualMachines/amazon-corretto-25.jdk"
+installer_type = "pkg"
+expected_team_id = "94KV3E626L"
+installed_version_key = "bundle"
+blocking_processes = ["java"]
+vendor = "Amazon Corretto"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
+
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "56f6facd9356b515037ae9de04eb390ccc5ecb5d943eac246b8fae0a5053a1e9"
+sha256_x86_64 = "7d68d167391dbfb12549aea618f125b2ad821a5cd2de0c37ff7882e0775d7e39"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazoncorretto25jdk.png"
+logo_sha256 = "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+
+[download_url]
+arm64 = "https://corretto.aws/downloads/resources/25.0.5.1.2/amazon-corretto-25.0.5.1.2-macosx-aarch64.pkg"
+x86_64 = "https://corretto.aws/downloads/resources/25.0.5.1.2/amazon-corretto-25.0.5.1.2-macosx-x64.pkg"
+
+[version_source]
+type = "redirect_header"
+url = "https://corretto.aws/downloads/latest/amazon-corretto-25-aarch64-macos-jdk.pkg"
+header = "location"

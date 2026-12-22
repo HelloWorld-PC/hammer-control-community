@@ -17,7 +17,7 @@ hammer-control-macos = { path = "crates/adapter-macos", version = "0.4.4" }
 hammer-control-protocol = { path = "crates/protocol", version = "0.4.4" }
 jiff = "1"
 clap = { version = "4", features = ["derive"] }
-ed25519-dalek = { version = "3", features = ["rand_core"] }
+ed25519-dalek = { version = "3", features = ["rand_core", "pkcs8", "alloc"] }
 libc = "0.2"
 plist = "1"
 base64 = "0.23"

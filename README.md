@@ -15,7 +15,7 @@ Windows and Linux can follow the Mac through their own adapters.
 
 > **Status.** The catalog is ML-DSA-65 signed and covers more than 750 Mac
 > apps. `check`, `plan`, `run` with swiftDialog deferrals, `status --json`,
-> `report`, `pq-report`, posture and device activity, the MacBook handoff link,
+> `report`, `pq-report`, `pq-attest`, posture and device activity, the MacBook handoff link,
 > user-mode and helper installs, the managed profile, Jamf Pro and Jamf Now
 > packaging, the `doctor` command and a bounded run history work. The pkg is
 > Developer ID signed and notarized. Safari is intentionally excluded; it updates
@@ -98,7 +98,7 @@ for what runs as root.
 | `crates/protocol` | `hammer-control-protocol`: report and helper formats |
 | `crates/adapter-macos` | `hammer-control-macos`: installed version lookup, signature checks, installers, swiftDialog, console/process helpers |
 | `crates/helper` | `hammer-control-helper`: root helper with peer/signature auth, staging and root installs |
-| `crates/cli` | `hammer-control`: the binary admins run, `check`, `plan`, `run`, `status`, `report`, `pq-report`, profile and doctor |
+| `crates/cli` | `hammer-control`: the binary admins run, `check`, `plan`, `run`, `status`, `report`, `pq-report`, `pq-attest`, profile and doctor |
 | `catalog/` | one TOML file per app |
 | `packaging/` | pkg/launchd plists, postinstall, Jamf Now and Jamf Pro helpers |
 | `docs/` | Astro Starlight documentation site |

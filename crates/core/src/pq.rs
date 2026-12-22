@@ -27,6 +27,25 @@ pub fn generate_keypair() -> (Vec<u8>, Vec<u8>) {
     )
 }
 
+/// Generate one Ed25519 and one ML-DSA-65 PKCS#8 DER private key for
+/// `pq-doctor attest --sign-key` and `--sign-pq-key`.
+pub fn generate_attestation_keys() -> Result<(Vec<u8>, Vec<u8>), String> {
+    let mut seed = [0u8; 32];
+    getrandom::fill(&mut seed).map_err(|error| format!("operating system randomness: {error}"))?;
+    let ed_signing = ed25519_dalek::SigningKey::from_bytes(&seed);
+    use ed25519_dalek::pkcs8::EncodePrivateKey as _;
+    let ed_der = ed_signing
+        .to_pkcs8_der()
+        .map_err(|error| format!("Ed25519 PKCS#8 key: {error}"))?;
+
+    let pq_signing = SigningKey::<MlDsa65>::generate();
+    let pq_der = pq_signing
+        .to_pkcs8_der()
+        .map_err(|error| format!("ML-DSA-65 PKCS#8 key: {error}"))?;
+
+    Ok((ed_der.as_bytes().to_vec(), pq_der.as_bytes().to_vec()))
+}
+
 /// Sign bytes with a raw 32-byte seed.
 pub fn sign(bytes: &[u8], seed: &[u8]) -> Result<Vec<u8>, String> {
     let seed: Seed = seed.try_into().map_err(|_| "seed must be 32 bytes")?;
@@ -99,6 +118,15 @@ mod tests {
 
         verify(b"release", &signature, &public).unwrap();
         assert!(verify(b"other", &signature, &public).is_err());
+    }
+
+    #[test]
+    fn generates_pkcs8_attestation_keys() {
+        let (ed, pq) = generate_attestation_keys().unwrap();
+
+        assert!(ed.len() > 16);
+        assert!(pq.len() > 16);
+        assert_ne!(ed, pq);
     }
 
     #[test]

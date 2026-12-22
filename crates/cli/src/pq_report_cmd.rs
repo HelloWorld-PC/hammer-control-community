@@ -160,7 +160,7 @@ fn local_report_path() -> Result<PathBuf> {
 
 /// Prefer a pinned install path, then the scheduler's PATH. The package does
 /// not bundle pq-doctor yet, so a clear error is better than a silent skip.
-fn find_pq_doctor() -> Result<PathBuf> {
+pub(crate) fn find_pq_doctor() -> Result<PathBuf> {
     if let Some(path) = std::env::var_os("HAMMER_PQ_DOCTOR") {
         let path = PathBuf::from(path);
         if is_executable(&path) {

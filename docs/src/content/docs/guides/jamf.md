@@ -30,6 +30,7 @@ The script produces one `HammerControl-Community-0.4.11.pkg` with:
 | `/Library/LaunchAgents/com.helloworldpc.hammer-control.community.agent.plist` | Per-user `run` agent, at login and every 4 hours |
 | `/Library/LaunchAgents/com.helloworldpc.hammer-control.community.report.plist` | Per-user reporting agent |
 | `/Library/LaunchAgents/com.helloworldpc.hammer-control.community.pq-report.plist` | Per-user post-quantum reporting agent |
+| `/usr/local/libexec/hammer-control-community/pq-doctor` | Bundled pq-doctor binary used by `pq-report` and `pq-attest` |
 | `/Library/Application Support/Hammer Control Community/Dialog.app` | Private, signed swiftDialog used by prompts |
 
 Add `FLAVOR=enterprise` for the Enterprise build. It uses the same paths with

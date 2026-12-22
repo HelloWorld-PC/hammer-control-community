@@ -1,0 +1,26 @@
+id = "offshoot"
+name = "OffShoot"
+install_path = "/Applications/OffShoot.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "A43D9X8EYU"
+install_mode = "update_only"
+vendor = "Hedge"
+category = "utility"
+tags = ["utility", "video", "backup"]
+channel = "stable"
+
+bundle_id = "nl.syncfactory.Hedge.Mac"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/offshoot.png"
+logo_sha256 = "a53c452b023a7f66897b4ae8a01295fbd16e5c02353d0ab599e69ed4819c1312"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "a4b050e01a3b85f0e53e354b402a191172b0f9919665aaab132e06090fea9815"
+
+[download_url]
+universal = "https://updates.hedge.video/hedge/macos/updates/production/OffShoot_20261208114317_v26.4b2117/OffShoot_20261208114317_v26.4b2117.dmg"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://updates.hedge.video/hedge/macos/appcast/hedge-prod.xml"
+use_enclosure_url = true

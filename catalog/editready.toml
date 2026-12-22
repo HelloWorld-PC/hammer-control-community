@@ -1,0 +1,26 @@
+id = "editready"
+name = "EditReady"
+install_path = "/Applications/EditReady.app"
+installer_type = "zip"
+expected_team_id = "A43D9X8EYU"
+install_mode = "update_only"
+vendor = "Hedge"
+category = "utility"
+tags = ["utility", "video", "transcoding"]
+channel = "stable"
+
+bundle_id = "video.hedge.EditReady.Mac"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/editready.png"
+logo_sha256 = "7a9842f72df189e7ebcf3785ac4a92d52b74497a0085ee8eacdc4cfb160b74a9"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "75ad89e7d1ff45d36eb991ea3b2fa16eb6603c78836fd2455af07946bd44b707"
+
+[download_url]
+universal = "https://updates.hedge.video/editready/macos/updates/production/EditReady_20261215164522_v26.3.1b1751/EditReady-1751.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://updates.hedge.video/editready/macos/appcast/editready-prod.xml"
+use_enclosure_url = true

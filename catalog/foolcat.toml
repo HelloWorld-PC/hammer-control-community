@@ -1,0 +1,26 @@
+id = "foolcat"
+name = "FoolCat"
+install_path = "/Applications/FoolCat.app"
+installer_type = "zip"
+expected_team_id = "A43D9X8EYU"
+install_mode = "update_only"
+vendor = "Hedge"
+category = "utility"
+tags = ["utility", "video", "verification"]
+channel = "stable"
+
+bundle_id = "nl.syncfactory.Foolcat.Mac"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/foolcat.png"
+logo_sha256 = "19ba709813609e10d810abd4dbaea20b988de61b2726979a7b69878d6221b0e8"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "e32fee94e00979a1b3916e05dbb3e5c202c4f6851acab8787cf3d515b3beb4e4"
+
+[download_url]
+universal = "https://updates.hedge.video/foolcat/macos/updates/production/FoolCat_20261127150008_v26.2.1b280/FoolCat-280.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://updates.hedge.video/foolcat/macos/appcast/foolcat-prod.xml"
+use_enclosure_url = true

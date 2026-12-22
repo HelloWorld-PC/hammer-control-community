@@ -190,7 +190,9 @@ struct PosturePanel: View {
                                 report: model.pqReport,
                                 reportURL: pqReportURL,
                                 running: model.runningPqReport,
-                                onRunScan: { Task { await model.runPqReport() } }
+                                attesting: model.runningPqAttest,
+                                onRunScan: { Task { await model.runPqReport() } },
+                                onRunAttest: { Task { await model.runPqAttest() } }
                             )
                         }
 
@@ -332,7 +334,9 @@ private struct PqReportView: View {
     let report: PqReport?
     let reportURL: URL
     let running: Bool
+    let attesting: Bool
     let onRunScan: () -> Void
+    let onRunAttest: () -> Void
 
     var body: some View {
         if let report {
@@ -378,6 +382,20 @@ private struct PqReportView: View {
                     .buttonStyle(.bordered)
                     .controlSize(.small)
                     .disabled(running)
+
+                    Button {
+                        onRunAttest()
+                    } label: {
+                        if attesting {
+                            ProgressView()
+                                .controlSize(.small)
+                        } else {
+                            Label("Create attestation", systemImage: "checkmark.seal")
+                        }
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .disabled(attesting)
 
                     Button("Open report file") {
                         NSWorkspace.shared.open(reportURL)

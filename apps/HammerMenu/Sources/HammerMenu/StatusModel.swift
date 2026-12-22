@@ -59,6 +59,7 @@ final class StatusModel: ObservableObject {
     @Published var checkingPosture = false
     @Published var pqReport: PqReport?
     @Published var runningPqReport = false
+    @Published var runningPqAttest = false
     @Published var hasLoadedOnce = false
     @Published var toast: AppToast?
     private var downloadDelegate: DownloadProgressDelegate?
@@ -1490,6 +1491,29 @@ final class StatusModel: ObservableObject {
         case .success:
             loadPqReport()
             actionMessage = "pq-doctor scan finished."
+        case .failure(let failure):
+            error = failure.message
+        }
+    }
+
+    func runPqAttest() async {
+        guard !isPreview, !runningPqAttest else {
+            return
+        }
+
+        runningPqAttest = true
+        defer { runningPqAttest = false }
+
+        let result = await ProcessRunner.run(
+            executable: Config.patchEngineBinary,
+            arguments: ["pq-attest"],
+            timeout: 300,
+            environment: engineEnvironment
+        )
+
+        switch result {
+        case .success:
+            actionMessage = "pq-doctor attestation uploaded."
         case .failure(let failure):
             error = failure.message
         }

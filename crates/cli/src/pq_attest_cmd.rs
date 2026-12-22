@@ -67,11 +67,14 @@ pub fn run(options: Options, dry_run: bool) -> Result<()> {
 
     ensure_support_dir(&support_dir)?;
     let (ed_key, pq_key) = ensure_key_pair(&support_dir)?;
+    let source_dir = support_dir.join("pq-attestation-source");
+    std::fs::create_dir_all(&source_dir)
+        .map_err(|error| format!("creating {}: {error}", source_dir.display()))?;
 
     let mut command = Command::new(&pq_doctor);
     command
         .arg("attest")
-        .arg(&support_dir)
+        .arg(&source_dir)
         .arg("--sign-key")
         .arg(&ed_key)
         .arg("--sign-pq-key")

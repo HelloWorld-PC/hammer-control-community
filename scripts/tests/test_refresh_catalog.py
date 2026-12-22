@@ -445,5 +445,103 @@ url = "https://example.test/appcast.xml"
         self.assertEqual(url, "https://example.test/100.dmg")
 
 
+class VendorJsonRefreshTests(unittest.TestCase):
+    def test_resolves_json_pointer_with_escapes_and_arrays(self) -> None:
+        document = {"releases": [{"url": "https://example.test/a.dmg"}], "a/b": 1}
+        self.assertEqual(
+            refresh.json_pointer_get(document, "/releases/0/url"),
+            "https://example.test/a.dmg",
+        )
+        self.assertEqual(refresh.json_pointer_get(document, "/a~1b"), 1)
+        with self.assertRaises(KeyError):
+            refresh.json_pointer_get(document, "/releases/2/url")
+
+    def test_follows_download_url_pointer_and_updates_digest(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+sha256_universal = "1111111111111111111111111111111111111111111111111111111111111111"
+
+[download_url]
+universal = "https://example.test/Sample-1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://example.test/releases.json"
+json_pointer = "/current/version"
+download_url_pointer = "/current/url"
+"""
+        payload = {
+            "current": {
+                "version": "2.0",
+                "url": "https://example.test/Sample-2.0.dmg",
+            }
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(
+                    refresh, "fetch_json", return_value=payload
+                ) as fetch, mock.patch.object(
+                    refresh, "download_sha256", return_value="a" * 64
+                ):
+                    changed = refresh.refresh_vendor_json_downloads(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 2)
+        self.assertEqual(failed, set())
+        self.assertEqual(fetch.call_count, 1)
+        self.assertIn("https://example.test/Sample-2.0.dmg", text)
+        self.assertIn(f'sha256_universal = "{"a" * 64}"', text)
+
+    def test_caches_shared_vendor_json_and_ignores_unchanged_url(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+
+[download_url]
+universal = "https://example.test/Sample-1.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://example.test/releases.json"
+json_pointer = "/version"
+download_url_pointer = "/url"
+"""
+        payload = {"version": "1.0", "url": "https://example.test/Sample-1.0.dmg"}
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            (catalog / "a.toml").write_text(entry)
+            (catalog / "b.toml").write_text(entry.replace('id = "sample"', 'id = "sample-b"'))
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            try:
+                with mock.patch.object(
+                    refresh, "fetch_json", return_value=payload
+                ) as fetch, mock.patch.object(refresh, "download_sha256") as hasher:
+                    changed = refresh.refresh_vendor_json_downloads(set())
+            finally:
+                refresh.CATALOG = original
+        self.assertEqual(changed, 0)
+        self.assertEqual(fetch.call_count, 1)
+        hasher.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

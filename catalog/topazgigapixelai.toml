@@ -9,11 +9,13 @@ tags = ["productivity", "image-editing", "ai"]
 channel = "stable"
 
 bundle_id = "com.topazlabs.TopazGigapixelAI"
-sha256_universal = "d49df3683ef1d20e08c87f87ae881eb38f34c69b774e2730cd4e28e287faf6e1"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazgigapixelai.png"
 logo_sha256 = "d49df3683ef1d20e08c87f87ae881eb38f34c69b774e2730cd4e28e287faf6e1"
 last_verified_at = "2026-12-22"
+
+sha256_universal = "9b3acfa9f98bf52fa494043c4f6e9176ce6385fce07273aa559cf9ff86492aed"
+
 [download_url]
 universal = "https://downloads.topazlabs.com/deploy/TopazGigapixelAI/8.4.4/TopazGigapixelAI-8.4.4.pkg"
 

@@ -9,11 +9,13 @@ tags = ["productivity", "audio", "music-production"]
 channel = "stable"
 
 bundle_id = "com.image-line.flstudio"
-sha256_universal = "958ff2db199368af3eee3208192098167fdc2cb6eb699452519c2d7e0b2044a6"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flstudiomac.png"
 logo_sha256 = "958ff2db199368af3eee3208192098167fdc2cb6eb699452519c2d7e0b2044a6"
 last_verified_at = "2026-12-22"
+
+sha256_universal = "3132acf5ee28dac474ec0d5c87995a148dfbb3412748d8a4887cea60d18f4fef"
+
 [download_url]
 universal = "https://install.image-line.com/flstudio/flstudio_mac_26.2.3.5744.dmg"
 

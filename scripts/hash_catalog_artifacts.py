@@ -83,7 +83,14 @@ def has_digest(text: str) -> bool:
     return any(re.search(rf'^{field} = ', text, re.MULTILINE) for field in HASH_FIELD.values())
 
 
+def remove_hashes(text: str) -> str:
+    for field in HASH_FIELD.values():
+        text = re.sub(rf"^{re.escape(field)} = \"[^\"]*\"\n?", "", text, flags=re.MULTILINE)
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
 def insert_hashes(text: str, hashes: dict[str, str]) -> str:
+    text = remove_hashes(text)
     block = "\n".join(f'{HASH_FIELD[arch]} = "{value}"' for arch, value in hashes.items())
     marker = "\n[download_url]"
     if marker in text:

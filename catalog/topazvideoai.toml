@@ -9,11 +9,13 @@ tags = ["productivity", "video", "ai"]
 channel = "stable"
 
 bundle_id = "com.topazlabs.Topaz-Video-AI"
-sha256_universal = "5db0cd5bb1c5c10d8a419c5d61ce2d6c6c233fb9c68f6bfa21239c1a84c8c7eb"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazvideoai.png"
 logo_sha256 = "5db0cd5bb1c5c10d8a419c5d61ce2d6c6c233fb9c68f6bfa21239c1a84c8c7eb"
 last_verified_at = "2026-12-22"
+
+sha256_universal = "917d639c6ade476df5f74d0f76414828cfedfa185e11daed71ae1a7c69a0cdc3"
+
 [download_url]
 universal = "https://downloads.topazlabs.com/deploy/TopazVideoAI/7.1.5/TopazVideoAI-7.1.5.dmg"
 

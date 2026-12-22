@@ -1,0 +1,23 @@
+id = "installomatormate"
+name = "InstallomatorMate"
+install_path = "/Applications/InstallomatorMate.app"
+installer_type = "zip"
+expected_team_id = "AGXG97HK25"
+vendor = "Installomator"
+category = "developer_tool"
+tags = ["developer-tools", "automation"]
+channel = "stable"
+
+bundle_id = "nu.hennig.InstallomatorMate"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/installomatormate.png"
+logo_sha256 = "3a8e5ed6d589e7c5562068093f3343c6ac04e6dd7e0df9cca11ff629a441b617"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "2ee6dcdfacf175e1d31719b2c3c88bce3839f38dac4f470b9d0ee1123e6b19e5"
+
+[download_url]
+universal = "https://hennig.nu/repo/installomatormate/InstallomatorMate.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://hennig.nu/repo/installomatormate/appcast.xml"

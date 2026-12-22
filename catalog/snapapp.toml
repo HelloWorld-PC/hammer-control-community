@@ -1,0 +1,23 @@
+id = "snapapp"
+name = "SnapApp"
+install_path = "/Applications/SnapApp.app"
+installer_type = "zip"
+expected_team_id = "ZX9KHY6763"
+vendor = "Founden"
+category = "utility"
+tags = ["utility", "screenshot", "privacy"]
+channel = "stable"
+
+bundle_id = "co.founden.nativesnippingtool"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/snapapp.png"
+logo_sha256 = "b13a763b2f65d9beabb0ac23662f63eecf2c67a1769a41e29a5c1e7029cd0714"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "3c0d79fbb1a061799ecde5e219b34025fde682ba22e69d89817d49fe1e78a28d"
+
+[download_url]
+universal = "https://snapapp.im/downloads/snapapp-mac.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://snapapp.im/updates/appcast.xml"

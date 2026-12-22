@@ -1,0 +1,26 @@
+id = "infiniteprealgebra"
+name = "Infinite Pre-Algebra"
+install_path = "/Applications/Infinite Pre-Algebra.app"
+installer_type = "dmg"
+expected_team_id = "2XHJ678JT7"
+vendor = "Kuta Software"
+category = "productivity"
+tags = ["productivity", "education", "math"]
+channel = "stable"
+
+bundle_id = "com.kutasoftware.InfinitePreAlgebra"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/infiniteprealgebra.png"
+logo_sha256 = "7a9f291b07a72fa5d049f82f0b9e0a15520f0dac70a235b49dac1530ace649f3"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "809312515d5c1f832a6826fc73e936b31e19b2960af17d90ef987d71efb1a72d"
+
+[download_url]
+universal = "https://cdn.kutasoftware.com/retail/mac/IPA-Site-3.07.00.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://cdn.kutasoftware.com/data/versions.json"
+json_pointer = "/retail/macOS/IPA"
+download_url_template = "https://cdn.kutasoftware.com/retail/mac/IPA-Site-{version}.dmg"

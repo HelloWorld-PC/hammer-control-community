@@ -326,6 +326,28 @@ json_pointer = "/tag_name"
         self.assertIn(f'sha256_x86_64 = "{"b" * 64}"', text)
         self.assertIn('published_at = "2027-02-03"', text)
 
+    def test_matches_underscore_tag_version_in_asset_name(self) -> None:
+        assets = [
+            {"name": "Archi-Mac-Silicon-5.13.0.dmg", "browser_download_url": "https://example/archi-arm.dmg", "digest": "sha256:" + "a" * 64},
+            {"name": "Archi-Mac-5.13.0.dmg", "browser_download_url": "https://example/archi-x64.dmg", "digest": "sha256:" + "b" * 64},
+        ]
+        arm = refresh.pick_github_asset(
+            assets,
+            "arm64",
+            "https://github.com/archimatetool/archi.io/releases/download/5_12_1/Archi-Mac-Silicon-5.12.1.dmg",
+            "5_12_1",
+            "5_13_0",
+        )
+        self.assertEqual(arm["name"], "Archi-Mac-Silicon-5.13.0.dmg")
+        x64 = refresh.pick_github_asset(
+            assets,
+            "x86_64",
+            "https://github.com/archimatetool/archi.io/releases/download/5_12_1/Archi-Mac-5.12.1.dmg",
+            "5_12_1",
+            "5_13_0",
+        )
+        self.assertEqual(x64["name"], "Archi-Mac-5.13.0.dmg")
+
     def test_matches_stable_asset_names_by_architecture(self) -> None:
         assets = [
             {"name": "Rune-darwin-arm64.dmg", "browser_download_url": "https://example/arm64.dmg", "digest": "sha256:" + "c" * 64},

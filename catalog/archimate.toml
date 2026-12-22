@@ -1,0 +1,28 @@
+id = "archimate"
+name = "Archi"
+install_path = "/Applications/Archi.app"
+installer_type = "dmg"
+expected_team_id = "375WT5T296"
+vendor = "Archimatetool"
+category = "productivity"
+tags = ["productivity", "enterprise-architecture", "modeling"]
+channel = "stable"
+
+bundle_id = "com.archimatetool.editor"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/archimate.png"
+logo_sha256 = "18d8370fe2c4a961706e6a9cf7236f940209a538a839d82a55bf9f745b9091a0"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "6b2872afbdda9208c0709ab7ca7cb8bf4c9a76ddea5fa7612b6ed29485021c8f"
+sha256_x86_64 = "397295b4dfd106e7c2e47ad94422beb556afda6a27d4556e0db4bfaa96879248"
+
+[download_url]
+arm64 = "https://github.com/archimatetool/archi.io/releases/download/5_12_1/Archi-Mac-Silicon-5.12.1.dmg"
+x86_64 = "https://github.com/archimatetool/archi.io/releases/download/5_12_1/Archi-Mac-5.12.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/archimatetool/archi.io/releases/latest"
+json_pointer = "/name"
+leading_version = true

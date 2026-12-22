@@ -1,0 +1,28 @@
+id = "droplr"
+name = "Droplr"
+install_path = "/Applications/Droplr.app"
+installer_type = "dmg"
+expected_team_id = "MZ25PHMY7Y"
+vendor = "Droplr"
+category = "utility"
+tags = ["utility", "file-sharing", "screenshots"]
+channel = "stable"
+
+bundle_id = "com.droplr.Desktop"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/droplr.png"
+logo_sha256 = "9303c2505a6d6ccb393f8120ca4cd5d560c68b1bc52516457e0caccef8d01777"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "ba9035a572098f0f559c445b5cb7c056c6178230cf34c35be4877b77d7923acc"
+sha256_x86_64 = "b150e3c61098b8a3c852a4aa44d9ac0c7e38a20711ac00893c9614c89528e3b9"
+
+[download_url]
+arm64 = "https://github.com/Droplr/droplr-desktop-releases/releases/download/v1.8.5/Droplr-1.8.5-arm64.dmg"
+x86_64 = "https://github.com/Droplr/droplr-desktop-releases/releases/download/v1.8.5/Droplr-1.8.5.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/Droplr/droplr-desktop-releases/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

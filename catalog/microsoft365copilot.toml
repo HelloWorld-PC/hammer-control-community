@@ -1,0 +1,27 @@
+id = "microsoft365copilot"
+name = "Microsoft 365 Copilot"
+install_path = "/Applications/Microsoft 365 Copilot.app"
+installer_type = "pkg"
+expected_team_id = "UBF8T346G9"
+vendor = "Microsoft"
+category = "productivity"
+tags = ["productivity", "microsoft", "ai"]
+channel = "stable"
+
+bundle_id = "com.microsoft.m365copilot"
+installed_version_key = "command"
+version_command = ["/bin/sh", "-c", "v=$(/usr/bin/defaults read '/Applications/Microsoft 365 Copilot.app/Contents/Info.plist' CFBundleShortVersionString 2>/dev/null); b=$(/usr/bin/defaults read '/Applications/Microsoft 365 Copilot.app/Contents/Info.plist' CFBundleVersion 2>/dev/null); [ -n \"$v\" ] && echo \"$v.$b\""]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft365copilot.png"
+logo_sha256 = "ed6422670a28917705ad6dbe46eb7836e35f77a0e53af5ed4a39e1451f3a3b03"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "d9e1771b14684aac31d6090de6b8d153f22fb31e35fab07b9c39cafa2647fe35"
+
+[download_url]
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_Copilot_universal_1.2610.2101_Installer.pkg"
+
+[version_source]
+type = "redirect_header"
+url = "https://go.microsoft.com/fwlink/?linkid=2325438"
+header = "location"

@@ -1,0 +1,26 @@
+id = "swiftpkgr"
+name = "Swiftpkgr"
+install_path = "/Applications/Swiftpkgr.app"
+installer_type = "zip"
+expected_team_id = "DPXY7JLK67"
+vendor = "CodeCarton"
+category = "developer_tool"
+tags = ["developer-tools", "packaging", "mac-management"]
+channel = "stable"
+
+bundle_id = "com.codecarton.Swiftpkgr"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swiftpkgr.png"
+logo_sha256 = "8a944397c2dd90c2deda881306faf28b5c573aa93154cc286a3f6279a9cc7cd0"
+
+sha256_universal = "778e5fd951caac429c8b46fc54d94bd8c3689ee553a7f4169de78a46778006ca"
+
+[download_url]
+universal = "https://github.com/codecarton/swiftpkg/releases/download/v0.4.1/Swiftpkgr-0.4.1.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/codecarton/swiftpkg/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

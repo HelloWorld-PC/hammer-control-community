@@ -1,0 +1,25 @@
+id = "antconc"
+name = "AntConc"
+install_path = "/Applications/AntConc.app"
+installer_type = "dmg"
+expected_team_id = "28C42U4N5U"
+vendor = "Laurence Anthony"
+category = "productivity"
+tags = ["productivity", "research", "linguistics"]
+channel = "stable"
+
+bundle_id = "com.antlabsolutions.AntConc"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/antconc.png"
+logo_sha256 = "17f8d67dd4eb23503a2613026f63bcd4607e46bbdbbe235c31b660c079f05c27"
+last_verified_at = "2026-12-22"
+
+sha256_arm64 = "cb3d359860f43d095dcfbb9ccce25ec4f6370d57c7972805584ededd42ddc85d"
+
+[download_url]
+arm64 = "https://www.laurenceanthony.net/software/antconc/releases/AntConc443/macos/silicon/AntConc-4.4.3-macos-apple-silicon.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/antconc.json"
+json_pointer = "/version"

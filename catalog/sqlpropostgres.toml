@@ -1,0 +1,25 @@
+id = "sqlpropostgres"
+name = "SQLPro for Postgres"
+install_path = "/Applications/SQLPro for Postgres.app"
+installer_type = "dmg"
+expected_team_id = "LKJB72232C"
+vendor = "Hankinsoft"
+category = "developer_tool"
+tags = ["developer-tools", "database", "postgresql"]
+channel = "stable"
+
+bundle_id = "com.hankinsoft.osx.SQLProPostgres"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sqlpropostgres.png"
+logo_sha256 = "899b4af216cc443fb830f4f3c8d138a2e7bd0515e6de83e2e92c3d952a3e8219"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "9e830bb01ff165cb8d87ebe4fe91a6ebf7a29626bf87de823fa2358d017f85b5"
+
+[download_url]
+universal = "https://d3fwkemdw8spx3.cloudfront.net/postgres/SQLProPostgres.2026.337.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/sqlpro-for-postgres.json"
+json_pointer = "/version"

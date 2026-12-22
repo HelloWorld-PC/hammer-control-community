@@ -1,0 +1,26 @@
+id = "awdlguard"
+name = "AWDL Guard"
+install_path = "/Applications/AWDL Guard.app"
+installer_type = "pkg"
+expected_team_id = "9WCXJSYTFT"
+vendor = "Moragabriele"
+category = "utility"
+tags = ["utility", "networking", "security"]
+channel = "stable"
+
+bundle_id = "io.github.moragabriele.awdlguard.agent"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/awdlguard.png"
+logo_sha256 = "dfa0630c1a23e039c3e315a055056c319fb22e66bee46786e048f5403a54ed8d"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "1bce49c1f401a7ab01b664c59db80451d0596f87516ebb808eb4b9c78743a909"
+
+[download_url]
+universal = "https://github.com/moragabriele/awdl-guard/releases/download/v0.3.1/AWDLGuard-0.3.1.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/moragabriele/awdl-guard/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

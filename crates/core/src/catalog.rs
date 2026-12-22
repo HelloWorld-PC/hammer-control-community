@@ -473,6 +473,9 @@ pub enum VersionSource {
         /// Prefer `sparkle:version` (a build number) over the short version.
         #[serde(default, skip_serializing_if = "is_false")]
         prefer_build_version: bool,
+        /// The nightly refresh follows the latest enclosure URL and digest.
+        #[serde(default, skip_serializing_if = "is_false")]
+        use_enclosure_url: bool,
     },
     /// Follow no redirects and read the version from a header, `Location` by default.
     RedirectHeader {
@@ -768,6 +771,7 @@ mod tests {
             Some(VersionSource::SparkleFeed {
                 url: "https://example.com/appcast.xml".into(),
                 prefer_build_version: true,
+                use_enclosure_url: false,
             })
         );
     }

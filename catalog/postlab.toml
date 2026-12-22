@@ -23,3 +23,4 @@ universal = "https://updates.hedge.video/postlab/macos/updates/production/PostLa
 [version_source]
 type = "sparkle_feed"
 url = "https://updates.hedge.video/postlab/macos/appcast/postlab-prod.xml"
+use_enclosure_url = true

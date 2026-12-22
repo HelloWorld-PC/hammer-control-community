@@ -22,3 +22,4 @@ universal = "https://cakebrew-377a.kxcdn.com/cakebrew-1.3.zip"
 [version_source]
 type = "sparkle_feed"
 url = "https://www.cakebrew.com/appcast/profileInfo.php"
+use_enclosure_url = true

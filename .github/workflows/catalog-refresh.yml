@@ -210,7 +210,7 @@ jobs:
 
           ${refresh_summary}
 
-          Every catalog entry was resolved through \`hammer-control check\`. Python, Node, Cursor, Sublime, draw.io and Homebrew-backed entries were refreshed from their vendor endpoints; the remaining vendor-specific entries were verified only and are not claimed as URL-automated. Homebrew entries also receive per-architecture SHA-256 values when the cask publishes them.
+          Every catalog entry was resolved through \`hammer-control check\`. Python, Node, Cursor, Sublime, draw.io, Homebrew-backed and Sparkle-feed entries with \`use_enclosure_url\` were refreshed from their vendor endpoints; the remaining vendor-specific entries were verified only and are not claimed as URL-automated. Homebrew entries also receive per-architecture SHA-256 values when the cask publishes them, and Sparkle entries download and hash the new enclosure when its URL changes.
 
           ${note}
 

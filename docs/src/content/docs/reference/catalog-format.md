@@ -299,13 +299,14 @@ leading_version = true
 
 ### `sparkle_feed`
 
-Read a Sparkle appcast. By default it uses `shortVersionString`; set `prefer_build_version = true` to use `sparkle:version`.
+Read a Sparkle appcast. By default it uses `shortVersionString`; set `prefer_build_version = true` to use `sparkle:version`. Set `use_enclosure_url = true` to have the nightly refresh follow the latest item's enclosure URL and update the artifact SHA-256 when the download changes.
 
 ```toml
 [version_source]
 type = "sparkle_feed"
 url = "https://example.com/appcast.xml"
 prefer_build_version = false
+use_enclosure_url = true
 ```
 
 ### `redirect_header`

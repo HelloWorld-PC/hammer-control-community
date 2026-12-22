@@ -9,6 +9,7 @@ than a week, are rewritten, so a quiet night does not produce a 128-file PR.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -433,6 +434,111 @@ def refresh_github_releases() -> int:
     return changed
 
 
+def sparkle_local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def sparkle_version_key(value: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in re.findall(r"\d+", value))
+
+
+def sparkle_item_value(item: ET.Element, tag: str) -> str | None:
+    for element in item.iter():
+        if sparkle_local_name(element.tag) == tag and (element.text or "").strip():
+            return (element.text or "").strip()
+        for key, value in element.attrib.items():
+            if sparkle_local_name(key) == tag and value.strip():
+                return value.strip()
+    return None
+
+
+def sparkle_latest(xml: str, prefer_build_version: bool) -> tuple[str, str | None]:
+    """Return the newest item's version and enclosure URL."""
+    root = ET.fromstring(xml)
+    best: tuple[tuple[int, ...], str, str | None] | None = None
+    for item in root.iter():
+        if sparkle_local_name(item.tag) != "item":
+            continue
+        if prefer_build_version:
+            version = sparkle_item_value(item, "version")
+        else:
+            version = sparkle_item_value(item, "shortVersionString") or sparkle_item_value(
+                item, "version"
+            )
+        if not version:
+            continue
+        enclosure = None
+        for child in item.iter():
+            if sparkle_local_name(child.tag) == "enclosure":
+                enclosure = child.attrib.get("url")
+                if enclosure:
+                    break
+        key = sparkle_version_key(version)
+        if best is None or key > best[0]:
+            best = (key, version, enclosure)
+    if best is None:
+        raise ValueError("sparkle feed has no version")
+    return best[1], best[2]
+
+
+def download_sha256(url: str, timeout: int = 900) -> str:
+    request = urllib.request.Request(url, headers=request_headers(url))
+    digest = hashlib.sha256()
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        content_type = response.headers.get_content_type()
+        if content_type == "text/html":
+            raise ValueError(f"{url} served an HTML page")
+        while True:
+            chunk = response.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def refresh_sparkle_feeds(failed: set[str]) -> int:
+    changed = 0
+    for path in sorted(CATALOG.glob("*.toml")):
+        data = parse_toml(path.read_text())
+        source = data.get("version_source") or {}
+        if source.get("type") != "sparkle_feed" or not source.get("use_enclosure_url"):
+            continue
+        app_id = str(data.get("id") or path.stem)
+        url = source.get("url")
+        if not isinstance(url, str) or not url:
+            continue
+        try:
+            xml = fetch(url)
+            version, enclosure = sparkle_latest(
+                xml, bool(source.get("prefer_build_version"))
+            )
+        except Exception as error:  # noqa: BLE001 - report and keep going
+            failed.add(app_id)
+            print(f"failed sparkle {app_id}: {error}")
+            continue
+        if not enclosure:
+            print(f"sparkle {app_id}: no enclosure in feed")
+            continue
+        urls = data.get("download_url") or {}
+        if len(urls) != 1:
+            print(f"sparkle {app_id}: expected one download_url, found {len(urls)}")
+            continue
+        architecture, old_url = next(iter(urls.items()))
+        if enclosure == old_url:
+            print(f"sparkle {app_id}: {version}")
+            continue
+        try:
+            digest = download_sha256(enclosure)
+        except Exception as error:  # noqa: BLE001 - keep the rest moving
+            failed.add(app_id)
+            print(f"failed sparkle download {app_id}: {error}")
+            continue
+        changed += update(path, "download_url", architecture, enclosure)
+        changed += update_top_level(path, f"sha256_{architecture}", digest)
+        print(f"sparkle {app_id}: {version} ({enclosure})")
+    return changed
+
+
 def update_download_urls(path: Path, cask: dict) -> int:
     """Update every architecture URL the entry already has."""
     urls = download_urls_for(cask, None)
@@ -597,6 +703,11 @@ def main(argv: list[str] | None = None) -> int:
         refresh_github_releases()
     except Exception as error:  # noqa: BLE001 - report and keep going
         print(f"failed github releases: {error}")
+
+    try:
+        refresh_sparkle_feeds(failed)
+    except Exception as error:  # noqa: BLE001 - report and keep going
+        print(f"failed sparkle feeds: {error}")
 
     refresh_published_dates()
 

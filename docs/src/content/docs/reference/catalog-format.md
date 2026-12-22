@@ -307,6 +307,17 @@ json_pointer = "/current/version"
 download_url_template = "https://example.com/downloads/App-{version}.dmg"
 ```
 
+When an app has separate URLs per architecture, use `download_url_templates` (a map keyed by `arm64`, `x86_64` or `universal`) and, if each architecture reads a different JSON field, `download_url_pointers`. Both maps are followed by the nightly refresh:
+
+```toml
+[version_source]
+type = "vendor_json"
+url = "https://example.com/releases.json"
+json_pointer = "/current/version"
+download_url_pointers = { arm64 = "/current/arm_url", x86_64 = "/current/x64_url" }
+download_url_templates = { arm64 = "https://example.com/arm/App-{version}.dmg", x86_64 = "https://example.com/x64/App-{version}.dmg" }
+```
+
 Some vendors publish a build or channel suffix, such as `9.6.0,46406` or `4.42,2026-12`. Set `leading_version = true` to compare only the first dotted version:
 
 ```toml

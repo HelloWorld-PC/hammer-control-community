@@ -1,0 +1,27 @@
+id = "particulars"
+name = "Particulars"
+install_path = "/Applications/Particulars.app"
+installer_type = "pkg"
+expected_team_id = "2Z25XDNP2X"
+vendor = "Particulars"
+category = "utility"
+tags = ["utility", "system-info", "mac-management"]
+channel = "stable"
+
+bundle_id = "net.glencode.Particulars"
+installed_version_key = "command"
+version_command = ["/bin/sh", "-c", "v=$(/usr/bin/defaults read '/Applications/Particulars.app/Contents/Info.plist' CFBundleShortVersionString 2>/dev/null); b=$(/usr/bin/defaults read '/Applications/Particulars.app/Contents/Info.plist' CFBundleVersion 2>/dev/null); [ -n \"$v\" ] && echo \"$v.$b\""]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/particulars.png"
+logo_sha256 = "d6c1a59cc02beed1611e294e58a8d327d556e0887c7371f383b7dc00d5f88c4f"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "866aeac6504776bddb924a716b09a030eaa17d5954aad9851e4e5313871d42e4"
+
+[download_url]
+universal = "https://particulars.app/_downloads/Particulars-71.511.pkg"
+
+[version_source]
+type = "redirect_header"
+url = "https://particulars.app/_downloads/Particulars-latest.pkg"
+header = "location"

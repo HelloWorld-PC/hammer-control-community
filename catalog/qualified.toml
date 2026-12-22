@@ -1,0 +1,25 @@
+id = "qualified"
+name = "Qualified"
+install_path = "/Applications/Qualified.app"
+installer_type = "dmg"
+expected_team_id = "X4K33UUA44"
+vendor = "Qualified"
+category = "communication"
+tags = ["communication", "sales", "chat"]
+channel = "stable"
+
+bundle_id = "com.qualified.desktop"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qualified.png"
+logo_sha256 = "7c8a0cbe9ffa1001e3cfaa765f91d6a9981332132f2d196d9f89d644831070ec"
+last_verified_at = "2026-12-22"
+
+sha256_universal = "1a5871a2d9314508db13a059209139ed7fcea4b7ef245a91effebafab1f08b0e"
+
+[download_url]
+universal = "https://qf-prod-desktop.s3.amazonaws.com/releases/Qualified-1.5.5-universal.dmg"
+
+[version_source]
+type = "redirect_header"
+url = "https://app.qualified.com/download/mac"
+header = "location"

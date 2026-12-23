@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `regex` version sources fetch a page and extract the latest version with a regular expression capture group.
+
 ## [0.4.12] - 2026-12-22
 
 ### Added

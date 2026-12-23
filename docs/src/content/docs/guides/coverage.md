@@ -63,7 +63,7 @@ An entry needs:
 - bundle id and install path,
 - Apple Team ID (verify with `codesign -dv --verbose=4`),
 - installer type and a vendor URL,
-- a version source (`vendor_json`, `sparkle_feed`, `redirect_header` or `fixed_url`),
+- a version source (`vendor_json`, `sparkle_feed`, `redirect_header`, `regex` or `fixed_url`),
 - blocking processes and optional SHA-256.
 
 Then sign the catalog and test on a Mac. See [Catalog format](/reference/catalog-format/) and [Private catalog](/guides/private-catalog/).

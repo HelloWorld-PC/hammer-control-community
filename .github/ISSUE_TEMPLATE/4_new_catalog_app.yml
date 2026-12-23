@@ -57,7 +57,7 @@ body:
     id: version_source
     attributes:
       label: Version source
-      description: "One of `vendor_json`, `sparkle_feed`, `redirect_header` or `fixed_url`, with the URL and any JSON Pointer or header."
+      description: "One of `vendor_json`, `sparkle_feed`, `redirect_header`, `regex` or `fixed_url`, with the URL and any JSON Pointer, header or pattern."
       render: text
     validations:
       required: true

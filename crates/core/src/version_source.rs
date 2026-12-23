@@ -138,6 +138,14 @@ impl Fetcher {
                     .map_err(|e| format!("{url}: {header}: {e}"))?;
                 latest_from_redirect(value)
             }
+            VersionSource::Regex {
+                url,
+                pattern,
+                group,
+            } => {
+                let body = self.text(url).await?;
+                latest_from_regex(&body, pattern, *group)
+            }
             VersionSource::FixedUrl { url } => version_from_url(url),
             VersionSource::FixedVersion { version } => Ok(version.clone()),
         }
@@ -281,6 +289,23 @@ fn all_items(xml: &str) -> Vec<&str> {
     items
 }
 
+/// Read the version from a response body with a regular expression capture group.
+pub fn latest_from_regex(body: &str, pattern: &str, group: usize) -> Result<String> {
+    let regex = regex::Regex::new(pattern).map_err(|e| format!("invalid regex pattern: {e}"))?;
+    let captures = regex
+        .captures(body)
+        .ok_or_else(|| format!("regex pattern {pattern:?} did not match"))?;
+    let value = captures
+        .get(group)
+        .ok_or_else(|| format!("regex group {group} was not captured by {pattern:?}"))?
+        .as_str()
+        .trim();
+    if value.is_empty() {
+        return Err(format!("regex pattern {pattern:?} matched an empty version").into());
+    }
+    Ok(value.to_string())
+}
+
 /// Read the version from a redirect target or a fixed URL.
 pub fn latest_from_redirect(value: &str) -> Result<String> {
     version_from_url(value)
@@ -381,6 +406,26 @@ mod tests {
         };
 
         assert_eq!(fetcher.latest(&source).await.unwrap(), "1.2.3");
+    }
+
+    #[test]
+    fn reads_regex_capture_group() {
+        let body =
+            r#"<section id="info"><p><strong>1.0.7 Build 55</strong> (1/27/2025)</p></section>"#;
+        let pattern = r#"(?s)<section id="info".*?<strong>\s*([0-9]+(?:\.[0-9]+)+)"#;
+        assert_eq!(latest_from_regex(body, pattern, 1).unwrap(), "1.0.7");
+        assert_eq!(
+            latest_from_regex("1.14.1\n", r"^\s*([0-9.]+)\s*$", 1).unwrap(),
+            "1.14.1"
+        );
+    }
+
+    #[test]
+    fn regex_reports_missing_matches_and_groups() {
+        assert!(latest_from_regex("no version", r"([0-9.]+)", 1).is_err());
+        assert!(latest_from_regex("v1.2.3", r"v([0-9.]+)", 2).is_err());
+        assert!(latest_from_regex("v", r"v(.*)", 1).is_err());
+        assert!(latest_from_regex("v1.2.3", r"(unclosed", 1).is_err());
     }
 
     #[test]

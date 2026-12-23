@@ -53,11 +53,12 @@ Jamf policy ──► pkg + managed profile
 
 ## Version sources
 
-`version_source` resolves the latest version through one of four sources:
+`version_source` resolves the latest version through a version source:
 
 - `vendor_json` — fetch JSON and read an RFC 6901 pointer.
 - `sparkle_feed` — read a Sparkle appcast, optionally preferring the build version.
 - `redirect_header` — follow an installer redirect and read a header.
+- `regex` — fetch a page and extract a capture group with a regular expression.
 - `fixed_url` — pin a file URL and read the version from the filename or bundle.
 
 The HTTP fetcher is separate from the parsers, so the parsers are unit-tested without a network.

@@ -314,6 +314,7 @@ fn lint_apps_at(apps: &[catalog::App], now: jiff::Timestamp) -> Vec<LintIssue> {
                 catalog::VersionSource::VendorJson { url, .. }
                 | catalog::VersionSource::SparkleFeed { url, .. }
                 | catalog::VersionSource::RedirectHeader { url, .. }
+                | catalog::VersionSource::Regex { url, .. }
                 | catalog::VersionSource::FixedUrl { url } => Some(url),
                 catalog::VersionSource::FixedVersion { .. } => None,
             };

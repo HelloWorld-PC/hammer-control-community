@@ -818,14 +818,14 @@ def classify(
         elif label.deprecated:
             status = "ignored"
             reason = "upstream marks the label deprecated"
-        elif (label.installer_type or "") in UNSUPPORTED_TYPES:
-            status = "unsupported"
-            reason = f"installer type {label.installer_type} is not supported"
         else:
             catalog_id = catalog_matches(label, cask, bundle_id, catalog, overrides)
             if catalog_id:
                 status = "covered"
                 reason = f"covered by catalog/{catalog_id}.toml"
+            elif (label.installer_type or "") in UNSUPPORTED_TYPES:
+                status = "unsupported"
+                reason = f"installer type {label.installer_type} is not supported"
             else:
                 missing: list[str] = []
                 if not cask:

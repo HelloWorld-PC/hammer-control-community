@@ -8,7 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- `regex` version sources fetch a page and extract the latest version with a regular expression capture group.
+- `regex` version sources fetch a page and extract the latest version with a regular expression capture group, optionally following `download_url_template` or per-architecture `download_url_templates` during the nightly refresh.
 
 ## [0.4.12] - 2026-12-22
 

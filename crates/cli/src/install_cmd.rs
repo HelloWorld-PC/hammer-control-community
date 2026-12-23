@@ -243,6 +243,7 @@ fn extension(installer: InstallerType) -> &'static str {
         InstallerType::TarGz => "tar.gz",
         InstallerType::PkgInZip => "zip",
         InstallerType::Tar => "tar",
+        InstallerType::AppInDmgInZip => "zip",
     }
 }
 

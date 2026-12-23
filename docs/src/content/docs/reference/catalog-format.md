@@ -34,7 +34,7 @@ json_pointer = "/version"
 | `name` | yes | Display name |
 | `bundle_id` | yes | The app's bundle identifier |
 | `install_path` | yes | Absolute path to the `.app`, normally under `/Applications`; must not contain `..` |
-| `installer_type` | yes, unless `managed_by` | One of `dmg`, `pkg`, `zip`, `pkg_in_dmg`, `tar_gz`, `tar`, `pkg_in_zip`; defaults to `pkg` |
+| `installer_type` | yes, unless `managed_by` | One of `dmg`, `pkg`, `zip`, `pkg_in_dmg`, `tar_gz`, `tar`, `pkg_in_zip`, `app_in_dmg_in_zip`; defaults to `pkg` |
 | `install_mode` | no | `install` (default) or `update_only`; see [Update-only entries](#update-only-entries) |
 | `managed_by` | no | `mdm`, `app_store` or `softwareupdate`; the engine never installs or updates it |
 | `expected_team_id` | yes, unless `managed_by` | Apple Team ID the app must be signed with |
@@ -64,7 +64,7 @@ json_pointer = "/version"
 | `download_url` | yes, unless `managed_by` | At least one of `arm64`, `x86_64`, `universal` |
 | `version_source` | yes, unless `managed_by` | Where the latest version comes from |
 
-`dmg`, `zip`, `tar_gz` and generic `tar` (gzip, bzip2 or xz) installers work in user mode and copy into `~/Applications`. User mode only maps `install_path` values under `/Applications/`, and fails closed if `HOME` is unset. `pkg`, `pkg_in_dmg` and `pkg_in_zip` install through the root helper; the helper copies the verified artifact into its root-owned staging path and re-verifies it there. When `sha256` is set, a download that does not match is refused.
+`dmg`, `zip`, `tar_gz`, generic `tar` (gzip, bzip2 or xz) and `app_in_dmg_in_zip` installers work in user mode and copy into `~/Applications`. User mode only maps `install_path` values under `/Applications/`, and fails closed if `HOME` is unset. `pkg`, `pkg_in_dmg` and `pkg_in_zip` install through the root helper; the helper copies the verified artifact into its root-owned staging path and re-verifies it there. When `sha256` is set, a download that does not match is refused.
 
 :::note[`min_os` is enforced]
 `check`, `plan` and `run` compare `min_os` with the current macOS version. An app that requires a newer macOS is reported as `unsupported OS` and is never downloaded or installed.

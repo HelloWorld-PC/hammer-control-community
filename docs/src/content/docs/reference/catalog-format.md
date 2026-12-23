@@ -1,6 +1,6 @@
 ---
 title: Catalog format
-description: "Every field in a hammer-control catalog entry, the four version sources and the installed-version probes."
+description: "Every field in a hammer-control catalog entry, the version sources and the installed-version probes."
 ---
 
 The catalog is a directory with one TOML file per app, for example `catalog/slack.toml`. The engine compiles the directory into one JSON manifest and signs it with ML-DSA-65. A release build refuses an unsigned or tampered manifest.
@@ -350,6 +350,20 @@ type = "redirect_header"
 url = "https://example.com/latest/download"
 header = "location"
 ```
+
+### `regex`
+
+Fetch a text or HTML page and extract the version with a regular expression capture group. `group` defaults to `1`; the pattern is validated when the catalog loads.
+
+```toml
+[version_source]
+type = "regex"
+url = "https://example.com/products/widget/version-history"
+pattern = "(?s)<section id=\"info\".*?<strong>\s*([0-9]+(?:\.[0-9]+)+)"
+group = 1
+```
+
+Use it when a vendor only publishes its version in an HTML page or a plain-text endpoint.
 
 ### `fixed_url`
 

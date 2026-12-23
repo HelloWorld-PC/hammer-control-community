@@ -506,6 +506,14 @@ pub enum VersionSource {
         #[serde(default = "default_location_header")]
         header: String,
     },
+    /// Read the version from a response body with a regular expression.
+    Regex {
+        url: String,
+        pattern: String,
+        /// Capture group holding the version; defaults to the first group.
+        #[serde(default = "default_regex_group")]
+        group: usize,
+    },
     /// The version is part of a fixed URL.
     FixedUrl { url: String },
     /// A version pinned by the publisher, with no network request.
@@ -613,6 +621,25 @@ impl VersionSource {
                 }
                 url
             }
+            Self::Regex {
+                url,
+                pattern,
+                group,
+            } => {
+                if pattern.trim().is_empty() {
+                    return Err(format!("{app_id}: regex pattern is empty").into());
+                }
+                let compiled = regex::Regex::new(pattern)
+                    .map_err(|e| format!("{app_id}: invalid regex pattern: {e}"))?;
+                if *group > compiled.captures_len().saturating_sub(1) {
+                    return Err(format!(
+                        "{app_id}: regex group {group} does not exist (pattern has {} capture group(s))",
+                        compiled.captures_len().saturating_sub(1)
+                    )
+                    .into());
+                }
+                url
+            }
         };
         if url.trim().is_empty() {
             return Err(format!("{app_id}: version_source url is empty").into());
@@ -648,6 +675,10 @@ fn validate_download_template(app_id: &str, template: &str) -> Result<()> {
 
 fn default_location_header() -> String {
     "location".into()
+}
+
+fn default_regex_group() -> usize {
+    1
 }
 
 /// Load every `*.toml` file in `dir`, validate it, and sort by app id.
@@ -1048,6 +1079,31 @@ mod tests {
                 header: "location".into(),
             })
         );
+    }
+
+    #[test]
+    fn parses_and_validates_regex_version_sources() {
+        let mut app: App = toml::from_str(FULL_ENTRY).unwrap();
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: r"Version ([0-9.]+)".into(),
+            group: 1,
+        });
+        app.validate().unwrap();
+
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: "(unclosed".into(),
+            group: 1,
+        });
+        assert!(app.validate().is_err());
+
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: r"Version ([0-9.]+)".into(),
+            group: 2,
+        });
+        assert!(app.validate().is_err());
     }
 
     #[test]

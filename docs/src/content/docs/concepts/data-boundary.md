@@ -10,7 +10,7 @@ The open build has no account and no default backend. Every request it makes is 
 | Request | When | Destination |
 | --- | --- | --- |
 | Catalog manifest | `check`, `plan`, `run`, `install`, `doctor` load the catalog | The `--catalog` URL, or the profile `catalog_url`, or a local file/directory |
-| Latest version | Once per app per `check`/`plan`/`run` | The app's `version_source` URL (`vendor_json`, `sparkle_feed`, `redirect_header`) |
+| Latest version | Once per app per `check`/`plan`/`run` | The app's `version_source` URL (`vendor_json`, `sparkle_feed`, `redirect_header`, `regex`) |
 | Artifact download | When an install actually runs | The app's `download_url` |
 | Fleet status report | `report` at login and every four hours, when configured | The profile `control_plane_url` plus `/v1/ingest/patch` |
 

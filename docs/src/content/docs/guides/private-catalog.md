@@ -66,7 +66,7 @@ hammer-control check --catalog https://example.com/private-catalog.json
 
 ## 5. Pin versions when needed
 
-A moving vendor target uses `redirect_header`, `sparkle_feed` or `vendor_json`. To pin an exact build, use `fixed_url`:
+A moving vendor target uses `redirect_header`, `sparkle_feed`, `regex` or `vendor_json`. To pin an exact build, use `fixed_url`:
 
 ```toml
 [download_url]

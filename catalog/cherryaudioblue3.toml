@@ -1,0 +1,26 @@
+id = "cherryaudioblue3"
+name = "Blue3 Organ"
+install_path = "/Applications/Blue3 Organ.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.blue3"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudioblue3.png"
+logo_sha256 = "19dc1de6491cdeb610b8911b78814beb965f61e1db58ed93e0ad349b5a93756a"
+
+sha256_universal = "8d4b5d140b393d2dbdec66fba98069d80d65c50886d580a441a123b8c42898a8"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/blue3-tonewheel-organ-macos-installer?file=Blue3-Organ-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/blue3-tonewheel-organ/version-history"
+pattern = "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1

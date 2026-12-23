@@ -1,0 +1,26 @@
+id = "automounter"
+name = "AutoMounter"
+install_path = "/Applications/AutoMounter.app"
+installer_type = "dmg"
+expected_team_id = "UKWABN4MGL"
+vendor = "Pixeleys"
+category = "utility"
+tags = ["utility", "menu-bar", "automation"]
+channel = "stable"
+
+bundle_id = "nz.co.pixeleyes.AutoMounter"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/automounter.png"
+logo_sha256 = "9a2880ae1b2805385993a9777e7e95ca5a22f36d4e7dbc28bf25b632c9acaeee"
+
+sha256_universal = "40d6b4aebe4f4b363cc5028e3d6992dcde78b55bedd670fed803a887d5bfb7da"
+
+[download_url]
+universal = "https://www.pixeleyes.co.nz/automounter/AutoMounter.dmg"
+
+[version_source]
+type = "regex"
+url = "https://www.pixeleyes.co.nz/automounter/version"
+pattern = "([0-9]+(?:\\.[0-9]+)+)"
+group = 1

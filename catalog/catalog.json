@@ -5712,7 +5712,7 @@
         "version_source": {
           "type": "regex",
           "url": "https://cherryaudio.com/products/atomika-synthesizer/version-history",
-          "pattern": "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
           "group": 1
         },
         "download_url": {
@@ -5742,7 +5742,7 @@
         "version_source": {
           "type": "regex",
           "url": "https://cherryaudio.com/products/blue3-tonewheel-organ/version-history",
-          "pattern": "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
           "group": 1
         },
         "download_url": {
@@ -5772,7 +5772,7 @@
         "version_source": {
           "type": "regex",
           "url": "https://cherryaudio.com/products/ca2600/version-history",
-          "pattern": "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
           "group": 1
         },
         "download_url": {
@@ -5802,7 +5802,7 @@
         "version_source": {
           "type": "regex",
           "url": "https://cherryaudio.com/products/chroma/version-history",
-          "pattern": "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
           "group": 1
         },
         "download_url": {
@@ -5832,7 +5832,7 @@
         "version_source": {
           "type": "regex",
           "url": "https://cherryaudio.com/products/cr-78/version-history",
-          "pattern": "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
           "group": 1
         },
         "download_url": {
@@ -5862,7 +5862,7 @@
         "version_source": {
           "type": "regex",
           "url": "https://cherryaudio.com/products/dco-106/version-history",
-          "pattern": "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
           "group": 1
         },
         "download_url": {
@@ -5892,7 +5892,7 @@
         "version_source": {
           "type": "regex",
           "url": "https://cherryaudio.com/products/dreamsynth/version-history",
-          "pattern": "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
           "group": 1
         },
         "download_url": {
@@ -5905,6 +5905,246 @@
         "vendor": "Cherry Audio",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiodreamsynth.png",
         "logo_sha256": "2b95ab57e065a17ee246c8fbfc8aca2029b8b9215213f75fa77b79eca934134c",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "cherryaudioeightvoice",
+        "name": "Eight Voice",
+        "bundle_id": "com.cherryaudio.eightvoice",
+        "install_path": "/Applications/Eight Voice.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cherryaudio.com/products/eight-voice/version-history",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://store.cherryaudio.com/downloads/eight-voice-macos-installer?file=Eight-Voice-Installer-macOS.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "A2XFV22B2X",
+        "sha256_universal": "778608cb791c4be7a0d79a4a1fd6624f35a3ea2a663e2de244908dca2c754d54",
+        "blocking_processes": [],
+        "vendor": "Cherry Audio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudioeightvoice.png",
+        "logo_sha256": "46a6cf065802e33af028f9ea6e7fabd2fdd390aabc2d24fac93e73c3d9a5625b",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "cherryaudioelkax",
+        "name": "Elka-X",
+        "bundle_id": "com.cherryaudio.elkax",
+        "install_path": "/Applications/Elka-X.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cherryaudio.com/products/elka-x/version-history",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://store.cherryaudio.com/downloads/elka-x-macos-installer?file=Elka-X-Installer-macOS.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "A2XFV22B2X",
+        "sha256_universal": "e1ad8182983a01d1dcb671bf521c28fca7f35897ad01c978234ffbd2ff04f8a9",
+        "blocking_processes": [],
+        "vendor": "Cherry Audio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudioelkax.png",
+        "logo_sha256": "50db9c7e6f91be5abab0409495d1658e4cdbf7a1dcb9dbd35883a48ba70d9b4e",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "cherryaudiogalacticreverb",
+        "name": "Galactic Reverb",
+        "bundle_id": "com.cherryaudio.galactic",
+        "install_path": "/Applications/Galactic Reverb.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cherryaudio.com/products/galactic-reverb/version-history",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://store.cherryaudio.com/downloads/galactic-reverb-macos-installer?file=Galactic-Reverb-Installer-macOS.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "A2XFV22B2X",
+        "sha256_universal": "bc28a9622bfdf0bae30e5290acf8c4e751671b870ad623a28c68b859d35d7021",
+        "blocking_processes": [],
+        "vendor": "Cherry Audio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiogalacticreverb.png",
+        "logo_sha256": "7d3fbe9c28c574f50822d2abb6d394caf7e350462a9b97ffc698e912bed8a12b",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "cherryaudiogx80",
+        "name": "GX-80",
+        "bundle_id": "com.cherryaudio.gx80",
+        "install_path": "/Applications/GX-80.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cherryaudio.com/products/gx-80/version-history",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://store.cherryaudio.com/downloads/gx-80-macos-installer?file=GX-80-Installer-macOS.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "A2XFV22B2X",
+        "sha256_universal": "33d3a2b1bdf8504921914e8453be445f15e06683edf47e50b7925714ec8c42d4",
+        "blocking_processes": [],
+        "vendor": "Cherry Audio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiogx80.png",
+        "logo_sha256": "9e8b3582d3b0ff4c583727d0a0129717ad96d3899c1a74281cdd7cb2f1d16a65",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "cherryaudioharmonia",
+        "name": "Harmonia",
+        "bundle_id": "com.cherryaudio.harmonia",
+        "install_path": "/Applications/Harmonia.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cherryaudio.com/products/harmonia/version-history",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://store.cherryaudio.com/downloads/harmonia-macos-installer?file=Harmonia-Installer-macOS.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "A2XFV22B2X",
+        "sha256_universal": "c82fa7cfad3b09397b25b1c21a12b31ec20f8268a41f40f6125679fb117f80ed",
+        "blocking_processes": [],
+        "vendor": "Cherry Audio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudioharmonia.png",
+        "logo_sha256": "fd25bed72722def4e116369d089191b6d028b39af198c5fc19b0a3ac0e17715e",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "cherryaudiolowdown",
+        "name": "Lowdown",
+        "bundle_id": "com.cherryaudio.lowdown",
+        "install_path": "/Applications/Lowdown.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cherryaudio.com/products/lowdown/version-history",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://store.cherryaudio.com/downloads/lowdown-macos-installer?file=Lowdown-Installer-macOS.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "A2XFV22B2X",
+        "sha256_universal": "c02b2a1568727e6b3bbebf66e4e7f25872edde3798e00f40ca7626114cc84d02",
+        "blocking_processes": [],
+        "vendor": "Cherry Audio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiolowdown.png",
+        "logo_sha256": "82c53f2841a2acbb61ab427e5154d5164568faac0830643dc4144a097449c69d",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "cherryaudiomemorymode",
+        "name": "Memorymode",
+        "bundle_id": "com.cherryaudio.memorymode",
+        "install_path": "/Applications/Memorymode.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cherryaudio.com/products/memorymode/version-history",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://store.cherryaudio.com/downloads/memorymode-macos-installer?file=Memorymode-Installer-macOS.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "A2XFV22B2X",
+        "sha256_universal": "9a750bdba082df237c8b7fa96bc2e0c8e8b2372f6112ae4a53229ba4898eeacd",
+        "blocking_processes": [],
+        "vendor": "Cherry Audio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiomemorymode.png",
+        "logo_sha256": "63a043d5964f9f70c5773f83b80b64a75b499a6fbcf9bfb289f3c3740160d1ea",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "cherryaudiomercury4",
+        "name": "Mercury-4",
+        "bundle_id": "com.cherryaudio.mercury4",
+        "install_path": "/Applications/Mercury-4.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cherryaudio.com/products/mercury-4/version-history",
+          "pattern": "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://store.cherryaudio.com/downloads/mercury-4-macos-installer?file=Mercury-4-Installer-macOS.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "A2XFV22B2X",
+        "sha256_universal": "dadfcd177bee3b8caa61ded4bf73c2be8f7cf464eebd94b2c1a8f6d4952699ff",
+        "blocking_processes": [],
+        "vendor": "Cherry Audio",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiomercury4.png",
+        "logo_sha256": "2db89503fbce6280f89868ebe610cbdcd5a04364ad0f3ce8b8fb46806e7cc7b1",
         "category": "utility",
         "tags": [
           "utility",
@@ -35798,6 +36038,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-23T14:25:19.550742Z",
-  "ml_dsa_65": "e53a1d7f8d8b65688bd79b166326a9e50999d6d42bb47befa573053d83fa1c856d60068e209d794d6f5efa4a9db3282fb526280c5e4d4aadb53036c4562daf60272d31586f89b78a7a3af24df92e661e770574b21c9714b86b9356cc2b0cafeec129084400ce0d94f032e2b132182952b6e611a7c9f0bab52e224e73df5ce73180ced06483af4354d6c64af1cf087dbda1bdcf74be458a45e72fe15e007a3473d413f5f1cdabc69dfb34463710b395fb45d709dfeb0bc46721ae4d9da6e18db99115593aceeb7b7eda7baf2ee3578ee72389c82078aca21db4de206e5b39af65b8dd9ebca03d08826f947b28ea40df8436eef8e3313cc6020ae64e298b4aa3527ffb8051910a0e0d03f5a877242358cf51ade0319d6c09e7711a5c3128088498157f91f4e6ac72631f4edb5f47e360a131d666782b8ab0cf3392461daece168390a8903f8225eefaf4c0f3ca682d835d536a598f506b871c4ff435cc0847fbceed1389377d664ba5dfba07cacbdf4fb5f8b040aa43bac7cfb6aa15a348a1687a5826641bf9bfb6688f7712e2d312fd835b0ea6ef93eb0a4b24e85b7cbd33f06e40d00d1a85dfa441665e3e0ec4fff9fcebc9eb211dcf508f954414a522a3e9f3f2f192ec7e661fe7d7a87111028b56832fc136b5a8dd80378b1602b9efb1d84f3613f455994153b6bd17d345b42600ea551ae95e129862736d5a3efc5375a0d933cc237daf66cc5bcfcc1e766059d9efa142c6bbed4ff238b22ba5ceea86bcf31e00f56dc09728f30b5024be546a30860c8f9ed95048fcaa3736f9b4099f3b97e55b44422ec8bf4b5570861e918dac7a08a22379397fbf11d3d6258f7d53dd7c55b0e94da94e30e4cdf55d590f56876aedf643bb7147e345bcd9ea8d574d1aff687e6adf217794af92df8efb18f7d2aba9e72c4038a63152e126807e1ff45f152a529dcf3a739527a3b09d617a8f3aff62bf721f42ac7949a52c85275bf2ee9dd8fdca7650101ba87a5deb8d51368eba94d84ee395fc815336886440325bfee7a20daa4e4181086d57aacd9a012521edb3fe4411de01e5042a9b592071c409c0b9c9ec0dc8a61c7c8600bf9da58808535532649035dd0f902b68a06f6e1a46eb76c9ce66298483bb5082af9b1dca3d5767c366c95b2ae23a463fe5ab4361ffaf9cbe7ba9ad6bc61821577d485da3ecd299dcc22e543ddaf90ca2fd7fa8116c104deaa6bb88e022f0f7abed409220226f235c3e19941cb1787a16325c00d0ea06051fb2a26aaf36133f477be182531d843095ec4a86b7cce23c64495ec8466e999ccf5ff26b792d16abf84fec03ca38d80a21c04b9b12cf4c5eb7519ce943d78eba56221ec9849746b9f0c9cef8e1ad77d102e542e4ba5fd90587dbd2af8e2ab854f898c63729ee386da6341b3b062c224c05f79f2c0cb1a2e442f792557a5e89b58bd7c1ab05882b46f42216e73659b2660151615e2776080cde6f85e12c49cf4cfc2040a8c6c6fac0273361e897d42e8769df56d86dcd04058231a92898cbd6904f1e2882410767fe6797c9d5513a67c5aad3fdddc5bbed504035b6d90ab69359e57328ff09ff17e7e840bbf469bc1a594d76944880f487c0da9a05c2c99d206292d05f07aabe31bee80a6329643a7a0ed8016027349297292b628918867d8044126f3b2b530e3bf3c41dcf830f95f99c966fdf1125b3b8141084e65853e79751975fbeff38ec9465bec1744af78954bc27882af924875a17580b5260be06287c2b1fac06f8c1759978541f32dd87998c4d5d56ccc4ecc32b495e12f77d0ed6def017ffae811b5291426dd2da58878c4f5ce666acce54710f70a4f53375a8a2c886f19c484a272ef684489ab97f8aade3ecf8d71d57eeec60bcdff1f4daba49b586cf0bde87dc5aa449eb4daefa27744ec3aea6ad47a7971bb0d0d298146d6e26a93c71607ece94854b03485e89d41ef0ec9061f3127e06829a3db4198fbd7b9bcf44743fa2afd9d663f481e4f034cfbe14ab559465027c1bb6a6fa49789fd8269e65806516ab5aec66d51ccbc606bf8f702315642927df9b3447e7b47d12c3fa198835fb050bfc938d0f6328fea96029c4a18b238159dca7f95a0c021091fadcfd7fef6f2afe92186bf3d4a9acfff160bc704109dc6a04d7afc3fdbd2b2706ebdf418946ccd79b0b82177d3cfa9e9803b94877f1edba9d553e4025687e49593102971f4423182175cc8fd5229065d1835ac55768b17758ac388be25ae199233e59862ee33c693a83c7d90e78a711563ca694b842e89bb24c8220d4c5911b2be7c4c20bafa07bce0ac6e5fab584c47cf6b38d304378dee59038fcaba041a477f808a81df9017b17f3e6cb466166b9fff2854aa2820257e6d6f4dbe9edf22211eb036be7aa922323e76ec1ce50182e865b80e7c186a1bf722cd96a8014e69d40fc76e329f32cf06841f969c47d56a82174f2926e3d7e4dab2c2d680adc96832812622b8b75ad358e7400089542455848c6a6c14776d23f892b5d429fdd844f7f6b2cb15bc0bde9c3bca8dec611a8e32fb7a287938a85054df617aa21578712358b441ec069839200bf46c1d211473822d691fcc01b3245269fcdc6b04e40945e1cabcf3f7632f6decb93960ab40f179e2cffcee249b4542bbcb5380279595e0f8bc2a8ad33a4c3175e477770c9ee6c07bca95d32bc96c774f5b0f304420450b1e3d6e54c0691566f8bc4e978e39c1621279dceffb50422611199f29d031be3de18110d8b622955b5e4c745b12649d2cbb6a5669faaa5765820397b872ab9573c5e0b5857438a2f140b7410a6775796c2eb3e2e84a3452d3336ad88076f36563f9257d079efe99c2e68f8d71fe568411832bea68d4a7ee2e04241a1878f11b9f37f397768d0e7b179a1223eee7d65365794bae97beea263fca8bde82dbcc8d750127a71409cf9b5d5b12ab6b25859fa804ee038c9a5186d82f6ca30d97c3ce093f02ebc6d6b723c1c98ab203b48032524af8396b876a5b0d0b31b2d9ddaf80fd54f3e50f126692e45875d4c94e1f5efcb7127b7eec132fadf170b5d077832dc4c043fce5fd56240912e01382f728ec656c4bd8d8769b9491a98fef09c7f769b744695d95d09ab85338b370b79126b2211145241e080c55a455f4e30775caaff4db3c668cadc3d3564abb279ded7e64f7bf6fb0fe2855bcdfc2757a67e68d18dd9380dced99e78b552df8aae5f4dc6de8e51911c2ad2e146d7766c0fd2e7870c1cac84b1111dcff1af32ab6313dbce9429b387488858cc3d2f10276d12c848c89d12893099ca4ffb89b275c336c4f4099444e6398713a9a8fb1b7e63f78f0b1ff764d866c9cb3e6092dbc9a96046748b3189bdd1fc4d6ebfa7aac5d089d8411ee41f8e3c363cfa73cc11db15ab7dac2d01df3b8170248ffd02ed5164bbb0ed5da7beb85c480b70957a5138174ca5c8478ac465bc4086da437932fb753b29eef61592a605323f44797104400fd0be3ca6f32d0051332e3bdd4ac2c72b94c7b7858713d7133c78536f0a6cdefeb36c6efb5d492219959c7bd22e42b312aec6762e88864360fb1b304bce34390eeeb62c096f6fb3d677b0630113c1c3dcb9c52eb8f84fbccde4fcc00615066795e7f7786f6690b82fb4e4e899f720fcaa076deecead7355412aac0e7842f482c150894b4206e6ff52d449f436af5b27ddf7475b0d6785dff419ad1aed192bfb146cecd9a2404dc16373948832b5e3ced8fcf97c09435c0f794333ec1014362fc22ca44a18f51389c735b30c53209edeb9f6a90bd29cf9a32968e6e7e00d11625df48bc4557d5526f9d7e00a7bce1c35843d860b8f8e49fb71803fb12dd4bf395b2172fef368d032f65d0b2b427313c98f6157b888fdb375317204a56ab6dbfa451f585e632995fa3b42ef30d42f273773fad7f01d41994f888b3c848c2ac5d39049505ca28a797308fe49b95edad9d0ba583f949c1ab0303f16b5f8685688541de59d81857ea4794f06976dfba6f0fc9b2f0770e735ebc9a33af7ed57b6750e5bccf995825282d6254cb0f18bcccc571fb11e1486ace331b05724e35aec77c5139c774190faa6c8a87caf257d5dfb27a2a78c89bec1f2ef38043f17bcfa0850b366c2b858697efd11161b0be0f7c72f7caacc13ad64ba94615e277ca2eaf57882fee2646d41a4ad469588750c9c9f35e73d5319959ad4ac2493b35d8bde036feef2a7ee34e47872d9bb3ea241e4bc132dc1b88a670a2992a702156327380ea6cb9eae6a10d9d02c59fac26c8264b183aca54d650c24fbaa6d2676c1e8ad19d84c4e0fdc622d58eb065c9c0d272d8080371fe880ebd6851639a57beda62145aa91a6142a29ffe59b09c84f8f070d659994b852a1339ae21ab11ff4f7ed4d23f7c13c021f09680d28525460596d969e8deea0547d556f052708272ddb293445c35bf133e1db57b55dc166134a7cd681434f499930f7a6ff7139c14f31627fbd8271c533eb5e80529ebc1e7d6130fa439cc62516aac5f039d3a819ab97b4b3f86ccf989c66d32f902eb3a7a40beb3e268ca81c9915936874f5f24b3895e7187ecebfae120cd08a2ca1c1094f5262a83f6b727daacae6395c6a98c6ebfb2479baea131825649b00000000000000000000000000000000000000000000000003080f161a1f"
+  "generated_at": "2026-12-23T14:45:41.732064Z",
+  "ml_dsa_65": "f1d409490cf330cb5ca1777ad556433ec26cc37cf6c16abdfd7974f0e076f3c237c02ed2e074a293363b03af674c5015132c052c0af37a059870df45c4ea368db653ec8598e1f3c5914887cf7834b21edec62f0317702f8327fa924fc18a29b0d5414551b1444776db3394075eb0f6b3ce7c0c8ff4fd23e4b0005e1802664b3185406e7957818e22b8df0da8670206dd6e221744dc318751df1d851c1885e09a9d0cff6eb7c45801502b9dfacad70d6cd3a436c6c2d05d3cbfb06a773f45f57f724d42b91b37f6a8011b04ee960b4d7ff17055b45ed965d19561284d3070dba1f0fe12a6bbf376ee66fa9172d297eeb22cf3efce6d23d59b22d50fe238ac42bee2bf98b74de6fa08948e50ee38d5e6c9c236cc5974d885821d78b84536bd42bf772506e8b91562ea49bb53469b5669311cb62efdac8d1820ecb834700f3d3fbbf3877bc0ceaac56dfb159287c5bc087a2a3220be42d3692393ced1ffdb327fe65a645080edbcb2c6b59fdd52eb4a42e5538f7505712bb6845501a629caf6b64d36602e38b524a5fa961a5af5295c57ee627425c7157be0579617cd94863fc88bc60cd6b749ccbd182f7053bd95ab785689aa263acf78801c659b6ea85e4f1e34d176cf4331b794a7eb783413ff177ca672d8dfc43b9ca2948a7d8b0c6adec8b221571e0ae0bac6ed53e95f2451bca6b9d95372d5464f4e1fe1bcfeea5d2a9e3c961d2d06bc12efadcfb323babfc1e651cce76404898c808795d12e51cfd2ec217bb7100d62bf01cc07c9f21f6d53f8e6eeedfe3cc845771a0aed349ea3f899c3bef0cf162214948b08c798ab8d12e17d7df66279217f9d92161a293e07d9e7471154dc6121c86a35b8775fc34dbfb1f4093b48ff19fe966b420022c5758fe4743f4a5a2beb21f5a0d825de5de434f39b41d390c43cbfb617a651544f95b0a0d5e0f962c46b538303b601fd355d53da8d72b59a921574ec05b134ab5921ce81e5a82f4113872fb7e80b52e153bfcf960aa6e4b0adc5565fff3841551c4aca0c23345e99b80fef9ce3cbf8be3b2a9a951dea61710d2c19fc77bc5e87ff7a413049b209ac5d05c59440a9b2ba75dd4ca35279b224e71994cedc7efc9c4cdcd54968ace0bdde5644584514b867acae9660e4f48065e13d472c03f9cab9a13bc2183cc38a1ff47712331afac4d42954374afa07a1b71e79af1f2c7536ea9cb0be3db029fbac6efed98e2be14f475e6d73af0356b9f230f385f3ebd00c1bbb119132596ff7a1c39c9f16b9621b4d522cf3502fbcef5163c6e5be722e18408e883429f802f0b9615ee470a07d75aae23bb41255cc0271dceb885e55db2f6e754895044c66f52c9ddcb69944d49f4a850f41d59ae20f549c75bc58b75cbf409434ab8f44d5de58e0c5d543a74d7723037d2a08e91fc3dbac21acefe341a18d5a970c403f444a301d231c584cdcf9e55e246b46ccfc126af54bc75228bd428bbb686633f10731f8f9dda6a54a3a53a5c47a2be414c54d4ce3b62d154c7255046dbfcc34af56325920b6a3639d00b71f80180583edc2c25a848765b8e72e93a393c980b689c99dd5f5ce0fbb6f7e5570ec706868a29cfea1f13164c904ed4926699fceb7028b8e15e1c67da4d51b08ab93ce727d96e3412d89c56f292bc8f49e4baed6d8bc09cad681d96bdcfeaf8daeba5f4dc9a7249f91fe35029bff80c318c90203bc0b6d95031d63be0f78a0d7268b14ed6fc5752ad4f4c019626ce1849ec90bc014a720509c3ad1a6cc18e9bdc9d0525bb4565d6ce3eb4ebef6b427905e48f9a6a0014f91ac3bbc776d71319bd52f8e737fad56a78a03e345d0c42f08800210aaeaf9cfd6e2e984b91096aa8ad6afbf48f1257bfa62b7d6ee9eed6ea7915bb07d1210dd132129911b21a2b71de7247b8392c666104b0cbbdc34a83393645d1894b8c01bbbf3c5e4039ea44f3dd165c82a618957e258ed99051717af2e8cae773547f84e51397179a5c160d7192d0aa659619b8e4ac7153392354d9834245a8692c51cefee13bf709668f6d1b263b15263aa460e2f825799a7c6ff967f20dae69ba95aec364f44443050a5a77767ba7380aefc8bc9da252b5e99e2ec67105358975ae7de86ece16557f2482344096245f2eaf41efa7fe7c67d0b4229a24ab727db9ff9f6b25a82bedc8fd1e30c58cd37832833aef4e503ec659c052213b057af8c0193ffaf0102e26abe349b0c19ffec87227819efe2a67c5e0c93867d2613ec1ef83749431ac8d52d8e7a709cf30648bf455a3bbbb186b07b50076ebd96a1e651d35775cb65126808627341f083a82c5e8bbdf06d976be10713763839bca091285a81e96548cc7ea2062e3eec756fe7fed37d4795b0c3e09f574a29ad28ca71485c2ea5c1524db33164db7acd83cdd2a39bab82fce1e456a120a20502d8e20e724a787ff786e661ff94f34695180d67fde4dd78f2bf5cb2ea9d25fcd039e649d4797b97e51d48a6f221c95c3fe6ed0dd379471c077c77d11cb3fb6c1e587c301499ffc89b5c6335a05d7c4a160dd784847c0ad50a6eb1855cc04d9913ac1bdf19012dbc1212d1a4e25077bb71caac53ad2df6fecd28c3a1cba1d134dde65f8e2cc4962062bc77c09776b2ec363edde502ded67dfadea0f26a6a6841c36b89be1c6ea6fd5c520325eefa426c10de6a5113a3d73a91351f977e9e69dbcab5a883420566b5ae20a141c0f4412e679f208a69eb5e26b863cbfd9cb55d340e86db40892e4d0c1c9d2b87d6997155b7143bd5d017fcdcb49835b4b853e67354d909e7e902c2f78970f9e974bca8af9d8eaa967bf114643ce018ef48515e709ef88c0955f90fc5300b620d08a6518b0048935f238d45b94302218f0a80bcc63982a9649c611baf393cf77d83b09acb4c23ffaf72ece7652e0e4899148e8451ec7c1cb0fe396a24560efba2f68524c5b3093ebcdb23c055eac788cbf498df83d87995057a2221a9148857fbb83d192d5910d16920f4cda848944c092dd23138640cf835c8de265d0a7c406d7d419250dbef08f7cc2eb6aced28e7c44b074f3dfc3f99279e39e6e6d61ae2d9679d02548e7e386f7e225f1324e12e597bee156d38d530c63a14a22b3d6b5248a4e3809b236634c4b1e70cd96344c18ff5b9de3212d74591fc43250e5a30ee79537773316abae1847cff1560eeeb52950414a1c63b3353595cb0674ee868e76860f113c9eb511ac825b82f79e9bfc26af8a7f8d878887344c331a99b8fe7e96c7adc4c62db601190b58d610b7698a0cc0359499d3ee04f335bfa9a1b6508029a8b184486bab2a21977f41cd484c9b3ca801164247a90e28d1cac27022bbe31f07231c948be59abe6d517b9c6c22274380148f514b3f6ace2dff7285060f012e64fad7ce5a2a6f3967608aa4a52d668aa143c3671ea443bab7e404b54a5a3fafd92f7ca0bc34bedd70b3f97b3a4e91076a8eb51542f70d262c17c5a8217e4d71ac71cd4f6e129a64cb00cc948c442ac335ded3c036f115193f925d77c394841a460a341844671c11f555432d6f1b99edbb7a1e27b1172402cd0661f6ea3771e2c448e57c3ddc22089bb7a520f0948f2a9482b13cc52d437712a2afb2b95925f2f22e162b5b9c96cdede80914765c08031798d48ee07499d71c1394df4f2151537ef2bf8ef4642648f376599be7b33fc2be3636fe62ed2a19a47e5a6726ec6c3c7a534cadbabb3831e81d6e13b5c9abcdd8d927bb8b4b0fbe4845f6418f3d5d4071b74b0a9d00690de571e6451aed83feeac146d784fc2ff3ab629aa0b0bb2c14a0002a31090d03a273716e569ee841a33e1314f9c567e9da5ed9daf0fd3977eac9e5186c2ee2586ad1ff363292bb7e8c2b6577619eac6f980faabbc7306c57aa261a5bb0a33e6d314d4bd751f0e479a300ce3115488a08a29cd6eb703d90c156beefaf2b71e39384e172e9ac270324a8d2fd727a93e54ab94481a85f8251176cecee857e64e906d4678822410b479b011723986f42657fa53bf288bf47dd932a520ec6df4f96d8c0f5d5d26a25b4435dbb9fe1a725239fa0c8aa9ca0f9bd40d2dddddcbc5defc9d5c6474b2e1d513b84dc4f7bd481e34f262c4351b711e02aa956b7307b88cbce85db7a64e39abd8bc6b51cbf761282034c29885a4ccb8fd87a634f64de057894cef38f03cda91b1ba155529ec549a7dd1776062058d07cb1c62e32a77a3b9c0451129770474d9d5b3116989c166934b8c1af0f749488c1fc84303c4c7ac4683764035f8fb69931cefa369b53e41627f442727b5e2fd088f5732a7c722df49bd2a636251ef5adb8c8df9a0dab67c2d0323d530ac31d2c18c28ffed77d06ab5c094f6032d2a8743e9fb603956be346371d1cac30b495b9fc0e84e2c326720264608ff7f4be43c741d28582c86d9d1e22b5d76f7aa40fb57779bf585d82d917799cdc109ecc475f49ddda8d10ae5bc00f9557437971e41443098f8cf6e576620bce0752b3f8753c09337dd755c36f8fcc99388f4e83975052416c5f056cbf0b5ad3138c6080c20d2e0c5fa9977eef248eec201d6730245b5b77a4039b938b2e3e65fee46e6f22a3e4a7cf914526b022f3565c5f7424d61717945667383adc7c8175f69d5e4fc000000000000000000000000000000000000000000000005080e131a20"
 }

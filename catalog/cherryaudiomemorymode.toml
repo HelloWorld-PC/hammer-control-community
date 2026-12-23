@@ -1,0 +1,26 @@
+id = "cherryaudiomemorymode"
+name = "Memorymode"
+install_path = "/Applications/Memorymode.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.memorymode"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiomemorymode.png"
+logo_sha256 = "63a043d5964f9f70c5773f83b80b64a75b499a6fbcf9bfb289f3c3740160d1ea"
+
+sha256_universal = "9a750bdba082df237c8b7fa96bc2e0c8e8b2372f6112ae4a53229ba4898eeacd"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/memorymode-macos-installer?file=Memorymode-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/memorymode/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

@@ -22,5 +22,5 @@ universal = "https://store.cherryaudio.com/downloads/atomika-synthesizer-macos-i
 [version_source]
 type = "regex"
 url = "https://cherryaudio.com/products/atomika-synthesizer/version-history"
-pattern = "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
 group = 1

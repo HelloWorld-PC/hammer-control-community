@@ -1,0 +1,25 @@
+id = "busycontacts"
+name = "BusyContacts"
+install_path = "/Applications/BusyContacts.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "N4RA379GBW"
+vendor = "BusyMac"
+category = "productivity"
+tags = ["productivity", "contacts", "crm"]
+channel = "stable"
+
+bundle_id = "com.busymac.busycontacts"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/busycontacts.png"
+logo_sha256 = "a0ec59fde3ebb06554a8ce75ec4ad331fb5a440eccc41f66ed62eaa1a7fd526f"
+
+sha256_universal = "4b455d76f7619ea536f4abf3a01cf7aa5a122ec688f678334f4388dd2f4e262f"
+
+[download_url]
+universal = "https://www.busymac.com/download/bct-2026.4.6.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/busycontacts.json"
+json_pointer = "/version"

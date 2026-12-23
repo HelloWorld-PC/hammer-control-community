@@ -1,0 +1,26 @@
+id = "cherryaudiowurlybird140b"
+name = "Wurlybird 140B"
+install_path = "/Applications/Wurlybird 140B.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.wb140b"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiowurlybird140b.png"
+logo_sha256 = "b3f569b9b917658066e582922f1538451596e8a855c3229809d4d9d977f98f54"
+
+sha256_universal = "1df9f50f03592f823e3117e378c500abf93e285f0c75067190e293532ceceebf"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/wurlybird140b-macos-installer?file=Wurlybird140B.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/wurlybird140b/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

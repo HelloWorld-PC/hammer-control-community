@@ -1,0 +1,26 @@
+id = "cherryaudiops3300"
+name = "PS-3300"
+install_path = "/Applications/PS-3300.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.ps-3300"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiops3300.png"
+logo_sha256 = "a382f887b0e9f4d53968adf226f32619855e45723d02ea3c43c3f925a4edd458"
+
+sha256_universal = "0342f57e816a7fae1a4e5430df15c0454460cc47a1908c386bb401c384fb0790"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/ps-3300-macos-installer?file=PS-3300-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/ps-3300/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

@@ -1,0 +1,26 @@
+id = "cherryaudiosync"
+name = "Cherry Audio Sync"
+install_path = "/Applications/Cherry Audio Sync.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.CherryAudio.CherryAudioSync"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiosync.png"
+logo_sha256 = "41f68561ede868f269fbb7488f55e2cafbaa926f4f77e99b05e8008a7cb9f5a0"
+
+sha256_universal = "07882f642e9a92be2076fb41c5ef23af7edea498e8f577c71674a7a4a0d96186"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/sync-macos-installer?file=Cherry-Audio-Sync-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/sync/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

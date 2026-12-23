@@ -1,0 +1,26 @@
+id = "cherryaudiostardust201"
+name = "Stardust 201 Tape Echo"
+install_path = "/Applications/Stardust 201 Tape Echo.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.stardust201"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiostardust201.png"
+logo_sha256 = "129434f09615dd143d9608367aba592ac7d73a811244f91f29d8ccc3b8ac7e84"
+
+sha256_universal = "5bb6b87b8734810acb0af3e5aa120b5181b145b96466f891618e49280a8cd2e0"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/stardust-201-macos-installer?file=Stardust-201-Tape-Echo-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/stardust-201/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

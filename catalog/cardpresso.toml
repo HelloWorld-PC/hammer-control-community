@@ -1,0 +1,25 @@
+id = "cardpresso"
+name = "cardPresso"
+install_path = "/Applications/cardPresso.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "QH48YJ244W"
+vendor = "cardPresso"
+category = "productivity"
+tags = ["productivity", "printing", "design"]
+channel = "stable"
+
+bundle_id = "com.cardpresso.cardPresso"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cardpresso.png"
+logo_sha256 = "5b217acdf886758d6b521e787a2c1efea6771a13e27fc41f384007009f44fcba"
+
+sha256_universal = "4b251d7c469f1e9aae01c4d83b7d8c1209e228151750d9b696a25dc551ea16bb"
+
+[download_url]
+universal = "https://www.cardpressodownloads.com/downloads/cardpresso_releases/for_mac_osx/cardPresso1.7.140.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/cardpresso.json"
+json_pointer = "/version"

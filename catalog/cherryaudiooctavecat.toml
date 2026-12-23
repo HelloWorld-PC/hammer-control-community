@@ -1,0 +1,26 @@
+id = "cherryaudiooctavecat"
+name = "Octave Cat"
+install_path = "/Applications/Octave Cat.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.octavecat"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiooctavecat.png"
+logo_sha256 = "756b5e571cfe830fd6d53af8a1c63d1e048a18f132ed18304699ab50de9c95ab"
+
+sha256_universal = "40291c1a495cb9ebad8b9f94058872ed8d1f3ad8a8c0c63e4494d62a1e0eca17"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/octave-cat-macos-installer?file=Octave-Cat-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/octave-cat/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

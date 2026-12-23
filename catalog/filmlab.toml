@@ -1,0 +1,27 @@
+id = "filmlab"
+name = "FilmLab"
+install_path = "/Applications/FilmLab.app"
+installer_type = "dmg"
+expected_team_id = "UAGC35XKV5"
+vendor = "FilmLab"
+category = "utility"
+tags = ["utility", "photo", "film"]
+channel = "stable"
+
+bundle_id = "com.developandfix.filmlab.desktop"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/filmlab.png"
+logo_sha256 = "0a0637f3383d656b5ffff0a0b3834a1c3f96fd3705fb86f2741b16f767ebea29"
+
+sha256_universal = "e42f10de99135d0958a77b16257e521321335bd9cbddc8a8e74a22b236a9a5ed"
+
+[download_url]
+universal = "https://downloads.filmlabapp.com/desktop/FilmLab-3.5.0-universal.dmg"
+
+[version_source]
+type = "regex"
+url = "https://downloads.filmlabapp.com/desktop/latest-mac.yml"
+pattern = "version:\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1
+download_url_template = "https://downloads.filmlabapp.com/desktop/FilmLab-{version}-universal.dmg"

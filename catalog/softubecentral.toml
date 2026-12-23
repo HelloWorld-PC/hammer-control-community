@@ -1,0 +1,25 @@
+id = "softubecentral"
+name = "Softube Central"
+install_path = "/Applications/Softube Central.app"
+installer_type = "pkg"
+expected_team_id = "MQ5XL2PNWK"
+vendor = "Softube"
+category = "utility"
+tags = ["utility", "audio", "license-management"]
+channel = "stable"
+
+bundle_id = "org.softube.com.softubecentral"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/softubecentral.png"
+logo_sha256 = "b2af81e04eadd2c1729d8f51cc15586670d587d9663a641351f0f838641d5c9a"
+
+sha256_universal = "9aa7713784878c62d58c5a90b72e29a8af64f3d148532a960f91466e0ef59b17"
+
+[download_url]
+universal = "https://softubestorage.b-cdn.net/softubecentraldata/softubecentral/Softube%20Central-2.2.0-universal.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/softube-central.json"
+json_pointer = "/version"

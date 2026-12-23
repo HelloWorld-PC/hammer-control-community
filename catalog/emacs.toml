@@ -1,0 +1,28 @@
+id = "emacs"
+name = "Emacs"
+install_path = "/Applications/Emacs.app"
+installer_type = "dmg"
+expected_team_id = "5BRAQAFB8B"
+vendor = "GNU"
+category = "developer_tool"
+tags = ["developer-tools", "editor", "text"]
+channel = "stable"
+
+bundle_id = "org.gnu.Emacs"
+last_verified_at = "2026-12-23"
+installed_version_key = "command"
+version_command = ["/Applications/Emacs.app/Contents/MacOS/Emacs", "--version"]
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/emacs.png"
+logo_sha256 = "7975c508cd40a4d2c47ffc5ceff1d78b34d80d9af3bc95f0c5942e7c05ffebe1"
+
+sha256_universal = "a6eae8148d804d5f594c1b7f6eec7c25c559cd5bd3dbf82c56a979dd65a0d472"
+
+[download_url]
+universal = "https://emacsformacosx.com/emacs-builds/Emacs-31.1-1-universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/emacs-app.json"
+json_pointer = "/version"
+leading_version = true

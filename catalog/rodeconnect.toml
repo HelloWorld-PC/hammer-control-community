@@ -1,0 +1,25 @@
+id = "rodeconnect"
+name = "RODE Connect"
+install_path = "/Applications/RODE Connect.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "Z9T72PWTJA"
+vendor = "RØDE"
+category = "utility"
+tags = ["utility", "audio", "podcast"]
+channel = "stable"
+
+bundle_id = "com.rode.rodeconnect"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rodeconnect.png"
+logo_sha256 = "4b17499d2b72c8f9e11fcd79f890e65b02d3910ad8be4f26426ee45d07da8791"
+
+sha256_universal = "111769ed8f1fa8c0d0dfd55779fd9f143ff01cc371c9a176b93ddaef1be07176"
+
+[download_url]
+universal = "https://update.rode.com/connect/RODE_Connect_MACOS.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rode-connect.json"
+json_pointer = "/version"

@@ -1,0 +1,25 @@
+id = "rodecentral"
+name = "RODE Central"
+install_path = "/Applications/RODE Central.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "Z9T72PWTJA"
+vendor = "RØDE"
+category = "utility"
+tags = ["utility", "audio", "hardware"]
+channel = "stable"
+
+bundle_id = "com.rode.rodecentral"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rodecentral.png"
+logo_sha256 = "b23d0de46a1a2b57729fd80db4112d0586a5972eed649063bd85608734d58a40"
+
+sha256_universal = "79e446d2585788018de318d0d6abee2a454cf3fb72baec0c0598f19a5ea86f82"
+
+[download_url]
+universal = "https://update.rode.com/central/RODE_Central_MACOS.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rode-central.json"
+json_pointer = "/version"

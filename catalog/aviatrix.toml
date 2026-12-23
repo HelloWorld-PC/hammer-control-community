@@ -1,0 +1,25 @@
+id = "aviatrix"
+name = "Aviatrix VPN Client"
+install_path = "/Applications/Aviatrix VPN Client.app"
+installer_type = "pkg"
+expected_team_id = "32953Z7NBN"
+vendor = "Aviatrix"
+category = "remote_access"
+tags = ["remote-access", "vpn", "security"]
+channel = "stable"
+
+bundle_id = "org.pythonmac.unspecified.AviatrixVPNClient"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aviatrix.png"
+logo_sha256 = "574084659f0df830a357c1d1537202a3a6349b07cfc0ca0aff514f9bd122b74f"
+
+sha256_universal = "1c90987a4f41ef00c20b73394f72972d6783b91c9c13ff28ea2bedf192126620"
+
+[download_url]
+universal = "https://aviatrix-download.s3.amazonaws.com/AviatrixVPNClient/AVPNC_mac.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/aviatrix-vpn-client.json"
+json_pointer = "/version"

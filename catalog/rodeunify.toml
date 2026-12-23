@@ -1,0 +1,25 @@
+id = "rodeunify"
+name = "RODE UNIFY"
+install_path = "/Applications/RODE UNIFY.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "Z9T72PWTJA"
+vendor = "RØDE"
+category = "utility"
+tags = ["utility", "audio", "podcast"]
+channel = "stable"
+
+bundle_id = "com.rode.rodeunify"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rodeunify.png"
+logo_sha256 = "8d699ebb5b80266bad5e8e0b00575c7250d0a25c913c62abdeae0d31a8564757"
+
+sha256_universal = "c5e95de98439c67278eed7074b9af0b76f55a34fe02b0606e235da9b999bdb9d"
+
+[download_url]
+universal = "https://update.rode.com/unify_new/macos/RODE_UNIFY_MACOS.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rode-unify.json"
+json_pointer = "/version"

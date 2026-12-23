@@ -359,11 +359,19 @@ Fetch a text or HTML page and extract the version with a regular expression capt
 [version_source]
 type = "regex"
 url = "https://example.com/products/widget/version-history"
-pattern = "(?s)<section id=\"info\".*?<strong>\s*([0-9]+(?:\.[0-9]+)+)"
+pattern = "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)"
 group = 1
 ```
 
 Use it when a vendor only publishes its version in an HTML page or a plain-text endpoint.
+
+Add `download_url_template` with a `{version}` placeholder when the download URL is versioned; the nightly refresh then updates the URL and SHA-256 whenever the captured version changes. Use `download_url_templates` for per-architecture URLs:
+
+```toml
+download_url_template = "https://example.com/download/App-{version}.dmg"
+# or
+download_url_templates = { arm64 = "https://example.com/App-{version}-arm64.dmg", x86_64 = "https://example.com/App-{version}-x64.dmg" }
+```
 
 ### `fixed_url`
 

@@ -142,6 +142,8 @@ impl Fetcher {
                 url,
                 pattern,
                 group,
+                download_url_template: _,
+                download_url_templates: _,
             } => {
                 let body = self.text(url).await?;
                 latest_from_regex(&body, pattern, *group)

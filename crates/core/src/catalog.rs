@@ -513,6 +513,13 @@ pub enum VersionSource {
         /// Capture group holding the version; defaults to the first group.
         #[serde(default = "default_regex_group")]
         group: usize,
+        /// HTTPS download URL template with a `{version}` placeholder filled
+        /// from the capture group by the nightly refresh.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        download_url_template: Option<String>,
+        /// Per-architecture download URL templates (`arm64`, `x86_64`, `universal`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        download_url_templates: Option<BTreeMap<String, String>>,
     },
     /// The version is part of a fixed URL.
     FixedUrl { url: String },
@@ -625,6 +632,8 @@ impl VersionSource {
                 url,
                 pattern,
                 group,
+                download_url_template,
+                download_url_templates,
             } => {
                 if pattern.trim().is_empty() {
                     return Err(format!("{app_id}: regex pattern is empty").into());
@@ -637,6 +646,20 @@ impl VersionSource {
                         compiled.captures_len().saturating_sub(1)
                     )
                     .into());
+                }
+                if let Some(template) = download_url_template {
+                    validate_download_template(app_id, template)?;
+                }
+                if let Some(templates) = download_url_templates {
+                    if templates.is_empty() {
+                        return Err(
+                            format!("{app_id}: regex download_url_templates is empty").into()
+                        );
+                    }
+                    for (arch, template) in templates {
+                        validate_arch(app_id, "download_url_templates", arch)?;
+                        validate_download_template(app_id, template)?;
+                    }
                 }
                 url
             }
@@ -1088,6 +1111,8 @@ mod tests {
             url: "https://example.com/changelog".into(),
             pattern: r"Version ([0-9.]+)".into(),
             group: 1,
+            download_url_template: None,
+            download_url_templates: None,
         });
         app.validate().unwrap();
 
@@ -1095,6 +1120,8 @@ mod tests {
             url: "https://example.com/changelog".into(),
             pattern: "(unclosed".into(),
             group: 1,
+            download_url_template: None,
+            download_url_templates: None,
         });
         assert!(app.validate().is_err());
 
@@ -1102,6 +1129,38 @@ mod tests {
             url: "https://example.com/changelog".into(),
             pattern: r"Version ([0-9.]+)".into(),
             group: 2,
+            download_url_template: None,
+            download_url_templates: None,
+        });
+        assert!(app.validate().is_err());
+
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: r"Version ([0-9.]+)".into(),
+            group: 1,
+            download_url_template: Some("https://example.com/App-{version}.dmg".into()),
+            download_url_templates: None,
+        });
+        app.validate().unwrap();
+
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: r"Version ([0-9.]+)".into(),
+            group: 1,
+            download_url_template: Some("http://example.com/App-{version}.dmg".into()),
+            download_url_templates: None,
+        });
+        assert!(app.validate().is_err());
+
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: r"Version ([0-9.]+)".into(),
+            group: 1,
+            download_url_template: None,
+            download_url_templates: Some(BTreeMap::from([(
+                "ppc".into(),
+                "https://example.com/App-{version}.dmg".into(),
+            )])),
         });
         assert!(app.validate().is_err());
     }

@@ -1,0 +1,26 @@
+id = "ibmaspera"
+name = "IBM Aspera"
+install_path = "/Applications/IBM Aspera.app"
+installer_type = "pkg"
+expected_team_id = "PETKK2G752"
+vendor = "IBM"
+category = "file_transfer"
+tags = ["file-transfer", "enterprise"]
+channel = "stable"
+
+bundle_id = "com.ibm.software.aspera.desktop"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ibmaspera.png"
+logo_sha256 = "39b8b941faa266af62340e2157d174ef1ae508c2a95af8f20787e8d00b3d27c1"
+
+sha256_universal = "850911c462e19221d159344300f354bb940deb75a13334adb30cdb60194af1dc"
+
+[download_url]
+universal = "https://downloads.ibmaspera.com/downloads/desktop/macos/1.1.2/stable/universal/ibm-aspera-desktop-1.1.2.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://downloads.ibmaspera.com/downloads/desktop/latest/stable/latest.json"
+json_pointer = "/entries/0/version"
+download_url_pointer = "/entries/0/url"

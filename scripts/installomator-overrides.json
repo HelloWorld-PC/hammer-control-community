@@ -111,7 +111,9 @@
   "preferred_casks": {
     "adobedigitaleditions": "adobe-digital-editions",
     "arturiasoftwarecenter": "arturia-software-center",
+    "aviatrix": "aviatrix-vpn-client",
     "codex": "chatgpt",
+    "emacs": "emacs-app",
     "epsonprintlayout": "epson-print-layout",
     "googlechromepkg": "google-chrome",
     "ice": "jordanbaird-ice",
@@ -121,6 +123,10 @@
     "radiosilence": "radio-silence",
     "realvncconnect8": "realvnc-connect",
     "realvncserver": "vnc-server",
+    "rodecentral": "rode-central",
+    "rodeconnect": "rode-connect",
+    "rodeunify": "rode-unify",
+    "softubecentral": "softube-central",
     "symantecvipaccess": "vip-access",
     "visualstudiocode": "visual-studio-code"
   },

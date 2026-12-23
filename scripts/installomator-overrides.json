@@ -120,6 +120,8 @@
     "microsoftonedrive-rollingout": "onedrive",
     "microsoftteamsnew": "microsoft-teams",
     "opencode": "opencode-desktop",
+    "propresenter7": "propresenter",
+    "qfinderpro": "qfinder-pro",
     "radiosilence": "radio-silence",
     "realvncconnect8": "realvnc-connect",
     "realvncserver": "vnc-server",
@@ -128,6 +130,7 @@
     "rodeunify": "rode-unify",
     "softubecentral": "softube-central",
     "symantecvipaccess": "vip-access",
+    "viennaassistant": "vienna-assistant",
     "visualstudiocode": "visual-studio-code"
   },
   "bundle_ids": {

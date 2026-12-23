@@ -1,0 +1,26 @@
+id = "qfinderpro"
+name = "Qfinder Pro"
+install_path = "/Applications/Qfinder Pro.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "JY5JM7GXQJ"
+vendor = "QNAP"
+category = "utility"
+tags = ["utility", "nas", "network"]
+channel = "stable"
+
+bundle_id = "qnap.com.qfinder"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qfinderpro.png"
+logo_sha256 = "fb375240d41d6cb14e5d7692216835d928bfb10868c7de468183a0af84759f6b"
+
+sha256_universal = "e7b7cae93ce4a4e1d5745bbc3b8f4f425795fac71cfb78f428d488242957ef48"
+
+[download_url]
+universal = "https://download.qnap.com/Storage/Utility/QNAPQfinderProMac-7.14.2.1106.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/qfinder-pro.json"
+json_pointer = "/version"
+leading_version = true

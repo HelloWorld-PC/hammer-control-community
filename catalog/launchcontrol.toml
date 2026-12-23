@@ -1,0 +1,25 @@
+id = "launchcontrol"
+name = "LaunchControl"
+install_path = "/Applications/LaunchControl.app"
+installer_type = "tar"
+expected_team_id = "H665B6EEXC"
+vendor = "Soma Zone"
+category = "utility"
+tags = ["utility", "launchd", "mac-management"]
+channel = "stable"
+
+bundle_id = "com.soma-zone.LaunchControl"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/launchcontrol.png"
+logo_sha256 = "bb9d2e18f40f0219c9b20230d2a1368c3267438b7b95a26d76244975a25d8374"
+
+sha256_universal = "7724c06006e9d284217244d63c6ca451e33ab31b8b3e24453d8041978b32ae61"
+
+[download_url]
+universal = "https://www.soma-zone.com/download/files/LaunchControl-2.13.1.tar.xz"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/launchcontrol.json"
+json_pointer = "/version"

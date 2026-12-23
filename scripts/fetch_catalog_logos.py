@@ -268,13 +268,16 @@ def extract_from_artifact(data: dict, artifact: Path, output: Path, work: Path, 
             render_app_icon(app, output, work)
         return app, actual, actual_team
 
-    if installer == "tar_gz":
-        extracted = work / "tar_gz"
+    if installer in ("tar_gz", "tar"):
+        extracted = work / installer
         extracted.mkdir()
-        run(["tar", "-xzf", str(artifact), "-C", str(extracted)])
+        if installer == "tar_gz":
+            run(["tar", "-xzf", str(artifact), "-C", str(extracted)])
+        else:
+            run(["tar", "-xf", str(artifact), "-C", str(extracted)])
         app = find_app(extracted, preferred_names(data))
         if not app:
-            raise RuntimeError("no .app in tar_gz")
+            raise RuntimeError(f"no .app in {installer}")
         actual = bundle_id_from_app(app)
         actual_team = team_id_from_app(app)
         if render:

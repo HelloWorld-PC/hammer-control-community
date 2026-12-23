@@ -315,6 +315,7 @@ pub enum InstallerType {
     PkgInDmg,
     TarGz,
     PkgInZip,
+    Tar,
 }
 
 impl InstallerType {
@@ -326,6 +327,7 @@ impl InstallerType {
             Self::PkgInDmg => "pkg_in_dmg",
             Self::TarGz => "tar_gz",
             Self::PkgInZip => "pkg_in_zip",
+            Self::Tar => "tar",
         }
     }
 }

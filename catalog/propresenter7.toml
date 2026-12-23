@@ -1,0 +1,26 @@
+id = "propresenter7"
+name = "ProPresenter 7"
+install_path = "/Applications/ProPresenter.app"
+installer_type = "zip"
+expected_team_id = "97GAAZ6CPX"
+vendor = "Renewed Vision"
+category = "presentation"
+tags = ["presentation", "worship", "media"]
+channel = "stable"
+
+bundle_id = "com.renewedvision.propresenter"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/propresenter7.png"
+logo_sha256 = "2bd9344e53e2a0043e649e78a0ec910702850df9d96ed93bf07cd992033a5890"
+
+sha256_universal = "a9f5d8602a1f65737aa3551c59ac98066aadd95df6cf1c1c121fe7e5a860f785"
+
+[download_url]
+universal = "https://renewedvision.com/downloads/propresenter/mac/ProPresenter_22.1_369164326.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/propresenter.json"
+json_pointer = "/version"
+leading_version = true

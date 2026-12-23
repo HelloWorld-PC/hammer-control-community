@@ -1,0 +1,25 @@
+id = "viennaassistant"
+name = "Vienna Assistant"
+install_path = "/Applications/Vienna Assistant.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "XR8G94NNCL"
+vendor = "Vienna Symphonic Library"
+category = "utility"
+tags = ["utility", "audio", "license-management"]
+channel = "stable"
+
+bundle_id = "at.co.vsl.viennaassistant"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/viennaassistant.png"
+logo_sha256 = "6ca8562f37d11c2297a5dbf9067a34e1413f277f157237f9e4a13129b17f96ec"
+
+sha256_universal = "5acc765bbf035f5d2de01e7e68f3334ca7004ac8c6fe613f4557458af1b26e57"
+
+[download_url]
+universal = "https://api.vsl.co.at/data/download/va?os=mac"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vienna-assistant.json"
+json_pointer = "/version"

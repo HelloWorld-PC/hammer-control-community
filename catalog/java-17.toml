@@ -1,0 +1,32 @@
+# Eclipse Temurin JDK 17 LTS. The pkg is signed by the Eclipse Foundation and
+# the installer redirect always points at the current 17.0.x release.
+id = "java-17"
+name = "Java 17 (Temurin)"
+bundle_id = "net.java.openjdk.jdk"
+install_path = "/Library/Java/JavaVirtualMachines/temurin-17.jdk"
+installer_type = "pkg"
+expected_team_id = "JCDTMS22B4"
+installed_version_key = "java"
+blocking_processes = ["java"]
+min_os = "11.0"
+
+last_verified_at = "2026-12-23"
+vendor = "Eclipse Adoptium"
+homepage_url = "https://adoptium.net/"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/java-17.png"
+logo_sha256 = "0674bd82b32e31e3e392ecf75245e93645ce656c04bf096d91d67528ab01d373"
+
+sha256_arm64 = "7e990543a11e4a0895bd295d62bc94e4374fbf0512e7b4cb8944c0cd6d4da4de"
+sha256_x86_64 = "660fbb14606693c37264d220dc19c5f796d85cac403c21c0502ba47f68d4c5b7"
+
+[download_url]
+arm64 = "https://api.adoptium.net/v3/installer/latest/17/ga/mac/aarch64/jdk/hotspot/normal/eclipse"
+x86_64 = "https://api.adoptium.net/v3/installer/latest/17/ga/mac/x64/jdk/hotspot/normal/eclipse"
+
+[version_source]
+type = "redirect_header"
+url = "https://api.adoptium.net/v3/installer/latest/17/ga/mac/aarch64/jdk/hotspot/normal/eclipse"
+header = "location"

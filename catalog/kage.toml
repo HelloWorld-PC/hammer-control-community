@@ -1,0 +1,27 @@
+id = "kage"
+name = "Kage"
+install_path = "/Applications/Kage.app"
+installer_type = "zip"
+expected_team_id = "62XGY8QWW9"
+vendor = "Kage"
+category = "utility"
+tags = ["utility", "productivity", "focus"]
+channel = "stable"
+
+bundle_id = "com.kage.shield"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kage.png"
+logo_sha256 = "54910385f56d53c6121af2268516503bec12e6b82fde08d19e5630c81f6bd7ae"
+
+sha256_universal = "76b0b9427ff613853268b56ff24a0e5e6cb99386528baef746bb8d186821d156"
+
+[download_url]
+universal = "https://gitlab.com/YKupriyanov/Kage/-/releases/v1.0.3/downloads/Kage-macOS.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://gitlab.com/api/v4/projects/YKupriyanov%2FKage/releases/permalink/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_pointer = "/assets/links/0/direct_asset_url"

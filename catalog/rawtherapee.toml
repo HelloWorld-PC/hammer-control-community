@@ -1,0 +1,25 @@
+id = "rawtherapee"
+name = "RawTherapee"
+install_path = "/Applications/RawTherapee.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "5SJ86G6Q2R"
+vendor = "RawTherapee"
+category = "productivity"
+tags = ["productivity", "photography", "raw"]
+channel = "stable"
+
+bundle_id = "com.rawtherapee.rawtherapee5"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rawtherapee.png"
+logo_sha256 = "7626eccdbbe4497d872725c6b705f52c6f09818bf58074673c9d427bc3df953a"
+
+sha256_universal = "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7"
+
+last_verified_at = "2026-12-23"
+
+[download_url]
+universal = "https://rawtherapee.com/shared/builds/mac/RawTherapee_MacOS_26.0_Universal_5.13.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rawtherapee.json"
+json_pointer = "/version"

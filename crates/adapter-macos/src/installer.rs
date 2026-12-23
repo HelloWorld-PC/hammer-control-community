@@ -106,6 +106,7 @@ pub fn install(app: &App, artifact: &Path, user_mode: bool) -> Result<InstallOut
         InstallerType::TarGz => install_tar_gz(app, artifact),
         InstallerType::PkgInZip => install_pkg_in_zip(app, artifact),
         InstallerType::Tar => install_tar(app, artifact),
+        InstallerType::AppInDmgInZip => install_app_in_dmg_in_zip(app, artifact),
     }
 }
 
@@ -148,6 +149,28 @@ fn install_zip(app: &App, zip: &Path) -> Result<InstallOutcome> {
     }
     swap_app(&new_path, &dest)?;
     let version = installed_version(app, true)?;
+    let _ = std::fs::remove_dir_all(&extract);
+    Ok(InstallOutcome::Installed {
+        path: dest,
+        version,
+    })
+}
+
+fn install_app_in_dmg_in_zip(app: &App, archive: &Path) -> Result<InstallOutcome> {
+    let extract = extract_zip(archive)?;
+    let dmg = find_dmg(&extract)?;
+    let mount = MountedDmg::attach(&dmg)?;
+    let source = find_app(mount.path(), &app.bundle_id)?;
+    verify_app(&source, &app.expected_team_id)?;
+    let dest = app.install_path(true)?;
+    let new_path = copy_app(&source, &dest)?;
+    if let Err(error) = verify_app(&new_path, &app.expected_team_id) {
+        let _ = std::fs::remove_dir_all(&new_path);
+        return Err(error);
+    }
+    swap_app(&new_path, &dest)?;
+    let version = installed_version(app, true)?;
+    drop(mount);
     let _ = std::fs::remove_dir_all(&extract);
     Ok(InstallOutcome::Installed {
         path: dest,
@@ -242,6 +265,7 @@ pub fn verify_artifact(spec: &InstallSpec, artifact: &Path) -> Result<()> {
         InstallerType::TarGz => verify_tar_gz(spec, artifact),
         InstallerType::PkgInZip => verify_pkg_in_zip(spec, artifact),
         InstallerType::Tar => verify_tar(spec, artifact),
+        InstallerType::AppInDmgInZip => verify_app_in_dmg_in_zip(spec, artifact),
     }
 }
 
@@ -264,6 +288,17 @@ fn verify_zip(spec: &InstallSpec, zip: &Path) -> Result<()> {
     )?;
     let source = find_app(&extract, &spec.bundle_id)?;
     verify_app(&source, &spec.expected_team_id)?;
+    let _ = std::fs::remove_dir_all(&extract);
+    Ok(())
+}
+
+fn verify_app_in_dmg_in_zip(spec: &InstallSpec, archive: &Path) -> Result<()> {
+    let extract = extract_zip(archive)?;
+    let dmg = find_dmg(&extract)?;
+    let mount = MountedDmg::attach(&dmg)?;
+    let source = find_app(mount.path(), &spec.bundle_id)?;
+    verify_app(&source, &spec.expected_team_id)?;
+    drop(mount);
     let _ = std::fs::remove_dir_all(&extract);
     Ok(())
 }
@@ -309,6 +344,7 @@ pub fn install_root(spec: &InstallSpec, artifact: &Path, cache: &Path) -> Result
         InstallerType::TarGz => install_tar_gz_root(spec, artifact),
         InstallerType::PkgInZip => install_pkg_in_zip_root(spec, artifact),
         InstallerType::Tar => install_tar_root(spec, artifact),
+        InstallerType::AppInDmgInZip => install_app_in_dmg_in_zip_root(spec, artifact, cache),
     }
 }
 
@@ -333,6 +369,22 @@ fn install_zip_root(spec: &InstallSpec, zip: &Path) -> Result<InstallOutcome> {
     let source = find_app(&extract, &spec.bundle_id)?;
     verify_app(&source, &spec.expected_team_id)?;
     let outcome = install_verified_app(spec, &source);
+    let _ = std::fs::remove_dir_all(&extract);
+    outcome
+}
+
+fn install_app_in_dmg_in_zip_root(
+    spec: &InstallSpec,
+    archive: &Path,
+    cache: &Path,
+) -> Result<InstallOutcome> {
+    let extract = extract_zip(archive)?;
+    let dmg = find_dmg(&extract)?;
+    let mount = MountedDmg::attach_in(&dmg, cache)?;
+    let source = find_app(mount.path(), &spec.bundle_id)?;
+    verify_app(&source, &spec.expected_team_id)?;
+    let outcome = install_verified_app(spec, &source);
+    drop(mount);
     let _ = std::fs::remove_dir_all(&extract);
     outcome
 }
@@ -558,6 +610,23 @@ fn find_pkg(root: &Path) -> Result<PathBuf> {
         .into_iter()
         .next()
         .ok_or_else(|| format!("no pkg under {}", root.display()).into())
+}
+
+fn find_dmg(root: &Path) -> Result<PathBuf> {
+    for entry in std::fs::read_dir(root).map_err(|e| format!("{}: {e}", root.display()))? {
+        let path = entry.map_err(|e| e.to_string())?.path();
+        if path.is_dir() {
+            if let Ok(found) = find_dmg(&path) {
+                return Ok(found);
+            }
+        } else if path
+            .extension()
+            .is_some_and(|extension| extension.eq_ignore_ascii_case("dmg"))
+        {
+            return Ok(path);
+        }
+    }
+    Err(format!("no dmg under {}", root.display()).into())
 }
 
 const MOUNT_METADATA: &[&str] = &[

@@ -1,0 +1,26 @@
+id = "cherryaudiogx80"
+name = "GX-80"
+install_path = "/Applications/GX-80.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.gx80"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiogx80.png"
+logo_sha256 = "9e8b3582d3b0ff4c583727d0a0129717ad96d3899c1a74281cdd7cb2f1d16a65"
+
+sha256_universal = "33d3a2b1bdf8504921914e8453be445f15e06683edf47e50b7925714ec8c42d4"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/gx-80-macos-installer?file=GX-80-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/gx-80/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

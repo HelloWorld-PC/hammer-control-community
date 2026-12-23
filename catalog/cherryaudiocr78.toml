@@ -22,5 +22,5 @@ universal = "https://store.cherryaudio.com/downloads/cr-78-macos-installer?file=
 [version_source]
 type = "regex"
 url = "https://cherryaudio.com/products/cr-78/version-history"
-pattern = "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
 group = 1

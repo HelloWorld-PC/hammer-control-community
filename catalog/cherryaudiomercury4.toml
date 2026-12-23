@@ -1,0 +1,26 @@
+id = "cherryaudiomercury4"
+name = "Mercury-4"
+install_path = "/Applications/Mercury-4.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.mercury4"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiomercury4.png"
+logo_sha256 = "2db89503fbce6280f89868ebe610cbdcd5a04364ad0f3ce8b8fb46806e7cc7b1"
+
+sha256_universal = "dadfcd177bee3b8caa61ded4bf73c2be8f7cf464eebd94b2c1a8f6d4952699ff"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/mercury-4-macos-installer?file=Mercury-4-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/mercury-4/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

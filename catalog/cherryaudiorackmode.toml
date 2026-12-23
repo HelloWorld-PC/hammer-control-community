@@ -1,0 +1,26 @@
+id = "cherryaudiorackmode"
+name = "Rackmode"
+install_path = "/Applications/Rackmode Frequency Shifter.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.frequencyshifter"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiorackmode.png"
+logo_sha256 = "5209890c8f820cac790ca8475ef241f539b0ba51be153f3438b790ac90d3aba4"
+
+sha256_universal = "a01898b959015ec812fef4034d398dc6e9c4ba990c0c18b856a11ef19cac184f"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/rackmode-macos-installer?file=Rackmode-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/rackmode/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

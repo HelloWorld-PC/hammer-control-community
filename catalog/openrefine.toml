@@ -1,0 +1,25 @@
+id = "openrefine"
+name = "OpenRefine"
+install_path = "/Applications/OpenRefine.app"
+installer_type = "dmg"
+expected_team_id = "P7W52F7J7L"
+vendor = "OpenRefine"
+category = "developer_tool"
+tags = ["developer-tools", "data-cleaning"]
+channel = "stable"
+
+bundle_id = "com.google.refine.Refine"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/openrefine.png"
+logo_sha256 = "79fd7c5972d6041ace146b82e5d7673f38e540667b76e28760a9287c6aa8def1"
+
+sha256_universal = "5aeedcd9eaca5aef3b938bb7766d28a85dffb19550635196c38586d24ffb93f3"
+
+[download_url]
+universal = "https://github.com/OpenRefine/OpenRefine/releases/download/3.10.1/openrefine-mac-3.10.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/openrefine.json"
+json_pointer = "/version"

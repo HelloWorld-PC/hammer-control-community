@@ -1,0 +1,26 @@
+id = "rocket"
+name = "Rocket"
+install_path = "/Applications/Rocket.app"
+installer_type = "dmg"
+expected_team_id = "Z4JV2M65MH"
+vendor = "Matthew Palmer"
+category = "utility"
+tags = ["utility", "emoji", "productivity"]
+channel = "stable"
+
+bundle_id = "net.matthewpalmer.Rocket"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rocket.png"
+logo_sha256 = "9e73460dfe8e0087cbc3c532f66c4b917ed702c28e6302986956e102f4a5ae16"
+
+sha256_universal = "a6050156f5cf583fdd8d7f2714967d0d06f9547f91ef9d3ba094f076e0a58c34"
+
+[download_url]
+universal = "https://macrelease.matthewpalmer.net/distribution/appcasts/Rocket-88.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/rocket.json"
+json_pointer = "/version"
+leading_version = true

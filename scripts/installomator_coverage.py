@@ -49,10 +49,10 @@ SUPPORTED_TYPES = {
     "pkgInZip": "pkg_in_zip",
     "tbz": "tar",
     "appInDmgInZip": "app_in_dmg_in_zip",
+    "pkgInDmgInZip": "pkg_in_dmg_in_zip",
     "appindmg": "dmg",
 }
 UNSUPPORTED_TYPES = {
-    "pkgInDmgInZip",
     "bz2",
 }
 
@@ -567,6 +567,8 @@ def effective_installer_type(
         return "tar"
     if label_type == "appInDmgInZip":
         return "app_in_dmg_in_zip"
+    if label_type == "pkgInDmgInZip":
+        return "pkg_in_dmg_in_zip"
     if not url:
         return installer_type
     lowered = url.lower()

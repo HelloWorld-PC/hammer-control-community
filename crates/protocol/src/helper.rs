@@ -77,7 +77,7 @@ impl InstallRequest {
         }
         match self.installer_type.as_str() {
             "dmg" | "pkg" | "zip" | "pkg_in_dmg" | "tar_gz" | "tar" | "pkg_in_zip"
-            | "app_in_dmg_in_zip" => {}
+            | "app_in_dmg_in_zip" | "pkg_in_dmg_in_zip" => {}
             other => return Err(format!("unsupported installer_type {other:?}")),
         }
         if !SUPPORTED_INSTALLED_VERSION_KEYS.contains(&self.installed_version_key.as_str()) {

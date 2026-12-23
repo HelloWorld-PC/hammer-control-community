@@ -1,0 +1,26 @@
+id = "everweb"
+name = "EverWeb"
+install_path = "/Applications/EverWeb.app"
+installer_type = "dmg"
+expected_team_id = "A95T4TFRZ2"
+vendor = "RAGE Software"
+category = "productivity"
+tags = ["productivity", "website", "design"]
+channel = "stable"
+
+bundle_id = "com.ragesw.everweb"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/everweb.png"
+logo_sha256 = "287f45d4a05f60eebfa6014738141ee547020d29109cf4fb4f27ddc2111b060c"
+
+sha256_universal = "38c37f12b1f99245be756f69a4c805bb7572bd306dcde923cd5cb365bea5b6fb"
+
+[download_url]
+universal = "https://www.ragesw.com/downloads/everweb/everweb.dmg"
+
+[version_source]
+type = "regex"
+url = "https://www.everwebapp.com/change-log/index.html"
+pattern = "([0-9]+\\.[0-9]+\\.[0-9]+)"
+group = 1

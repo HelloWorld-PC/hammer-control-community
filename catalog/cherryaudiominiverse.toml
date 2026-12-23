@@ -1,0 +1,26 @@
+id = "cherryaudiominiverse"
+name = "Miniverse"
+install_path = "/Applications/Miniverse.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.minimode"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiominiverse.png"
+logo_sha256 = "e768f912440694bf9132316687a1449a65c262baca781397aa7b2f722a29fd81"
+
+sha256_universal = "c6e35d460e3403de553fa1335223fb54931dd4d2b675877b05a3c14afe6a08d5"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/miniverse-macos-installer?file=Miniverse-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/miniverse/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

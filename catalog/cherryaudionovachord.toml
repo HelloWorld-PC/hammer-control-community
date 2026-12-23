@@ -1,0 +1,26 @@
+id = "cherryaudionovachord"
+name = "Novachord"
+install_path = "/Applications/Novachord.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.novachord"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudionovachord.png"
+logo_sha256 = "94fb173748ae0686c584e4accd3401eea2929976b684ff1d3df252207dc92667"
+
+sha256_universal = "9555697bb54fe5c84231ceca3034c49b8f4c6ffab5c04ccdf047ab55b5c0e96c"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/novachord-macos-installer?file=Novachord-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/novachord-solovox/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

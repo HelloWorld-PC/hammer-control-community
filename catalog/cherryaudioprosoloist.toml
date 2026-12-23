@@ -1,0 +1,26 @@
+id = "cherryaudioprosoloist"
+name = "Pro Soloist"
+install_path = "/Applications/Pro Soloist.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.prosoloist"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudioprosoloist.png"
+logo_sha256 = "2a28ddebe6abd5b29b23a0aad6e7191031f8b9991288ebf6054336725b64c0a8"
+
+sha256_universal = "d2d900cbe2c7c5425cc93aa9c889db8de72dd09067a8f14f8060c1f098664195"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/pro-soloist-macos-installer?file=Pro-Soloist-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/pro-soloist/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

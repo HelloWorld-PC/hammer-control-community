@@ -1,0 +1,26 @@
+id = "cherryaudiopolymode"
+name = "Polymode Synthesizer"
+install_path = "/Applications/Polymode Synthesizer.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.polymode"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiopolymode.png"
+logo_sha256 = "e18d957cf1f2ecde53d02a4e5389c1357bab14e4c96cf95ee0e80569cf0ad7e9"
+
+sha256_universal = "77b5ddf87d0a44c0f6df211920bda397e58ae59d2eff407e9713744dfd7f573d"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/polymode-synthesizer-macos-installer?file=Polymode-Synthesizer-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/polymode-synthesizer/version-history"
+pattern = "(?s)<section id=\"info\".*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

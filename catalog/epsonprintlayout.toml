@@ -1,0 +1,25 @@
+id = "epsonprintlayout"
+name = "Epson Print Layout"
+install_path = "/Applications/Epson Print Layout.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "TXAEAV5RN4"
+vendor = "Epson"
+category = "productivity"
+tags = ["productivity", "printing", "design"]
+channel = "stable"
+
+bundle_id = "com.epson.printlayout"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/epsonprintlayout.png"
+logo_sha256 = "55e30f6f6541f099224b42eee47d0b91dc3ba7cc5fd8eb0893809815533e289c"
+
+sha256_universal = "232cae997ac6b44c33a792b9154a4e7dd9250f780d6903a59fc2f660fd51d244"
+
+[download_url]
+universal = "https://ftp.epson.com/drivers/EPL_1518.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/epson-print-layout.json"
+json_pointer = "/version"

@@ -109,13 +109,20 @@
     "webextoolsremoval": "vendor removal tool, not an app"
   },
   "preferred_casks": {
+    "adobedigitaleditions": "adobe-digital-editions",
+    "arturiasoftwarecenter": "arturia-software-center",
+    "codex": "chatgpt",
+    "epsonprintlayout": "epson-print-layout",
     "googlechromepkg": "google-chrome",
+    "ice": "jordanbaird-ice",
     "microsoftonedrive-rollingout": "onedrive",
     "microsoftteamsnew": "microsoft-teams",
     "opencode": "opencode-desktop",
-    "visualstudiocode": "visual-studio-code",
-    "codex": "chatgpt",
-    "ice": "jordanbaird-ice"
+    "radiosilence": "radio-silence",
+    "realvncconnect8": "realvnc-connect",
+    "realvncserver": "vnc-server",
+    "symantecvipaccess": "vip-access",
+    "visualstudiocode": "visual-studio-code"
   },
   "bundle_ids": {
     "blender": "org.blenderfoundation.blender",

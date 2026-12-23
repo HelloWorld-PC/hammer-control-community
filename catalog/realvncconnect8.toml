@@ -1,0 +1,25 @@
+id = "realvncconnect8"
+name = "RealVNC Connect"
+install_path = "/Applications/RealVNC Connect.app"
+installer_type = "pkg"
+expected_team_id = "ZNCQ8JEH7X"
+vendor = "RealVNC"
+category = "remote_access"
+tags = ["remote-access", "vnc", "desktop"]
+channel = "stable"
+
+bundle_id = "com.realvnc.rvncconnect"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/realvncconnect8.png"
+logo_sha256 = "d842e885f57e00c160e72660c5560fa24a16adfae521ceaebe64050036fe925e"
+
+sha256_universal = "40d1183487d14662ea6e3cf2dea410fdb19b74b3ba9d55181c6aa554f1ae7532"
+
+[download_url]
+universal = "https://downloads.realvnc.com/download/file/realvnc-connect/RealVNC-Connect-8.7.0-MacOSX-universal.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/realvnc-connect.json"
+json_pointer = "/version"

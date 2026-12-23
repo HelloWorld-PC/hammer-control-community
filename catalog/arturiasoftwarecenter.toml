@@ -1,0 +1,26 @@
+id = "arturiasoftwarecenter"
+name = "Arturia Software Center"
+install_path = "/Applications/Arturia Software Center.app"
+installer_type = "pkg"
+expected_team_id = "T53ZHSF36C"
+installed_version_key = "bundle"
+vendor = "Arturia"
+category = "utility"
+tags = ["utility", "audio", "license-management"]
+channel = "stable"
+
+bundle_id = "com.Arturia.ArturiaSoftwareCenter"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/arturiasoftwarecenter.png"
+logo_sha256 = "1f1b38f8e43dbf3e6f5c753bd0f812156652b25d61168f5a63a5d33f409a9d2c"
+
+sha256_universal = "69c1208c7aaa01562f64151860dc9056f1f70f1d4a5bf9d8d4708325d6fe08e5"
+
+[download_url]
+universal = "https://dl.arturia.net/products/asc/soft/Arturia_Software_Center__2_13_0_3440.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/arturia-software-center.json"
+json_pointer = "/version"

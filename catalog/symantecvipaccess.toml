@@ -1,0 +1,25 @@
+id = "symantecvipaccess"
+name = "VIP Access"
+install_path = "/Applications/VIP Access.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "9PTGMPNXZ2"
+vendor = "Broadcom"
+category = "security_agent"
+tags = ["security", "mfa", "otp"]
+channel = "stable"
+
+bundle_id = "com.symantec.VIP-Access"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/symantecvipaccess.png"
+logo_sha256 = "af98a9fac5b3f029722c4b5439e2ddb30ed5bd5369cf4b75d417980e2798708c"
+
+sha256_universal = "950613aced7445307484174ef58786981a8c7cc3a2a8de0a3fc5463a02a4a650"
+
+[download_url]
+universal = "https://storage.googleapis.com/sedvip-prd-idcenter-downloads/VIPAccessSecurityCode.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vip-access.json"
+json_pointer = "/version"

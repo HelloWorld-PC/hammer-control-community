@@ -1,0 +1,26 @@
+id = "cherryaudioca2600"
+name = "CA2600"
+install_path = "/Applications/CA2600.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.CA2600"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudioca2600.png"
+logo_sha256 = "6d890dee7b0771290ce288b3e58e746903641fe5d20eb56f87a83445baa8ecea"
+
+sha256_universal = "832823029f603afe8e12e7f6b25f34a7b02d9e63ba7034a852b781733d741c49"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/ca2600-macos-installer?file=CA2600-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/ca2600/version-history"
+pattern = "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1

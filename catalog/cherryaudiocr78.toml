@@ -1,0 +1,26 @@
+id = "cherryaudiocr78"
+name = "CR-78"
+install_path = "/Applications/CR-78.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.cr-78"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiocr78.png"
+logo_sha256 = "441625d70a2f3d25abdb75df61e791b7d444168a9f91c9261dd9076ef28ce9d2"
+
+sha256_universal = "8bc4c2d6672b0922d96cb2dec22d95a02d8e28918dd74bf0764584065e4c37c0"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/cr-78-macos-installer?file=CR-78-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/cr-78/version-history"
+pattern = "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1

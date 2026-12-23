@@ -1,0 +1,27 @@
+id = "creativeforcetriad"
+name = "Triad"
+install_path = "/Applications/Creative Force Triad.app"
+installer_type = "pkg"
+expected_team_id = "Y5K3N5Y6PY"
+vendor = "Creative Force"
+category = "utility"
+tags = ["utility", "production", "creative"]
+channel = "stable"
+
+bundle_id = "com.creativeforce.app.triad"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/creativeforcetriad.png"
+logo_sha256 = "393d17c1c3003dc5309e64c4751770422340a78465e3ddc094d5173049981184"
+
+sha256_universal = "e54bdde7a50b1dd664127039b3f1acd3d16a896f953d4b3d592d5c76711ff10b"
+
+[download_url]
+universal = "https://download.creativeforce.io/released-files.042024/prod/triad/mac/Triad-4.8.0-mac.pkg"
+
+[version_source]
+type = "regex"
+url = "https://download.creativeforce.io/released-files.042024/prod/triad/mac/latest-mac.yml"
+pattern = "version:\\s*([0-9]+\\.[0-9]+)"
+group = 1
+download_url_template = "https://download.creativeforce.io/released-files.042024/prod/triad/mac/Triad-{version}-mac.pkg"

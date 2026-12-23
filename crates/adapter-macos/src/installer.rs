@@ -107,6 +107,7 @@ pub fn install(app: &App, artifact: &Path, user_mode: bool) -> Result<InstallOut
         InstallerType::PkgInZip => install_pkg_in_zip(app, artifact),
         InstallerType::Tar => install_tar(app, artifact),
         InstallerType::AppInDmgInZip => install_app_in_dmg_in_zip(app, artifact),
+        InstallerType::PkgInDmgInZip => install_pkg_in_dmg_in_zip(app, artifact),
     }
 }
 
@@ -153,6 +154,23 @@ fn install_zip(app: &App, zip: &Path) -> Result<InstallOutcome> {
     Ok(InstallOutcome::Installed {
         path: dest,
         version,
+    })
+}
+
+fn install_pkg_in_dmg_in_zip(app: &App, archive: &Path) -> Result<InstallOutcome> {
+    let extract = extract_zip(archive)?;
+    let dmg = find_dmg(&extract)?;
+    let mount = MountedDmg::attach(&dmg)?;
+    let pkg = find_pkg(mount.path())?;
+    verify_pkg(&pkg, &app.expected_team_id)?;
+    drop(mount);
+    let _ = std::fs::remove_dir_all(&extract);
+    Ok(InstallOutcome::RequiresHelper {
+        reason: format!(
+            "{} is distributed as a pkg inside a dmg inside a zip and user mode cannot install it; \
+             run without --user-mode to use the root helper",
+            app.name
+        ),
     })
 }
 
@@ -266,6 +284,7 @@ pub fn verify_artifact(spec: &InstallSpec, artifact: &Path) -> Result<()> {
         InstallerType::PkgInZip => verify_pkg_in_zip(spec, artifact),
         InstallerType::Tar => verify_tar(spec, artifact),
         InstallerType::AppInDmgInZip => verify_app_in_dmg_in_zip(spec, artifact),
+        InstallerType::PkgInDmgInZip => verify_pkg_in_dmg_in_zip(spec, artifact),
     }
 }
 
@@ -288,6 +307,17 @@ fn verify_zip(spec: &InstallSpec, zip: &Path) -> Result<()> {
     )?;
     let source = find_app(&extract, &spec.bundle_id)?;
     verify_app(&source, &spec.expected_team_id)?;
+    let _ = std::fs::remove_dir_all(&extract);
+    Ok(())
+}
+
+fn verify_pkg_in_dmg_in_zip(spec: &InstallSpec, archive: &Path) -> Result<()> {
+    let extract = extract_zip(archive)?;
+    let dmg = find_dmg(&extract)?;
+    let mount = MountedDmg::attach(&dmg)?;
+    let pkg = find_pkg(mount.path())?;
+    verify_pkg(&pkg, &spec.expected_team_id)?;
+    drop(mount);
     let _ = std::fs::remove_dir_all(&extract);
     Ok(())
 }
@@ -345,6 +375,7 @@ pub fn install_root(spec: &InstallSpec, artifact: &Path, cache: &Path) -> Result
         InstallerType::PkgInZip => install_pkg_in_zip_root(spec, artifact),
         InstallerType::Tar => install_tar_root(spec, artifact),
         InstallerType::AppInDmgInZip => install_app_in_dmg_in_zip_root(spec, artifact, cache),
+        InstallerType::PkgInDmgInZip => install_pkg_in_dmg_in_zip_root(spec, artifact, cache),
     }
 }
 
@@ -371,6 +402,29 @@ fn install_zip_root(spec: &InstallSpec, zip: &Path) -> Result<InstallOutcome> {
     let outcome = install_verified_app(spec, &source);
     let _ = std::fs::remove_dir_all(&extract);
     outcome
+}
+
+fn install_pkg_in_dmg_in_zip_root(
+    spec: &InstallSpec,
+    archive: &Path,
+    cache: &Path,
+) -> Result<InstallOutcome> {
+    let extract = extract_zip(archive)?;
+    let dmg = find_dmg(&extract)?;
+    let mount = MountedDmg::attach_in(&dmg, cache)?;
+    let pkg = find_pkg(mount.path())?;
+    verify_pkg(&pkg, &spec.expected_team_id)?;
+    run(
+        Command::new("installer")
+            .args(["-pkg"])
+            .arg(&pkg)
+            .args(["-target", "/"]),
+        "installer",
+    )?;
+    drop(mount);
+    let _ = std::fs::remove_dir_all(&extract);
+    let dest = spec.install_path();
+    finish_install(spec, &dest)
 }
 
 fn install_app_in_dmg_in_zip_root(
@@ -465,7 +519,10 @@ fn install_pkg_in_dmg_root(spec: &InstallSpec, dmg: &Path, cache: &Path) -> Resu
 fn finish_install(spec: &InstallSpec, dest: &Path) -> Result<InstallOutcome> {
     let pkg_install = matches!(
         spec.installer_type,
-        InstallerType::Pkg | InstallerType::PkgInDmg | InstallerType::PkgInZip
+        InstallerType::Pkg
+            | InstallerType::PkgInDmg
+            | InstallerType::PkgInZip
+            | InstallerType::PkgInDmgInZip
     );
     // A verified pkg may install outside /Applications (Java, Python, Node).
     // dmg/zip installs always verify the extracted app, wherever it lives.

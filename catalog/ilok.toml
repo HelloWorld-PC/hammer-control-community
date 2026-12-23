@@ -1,0 +1,26 @@
+id = "ilok"
+name = "iLok License Manager"
+install_path = "/Applications/iLok License Manager.app"
+installer_type = "pkg_in_dmg_in_zip"
+expected_team_id = "TFZ8226T6X"
+vendor = "PACE Anti-Piracy"
+category = "security_agent"
+tags = ["security", "licensing", "audio"]
+channel = "stable"
+
+bundle_id = "com.paceap.eden.iLokLicenseManager"
+installed_version_key = "bundle"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ilok.png"
+logo_sha256 = "9d1f3185fd4db344687b4d76e134da349c5e763da3be31096953247f0d509e5e"
+
+sha256_universal = "c0980a6d04dc40d211b0447c53a53445223afa54ae4651d1f2d9dc4d04bc54b2"
+
+[download_url]
+universal = "https://installers.ilok.com/iloklicensemanager/LicenseSupportInstallerMac.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://updates.ilok.com/iloklicensemanager/LicenseSupportInstallerMacAppcast.xml"
+prefer_build_version = true

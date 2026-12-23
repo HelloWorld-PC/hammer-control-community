@@ -1,0 +1,25 @@
+id = "devonthink"
+name = "DEVONthink"
+install_path = "/Applications/DEVONthink.app"
+installer_type = "zip"
+expected_team_id = "679S2QUWR8"
+vendor = "DEVONtechnologies"
+category = "productivity"
+tags = ["productivity", "documents", "knowledge-management"]
+channel = "stable"
+
+bundle_id = "com.devon-technologies.think"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/devonthink.png"
+logo_sha256 = "ada2c07bc78211d1a51b47e8ddbd4cb8006820bcf6edeba6c098e6efc0d74c47"
+
+sha256_universal = "b7c6990ce7cad9e69071a8c7e0c2f9d6c18348cc11b839049163d73adcc3add7"
+
+[download_url]
+universal = "https://download.devontechnologies.com/download/devonthink/4.5/DEVONthink.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/devonthink.json"
+json_pointer = "/version"

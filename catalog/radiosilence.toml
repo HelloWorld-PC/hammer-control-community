@@ -1,0 +1,25 @@
+id = "radiosilence"
+name = "Radio Silence"
+install_path = "/Applications/Radio Silence.app"
+installer_type = "pkg"
+expected_team_id = "6JQLCT6DRB"
+vendor = "Juuso Salonen"
+category = "security_agent"
+tags = ["security", "firewall", "network"]
+channel = "stable"
+
+bundle_id = "com.radiosilenceapp.client"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/radiosilence.png"
+logo_sha256 = "207e4fc8d162d6d163be870e520817e9d50fbfaa0c5b14c2662dc64bd96e5840"
+
+sha256_universal = "5c21f1da03100e6b024f244fe453f7f6a844ab1137acbc755577ed39e707352c"
+
+[download_url]
+universal = "https://radiosilenceapp.com/downloads/Radio_Silence_3.4.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/radio-silence.json"
+json_pointer = "/version"

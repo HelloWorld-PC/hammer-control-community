@@ -1,0 +1,25 @@
+id = "adobedigitaleditions"
+name = "Adobe Digital Editions"
+install_path = "/Applications/Adobe Digital Editions 4.5.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "JQ525L2MZD"
+vendor = "Adobe"
+category = "productivity"
+tags = ["productivity", "ebooks", "epub"]
+channel = "stable"
+
+bundle_id = "com.adobe.adobedigitaleditions.app"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobedigitaleditions.png"
+logo_sha256 = "eedf0ec5c32189c5c25666bdb5b67371494ce879107b468bdcdf3755e151b5c9"
+
+sha256_universal = "6d4f365dd04cf76c7303ac5682f99b37fe5962a1f327789fb2a77f019ff978e2"
+
+[download_url]
+universal = "https://adedownload.adobe.com/pub/adobe/digitaleditions/ADE_4.5_Installer.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/adobe-digital-editions.json"
+json_pointer = "/version"

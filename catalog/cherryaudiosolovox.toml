@@ -1,0 +1,26 @@
+id = "cherryaudiosolovox"
+name = "Solovox"
+install_path = "/Applications/Solovox.app"
+installer_type = "pkg"
+expected_team_id = "A2XFV22B2X"
+vendor = "Cherry Audio"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+bundle_id = "com.cherryaudio.solovox"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiosolovox.png"
+logo_sha256 = "41c36ab81b411c174f43c0a95fb2daaa093b290ac10c2b2b07932139bdf7d594"
+
+sha256_universal = "3aa490103247898ecd6d8ffb149a9f0b2e815602fb59a5442b48ca0cc779b0ec"
+
+[download_url]
+universal = "https://store.cherryaudio.com/downloads/solovox-macos-installer?file=Solovox-Installer-macOS.pkg"
+
+[version_source]
+type = "regex"
+url = "https://cherryaudio.com/products/novachord-solovox/version-history"
+pattern = "(?s)<h4>Solovox</h4>.*?(?:Version\\s+|<strong>\\s*)([0-9]+(?:\\.[0-9]+)+)"
+group = 1

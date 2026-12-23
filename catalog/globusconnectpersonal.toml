@@ -1,0 +1,26 @@
+id = "globusconnectpersonal"
+name = "Globus Connect Personal"
+install_path = "/Applications/Globus Connect Personal.app"
+installer_type = "dmg"
+expected_team_id = "WYQ7U7YUC9"
+vendor = "Globus"
+category = "file_transfer"
+tags = ["file-transfer", "research", "grid"]
+channel = "stable"
+
+bundle_id = "org.globusonline.Globus-Connect"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/globusconnectpersonal.png"
+logo_sha256 = "80c6d5b3740affba7b714a4b0e17634aa67168585079c3b3c37471557f015996"
+
+sha256_universal = "09efdeb7150eb94a3ece64c1376b08e7b140dbb0bb6929f2ed639eeb7caa81f4"
+
+[download_url]
+universal = "https://downloads.globus.org/globus-connect-personal/mac/stable/globusconnectpersonal-latest.dmg"
+
+[version_source]
+type = "regex"
+url = "https://downloads.globus.org/globus-connect-personal/mac/stable/personal-changelog.html"
+pattern = "Changelog for v([0-9]+\\.[0-9]+\\.[0-9]+)"
+group = 1

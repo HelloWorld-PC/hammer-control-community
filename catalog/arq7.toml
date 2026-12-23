@@ -1,0 +1,26 @@
+id = "arq7"
+name = "Arq7"
+install_path = "/Applications/Arq.app"
+installer_type = "pkg"
+expected_team_id = "48ZCSDVL96"
+vendor = "Haystack Software"
+category = "backup"
+tags = ["backup", "cloud"]
+channel = "stable"
+
+bundle_id = "com.haystacksoftware.Arq"
+last_verified_at = "2026-12-23"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/arq7.png"
+logo_sha256 = "fb9ef1c0f3c761273c9c7aaa2bb6f15f45cecd9a89152634ea9963b80929001c"
+
+sha256_universal = "991498b893f51e2f0af8da8307b66553fd013d5b49ff2223f1de27bba65e4ffc"
+
+[download_url]
+universal = "https://arqbackup.com/download/arqbackup/Arq7.pkg"
+
+[version_source]
+type = "regex"
+url = "https://arqbackup.com"
+pattern = "Version\\s+<strong>([0-9]+\\.[0-9]+)</strong>\\s+for macOS"
+group = 1

@@ -1,0 +1,28 @@
+id = "jamovi"
+name = "jamovi"
+bundle_id = "org.jamovi.jamovi"
+install_path = "/Applications/jamovi.app"
+installer_type = "dmg"
+expected_team_id = "9NCBP559AB"
+vendor = "jamovi"
+category = "utility"
+tags = ["utility", "statistics", "data-analysis"]
+channel = "stable"
+
+sha256_arm64 = "db44b238e424b1ba13d4ec0159660a4f2fc92686b7c721ec8ebd2d811ec8fa56"
+sha256_x86_64 = "fcc2b9ff2e518e6fd5e57e0dc632adc094dc0f15a8342b35cbc9b42075958f68"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamovi.png"
+logo_sha256 = "4f7ffc8f70035b33620c24e638d10441bb1770dfd800e3bf3cb65edc5fb52fa8"
+[download_headers]
+Referer = "https://www.jamovi.org/download.html"
+
+[download_url]
+arm64 = "https://www.jamovi.org/downloads/jamovi-28.21.0.0-macos-arm64.dmg"
+x86_64 = "https://www.jamovi.org/downloads/jamovi-28.21.0.0-macos-x64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/jamovi.json"
+json_pointer = "/version"

@@ -1,0 +1,22 @@
+id = "chemdoodle2d"
+name = "ChemDoodle"
+install_path = "/Applications/ChemDoodle/ChemDoodle.app"
+installer_type = "dmg"
+expected_team_id = "9XP397UW95"
+vendor = "Unknown"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+
+bundle_id = "com.iChemLabs.ChemDoodle"
+sha256_universal = "38d1e7a5fcd8d4a4d3ff2a404f16a2b3a51778971db127ce69f0757dc078bdb4"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chemdoodle2d.png"
+logo_sha256 = "88145347f1646164305edef1d4430aad56f28ea5daed5cea68c511da082bf224"
+[download_url]
+universal = "https://www.ichemlabs.com/downloads/ChemDoodle-macos-aarch64-13.0.1.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "13.0.1"

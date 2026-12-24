@@ -1,5 +1,6 @@
 //! Download an installer artifact and hash it while writing.
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use sha2::{Digest, Sha256};
@@ -38,6 +39,17 @@ impl Fetcher {
     /// Data goes to a hidden `.part` file first and is renamed only after a
     /// complete download, so `dest` is never a partial artifact.
     pub async fn download(&self, url: &str, dest: &Path) -> Result<Download> {
+        self.download_with_headers(url, dest, &BTreeMap::new())
+            .await
+    }
+
+    /// Download `url` with extra HTTP request headers (for example `Referer`).
+    pub async fn download_with_headers(
+        &self,
+        url: &str,
+        dest: &Path,
+        headers: &BTreeMap<String, String>,
+    ) -> Result<Download> {
         if let Some(parent) = dest
             .parent()
             .filter(|parent| !parent.as_os_str().is_empty())
@@ -52,20 +64,25 @@ impl Fetcher {
             .and_then(|name| name.to_str())
             .unwrap_or("download");
         let part = dest.with_file_name(format!(".{file_name}.part"));
-        let result = self.download_inner(url, dest, &part).await;
+        let result = self.download_inner(url, dest, &part, headers).await;
         if result.is_err() {
             let _ = tokio::fs::remove_file(&part).await;
         }
         result
     }
 
-    async fn download_inner(&self, url: &str, dest: &Path, part: &Path) -> Result<Download> {
-        let mut response = self
-            .download_client()
-            .get(url)
-            .send()
-            .await
-            .map_err(|e| format!("{url}: {e}"))?;
+    async fn download_inner(
+        &self,
+        url: &str,
+        dest: &Path,
+        part: &Path,
+        headers: &BTreeMap<String, String>,
+    ) -> Result<Download> {
+        let mut request = self.download_client().get(url);
+        for (name, value) in headers {
+            request = request.header(name, value);
+        }
+        let mut response = request.send().await.map_err(|e| format!("{url}: {e}"))?;
         let status = response.status();
         if !status.is_success() {
             return Err(format!("{url}: HTTP {status}").into());

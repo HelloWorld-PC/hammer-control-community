@@ -100,7 +100,9 @@ pub(crate) async fn install_app(
     std::fs::create_dir_all(&staging).map_err(|e| format!("{}: {e}", staging.display()))?;
 
     println!("downloading {url}");
-    let download = fetcher.download(url, &artifact).await?;
+    let download = fetcher
+        .download_with_headers(url, &artifact, &app.download_headers)
+        .await?;
 
     if let Some(expected) = app.sha256_for_arch(arch) {
         download.verify_sha256(expected)?;

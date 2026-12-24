@@ -116,24 +116,23 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def download(url: str, destination: Path) -> None:
-    run(
-        [
-            "curl",
-            "-fL",
-            "--retry",
-            "2",
-            "--connect-timeout",
-            "20",
-            "--max-time",
-            "1800",
-            "-A",
-            "hammer-control-catalog/1",
-            "-o",
-            str(destination),
-            url,
-        ]
-    )
+def download(url: str, destination: Path, headers: dict[str, str] | None = None) -> None:
+    command = [
+        "curl",
+        "-fL",
+        "--retry",
+        "2",
+        "--connect-timeout",
+        "20",
+        "--max-time",
+        "1800",
+        "-A",
+        "hammer-control-catalog/1",
+    ]
+    for name, value in (headers or {}).items():
+        command.extend(["-H", f"{name}: {value}"])
+    command.extend(["-o", str(destination), url])
+    run(command)
 
 
 def find_app(root: Path, preferred: list[str]) -> Path | None:
@@ -433,7 +432,7 @@ def fetch_one(path: Path, data: dict, force: bool, verify: bool = False) -> dict
         work = Path(tmp_name)
         artifact = work / f"{app_id}-artifact"
         try:
-            download(str(url), artifact)
+            download(str(url), artifact, data.get("download_headers") or {})
             app, actual, actual_team = extract_from_artifact(data, artifact, target, work, render=not verify)
             if verify:
                 return {

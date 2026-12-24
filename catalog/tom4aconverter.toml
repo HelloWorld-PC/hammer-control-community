@@ -1,0 +1,24 @@
+id = "tom4aconverter"
+name = "To M4A Converter"
+install_path = "/Applications/To M4A Converter 2.app"
+installer_type = "dmg"
+expected_team_id = "F2TH9XX9CJ"
+vendor = "Amvidia"
+category = "utility"
+tags = ["utility", "audio", "converter"]
+channel = "stable"
+
+bundle_id = "com.amvidia.To-M4A-Converter-FS"
+sha256_universal = "ba40b3faf436fa694c577aaa8ff1655aca861242e5e158b2196a86aa012b36d7"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tom4aconverter.png"
+logo_sha256 = "35ebd5cafb9c8cffc3e78930cb62d53b154c11f02e2ec6cf9a9a393a9e8a2696"
+[download_url]
+universal = "https://amvidia.com/downloads/to-m4a-converter-mac.dmg"
+
+[version_source]
+type = "regex"
+url = "https://amvidia.com/to-m4a-converter"
+pattern = "\\\"softwareVersion\\\":\\s*\\\"([0-9]+(?:\\.[0-9]+)+)"
+group = 1

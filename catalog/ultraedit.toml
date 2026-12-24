@@ -1,0 +1,22 @@
+id = "ultraedit"
+name = "UltraEdit"
+install_path = "/Applications/UltraEdit.app"
+installer_type = "dmg"
+expected_team_id = "2T4C9Y59FF"
+vendor = "Unknown"
+category = "developer_tool"
+tags = ["developer_tool"]
+channel = "stable"
+
+bundle_id = "com.idmcomp.uex"
+sha256_universal = "779b739a66043f125589274b3e38a9cdb021613c32aad5368a5bf6e48690566a"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ultraedit.png"
+logo_sha256 = "b2aa83fb527f551b115e3f6f6dc38b43e98addc3f5ffe51e795dffbdb1631dc5"
+[download_url]
+universal = "https://downloads.ultraedit.com/main/ue/mac/UltraEdit.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "25.0.0.180"

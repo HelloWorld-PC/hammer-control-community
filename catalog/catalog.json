@@ -6917,6 +6917,33 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "chromeremotedesktop",
+        "name": "chromeremotedesktop",
+        "bundle_id": "com.google.chromeremotedesktop.me2me-host",
+        "install_path": "/Library/PrivilegedHelperTools/ChromeRemoteDesktopHost.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "159.0.8154.7"
+        },
+        "download_url": {
+          "universal": "https://dl.google.com/chrome-remote-desktop/chromeremotedesktop.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "installed_version_key": "bundle",
+        "sha256_universal": "37d83be8cb565f7e335ee3d0a814f056414cafd6d4c767a695f20ed4d8cde24d",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chromeremotedesktop.png",
+        "logo_sha256": "bc7c115471b4e0800904d11811e8297271250018d41342328b68a3d2fee1cc58",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "chronoagent",
         "name": "ChronoAgent",
         "bundle_id": "com.econtechnologies.ChronoAgentRemote",
@@ -9014,6 +9041,32 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "decimatorucp",
+        "name": "Decimator UCP",
+        "bundle_id": "ucp",
+        "install_path": "/Applications/UCP 3.0.6 ARM.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.0.2"
+        },
+        "download_url": {
+          "universal": "https://decimator.com/specs/UCP%203.0.6%20ARM.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "XQ28RQTB52",
+        "sha256_universal": "b105b11ddb93e114505a54ec2f0ea9e1d44c013ae83e2a7cc6f3f24cc4ad5d18",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/decimatorucp.png",
+        "logo_sha256": "45e93645dbedf75af16c0fb5f795e59b0557a338f318fd317217157432e1ffb6",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "deepl",
         "name": "DeepL",
         "bundle_id": "com.linguee.DeepLCopyTranslator",
@@ -9534,6 +9587,32 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "digiexam",
+        "name": "Digiexam",
+        "bundle_id": "com.digiexam.student",
+        "install_path": "/Applications/Digiexam.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "26.4.7"
+        },
+        "download_url": {
+          "universal": "https://www.digiexam.com/hubfs/client/Digiexam_Mac_universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "73T9H7VE4P",
+        "sha256_universal": "ead17070295e7bd361f083ac54d364bd7fb216cd5f0f793b24931057a0e0c14e",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/digiexam.png",
+        "logo_sha256": "40b4f7d47734f5bdae1fc29a78f6f217e78af27d65c36fe0131ac338805e42c4",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
       },
       {
         "id": "discord",
@@ -10168,6 +10247,32 @@
         "last_verified_at": "2026-12-22"
       },
       {
+        "id": "dstny",
+        "name": "Dstny",
+        "bundle_id": "com.telepo.softphone",
+        "install_path": "/Applications/Dstny.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "5.10.5.9143"
+        },
+        "download_url": {
+          "universal": "https://soft.dstny.se/dstny_mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5RLWBLKGL2",
+        "sha256_universal": "74a10914855594a2b772858a8a55c0f761339ce7e8070c2a5772133b84282c6c",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dstny.png",
+        "logo_sha256": "1657d690ab850402bbedc6cec029bd0fc107fd877c345effa612f00e7cc4d939",
+        "category": "communication",
+        "tags": [
+          "communication"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "duckduckgo",
         "name": "DuckDuckGo",
         "bundle_id": "com.duckduckgo.macos.browser",
@@ -10414,6 +10519,32 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "egnytewebedit",
+        "name": "EgnyteWebEdit",
+        "bundle_id": "com.egnyte.egnyteWebEdit",
+        "install_path": "/Applications/Egnyte WebEdit.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.4.14"
+        },
+        "download_url": {
+          "universal": "https://egnyte-cdn.egnyte.com/webedit/mac/en-us/latest/EgnyteWebEdit.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "FELUD555VC",
+        "sha256_universal": "d82003901b449795d75455184d32cc16d226d1784ff6b9e1cdd36613018cfc3b",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/egnytewebedit.png",
+        "logo_sha256": "1680dfe2b7b7ba2a87b04054a715561ea0cfdc3214c0299e191a0e70f47c5116",
+        "category": "productivity",
+        "tags": [
+          "productivity"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
       },
       {
         "id": "elasticvue",
@@ -21246,6 +21377,32 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "microsoftcompanyportal",
+        "name": "Company Portal",
+        "bundle_id": "com.microsoft.CompanyPortalMac",
+        "install_path": "/Applications/Company Portal.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "5.2606.0"
+        },
+        "download_url": {
+          "universal": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/CompanyPortal_5.2606.0-Upgrade.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "8bdc0084c29bc5898b638be1b07feb4c5c714bb90ee9bc061df3d0b19d0e3d0c",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftcompanyportal.png",
+        "logo_sha256": "f027f499dbae2ef8bb35b4b2d8a91b27ec7eda23f0b1405774572485cb597880",
+        "category": "productivity",
+        "tags": [
+          "productivity"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "microsoftedgebeta",
         "name": "Microsoft Edge Beta",
         "bundle_id": "com.microsoft.edgemac.Beta",
@@ -26922,6 +27079,32 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "prism9",
+        "name": "Prism 9",
+        "bundle_id": "com.GraphPad.Prism",
+        "install_path": "/Applications/Prism 9.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "9.5.1"
+        },
+        "download_url": {
+          "universal": "https://cdn.graphpad.com/downloads/prism/9/InstallPrism9.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "YQ2D36NS9M",
+        "sha256_universal": "7ffedef33a7b21b78d99fe0d7cf30f3f8e372e58e0d6d3472a0fb4f9c4084cda",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prism9.png",
+        "logo_sha256": "835a1306f529ca1b49c0a3ddfc913e44331d0657c2aee5a0766b73e93d584ab5",
+        "category": "productivity",
+        "tags": [
+          "productivity"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
       },
       {
         "id": "prismlauncher",
@@ -33126,6 +33309,32 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "teamviewerhost",
+        "name": "TeamViewerHost",
+        "bundle_id": "com.teamviewer.TeamViewerHost",
+        "install_path": "/Applications/TeamViewerHost.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "15.85.6"
+        },
+        "download_url": {
+          "universal": "https://download.teamviewer.com/download/version_15x/TeamViewerHost.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "H7UGFBUGV6",
+        "sha256_universal": "053f4ebd129dfedd18d16d67b5011f08c4ffc3439830d50cf92ba856d8df8cdb",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewerhost.png",
+        "logo_sha256": "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0",
+        "category": "remote_access",
+        "tags": [
+          "remote_access"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "teamwire",
         "name": "Teamwire",
         "bundle_id": "eu.teamwire.app",
@@ -35109,6 +35318,58 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "ultracompare",
+        "name": "UltraCompare",
+        "bundle_id": "com.idmcomp.UltraCompare",
+        "install_path": "/Applications/UltraCompare.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "26.0.0.25"
+        },
+        "download_url": {
+          "universal": "https://downloads.ultraedit.com/main/uc/mac/UltraCompare.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2T4C9Y59FF",
+        "sha256_universal": "d9edc0519deec01c57714142446dc2846a6600a1f1b641b20029fd211ba498b0",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ultracompare.png",
+        "logo_sha256": "6175643112d19464c94da9d36dd7a136077a91451bfd47d3093bded9a10107ff",
+        "category": "developer_tool",
+        "tags": [
+          "developer_tool"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "ultraedit",
+        "name": "UltraEdit",
+        "bundle_id": "com.idmcomp.uex",
+        "install_path": "/Applications/UltraEdit.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "25.0.0.180"
+        },
+        "download_url": {
+          "universal": "https://downloads.ultraedit.com/main/ue/mac/UltraEdit.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2T4C9Y59FF",
+        "sha256_universal": "779b739a66043f125589274b3e38a9cdb021613c32aad5368a5bf6e48690566a",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ultraedit.png",
+        "logo_sha256": "b2aa83fb527f551b115e3f6f6dc38b43e98addc3f5ffe51e795dffbdb1631dc5",
+        "category": "developer_tool",
+        "tags": [
+          "developer_tool"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "ungoogled-chromium",
         "name": "Ungoogled Chromium",
         "bundle_id": "io.ungoogled-software.ungoogled-chromium",
@@ -35352,6 +35613,32 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-19"
+      },
+      {
+        "id": "uviportal",
+        "name": "UVI Portal",
+        "bundle_id": "net.uvi.UVIPortal",
+        "install_path": "/Applications/UVI Portal.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.1.8"
+        },
+        "download_url": {
+          "universal": "https://www.uvi.net/dl-portal.php?p=mac"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "BB6L4C84AT",
+        "sha256_universal": "7a64b9b58a6e3a0d0909c21048e5fa70823e990d23faaa41dc95cb554b18cea8",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/uviportal.png",
+        "logo_sha256": "bdb2d2a0aa9d1807e9a4b47c4fd3a14ba5005180ee8bef605439646203fec8ef",
+        "category": "utility",
+        "tags": [
+          "utility"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
       },
       {
         "id": "vagrant",
@@ -37885,6 +38172,32 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "zohoworkdrivegenie",
+        "name": "Zoho WorkDrive Genie",
+        "bundle_id": "com.zoho.workdrive.genie",
+        "install_path": "/Applications/Zoho WorkDrive Genie.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.1.0"
+        },
+        "download_url": {
+          "universal": "https://www.zoho.com/workdrive/downloads/edit-tool/Zoho_WorkDrive_Genie.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "TZ824L8Y37",
+        "sha256_universal": "e06379832143702cfaab5ec684a8cd4b66c09bc546667cd94ae10b4de6f1f1bc",
+        "blocking_processes": [],
+        "vendor": "Unknown",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zohoworkdrivegenie.png",
+        "logo_sha256": "1c4e84dd8821e67388ad1f4f16b093393231cf421e5f4997b5943cd9eb9aa3d5",
+        "category": "productivity",
+        "tags": [
+          "productivity"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "zoom",
         "name": "Zoom",
         "bundle_id": "us.zoom.xos",
@@ -38016,6 +38329,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-24T17:19:52.711608Z",
-  "ml_dsa_65": "f2300c7f69632c61db424ee9c85fa48db3b51eeb62544bdadb17da2d86c847004c1b6c6694b6bc1e58a9d7da1a59446e6e2e8cc1254b3755e80875843b57d46249a6286e4c56a095707128c9f670c6cf4f57c6a395dfc656ac16dfa0a2e03f33ae342a4e0a49da8377ec6f0770819391b2e713fd1a93f3933a778046b259c82008a8c9c6b8509bc6dc4c77be343825fb26e30e1d60565b4a9fe6d77e88627ab7f6f933a7d0270b38076cb54664b47bb66897086f22e3a919429030726a86fbc87be9fa4fbb9f1783a253cdcd6d9eb70b96760b246f1210573ee9a4f3319f0f0d7e9544904a734b68eba7c324b5c4048a00929cec257fa4861558e3eb904b530e6df118f44dd9f1ffad35f15aef4881d8adc56968da27b7025c060b69669bff422ae25389e428a3ef81b14a8689564e24cb08b09888f8f700cf3becc8afe8bc9b811e88bcda15c8bc4979a60d5207a4e267fffe11d97b868d9f130e21ac27dd4a21d9457bfb1a68ec0ddb0160c4052c70ac7f5ae7bab2dc81f77aea061663f82e224a47980389522240c3853b8c6aa29c1c48f85cc5138bde9c9e99fd9d5d4aaa7b6bc475969415b4ee144842dd7045562a63670e079ad8c3bbe403efda96ad476bfa1b037d0829924df4fba6a5ac3a8c10943665513c0a717982c104f05b0fe5e4535757da61d7857de2f3d9b0f2162c6e4750dd94df2d91fe79d2381ffb49d81ecb9f0b9996cb5342dc975c8bd5e168411704bc4b39e9831ee47b73dddb1465fc73092c04780c614b41dab03d4d760560aa8d08dbdbd24fe5879c76831d4cd81c3b89bf282a7d42c2ce88747c5cb3fe76e25712c2c2f087f4ffd10c5a1490ff89e4d8da908d0d0755d1167a43cc9b45773f222df372ebb10b1500f653686d6500efdad49c44dcd7569de96d19c890756e53ec03636eec231718f35dd9bd3bf5042ea9310bdfd718c2e9d5bf8965f27250ae53af45c8d63279fdd21cf310b024d116dcd2fa9dd15cabb167353ebc3bf2b83a01328c8277f7167b788282f51939ac2547a8b359120c9825dc9e57b897f820cf4a71e805cad61452a264e375a26dd050619f7f310688f4fa13ded24a7e0948abbc633ff2baf5b9316db1e4ce6dccf54fba117f47df1343645733b1f1d80bf67753932c2a9116b1ca3d09357df78c23a67eca6be7e28eac9f2dd34af6ecdd936455301be870f0a10282f5a5c6b280d6fbf038232b1ce2c32e5573e13c8489d07ff574671176db600a7359c29ec1bcdfa5ff6b6891a26b0f5368e65af2fbdf0d5ec15fad66b90cf8f635fcf52851b323c742170c5a0b1d78bf17801559cf0cb01eab0b4887abec1753d5eec5f0dbee744d20b9e267fe5ee6b8cd38988277f7d91fa1d212f94c1c81cd907335b10820fd8aed1e8dd3b7c2d02ed798bdbe1de9835c5c27a4c53fe6b062aa544777b1b85020e44c62a74b2683c40f64dbbb4f1d9c1da2fea8e79b6d57ef4c477aee7680567df9266aab451d26e6ce2251451f647754b73c9c88952cd62512c18a67a020279a0b7726d410a4efd3324961d7e5cf1c2bf8236ccb8a0d2ab313cb10df8091c20d12bc749607c48bea06c967bae0706b044d90a224fc75c864daac93dd66e2b7eed3fb2abea3d2b8eff2f00f30bfb922d7b61d99f764ba67525ba7cc3e21ab0e7ef89a51037a1130dd5782380dbad984550a37685748f0b3f745fec9f3372c4f7dba452e7459afcceaf92ec48c1a208978fb5e2f43d08863fcfec863560bcc9aed82a0811c14825361e943217984515ac92c60fbef64d0a1b2cc651bf4a8e12730ff2c4f2d63537369bb6d725f47742ca5fa2e315f2f70ae0e3cfe939e0c38c0bdd3f5a665f388ab62019abed2df6a41dd5664b471dea15db76ec70daacf3a704d124d20022746180ae9c1280d238756d8ddd054323b279440eb3bc0b1f8a7c930b884923ef31ed40d24b1a1638e3bc83796a94c546111b15c3f393dbacc7458f29d3a84f7b46a913a26b8e2bb3502908ec0cc1635143f7602533e267c514293481e592dd6e7ee9469418078487378b371747a9eb2cbbf5b59291115556d284159e3e2be2012a162aefd39bbee1deaf77b173fde04c5de2841f5485d07fd461d9a017aba1ae4366447f0f117ceb453fc8bf22c95f0256fc08bd38948a5383b5186805e5ed1dd22f30efbba4985bdb976efdcb6b353740c5db082e5f84a5095c1a00f94fe44265b547890de6ce18b2f308bf312f1a367134312951155d9eabf6b487efae1e42ea70e3b1d2cea86572e2c594ed48306470712488bfd2019e873c2fa88cdd776add9e2fcb0d2570cbc7b631eea3138d24e194acdb7ece51a1a6e038a4d43dfeacd4d919de0ad9a108b1a014a95d916af299d8a16d6d029bba68ffc8b397234dcd406bcf4e4af6cf66503c5ebc99747894aff2a678561de69fe908ba6a039ff388d41475388de00d751730ede68d2a785ee7eb9d6820d8d5bf637c05f745f052ca188cb330362a72da15f06606105c90613ae393a367a41e8fb235bcd4a8d81de73ca2eb0f2bd6955f90518ede24c2a6ae938577e54108856025546050c74acd3790c8685be0930b3ecbf359dfbcff5669bd9985905ac39ef3eb93d3b302c083539d26821abe544375584e46fd64c663800822c19f54e3fbd81050f5a9c93e90af6c892a6be80f45cd51f03dac25538304c1fa16987d73439f495495da0fa0f8539b8812a31b5285410b59ea44eaa327cedf1ca4528a681a2770b3d87d396686c6d1329a844141e7c639609dd1e5cbd1c4a9b10d4531174067aa601cd36f6ac2c760dabf3fab2330a9af718cf634c393f97dabf4128c931ec18cc85f5ed1f2bba608a8334fb28ed3f914f61dd6e8aeffd62e7aaf8d31b8df8ce3e60660e0e7e6662ad0cf7f3aac238b037d80afe5131ef0aa9701e371ce41fa14b1f24a62223db4ef71a201b2d3cea7bf6da1c9df468012e7111c23ac659b6ff960a740e67477d10500c90e6ca32908d657cc31a27c2ae4658dfe23407be5ac9869693fe94e3f1499dafebb1215ed96815bb5882bc4049c2d620effd856a3b7b41e65afd68b37ecd4ee81a5c5570cae7b3d372afcf831f70bb5a1acfb4e70d9a99ac63a206ce249cda5c07c5930a9a8ad4e396dc0b2ab4223bd89a325d62aecae88569b34f9b2453a6e2fb6a21020685a4c27f012b5955243d4aae44bc68ae568949dd68bf1c746fdc2a63f2f7153c011a6dd6f05ce64664000d3abe9467a5a1d3166cb219d251fd9b93badbde1fb40bdbc33df6a69b0982d796122a56b4e96734660d5b59b5a50472b9025cbc5de81b3631a2e1e8c67b0499923c26f3b1b72fe2b9d14313b8642d9801413dd851ab901878e6577e913a858752f14d6cda6251df4463712ddb9dbf085dafcee60c3ab092c4959e7c411de128dcf978b7be10eeb754a24003ae4559cd4cfdbdc6481bbb087ba0451d0100de87551e88a8d84748dac30f0933a775334a7dba1844bf9ecb9d27f53e614d29b56ad88420a87f5d3f9d8f2b4684cada5dedc201ac741a1d73b5dffc50f1284ff79a4541b58713340cc9e4face5f8b7eaddb06593abe338ecbcdc7c2580167fd040dbe688ec9d0ff89bc135f569a7540aa0725cf1640941eea4b442e2e239cf4071eb7ab8b31412c8f33b0a32f261f67797daf81c68e50cb3631264a2cc56f9ed843639ed7a6aaee18d11c017b4575604819e8fcec644b7be7619aef8c8d57f63e383b851fb1f086ee99c271e9dec99a25e8fdce119f637eae9e133920d4958930a98006802b75d15890ffc553b69d599b5229d411031aec8521072e232a2ee06511e8d97fa82db67b546c95582afb73486644037c68108e73a94f60d3db792e7fb0e195a2d6429423765bfb44af7dec9521d03fa312a2f31fa1e44668706abc001d65dc0ec9bd4ca64d2bd41582376a42b2a4d32e0a2800ca6ca7e77b113acddb3d4e6befefee27da548835f2bc8db717a59be73101c28d91aef550128f808fb0a16db6d0f2f89cd1171aab8a92a45d24346ba503cf5f63aef2d5db3472d75a377decc6e2d19273c28ac9099329bce47359254f6076c0e3bcf79ea13c44e493e406967d2ff780c9a292cd8e76e7c5652f19444506af388ed98832ade7442888190e39cc5b0c77c329d2011109b55cf7144dafbeba8cc8272f03e0109e148a9b55eb82889fac20a3444b58a8e7109846cc66e5d38eb88c00c7c7526d9222c5b76faf926d15a90661d00c37237cd63f493b4735ed72eaa6585fd93ea0d589ff8d8bd65d5b1f1146333dbe9a4291e795b31f894a21d4a9d05c1aed59806c1dc405fc8a6006ad337cd690405a5c6e3042e4d0f784446bd3a425fd2960ff22856bb8db369fa7e3129b850f9cbd942c945cc51f5b3f2ad06ff96fe7508de6b0e86ee827f97a6f9ebf872795647a69b475633a265d93ae989b8faf37f5c23facc69113cd2a99c3c09aeca188213649824432b4bd51fd0552f56ee1dc892a409ccec280c88d335a2e0f8b8dbdf6f4d02f7da5930d5027f1d659cb7b51631ff46599902884a905f356c4d997c4252d10dbb171e5348bfadb0f7e51529c475dc1dff049cd20444fc4ee456aacd206288db5c7262f30b0ecedf70000000000000000000000000000000000000000000000000000000004060b0f141b"
+  "generated_at": "2026-12-24T17:47:21.4221Z",
+  "ml_dsa_65": "ab8ecaa4abff34bd37f8f10c452459a76603dda0cc89a9ff40c411af89a9b1eae24d0d9cf1593ac4c9bdfb1c55a70f6eda589da6ce1ff8f99b46da2277c608043f0b5ae06dbe770bd6855d6530a080e4cc766190b83f9f66faf62f16278dd4fab39baef1c77f024ce75bd58632cfe4e99e17c9ef98509d468289dce546a861959495ef9fee16cd35b736ed50af53e6348bac52a9ac6404175a2d90c5b9f531e6e48950cd87398543dfc4c347c863dae41e812ad73611f8c32818b9752fcb75600939e31720e3cbe07579338fd23a3f20cafe486b6b829a94df79904939bbe71c8ba82a0b7d83eef5335552075f6ce1f8ed8eb59b0f8fb253926f2d92602528d77fbbd7213bfbb6cdda25d5a5843ca55cf12d25f93a8cfafc4e65340c422b4dd07ccaab60f91278bd5a54fb2132ddd9be79e04e0bd48f7df3ef1f5d9274564718138a39afc728c77eaac15e091fc77ae2e7ff78ab3943b502ed690f8c7120141501629d5651db8b65a7e3dfd17131306b1623d62da36976928e5a6228b90fe89d97d01335fc54ce42b8078a3569fc9c8cbdfc07a1b30ec8a5a3603cd39a5ddf2c131c2146cba8a3a93ba7543ed52f2538ddeec225a42352d5ff6b656832495137a26d15d93ba57668add3780e429a2c106c726986a4b4631d82eb0164610a0ea085b8e01e98dcce8bd13776968b57d9976e44c21a9691dd4bb1e9a1320dda8603c6dada4809dd513b70fa9e9d1a32529e48bcbcc3f4c998cd4912084e511c528b83a0ad3a70235e19cc99607d462cf81a1ad3d0bddb3447d6b377531a23827f9328bdfcd9d19485a6ee027e9a132f32ac89b3312997a681281eee5981df18ff8d0ac22f2edefcd125abe6800086bf8f5145cdbaf0037eadfe4e1fae300bdcedb24e994dd0ac716fa012a6ac70d667a2127756e1ddc5e10e6b678eea9e9ed430ede4c68c88ac72bb0b14e3332cf4197543fd143103a2cc246910da6b4d4d8553e1e8b8052579557a2f94946f326bc25eb174a158f6188b1554a748d8c4af32051072c80ddad37be80a916bcdd2915bdc4780c6b5c36394f44b14da0f116b91f5f7a3efdd1f07b90279b124307851fccbc158c9a5b34c9b74edff9ddb588485632bc0b400a28f02328df38735e6d66e4120deda1369a3dd1d723ccfa2801da5ce329edcadf24458343f2a41e993e002caf722eeaf80329eb6559d80a509aa4cb72f11e95ba4b35683f687bbd0055a63fdd32cbbf76e907b41e072f4b079a6b4b9893395dea94dc814bf56112c863122d7b27a8733d3ba3552836734d284b830c9d25d7dfcaa0264f2f79c17e2d25c5dbcdb5b083ac4b561bbdc100207b6339a5c8cb5ac189f28d9815e8d0db6ac6e849765243c349b7b55f1bd2876e648c2c5c28519c6f6d11f34e1645dda018fb877d6fce8d484c8053f3c380861707835502db3363a3da1d237700d2cc3cf1383a5dc91059f6271a7151f1c9587c45532f3ebdec56dc189a151b5837745d66abf7292145e85dbe1fdf01a7dc02f0ab0a3406c5027a1cb683757e25ecc1661d8487dc688bf42b7cd81e49a6039a0de6941b01b89f65fe3ad6abf552bf1951e478af301e312abf5d29bb4d10691cd89e67a7d39a572657a5a2c37d4fa035d1199e83abb552736c244598c8a2cf68949e8835ae6e4166a3996a055a3a7f909c062943f2ffba375b8848c39b16de297a0bd7be24cae411587ef51b84bac8ed8bf5064606da7845d7babd5b249d2a6cc9c9bf4b8aebfaeb4c9857e22432ff832790fb12265716052423fd54e372c83fb8e6a64b7613588f2a537b5e7ea7cdfe7e07f7fcdd8db3fe241b07d83ad7fda5d4c6572bd57e0ee42aed33b90a742130e2667af7ce8fe7239e4c66398a18471ceac3a2e5c6023c23f7388e51dda69b318bdc834f3d9c0cd78df3eb772962140333b8325649438fa224ab0f9786d744f7a89f87da09e2441a77f4ec33716bfd53569d9d4756c05a625e130ddfae881cad335a57513c494cb553181675d6bfabe225f9b6053a831657483fa4049da352c1018899859da510cad2c12252e4ed4d130dfd1ce4e2e143471f566e4dde4656a4c67fc99c99eac521af0bfc89a698160d6102d3e3b8eccb8383ec67c4e886d04dd9fc233061a0349f188a5195e6a5bb0f39e15a93f665b348b9506a45b15b894e280b50c2b484555abe37bfabba2c119cc25547097e1a9541c4217b15224f354d7449e6f98362b8cb42fd9ab2038fbd192c5d2727528a6c5d4866d066346b76008ca65077ba799ee6224bdfc254104a07b2bff1a4b69a39dcf2d9c0cf3f047912c0abe84ec72eb524d9668851e291e9c295f6439fbc5726a0fbb17538584426b511fa32db6167bd64c0b9b8d80089b80d3c64cc2f9233b3b675a58a16289a70f092b92d1c5a7a9f252f3399e254856984a191cb75810a97b3299822e73d2596a73bd4c40d942d6157cc6c7227965989e6d6451303ce8a0011358d8af84a65d5a636db5f913e63000a90c0bef87c5714ea44a62f59a4b100ae40212573b6130a5cdaa565de6855dafed1651894b59f0d895415fcdf3f87931cf379a200aeb43293fba818ae1fb96e9bb28ddd130224de3034a9b27e816895c8abdaf88261f4bde80fa287ce53338098f65441b20a25b11d8d1e36086547067d48d6e714a11e4f8a295b44b57e319af4319588d5743f5a04f1bdbd80c38021fdf6aaf5656eb085e04bc97c303bf99d18a966d5f7b5c25347d63df0334e3f3cc1361dce641c7cdbfcaf5995a9fa3fe53293eca114f190031fcfa1d8278ae2a348661ae3fe84e678e4288618442b6516b7e119fff45a6cc32e48a9f89a475ada16ff8ebd32856dfd2f56bac2173536e72f859c2a2113a352d6a9da75ebf456530afb60883f1d2ea56c68b33eb3ffce158fff7f42a7f5a2430ad55e706de2bd9c160539e28d45f8c17f62ec69b2551c81e3d5b1b4cfc628265f7f70b6f24bc2f7339fd07588d099c78882a88a66d4cb249c567843436a56b8b968fce04a5ff9ae76a361db539e83f68663d4bdd89a8dc43efbc3490560a59940d573664414444fc92037040ff7035411f584e28cf5e948b59fa3ca4e046ea7627264b1e499c91cb1214c8fcf535e03cd7b4ede139a0e27433dcfed9889bbf2cb971e3a938283a8eef6c4bef2600d60c7ba0d57e31b9facaa028395349224566ad88f8dd4025cfe7fc6671dc4d847eddd3bb83c661acce87eef964fc92b82367a581a2c8c23655d365de53480951080f894bc06c399cc46b2ae85edaa006bb1b25fcd7a27c92d113ad8842ecb96a2d42e8364089c14a6b51834fd44121f8d811eda6ead08a264670ae531cf4b83dac91ff78b95efd9e0ca31a6a312dafb7390b876cb901b73182aa72468aaa570eadc4ced080ab5102f652df56a6fefb366d2a6217f9dc8498434444671e47cf6a1ee005bc338d96b897654db19467b2a9a85f210f2367df7547472a2cd518629469801707a2f05360a06de2376538e4ac9a070989642e73f311a64de79f31d855c1c94249f411041f1498063aa9ff3fb2aca097d3187b14d7ec2d1c97fdbf696ed423aab4695a67f56263d425a15083d59e7e2e920a9ac484488098d510c9baba139c651d5a87ab5b5368daeb231827f9188d257fe68f8e8c04febbe11e43f615d07081b6530c4be924c46f8a48f451ce42dfb6e59698f8413d697fe6d5ebcf82f4163f5d68fa515e149b35187147c7aafef1948cdc491642eebd143981490eefc0f62779bbdbe3c605ca0ece754d6248308a45c412fd68065c709153ab4b66d964d1e2dcefed16cda8f160695d95597a93ccaba7154274e4fef89bcf1ca18b1d8e0356c7b81aa263c831db625b74f5e361674163cffd2b82c829b01ec725c69674ddcdbb08c81ef3a09f677c5fcd563aac75ed580c7d08b6f51e5d127eb0ce68ec8160f0ab55d840a426abc4f831f69d08078b56aa4f3f5fc9e6e8b7f7ed5d1ea3a43a7baca49f262495dd71867b0274574be8a85cfbc60e91c8f40d6f1b4d47c3efc0946d0065cb36e795042b0d265287891ef6fc4f3ee1ab1763deefff9e55e0fe0b9dd3aa3617343198dacd39ea1454d335aa9a4ee8a863456fe78936d0eb5727d04809bdcfd833203204e0015db8f05cc7b5fae55bec8174026babe64ea930a69493a3d046ac5d21a7c6931d2afef69c13b0d611ddee8e23b9b647daff049f9cd507fbada4c4a05d91a3baf1eb7a2e979bbcb70b5e423744dfa7be5920f5192cf4a7d9228c90beb759cb73aa0357fcd2be16a830adf06da0efa14dff3e6abe822e7ef4fe6f4004057e8af272799d742c8eb87dfaeae5179f6000e9935a986239fa522d8982e1ee2938c5ea24f2d4b9533ef373c1cf7b49801dec4093b005f44b2f820a0dfddc0ae8df6e3fd848caf26a0fdfdc41009cf3f28f6ff7abdf6f4fe0e00d67e1dd77611bafdc7b6df0e290e76e8e20f6db2dbe30c7b2987d1f02fdfd7b7d60dce1a4bf54b1b3b5f94a53b5010b95710ed2c5ad59f693254ca4255e04686877c5ab05dfb4db805da53d014ef85e26e5346f51d612536d6ff93c5761cca4aed3d671848e0730314070939a9fa6b7b903323e4047bf102542818caabfc5eb273860648ec0c8d8e900143f4b595b5c85a1cc484e737e8f9194a1c5000b111a232d36"
 }

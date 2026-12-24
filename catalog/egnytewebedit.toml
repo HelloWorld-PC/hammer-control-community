@@ -1,0 +1,22 @@
+id = "egnytewebedit"
+name = "EgnyteWebEdit"
+install_path = "/Applications/Egnyte WebEdit.app"
+installer_type = "pkg"
+expected_team_id = "FELUD555VC"
+vendor = "Unknown"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+
+bundle_id = "com.egnyte.egnyteWebEdit"
+sha256_universal = "d82003901b449795d75455184d32cc16d226d1784ff6b9e1cdd36613018cfc3b"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/egnytewebedit.png"
+logo_sha256 = "1680dfe2b7b7ba2a87b04054a715561ea0cfdc3214c0299e191a0e70f47c5116"
+[download_url]
+universal = "https://egnyte-cdn.egnyte.com/webedit/mac/en-us/latest/EgnyteWebEdit.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "2.4.14"

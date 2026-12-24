@@ -1,0 +1,22 @@
+id = "teamviewerhost"
+name = "TeamViewerHost"
+install_path = "/Applications/TeamViewerHost.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "H7UGFBUGV6"
+vendor = "Unknown"
+category = "remote_access"
+tags = ["remote_access"]
+channel = "stable"
+
+bundle_id = "com.teamviewer.TeamViewerHost"
+sha256_universal = "053f4ebd129dfedd18d16d67b5011f08c4ffc3439830d50cf92ba856d8df8cdb"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/teamviewerhost.png"
+logo_sha256 = "025200c0179ae34cf8cc0f6bb46531d6a1136e28c065dbd5dc78a54b2f9c3fa0"
+[download_url]
+universal = "https://download.teamviewer.com/download/version_15x/TeamViewerHost.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "15.85.6"

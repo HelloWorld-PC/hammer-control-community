@@ -1,0 +1,23 @@
+id = "chromeremotedesktop"
+name = "chromeremotedesktop"
+install_path = "/Library/PrivilegedHelperTools/ChromeRemoteDesktopHost.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "EQHXZ8M8AV"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.google.chromeremotedesktop.me2me-host"
+installed_version_key = "bundle"
+sha256_universal = "37d83be8cb565f7e335ee3d0a814f056414cafd6d4c767a695f20ed4d8cde24d"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chromeremotedesktop.png"
+logo_sha256 = "bc7c115471b4e0800904d11811e8297271250018d41342328b68a3d2fee1cc58"
+[download_url]
+universal = "https://dl.google.com/chrome-remote-desktop/chromeremotedesktop.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "159.0.8154.7"

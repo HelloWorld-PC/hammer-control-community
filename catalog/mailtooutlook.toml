@@ -1,0 +1,25 @@
+id = "mailtooutlook"
+name = "MailToOutlook"
+bundle_id = "com.microsoft.mailtooutlook"
+install_path = "/usr/local"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "QGS93ZLCU7"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.mailtooutlook"]
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "microsoft", "reset"]
+channel = "stable"
+
+sha256_universal = "e5184e4e31b9a3416c3c5859967cf52216f89885e8470ba810cc510b9e35a22c"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mailtooutlook.png"
+logo_sha256 = "a5a05566e5230862496df2b535777332a91dcde47e41c261695e1c78bd992829"
+[download_url]
+universal = "https://raw.githubusercontent.com/cocopuff2u/MOFA/refs/heads/main/office_reset_tools/office_reset_archived/packages/Office-Reset.com_MailToOutlook_2.1.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "2.1"

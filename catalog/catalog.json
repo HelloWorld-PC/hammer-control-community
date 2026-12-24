@@ -20398,6 +20398,41 @@
         "last_verified_at": "2026-12-23"
       },
       {
+        "id": "mailtooutlook",
+        "name": "MailToOutlook",
+        "bundle_id": "com.microsoft.mailtooutlook",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.1"
+        },
+        "download_url": {
+          "universal": "https://raw.githubusercontent.com/cocopuff2u/MOFA/refs/heads/main/office_reset_tools/office_reset_archived/packages/Office-Reset.com_MailToOutlook_2.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.mailtooutlook"
+        ],
+        "sha256_universal": "e5184e4e31b9a3416c3c5859967cf52216f89885e8470ba810cc510b9e35a22c",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mailtooutlook.png",
+        "logo_sha256": "a5a05566e5230862496df2b535777332a91dcde47e41c261695e1c78bd992829",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "malwarebytes",
         "name": "Malwarebytes",
         "bundle_id": "com.malwarebytes.mbam.frontend.application",
@@ -21515,6 +21550,286 @@
         "last_verified_at": "2026-12-24"
       },
       {
+        "id": "microsoftexcelreset",
+        "name": "Microsoft Excel Reset",
+        "bundle_id": "com.microsoft.reset.Excel",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_Excel_Reset_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.reset.Excel"
+        ],
+        "sha256_universal": "510e6274fd0f958be4c8f19c55bdd732adf487a4923e6c96035e48bca617cd4b",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftexcelreset.png",
+        "logo_sha256": "410ee6fefcd4a834c31717558c9b7ff18c106ea2b9ad2886616deff6eb6ed4ff",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftlicensereset",
+        "name": "Microsoft License Reset",
+        "bundle_id": "com.microsoft.reset.Credentials",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_License_Reset_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.reset.Credentials"
+        ],
+        "sha256_universal": "f9ce73afdd0ed8f9e950a3d5790166f2035cc2c994ecf9190471c2b98eca6b7b",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftlicensereset.png",
+        "logo_sha256": "4d5ea3b71a9bacf859dde0be79ec4218209d40a3017e4fa6d58f2efe1fda1466",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftofficefactoryreset",
+        "name": "Microsoft Office Factory Reset",
+        "bundle_id": "com.microsoft.reset.Factory",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_Office_Factory_Reset_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.reset.Factory"
+        ],
+        "sha256_universal": "8fb141fa136163dc8e7e704268e53865511e199f8abd8ae721518b03d781591f",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftofficefactoryreset.png",
+        "logo_sha256": "a5e92487850adf98fba7b42cb33f1df85892fff9b7df8edf98d44c62a118a479",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftofficeremoval",
+        "name": "Microsoft Office Removal",
+        "bundle_id": "com.microsoft.remove.Office",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_Office_Removal_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.remove.Office"
+        ],
+        "sha256_universal": "b67344cf645e708e44aa4bb6b996106748366b907ad95a2a5abb5d9713a6e031",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftofficeremoval.png",
+        "logo_sha256": "7db439ea870f127dccf650823eb0747fbb593faa187a773b8c9151f117f116f3",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftonenotereset",
+        "name": "Microsoft OneNote Reset",
+        "bundle_id": "com.microsoft.reset.OneNote",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_OneNote_Reset_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.reset.OneNote"
+        ],
+        "sha256_universal": "6dbbf35427f1e3335d50554f725dde1d7cf8e67fa310bc396266583edd2432eb",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftonenotereset.png",
+        "logo_sha256": "a36dcf761f4fb86e4acd683d1b7095733ebe92078ae02124f37fd3d71c7013fa",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftoutlookdataremoval",
+        "name": "Microsoft Outlook Data Removal",
+        "bundle_id": "com.microsoft.remove.Outlook.Data",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_Outlook_Data_Removal_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.remove.Outlook.Data"
+        ],
+        "sha256_universal": "04b9c9ef627049dcf441ed3b4e2f56efa9f05937cfc5666339de8da461f599f8",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoutlookdataremoval.png",
+        "logo_sha256": "94fb1eda00cb2cd5dfa8ee4763a694a29217e9ce63883124a10a052a066e89f7",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftoutlookreset",
+        "name": "Microsoft Outlook Reset",
+        "bundle_id": "com.microsoft.reset.Outlook",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_Outlook_Reset_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.reset.Outlook"
+        ],
+        "sha256_universal": "a7ffc476ed88844d983100c7c07d01334b481e3d71f3a822af581c18cd40b32f",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoutlookreset.png",
+        "logo_sha256": "572fe54d8fe5f5a3540bbe639be3b47775f289400724f55a096f3927f2196fac",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftpowerpointreset",
+        "name": "Microsoft PowerPoint Reset",
+        "bundle_id": "com.microsoft.reset.PowerPoint",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_PowerPoint_Reset_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.reset.PowerPoint"
+        ],
+        "sha256_universal": "52c5d41fd75b728ae8c23da0ad862bd75f768a66d9d11b3d69ecc097abf1199c",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftpowerpointreset.png",
+        "logo_sha256": "c9bb689382952821df621f394a3c1a373f1ddcd17182b5d47461714ce29fd384",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "microsoftpowershell",
         "name": "PowerShell",
         "bundle_id": "com.microsoft.powershell",
@@ -21572,6 +21887,76 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "microsoftskypeforbusinessremovaltool",
+        "name": "Skype for Business Removal",
+        "bundle_id": "com.microsoft.remove.SkypeForBusiness",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_SkypeForBusiness_Removal_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.remove.SkypeForBusiness"
+        ],
+        "sha256_universal": "09e8a59d6871309f0eb9d5620402c9ee993c2fc2ff4a0b2fc67ec87354824a17",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftskypeforbusinessremovaltool.png",
+        "logo_sha256": "194dc6942597fa51de933bd9bf4357cc5a2c749d9dd8af9c34a5e434ec461b19",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftwordreset",
+        "name": "Microsoft Word Reset",
+        "bundle_id": "com.microsoft.reset.Word",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9.1"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/Microsoft_Word_Reset_1.9.1.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.reset.Word"
+        ],
+        "sha256_universal": "35958585f34b7c62bf3efe34908e53d771fdf2b9e714ed8cbbddbf94cf4b8ad2",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftwordreset.png",
+        "logo_sha256": "e9626ef5494782b0a10e3893481498e0219248a55a4138f56eb02ef2c358a83c",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
       },
       {
         "id": "middleclick",
@@ -38288,6 +38673,41 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "zoomoutlookpluginremoval",
+        "name": "Zoom Outlook Plugin Removal",
+        "bundle_id": "com.microsoft.remove.ZoomPlugin",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.9"
+        },
+        "download_url": {
+          "universal": "https://office-reset.com/download/ZoomPlugin_Removal_1.9.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "QGS93ZLCU7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.remove.ZoomPlugin"
+        ],
+        "sha256_universal": "c184555575c7fc1775ae3d42b9686a4daeb6e0c04a821ef80a1c9000121ef034",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoomoutlookpluginremoval.png",
+        "logo_sha256": "3a4f2fbe49a8f0bb93d7a73348ec242160fbba8d46139542236fcf18a34d128a",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "microsoft",
+          "reset"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-24"
+      },
+      {
         "id": "zoomrooms",
         "name": "Zoom Rooms",
         "bundle_id": "us.zoom.ZoomRoomsDSPlus",
@@ -38381,6 +38801,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-24T18:28:22.893442Z",
-  "ml_dsa_65": "c3c16fbb50dce97f27d6ab418f5d1204b01c762af43095f739d7caee27cdd46896059f7bafd5813d31f61a2c3faab86817714d4411e6908e9b760921ecbe543e3c7c3805a3db9fd2e562091df010b6fac42d0064052721315fbeb3a9b83611ed68c6a6bc5d1b91437e2861d812c2e9c267696bc8d4efd5afebb561ea4a10e4de5f1e4aae8b61072845184777a3c545f42629cf2993191681e9f95c9186162fdce105e21e449a6939212ca44d765b82ae09350e845b76d97e3cac50080f5ac75c10f9d1059a6bb919a558119cd76e19e3d36d8e479151f4e49feda1bd3d1a08aa090eb4c82a0d20cf9dcf0a3a785290990e54e324fe3348fe359234d2c6d0791215d33ab0df762b4dfdc8cd80fde444265a4fb3ae84253bdbce7b627af1d67b48a6c6e2530953bd049435418c7c55279fd37aa5ac434c3d004e602db9b8de61f45e72cf3b89e72d6c93cfae17825091bbb906652e476ede757b3a44ee560b9df63398bf9eff42150fd06ce27cf87c7b36cf4024c3bc6012124a2844fbab7ff83bd4835404ac080b104318f89f3c9766a4ad56cffb5189c08e445e0bbc6515436d519f853c48bd97e1a8ce5c032ca579cce3e05a4e95cc5dd513334a1725202b464e2a148fb80591f6e81ca06be95a2e814131ffb2b4a2300289d14d85e231faba867c6f89b46238e01f2559b2d5c2c5319a36e61542dfca71f837270e0101bcd6aa0eb61036889140921f37fe62ffdb9221abfb6b6e68e84d2fd53a4b01330abdb99c462c5f7780e481ee16b7c0e7a51139e263399de31e8ce5aa9449760241c9a490c5739503c38be2e90e9004131e8eb158307991625c9456de75babe05c3a71b557ec2e524f2471f964484fbfb22017c77ddb7dc257cacfac2f0514d0bca63f2fc78bf47393abfb405164d9ddc14533332038976e882b4d2e4e50b1bd03846a7519ffe375fda4faefd0eb21a8bf81c67504135ac9fdc98962451d29e19cafefc8ddf252ed5fe19dc9e4f308e1f4feb38b316aad20f410b724f1214ad6f9947a9a316d2abdd8d57036199d1346844097863ec8d3c833a0158b66ee95e4be20d25d1649c4fd4e3cbef46233f19145dfa24cb60d74bdaef271db15458ff3c9f2702c87a9a60a767aab94d9ef3be698d61885983371134a520ab924dedf491d60e2e8f081e3e8e78ed625f24b922bfc72346f1630b55a60252cde57b84d49840a3b922e8cac16140c680edf600ec4bf950132630459fe3ae5b85324200c5dc0cd9db25cc73e5cf97751227f5bca4038f2f0817173d483e306f3349502e2a8b5780077baf6c5b0b2b08498f5412aba3b5c7382a8ec580d0ca8595cf6a01e330b8dc4146605a44c6a5f296309343bf5462e23cc9d2fe80e7b35e77bffdcd101c8aed727850df3b61d656d416b411b14de0392e43b805e83c27b425f6f7a03ac74a454cdf07c5688e8817d84fe7993198c0cefe701deca5161e58f3b4e5dd3398662de55f8593f1e27d211c6674efa8f9f23065fbf8091636c0247095d2e8aa270f84f8721967032c9a0c0c57e38bd0919c1a99a5c5f2e92c63caaa3124bc43281fc2ded69def66a2985b46980b5c5803d9a247a27f8f2413a4c117733354012f053861883bb601d180c2bbbd22b14ccf12c6d98e1c1c9b493bb26b052c18d961aadb1403a23e6df1f944ed145b72a628277b90e38077476fa26f5b49347da69eab8409624f1fb8377fa1a397d7cd2802daa91555278f38602a94ddd300ed1e1dc060662f909184b6809ede36b38a31dbad933dd3a89521f6ed22dff452f96bb3da055e0f943b0f9c2c767dc52057fa56af79d4653df481ea568c990d3806ecf74c61778339c19a97c68731c1930f8799cdee9ae90aba66c54f07d85bcbc7f34fe880e81fd26e9f503908e8e13633aacc928b532e24fcf963665f59ad35c2e4ac802be4990f0929ca01aed65493335de8733724f178cf79e84e1f3a4a49cfdd41a16c03892bc1c716f147172d725df644a378556f0f0edf2f52e3b5e5f953336b89627d154caa95ede0f425e978cb8b64487d6d16a9db127db5be153b36eb7088fb3b0374af8b68b6111ceac829bfe24d9994914385ee67f8c5b785c359d095fa28ef0c363e907102327373b443310f94ce88eaab0ee918862b9aa5977645ca6cbf8149e56b6385655f63f7c8a171a605bf8601c151507a506de5c276dfe131c3689168c75b3ca52ae007a00da156615ceeed3ae0f93050ae34bcd34b954c5bf0a5c15e3d6321d57e1f7c890128ac3e38f5aed761d888fe4fc004d9bcbe0beb15404679b5b9fc3a79337b816723fdcfff674f1032a4ef3c31059d1173e207d291199b4ba9d00eba6e5b5f64aa1801267ae06e316951eaad7610d08b8ac92f811eb6250db7e4757f114cc5b6a8f85d7eebdd9c9d05a562839485da4db4c1f66fad057b629365a93cf961047a75945ac53614c6e77ca3743426908e1b0a8e99e643dca015c702c284c0fc237463333940e9483ae9a8e228120c769a013fbb518c82dc0f87b11fea7358ab2df3a7af87a70558b3eccde4059861e9d46409efd0cc52b35f6435d24b07782de952858064885e24637209b503cfa2c425657e99c8732eef4acfc49ffe7a74156d7c98432924ead9dcef1a609a1ea59f44e4902aa6af75a6465670eb711a983741a80c81896bfbe7fe58be32cbc17f280f5a4781ea49c1c3ffcb8698414d6051f70a8473dbdf5ddfcacf83181f68edfd6ab7d6831a3799c493cc8c22d6f4f9eadf22d838d01c4c3218a846a602db1da3a4b416f9173d7eb3b73d7bb1be91dad3d215e6dd538d9e57e3e4079587d07f81368b6977ce37f1eb1c49c817e59134d7615df88ef197ed8650906d6860df17e581620b159974d9b4197f53f6810eb1045675ef5cab06a4514947ecbd2e8711d701b2122c0c4735fd25b4a72e297eaa7b2a75d557845b8b6acb4b7f5dd5049981e70166b58159d79f1aefad3409f05ee25fe394ea6373ef17109768bd9197617ccdf9d571b88a85cdd01b49da3d8fb0a4681e8d8c37887458f18e5950819cfa075343205a19b14db5773a0c688a3b4f353d0f5a59931e4f49cc309c48e4cbcb1363c99585f706fad331bc9f18584051ec7bfa04d4db957b6cd233f4f09af1722affc64ae414a194a7340e513168a02466d4e3a76790e1af5d01bcbd6f5866fc160ef27c3f7e210277ee25cbec4c227f4b6a9d06e7ff90291d934cc8a5ae9f8be520b7ba2df66dd044db28b73f63c5b6dc1c9bec792a31a7d776e17bd97184635a9c80bf1464a82531305b91689f95f9aebcdfbcb3b204c2daa5c731d2eba37e43296ddc1cd2f629e09d07970885a2ecd33479a1cbf2cb7663ec32b224eb94b0f9145d8009123a7459517c2004e6805c3c841b47e488162319ceed3054773a535e1a22df134ab8904f2a73b15e0b6d71bfbf61d9e95d2a3a2da3cd08eea28030daded6286fd6d9d750ad6a6b4ffbe59e84a8d8968d5275362796f4cbee52b20d24c7f9c28f412ce4517af5e8ce083cec88704fd182353af1ebb42b780f4668116499b49bfef4a251fadd70473a91d2b495c61bd3af07c92186b0311da787c8002c65cf916375d68370850f8e4bfa81a81fe06982f7883bd754e01e75a73cbab98b6d508cb2a084df7938d8c737597343acccb16a3c4b880702abd8ed49a145b310d9ec91ad874475230a4518a04b84ccd88d6777aac569cc457d1c548434e01b928d6dd3b1fdad388afc09f0e2fd26011ad2ed2bb11f4cbe57b758bd2706df09d9a6c5d3895b357fbf510029eb8e59906e9d945fe1c32d4af29b3369315091c4fcc25ad9535d72da18d631d43442a65fc829f6c0beac5c4641255bd10311375bec8ee92658ffe3bc95486fad69c833ca383b46ed65ecc36a5cd0c5f97f0d8717de8a3513a21ff0c5e613a3134597cfe3c413cdd8e926608e39751e03baa4f5b1d0fe2fffe894ee155f5a01c62cd54c6d51ca740d0ebfc1d056dcd4d2c0bc6cdab61a6cc8e350032fa9556a4fd0f9bc302b21e11dfa6707285c9b874ec5bff9d0208e54d6bfd43b0b95acbd2cb42347cf14a3ba4311183aac4a4f177d035efc19cf01ca7393d4bcf3df9520b023bf265cc273fad18cc087b1b7e6cd07963f4c45d2a6df6bb1f51630b488df28d1af2cab15cdbe623647f0746aa6e9d0ff089e8f65608e09144bf8d6ff3e5e8d6f90353b4fc4ef94534c107eb8450ad060b0a704126410f1e6cb332d04012b2f5da8bfb7e854b8edc9a9197d8a915bb50386c8fc25f6ae39095941ea1d5c6bb84f1a1722c5b5d5b3d15da604116b93fb7a760ccb89815a505b5c57fa09af6eb2fc47d64348f0795dde773c6ab32d602accb11dba7e99b835131c02718bb9d3df68ac96ad592a8b2ce7dd4bfdd6c5208803b4794360f1e962b7042ba272494aa4b93e072361d741eb401357f4ca994001272abd0c76c3e2d56d3f5912044e8b4751f83888aa7358fe25e2c95a70e713b995f611c0951f958e441f44dd8c893404a6dc0b02c5413fa1f568132ae7669baf65a56bb27d66f991abac456575940abd16058b688fefb6a3dcf5ee99a62e239dacc9cf0f2b3842445160216066a3b3374e5889b7004ee4e706ba000000000000000000000000000000000000000000000000000000050c11161a1c"
+  "generated_at": "2026-12-24T21:50:41.061529Z",
+  "ml_dsa_65": "becdf359483f9dd52350820dcf86797b9854170009ef82ab042b5e3ba8d8ca4042152b12acf4ff174931c6f8b5e355cf5fe2fb1cf21a58eb7fdcef13861970680c0608786683a5458f84cee132bd6b9a3827395356c29af7711ed9983f7d6e6bfa0ad7d91fb9bd27a6b26acc6e05e4a81c2ef918c70aee7c00bd84e96012115cc1bb8d0c34684ca2530554c0e80af000f0e73347b9667cae59e687200fce66648b0edb5c6aca6a5a243d607a23b03b383cbc7bbce8e939d3905e6b7955b14436185cc62ccfbbca98caf16a16dbaf772e84deea13cde321d104da10f75c536f97534c06e04f64c766a735f1c7963395a36f27543ebc390c0db91e44660bd5ea7887469f4ede93f25b734f3fba7596307b758f43ac110b37e0514d87341fd910ddcea207f6a0dccdef17104068c1ac86e0f17f4ed01720d512cf2a89619d86813a63ecd44486d42086fdf76490ec73da9e7ca7f6d234816c39e2a94c6db769582329da89b031abc4988c5aa5b8cc777eb72c76e55bc7a7c1e0d9a41139d53a49eed4ae17338da1f499abb04c5d3bd603827bad21eb3eca749dd036987d906da927a198308d0fd05c7b3d38b37da51e941e4da2b3f5b0eefaebdc71f9edc509c8e2b173e79755dfa529ae35d1fcb9100f7a2e77e39ad806365b1bf9abfe511bd02d5e5b27e10cfc2d6e43b37518f6d5ad1021768144f6031d67f3006467f75a9060135bd1775942b886c73d20cb87a0d1fe154eb61e4e20f6bb07a9c8e5077c48f95b641c68209dbc514a6f0d62ee13b801728384a575d8a9c1fe34e5d6e343d89588823a65c8490aaa52727316642cd1366e5431da99658e14712aace92e2e4de17d7a16685a5728382c38110423e70edbacfedd9fc5996ad9e00bbbad3f27948af0bdceae2a742717d22db988d06217b04b1f245b9a279dc1913d23a33fe853fc5ed078b3ccedd9945f282d9caff817fa3bfb71739b584bba100b4a2c28d44b6f326936a9f43ac29564b2ffad14006674ecb2a38fe0427f24e2219eef634f70a4e7380cc971ef99db70c645c603aed2eff1765c670ef6ad8ccf07b58e790c3a5cdfc8909c51211fc9e95a5283434312a40829df0045415437804fdf350d8f39f70ed49c2a40f5641ea4c9e4c0c316abca5e5832f58e4deef9b49944acd5adeda0a58d8d8defb7b1969310a76a047cc501727839f3f0791e5cb5f7713564089f1e78e84514409cb773b213a6eccb9c38f9e019a74c9d704b11f4f5ad5de674785eb99aa8724a461ca3a123f4711b60207699608d78b3d045fd5f226599f6052dfedfc5decb09ef9c3dedd87779fd2e31b5db2e716712010052ebabc01c7788bba10191ffe85970b318c16ee41a28128c62e19a4342f4d46e87ac8da9bb2acb3d15b2ef0170402e01c96a2accb3a7d8f539043b901715f240dbc54bb2b42edce0dabd6c2ddfa7e0469b4b3bd79d298902df4e0ad7b2dce3838b48be61ed12214ffb45e45c9babeabc7bd6ba95b9141df11108016d6f0992efb39e7a6bce01b0542baadf4e815d1a1a10a47000774e32c17bc55696cb4913ff3d5b9f407b15053bec82eddd856d6e1cf570f50de230f3c74fecd48f6cd574607a3020759b4b06e0e349ed5f7465f911019c9b0a716d7df0a42f185798c9ce9f41d4c0735b20b81e45f2e6f04826e06c8c8a6a695856c89b6bf0afe2327db458edcbf2b9d9bc2619c84e020fbdc55e41bc62743e4b569c9401b0a641d36e68f4b625956f440dd72294c75c47f915a5f3db5c1a8a284e30999128da658e0529b0139271843216f3d891e12606c04192bfaa72d62d9b5cfde4fd264ecb8ffa6724782148f0358c70a572e3964609a2aad74b68bc0bd4117b5e4182953671599bd422a83889600060c999770750c3c3ef6e5666ce730b6e263eb446f65474f1976e71c71e943739c7548a4c09f3c5c3d9028b61f8206e0e39d65176d81d3c8d47c1bd3047557c629540fdcb45b428f97e28f7729ff40bc96f9c23f1f254af208ed37dfd7bb89ba32b1d847eca0d73034087432448c208c567ac161b553b240d740c9668d6e6ff60b0737d6d617c1407920c19029a2d7587e084ed69d17709f1eb6644f53f6d59915cfa1dbfbc7e47d634ce683450a1bdb7f3ae778a6f5397d9556230f078baec6e22d703738b89256953c0e2d350f6d99d161ff4055fd3d6caf0fcc507bb8fbd208b5b67fbb9309cbeab7433345de2cda01fa262c8e45dd6b89d9ce61cc1cb4b15ef795b907dfce54d2e42d6d0ade12fa618b4aaff260e036e44ad7e96d4d6ff92d5ed3fc2adad3c7e0e781c2a5d3544bbd40ba49daf89d01797f221f92548d153a560508de5998891904873e02631efc2de45e9391c7c58b84877276c1fd93b3cb342ea72b4fd2eafb7ea4880dfd27e2fdddef5b06d3f9678ebbf47bad7ce92ac9c103ddeac7c1592f78da688bf025c9ccc920d864240673d479b9b1fa1bbce1a820c5b0300be6382e8c83d3746115c398bb8c21f06405c8abc97215fd7f9583e267587dedc155a6447d16975a5bcad65161318cda4d45c567baebb97f30958c7341b185bbd1908a6f211fdc943813aec2d89af1d95366fe562adb22770f50ddebbb353aaa0236c3aa19cc735798e2f61e59d5f3fe22fba5877abd780650e30779fd79360a7d27556583a06f7979bdf566c9b8e4a5fc986ac3eb4cdba1d209b244ee48a26ac46e776b1717dc3e5e66d668deef3f0eb6345063caceba4db0fbc3a47315ad2cdc8cbba6289c21e329c686cfa08cbf3bb83ea8745c623f72ebd83aca697d7553edb4caced28644aac8786abedfae2c1c2d311bddf57f9feb74871b74eb1290064e1c7f7d3ad86515cfe4e31f6b8e1a64cc6b27dd9133182ec716659f7c4094cbcf170faf9f655ea040d5f93ccd0eb1a098587b04129894f4db28c627fe69de517190c8953c2a56fa1f5599ebe8a6b2052312bfbd63b8ff671a344bafc8fa9aa7fb3bc68335618abe58e4caf8f30cb608b0415405d962feccd23a11d3affb158c23d0c1a3fb128d1470ea720142a5f7257936db48b0e9c5c60b545ce62eb9439d67fa2d1b26ee9386246473969befbab4c6c9b56527eb745f64bef4f1fe472c3775616d9455b24478b3ff4fdd0e44ede34d235ddb0145287436b6651dc5c7224e4e7dcb2bdd20465d901b61870a195c1b6a35d045645032a876c52d681d8816aa8934ef48d5dba1e08ad585b346cf46b365f2ccdd352fcf927cca7a8254e3daf9163da5c24916ebb275bdd7fa7f4fcd22f759b0a0db91b790dac7131108b723911c6fadea7519b60268eafcc4b9bdf6d48fe59314eb426d717e10baa17d51239aca5b3378970a50e6b483b3d56290f1c76f360327920fa6dde3218419a1035b55ecb4057c9aa684ad18bae15710f13abb699a6be2dbe7edfc31345a493f5f3d04da7d1e878a500dec49a1b8f036ab2663f21a13aa7bdccb12474b5cd3ca0f0a6c09cb80af01494b67c202e8134a61a90fe18dc091eeb286a1e72173f32e0e02327b5948bd980fb3fe440527af214ab865937141f43667d43f08b10c8b21d8188f8df6e71997dda75cb802092029b5cb9a65f65013a3fe4e7db8e9f26239819071a8c9d6bd47efc10eb90699502f1d712ae4e62bf56378d0ef18546f752de9367e701deb4762aa1aaee07657b3c44359710553aa58667a158d341beb51efcdf1afb492928a9e518ce5a503466abd73cba352d4c22df5db4a99a72e208057e5a274827961e802743f8dcee8e054bebe79c90c101833ef67c1f621df6678ea51f13210f09a232001b76142fd2490e0cc724694b38af1bae884bcdea22c843f9f2e393d15bfd7cea8920bec58eddf535f6be770783dfca1a6a0355958d519562e97ab485e08ed345486325df2891dd9535430ea98a4653b1b3309fef0b4ae6fae824f763004eb9f00a1cf2afc6faab2ad05968984975fc8d5ab7011340a20dfc471587bf1ec1f0d888bd5aeb2a490a3a4bc35fc47a22db3603eca08c9708069fd232d7cca25837d39758df07f05acea56cbdc381f29f4f623165cdcc03ca145dc257bdd9542fbeda12dad661fc4e8b1b3ee7fd0b45357ac9e06c2212c1ef6a71cbe1962775bc4bb056de8e316ea8ae9befecc45b3b44c1bdf1bea8591db2c2a60056d810614be55c687ee049eea78b88cc71851ddb3d4d56d1083e8f596047efac3fea9787e9aab150f6de00c8d05e2472951c74e4cace6830a86b5f8e5eb8fdf25469d977416814fcbea9b4a8e4101934e95c321b6d16371f95602794af014f8cf58afe9d89c126bfbfd0e7f933c84d54c7fb3cd1a215a8cdb0094287ca94ff39e2a77a98c1c50ec831428bf54f946d3facd163b6b4f2960e32180ee6d77ab57ba0c9d3e075c9dd1bf441042e4ec233e34df03ad811327416e1770cb62f755e499cef5240e4ece12883bba8c4bb67b7dbd2d9464c40fdb2be65ab0857024af7a11bd5471507bc907f1e2d24a7bf8f47d9ff4629acb25e6f2c562cb10a4f122343020dc8e75df8a7666ea70cfafa8ce5d125c2e511478010d130117192ef7e0884ea0d0e860b0a3e8e41d1664558995adf0b7ea0a2afccd3daf5162029566b87af060c1d46636cdb173e44494e5b609acb41426d8b95a5f50a60b6dfeaebee00000000000000000009101720272e"
 }

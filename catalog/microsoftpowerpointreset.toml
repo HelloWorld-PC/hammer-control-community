@@ -1,0 +1,25 @@
+id = "microsoftpowerpointreset"
+name = "Microsoft PowerPoint Reset"
+bundle_id = "com.microsoft.reset.PowerPoint"
+install_path = "/usr/local"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "QGS93ZLCU7"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.reset.PowerPoint"]
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "microsoft", "reset"]
+channel = "stable"
+
+sha256_universal = "52c5d41fd75b728ae8c23da0ad862bd75f768a66d9d11b3d69ecc097abf1199c"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftpowerpointreset.png"
+logo_sha256 = "c9bb689382952821df621f394a3c1a373f1ddcd17182b5d47461714ce29fd384"
+[download_url]
+universal = "https://office-reset.com/download/Microsoft_PowerPoint_Reset_1.9.1.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.9.1"

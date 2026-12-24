@@ -1,0 +1,25 @@
+id = "microsoftofficefactoryreset"
+name = "Microsoft Office Factory Reset"
+bundle_id = "com.microsoft.reset.Factory"
+install_path = "/usr/local"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "QGS93ZLCU7"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.reset.Factory"]
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "microsoft", "reset"]
+channel = "stable"
+
+sha256_universal = "8fb141fa136163dc8e7e704268e53865511e199f8abd8ae721518b03d781591f"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftofficefactoryreset.png"
+logo_sha256 = "a5e92487850adf98fba7b42cb33f1df85892fff9b7df8edf98d44c62a118a479"
+[download_url]
+universal = "https://office-reset.com/download/Microsoft_Office_Factory_Reset_1.9.1.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.9.1"

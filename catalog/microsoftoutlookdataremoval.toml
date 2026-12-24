@@ -1,0 +1,25 @@
+id = "microsoftoutlookdataremoval"
+name = "Microsoft Outlook Data Removal"
+bundle_id = "com.microsoft.remove.Outlook.Data"
+install_path = "/usr/local"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "QGS93ZLCU7"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.remove.Outlook.Data"]
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "microsoft", "reset"]
+channel = "stable"
+
+sha256_universal = "04b9c9ef627049dcf441ed3b4e2f56efa9f05937cfc5666339de8da461f599f8"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoutlookdataremoval.png"
+logo_sha256 = "94fb1eda00cb2cd5dfa8ee4763a694a29217e9ce63883124a10a052a066e89f7"
+[download_url]
+universal = "https://office-reset.com/download/Microsoft_Outlook_Data_Removal_1.9.1.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.9.1"

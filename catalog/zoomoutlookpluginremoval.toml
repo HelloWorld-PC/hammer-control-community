@@ -1,0 +1,25 @@
+id = "zoomoutlookpluginremoval"
+name = "Zoom Outlook Plugin Removal"
+bundle_id = "com.microsoft.remove.ZoomPlugin"
+install_path = "/usr/local"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "QGS93ZLCU7"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.remove.ZoomPlugin"]
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "microsoft", "reset"]
+channel = "stable"
+
+sha256_universal = "c184555575c7fc1775ae3d42b9686a4daeb6e0c04a821ef80a1c9000121ef034"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoomoutlookpluginremoval.png"
+logo_sha256 = "3a4f2fbe49a8f0bb93d7a73348ec242160fbba8d46139542236fcf18a34d128a"
+[download_url]
+universal = "https://office-reset.com/download/ZoomPlugin_Removal_1.9.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.9"

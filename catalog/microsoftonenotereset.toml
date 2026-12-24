@@ -1,0 +1,25 @@
+id = "microsoftonenotereset"
+name = "Microsoft OneNote Reset"
+bundle_id = "com.microsoft.reset.OneNote"
+install_path = "/usr/local"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "QGS93ZLCU7"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.reset.OneNote"]
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "microsoft", "reset"]
+channel = "stable"
+
+sha256_universal = "6dbbf35427f1e3335d50554f725dde1d7cf8e67fa310bc396266583edd2432eb"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftonenotereset.png"
+logo_sha256 = "a36dcf761f4fb86e4acd683d1b7095733ebe92078ae02124f37fd3d71c7013fa"
+[download_url]
+universal = "https://office-reset.com/download/Microsoft_OneNote_Reset_1.9.1.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.9.1"

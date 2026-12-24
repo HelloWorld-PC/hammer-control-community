@@ -1,0 +1,25 @@
+id = "microsoftexcelreset"
+name = "Microsoft Excel Reset"
+bundle_id = "com.microsoft.reset.Excel"
+install_path = "/usr/local"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "QGS93ZLCU7"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.reset.Excel"]
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "microsoft", "reset"]
+channel = "stable"
+
+sha256_universal = "510e6274fd0f958be4c8f19c55bdd732adf487a4923e6c96035e48bca617cd4b"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftexcelreset.png"
+logo_sha256 = "410ee6fefcd4a834c31717558c9b7ff18c106ea2b9ad2886616deff6eb6ed4ff"
+[download_url]
+universal = "https://office-reset.com/download/Microsoft_Excel_Reset_1.9.1.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.9.1"

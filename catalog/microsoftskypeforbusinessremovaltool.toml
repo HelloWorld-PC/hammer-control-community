@@ -1,0 +1,25 @@
+id = "microsoftskypeforbusinessremovaltool"
+name = "Skype for Business Removal"
+bundle_id = "com.microsoft.remove.SkypeForBusiness"
+install_path = "/usr/local"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "QGS93ZLCU7"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.remove.SkypeForBusiness"]
+vendor = "Microsoft"
+category = "utility"
+tags = ["utility", "microsoft", "reset"]
+channel = "stable"
+
+sha256_universal = "09e8a59d6871309f0eb9d5620402c9ee993c2fc2ff4a0b2fc67ec87354824a17"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftskypeforbusinessremovaltool.png"
+logo_sha256 = "194dc6942597fa51de933bd9bf4357cc5a2c749d9dd8af9c34a5e434ec461b19"
+[download_url]
+universal = "https://office-reset.com/download/Microsoft_SkypeForBusiness_Removal_1.9.1.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.9.1"

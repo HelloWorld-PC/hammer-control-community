@@ -57,6 +57,10 @@ VENDOR_LOGOS = {
         "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
         "svg",
     ),
+    "basictex": ("https://cdn.simpleicons.org/latex/008080", "svg"),
+    "desktoppr": ("https://github.com/scriptingosx.png?size=512", "png"),
+    "miniconda": ("https://cdn.simpleicons.org/anaconda/44A833", "svg"),
+    "vagrant": ("https://cdn.simpleicons.org/vagrant/1868F2", "svg"),
     "python-3.14": ("https://cdn.simpleicons.org/python/3776AB", "svg"),
     "python-3.15": ("https://cdn.simpleicons.org/python/3776AB", "svg"),
 }
@@ -66,6 +70,10 @@ VENDOR_LOGOS = {
 VENDOR_ONLY = {
     "adobe-acrobat-reader",
     "aws-cli",
+    "basictex",
+    "desktoppr",
+    "miniconda",
+    "vagrant",
     "java-8",
     "java-21",
     "java-25",

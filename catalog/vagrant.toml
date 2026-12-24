@@ -1,0 +1,27 @@
+id = "vagrant"
+name = "Vagrant"
+install_path = "/opt/vagrant"
+installer_type = "pkg_in_dmg"
+expected_team_id = "D38WU7D763"
+vendor = "HashiCorp"
+category = "developer_tool"
+tags = ["developer-tools", "virtualization"]
+channel = "stable"
+
+bundle_id = "com.vagrant.vagrant"
+installed_version_key = "command"
+version_command = ["/opt/vagrant/bin/vagrant", "--version"]
+sha256_arm64 = "8de08bd435ef8ae0fc5fbd6acefa9c68e62fb898c5ae0fbdacd26853bea9d4d6"
+sha256_x86_64 = "8de08bd435ef8ae0fc5fbd6acefa9c68e62fb898c5ae0fbdacd26853bea9d4d6"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vagrant.png"
+logo_sha256 = "dcea6dfc4d87eafcc9a7e432b4f0bc4a7d8510c8ffde842d5abdadc5d68eafa6"
+[download_url]
+arm64 = "https://releases.hashicorp.com/vagrant/2.4.9/vagrant_2.4.9_darwin_arm64.dmg"
+x86_64 = "https://releases.hashicorp.com/vagrant/2.4.9/vagrant_2.4.9_darwin_amd64.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/vagrant.json"
+json_pointer = "/version"

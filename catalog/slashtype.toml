@@ -1,0 +1,24 @@
+id = "slashtype"
+name = "Slashtype"
+install_path = "/Applications/Slashtype.app"
+installer_type = "dmg"
+expected_team_id = "ZX9KHY6763"
+vendor = "Slashtype"
+category = "utility"
+tags = ["utility", "text", "menu-bar"]
+channel = "stable"
+
+bundle_id = "co.founden.slashtype"
+sha256_universal = "289aa1e980ce88e9d03d847dea47afee18249f4786aec32fd084e96f6d4edbd4"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/slashtype.png"
+logo_sha256 = "aa7c950841b8942ecbce1616e8f99df3c643f304e1bc588ecf0fdd2b2a92d44c"
+[download_url]
+universal = "https://slashtype.co/download/Slashtype.dmg"
+
+[version_source]
+type = "regex"
+url = "https://slashtype.co/pad.xml"
+pattern = "<Program_Version>([0-9]+(?:\\.[0-9]+)+)</Program_Version>"
+group = 1

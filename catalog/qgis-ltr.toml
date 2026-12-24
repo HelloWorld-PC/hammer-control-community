@@ -1,0 +1,23 @@
+id = "qgis-ltr"
+name = "QGIS-LTR"
+bundle_id = "org.qgis.qgis3"
+install_path = "/Applications/QGIS-LTR.app"
+installer_type = "dmg"
+expected_team_id = "4F7N4UDA22"
+vendor = "QGIS"
+category = "utility"
+tags = ["utility", "gis", "mapping"]
+channel = "stable"
+
+sha256_universal = "ad60c6715e7ca9eb38b1dd13e957bfc649339f69d79e09be5bb44e7c35106048"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qgis-ltr.png"
+logo_sha256 = "dfca2fcef5d01b75266d64beadd5c985b59b59bc5f60ef089a9bf3e8f11b14f9"
+[download_url]
+universal = "https://download.qgis.org/downloads/macos/ltr/qgis_ltr_final-3_44_16.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/qgis@ltr.json"
+json_pointer = "/version"

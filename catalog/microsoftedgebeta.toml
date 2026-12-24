@@ -1,0 +1,24 @@
+id = "microsoftedgebeta"
+name = "Microsoft Edge Beta"
+bundle_id = "com.microsoft.edgemac.Beta"
+install_path = "/Applications/Microsoft Edge Beta.app"
+installer_type = "dmg"
+expected_team_id = "UBF8T346G9"
+vendor = "Microsoft"
+category = "browser"
+tags = ["browser", "beta", "development"]
+channel = "beta"
+
+sha256_universal = "e62b3603ebec80835ec12da2e4d5822106f2394f56eb46a6e62b8bf72617d1c2"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftedgebeta.png"
+logo_sha256 = "64b54939979a770e41459bc481982bab39f41e3070e318baeb1e4ea9957fd893"
+[download_url]
+universal = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/3141eba2-6dd9-49f2-af9a-3072ac08ae9b/MicrosoftEdgeBeta-160.0.4443.35.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/microsoft-edge@beta.json"
+json_pointer = "/version"
+leading_version = true

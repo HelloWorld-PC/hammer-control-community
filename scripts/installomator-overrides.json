@@ -56,6 +56,7 @@
     "postman": "postman",
     "privileges2": "privileges",
     "pycharmce": "pycharm",
+    "qgisltr": "qgis-ltr",
     "rectangle": "rectangle",
     "scenebuilder": "scenebuilder",
     "slack": "slack",
@@ -96,8 +97,6 @@
   "ignore": {
     "1password7": "superseded by 1Password 8",
     "1passwordcli": "CLI tool, not an app bundle",
-    "microsoftedgebeta": "pre-release browser channel",
-    "microsoftedgedev": "pre-release browser channel",
     "microsoftlicenseremovaltool": "vendor removal tool, not an app",
     "microsoftonedrivereset": "vendor reset tool, not an app",
     "microsoftteamsreset": "vendor reset tool, not an app",

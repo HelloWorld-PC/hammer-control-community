@@ -1,0 +1,23 @@
+id = "weprint"
+name = "Print"
+install_path = "/Applications/Print.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "2D42ACMA8R"
+vendor = "Unknown"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+
+bundle_id = "com.hp.roamsetup"
+installed_version_key = "bundle"
+sha256_universal = "17c90ce2eeeba46a1bd0eed6a7ec29074be56f34b7db57eb1623035441b14ee2"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/weprint.png"
+logo_sha256 = "db6ab00df0bdf042ffa6e31f01b12ffff58a7bbd433f15486be96fedf1de6ffd"
+[download_url]
+universal = "https://it-assets.s3.amazonaws.com/print-by-we/Print-By-We-Mac-Installer.zip"
+
+[version_source]
+type = "fixed_version"
+version = "3"

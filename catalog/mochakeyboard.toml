@@ -1,0 +1,22 @@
+id = "mochakeyboard"
+name = "Mocha Keyboard"
+install_path = "/Applications/Mocha Keyboard.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "RR9F5EPNVW"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "dk.mochasoft.mochakeyboardwithlicense"
+sha256_universal = "6fb8712c6ac8d763b2b65bf48b1c3fc9a5c3ade821add365fece0b48dc88acc4"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mochakeyboard.png"
+logo_sha256 = "f54b9616cfadca24161d162eea3a2c3a4ebea23074ea7ddae815e053f3aca98a"
+[download_url]
+universal = "https://mochasoft.dk/mochakeyboard.dmg.zip"
+
+[version_source]
+type = "fixed_version"
+version = "1.2"

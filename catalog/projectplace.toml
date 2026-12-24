@@ -1,0 +1,22 @@
+id = "projectplace"
+name = "Projectplace"
+install_path = "/Applications/ProjectPlace.app"
+installer_type = "dmg"
+expected_team_id = "8333HW99E8"
+vendor = "Unknown"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+
+bundle_id = "com.projectplace.watson"
+sha256_universal = "0f01bd36ac276dfa59be8befe88d3f7f27c0d6aad2683bc615adcd5c51743ce7"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/projectplace.png"
+logo_sha256 = "7ff8bfada9493100a179daae6db0238a24d64545e7a7833ff2fd60fa03722093"
+[download_url]
+universal = "https://service.projectplace.com/client_apps/desktop/Projectplace-for-mac.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "1.5.1"

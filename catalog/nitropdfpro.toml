@@ -1,0 +1,23 @@
+id = "nitropdfpro"
+name = "Nitro PDF Pro"
+bundle_id = "com.gonitro.NitroPDFPro"
+install_path = "/Applications/Nitro PDF Pro.app"
+installer_type = "dmg"
+expected_team_id = "37C4TX3D45"
+vendor = "Nitro"
+category = "productivity"
+tags = ["productivity", "pdf"]
+channel = "stable"
+
+sha256_universal = "30163c747a5ae1305f3df2bb8ade1750bc19ff5ef6d67d4115ef9b84a059d2fb"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nitropdfpro.png"
+logo_sha256 = "269f079c2325c6288cdaa75fdc8d1d2dae2c72a3207c32c99b2e0f48c28945af"
+[download_url]
+universal = "https://downloads.gonitro.com/macos/Nitro%20PDF%20Pro_26.5.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/nitro-pdf-pro.json"
+json_pointer = "/version"

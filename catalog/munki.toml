@@ -1,0 +1,26 @@
+id = "munki"
+name = "Munki"
+bundle_id = "com.googlecode.munki.core"
+install_path = "/usr/local/munki"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "T4SK8ZXCXG"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.googlecode.munki.core"]
+vendor = "Munki"
+category = "utility"
+tags = ["utility", "mac-management"]
+channel = "stable"
+
+sha256_universal = "72d96972c5f2d144b35a43a39d62d22f8094baaaf0a2e4793e8f29f4d102c8ae"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/munki.png"
+logo_sha256 = "824a7b73defa6803e9e39f40de2d466dd293ba28ebe423e8ee631bd7b8a7dcbc"
+[download_url]
+universal = "https://github.com/munki/munki/releases/download/v7.4.3/munkitools-7.4.3.5906.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/munki.json"
+json_pointer = "/version"

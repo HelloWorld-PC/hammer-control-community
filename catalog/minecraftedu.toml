@@ -1,0 +1,23 @@
+id = "minecraftedu"
+name = "Minecraft Education"
+bundle_id = "com.mojang.minecraftpe.edu"
+install_path = "/Applications/Minecraft Education.app"
+installer_type = "dmg"
+expected_team_id = "UBF8T346G9"
+vendor = "Microsoft"
+category = "productivity"
+tags = ["productivity", "education", "games"]
+channel = "stable"
+
+sha256_universal = "80bb151b1db4e46edc503230bc8ece25210fff94b7d73d6774559a054398a91e"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/minecraftedu.png"
+logo_sha256 = "05bdb30cd287de5c109f277900e59d852c8bd22b3e97a3bfe2e0c5b2de3ac8c0"
+[download_url]
+universal = "https://downloads.minecrafteduservices.com/retailbuilds/MacOS/Minecraft_Education_1.26.33.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/minecraft-education.json"
+json_pointer = "/version"

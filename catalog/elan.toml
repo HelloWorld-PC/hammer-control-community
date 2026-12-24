@@ -1,0 +1,23 @@
+id = "elan"
+name = "ELAN"
+bundle_id = "nl.mpi.elan"
+install_path = "/Applications/ELAN_7.1.app"
+installer_type = "zip"
+expected_team_id = "P7N398ZW7F"
+vendor = "Max Planck Institute for Psycholinguistics"
+category = "productivity"
+tags = ["productivity", "linguistics", "research"]
+channel = "stable"
+
+sha256_universal = "71106952d5a1d301c6f4f764a10e654d2581cc8922e8d451a0c091ecf000d99c"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/elan.png"
+logo_sha256 = "2774010a3c62bd72d3bbf68d38a3a130bb04db1374cc2fc2e46c8d89063e6a69"
+[download_url]
+universal = "https://www.mpi.nl/tools/elan/ELAN_7-1_M1_mac.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/elan.json"
+json_pointer = "/version"

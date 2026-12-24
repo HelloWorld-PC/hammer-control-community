@@ -1,0 +1,26 @@
+id = "diskspace"
+name = "diskspace"
+bundle_id = "com.scriptingosx.diskspace"
+install_path = "/usr/local/bin/diskspace"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "JME5BW3F3R"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.scriptingosx.diskspace"]
+vendor = "Scripting OS X"
+category = "utility"
+tags = ["utility", "cli", "disk"]
+channel = "stable"
+
+sha256_universal = "918e9796e3390b2644efd4deb36d4095599be5372fddc8536f91bfeba01f66ee"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/diskspace.png"
+logo_sha256 = "582724907c4739ed79926f702fd50533ede2af9f31bf735b7962eedf42e49645"
+[download_url]
+universal = "https://github.com/scriptingosx/diskspace/releases/download/v1/diskspace-1.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/diskspace.json"
+json_pointer = "/version"

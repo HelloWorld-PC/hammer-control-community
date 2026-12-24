@@ -1,0 +1,25 @@
+id = "grooveomnidialerenterpriseedition"
+name = "Groove Omnidialer Enterprise Edition"
+install_path = "/Applications/Groove OmniDialer Enterprise Edition.app"
+installer_type = "zip"
+expected_team_id = "ZDYDJ5XPF3"
+vendor = "Groove"
+category = "communication"
+tags = ["communication", "voip", "enterprise"]
+channel = "stable"
+
+bundle_id = "com.electron.omnidialer"
+sha256_universal = "79728ca89f03029fb2632d0ec9c202a0c4c55582b154649b0fe42e6340855c17"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/grooveomnidialerenterpriseedition.png"
+logo_sha256 = "19b094b091c366e314b13ce52a3bb625b7521f8ef7da2c6a49ba891cdb39a2af"
+[download_url]
+universal = "https://groove-dialer.s3.us-west-2.amazonaws.com/electron/enterprise/Groove+OmniDialer+Enterprise+Edition-26.714.810-universal-mac.zip"
+
+[version_source]
+type = "regex"
+url = "https://groove-dialer.s3.us-west-2.amazonaws.com/electron/enterprise/latest-mac.yml"
+pattern = "version:\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1
+download_url_template = "https://groove-dialer.s3.us-west-2.amazonaws.com/electron/enterprise/Groove+OmniDialer+Enterprise+Edition-{version}-universal-mac.zip"

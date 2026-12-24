@@ -1,0 +1,24 @@
+id = "basictex"
+name = "MacTeX Basic"
+bundle_id = "org.tug.mactex.basictex2026"
+install_path = "/usr/local/texlive/2026basic"
+installer_type = "pkg"
+expected_team_id = "RBGCY5RJWM"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "org.tug.mactex.basictex2026"]
+vendor = "TeX Users Group"
+category = "productivity"
+tags = ["productivity", "typesetting", "latex"]
+channel = "stable"
+
+sha256_universal = "19164fbfef08c30fd433f59203c8804abbbd685d3a344ef7f0ba8c1fd4157cb3"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/basictex.png"
+logo_sha256 = "f5ba8ec0d3dd717b92f23cedbe4e28ae8a461aa799ffbcffad29c37c629f7081"
+[download_url]
+universal = "https://mirror.ctan.org/systems/mac/mactex/mactex-basictex-20260301.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "2026"

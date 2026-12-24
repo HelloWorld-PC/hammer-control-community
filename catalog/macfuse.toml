@@ -1,0 +1,25 @@
+id = "macfuse"
+name = "FUSE for macOS"
+install_path = "/Library/Filesystems/macfuse.fs"
+installer_type = "pkg_in_dmg"
+expected_team_id = "3T5GSNBU6W"
+installed_version_key = "command"
+version_command = ["/usr/bin/defaults", "read", "/Library/Filesystems/macfuse.fs/Contents/Info.plist", "CFBundleShortVersionString"]
+vendor = "macFUSE"
+category = "utility"
+tags = ["utility", "filesystem", "system"]
+channel = "stable"
+
+bundle_id = "io.macfuse.app"
+sha256_universal = "92c21ef2db4199bcf5bddc8e6efb57b23ecb9715f74ab38cba2c77ab226d3830"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macfuse.png"
+logo_sha256 = "0af9c67412975b63942a8c29f4397d43d17e59c5d3bac8befc2f78b631170468"
+[download_url]
+universal = "https://github.com/macfuse/macfuse/releases/download/macfuse-5.5.0/macfuse-5.5.0.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/macfuse.json"
+json_pointer = "/version"

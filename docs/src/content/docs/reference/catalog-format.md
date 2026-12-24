@@ -183,6 +183,13 @@ universal = "https://example.com/App-universal.dmg"
 
 Use `universal` when one file covers both architectures. The engine prefers an exact architecture match and falls back to `universal`.
 
+When a vendor download requires a request header, add a `[download_headers]` table. Header names and values are validated by the catalog loader:
+
+```toml
+[download_headers]
+Referer = "https://www.jamovi.org/download.html"
+```
+
 Google Drive and Gemini use the Omaha update endpoint with an arm64/macOS 26 request body. Drive is universal, so that version applies across the fleet. Gemini is Apple-silicon-only and intentionally has no `x86_64` URL.
 
 ## Installed version

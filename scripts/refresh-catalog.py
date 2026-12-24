@@ -492,8 +492,14 @@ def sparkle_latest(
     return best[1], best[2], best[3]
 
 
-def download_sha256(url: str, timeout: int = 900) -> str:
-    request = urllib.request.Request(url, headers=request_headers(url))
+def download_sha256(
+    url: str,
+    timeout: int = 900,
+    headers: dict[str, str] | None = None,
+) -> str:
+    request = urllib.request.Request(
+        url, headers={**request_headers(url), **(headers or {})}
+    )
     digest = hashlib.sha256()
     with urllib.request.urlopen(request, timeout=timeout) as response:
         content_type = response.headers.get_content_type()
@@ -540,7 +546,12 @@ def refresh_sparkle_feeds(failed: set[str]) -> int:
             print(f"sparkle {app_id}: {version}")
             continue
         try:
-            digest = download_sha256(enclosure)
+            headers = data.get("download_headers") or {}
+            digest = (
+                download_sha256(enclosure, headers=headers)
+                if headers
+                else download_sha256(enclosure)
+            )
         except Exception as error:  # noqa: BLE001 - keep the rest moving
             failed.add(app_id)
             print(f"failed sparkle download {app_id}: {error}")
@@ -678,7 +689,12 @@ def refresh_vendor_json_downloads(failed: set[str]) -> int:
             if value == old_url:
                 continue
             try:
-                digest = download_sha256(value)
+                headers = data.get("download_headers") or {}
+                digest = (
+                    download_sha256(value, headers=headers)
+                    if headers
+                    else download_sha256(value)
+                )
             except Exception as error:  # noqa: BLE001 - keep the rest moving
                 failed.add(app_id)
                 print(
@@ -761,7 +777,12 @@ def refresh_regex_downloads(failed: set[str]) -> int:
             if value == old_url:
                 continue
             try:
-                digest = download_sha256(value)
+                headers = data.get("download_headers") or {}
+                digest = (
+                    download_sha256(value, headers=headers)
+                    if headers
+                    else download_sha256(value)
+                )
             except Exception as error:  # noqa: BLE001 - keep the rest moving
                 failed.add(app_id)
                 print(f"failed regex download {app_id} [{architecture}]: {error}")

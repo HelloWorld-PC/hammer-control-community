@@ -1,0 +1,25 @@
+id = "quarto"
+name = "Quarto"
+bundle_id = "org.rstudio.quarto"
+install_path = "/usr/local/bin/quarto"
+installer_type = "pkg"
+expected_team_id = "FYF2F5GFX4"
+installed_version_key = "command"
+version_command = ["/usr/local/bin/quarto", "--version"]
+vendor = "Posit"
+category = "developer_tool"
+tags = ["developer-tools", "publishing", "markdown"]
+channel = "stable"
+
+sha256_universal = "08cd08d86961d0d3af0adfa673b54924f1be9fa90d7ee2a0dbbaebe2b3857569"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/quarto.png"
+logo_sha256 = "ef176781e9cc1d077c8864f198d6644d4a894e49863e609eebe140eb2f4dd4a3"
+[download_url]
+universal = "https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.10/quarto-1.11.10-macos.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/quarto.json"
+json_pointer = "/version"

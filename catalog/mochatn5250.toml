@@ -1,0 +1,22 @@
+id = "mochatn5250"
+name = "TN5250"
+install_path = "/Applications/TN5250.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "RR9F5EPNVW"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "dk.mochasoft.tn5250"
+sha256_universal = "9dc1b9530d1686f9e8f4647ce7dd985c0972022cb672d39770e6bff463a59ea5"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mochatn5250.png"
+logo_sha256 = "2fa15411371f1ca35266e6a5c7cb62eb7a33bd0ea2f127a98777b55a5bdeb87a"
+[download_url]
+universal = "https://mochasoft.dk/tn5250.dmg.zip"
+
+[version_source]
+type = "fixed_version"
+version = "5.0"

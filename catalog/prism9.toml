@@ -1,0 +1,22 @@
+id = "prism9"
+name = "Prism 9"
+install_path = "/Applications/Prism 9.app"
+installer_type = "dmg"
+expected_team_id = "YQ2D36NS9M"
+vendor = "Unknown"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+
+bundle_id = "com.GraphPad.Prism"
+sha256_universal = "7ffedef33a7b21b78d99fe0d7cf30f3f8e372e58e0d6d3472a0fb4f9c4084cda"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prism9.png"
+logo_sha256 = "835a1306f529ca1b49c0a3ddfc913e44331d0657c2aee5a0766b73e93d584ab5"
+[download_url]
+universal = "https://cdn.graphpad.com/downloads/prism/9/InstallPrism9.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "9.5.1"

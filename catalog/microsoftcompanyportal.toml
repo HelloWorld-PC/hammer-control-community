@@ -1,0 +1,22 @@
+id = "microsoftcompanyportal"
+name = "Company Portal"
+install_path = "/Applications/Company Portal.app"
+installer_type = "pkg"
+expected_team_id = "UBF8T346G9"
+vendor = "Unknown"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+
+bundle_id = "com.microsoft.CompanyPortalMac"
+sha256_universal = "8bdc0084c29bc5898b638be1b07feb4c5c714bb90ee9bc061df3d0b19d0e3d0c"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftcompanyportal.png"
+logo_sha256 = "f027f499dbae2ef8bb35b4b2d8a91b27ec7eda23f0b1405774572485cb597880"
+[download_url]
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/CompanyPortal_5.2606.0-Upgrade.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "5.2606.0"

@@ -1,0 +1,26 @@
+id = "outputhub"
+name = "Output Hub"
+install_path = "/Applications/Output Hub.app"
+installer_type = "dmg"
+expected_team_id = "M4BQRFQ23V"
+installed_version_key = "bundle"
+vendor = "Output"
+category = "utility"
+tags = ["utility", "audio"]
+channel = "stable"
+
+bundle_id = "com.output.hub"
+sha256_universal = "c6dfd54d3fde10ef0979aeb50457faaab425a1b2257cc6274b47a3391cbee5bb"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/outputhub.png"
+logo_sha256 = "3dd91319e56a1f69a8a082b2c8cdcac87884ae44a541ef09fb75b0c948ca1eba"
+[download_url]
+universal = "https://release-builds.outputaudio.com/output-hub/Output%20Hub-3.1.1.680-mac-universal.dmg"
+
+[version_source]
+type = "regex"
+url = "https://release-builds.outputaudio.com/output-hub/latest-mac.yml"
+pattern = "Output Hub-([0-9]+(?:\\.[0-9]+)+)-mac-universal\\.dmg"
+group = 1
+download_url_template = "https://release-builds.outputaudio.com/output-hub/Output%20Hub-{version}-mac-universal.dmg"

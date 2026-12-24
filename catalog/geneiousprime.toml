@@ -1,0 +1,23 @@
+id = "geneiousprime"
+name = "Geneious Prime"
+bundle_id = "com.biomatters.Geneious"
+install_path = "/Applications/Geneious Prime.app"
+installer_type = "dmg"
+expected_team_id = "3BTDDQD3L6"
+vendor = "Biomatters"
+category = "productivity"
+tags = ["productivity", "science", "bioinformatics"]
+channel = "stable"
+
+sha256_universal = "165850f355cd5aaa017f3567db2b796efba1950a1f920bcb958834cdb8f6ec92"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/geneiousprime.png"
+logo_sha256 = "ce03da3ae2a81d71124495ac56804299d400bcc7725e66c1814711088a3e07e1"
+[download_url]
+universal = "https://assets.geneious.com/installers/geneious/release/Geneious_Prime_mac64_2027_0_2_with_jre.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/geneious-prime.json"
+json_pointer = "/version"

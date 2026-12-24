@@ -98,7 +98,6 @@
     "firefox": "firefoxpkg"
   },
   "ignore": {
-    "1password7": "superseded by 1Password 8",
     "1passwordcli": "CLI tool, not an app bundle",
     "microsoftlicenseremovaltool": "vendor removal tool, not an app",
     "microsoftonedrivereset": "vendor reset tool, not an app",

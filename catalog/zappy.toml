@@ -1,0 +1,23 @@
+id = "zappy"
+name = "Zappy"
+bundle_id = "com.blackbeltlabs.Zappy"
+install_path = "/Applications/Zappy.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "6LS97Q5E79"
+vendor = "Zapier"
+category = "utility"
+tags = ["utility", "screenshots", "sharing"]
+channel = "stable"
+
+sha256_universal = "fc838e7aec7c54ed61893b607bc7a974294ac2630975dfed47385d2b3157b9b3"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zappy.png"
+logo_sha256 = "38fec443867c4366f0efaa2a10c4c15129efa34c883f0448783262ff5f63f864"
+[download_url]
+universal = "https://zappy.zapier.com/releases/zappy_5.0.1.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/zappy.json"
+json_pointer = "/version"

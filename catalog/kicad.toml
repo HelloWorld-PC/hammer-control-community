@@ -1,0 +1,23 @@
+id = "kicad"
+name = "KiCad"
+bundle_id = "org.kicad.kicad"
+install_path = "/Applications/KiCad/KiCad.app"
+installer_type = "dmg"
+expected_team_id = "9FQDHNY6U2"
+vendor = "KiCad"
+category = "developer_tool"
+tags = ["developer-tools", "electronics", "pcb"]
+channel = "stable"
+
+sha256_universal = "1d4ee0a26649559b257616255f1efbfbf4094ebd3fe493bb72cf7a5a6a8ec742"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kicad.png"
+logo_sha256 = "7bdc27832506aea3bca78a9f5ab404b6f92e2b294d35293720694c0c76d6f558"
+[download_url]
+universal = "https://github.com/KiCad/kicad-source-mirror/releases/download/10.0.9/kicad-unified-universal-10.0.9.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/kicad.json"
+json_pointer = "/version"

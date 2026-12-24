@@ -96,7 +96,6 @@
   "ignore": {
     "1password7": "superseded by 1Password 8",
     "1passwordcli": "CLI tool, not an app bundle",
-    "googlechromecanary": "pre-release browser channel",
     "microsoftedgebeta": "pre-release browser channel",
     "microsoftedgedev": "pre-release browser channel",
     "microsoftlicenseremovaltool": "vendor removal tool, not an app",

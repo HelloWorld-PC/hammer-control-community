@@ -1,0 +1,23 @@
+id = "logitune"
+name = "Logi Tune"
+install_path = "/Applications/Logi Tune.app"
+installer_type = "pkg"
+expected_team_id = "QED4VVPZWA"
+vendor = "Logitech"
+category = "utility"
+tags = ["utility", "audio", "video"]
+channel = "stable"
+
+bundle_id = "com.logitech.logitune"
+sha256_universal = "eba67ae940c61d13d1610bee1ab603d5258e4f88976ee4df481a5063bde1f171"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/logitune.png"
+logo_sha256 = "1a5ab667056289e73df87acf31fad444fe68afed900c40a209cc6b725c6dee6d"
+[download_url]
+universal = "https://software.vc.logitech.com/downloads/tune/LogiTuneInstaller.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/logitune.json"
+json_pointer = "/version"

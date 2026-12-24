@@ -53,6 +53,7 @@ VENDOR_LOGOS = {
         "svg",
     ),
     "node-lts": ("https://cdn.simpleicons.org/nodedotjs/5FA04E", "svg"),
+    "anaconda": ("https://cdn.simpleicons.org/anaconda/44A833", "svg"),
     "aws-cli": (
         "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
         "svg",
@@ -79,6 +80,7 @@ VENDOR_LOGOS = {
 # directly; they are tools, not application bundles.
 VENDOR_ONLY = {
     "adobe-acrobat-reader",
+    "anaconda",
     "aws-cli",
     "kicad",
     "microsoftedgebeta",

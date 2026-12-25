@@ -1,0 +1,23 @@
+id = "abletonlive12trial"
+name = "Ableton Live 12 Trial"
+bundle_id = "com.ableton.live"
+install_path = "/Applications/Ableton Live 12 Trial.app"
+installer_type = "dmg"
+expected_team_id = "MWR434WD94"
+vendor = "Ableton"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "trial"
+
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/abletonlive12trial.png"
+logo_sha256 = "7a78ed6c885fd3206af3ffe2037798557f3b942837167d721f07b83d7bf09001"
+[download_url]
+universal = "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_trial_12.4.17_universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ableton-live-suite.json"
+json_pointer = "/version"
+download_url_template = "https://cdn-downloads.ableton.com/channels/{version}/ableton_live_trial_{version}_universal.dmg"

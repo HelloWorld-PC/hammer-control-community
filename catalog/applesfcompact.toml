@@ -1,0 +1,13 @@
+id = "applesfcompact"
+name = "San Francisco Compact"
+bundle_id = "com.apple.pkg.SanFranciscoCompact"
+install_path = "/Library/Fonts"
+managed_by = "softwareupdate"
+vendor = "Apple"
+category = "utility"
+tags = ["utility", "apple", "fonts"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfcompact.png"
+logo_sha256 = "12f192d54f9a20ac53f34f7476fecf62616c1cec3e6b6ed4bdf676755992c995"

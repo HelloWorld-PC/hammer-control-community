@@ -1,0 +1,22 @@
+id = "appsanywhere"
+name = "AppsAnywhere"
+bundle_id = "com.aa.uk.AppsAnywhere"
+install_path = "/Applications/AppsAnywhere/AppsAnywhere.app"
+installer_type = "pkg"
+expected_team_id = "9ZNX23CMVD"
+vendor = "AppsAnywhere"
+category = "utility"
+tags = ["utility", "education", "software"]
+channel = "stable"
+
+sha256_universal = "52d44a4377d6d79d021b5a52ce238af8f301d40b48fd55d57f0c7d1678b228d9"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/appsanywhere.png"
+logo_sha256 = "7ff615ba7a1d73d61d1a3d53342c08f508fc93603fd18a117acffdd1d220b832"
+[download_url]
+universal = "https://files.appsanywhere.com/clients/appsanywhere/mac/2.3.0/apps-anywhere-setup-InstitutionId-2.3.0.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "2.3.0"

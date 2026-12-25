@@ -1,0 +1,23 @@
+id = "adobecreativeclouddesktop"
+name = "Adobe Creative Cloud"
+bundle_id = "com.adobe.acc.AdobeCreativeCloud"
+install_path = "/Applications/Utilities/Adobe Creative Cloud/ACC/Creative Cloud.app"
+installer_type = "dmg"
+expected_team_id = "JQ525L2MZD"
+vendor = "Adobe"
+category = "utility"
+tags = ["utility", "creative-cloud"]
+channel = "stable"
+
+sha256_universal = "b863dd8bedf952e8bea7b4dbf7c8414aa81e8c5dfe17d154e0fec97f17af2280"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobecreativeclouddesktop.png"
+logo_sha256 = "02f8206921d93fcb5e3d6be3ea9176011e7448dd1d404bea5f65c72888e829f5"
+[download_url]
+universal = "https://ccmdls.adobe.com/AdobeProducts/StandaloneBuilds/ACCC/ESD/6.11.1/1.9/macarm64/ACCCx6_11_1_1_9.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/adobe-creative-cloud.json"
+json_pointer = "/version"

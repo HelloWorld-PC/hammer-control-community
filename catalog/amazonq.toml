@@ -1,0 +1,22 @@
+id = "amazonq"
+name = "Amazon Q"
+bundle_id = "com.amazon.codewhisperer"
+install_path = "/Applications/Amazon Q.app"
+installer_type = "dmg"
+expected_team_id = "94KV3E626L"
+vendor = "Amazon"
+category = "developer_tool"
+tags = ["developer-tools", "ai", "assistant"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazonq.png"
+logo_sha256 = "189e03eedb91202f0d2dde9a6e4883afba977cecf51986e1fb8cdd7e9e98fc48"
+[download_url]
+universal = "https://desktop-release.q.us-east-1.amazonaws.com/latest/Amazon%20Q.dmg"
+
+[version_source]
+type = "redirect_header"
+url = "https://github.com/aws/amazon-q-developer-cli-autocomplete/releases/latest"
+header = "location"

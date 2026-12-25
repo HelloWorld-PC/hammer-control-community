@@ -1,0 +1,24 @@
+id = "crashplan"
+name = "CrashPlan"
+bundle_id = "com.crashplan.desktop"
+install_path = "/Applications/CrashPlan.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "UGHXR79U6M"
+vendor = "CrashPlan"
+category = "utility"
+tags = ["utility", "backup"]
+channel = "stable"
+
+sha256_universal = "ad77376b25121b26e70d0a0b1628cdb7b885956c8ea19036acac65ad4b3f7506"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/crashplan.png"
+logo_sha256 = "e7c4513d32f86777c0c6aedd1d96eafe311ed50cc6f89c3166b9b4730ede7199"
+[download_url]
+universal = "https://download.crashplan.com/installs/agent/cloud/12.2.0/135/install/CrashPlan_12.2.0_135_Mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/crashplan.json"
+json_pointer = "/version"
+leading_version = true

@@ -1,0 +1,26 @@
+id = "silnite"
+name = "silnite"
+bundle_id = "co.eclecticlight.pkg.silniteInstaller"
+install_path = "/usr/local/bin/silnite"
+installer_type = "pkg_in_zip"
+expected_team_id = "QWY4LRW926"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "co.eclecticlight.pkg.silniteInstaller"]
+vendor = "Eclectic Light"
+category = "utility"
+tags = ["utility", "mac-management"]
+channel = "stable"
+
+sha256_universal = "2cf56007a9e0f4d420cc137afeb6811ded0918d74d49552e684218b7127cc976"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/silnite.png"
+logo_sha256 = "04dbaf423a7fbf10b0f41beffa433b4b441068007888a1fdeebf86594a47094f"
+[download_url]
+universal = "https://eclecticlight.co/wp-content/uploads/2023/07/silnite10.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/silnite.json"
+json_pointer = "/version"
+leading_version = true

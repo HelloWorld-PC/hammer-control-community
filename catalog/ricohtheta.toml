@@ -1,0 +1,23 @@
+id = "ricohtheta"
+name = "RICOH THETA"
+bundle_id = "com.ricoh.thetasphericalviewer"
+install_path = "/Applications/RICOH THETA.app"
+installer_type = "zip"
+expected_team_id = "5KACUT3YX8"
+vendor = "Ricoh"
+category = "utility"
+tags = ["utility", "camera", "photo"]
+channel = "stable"
+
+sha256_universal = "4c1d58b4bb1087c9129b99ac9cce1ff4cdc0439d1fa269b683b7f8b9e608f7a3"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ricohtheta.png"
+logo_sha256 = "e66ff79a06ef26a32af6469fc5dedbdf26d19a205607c86f4581bc8c1d9f9f3b"
+[download_url]
+universal = "https://theta360-statics.s3.amazonaws.com/app/viewer/SphericalViewerUpdate/RICOH%20THETA.3.21.0.app.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ricoh-theta.json"
+json_pointer = "/version"

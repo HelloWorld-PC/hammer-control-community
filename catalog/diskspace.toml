@@ -8,6 +8,7 @@ expected_team_id = "JME5BW3F3R"
 installed_version_key = "command"
 version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.scriptingosx.diskspace"]
 vendor = "Scripting OS X"
+homepage_url = "https://github.com/scriptingosx/diskspace"
 category = "utility"
 tags = ["utility", "cli", "disk"]
 channel = "stable"

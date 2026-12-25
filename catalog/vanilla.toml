@@ -4,6 +4,7 @@ install_path = "/Applications/Vanilla.app"
 installer_type = "dmg"
 expected_team_id = "Z4JV2M65MH"
 vendor = "Matthew Palmer"
+homepage_url = "https://matthewpalmer.net/vanilla/"
 category = "utility"
 tags = ["utility", "menu-bar", "productivity"]
 channel = "stable"

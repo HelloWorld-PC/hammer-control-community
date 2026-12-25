@@ -4,6 +4,7 @@ install_path = "/Applications/AntConc.app"
 installer_type = "dmg"
 expected_team_id = "28C42U4N5U"
 vendor = "Laurence Anthony"
+homepage_url = "https://www.laurenceanthony.net/software/antconc/"
 category = "productivity"
 tags = ["productivity", "research", "linguistics"]
 channel = "stable"

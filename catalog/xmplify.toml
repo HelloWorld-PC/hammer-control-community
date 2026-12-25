@@ -8,7 +8,9 @@ expected_team_id = "KK854LLJJ7"
 min_os = "12.0"
 blocking_processes = ["Xmplify"]
 vendor = "Moso"
+homepage_url = "https://xmplifyapp.com/"
 category = "developer_tool"
+channel = "stable"
 tags = ["developer-tools", "xml", "editor"]
 install_mode = "update_only"
 

@@ -7,7 +7,9 @@ expected_team_id = "MM65S3L4NG"
 
 blocking_processes = ["Sonic Pi"]
 vendor = "Sonic Pi"
+homepage_url = "https://sonic-pi.net/"
 category = "developer_tool"
+channel = "stable"
 tags = ["developer-tools", "music", "coding"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sonic-pi.png"

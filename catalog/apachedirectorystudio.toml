@@ -4,6 +4,7 @@ install_path = "/Applications/ApacheDirectoryStudio.app"
 installer_type = "dmg"
 expected_team_id = "2GLGAFWEQD"
 vendor = "Apache Software Foundation"
+homepage_url = "https://directory.apache.org/studio/"
 category = "developer_tool"
 tags = ["developer-tools", "ldap", "directory"]
 channel = "stable"

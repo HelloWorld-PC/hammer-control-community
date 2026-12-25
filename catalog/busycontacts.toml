@@ -4,6 +4,7 @@ install_path = "/Applications/BusyContacts.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "N4RA379GBW"
 vendor = "BusyMac"
+homepage_url = "https://www.busymac.com/busycontacts/index.html"
 category = "productivity"
 tags = ["productivity", "contacts", "crm"]
 channel = "stable"

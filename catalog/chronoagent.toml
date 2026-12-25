@@ -7,7 +7,9 @@ expected_team_id = "9U697UM7YX"
 
 blocking_processes = ["ChronoAgent"]
 vendor = "Econ Technologies"
+homepage_url = "https://www.econtechnologies.com/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "backup", "sync"]
 install_mode = "update_only"
 

@@ -4,6 +4,7 @@ install_path = "/opt/vagrant"
 installer_type = "pkg_in_dmg"
 expected_team_id = "D38WU7D763"
 vendor = "HashiCorp"
+homepage_url = "https://www.vagrantup.com/"
 category = "developer_tool"
 tags = ["developer-tools", "virtualization"]
 channel = "stable"

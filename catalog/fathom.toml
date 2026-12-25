@@ -9,18 +9,18 @@ min_os = "12.0"
 self_updating = true
 blocking_processes = ["Fathom"]
 vendor = "Fathom Video"
+homepage_url = "https://fathom.video/"
 category = "productivity"
+channel = "stable"
 tags = ["productivity", "meetings", "recording", "ai"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fathom.png"
 logo_sha256 = "714ea01615bf3940de1c22bf4641e744583ad08bae047f123e8545b82f478099"
-sha256_arm64 = "f9c3c7398b5a74849b999a57ecde3ab00b16c9ce5d0aed091ce85329ca6e7e7b"
-sha256_x86_64 = "53a03743cc96896648b82b75da44e2c13df0d2c37330d9e267d3a87b3f52d4fe"
+sha256_arm64 = "52cde7601e54637f72c2c9221201415ce9175c06f16bee00381ba854aba8a8d8"
 last_verified_at = "2026-12-21"
 
 [download_url]
-arm64 = "https://electron-update.fathom.video/download/file/Fathom-darwin-arm64-3.16.0.dmg"
-x86_64 = "https://electron-update.fathom.video/download/file/Fathom-darwin-x64-3.16.0.dmg"
+arm64 = "https://electron-update.fathom.video/download/file/Fathom-darwin-arm64-3.17.0.dmg"
 
 [version_source]
 type = "vendor_json"

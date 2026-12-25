@@ -7,6 +7,7 @@ expected_team_id = "FYF2F5GFX4"
 installed_version_key = "command"
 version_command = ["/usr/local/bin/quarto", "--version"]
 vendor = "Posit"
+homepage_url = "https://www.quarto.org/"
 category = "developer_tool"
 tags = ["developer-tools", "publishing", "markdown"]
 channel = "stable"

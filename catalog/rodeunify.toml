@@ -4,6 +4,7 @@ install_path = "/Applications/RODE UNIFY.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "Z9T72PWTJA"
 vendor = "RØDE"
+homepage_url = "https://rode.com/en/apps/unify"
 category = "utility"
 tags = ["utility", "audio", "podcast"]
 channel = "stable"

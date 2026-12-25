@@ -4,6 +4,7 @@ install_path = "/Applications/BusyCal.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "N4RA379GBW"
 vendor = "BusyMac"
+homepage_url = "https://busymac.com/busycal/index.html"
 category = "productivity"
 tags = ["productivity", "calendar"]
 channel = "stable"

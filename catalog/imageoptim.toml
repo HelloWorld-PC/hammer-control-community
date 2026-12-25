@@ -4,6 +4,7 @@ install_path = "/Applications/ImageOptim.app"
 installer_type = "tar"
 expected_team_id = "59KZTZA4XR"
 vendor = "ImageOptim"
+homepage_url = "https://imageoptim.com/mac"
 category = "utility"
 tags = ["utility", "images", "compression"]
 channel = "stable"

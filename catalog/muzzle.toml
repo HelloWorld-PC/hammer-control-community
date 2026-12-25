@@ -8,7 +8,9 @@ expected_team_id = "49EYHPJ4Q3"
 self_updating = true
 blocking_processes = ["Muzzle"]
 vendor = "Incident57"
+homepage_url = "https://muzzleapp.com/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "notifications", "privacy"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/muzzle.png"

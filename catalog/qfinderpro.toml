@@ -4,6 +4,7 @@ install_path = "/Applications/Qfinder Pro.app"
 installer_type = "pkg_in_dmg"
 expected_team_id = "JY5JM7GXQJ"
 vendor = "QNAP"
+homepage_url = "https://www.qnap.com/en/utilities#utliity_5"
 category = "utility"
 tags = ["utility", "nas", "network"]
 channel = "stable"

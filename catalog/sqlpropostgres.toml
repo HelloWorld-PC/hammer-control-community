@@ -4,6 +4,7 @@ install_path = "/Applications/SQLPro for Postgres.app"
 installer_type = "dmg"
 expected_team_id = "LKJB72232C"
 vendor = "Hankinsoft"
+homepage_url = "https://www.macpostgresclient.com/SQLProPostgres"
 category = "developer_tool"
 tags = ["developer-tools", "database", "postgresql"]
 channel = "stable"

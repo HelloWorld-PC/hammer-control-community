@@ -4,6 +4,7 @@ install_path = "/Applications/Logi Tune.app"
 installer_type = "pkg"
 expected_team_id = "QED4VVPZWA"
 vendor = "Logitech"
+homepage_url = "https://www.logitech.com/en-us/video-collaboration/software/logi-tune-software.html"
 category = "utility"
 tags = ["utility", "audio", "video"]
 channel = "stable"

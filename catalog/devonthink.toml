@@ -4,6 +4,7 @@ install_path = "/Applications/DEVONthink.app"
 installer_type = "zip"
 expected_team_id = "679S2QUWR8"
 vendor = "DEVONtechnologies"
+homepage_url = "https://www.devontechnologies.com/apps/devonthink"
 category = "productivity"
 tags = ["productivity", "documents", "knowledge-management"]
 channel = "stable"

@@ -6,6 +6,7 @@ expected_team_id = "3T5GSNBU6W"
 installed_version_key = "command"
 version_command = ["/usr/bin/defaults", "read", "/Library/Filesystems/macfuse.fs/Contents/Info.plist", "CFBundleShortVersionString"]
 vendor = "macFUSE"
+homepage_url = "https://macfuse.github.io/"
 category = "utility"
 tags = ["utility", "filesystem", "system"]
 channel = "stable"

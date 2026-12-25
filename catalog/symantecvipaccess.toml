@@ -4,6 +4,7 @@ install_path = "/Applications/VIP Access.app"
 installer_type = "pkg_in_dmg"
 expected_team_id = "9PTGMPNXZ2"
 vendor = "Broadcom"
+homepage_url = "https://vip.symantec.com/"
 category = "security_agent"
 tags = ["security", "mfa", "otp"]
 channel = "stable"

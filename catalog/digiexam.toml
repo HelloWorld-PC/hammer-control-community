@@ -4,6 +4,7 @@ install_path = "/Applications/Digiexam.app"
 installer_type = "dmg"
 expected_team_id = "73T9H7VE4P"
 vendor = "Unknown"
+homepage_url = "https://www.digiexam.com/"
 category = "utility"
 tags = ["utility"]
 channel = "stable"

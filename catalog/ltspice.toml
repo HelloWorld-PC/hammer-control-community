@@ -4,6 +4,7 @@ install_path = "/Applications/LTspice.app"
 installer_type = "pkg"
 expected_team_id = "6ZM4J3A422"
 vendor = "Analog Devices"
+homepage_url = "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
 category = "utility"
 tags = ["utility", "electronics", "simulation"]
 channel = "stable"

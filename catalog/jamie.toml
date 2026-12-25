@@ -4,6 +4,7 @@ install_path = "/Applications/Jamie.app"
 installer_type = "dmg"
 expected_team_id = "88YHHX72GQ"
 vendor = "Jamie"
+homepage_url = "https://www.meetjamie.ai/"
 category = "utility"
 tags = ["utility", "ai", "meeting-notes"]
 channel = "stable"

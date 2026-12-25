@@ -5,6 +5,7 @@ install_path = "/Applications/IK Product Manager.app"
 installer_type = "pkg_in_dmg"
 expected_team_id = "S78FW55573"
 vendor = "IK Multimedia"
+homepage_url = "https://www.ikmultimedia.com/products/productmanager/"
 category = "utility"
 tags = ["utility", "audio", "music"]
 channel = "stable"
@@ -14,6 +15,9 @@ last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ikproductmanager.png"
 logo_sha256 = "6ac0eabfd273cc70663858741ae1df7190a9756e17c2f05a9fe03362dec2ac03"
+[download_headers]
+Referer = "https://www.ikmultimedia.com/"
+
 [download_url]
 universal = "https://g1.ikmultimedia.com/plugins/ProductManager/ik_product_manager_1.1.16.dmg"
 

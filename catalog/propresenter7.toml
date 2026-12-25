@@ -4,7 +4,8 @@ install_path = "/Applications/ProPresenter.app"
 installer_type = "zip"
 expected_team_id = "97GAAZ6CPX"
 vendor = "Renewed Vision"
-category = "presentation"
+homepage_url = "https://renewedvision.com/propresenter/"
+category = "productivity"
 tags = ["presentation", "worship", "media"]
 channel = "stable"
 

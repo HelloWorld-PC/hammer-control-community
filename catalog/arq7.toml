@@ -4,7 +4,7 @@ install_path = "/Applications/Arq.app"
 installer_type = "pkg"
 expected_team_id = "48ZCSDVL96"
 vendor = "Haystack Software"
-category = "backup"
+category = "utility"
 tags = ["backup", "cloud"]
 channel = "stable"
 

@@ -4,6 +4,7 @@ install_path = "/Applications/i1Profiler/i1Profiler.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "2K7GT73B4R"
 vendor = "X-Rite"
+homepage_url = "https://www.xrite.com/service-support/product-support/formulation-and-qc-software/i1profiler"
 category = "utility"
 tags = ["utility", "color", "calibration"]
 channel = "stable"

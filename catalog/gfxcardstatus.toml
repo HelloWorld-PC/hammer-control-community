@@ -7,7 +7,9 @@ expected_team_id = "LF22FTQC25"
 
 blocking_processes = ["gfxCardStatus"]
 vendor = "Cody Krieger"
+homepage_url = "https://gfx.io/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "gpu", "menu-bar"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gfxcardstatus.png"

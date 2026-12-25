@@ -8,7 +8,9 @@ expected_team_id = "YDJAW5GX9U"
 self_updating = true
 blocking_processes = ["MIDI Monitor"]
 vendor = "Snoize"
+homepage_url = "https://www.snoize.com/MIDIMonitor/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "audio", "midi"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/midi-monitor.png"

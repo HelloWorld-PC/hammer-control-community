@@ -4,6 +4,7 @@ install_path = "/Applications/FxFactory.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "AZLNLGPTT3"
 vendor = "Noise Industries"
+homepage_url = "https://fxfactory.com/"
 category = "productivity"
 tags = ["productivity", "video", "plugins"]
 blocking_processes = ["FxFactory", "Final Cut Pro", "Motion"]

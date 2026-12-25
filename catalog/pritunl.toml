@@ -5,6 +5,7 @@ installer_type = "pkg_in_zip"
 expected_team_id = "U22BLATN63"
 pkg_receipt_id = "com.pritunl.pkg.Pritunl"
 vendor = "Pritunl"
+homepage_url = "https://client.pritunl.com/"
 category = "security_agent"
 tags = ["security", "vpn", "networking"]
 channel = "stable"

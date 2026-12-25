@@ -4,6 +4,7 @@ install_path = "/Applications/Droplr.app"
 installer_type = "dmg"
 expected_team_id = "MZ25PHMY7Y"
 vendor = "Droplr"
+homepage_url = "https://droplr.com/"
 category = "utility"
 tags = ["utility", "file-sharing", "screenshots"]
 channel = "stable"

@@ -7,7 +7,9 @@ expected_team_id = "E8K89CXZE7"
 
 blocking_processes = ["Aleph One"]
 vendor = "Aleph One"
+homepage_url = "https://alephone.lhowon.org/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "game", "open-source"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aleph-one.png"

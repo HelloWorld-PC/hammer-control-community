@@ -4,6 +4,7 @@ install_path = "/Applications/NoMachine.app"
 installer_type = "pkg_in_dmg"
 expected_team_id = "493C5JZAGR"
 vendor = "NoMachine"
+homepage_url = "https://www.nomachine.com/"
 category = "remote_access"
 tags = ["remote-access", "vnc", "desktop"]
 channel = "stable"

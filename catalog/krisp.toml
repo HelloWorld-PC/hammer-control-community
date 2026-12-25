@@ -4,6 +4,7 @@ install_path = "/Applications/krisp.app"
 installer_type = "pkg"
 expected_team_id = "U5R26XM5Z2"
 vendor = "Krisp"
+homepage_url = "https://krisp.ai/"
 category = "utility"
 tags = ["utility", "audio", "noise-cancellation"]
 channel = "stable"

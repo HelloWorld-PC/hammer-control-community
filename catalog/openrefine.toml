@@ -4,6 +4,7 @@ install_path = "/Applications/OpenRefine.app"
 installer_type = "dmg"
 expected_team_id = "P7W52F7J7L"
 vendor = "OpenRefine"
+homepage_url = "https://openrefine.org/"
 category = "developer_tool"
 tags = ["developer-tools", "data-cleaning"]
 channel = "stable"

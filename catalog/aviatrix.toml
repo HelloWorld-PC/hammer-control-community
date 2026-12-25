@@ -4,6 +4,7 @@ install_path = "/Applications/Aviatrix VPN Client.app"
 installer_type = "pkg"
 expected_team_id = "32953Z7NBN"
 vendor = "Aviatrix"
+homepage_url = "https://docs.aviatrix.com/docs/enterprise/latest/guides/uservpn/user-vpn-client-download"
 category = "remote_access"
 tags = ["remote-access", "vpn", "security"]
 channel = "stable"

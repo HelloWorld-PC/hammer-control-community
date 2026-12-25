@@ -4,7 +4,7 @@ install_path = "/Applications/IBM Aspera.app"
 installer_type = "pkg"
 expected_team_id = "PETKK2G752"
 vendor = "IBM"
-category = "file_transfer"
+category = "utility"
 tags = ["file-transfer", "enterprise"]
 channel = "stable"
 

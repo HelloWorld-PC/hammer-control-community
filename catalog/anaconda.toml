@@ -7,6 +7,7 @@ expected_team_id = "Z5788K4JT7"
 installed_version_key = "command"
 version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.anaconda.pkg.prepare_installation"]
 vendor = "Anaconda"
+homepage_url = "https://www.anaconda.com/"
 category = "developer_tool"
 tags = ["developer-tools", "python", "data-science"]
 channel = "stable"

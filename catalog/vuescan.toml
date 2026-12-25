@@ -7,7 +7,9 @@ expected_team_id = "5D5BXT9KP5"
 
 blocking_processes = ["VueScan"]
 vendor = "Hamrick Software"
+homepage_url = "https://www.hamrick.com/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "scanner", "drivers"]
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vuescan.png"
 logo_sha256 = "347e5fa005cbc996b0cc0c29d049a3d5a90c0b26888a35b0f60d7de7d1a527a1"

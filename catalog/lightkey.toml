@@ -4,6 +4,7 @@ install_path = "/Applications/Lightkey.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "9466VHH352"
 vendor = "Lightkey"
+homepage_url = "https://lightkeyapp.com/"
 category = "productivity"
 tags = ["productivity", "writing", "autocomplete"]
 blocking_processes = ["Lightkey", "Lightkey Graphics and Media", "Lightkey Networking", "Lightkey Web Content"]

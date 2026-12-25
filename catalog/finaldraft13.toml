@@ -1,0 +1,22 @@
+id = "finaldraft13"
+name = "Final Draft 13"
+bundle_id = "com.finaldraft.finaldraft.v13"
+install_path = "/Applications/Final Draft 13.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "7XUZ8R5736"
+vendor = "Final Draft"
+category = "productivity"
+tags = ["productivity", "screenwriting"]
+channel = "stable"
+
+sha256_universal = "6be3b16e7cb3920423a54dca4a5cdb4500b54ae9d4cee0be729280bf47d1d43c"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft13.png"
+logo_sha256 = "8fd21dce6f6ff2496fc17dadd649d272e5bf841fead4d64a0519071419e6f12a"
+[download_url]
+universal = "https://www.finaldraft.com/downloads/finaldraft1351Mac.zip"
+
+[version_source]
+type = "fixed_version"
+version = "13.5.1"

@@ -1,0 +1,22 @@
+id = "firecutfordavinciresolve"
+name = "FireCut for DaVinci Resolve"
+bundle_id = "ai.firecut.dr"
+install_path = "/Applications/FireCut for DaVinci Resolve.app"
+installer_type = "dmg"
+expected_team_id = "7ASRSVAEMS"
+vendor = "FireCut"
+category = "productivity"
+tags = ["productivity", "video", "plugin"]
+channel = "stable"
+
+sha256_arm64 = "89097c4e1adf4f4cddd72c08ed9f9abc367bb735e6d4b68986b2abce3bd4d162"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firecutfordavinciresolve.png"
+logo_sha256 = "83f2516eb93b5544bbfef3f3e318e34cbc5e3fcd2e0ca588ef7420007d407eb8"
+[download_url]
+arm64 = "https://davinci-dl.firecut.ai/FireCut_DR_Dist/v4_3_3/FireCut.for.DaVinci.Resolve.v4_3_3.arm64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "4.3.3"

@@ -1,0 +1,25 @@
+id = "cloudya"
+name = "Cloudya"
+bundle_id = "X26F74J8TH.net.nfon.app.cloudya"
+install_path = "/Applications/Cloudya.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "X26F74J8TH"
+vendor = "NFON"
+category = "communication"
+tags = ["communication", "voip", "phone"]
+channel = "stable"
+
+sha256_universal = "b3e42e2a2744772a30b633c428a3995a32ddfadbd237be369ef896ba9f928b25"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cloudya.png"
+logo_sha256 = "bcf39c5e479dafa955f6aacf8db11928a8054c7e2e4fc2bd4790ff5b850ac3f1"
+[download_url]
+universal = "https://cdn.cloudya.com/cloudya-2.4.0-mac.zip"
+
+[version_source]
+type = "regex"
+url = "https://www.nfon.com/de/service/downloads"
+pattern = "cloudya-([0-9.]+)-mac\\.zip"
+group = 1
+download_url_template = "https://cdn.cloudya.com/cloudya-{version}-mac.zip"

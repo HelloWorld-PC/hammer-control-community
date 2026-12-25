@@ -1,0 +1,25 @@
+id = "flowjo"
+name = "FlowJo 11"
+bundle_id = "com.flowjo.flowjo"
+install_path = "/Applications/FlowJo 11.app"
+installer_type = "dmg"
+expected_team_id = "C79HU5AD9V"
+vendor = "BD Biosciences"
+category = "productivity"
+tags = ["productivity", "science", "research", "biology"]
+channel = "stable"
+
+sha256_arm64 = "b68d1cda9cf3b0f5195f6981927cd30cc1b98c41df0779253853adc8242a57b9"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flowjo.png"
+logo_sha256 = "2020c8664945fa2063e6cb6378af7b5bcbde4243ecb339c7c2375328e1824645"
+[download_url]
+arm64 = "https://downloads.bdaccessportal.com/v11/mac/arm64/FlowJo-11.3.0-arm64.dmg"
+
+[version_source]
+type = "regex"
+url = "https://www.flowjo.com/flowjo/download"
+pattern = "FlowJo-([0-9.]+)-arm64\\.dmg"
+group = 1
+download_url_template = "https://downloads.bdaccessportal.com/v11/mac/arm64/FlowJo-{version}-arm64.dmg"

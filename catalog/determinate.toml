@@ -1,0 +1,24 @@
+id = "determinate"
+name = "Determinate"
+bundle_id = "systems.determinate.Determinate"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "systems.determinate.Determinate"]
+expected_team_id = "X3JQ4VPJZ6"
+vendor = "Determinate Systems"
+category = "developer_tool"
+tags = ["developer-tools", "nix", "package-manager"]
+channel = "stable"
+
+sha256_universal = "082afd1f0028902bf7a8027bdf7754e5bb20b554ab29ab40fd373d0256f0ae99"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/determinate.png"
+logo_sha256 = "24b16e7dad5bf03a448846ce6d4a4eb91b4e2575702bca60965f2405d651dfcd"
+[download_url]
+universal = "https://install.determinate.systems/determinate-pkg/tag/v3.26.0/Universal"
+
+[version_source]
+type = "fixed_version"
+version = "3.26.0"

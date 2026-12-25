@@ -1,0 +1,23 @@
+id = "garminexpress"
+name = "Garmin Express"
+bundle_id = "com.garmin.renu.client"
+install_path = "/Applications/Garmin Express.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "72ES32VZUA"
+vendor = "Garmin"
+category = "utility"
+tags = ["utility", "device-management", "gps"]
+channel = "stable"
+
+sha256_universal = "c331a1884f59c5fb045d825c53f2f2eb6540bae1b807d8af362903bbb87e8355"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/garminexpress.png"
+logo_sha256 = "d038c2f0afcc9703db7e58c86799a2362828dce46424eb1cf3598f64fd9258da"
+[download_url]
+universal = "https://download.garmin.com/omt/express/GarminExpress.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/garmin-express.json"
+json_pointer = "/version"

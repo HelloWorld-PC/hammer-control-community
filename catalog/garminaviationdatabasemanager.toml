@@ -1,0 +1,22 @@
+id = "garminaviationdatabasemanager"
+name = "Garmin Aviation Database Manager"
+bundle_id = "com.garmin.avndbmanager"
+install_path = "/Applications/Garmin Aviation Database Manager.app"
+installer_type = "pkg"
+expected_team_id = "72ES32VZUA"
+vendor = "Garmin"
+category = "utility"
+tags = ["utility", "aviation", "database"]
+channel = "stable"
+
+sha256_universal = "4b256ca989d2343242b6a7e9ba438af01c3ba2892976ea36745a879013bf9b98"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/garminaviationdatabasemanager.png"
+logo_sha256 = "1ce4298e7c731aa7f3cd9887af7b26ef231aaa9fcb96b3b6d854613e4cda0eca"
+[download_url]
+universal = "https://static.garmin.com/apps/fly/files/desktop/mac/electron/24.2.14/garminAvnDbManagerSetup_24.2.14.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "24.2.14"

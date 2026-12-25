@@ -1,0 +1,22 @@
+id = "dragonframe5"
+name = "DragonFrame 5"
+bundle_id = "com.dzed.Dragonframe5"
+install_path = "/Applications/Dragonframe 5/Dragonframe 5.app"
+installer_type = "pkg"
+expected_team_id = "PG7SM8SD8M"
+vendor = "DZED Systems"
+category = "productivity"
+tags = ["productivity", "animation", "video"]
+channel = "stable"
+
+sha256_universal = "84053f5c99b5bf2fde2751189efcd5c6132668cc8e7ce0c9a215173362e32bd5"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dragonframe5.png"
+logo_sha256 = "2e994b5510b44b6ae51298711f4a40d77bb7a1801ada808e2968a05fdcf1fa34"
+[download_url]
+universal = "https://www.dragonframe.com/download/Dragonframe_5.2.8.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "5.2.8"

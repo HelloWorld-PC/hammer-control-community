@@ -1,0 +1,24 @@
+id = "ecosiabrowser"
+name = "Ecosia Browser"
+bundle_id = "org.ecosia.browser"
+install_path = "/Applications/Ecosia Browser.app"
+installer_type = "dmg"
+expected_team_id = "33YMRSYD2L"
+vendor = "Ecosia"
+category = "browser"
+tags = ["browser", "privacy", "environment"]
+channel = "stable"
+
+sha256_arm64 = "599432dd01168ff95f3f33b8a4b2c3af720e6d33d22307cef6273ff0864e3645"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ecosiabrowser.png"
+logo_sha256 = "781fe8139d02745f06862c6eee53b3ffe9c583e1297f72b51c82889382454c17"
+[download_url]
+universal = "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.9/EcosiaBrowser-159.3.8154.9_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=733a08b5fd289c1b1a5af1d89f8bb339%2F20261225%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261225T165527Z&X-Amz-SignedHeaders=host&X-Amz-Signature=41249fd8ea636015e55b7789bf314478329726749e317d29d3d511b148f7076a"
+
+[version_source]
+type = "vendor_json"
+url = "https://ams.ecosia-browser.net/api/getLatest/144548e4-670e-46ef-be30-8d14ad305f19/mac/?update=false&channelprofilename=PROD&arch=x64"
+json_pointer = "/Version"
+download_url_pointer = "/LocationUri"

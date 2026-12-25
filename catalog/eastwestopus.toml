@@ -1,0 +1,27 @@
+id = "eastwestopus"
+name = "Opus"
+bundle_id = "com.eastwest.Opus"
+install_path = "/Applications/East West/Opus.app"
+installer_type = "pkg_in_zip"
+installed_version_key = "command"
+version_command = ["/usr/bin/defaults", "read", "/Applications/East West/Opus.app/Contents/Info.plist", "CFBundleShortVersionString"]
+expected_team_id = "TWK4WE76V9"
+vendor = "EastWest Sounds"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+sha256_universal = "e46118341c2a4fdf3765000500a834b7bd577c5e3af5c6ee4b87efe56a17d542"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eastwestopus.png"
+logo_sha256 = "22ef01f4d4ef88b49e66b859f22a0b2fc20f8804aab8a7f266fe3d859f83155f"
+[download_url]
+universal = "https://software.soundsonline.com/Products/OPUS/Opus_1.6.7_Mac.zip"
+
+[version_source]
+type = "regex"
+url = "https://s3.amazonaws.com/ic-resources/products/OPUS.xml"
+pattern = "<version>([0-9.]+)</version>"
+group = 1
+download_url_template = "https://software.soundsonline.com/Products/OPUS/Opus_{version}_Mac.zip"

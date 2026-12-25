@@ -1,0 +1,22 @@
+id = "examplify"
+name = "Examplify"
+bundle_id = "ES.Examplify"
+install_path = "/Applications/Examplify.app"
+installer_type = "dmg"
+expected_team_id = "5P9D4ESR3W"
+vendor = "ExamSoft"
+category = "productivity"
+tags = ["productivity", "education", "exams"]
+channel = "stable"
+
+sha256_arm64 = "d5bd8d4ea39ddde19b68be571b65dbf3d408a3c73dad69d1d6935048ec3c860f"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/examplify.png"
+logo_sha256 = "60668b6bbf79aa113832e671418260bee56bf654bc0db824b9e095e724a1baae"
+[download_url]
+arm64 = "https://releases.examsoft.com/Examplify/3.12.0/Examplify_3.12.0-arm64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.12.0"

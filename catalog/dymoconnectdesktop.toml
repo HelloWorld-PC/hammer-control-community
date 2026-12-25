@@ -1,0 +1,25 @@
+id = "dymoconnectdesktop"
+name = "DYMO Connect"
+bundle_id = "com.dymo.dymo-connect"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.dymo.dymo-connect"]
+expected_team_id = "N3S6676K3E"
+vendor = "DYMO"
+category = "utility"
+tags = ["utility", "printer", "label"]
+channel = "stable"
+
+sha256_arm64 = "5b3b201c99235aadc6178f0dd0dae30d6edb64e7cef6e1de5faa875c5fb5967b"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dymoconnectdesktop.png"
+logo_sha256 = "a5d4749df051a4b535a11d95319bd74de43ec573155cf5904f4c3f01b76976ef"
+[download_url]
+arm64 = "https://dymoreleasecontent.blob.core.windows.net/dymo-release/DCDMAC/DCDMac1.6.1.4-Arm64.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/dymo-connect.json"
+json_pointer = "/version"

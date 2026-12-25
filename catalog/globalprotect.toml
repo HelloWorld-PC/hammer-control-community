@@ -1,0 +1,22 @@
+id = "globalprotect"
+name = "GlobalProtect"
+bundle_id = "com.paloaltonetworks.GlobalProtect.client"
+install_path = "/Applications/GlobalProtect.app"
+installer_type = "pkg"
+expected_team_id = "PXPZ95SK77"
+vendor = "Palo Alto Networks"
+category = "security_agent"
+tags = ["security", "vpn", "networking"]
+channel = "stable"
+
+sha256_universal = "826c42e66db054e76473d1c6d465625ee6cbc79c266065f99edd2f2ff0b5d612"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/globalprotect.png"
+logo_sha256 = "bd79bf0e0d5fb58608ecbe636d515f6f4c37641a3ba4da026e5649418e6a7c59"
+[download_url]
+universal = "https://pan-gp-client.s3.amazonaws.com/6.4.0-129/GlobalProtect.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "6.4.0-129"

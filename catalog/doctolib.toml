@@ -1,0 +1,25 @@
+id = "doctolib"
+name = "Doctolib"
+bundle_id = "com.doctolib.pro.desktop"
+install_path = "/Applications/Doctolib.app"
+installer_type = "dmg"
+expected_team_id = "84K7XVJ72Q"
+vendor = "Doctolib"
+category = "productivity"
+tags = ["productivity", "healthcare"]
+channel = "stable"
+
+sha256_arm64 = "648039a763cc42266a402af1834a12a19e3ae2a5da5a07c24ff175ff68566481"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/doctolib.png"
+logo_sha256 = "37dbd88630017229520e18c44702fb4d8633c9c70ff96a053804582fb4823948"
+[download_url]
+arm64 = "https://ddv-install.doctolib.fr/latest/DoctolibProDesktop-2.135.0-mac-arm64.dmg"
+
+[version_source]
+type = "regex"
+url = "https://ddv-install.doctolib.fr/latest/latest-mac.yml"
+pattern = "version:\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1
+download_url_templates = { arm64 = "https://ddv-install.doctolib.fr/latest/DoctolibProDesktop-{version}-mac-arm64.dmg" }

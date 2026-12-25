@@ -80,7 +80,11 @@
     "zoompresence": "zoomrooms",
     "zoomrooms": "zoomrooms",
     "archiwareb2go": "archiwarep5",
-    "archiwarepst": "archiwarep5"
+    "archiwarepst": "archiwarep5",
+    "globalprotect62": "globalprotect",
+    "globalprotect63": "globalprotect",
+    "globalprotect64": "globalprotect",
+    "cluefull": "cluefull"
   },
   "duplicate_of": {
     "audacity3": "audacity4",
@@ -138,7 +142,8 @@
     "blackhole2ch": "blackhole-2ch",
     "blackhole64ch": "blackhole-64ch",
     "boxtools": "box-tools",
-    "burpsuitecommunityedition": "burp-suite"
+    "burpsuitecommunityedition": "burp-suite",
+    "dymoconnectdesktop": "dymo-connect"
   },
   "bundle_ids": {
     "blender": "org.blenderfoundation.blender",

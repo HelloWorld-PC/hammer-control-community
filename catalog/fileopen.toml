@@ -1,0 +1,24 @@
+id = "fileopen"
+name = "FileOpen"
+bundle_id = "com.fileopen.client.FileOpenDC.trace.pkg"
+install_path = "/usr/local"
+installer_type = "pkg_in_dmg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.fileopen.client.FileOpenDC.trace.pkg"]
+expected_team_id = "U89NDV68NZ"
+vendor = "FileOpen"
+category = "utility"
+tags = ["utility", "pdf", "adobe"]
+channel = "stable"
+
+sha256_universal = "debde4b5c68ff39dd3b82753f58aa9be2d9f20a6ef61f5e785ec607ac90e3b25"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fileopen.png"
+logo_sha256 = "c14880efca69f9d64a0950be277b4891b077ccf1d7aa6878eff58bfd5ac735b5"
+[download_url]
+universal = "https://plugin.fileopen.com/current-mac/FileOpenInstaller.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.0.990"

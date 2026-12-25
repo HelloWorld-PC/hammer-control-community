@@ -1,0 +1,24 @@
+id = "firecutforpremierepro"
+name = "FireCut for Premiere Pro"
+bundle_id = "com.firecut.base"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.firecut.base"]
+expected_team_id = "7ASRSVAEMS"
+vendor = "FireCut"
+category = "productivity"
+tags = ["productivity", "video", "plugin"]
+channel = "stable"
+
+sha256_universal = "885b198cdc8861aa30d2b0aeb43bf8107154606c45026747faedc124206bd2c3"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firecutforpremierepro.png"
+logo_sha256 = "782bfd94d57bfaf88cdad9c335ea846cfd83e701ceeed2936efd2edf16afdea1"
+[download_url]
+universal = "https://pp-dl.firecut.ai/FireCut_PP_Dist/FireCut_v1.2.41.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.2.41"

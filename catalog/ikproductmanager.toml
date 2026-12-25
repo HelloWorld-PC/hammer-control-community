@@ -1,0 +1,23 @@
+id = "ikproductmanager"
+name = "IK Product Manager"
+bundle_id = "com.ikmultimedia.productmanager"
+install_path = "/Applications/IK Product Manager.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "S78FW55573"
+vendor = "IK Multimedia"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+sha256_universal = "8240a9bd17f60442caa028fe827ce584a21ff9a2239829a97ed5f0f57eee82f9"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ikproductmanager.png"
+logo_sha256 = "6ac0eabfd273cc70663858741ae1df7190a9756e17c2f05a9fe03362dec2ac03"
+[download_url]
+universal = "https://g1.ikmultimedia.com/plugins/ProductManager/ik_product_manager_1.1.16.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/ik-product-manager.json"
+json_pointer = "/version"

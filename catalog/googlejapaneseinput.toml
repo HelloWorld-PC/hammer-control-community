@@ -1,0 +1,24 @@
+id = "googlejapaneseinput"
+name = "GoogleJapaneseInput"
+bundle_id = "com.google.inputmethod.Japanese"
+install_path = "/usr/local"
+installer_type = "pkg_in_dmg"
+installed_version_key = "command"
+version_command = ["/usr/bin/defaults", "read", "/Library/Input Methods/GoogleJapaneseInput.app/Contents/Info.plist", "CFBundleShortVersionString"]
+expected_team_id = "EQHXZ8M8AV"
+vendor = "Google"
+category = "utility"
+tags = ["utility", "keyboard", "input-method"]
+channel = "stable"
+
+sha256_universal = "e3c407dad204e24318e74b371d2d4ba32b60dd2f7d710a35e2c6e014473800a4"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/googlejapaneseinput.png"
+logo_sha256 = "16aa7af9dc038b2a48c54192c49b6268645f90be8e2f9969cc5df3b72b9e4ca2"
+[download_url]
+universal = "https://dl.google.com/japanese-ime/latest/GoogleJapaneseInput.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.34.6260"

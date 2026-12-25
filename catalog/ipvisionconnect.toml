@@ -1,0 +1,22 @@
+id = "ipvisionconnect"
+name = "ipvision Connect"
+bundle_id = "com.telepo.softphone"
+install_path = "/Applications/Dstny.app"
+installer_type = "dmg"
+expected_team_id = "5RLWBLKGL2"
+vendor = "ipvision"
+category = "communication"
+tags = ["communication", "voip", "softphone"]
+channel = "stable"
+
+sha256_universal = "8021f0b673f7203912d2389b7221d0a641ed08e92487a45fc724bc8580312599"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ipvisionconnect.png"
+logo_sha256 = "db1505f778cb6cce9b874568dfc894081f96e42a4069abff428f4a2a4c2035dd"
+[download_url]
+universal = "https://my.ipvision.dk/connect/dstny_dk_6_0_1_9479_osx_release.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "6.0.1.9479"

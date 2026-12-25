@@ -1,0 +1,22 @@
+id = "guardianbrowser"
+name = "Guardian Browser"
+bundle_id = "com.proctoru.guardian-browser"
+install_path = "/Applications/Guardian Browser.app"
+installer_type = "dmg"
+expected_team_id = "7TCATJSU2Y"
+vendor = "Guardian"
+category = "browser"
+tags = ["browser", "privacy", "security"]
+channel = "stable"
+
+sha256_arm64 = "e503bf393d42927085f1e072075213aba8d66886a0a69957537595bd1991bbd3"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/guardianbrowser.png"
+logo_sha256 = "fb2f84033d41b733a78a8c9f6b440f2d8c9a555f9b763dd17047c528735e8dc3"
+[download_url]
+arm64 = "https://production-archimedes-secure-browser-artifacts.s3.amazonaws.com/latest/mac-arm64/guardian-browser-arm64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "5.0.0"

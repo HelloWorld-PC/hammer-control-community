@@ -16031,6 +16031,42 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "golang",
+        "name": "GoLang",
+        "bundle_id": "org.golang.go",
+        "install_path": "/usr/local/go",
+        "version_source": {
+          "type": "regex",
+          "url": "https://go.dev/dl/",
+          "pattern": "go([0-9.]+)\\.darwin-arm64\\.pkg",
+          "group": 1,
+          "download_url_template": "https://go.dev/dl/go{version}.darwin-arm64.pkg"
+        },
+        "download_url": {
+          "arm64": "https://go.dev/dl/go1.27.5.darwin-arm64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/go/bin/go",
+          "version"
+        ],
+        "sha256_arm64": "43fef1a7f943c66f787a6faa68e63214c8b7005fe68545fc98316150dd1dc2f8",
+        "blocking_processes": [],
+        "vendor": "Google",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/golang.png",
+        "logo_sha256": "dceb9ae29807833140a65319c73e6491adb03e090a7e87e3823b9454c35c3e60",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "language",
+          "compiler"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "gonhanh",
         "name": "Gõ Nhanh",
         "bundle_id": "org.gonhanh.GoNhanh",
@@ -16284,6 +16320,103 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "googlejapaneseinput",
+        "name": "GoogleJapaneseInput",
+        "bundle_id": "com.google.inputmethod.Japanese",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.34.6260"
+        },
+        "download_url": {
+          "universal": "https://dl.google.com/japanese-ime/latest/GoogleJapaneseInput.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/bin/defaults",
+          "read",
+          "/Library/Input Methods/GoogleJapaneseInput.app/Contents/Info.plist",
+          "CFBundleShortVersionString"
+        ],
+        "sha256_universal": "e3c407dad204e24318e74b371d2d4ba32b60dd2f7d710a35e2c6e014473800a4",
+        "blocking_processes": [],
+        "vendor": "Google",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/googlejapaneseinput.png",
+        "logo_sha256": "16aa7af9dc038b2a48c54192c49b6268645f90be8e2f9969cc5df3b72b9e4ca2",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "keyboard",
+          "input-method"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "googlesoftwareupdate",
+        "name": "Install Google Software Update",
+        "bundle_id": "com.google.pkg.Keystone",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.3.19.240"
+        },
+        "download_url": {
+          "universal": "https://dl.google.com/mac/install/googlesoftwareupdate.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "EQHXZ8M8AV",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.google.pkg.Keystone"
+        ],
+        "sha256_universal": "08f94b5056bd8045387d1db5e1e6710a76279b018a37b796921ba8f8949b4513",
+        "blocking_processes": [],
+        "vendor": "Google",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/googlesoftwareupdate.png",
+        "logo_sha256": "e73322e45ee3dd600c3b397821ffc39c171bd200e70bc1c5b1bee00c383f46e2",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "google",
+          "updater"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "gosign",
+        "name": "GoSign-Desktop",
+        "bundle_id": "it.infocert.desktop.gosign",
+        "install_path": "/Applications/GoSign-Desktop.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.0.1"
+        },
+        "download_url": {
+          "universal": "https://rinnovofirma.infocert.it/gosign/download/darwin/latest/"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "QC25859FX9",
+        "sha256_universal": "77d63984ac57aca219df6b5637d4af9612e301e8f60b3d1002b0f33dddbab379",
+        "blocking_processes": [],
+        "vendor": "Infocert",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gosign.png",
+        "logo_sha256": "80c523c37329c6c9cdf2be4b1ac7309033b2f238caf5c345ea050aba8090aeb1",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "pdf",
+          "signature"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "gotiengviet",
         "name": "GoTiengViet",
         "bundle_id": "com.trankynam.GoTiengViet",
@@ -16339,6 +16472,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "gotowebinar",
+        "name": "GoTo",
+        "bundle_id": "com.logmein.goto",
+        "install_path": "/Applications/GoTo.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "4.21.0"
+        },
+        "download_url": {
+          "arm64": "https://goto-desktop.goto.com/GoTo-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "GFNFVT632V",
+        "sha256_arm64": "86d4bab611c2571790d7715e764ef80b6a14c6f545d71510a1ddce5bec62d20e",
+        "blocking_processes": [],
+        "vendor": "GoTo",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gotowebinar.png",
+        "logo_sha256": "4ed33460af265831e07982f6eeedd89ab71f58e3abe877e9ca037ddd46be20c5",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "meetings",
+          "webinar"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "gpg-suite",
@@ -16587,6 +16748,34 @@
         "last_verified_at": "2026-12-22"
       },
       {
+        "id": "grasshopper",
+        "name": "Grasshopper",
+        "bundle_id": "com.grasshopper.ghclient",
+        "install_path": "/Applications/Grasshopper.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.1.1"
+        },
+        "download_url": {
+          "universal": "https://dl.grasshopper.com/Grasshopper.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "KD6L2PTK2Q",
+        "sha256_universal": "086c45aea44b276c21d66286fc88b33316a795a633d79c145d2fd3458ce22db5",
+        "blocking_processes": [],
+        "vendor": "McNeel",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/grasshopper.png",
+        "logo_sha256": "15b0639c202d2d0d14344bb3d779de0443a9801a2733b889defcdd4a56bafde6",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "education",
+          "programming"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "greenfoot",
         "name": "Greenfoot",
         "bundle_id": "org.greenfoot.Greenfoot",
@@ -16714,6 +16903,34 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "guardianbrowser",
+        "name": "Guardian Browser",
+        "bundle_id": "com.proctoru.guardian-browser",
+        "install_path": "/Applications/Guardian Browser.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "5.0.0"
+        },
+        "download_url": {
+          "arm64": "https://production-archimedes-secure-browser-artifacts.s3.amazonaws.com/latest/mac-arm64/guardian-browser-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7TCATJSU2Y",
+        "sha256_arm64": "e503bf393d42927085f1e072075213aba8d66886a0a69957537595bd1991bbd3",
+        "blocking_processes": [],
+        "vendor": "Guardian",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/guardianbrowser.png",
+        "logo_sha256": "fb2f84033d41b733a78a8c9f6b440f2d8c9a555f9b763dd17047c528735e8dc3",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "privacy",
+          "security"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "gyazo",
         "name": "Gyazo",
         "bundle_id": "com.gyazo.mac",
@@ -16743,6 +16960,35 @@
         ],
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "gyazogif",
+        "name": "Gyazo GIF",
+        "bundle_id": "com.gyazo.mac",
+        "install_path": "/Applications/Gyazo.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/gyazo.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://files.gyazo.com/setup/Gyazo-11.4.0.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "9647Y3B7A4",
+        "sha256_universal": "dd5d66f47ce51d8ed572d26aa38eb3263283507679d5b3a12ed93af56fc4ff47",
+        "blocking_processes": [],
+        "vendor": "Nota",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gyazogif.png",
+        "logo_sha256": "ea5501ee0b1fff7ec95051498713e665c69b40b18d33eaef7f38308753050693",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "screenshots",
+          "gif"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "halloy",
@@ -16924,6 +17170,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-17"
+      },
+      {
+        "id": "harmonysase",
+        "name": "Check Point SASE",
+        "bundle_id": "com.safervpn.osx.smb",
+        "install_path": "/Applications/Check Point SASE.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "13.4.0"
+        },
+        "download_url": {
+          "universal": "https://static.perimeter81.com/agents/mac/CheckPoint_SASE_13.4.0.15622.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "924635PD62",
+        "sha256_universal": "3f148938672db7dae80ed5ceddbc185f966c6cbfa38b775fd2dc1aa0be217bf2",
+        "blocking_processes": [],
+        "vendor": "Check Point",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/harmonysase.png",
+        "logo_sha256": "54268bde5adaa3f26bec16e8e97dfecd03d9f4c66f511010a4428b215c010c94",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn",
+          "networking"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "harper-desktop",
@@ -17558,6 +17832,34 @@
         "last_verified_at": "2026-12-22"
       },
       {
+        "id": "hudlsportscode",
+        "name": "Hudl Sportscode",
+        "bundle_id": "com.hudl.Sportscode64",
+        "install_path": "/Applications/Hudl Sportscode.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "12.95.0"
+        },
+        "download_url": {
+          "universal": "https://sportscode64-updates.s3.amazonaws.com/PublicReleaseDmgs/HudlSportscode-12.95.0.dmg.zip"
+        },
+        "installer_type": "app_in_dmg_in_zip",
+        "expected_team_id": "4M6T2C723P",
+        "sha256_universal": "89e20a0c2b9b6a506e83e5c4b66d7f7e237ac6790ca671cf1e5acd26060b0354",
+        "blocking_processes": [],
+        "vendor": "Hudl",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hudlsportscode.png",
+        "logo_sha256": "d384a79d56a8b3de59926a76676e319d429eb9354f3f29690e45eb2820c9fdbb",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "sports",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "hype",
         "name": "Tumult Hype",
         "bundle_id": "com.tumult.Hype4",
@@ -17891,6 +18193,35 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "igv",
+        "name": "IGV",
+        "bundle_id": "org.broad.igv.ui.Main",
+        "install_path": "/Applications/IGV_2.19.9.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/igv-desktop.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://data.broadinstitute.org/igv/projects/downloads/2.19/IGV_MacApp_2.19.9.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "R787A9V6VV",
+        "sha256_universal": "364ec8692ee0c0fed026281f747f00ef6f23a9b7c5ac4a8e1a7ecb16cc72600a",
+        "blocking_processes": [],
+        "vendor": "Broad Institute",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/igv.png",
+        "logo_sha256": "33d62b94c8a6f7ff6bdeef2e4986c701ca9274dcdf15579d6d397079e7c36586",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "science",
+          "bioinformatics"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "iina",
         "name": "IINA",
         "bundle_id": "com.colliderli.iina",
@@ -17920,6 +18251,35 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "ikproductmanager",
+        "name": "IK Product Manager",
+        "bundle_id": "com.ikmultimedia.productmanager",
+        "install_path": "/Applications/IK Product Manager.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ik-product-manager.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://g1.ikmultimedia.com/plugins/ProductManager/ik_product_manager_1.1.16.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "S78FW55573",
+        "sha256_universal": "8240a9bd17f60442caa028fe827ce584a21ff9a2239829a97ed5f0f57eee82f9",
+        "blocking_processes": [],
+        "vendor": "IK Multimedia",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ikproductmanager.png",
+        "logo_sha256": "6ac0eabfd273cc70663858741ae1df7190a9756e17c2f05a9fe03362dec2ac03",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "iloader",
@@ -18435,6 +18795,42 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "installomator_theile",
+        "name": "Installomator",
+        "bundle_id": "com.scriptingosx.Installomator",
+        "install_path": "/usr/local/Installomator",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/Installomator/Installomator/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/Installomator/Installomator/releases/download/v10.10/Installomator-10.10.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "JME5BW3F3R",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.scriptingosx.Installomator"
+        ],
+        "sha256_universal": "d2250bb935b787ba3c0bad46858c7799c1f00b7db014d31ea07d8df573215ed2",
+        "blocking_processes": [],
+        "vendor": "Installomator",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/installomator_theile.png",
+        "logo_sha256": "0fc48242562804f7d6d2beb4918aadd146794bfa36365ad160da4420e17ff34e",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mac-management",
+          "automation"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "installomatormate",
         "name": "InstallomatorMate",
         "bundle_id": "nu.hennig.InstallomatorMate",
@@ -18620,6 +19016,62 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "ipswupdater",
+        "name": "IPSW Updater",
+        "bundle_id": "org.freegeek.IPSW-Updater",
+        "install_path": "/Applications/IPSW Updater.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2026.9.11-1"
+        },
+        "download_url": {
+          "universal": "https://ipsw.app/download/IPSWUpdater-v202609111.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "YRW6NUGA63",
+        "sha256_universal": "9359200daf74f5dac011d17bfcea05e6a3cbc388c9bb7dc143271292134c3144",
+        "blocking_processes": [],
+        "vendor": "Free Geek",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ipswupdater.png",
+        "logo_sha256": "89bd7508b7ca386c3ca99cea8b0bd82c61442ae1c2e3b8062627d597221d70a4",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apple",
+          "firmware"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "ipvisionconnect",
+        "name": "ipvision Connect",
+        "bundle_id": "com.telepo.softphone",
+        "install_path": "/Applications/Dstny.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "6.0.1.9479"
+        },
+        "download_url": {
+          "universal": "https://my.ipvision.dk/connect/dstny_dk_6_0_1_9479_osx_release.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5RLWBLKGL2",
+        "sha256_universal": "8021f0b673f7203912d2389b7221d0a641ed08e92487a45fc724bc8580312599",
+        "blocking_processes": [],
+        "vendor": "ipvision",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ipvisionconnect.png",
+        "logo_sha256": "db1505f778cb6cce9b874568dfc894081f96e42a4069abff428f4a2a4c2035dd",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "voip",
+          "softphone"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "iriunwebcam",
         "name": "IriunWebcam",
         "bundle_id": "com.iriun.macwebcam",
@@ -18649,6 +19101,34 @@
           "video"
         ],
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "isadora",
+        "name": "Isadora",
+        "bundle_id": "com.troikatronix.isadora",
+        "install_path": "/Applications/Isadora 4/Isadora.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "4.5.1"
+        },
+        "download_url": {
+          "universal": "https://troikatronix.com/files/isadoramac-451f00-std.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "Q5V96MD6S6",
+        "sha256_universal": "adf88e414fb45ffd527e4b8f341f4c0ebfa07f6119fa85160339299d5f100adf",
+        "blocking_processes": [],
+        "vendor": "TroikaTronix",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/isadora.png",
+        "logo_sha256": "5f42d1d123aa5cd05275f96dd50c5939a06c4d58557b5575429665bce706e961",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "media",
+          "interactive"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "isixdicomviewer",
@@ -18865,6 +19345,41 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "jamf-cli",
+        "name": "jamf-cli",
+        "bundle_id": "com.jamf.concepts.jamf-cli",
+        "install_path": "/usr/local/bin/jamf-cli",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/Jamf-Concepts/jamf-cli/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/Jamf-Concepts/jamf-cli/releases/download/v1.40.0/jamf-cli-1.40.0.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "483DWKW443",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/bin/jamf-cli",
+          "--version"
+        ],
+        "sha256_universal": "8ef8bac84726bd593f5828d455092912518502597396bf62287feddff0f67d42",
+        "blocking_processes": [],
+        "vendor": "Jamf",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamf-cli.png",
+        "logo_sha256": "ab330ac54941a4d0af9d388b03ec664edb9c258b3cae85ab6cef6c4c9fd59a83",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "cli",
+          "mac-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "jamfblueshift",
         "name": "Blueshift",
         "bundle_id": "com.jamf.blueshift",
@@ -18948,6 +19463,40 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "jamfconnectlogin",
+        "name": "Jamf Connect Login",
+        "bundle_id": "com.jamf.connect.login",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.15.0"
+        },
+        "download_url": {
+          "universal": "https://files.jamfconnect.com/JamfConnect.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "483DWKW443",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.jamf.connect.login"
+        ],
+        "sha256_universal": "3d9b0344d5b53239c3cc1161243d71634947e34d14afa72f1e00f2d65121b41a",
+        "blocking_processes": [],
+        "vendor": "Jamf",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfconnectlogin.png",
+        "logo_sha256": "334e190f04f4af77b2eae359d7823ea2a138e6d0abdd3ea66adba6a7020197f9",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "identity",
+          "mac-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "jamfcpr",
@@ -19944,6 +20493,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "kalturacapture",
+        "name": "KalturaCapture",
+        "bundle_id": "com.electron.kalturacapture",
+        "install_path": "/Applications/KalturaCapture.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "5.2.3"
+        },
+        "download_url": {
+          "universal": "https://cdnapisec.kaltura.com/content/static/classroom/v5.2.3/KalturaCapture_5.2.3.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "X8RDCFJK95",
+        "sha256_universal": "303bb24807a07b1e6df1618f40ba0fa2f8e0c66498994c61ca7640efb6bf022e",
+        "blocking_processes": [],
+        "vendor": "Kaltura",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kalturacapture.png",
+        "logo_sha256": "2902d3f34a12d25fb5d4ff471c2e6566b630f6c6b446f7e4742932ef2ea375b8",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "video",
+          "screen-recording"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "kap",
@@ -21007,6 +21584,34 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "labchartreader8",
+        "name": "LabChart Reader",
+        "bundle_id": "com.ADInstruments.LabChartReader",
+        "install_path": "/Applications/LabChart 8 Reader/LabChart Reader.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "8.1.30"
+        },
+        "download_url": {
+          "universal": "https://cdn.adinstruments.com/Installers/mac/LabChartReader_8.1.30.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "M74NZ7VL2C",
+        "sha256_universal": "3361dd77e1464e2371641f106a1d1066dde785fcf8ca62dbbcbba2bb1cce103e",
+        "blocking_processes": [],
+        "vendor": "ADInstruments",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/labchartreader8.png",
+        "logo_sha256": "5f6913e5f1a48af38b69088e364b4c69c063e92968fcd468294601dcecc16d13",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "science",
+          "data-analysis"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "label-live",
         "name": "Label LIVE",
         "bundle_id": "com.semireg.LabelLIVE",
@@ -21270,6 +21875,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "lcadvancedvpnclient",
+        "name": "LANCOM Advanced VPN Client",
+        "bundle_id": "com.ncp-e.ncpmon",
+        "install_path": "/Applications/LANCOM Advanced VPN Client.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "4.74"
+        },
+        "download_url": {
+          "universal": "https://ftp.lancom.de/LANCOM-Releases/LC-VPN-Client/LC-Advanced-VPN-Client-macOS-474-Rel-x86-64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "LL3KBL2M3A",
+        "sha256_universal": "1e83c26f3d6a76742ca5019c1410ff7fbda4f15c08f23fbd71d12997fe524e9b",
+        "blocking_processes": [],
+        "vendor": "LANCOM Systems",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lcadvancedvpnclient.png",
+        "logo_sha256": "ea39120e163925c65cc8b5b9edf0bc4908a5ad0304abfa70987533371a3da5d5",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn",
+          "networking"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "ledger-wallet",
@@ -21706,6 +22339,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-22"
+      },
+      {
+        "id": "livereplayer",
+        "name": "LiveReplayer",
+        "bundle_id": "com.fsm.mac.LiveReplayer",
+        "install_path": "/Applications/LiveReplayer.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.11.7"
+        },
+        "download_url": {
+          "universal": "https://s3-eu-west-1.amazonaws.com/fsm-livereplayer/update/stable/packages/LiveReplayer-1.11.7.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "2H7P9E934F",
+        "sha256_universal": "bdbcc9f45bb1c773f70377f6a41944264d36e9be5e2e1272f66703aedb79c4ed",
+        "blocking_processes": [],
+        "vendor": "LiveReplayer",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/livereplayer.png",
+        "logo_sha256": "94429aaa89a4e9b534e88d48ef2a6e2fd96b5cd34d137e6f8c4221f1ac43610d",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "video",
+          "presentation"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "llama",
@@ -41557,6 +42218,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-25T17:01:35.230323Z",
-  "ml_dsa_65": "d50e2b006dd98879081a86821757e4172725f26bf8f550373d6e879fd7b211f6f86f7bd3da0885872618826442fd52c9fae0fd2585cc4c60a47e00ec1095197419c76d7ffffb1559eb474915e10618576e054ca62a5e13e8151b780a5f81f892e3b7fd0d24bbd357bd329f742d8dde09549141d5b69f31ae482df08def2136125837c83e3b3b1ffb4edd39e4c7fcfd8837d5485333ab8363181517d4ae53343089a2b044eb73777a429bc26057e5d1c9c7dfc715c3f03edabd2fa9153899680fffb12f026cd7d2068fa06b31adcf6c9c55df3e271dc9c4b6004976d459f465f4142798669ef9d7303ff332403991bca47dc3586a70b62f797e8bc7a345f0b93a8044584bdf633f14c858cf08e41f9d2a511791acf6e88c76ccce730004b097c87827fb75fdf671a187c2458fc2b989d0fbd7d58baef8d897ba7b7e37c2bb606a659a2f26a56eacb62d0f3f074c40ecb190704ee46fc4db2b33607331c13e6b2492ba5945d3e542f65e19592628527edf574ee994d0dca8d2d777394100e00fe7c1aa407fb98cc71c2e2df6090578f48a2e6bf78990c4fb5a59dcf132b345e5e64fe3c9b9170f333991beb4ee74dc9efcf00aeca8ac5e6ac5479d90c85be0cb4d5c5d2e6b482b2f65a433df5805be32a9b5aac5a29f768026e1b0afcf2b963b4f7d2f29f6814231390e2f1cb1cdbd7e23bfc77e61c430377472a496eab1af5ad0ce0e911071c497c560e1c933a9084d6edce0785b371354dd1b1231986aeda78ca79871803129629e14de2ea8f37487bc7ecbf946ac329dd324be9f686216e9ca371c48d295b41fefb47af261c2e0246b385182b49cc64a5ccc0d0b6d10a68397b7414549b7767a50bdd55347292c56e551b62caeeef88dbe7652eb99e3ac254139e463058ba9852a0bd0b090e01a90bbd2c069a12d8b35c866893e9cd186c3cbf29efc1ccccb22bd5f6b527359e97d2da175a341bd6e52008824522367ecc5a5c995d591c511c686fdcb755c3c8492dd4d8bdf38fd2403752f27b4c05463a0687e86332a7f8e20205302c58840efd7d2c050973ff2ab184369c2f90bbffce7d562fbde6c95aa2670207f10842be93245946c92885355af30c2e219e8037f5551357262f5953f7a87c91260f3c49353ee94afdca58b84e71db35702171ee8e476542e3bbca8dfae467567c11fa1afb2766a5cbccdbd1d2002367c560f4f4a78530e0399d34fa0abc5e5ee47505ad3fbecdcbc1af2f04eb9a47b44a418a3c4d9b7e77d8ca42b6f7fe18ab598784e4ee6731758ffe5455d6434005ef26bc82e16ba592162a74c3683d6c6641c35b446092f4b4c5df92c5cb94dd20394e30e1f03f7917db37d7188423382de73be763c0941fd32f6890454be4c2b8f2f3b2f6b2401e3f0dfee8a18237a96a38882ffbc1978f248095c3bd7bc36dda0f9f065688821fd1b0c1d95808bd0b3e6a97aa770b46fb2fc3f0d7cbe0ec1ccc66abe10779f7cb3cc607c7b8fbb341b62acfad9d3e5efdab7d33447560947e550598b89832894c343d036e0459dd9b8ae6a5d9f7738da180a9c7cfd2546f606784669a8ec67a88a09c7214302bb391f4b7e988928f5d4f0a80241c34103c3b5081ada8d27d8d51dbe51858ef8a38d2040cf711b62b2aa455f9e59540c6530a2b3c82a8222c5376289c062eed0a5b07ab603c468c2ae08a1d4b1eadb00fc770af878f3d2201dcfbaa550906f9be34740536bbd52314edb5246ccf2f51065841897b9413775a477c4a979c1e3eb26bed664504e2f6ea31c08efdcc4e14bdb158a4abc23277462b5b604ff2330b3a9ae6027e300811150ff3e96bf60028204f7269a6e1757d08f1773a540281d3a64de7344159857859a8e9d5ce0940b1ae6c896287129a710c2b23029a5e36aa2c4017afff4adfc7e5485ad67cb274ccc0ec2a07ead41a286b144e4b421628d2c7fa019ceb61740606181f998838ece1091ad6bae7e2888e3c98a95ddded30f9f2a28518e37063b27061d31a28c67180a84fc17139b93709b413c1a9bc0f744b31085660799af070fd6e550339b8bdf5126f42e083d0a5da3cb4939b22464fc90290314c6f60da1da664d7f5f130c073259931fe80c61ce5c8fd24340a1e425875dc6ac3d974d174cba24c229fc48fe513b76c5bda7267f3cd4aaf7f43c5f5b563480d7920d1a7ebbcb3cbf6ceea632ecc65d4bb7d83c7feab6636038e8efd44d72c69a4786059edd533c7b7e8a3a5a0f7fa92dd02aa252d49bfa66f8bbeb39252cd4b66a33714e9cb88fe9dc130f653c8c4e985dd640fda00632cc66e25ed319bd2610d121f8f563eec1bb8b47dbb5cb8b11013197cab65a7d0983301c675b9f0100a7c18d0bf20818a8fc40c808eccb605aec2b242f1c5da16f583e088f0faf0ad77059e621afc7598898e45ab853941030d16106f75e85013fdb3a1bd4fdc647d95d1d4e85a9a4fed4416fdb439fc9977e4e18993edccde094ad76fbcd4d1194be3f04bcac1bb04900b95236eda8c174a055a7cd35f361708b511d0de7851b18a2b78fc4766ef2857928794c36e1599780b25af3b2d3de846fbdbc397ccffa4fdca0ee002f985fb3bd1424700d2994a18e2bd1c3fd2ba05981997b82f6e6aa0b3e5289e6b727484b5009f2432da5152f86f7c0ca450c790629e27d917e31f3b278b1490e3fb9ced8db3ee7af40c042ef780635ef8a6fce449ad5bc552220c7fa79c885ed6d832503e427af474fef1ef81f6ef70f141fea99760c22c3fd1de154109f4d13a39b0ac7ebb22762dd76b49784763c26ed78544b52ea4cefa89b67582f9ca5cf3de43c38b93efe181ef0b64df0d9cbb51b086ba1c14fb7d9fb3ff53af5d342aab03726eb15fc612c8d477b6bf5d7f6db81d3ed42d190216bd7987ed8ce117cbd242f860e8bd86029433a771234b6cdca9e55de6b9cce0691506d2b4395a1095b9fef1c29dbba3eeef682e1ae74966c8b72a5428b127e8b666f68cb6e3946f222abeeed3512a955f548479c9d02c84ce509f84bced310ff5a730c66fe23754b2e943c601df7d7e1722d62aa27a95651ba935ea63f6121faa7237658054ca16a372f80c086eaee45ba413fe010041e31cad33eb82a6bcd7387bd45facac93de590ae63d60ba89cc15befd3a3247f73bee7e90608bc4b798215b85cabd16e3d3b4696c2412adba1d59ca6c3c9b05a6c294c57c5d4a0818184215dd246a2b3be3e6c4532a3bb51c1bcde3d4316ad6d321d9b9b48cce371debedbebfcffe1a54cd7f4815153630475669e02cff048cceafcf9de788378853dd949134d036a5a7de5a1ccf7d6f741b17c16e7c33301e286e6d26c32a2edf3cf14b308b84b4c6fd145cd33cfe2b3bc67f398c05f73c0647db82e5c473ffcd2ec2d29e94a7fdb7c6b1f9ffdea6b17bb6c8ccbf127459940809a9ba87e197589318a1b45712f83a2122221582cd254bbceedd5196497b429665bbd3c218b1c9824d7678392b6fe0309c5eee2168fcc620b53ffa3cbb211651544dd7ed97db868b16140fce6b37ebef399a0b1adf10de15d57b9f6a36ac18c5d5f9733c66d47d1fd8d315630d0c35dadce40c31a0c9295fc1e4a7e0ae4035871a267b2eca8b0429a48898803e702d199c067e13af1a1380acd923859f9ed777344ed912a7db9ef25c2028a14ef74827c941b33387a30c2c2933be977e7c042cd24ffd88fa2b48ac27359b3cfa49d5015bb4605f23e33aca9f7b69ab2e58d22d1c81504bd1beae9c1c4e04518d33134a0f0de6fb930323faaa268f7d469521b98b73a0d983e70f1b30d75bcdaec3d120616eb0e6555bd5c737cbac64cfe8c26c7f1dd0a50221580e4ce209819ace2797d670a3a3aa4039fb1580b0c6409fec0a3209c6efe29bd5f077d0bca34ad0d242d8eae91f410c4be355a8768c42fe42b2fe283f0617f1d1b1fbb7c077085fefacd865a0f1d91da9f42f1af21422c0c816aa74173a53cc532a3173a932b316edde8624ef51c7c993ddf85e13cc8b94b0e6fcfb8cdb7b00f15dee8333b16b28b6dd3c101a0efbfbf33ce2d195309bdbccfdb8336f3a7cadf18211923c4915619fcebc3a2ccf1d79b1968551db54b0c20990d47e8cb6d6745bd206944c9775aa2e9af3cb33348b4006be1498a3d6591bdb14e62546b5009bff31f6b28f43f0078eb231d1ff3ad0668e32d00d9ebe18151c2676dabf170891b5b0898b43359a6cc85007fb2c1b7a872ab67c86488998338333b846772cb99084fed629e7363c9ee76570e93e41c2abc629f93641ef251e892859567f6784b6ddb2ed0373f6e25c1f3c6cbefc7f49512b5eb2c91b4dc7830a8668a964f71bc7c0ef9c18dbece7dc4a30333db0a17eb1e9211634ed3540152c81d43a61bef9f02a50e236ef285d01b1ad7b5327a578d134d75d96cd658110687676d753a4d47914fb7e8ffef79a00aa6be8b0a901d20407d24c22733c807cc2bd9e4a0ebd9dce020f33614b29ecf76a0fcb637e8228d0ccd1150f672fe271909b12c45b908826773d8309b0cb4fed6f6cdfe91e6709ea5b24aac53904ed3eaaf6cfc59806687237500754342c96cb379ac3faf02bf93a35407357adaeff96c7eb8bfdde2ea4e506875a2d0d6d7f9637689c4d954649ea5b4b7bfcbce00000000000000000000000000000000000000060d161b1b24"
+  "generated_at": "2026-12-25T17:35:05.469994Z",
+  "ml_dsa_65": "56d8de9c1564bfc4145d7713d6f5532b7c0b7f81ce0ed2e5327af5d828e4d9b84a9ab393d4e64e9cca7a7e79241813ae4d6670d20ea14246e9709b176b9399a4a565919004bb74a1182221a70d528d1a3eb20e9a302b973b652777ecf6b268f166bc3792fe436f09d899bc77fe7edaa7f8d050f572d60bae2c062473032a7b228f73814cc610ed1c502a648cb352f0f06cf5eaeaa2c8387eb4f667246c833e43e19d2de17bad07f7529d018b9960040fa3440a10599d868761d670fdc26ebd5deed0080a7afbd74e3bb897eb92f59ac4b979d212e28230ad3b93f0fdf15463a518b7785af60236c6905cf5d1cb35651ee89d8eaefdc2149de15ac227617ad00ad3f99e22aa27ad0ce672207b0d751a7bbecf2a6596a929e346809168a55e6b54e5c7b5a8df85ebea6fd1717be74732d4c6c47553b75c8fb4e39d3e88c96722a8fd578ef336fabe686f4eb7fb95a78969c158b0333189bf248b0f6a7ec4e03fd4b9f7ff71bc2b8ceeda493f0e0603f3be564f955feec2ae154c06b4f3f5d85ba935e3dffdd349137a441ced8a6b60eab3d03390e3b3d7337fce4faac24e0568624415de134a1efc5ba0895e44556c6b66a195e29b19c98603dcfa088864fdcbc9b7df1d462e6454b342537d70816094040209d7eddf25ecc063907148b0c52c2bce40a7a6870cdcaf62370fd27e084b0fb4331f32325d832bc527cf8dbf03f57f00505abb105b7c034db7099a6fe550f090c5e5d638cc9e45a80688564613e99631be66113371d48640efc6f3658f0e6d35eec30c6d163b0141b61203882d486e9fdf4521aeeab5a92d82efc0fde8df235d29cd8d43f3bd7548bda5f97b2e5a17aa566effb3add981457fc1fb2b54cb7ddb112f675b2be948f1ba86bbea61ebc0186bb0e1b5fcee146a69f7e184296d561aa36e99a4959a3a4793ec99bc2cc76854e9a49fc1d9f39f76434898db3d8cab2f9dbbb26e058f2e39e0bc35e757de6336a90cd9f735a54e3a43f8394a4e38ee739904a0c40f47425dd73a72b1f4205027547d2e216ee326d50c897eaffda01d904023691998876163d8be00b563034165dd6b1cb9e558849fe33f57158c556764bfcd753bdc0b233138c4cde44aa6e463c4bfbb4e581dca6da589112662db5e023252ffb1fc760f9cf6f03ea9f3aee62bfc9ead78216456274b14cc5e00d8862787a2a57c903de94728419fedcb8d2ba416bb84d2bbdb5e2fd67f44add32eb2a8192732a2d98e47eedb7ac1dc6cf381158ab24e99ce2d4b0d082601dd9e99cd50bd708dd21c2fc5968b97c177fa198726a37652498a4f4bd3ff160510dae39f996f2280dc229dcbcb7a164ed7bf35202d9e027486f1a4d9d1a48778bb2f9b05f3096014112eba083ef68308d2c2732b23fe38df0e919917159873424b363d129326ce773c8fe5d7730aee3680bc5cb67601e3f8c48fc1e47c351185bd87e3e9749160e1b7e8f8a7a411ac9d3686e2a6ec8b4ad1e69574827852cc4c6d11a4524d38f7da23003e7dc4ee4247099ec873379273f369d1c0a325251ad64a922308a296c389ca71c1e48d0e710b07f8ee19c4ee3f3ad1d9928380016af699185139513a1f1ee5859c90e00f539af34a7fa71ca4cda77df5e58b1296c6cb36792eebf179a567c65025ef25d06a74590b44bbaed3e62007caf553a8ced9672e2efa5b216e039d55b85337521c9786960aec11c9b34deb50ea5463d7fd00cd59940b0c51b048f4de72b142524139127be2e12d2c8ab96328a1d0a2480845e92b77d34a36b5f700b09160859afec5acc9917383cab7922f03e8e04cb66e635b7eb2f66ee43b9a1131e2eaf1031be0ead4f7b92afdb43d160949a411da0b66d461db1eeb06fa5a771cf7c114ba0aebb95f3bb8659bbd6274132619d68225386847355066d2748a43d1be7457ab78741af78d6f59544f89692dc021847b567e820fa9ec484837cf36f7071999e89b6447a440e7515dabe0b568d91262fb8942d19061df6c558758bd8fd3f816ff50188f6c542ceac6121adcdbff8849770fa123b8e22ae52ccd60adeeee9418db6de1334c518b35c9ad53bee614db83cb0acccfa716f82956a548271cbf2d0888d5ed4d043ca27ba4a8455649c01ed275759d59513e4be3e34efd13602a4697735ee13ffbc765bf4e76492d15cef2b1e6c611c2b771167323d0df68175f2f88435388c592a15689ce471b69612b3fdbd51693dc8727fef9b5770c39fd6a185c978b95060ad165a8e2c36a454033098f211998fe241482525f9253d55322701b01ed54b5934ded0b29d3844c9e81468a057e253e7ea06aeff0f853a9ee93648094f3dad47468d64a2b8d19e04876ff050425e9ed414700d5230bb05fea1de4f501cb7ef272f6d5f5b99bfeb012c4279da47bcac724743dcee9f01161fffe13fbe649ac06fdbe5543eece8e77a78a048f811c47d3c1d10486159be64bddf33c44a061f3508b5dfd5d33a75d2b6f2693978265efc1e561bceeeb7047d74cc70f9401d00fbfe7600a15ce817f68fbf2bbb9d2dfea9b6dcc49ae6cd510e42231cc8b9c8ac60bc66b4fe68bd05a4a88e5666291f190c313059185bf83a1905d9c423e3e1c0e06ad8ce4af64e4a53dcb24176a2e2c8abe5176424dac25981bbd327ffc9bf9fa3de13117faa45e4c2f05ce0b34a703071302b90227923bdfe691a44c8ab78811deeba7bb81d8f84fbfe6a5e4b857bdf7c8b7755d23c40089b2eeb2a950f15b6fbc9211ca276c59982b2acae66610d0252d20f1d0043576eda73c089bf54c721ea9289780be43bb110d2c8f462e48eaa37480aaf6789a7bf8c367981bf669b56fbf8adffdbd4db0d642e2caba3f28a35dceeb09c282676d2c9472449eaad89b56536992b3ff4ea8cfa204661edf4e5e0a64919d62e540b2e56ce9e6d162b9a18ff673cd71e02bd7b14889da3791dadb25a543809872e9d2c5b4b464d012e5c63923cb97cae0cb0e9a57226558e52426dedf4a6ff46e816bca995e7a43a50df8ed7f7902eacc58e3dc0d4aebe261c7708652098ef67607705687520fb61c211505036dc86cca7b6084e847ef43d60d3207fdce5b8d310602efce1b7c5d54bde84750909ab20438c4f6bab8df078f7e78a23f3f64fd1d2964a719926d683acaf422804f3b316ddebd8b3c2cd0403e8a7c08797e63f7d672a595baeac5a937e5ae36e1e4a31012f7415712358c2e83ac9c56229bd72a2879cbc37429a61cd22288f447336c0f4e7303cd83908e3a77000732c9d26b4d249c1f6623b1dd7479509a4b272e0a4c0f8bc419002cbc88503ca21b547ccede92f58c92f6c6d4bc900c212471fcf19ce50545408c741f1afc15154b6ea4d936881f90827c75f819587429e88ad9bb054b0037cd4132f9e39c5ac988b69b92dfb016291ab384b4761f97c19e4ee941edaccd03600accbaf8cbb2645857d5c8583b4d604727efc9753fec77d8cc29a8300f983d178340076e0541d4f9468a49f79abcbe8b72ad03e567804e3d00f5019aa2b174d425bd6f2f3709ca41a7329be19ddab2a177dfbb0a7ab64d9780433a946bf987809634f52192209c26bf235c62a0a0df18441f7954e330eee66650a2d8dd2b0cfa9bca3a44ffbaa1fcd0b057f95d7c58287007c8a28b486078cba80082921d74b12614ae968e84c7cc5db8f7453b02763feceda311ce7dc1a6c33dfbd7be6dfcc2dfa4afbb5bc54209da16e5c6fbb2b1a26f324ad1efc305dd00c53d436436b55dded085d66fd1a128c1874eafe894d27ff98255b48f13e111338e8c0b96a4771fdef8ce1320f953da0b28d32e8d2d0be7f0ff44ad0240a43c808f943ee207d5bd3dcffca498e4f81071c28c470293bd5a023cc62cc7e6ddd18b8cec79b5dd184a1e37721b25f9c75e18fccfed25469752aa871d9362585db922d0b650834c56e0e1a12e53a9f20c40589ba00b12682f3d3a5a8ab0931d1e64fb1f809f8329079533759ec50f0940d6f7d49b076e41b5705430e1915d54de3cdae9ae8df7b6756aa78b148410c046d3bbb8e0c3d8253c471be80026929182102f57e459f0807e50184ee0c47db4ed4ea8b021a031dd64e5cc927372f97dba192fc89c6994fe0effdbfeee94cd8d50f349dfcaf9cd5045334bca5765e8ad7e802d68515aea3b1f3dea850d078df92070438e9dcede6e0ae1daa372409d49dfa506ed7ceb95e7297b6fe7dfadcd28a68286ccc2fd741fa061551cbb5877754f0b5069b1abc77e933d2c9e132e5957990dda28e5b9134f7a02af7fa39c8fc2bd7cb806df29ae631cb477a023c18a652d23f3c586e1422fb451e6a44f4bb2e04a942d8c28d3b13d1d39cd8daa62b095fc6543776ce35e2224d6a474c46e9feb223b3b98076cd3f37cfc93b8be5397f33ae333cf5910ddb5a97e3198fc359d29f1425600bcf9170d447cfe13cb19251f143df4c39cd49ff46eadb858881fa9ff06b4974eda3fbeef7a1bcee7e37a92186aa701a3e50a154007c583e00c24beaeca2e28609503b0d3d3f8533df9343232a2d0ae9d90368fcc8575c125a7c287677b14ca0b8457507a38074bef5b1d0225f3f76f7615dbf71989995b81adbe0a2f515a8dc4ef25333c4f589c9fe2e3b9f007657cafc2c6f2000000000000000000000000000000000000000000000003070e171920"
 }

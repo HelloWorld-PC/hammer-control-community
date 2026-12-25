@@ -1,0 +1,23 @@
+id = "gyazogif"
+name = "Gyazo GIF"
+bundle_id = "com.gyazo.mac"
+install_path = "/Applications/Gyazo.app"
+installer_type = "pkg"
+expected_team_id = "9647Y3B7A4"
+vendor = "Nota"
+category = "utility"
+tags = ["utility", "screenshots", "gif"]
+channel = "stable"
+
+sha256_universal = "dd5d66f47ce51d8ed572d26aa38eb3263283507679d5b3a12ed93af56fc4ff47"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gyazogif.png"
+logo_sha256 = "ea5501ee0b1fff7ec95051498713e665c69b40b18d33eaef7f38308753050693"
+[download_url]
+universal = "https://files.gyazo.com/setup/Gyazo-11.4.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/gyazo.json"
+json_pointer = "/version"

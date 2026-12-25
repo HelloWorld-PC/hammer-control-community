@@ -1,0 +1,22 @@
+id = "hudlsportscode"
+name = "Hudl Sportscode"
+bundle_id = "com.hudl.Sportscode64"
+install_path = "/Applications/Hudl Sportscode.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "4M6T2C723P"
+vendor = "Hudl"
+category = "productivity"
+tags = ["productivity", "sports", "video"]
+channel = "stable"
+
+sha256_universal = "89e20a0c2b9b6a506e83e5c4b66d7f7e237ac6790ca671cf1e5acd26060b0354"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hudlsportscode.png"
+logo_sha256 = "d384a79d56a8b3de59926a76676e319d429eb9354f3f29690e45eb2820c9fdbb"
+[download_url]
+universal = "https://sportscode64-updates.s3.amazonaws.com/PublicReleaseDmgs/HudlSportscode-12.95.0.dmg.zip"
+
+[version_source]
+type = "fixed_version"
+version = "12.95.0"

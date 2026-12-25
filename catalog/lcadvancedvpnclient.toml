@@ -1,0 +1,22 @@
+id = "lcadvancedvpnclient"
+name = "LANCOM Advanced VPN Client"
+bundle_id = "com.ncp-e.ncpmon"
+install_path = "/Applications/LANCOM Advanced VPN Client.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "LL3KBL2M3A"
+vendor = "LANCOM Systems"
+category = "security_agent"
+tags = ["security", "vpn", "networking"]
+channel = "stable"
+
+sha256_universal = "1e83c26f3d6a76742ca5019c1410ff7fbda4f15c08f23fbd71d12997fe524e9b"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lcadvancedvpnclient.png"
+logo_sha256 = "ea39120e163925c65cc8b5b9edf0bc4908a5ad0304abfa70987533371a3da5d5"
+[download_url]
+universal = "https://ftp.lancom.de/LANCOM-Releases/LC-VPN-Client/LC-Advanced-VPN-Client-macOS-474-Rel-x86-64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "4.74"

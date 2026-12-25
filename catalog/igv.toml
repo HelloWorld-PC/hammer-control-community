@@ -1,0 +1,23 @@
+id = "igv"
+name = "IGV"
+bundle_id = "org.broad.igv.ui.Main"
+install_path = "/Applications/IGV_2.19.9.app"
+installer_type = "zip"
+expected_team_id = "R787A9V6VV"
+vendor = "Broad Institute"
+category = "productivity"
+tags = ["productivity", "science", "bioinformatics"]
+channel = "stable"
+
+sha256_universal = "364ec8692ee0c0fed026281f747f00ef6f23a9b7c5ac4a8e1a7ecb16cc72600a"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/igv.png"
+logo_sha256 = "33d62b94c8a6f7ff6bdeef2e4986c701ca9274dcdf15579d6d397079e7c36586"
+[download_url]
+universal = "https://data.broadinstitute.org/igv/projects/downloads/2.19/IGV_MacApp_2.19.9.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/igv-desktop.json"
+json_pointer = "/version"

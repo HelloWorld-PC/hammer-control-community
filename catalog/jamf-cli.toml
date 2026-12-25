@@ -1,0 +1,26 @@
+id = "jamf-cli"
+name = "jamf-cli"
+bundle_id = "com.jamf.concepts.jamf-cli"
+install_path = "/usr/local/bin/jamf-cli"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/local/bin/jamf-cli", "--version"]
+expected_team_id = "483DWKW443"
+vendor = "Jamf"
+category = "developer_tool"
+tags = ["developer-tools", "cli", "mac-management"]
+channel = "stable"
+
+sha256_universal = "8ef8bac84726bd593f5828d455092912518502597396bf62287feddff0f67d42"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamf-cli.png"
+logo_sha256 = "ab330ac54941a4d0af9d388b03ec664edb9c258b3cae85ab6cef6c4c9fd59a83"
+[download_url]
+universal = "https://github.com/Jamf-Concepts/jamf-cli/releases/download/v1.40.0/jamf-cli-1.40.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/Jamf-Concepts/jamf-cli/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

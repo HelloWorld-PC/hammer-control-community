@@ -1,0 +1,22 @@
+id = "burpsuitecommunityedition"
+name = "Burp Suite Community Edition"
+bundle_id = "com.install4j.9806-1938-4586-6531.70"
+install_path = "/Applications/Burp Suite Community Edition.app"
+installer_type = "dmg"
+expected_team_id = "N82YM748DZ"
+vendor = "PortSwigger"
+category = "developer_tool"
+tags = ["developer-tools", "security"]
+channel = "stable"
+
+sha256_arm64 = "d9f0bc695e9b13554c013631c05e3a82c6bda6b7e573b0d606eea22342ef8bd0"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/burpsuitecommunityedition.png"
+logo_sha256 = "128c2a54e9deb98a44cdf394f71b65571d862d4dae09731431197404548ec744"
+[download_url]
+arm64 = "https://portswigger.net/burp/releases/download?product=community&version=2026.3.3&type=macosarm64"
+
+[version_source]
+type = "fixed_version"
+version = "2026.3.3"

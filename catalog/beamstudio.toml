@@ -1,0 +1,27 @@
+id = "beamstudio"
+name = "Beam Studio"
+bundle_id = "com.flux3dp.beam-studio-flux"
+install_path = "/Applications/Beam Studio.app"
+installer_type = "dmg"
+expected_team_id = "4Y92JWKV94"
+vendor = "FLUX"
+category = "productivity"
+tags = ["productivity", "design", "laser"]
+channel = "stable"
+
+sha256_arm64 = "8730ace721723aa57ebc341f06e840b5fddd7e5ed962c769c59200eee5bbecf8"
+sha256_x86_64 = "6c56036c1a76daa2812ecaf2bff89c7724a959ee1fbac6b2e22960977674f486"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/beamstudio.png"
+logo_sha256 = "ff7ef78e9f250fdbb086c8b943642a563fb618ef4c88a936444bf996be9c5393"
+[download_url]
+arm64 = "https://beamstudio.s3-ap-northeast-1.amazonaws.com/mac-arm64/Beam+Studio+2.6.8.dmg"
+x86_64 = "https://beamstudio.s3-ap-northeast-1.amazonaws.com/mac/Beam+Studio+2.6.8.dmg"
+
+[version_source]
+type = "regex"
+url = "https://id.flux3dp.com/api/check-update?key=beamstudio-stable"
+pattern = "mac-arm64/Beam\\+Studio\\+([0-9.]+)\\.dmg"
+group = 1
+download_url_templates = { arm64 = "https://beamstudio.s3-ap-northeast-1.amazonaws.com/mac-arm64/Beam+Studio+{version}.dmg", x86_64 = "https://beamstudio.s3-ap-northeast-1.amazonaws.com/mac/Beam+Studio+{version}.dmg" }

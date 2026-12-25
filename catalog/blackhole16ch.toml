@@ -1,0 +1,25 @@
+id = "blackhole16ch"
+name = "BlackHole 16 Channel"
+bundle_id = "audio.existential.BlackHole16ch"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "audio.existential.BlackHole16ch"]
+expected_team_id = "Q5C99V536K"
+vendor = "Existential Audio"
+category = "utility"
+tags = ["utility", "audio", "driver"]
+channel = "stable"
+
+sha256_universal = "57254e2f76cd40db7f3f715238b1a2cb2bd08819d38abf4087f2944f71a3641a"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/blackhole16ch.png"
+logo_sha256 = "3d04770978c31f95b976618e06936a82ce5591b614c2d61831b3ee6616f5f257"
+[download_url]
+universal = "https://existential.audio/downloads/BlackHole16ch-0.7.1.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/blackhole-16ch.json"
+json_pointer = "/version"

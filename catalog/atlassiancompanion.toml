@@ -1,0 +1,23 @@
+id = "atlassiancompanion"
+name = "Atlassian Companion"
+bundle_id = "com.electron.companion"
+install_path = "/Applications/Atlassian Companion.app"
+installer_type = "dmg"
+expected_team_id = "UPXU4CQZ5P"
+vendor = "Atlassian"
+category = "utility"
+tags = ["utility", "collaboration"]
+channel = "stable"
+
+sha256_x86_64 = "db6f92522b9a47c4b0bc5e5bddcda582b793e55c7544c7b28c83773dae7dabee"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/atlassiancompanion.png"
+logo_sha256 = "ebfbdeadc59f789bfd97e2af64b4a8b4943559eba94e716fcdf661039d034f86"
+[download_url]
+x86_64 = "https://update-nucleus.atlassian.com/Atlassian-Companion/291cb34fe2296e5fb82b83a04704c9b4/latest/darwin/x64/Atlassian%20Companion.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://update-nucleus.atlassian.com/Atlassian-Companion/291cb34fe2296e5fb82b83a04704c9b4/darwin/x64/RELEASES.json"
+json_pointer = "/currentRelease"

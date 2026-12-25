@@ -78,7 +78,9 @@
     "zerotier": "zerotier-one",
     "zoomclient": "zoom",
     "zoompresence": "zoomrooms",
-    "zoomrooms": "zoomrooms"
+    "zoomrooms": "zoomrooms",
+    "archiwareb2go": "archiwarep5",
+    "archiwarepst": "archiwarep5"
   },
   "duplicate_of": {
     "audacity3": "audacity4",
@@ -131,7 +133,12 @@
     "softubecentral": "softube-central",
     "symantecvipaccess": "vip-access",
     "viennaassistant": "vienna-assistant",
-    "visualstudiocode": "visual-studio-code"
+    "visualstudiocode": "visual-studio-code",
+    "blackhole16ch": "blackhole-16ch",
+    "blackhole2ch": "blackhole-2ch",
+    "blackhole64ch": "blackhole-64ch",
+    "boxtools": "box-tools",
+    "burpsuitecommunityedition": "burp-suite"
   },
   "bundle_ids": {
     "blender": "org.blenderfoundation.blender",

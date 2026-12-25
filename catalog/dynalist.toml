@@ -1,0 +1,22 @@
+id = "dynalist"
+name = "Dynalist"
+bundle_id = "io.dynalist"
+install_path = "/Applications/Dynalist.app"
+installer_type = "dmg"
+expected_team_id = "6JSW4SJWN9"
+vendor = "Dynalist"
+category = "productivity"
+tags = ["productivity", "notes", "outliner"]
+channel = "stable"
+
+sha256_universal = "f3452f2da222f484757382a9f33c3dd2c40d8ae6c2ade358dc768de7334a18f9"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dynalist.png"
+logo_sha256 = "887b6831577b1b74230d04bef8d92e4866ad2c6485d17895c409f576a0c7df79"
+[download_url]
+universal = "https://dynalist.io/standalone/download?file=Dynalist.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "1.0.6"

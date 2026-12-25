@@ -1,0 +1,25 @@
+id = "eastwestinstallationcenter"
+name = "EW Installation Center"
+bundle_id = "com.eastwest.ic"
+install_path = "/Applications/East West/EW Installation Center.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "TWK4WE76V9"
+vendor = "EastWest Sounds"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+sha256_universal = "9682682d87a29b5daa28379e4dd311101c36e7ec9869d76b6ffa67ade796f5bf"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eastwestinstallationcenter.png"
+logo_sha256 = "d5f54cb8a08e18693b07388553bf5eae85a7b63d539414e42f568b0c0ee5a7a7"
+[download_url]
+universal = "https://software.soundsonline.com/Products/IC/IC_2.0.0_Mac.zip"
+
+[version_source]
+type = "regex"
+url = "https://s3.amazonaws.com/ic-resources/products/IC.xml"
+pattern = "<version>([0-9.]+)</version>"
+group = 1
+download_url_template = "https://software.soundsonline.com/Products/IC/IC_{version}_Mac.zip"

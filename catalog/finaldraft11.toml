@@ -1,0 +1,22 @@
+id = "finaldraft11"
+name = "Final Draft 11"
+bundle_id = "com.finaldraft.finaldraft.v11"
+install_path = "/Applications/Final Draft 11.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "7XUZ8R5736"
+vendor = "Final Draft"
+category = "productivity"
+tags = ["productivity", "screenwriting"]
+channel = "stable"
+
+sha256_universal = "ab395ea481aa953e9e6b9e1b46b0f36977c34ef025f7f97d7019483a3165d7c7"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft11.png"
+logo_sha256 = "0779a87f0b04e153e36cbe1fc7ed8c02e3a0a0711a3704bc74ba7b62ccac6662"
+[download_url]
+universal = "https://www.finaldraft.com/downloads/finaldraft1117Mac.zip"
+
+[version_source]
+type = "fixed_version"
+version = "11.1.7"

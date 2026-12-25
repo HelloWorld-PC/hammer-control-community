@@ -1,0 +1,25 @@
+id = "container"
+name = "container"
+bundle_id = "com.apple.container-installer"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/local/bin/container", "--version"]
+expected_team_id = "UPBK2H6LZM"
+vendor = "Apple"
+category = "developer_tool"
+tags = ["developer-tools", "cli", "containers"]
+channel = "stable"
+
+sha256_universal = "bfa054108ad09e93d338d5a1c3e78eb36b7520893e38650aad47ffefa984fe45"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/container.png"
+logo_sha256 = "071aa0610887dfcdca4dc37471ca76ad69d243c518dbc9bf49d14e86dc241aeb"
+[download_url]
+universal = "https://github.com/apple/container/releases/download/1.8.0/container-1.8.0-installer-signed.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/apple/container/releases/latest"
+json_pointer = "/tag_name"

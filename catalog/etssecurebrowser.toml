@@ -1,0 +1,22 @@
+id = "etssecurebrowser"
+name = "ETS Secure Browser"
+bundle_id = "org.ets.RP"
+install_path = "/Applications/ETS Secure Browser.app"
+installer_type = "dmg"
+expected_team_id = "WGC236CZU9"
+vendor = "ETS"
+category = "productivity"
+tags = ["productivity", "education", "browser"]
+channel = "stable"
+
+sha256_universal = "55e4ae0c8a634610d7234fd807bdd951c381703886d5556f1caa872bdfd774c4"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/etssecurebrowser.png"
+logo_sha256 = "1ddd41e12e942781f6fe619c07d6cedfe6ffea24088a49c2c9cb4251801c73d1"
+[download_url]
+universal = "https://ibtprod-rp.ets.org/SoftwareDistribution/rp/PROD/mac/ETS-RP-PROD.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "1.5.8"

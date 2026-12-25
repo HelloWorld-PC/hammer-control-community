@@ -1,0 +1,22 @@
+id = "fujifilmwebcam"
+name = "FUJIFILM X Webcam 2"
+bundle_id = "com.fujifilm.XWebcam.Settings"
+install_path = "/Applications/FUJIFILM X Webcam 2.app"
+installer_type = "pkg"
+expected_team_id = "34LRP8AV2M"
+vendor = "FUJIFILM"
+category = "utility"
+tags = ["utility", "camera", "webcam"]
+channel = "stable"
+
+sha256_universal = "95549343595c92bc919035073139eefa1560edbdda6a81065ffa3e53031b952b"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fujifilmwebcam.png"
+logo_sha256 = "693b4ca629305d7321220376e55e105156197324284f5759f263b6eacbdd75fe"
+[download_url]
+universal = "https://dl.fujifilm-x.com/support/software/x-webcam-mac210-z0lr203j/XWebcamIns210.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "2.1"

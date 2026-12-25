@@ -1,0 +1,15 @@
+id = "finalcutprocontent"
+name = "FCPContent"
+bundle_id = "com.apple.pkg.FCPContent"
+install_path = "/Library/Application Support/Apple"
+managed_by = "softwareupdate"
+
+vendor = "Apple"
+category = "utility"
+tags = ["utility", "apple", "video"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finalcutprocontent.png"
+logo_sha256 = "679ff2c028d676be11842f164815be5c2497f13f0a68215692300428dbc045db"

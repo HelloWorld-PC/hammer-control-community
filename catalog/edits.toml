@@ -1,0 +1,23 @@
+id = "edits"
+name = "Edits"
+bundle_id = "com.burbn.basel.mac"
+install_path = "/Applications/Edits.app"
+installer_type = "dmg"
+expected_team_id = "777W53UFB2"
+vendor = "Meta"
+category = "productivity"
+tags = ["productivity", "video", "editing"]
+channel = "stable"
+
+sha256_universal = "502fa29cea6afbfc949f12a6b358d599557676cad1003357821f3d8fb167313a"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/edits.png"
+logo_sha256 = "93460ac1210233a46c4450dc912f863a8814fca867693e18623b27ec98fb10f8"
+[download_url]
+universal = "https://scontent.fath3-3.fna.fbcdn.net/v/t39.116104-6/10000000_1734969481326617_3352219348873447668_n.dmg/Edits-460.0.0.29.103.dmg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cd4ba4&_nc_ohc=5Lv9pdROdfwQ7kNvwGap4B4&_nc_oc=AdreJFGm5oczJs7jjPhtDCbiKb0BrC-dMIUPekSW54WPyvnAD3ZusxNBNq0x64mknvE5N2yJEKBkpIjvQrcrg9MR&_nc_zt=14&_nc_ht=scontent.fath3-3.fna&_nc_gid=glWngL4A8aKdufV1I4R-Tg&_nc_ss=7030f&oh=00_AQXqPsz3v9GSKF_2WBoMjICkZmUrjWtDmJ_37Gb37FZzCA&oe=6B34716E"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://edits.instagram.com/macos/appcast.xml"
+use_enclosure_url = true

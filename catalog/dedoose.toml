@@ -1,0 +1,22 @@
+id = "dedoose"
+name = "Dedoose"
+bundle_id = "DedooseDesktopOSX.dedoose.com"
+install_path = "/Applications/Dedoose.app"
+installer_type = "dmg"
+expected_team_id = "9U74Q6K62X"
+vendor = "Dedoose"
+category = "productivity"
+tags = ["productivity", "research", "qualitative-analysis"]
+channel = "stable"
+
+sha256_universal = "dd1e31da504a3c1d2e2695706188d3c485b9603e910a7bd5d32c36c3cfa39cf1"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dedoose.png"
+logo_sha256 = "b682295b1291838818c157300f3d2d94567e183fb3d42e9edf06dea772deb864"
+[download_url]
+universal = "https://downloads.dedoose.com/dedoose-app-releases/Dedoose-Mac.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "10.1.25"

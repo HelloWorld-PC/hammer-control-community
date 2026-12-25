@@ -8967,6 +8967,113 @@
         "last_verified_at": "2026-12-23"
       },
       {
+        "id": "cloudya",
+        "name": "Cloudya",
+        "bundle_id": "X26F74J8TH.net.nfon.app.cloudya",
+        "install_path": "/Applications/Cloudya.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://www.nfon.com/de/service/downloads",
+          "pattern": "cloudya-([0-9.]+)-mac\\.zip",
+          "group": 1,
+          "download_url_template": "https://cdn.cloudya.com/cloudya-{version}-mac.zip"
+        },
+        "download_url": {
+          "universal": "https://cdn.cloudya.com/cloudya-2.4.0-mac.zip"
+        },
+        "installer_type": "app_in_dmg_in_zip",
+        "expected_team_id": "X26F74J8TH",
+        "sha256_universal": "b3e42e2a2744772a30b633c428a3995a32ddfadbd237be369ef896ba9f928b25",
+        "blocking_processes": [],
+        "vendor": "NFON",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cloudya.png",
+        "logo_sha256": "bcf39c5e479dafa955f6aacf8db11928a8054c7e2e4fc2bd4790ff5b850ac3f1",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "voip",
+          "phone"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "clue",
+        "name": "Clue",
+        "bundle_id": "uk.co.neutral.Clue",
+        "install_path": "/Applications/Clue.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://clue.no/en/download",
+          "pattern": "Clue([0-9.]+)\\.dmg",
+          "group": 1,
+          "download_url_template": "https://updates.clue.no/downloads/mac/Clue{version}.dmg"
+        },
+        "download_url": {
+          "universal": "https://updates.clue.no/downloads/mac/Clue10.17.0.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3NX6B9TB2F",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/bin/defaults",
+          "read",
+          "/Applications/Clue.app/Contents/Info.plist",
+          "CFBundleShortVersionString"
+        ],
+        "sha256_universal": "9a47c9f4c9fa384cd5ac208f10d308cf970c02528aaf25d1dd9274fe3e23f46a",
+        "blocking_processes": [],
+        "vendor": "Wildlife Designs",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clue.png",
+        "logo_sha256": "467fa05bc941b083a25fd4b0634f063d6fb0bb19c90ecdd9bc66cc56237071c6",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "education",
+          "notes"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "cluefull",
+        "name": "Clue Full",
+        "bundle_id": "uk.co.neutral.Clue",
+        "install_path": "/Applications/Clue.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://clue.no/en/download",
+          "pattern": "Clue([0-9.]+)Full\\.dmg",
+          "group": 1,
+          "download_url_template": "https://updates.clue.no/downloads/mac/Clue{version}Full.dmg"
+        },
+        "download_url": {
+          "universal": "https://updates.clue.no/downloads/mac/Clue10.17.0Full.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3NX6B9TB2F",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/bin/defaults",
+          "read",
+          "/Applications/Clue.app/Contents/Info.plist",
+          "CFBundleShortVersionString"
+        ],
+        "sha256_universal": "e53cb35f93bc13864ef4daf23f4ade0dffae0d06e4d37eb26525ff8b2c012cfd",
+        "blocking_processes": [],
+        "vendor": "Wildlife Designs",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cluefull.png",
+        "logo_sha256": "467fa05bc941b083a25fd4b0634f063d6fb0bb19c90ecdd9bc66cc56237071c6",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "education",
+          "notes"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "cmake",
         "name": "CMake",
         "bundle_id": "org.cmake.cmake",
@@ -9336,6 +9443,40 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "container",
+        "name": "container",
+        "bundle_id": "com.apple.container-installer",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/apple/container/releases/latest",
+          "json_pointer": "/tag_name"
+        },
+        "download_url": {
+          "universal": "https://github.com/apple/container/releases/download/1.8.0/container-1.8.0-installer-signed.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "UPBK2H6LZM",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/bin/container",
+          "--version"
+        ],
+        "sha256_universal": "bfa054108ad09e93d338d5a1c3e78eb36b7520893e38650aad47ffefa984fe45",
+        "blocking_processes": [],
+        "vendor": "Apple",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/container.png",
+        "logo_sha256": "071aa0610887dfcdca4dc37471ca76ad69d243c518dbc9bf49d14e86dc241aeb",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "cli",
+          "containers"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "containermanager",
         "name": "ContainerManager",
         "bundle_id": "com.bartreardon.ContainerManager",
@@ -9423,6 +9564,33 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-19"
+      },
+      {
+        "id": "cormorant",
+        "name": "Cormorant",
+        "bundle_id": "co.eclecticlight.Cormorant",
+        "install_path": "/Applications/Cormorant.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.6"
+        },
+        "download_url": {
+          "universal": "https://eclecticlight.co/wp-content/uploads/2025/07/cormorant16.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "QWY4LRW926",
+        "sha256_universal": "57f8020130d04902b7af61766f36f6c5e4629b17db6fae86f1b938c9b4594589",
+        "blocking_processes": [],
+        "vendor": "Eclectic Light",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cormorant.png",
+        "logo_sha256": "d096cbb18edff9a09f6943f1cae1fd210eec23c6f9788cace35826f71bef2288",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mac-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "coteditor",
@@ -10374,6 +10542,34 @@
         "last_verified_at": "2026-12-24"
       },
       {
+        "id": "dedoose",
+        "name": "Dedoose",
+        "bundle_id": "DedooseDesktopOSX.dedoose.com",
+        "install_path": "/Applications/Dedoose.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "10.1.25"
+        },
+        "download_url": {
+          "universal": "https://downloads.dedoose.com/dedoose-app-releases/Dedoose-Mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "9U74Q6K62X",
+        "sha256_universal": "dd1e31da504a3c1d2e2695706188d3c485b9603e910a7bd5d32c36c3cfa39cf1",
+        "blocking_processes": [],
+        "vendor": "Dedoose",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dedoose.png",
+        "logo_sha256": "b682295b1291838818c157300f3d2d94567e183fb3d42e9edf06dea772deb864",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "research",
+          "qualitative-analysis"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "deepl",
         "name": "DeepL",
         "bundle_id": "com.linguee.DeepLCopyTranslator",
@@ -10649,6 +10845,40 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "determinate",
+        "name": "Determinate",
+        "bundle_id": "systems.determinate.Determinate",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.26.0"
+        },
+        "download_url": {
+          "universal": "https://install.determinate.systems/determinate-pkg/tag/v3.26.0/Universal"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "X3JQ4VPJZ6",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "systems.determinate.Determinate"
+        ],
+        "sha256_universal": "082afd1f0028902bf7a8027bdf7754e5bb20b554ab29ab40fd373d0256f0ae99",
+        "blocking_processes": [],
+        "vendor": "Determinate Systems",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/determinate.png",
+        "logo_sha256": "24b16e7dad5bf03a448846ce6d4a4eb91b4e2575702bca60965f2405d651dfcd",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "nix",
+          "package-manager"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "devin-desktop",
@@ -11277,6 +11507,72 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "dockutil",
+        "name": "dockutil",
+        "bundle_id": "dockutil.cli.tool",
+        "install_path": "/usr/local/bin/dockutil",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/kcrawford/dockutil/releases/latest",
+          "json_pointer": "/tag_name"
+        },
+        "download_url": {
+          "universal": "https://github.com/kcrawford/dockutil/releases/download/3.1.3/dockutil-3.1.3.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "Z5J8CJBUWC",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/bin/dockutil",
+          "--version"
+        ],
+        "sha256_universal": "f60db8273fe80d7c4824588bedb538a5387675c3917edb0010dab9f52d3f2582",
+        "blocking_processes": [],
+        "vendor": "kcrawford",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockutil.png",
+        "logo_sha256": "b8a8a719811cf1731da43d9b5afe087b5728d43ed542b6f26b481f5a013e625b",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "cli",
+          "dock"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "doctolib",
+        "name": "Doctolib",
+        "bundle_id": "com.doctolib.pro.desktop",
+        "install_path": "/Applications/Doctolib.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://ddv-install.doctolib.fr/latest/latest-mac.yml",
+          "pattern": "version:\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1,
+          "download_url_templates": {
+            "arm64": "https://ddv-install.doctolib.fr/latest/DoctolibProDesktop-{version}-mac-arm64.dmg"
+          }
+        },
+        "download_url": {
+          "arm64": "https://ddv-install.doctolib.fr/latest/DoctolibProDesktop-2.135.0-mac-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "84K7XVJ72Q",
+        "sha256_arm64": "648039a763cc42266a402af1834a12a19e3ae2a5da5a07c24ff175ff68566481",
+        "blocking_processes": [],
+        "vendor": "Doctolib",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/doctolib.png",
+        "logo_sha256": "37dbd88630017229520e18c44702fb4d8633c9c70ff96a053804582fb4823948",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "healthcare"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "dolphin",
         "name": "Dolphin",
         "bundle_id": "org.dolphin-emu.dolphin",
@@ -11428,6 +11724,90 @@
         "last_verified_at": "2026-12-22"
       },
       {
+        "id": "dragonframe2024",
+        "name": "DragonFrame 2024",
+        "bundle_id": "com.dzed.dragonframe2024",
+        "install_path": "/Applications/Dragonframe 2024/Dragonframe 2024.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2024.09.3"
+        },
+        "download_url": {
+          "universal": "https://www.dragonframe.com/download/Dragonframe_2024.09.3.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "PG7SM8SD8M",
+        "sha256_universal": "5be14182b1319b7693790ff881996798e036219e6f47a16477f4ba983f296d73",
+        "blocking_processes": [],
+        "vendor": "DZED Systems",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dragonframe2024.png",
+        "logo_sha256": "8efddbef52ce2ac048fa8098cf5b066fd364e1471b7d6d87d2b1cfb077e32e38",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "animation",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "dragonframe2025",
+        "name": "DragonFrame 2025",
+        "bundle_id": "com.dzed.dragonframe2025",
+        "install_path": "/Applications/Dragonframe 2025/Dragonframe 2025.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2025.09.6"
+        },
+        "download_url": {
+          "universal": "https://www.dragonframe.com/download/Dragonframe_2025.09.6.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "PG7SM8SD8M",
+        "sha256_universal": "d4502575fc7e50ee6dda70c6256d28275d34dddad6ba1d0109eef64724463adf",
+        "blocking_processes": [],
+        "vendor": "DZED Systems",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dragonframe2025.png",
+        "logo_sha256": "8efddbef52ce2ac048fa8098cf5b066fd364e1471b7d6d87d2b1cfb077e32e38",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "animation",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "dragonframe5",
+        "name": "DragonFrame 5",
+        "bundle_id": "com.dzed.Dragonframe5",
+        "install_path": "/Applications/Dragonframe 5/Dragonframe 5.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "5.2.8"
+        },
+        "download_url": {
+          "universal": "https://www.dragonframe.com/download/Dragonframe_5.2.8.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "PG7SM8SD8M",
+        "sha256_universal": "84053f5c99b5bf2fde2751189efcd5c6132668cc8e7ce0c9a215173362e32bd5",
+        "blocking_processes": [],
+        "vendor": "DZED Systems",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dragonframe5.png",
+        "logo_sha256": "2e994b5510b44b6ae51298711f4a40d77bb7a1801ada808e2968a05fdcf1fa34",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "animation",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "draw-things",
         "name": "Draw Things",
         "bundle_id": "com.liuliu.draw-things",
@@ -11558,6 +11938,37 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-22"
+      },
+      {
+        "id": "drracket",
+        "name": "DrRacket",
+        "bundle_id": "org.racket-lang.DrRacket",
+        "install_path": "/Applications/Racket v9.3/DrRacket.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://racket-lang.org/download/",
+          "pattern": "racket-([0-9.]+)-aarch64-macosx-cs\\.dmg",
+          "group": 1,
+          "download_url_template": "https://download.racket-lang.org/installers/{version}/racket-{version}-aarch64-macosx-cs.dmg"
+        },
+        "download_url": {
+          "arm64": "https://download.racket-lang.org/installers/9.3/racket-9.3-aarch64-macosx-cs.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MHDH6AFHDR",
+        "sha256_arm64": "21f4937ca0bf37c31e60c1d77f5fd20f175e3ad51f6197f27149055bc222e559",
+        "blocking_processes": [],
+        "vendor": "PLT",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/drracket.png",
+        "logo_sha256": "ecbf5cc9ae20b4dcda72a8d3310c45e22b4d56a7c4e28ca3aba04ac814b9769d",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "education",
+          "programming"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "druvainsync",
@@ -11713,6 +12124,138 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "dymoconnectdesktop",
+        "name": "DYMO Connect",
+        "bundle_id": "com.dymo.dymo-connect",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/dymo-connect.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://dymoreleasecontent.blob.core.windows.net/dymo-release/DCDMAC/DCDMac1.6.1.4-Arm64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "N3S6676K3E",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.dymo.dymo-connect"
+        ],
+        "sha256_arm64": "5b3b201c99235aadc6178f0dd0dae30d6edb64e7cef6e1de5faa875c5fb5967b",
+        "blocking_processes": [],
+        "vendor": "DYMO",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dymoconnectdesktop.png",
+        "logo_sha256": "a5d4749df051a4b535a11d95319bd74de43ec573155cf5904f4c3f01b76976ef",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "printer",
+          "label"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "dynalist",
+        "name": "Dynalist",
+        "bundle_id": "io.dynalist",
+        "install_path": "/Applications/Dynalist.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.0.6"
+        },
+        "download_url": {
+          "universal": "https://dynalist.io/standalone/download?file=Dynalist.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "6JSW4SJWN9",
+        "sha256_universal": "f3452f2da222f484757382a9f33c3dd2c40d8ae6c2ade358dc768de7334a18f9",
+        "blocking_processes": [],
+        "vendor": "Dynalist",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dynalist.png",
+        "logo_sha256": "887b6831577b1b74230d04bef8d92e4866ad2c6485d17895c409f576a0c7df79",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "notes",
+          "outliner"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "eastwestinstallationcenter",
+        "name": "EW Installation Center",
+        "bundle_id": "com.eastwest.ic",
+        "install_path": "/Applications/East West/EW Installation Center.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://s3.amazonaws.com/ic-resources/products/IC.xml",
+          "pattern": "<version>([0-9.]+)</version>",
+          "group": 1,
+          "download_url_template": "https://software.soundsonline.com/Products/IC/IC_{version}_Mac.zip"
+        },
+        "download_url": {
+          "universal": "https://software.soundsonline.com/Products/IC/IC_2.0.0_Mac.zip"
+        },
+        "installer_type": "pkg_in_zip",
+        "expected_team_id": "TWK4WE76V9",
+        "sha256_universal": "9682682d87a29b5daa28379e4dd311101c36e7ec9869d76b6ffa67ade796f5bf",
+        "blocking_processes": [],
+        "vendor": "EastWest Sounds",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eastwestinstallationcenter.png",
+        "logo_sha256": "d5f54cb8a08e18693b07388553bf5eae85a7b63d539414e42f568b0c0ee5a7a7",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "eastwestopus",
+        "name": "Opus",
+        "bundle_id": "com.eastwest.Opus",
+        "install_path": "/Applications/East West/Opus.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://s3.amazonaws.com/ic-resources/products/OPUS.xml",
+          "pattern": "<version>([0-9.]+)</version>",
+          "group": 1,
+          "download_url_template": "https://software.soundsonline.com/Products/OPUS/Opus_{version}_Mac.zip"
+        },
+        "download_url": {
+          "universal": "https://software.soundsonline.com/Products/OPUS/Opus_1.6.7_Mac.zip"
+        },
+        "installer_type": "pkg_in_zip",
+        "expected_team_id": "TWK4WE76V9",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/bin/defaults",
+          "read",
+          "/Applications/East West/Opus.app/Contents/Info.plist",
+          "CFBundleShortVersionString"
+        ],
+        "sha256_universal": "e46118341c2a4fdf3765000500a834b7bd577c5e3af5c6ee4b87efe56a17d542",
+        "blocking_processes": [],
+        "vendor": "EastWest Sounds",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eastwestopus.png",
+        "logo_sha256": "22ef01f4d4ef88b49e66b859f22a0b2fc20f8804aab8a7f266fe3d859f83155f",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "eastwestplay",
         "name": "Play",
         "bundle_id": "com.eastwest.Play",
@@ -11834,6 +12377,36 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "ecosiabrowser",
+        "name": "Ecosia Browser",
+        "bundle_id": "org.ecosia.browser",
+        "install_path": "/Applications/Ecosia Browser.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://ams.ecosia-browser.net/api/getLatest/144548e4-670e-46ef-be30-8d14ad305f19/mac/?update=false&channelprofilename=PROD&arch=x64",
+          "json_pointer": "/Version",
+          "download_url_pointer": "/LocationUri"
+        },
+        "download_url": {
+          "universal": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.9/EcosiaBrowser-159.3.8154.9_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=733a08b5fd289c1b1a5af1d89f8bb339%2F20261225%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261225T165527Z&X-Amz-SignedHeaders=host&X-Amz-Signature=41249fd8ea636015e55b7789bf314478329726749e317d29d3d511b148f7076a"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "33YMRSYD2L",
+        "sha256_arm64": "599432dd01168ff95f3f33b8a4b2c3af720e6d33d22307cef6273ff0864e3645",
+        "blocking_processes": [],
+        "vendor": "Ecosia",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ecosiabrowser.png",
+        "logo_sha256": "781fe8139d02745f06862c6eee53b3ffe9c583e1297f72b51c82889382454c17",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "privacy",
+          "environment"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "editready",
         "name": "EditReady",
         "bundle_id": "video.hedge.EditReady.Mac",
@@ -11862,6 +12435,35 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-22"
+      },
+      {
+        "id": "edits",
+        "name": "Edits",
+        "bundle_id": "com.burbn.basel.mac",
+        "install_path": "/Applications/Edits.app",
+        "version_source": {
+          "type": "sparkle_feed",
+          "url": "https://edits.instagram.com/macos/appcast.xml",
+          "use_enclosure_url": true
+        },
+        "download_url": {
+          "universal": "https://scontent.fath3-3.fna.fbcdn.net/v/t39.116104-6/10000000_1734969481326617_3352219348873447668_n.dmg/Edits-460.0.0.29.103.dmg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cd4ba4&_nc_ohc=5Lv9pdROdfwQ7kNvwGap4B4&_nc_oc=AdreJFGm5oczJs7jjPhtDCbiKb0BrC-dMIUPekSW54WPyvnAD3ZusxNBNq0x64mknvE5N2yJEKBkpIjvQrcrg9MR&_nc_zt=14&_nc_ht=scontent.fath3-3.fna&_nc_gid=glWngL4A8aKdufV1I4R-Tg&_nc_ss=7030f&oh=00_AQXqPsz3v9GSKF_2WBoMjICkZmUrjWtDmJ_37Gb37FZzCA&oe=6B34716E"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "777W53UFB2",
+        "sha256_universal": "502fa29cea6afbfc949f12a6b358d599557676cad1003357821f3d8fb167313a",
+        "blocking_processes": [],
+        "vendor": "Meta",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/edits.png",
+        "logo_sha256": "93460ac1210233a46c4450dc912f863a8814fca867693e18623b27ec98fb10f8",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "video",
+          "editing"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "egnyte",
@@ -12408,6 +13010,42 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "escrowbuddy",
+        "name": "Escrow Buddy",
+        "bundle_id": "com.netflix.Escrow-Buddy",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/macadmins/escrow-buddy/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/macadmins/escrow-buddy/releases/download/v1.0.0/Escrow.Buddy-1.0.0.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "T4SK8ZXCXG",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.netflix.Escrow-Buddy"
+        ],
+        "sha256_universal": "bf1f0dac3a9418eaa71fa7c819b8a788c86fd09a1b14148016088bce2791064d",
+        "blocking_processes": [],
+        "vendor": "Mac Admins",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/escrowbuddy.png",
+        "logo_sha256": "1227b568598c9a0c765750bc5eeb76d13e54520f784f51b5e654d9f096ed6da2",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "mac-management",
+          "filevault"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "espanso",
         "name": "Espanso",
         "bundle_id": "com.federicoterzi.espanso",
@@ -12464,6 +13102,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "etssecurebrowser",
+        "name": "ETS Secure Browser",
+        "bundle_id": "org.ets.RP",
+        "install_path": "/Applications/ETS Secure Browser.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.5.8"
+        },
+        "download_url": {
+          "universal": "https://ibtprod-rp.ets.org/SoftwareDistribution/rp/PROD/mac/ETS-RP-PROD.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "WGC236CZU9",
+        "sha256_universal": "55e4ae0c8a634610d7234fd807bdd951c381703886d5556f1caa872bdfd774c4",
+        "blocking_processes": [],
+        "vendor": "ETS",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/etssecurebrowser.png",
+        "logo_sha256": "1ddd41e12e942781f6fe619c07d6cedfe6ffea24088a49c2c9cb4251801c73d1",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "education",
+          "browser"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "eul",
@@ -12555,6 +13221,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "examplify",
+        "name": "Examplify",
+        "bundle_id": "ES.Examplify",
+        "install_path": "/Applications/Examplify.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.12.0"
+        },
+        "download_url": {
+          "arm64": "https://releases.examsoft.com/Examplify/3.12.0/Examplify_3.12.0-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "5P9D4ESR3W",
+        "sha256_arm64": "d5bd8d4ea39ddde19b68be571b65dbf3d408a3c73dad69d1d6935048ec3c860f",
+        "blocking_processes": [],
+        "vendor": "ExamSoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/examplify.png",
+        "logo_sha256": "60668b6bbf79aa113832e671418260bee56bf654bc0db824b9e095e724a1baae",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "education",
+          "exams"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "exifrenamer",
@@ -12865,6 +13559,72 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "ffmpegmartinriedl",
+        "name": "FFmpeg",
+        "bundle_id": "de.martin-riedl.de.ffmpegbuild.ffmpeg",
+        "install_path": "/usr/local/bin/ffmpeg",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "9.1"
+        },
+        "download_url": {
+          "arm64": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffmpeg.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "KU3N25YGLU",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/bin/ffmpeg",
+          "-version"
+        ],
+        "sha256_arm64": "fe2276e7a40a1e91d45bac8cad8eb506c422e3c56c9907a9ad6587bf215cfb7b",
+        "blocking_processes": [],
+        "vendor": "Martin Riedl",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ffmpegmartinriedl.png",
+        "logo_sha256": "3017d93abcd4bb224709772e3869526c69d6e6dbb3747e53702f0a2d7cc3b75b",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "cli",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "ffprobemartinriedl",
+        "name": "FFprobe",
+        "bundle_id": "de.martin-riedl.de.ffmpegbuild.ffprobe",
+        "install_path": "/usr/local/bin/ffprobe",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "9.1"
+        },
+        "download_url": {
+          "arm64": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffprobe.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "KU3N25YGLU",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/bin/ffprobe",
+          "-version"
+        ],
+        "sha256_arm64": "0d792417bff6bfacf21c553a86c393386ad77d46874ec3c2b1f26db9ccf719d6",
+        "blocking_processes": [],
+        "vendor": "Martin Riedl",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ffprobemartinriedl.png",
+        "logo_sha256": "e9de020b4c5ea442b2e27681deb968ef6dcf8b9725069910338ccebad5892b3c",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "cli",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "figma",
         "name": "Figma",
         "bundle_id": "com.figma.Desktop",
@@ -12961,6 +13721,40 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "fileopen",
+        "name": "FileOpen",
+        "bundle_id": "com.fileopen.client.FileOpenDC.trace.pkg",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.0.990"
+        },
+        "download_url": {
+          "universal": "https://plugin.fileopen.com/current-mac/FileOpenInstaller.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "U89NDV68NZ",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.fileopen.client.FileOpenDC.trace.pkg"
+        ],
+        "sha256_universal": "debde4b5c68ff39dd3b82753f58aa9be2d9f20a6ef61f5e785ec607ac90e3b25",
+        "blocking_processes": [],
+        "vendor": "FileOpen",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fileopen.png",
+        "logo_sha256": "c14880efca69f9d64a0950be277b4891b077ccf1d7aa6878eff58bfd5ac735b5",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "pdf",
+          "adobe"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "filmlab",
         "name": "FilmLab",
         "bundle_id": "com.developandfix.filmlab.desktop",
@@ -12990,6 +13784,109 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "finalcutprocontent",
+        "name": "FCPContent",
+        "bundle_id": "com.apple.pkg.FCPContent",
+        "install_path": "/Library/Application Support/Apple",
+        "download_url": {},
+        "installer_type": "pkg",
+        "managed_by": "softwareupdate",
+        "expected_team_id": "",
+        "blocking_processes": [],
+        "vendor": "Apple",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finalcutprocontent.png",
+        "logo_sha256": "679ff2c028d676be11842f164815be5c2497f13f0a68215692300428dbc045db",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apple",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "finaldraft11",
+        "name": "Final Draft 11",
+        "bundle_id": "com.finaldraft.finaldraft.v11",
+        "install_path": "/Applications/Final Draft 11.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "11.1.7"
+        },
+        "download_url": {
+          "universal": "https://www.finaldraft.com/downloads/finaldraft1117Mac.zip"
+        },
+        "installer_type": "pkg_in_zip",
+        "expected_team_id": "7XUZ8R5736",
+        "sha256_universal": "ab395ea481aa953e9e6b9e1b46b0f36977c34ef025f7f97d7019483a3165d7c7",
+        "blocking_processes": [],
+        "vendor": "Final Draft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft11.png",
+        "logo_sha256": "0779a87f0b04e153e36cbe1fc7ed8c02e3a0a0711a3704bc74ba7b62ccac6662",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "screenwriting"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "finaldraft12",
+        "name": "Final Draft 12",
+        "bundle_id": "com.finaldraft.finaldraft.v12",
+        "install_path": "/Applications/Final Draft 12.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "12.0.11"
+        },
+        "download_url": {
+          "universal": "https://www.finaldraft.com/downloads/finaldraft12011Mac.zip"
+        },
+        "installer_type": "app_in_dmg_in_zip",
+        "expected_team_id": "7XUZ8R5736",
+        "sha256_universal": "efcab36e41ef23026b292574faf10fa4b3f03d686c3c39afb62a835cc854b2ee",
+        "blocking_processes": [],
+        "vendor": "Final Draft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft12.png",
+        "logo_sha256": "bf41a9974bde09e82c4782d06966417bff24a7d931b6e202c5547d7314718290",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "screenwriting"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "finaldraft13",
+        "name": "Final Draft 13",
+        "bundle_id": "com.finaldraft.finaldraft.v13",
+        "install_path": "/Applications/Final Draft 13.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "13.5.1"
+        },
+        "download_url": {
+          "universal": "https://www.finaldraft.com/downloads/finaldraft1351Mac.zip"
+        },
+        "installer_type": "app_in_dmg_in_zip",
+        "expected_team_id": "7XUZ8R5736",
+        "sha256_universal": "6be3b16e7cb3920423a54dca4a5cdb4500b54ae9d4cee0be729280bf47d1d43c",
+        "blocking_processes": [],
+        "vendor": "Final Draft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft13.png",
+        "logo_sha256": "8fd21dce6f6ff2496fc17dadd649d272e5bf841fead4d64a0519071419e6f12a",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "screenwriting"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "find-any-file",
@@ -13082,6 +13979,68 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "firecutfordavinciresolve",
+        "name": "FireCut for DaVinci Resolve",
+        "bundle_id": "ai.firecut.dr",
+        "install_path": "/Applications/FireCut for DaVinci Resolve.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "4.3.3"
+        },
+        "download_url": {
+          "arm64": "https://davinci-dl.firecut.ai/FireCut_DR_Dist/v4_3_3/FireCut.for.DaVinci.Resolve.v4_3_3.arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "7ASRSVAEMS",
+        "sha256_arm64": "89097c4e1adf4f4cddd72c08ed9f9abc367bb735e6d4b68986b2abce3bd4d162",
+        "blocking_processes": [],
+        "vendor": "FireCut",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firecutfordavinciresolve.png",
+        "logo_sha256": "83f2516eb93b5544bbfef3f3e318e34cbc5e3fcd2e0ca588ef7420007d407eb8",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "video",
+          "plugin"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "firecutforpremierepro",
+        "name": "FireCut for Premiere Pro",
+        "bundle_id": "com.firecut.base",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.2.41"
+        },
+        "download_url": {
+          "universal": "https://pp-dl.firecut.ai/FireCut_PP_Dist/FireCut_v1.2.41.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "7ASRSVAEMS",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.firecut.base"
+        ],
+        "sha256_universal": "885b198cdc8861aa30d2b0aeb43bf8107154606c45026747faedc124206bd2c3",
+        "blocking_processes": [],
+        "vendor": "FireCut",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firecutforpremierepro.png",
+        "logo_sha256": "782bfd94d57bfaf88cdad9c335ea846cfd83e701ceeed2936efd2edf16afdea1",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "video",
+          "plugin"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "firefox",
@@ -13274,6 +14233,38 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "flowjo",
+        "name": "FlowJo 11",
+        "bundle_id": "com.flowjo.flowjo",
+        "install_path": "/Applications/FlowJo 11.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://www.flowjo.com/flowjo/download",
+          "pattern": "FlowJo-([0-9.]+)-arm64\\.dmg",
+          "group": 1,
+          "download_url_template": "https://downloads.bdaccessportal.com/v11/mac/arm64/FlowJo-{version}-arm64.dmg"
+        },
+        "download_url": {
+          "arm64": "https://downloads.bdaccessportal.com/v11/mac/arm64/FlowJo-11.3.0-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "C79HU5AD9V",
+        "sha256_arm64": "b68d1cda9cf3b0f5195f6981927cd30cc1b98c41df0779253853adc8242a57b9",
+        "blocking_processes": [],
+        "vendor": "BD Biosciences",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/flowjo.png",
+        "logo_sha256": "2020c8664945fa2063e6cb6378af7b5bcbde4243ecb339c7c2375328e1824645",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "science",
+          "research",
+          "biology"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "flowvision",
@@ -13973,6 +14964,34 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "fujifilmwebcam",
+        "name": "FUJIFILM X Webcam 2",
+        "bundle_id": "com.fujifilm.XWebcam.Settings",
+        "install_path": "/Applications/FUJIFILM X Webcam 2.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.1"
+        },
+        "download_url": {
+          "universal": "https://dl.fujifilm-x.com/support/software/x-webcam-mac210-z0lr203j/XWebcamIns210.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "34LRP8AV2M",
+        "sha256_universal": "95549343595c92bc919035073139eefa1560edbdda6a81065ffa3e53031b952b",
+        "blocking_processes": [],
+        "vendor": "FUJIFILM",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fujifilmwebcam.png",
+        "logo_sha256": "693b4ca629305d7321220376e55e105156197324284f5759f263b6eacbdd75fe",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "camera",
+          "webcam"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "fxfactory",
         "name": "FxFactory",
         "bundle_id": "com.fxfactory.FxFactory",
@@ -14005,6 +15024,63 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "garminaviationdatabasemanager",
+        "name": "Garmin Aviation Database Manager",
+        "bundle_id": "com.garmin.avndbmanager",
+        "install_path": "/Applications/Garmin Aviation Database Manager.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "24.2.14"
+        },
+        "download_url": {
+          "universal": "https://static.garmin.com/apps/fly/files/desktop/mac/electron/24.2.14/garminAvnDbManagerSetup_24.2.14.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "72ES32VZUA",
+        "sha256_universal": "4b256ca989d2343242b6a7e9ba438af01c3ba2892976ea36745a879013bf9b98",
+        "blocking_processes": [],
+        "vendor": "Garmin",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/garminaviationdatabasemanager.png",
+        "logo_sha256": "1ce4298e7c731aa7f3cd9887af7b26ef231aaa9fcb96b3b6d854613e4cda0eca",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "aviation",
+          "database"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "garminexpress",
+        "name": "Garmin Express",
+        "bundle_id": "com.garmin.renu.client",
+        "install_path": "/Applications/Garmin Express.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/garmin-express.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://download.garmin.com/omt/express/GarminExpress.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "72ES32VZUA",
+        "sha256_universal": "c331a1884f59c5fb045d825c53f2f2eb6540bae1b807d8af362903bbb87e8355",
+        "blocking_processes": [],
+        "vendor": "Garmin",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/garminexpress.png",
+        "logo_sha256": "d038c2f0afcc9703db7e58c86799a2362828dce46424eb1cf3598f64fd9258da",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "device-management",
+          "gps"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "gary",
@@ -14434,6 +15510,40 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "gitcredentialmanager",
+        "name": "Git Credential Manager",
+        "bundle_id": "com.microsoft.gitcredentialmanager",
+        "install_path": "/usr/local/share/gcm-core",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/git-credential-manager.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "arm64": "https://github.com/git-ecosystem/git-credential-manager/releases/download/v3.0.2/gcm-osx-arm64-3.0.2.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "UBF8T346G9",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/bin/git-credential-manager",
+          "--version"
+        ],
+        "sha256_arm64": "4391c392785e0087a5b120c23c4ffa1c4aa4aed1e15c6ded084db4e1f8baa398",
+        "blocking_processes": [],
+        "vendor": "Git",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gitcredentialmanager.png",
+        "logo_sha256": "b4b12f09ade8c458953bf228f0a0faf91904d171acec06a58ce5738c98624260",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "git",
+          "credentials"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "github-copilot-app",
         "name": "GitHub Copilot",
         "bundle_id": "com.github.githubapp",
@@ -14676,6 +15786,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "globalprotect",
+        "name": "GlobalProtect",
+        "bundle_id": "com.paloaltonetworks.GlobalProtect.client",
+        "install_path": "/Applications/GlobalProtect.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "6.4.0-129"
+        },
+        "download_url": {
+          "universal": "https://pan-gp-client.s3.amazonaws.com/6.4.0-129/GlobalProtect.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "PXPZ95SK77",
+        "sha256_universal": "826c42e66db054e76473d1c6d465625ee6cbc79c266065f99edd2f2ff0b5d612",
+        "blocking_processes": [],
+        "vendor": "Palo Alto Networks",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/globalprotect.png",
+        "logo_sha256": "bd79bf0e0d5fb58608ecbe636d515f6f4c37641a3ba4da026e5649418e6a7c59",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "vpn",
+          "networking"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "globusconnectpersonal",
@@ -40419,6 +41557,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-25T12:59:30.597207Z",
-  "ml_dsa_65": "fe5feee68aae8c41b392708e727bd8381a13272055cb7b08825c1bb174ad5e20e5cc6f1186acc24a0f7815cb9ddb2d7eb6f7ba5429ff62f9351c1e96e7ee02ea4ed48c3335446e81551c9804175d8e1ce276c1555ae99ac7455a056098e7e3768bd9fc864312fb70a7e548952a6e23501a4ed32c3a08004480175c9b0421808ef33d7f8fcbffab49c4b96e5f2a95a16bd89999150a169d16721e198b29aa345afc4080e69c3b1090a41f997f801e3042eb4de262aabfdca1d81252beb46f67cac039f0701d57351e2a42b6c18fd72746e631b60890d02aec1eb53fd37ff8de01e87d81d097397baad7a8d88eb72f835ba43c0e9b91b1ea0932948370fd3222b93650ad94ea58864dc9b0e821a3f00a740d4c423404bd4a2b41c50012e12901537799f94345d19f32e2687cb163f9e91be4be947fa9c348f531a9d6fbdd7bf0035f6a7ca63a296727cebcfbf0dc4179821dc782c40f6b3452a34f5477b7bd966a8672eea9bcd0014f270fda576d21a83a26edefb6f2d6233a59f12db07bf6b229a12943ed00749a96e14b53ecd52361904d5136179678200260e9640a8a82c4f2409af0fabbb4f3936302c503b014d7c91cf79258281541ce70da042da97d141526c7d0dd5a98d1fae065ffb9db126d8361d82f70169fba502c1f8626e44c7c6c20129e2ba79707e324dfa9d21d79df31d0ad5bf2f92225e232441e7f20323ed55ee0aaada01d4699dbb813d4a3ed1b2b6295e78f1d026dbf92d6c6a91b88db6236f7b12ec2dd8339eea51c7ca4799b109927acf9d32564880d34cd6337e53ca5b4d8e6d2b8a34f8bcf61050aa699cb05d87ea43636c721953cfa32eaa420e01c2ea30bf7ad31eb7e54ab436da68d5860b411f23abd89dc78a5722845638e948da0a6f382a259b336deb904a7533afeeb06e81765e32faa3c633b5c0535ef32f699335afa3a154f7671e6a6f3172950505786fd6e1db6dfc29091ec8175cddd8190e85dc9beb71313ddfa93fbdaf542a17f526a5a69cfce53aebafd56b15ad580487aa7aafe61a7f269bb64d6b7cc80ce6f6371a4641ba2f464cd847dae6b140a4a120e2cc4117bf85830d5a9a849019abe1ea65f07859748a3a1b9fa860a8a3b1628f4963e14e5fb15de1d024a42c98f937ffb8c0e82fca2fdb659be69b063f2e925074a70d966a629b0004e8ecffa302c7cdf39a76f24185b34f7684db4c85b694541120e6468fe250f651789557e68d2fbca3460bd0fbc3c445cecc8398337f86a18802ad8c04dec175f0b88f5769384b200b56976843e9ea1082644bd5c5014921287cf44fb229a41636d3d961317e83c307a753ef7a558c62c3c5a835a403265a9facc5e61a9251863f97cc5ac026aedf9aa7906b2df2abd826f772cb3374003feb6008090ae67fd1a2cca015089b87471253827915180ab59ca89300b8050b12789d3ab36a015e645b13fcb584fd39a49e4d49fc0907bcd772b898940b4931e48883d49d381a909fe711756f23ab9ecdf5c480a1cd7998cecd8556d4e1fe463a89b97d5d2c2811eed16796f4ce60787708272097a1121e15de3a1ddc344f6abde552ab55818efd54557917ef3c60952b421a9d0a9b2a68b4fbaa1e7254fa848aaba0f53eb6275e3d8d6075823c6d9c79aeb7978e016a3551fdf81da44b0bc79d0486af8a346a1c6f9b0133b9dcda5412b718ef26077299ecdb95bca88aa795eec881e8a40a1435775c967d97a7574b0d6edca0f848f88453f5f5baf1e919605370a92a7dc92dd96fa5ad22651ea43d450e0c370b3fc4c0b7ba240b0be26351244b5931701e4b90e8a740b37d3a8f5de472ef933edbd98dc659a1e30050c90d4ebd23f4943842a3ec7c53d407a8e7ccacc5d132acb706562babdbcc6ee232085b2223f9c4a663e9438b67467eec1195d79a3c2dfb94bfe43e4a5929aacfe47dec5f7eb34fe103c02c9cecd3c2685bb6a6fa180fc1bb73fead5fb80e83a48942c461a89d0d9ede7e691b272a0f67b1c0985db258e2042dfdb74871e49ba5a593e894030dc0d2cd57fcd8ff1eb544a7028244b9a13b8cc5561fee5db6316c710500d0cf192ddcdcff4ba3b6a9b607035f591c2e0d8c82f28e86b383ed644a9d81b49391d22ffa0b3675600a88d8c79f8cc5eeffcd7980d8de5548e8a28b6cab44a3cbdfbf3a88dda837bd8f71bf6c1c999b914aa26e450cf1848173ff7156b2ebf7e0c0bee1995a3d62776a1dbd0f9e3ac2ab10178fc134630ae540e18f4dc5e5fd6caba5f20e7d9a909b6277eca699ea8f42d086fa5894144583c47d67ff2c511a492807f8439065c13d062048992e458714a4a42f9d4f6d465d5a1a67f49dd8769400961b2ebc527245b4269190e8dd16c9996c00c3c68e8949e15dfefdb8108f67bd6e85190e15b334c9a3c9236d5c328d9f7568c1a6a694d9237af16e558d0844437fd0f0e8d600c1a7070d51498c5a11feca7c774d095008338e244649f95dba45b9db450c3834bebe0da6b9e89ffc655e986fd9d4afd88eee635cddd95411730ee7d930f0f03225598b517099d2b7f5ebd2e23e1f797936bf4e0c245d888cfdf92260f93a6b6585b7a1eeffa4a74df24878e0f7f01e0934cdbe5b7726575c509ecf34509fee6aaf83257d0534df42c64396bc55dbd3d7f234511fd0bf795838dbbc6fc7354b67bccae37af5cf0735046cb5c6f9da8f57f4a691dcc16bb630747d01b9567f235d921690f1e7d728907b085ba53ae92e4f9e32654742dabcdb66a0d1f9dd2ccbd65f0d4bccec833f995413abbc2b596d4e0e162020245a373de8b047074b6a2accf34bdc995948b6954c2d3ab7460f5748f7fffd8fc31eb9bfe10a602cf71a080f95a1199d69e6988f4972648c75d2c6a4873de618ea432d57959ac8510aebdee71b8a3877e1aed0dade544c17e0c7e2a427f7ef89e3bae7fd7e427cc0432a6f697e20e1226a4a06c77b5e6b144255e90da9670143cf42d82505160144f87b3f26e62f7fc8d4d09337fe7fc1e2ed6ea76a7ca3005d34b255572b8425c56fa7c89a754f8489a31827454ccf7fa1073be771e09972f5489de76acf8af7e3fcc239f895f0c54b0218459f0c2ffdaf9f2595317a6311ca8016d77bd502ec5e556ddb79c349eedc92210725244cfc50c1333764b649d7cee16fb1538efabf590be561ad6f3923680f9c606b0db0de377a1d4e4c01a0591c734dd74f3b43c4a01062c7e8cd95419aabfc4f8f6bf3dd1177fc5c93fdf0bf94f1d2d7f665b2e50feea013930ac3e806aa0e69ccafe6b967eccf633d0cc29d315a8eb4edfc7d0048b4972505534ee2be0d955fba3d35d51d8af4c7255a820a9238493de474f4ac8581ac6ce7bade699e3937bfc6808ceac439ef1a4f967da1891e445507499ec06f2ab71ccadf48878b7801e409206d9b4728c600f5a13fa5a9d442631001f97546d5d23d2b2db7966dd6c28c933c5ee2d6f273f1f752db4f0c3995326d6fee8c67fca913fe47ed5b5e59c94f869f21e24f5985eccd262843bdfa1c7cf5cefa8d6ecbb32defb994400fc42a207a135fa6d07ceb674087001bcd5f0f4144f5e44d9950d924e798759a7ca77b8a1cb0a9d9110c667ea16caf53d694ecdf05ca0278684a05f520ea31b2da7fa51468f589f0c31222499ce1b4217f2b0cb2768b8051881ec39fe28a4bfbde3cf33905e47e9f04c5a2014fc1618b42517a8d7b84e400156e3d6ef6f6ea287c854b02b604e38b0e3b9a3e0fb33d605de66bba8efabdf513fabe2e2994d155267460f36261543f087c3bb9ddd1e262a4938faef778110426cd0655b5c10ff684c3fb525940719024fb786d04bca6e038069a9cdebf01eae285616016487c2bfd31cb19eca0ade1739d43da83c4cb1809877a74ce9828b52670e41adcdad72dfe1154dd368099459edca940e2abc1bab5599f6223be5f6a42caf0ab1d66b89b2bfb57ed67ab328200d2766ab7449c78dedba642c8ac2d3663eb77573f986d242e9fb4fe0dc1cf71a0a8c6ff81f79b6131a16db3a547e4a70794c87e6c3fb8f215c5bbd04e0641cb5b554c569959f93eb1863660cf42ba81937eebb6c4f2e3f9bb17e0e3c21d7173fe91f7d70cf85db357b6f1ba305b61a6a7b5a536fe6d026671ee5dd9cc43bb81896f49c314917067566c38588cdabdf1c85789e0bd1f9de3c9d6ea97499cfe0da34a9f154db712b8b910abbb6b1af75585c27c5cf0a2b91619fc2c6f2d265daac005ac4ccb6ac9069f33ce1625fe17f47d2166531292cb2d07663092eabfd5b006c4b95c8feefd69b73b7e763d01bc7d48ec03650a15e4e243ebcba14105a47cefb75699050bd82576f278e7e6716cedd3c742d6174b503cb723b76ac63debddad3b2383c70d600949bbba9a299463ab0545175c68ad01fff12df32890cbe180d9da5cd9eb91bdf319c969bbf26771c0f36fade0ffe64a2ae50c961fc0070786c42f5d92614f200da194774e5f454ae7e3bb37a561b4b2d403095232919f01dca321942604cc05a7c38317a293e86bdd7e9b9134f0ec8523353197080c4bcccafe1fd14eaba2f78f27f787889acb58fa82a0754a7d93404e34e4866f3fbfe376f99c0cc05215dadb0f340458a929bd10f15adb1c01f52d4fb0000000000000000000000000000000000000000000000000004090f151a1e"
+  "generated_at": "2026-12-25T17:01:35.230323Z",
+  "ml_dsa_65": "d50e2b006dd98879081a86821757e4172725f26bf8f550373d6e879fd7b211f6f86f7bd3da0885872618826442fd52c9fae0fd2585cc4c60a47e00ec1095197419c76d7ffffb1559eb474915e10618576e054ca62a5e13e8151b780a5f81f892e3b7fd0d24bbd357bd329f742d8dde09549141d5b69f31ae482df08def2136125837c83e3b3b1ffb4edd39e4c7fcfd8837d5485333ab8363181517d4ae53343089a2b044eb73777a429bc26057e5d1c9c7dfc715c3f03edabd2fa9153899680fffb12f026cd7d2068fa06b31adcf6c9c55df3e271dc9c4b6004976d459f465f4142798669ef9d7303ff332403991bca47dc3586a70b62f797e8bc7a345f0b93a8044584bdf633f14c858cf08e41f9d2a511791acf6e88c76ccce730004b097c87827fb75fdf671a187c2458fc2b989d0fbd7d58baef8d897ba7b7e37c2bb606a659a2f26a56eacb62d0f3f074c40ecb190704ee46fc4db2b33607331c13e6b2492ba5945d3e542f65e19592628527edf574ee994d0dca8d2d777394100e00fe7c1aa407fb98cc71c2e2df6090578f48a2e6bf78990c4fb5a59dcf132b345e5e64fe3c9b9170f333991beb4ee74dc9efcf00aeca8ac5e6ac5479d90c85be0cb4d5c5d2e6b482b2f65a433df5805be32a9b5aac5a29f768026e1b0afcf2b963b4f7d2f29f6814231390e2f1cb1cdbd7e23bfc77e61c430377472a496eab1af5ad0ce0e911071c497c560e1c933a9084d6edce0785b371354dd1b1231986aeda78ca79871803129629e14de2ea8f37487bc7ecbf946ac329dd324be9f686216e9ca371c48d295b41fefb47af261c2e0246b385182b49cc64a5ccc0d0b6d10a68397b7414549b7767a50bdd55347292c56e551b62caeeef88dbe7652eb99e3ac254139e463058ba9852a0bd0b090e01a90bbd2c069a12d8b35c866893e9cd186c3cbf29efc1ccccb22bd5f6b527359e97d2da175a341bd6e52008824522367ecc5a5c995d591c511c686fdcb755c3c8492dd4d8bdf38fd2403752f27b4c05463a0687e86332a7f8e20205302c58840efd7d2c050973ff2ab184369c2f90bbffce7d562fbde6c95aa2670207f10842be93245946c92885355af30c2e219e8037f5551357262f5953f7a87c91260f3c49353ee94afdca58b84e71db35702171ee8e476542e3bbca8dfae467567c11fa1afb2766a5cbccdbd1d2002367c560f4f4a78530e0399d34fa0abc5e5ee47505ad3fbecdcbc1af2f04eb9a47b44a418a3c4d9b7e77d8ca42b6f7fe18ab598784e4ee6731758ffe5455d6434005ef26bc82e16ba592162a74c3683d6c6641c35b446092f4b4c5df92c5cb94dd20394e30e1f03f7917db37d7188423382de73be763c0941fd32f6890454be4c2b8f2f3b2f6b2401e3f0dfee8a18237a96a38882ffbc1978f248095c3bd7bc36dda0f9f065688821fd1b0c1d95808bd0b3e6a97aa770b46fb2fc3f0d7cbe0ec1ccc66abe10779f7cb3cc607c7b8fbb341b62acfad9d3e5efdab7d33447560947e550598b89832894c343d036e0459dd9b8ae6a5d9f7738da180a9c7cfd2546f606784669a8ec67a88a09c7214302bb391f4b7e988928f5d4f0a80241c34103c3b5081ada8d27d8d51dbe51858ef8a38d2040cf711b62b2aa455f9e59540c6530a2b3c82a8222c5376289c062eed0a5b07ab603c468c2ae08a1d4b1eadb00fc770af878f3d2201dcfbaa550906f9be34740536bbd52314edb5246ccf2f51065841897b9413775a477c4a979c1e3eb26bed664504e2f6ea31c08efdcc4e14bdb158a4abc23277462b5b604ff2330b3a9ae6027e300811150ff3e96bf60028204f7269a6e1757d08f1773a540281d3a64de7344159857859a8e9d5ce0940b1ae6c896287129a710c2b23029a5e36aa2c4017afff4adfc7e5485ad67cb274ccc0ec2a07ead41a286b144e4b421628d2c7fa019ceb61740606181f998838ece1091ad6bae7e2888e3c98a95ddded30f9f2a28518e37063b27061d31a28c67180a84fc17139b93709b413c1a9bc0f744b31085660799af070fd6e550339b8bdf5126f42e083d0a5da3cb4939b22464fc90290314c6f60da1da664d7f5f130c073259931fe80c61ce5c8fd24340a1e425875dc6ac3d974d174cba24c229fc48fe513b76c5bda7267f3cd4aaf7f43c5f5b563480d7920d1a7ebbcb3cbf6ceea632ecc65d4bb7d83c7feab6636038e8efd44d72c69a4786059edd533c7b7e8a3a5a0f7fa92dd02aa252d49bfa66f8bbeb39252cd4b66a33714e9cb88fe9dc130f653c8c4e985dd640fda00632cc66e25ed319bd2610d121f8f563eec1bb8b47dbb5cb8b11013197cab65a7d0983301c675b9f0100a7c18d0bf20818a8fc40c808eccb605aec2b242f1c5da16f583e088f0faf0ad77059e621afc7598898e45ab853941030d16106f75e85013fdb3a1bd4fdc647d95d1d4e85a9a4fed4416fdb439fc9977e4e18993edccde094ad76fbcd4d1194be3f04bcac1bb04900b95236eda8c174a055a7cd35f361708b511d0de7851b18a2b78fc4766ef2857928794c36e1599780b25af3b2d3de846fbdbc397ccffa4fdca0ee002f985fb3bd1424700d2994a18e2bd1c3fd2ba05981997b82f6e6aa0b3e5289e6b727484b5009f2432da5152f86f7c0ca450c790629e27d917e31f3b278b1490e3fb9ced8db3ee7af40c042ef780635ef8a6fce449ad5bc552220c7fa79c885ed6d832503e427af474fef1ef81f6ef70f141fea99760c22c3fd1de154109f4d13a39b0ac7ebb22762dd76b49784763c26ed78544b52ea4cefa89b67582f9ca5cf3de43c38b93efe181ef0b64df0d9cbb51b086ba1c14fb7d9fb3ff53af5d342aab03726eb15fc612c8d477b6bf5d7f6db81d3ed42d190216bd7987ed8ce117cbd242f860e8bd86029433a771234b6cdca9e55de6b9cce0691506d2b4395a1095b9fef1c29dbba3eeef682e1ae74966c8b72a5428b127e8b666f68cb6e3946f222abeeed3512a955f548479c9d02c84ce509f84bced310ff5a730c66fe23754b2e943c601df7d7e1722d62aa27a95651ba935ea63f6121faa7237658054ca16a372f80c086eaee45ba413fe010041e31cad33eb82a6bcd7387bd45facac93de590ae63d60ba89cc15befd3a3247f73bee7e90608bc4b798215b85cabd16e3d3b4696c2412adba1d59ca6c3c9b05a6c294c57c5d4a0818184215dd246a2b3be3e6c4532a3bb51c1bcde3d4316ad6d321d9b9b48cce371debedbebfcffe1a54cd7f4815153630475669e02cff048cceafcf9de788378853dd949134d036a5a7de5a1ccf7d6f741b17c16e7c33301e286e6d26c32a2edf3cf14b308b84b4c6fd145cd33cfe2b3bc67f398c05f73c0647db82e5c473ffcd2ec2d29e94a7fdb7c6b1f9ffdea6b17bb6c8ccbf127459940809a9ba87e197589318a1b45712f83a2122221582cd254bbceedd5196497b429665bbd3c218b1c9824d7678392b6fe0309c5eee2168fcc620b53ffa3cbb211651544dd7ed97db868b16140fce6b37ebef399a0b1adf10de15d57b9f6a36ac18c5d5f9733c66d47d1fd8d315630d0c35dadce40c31a0c9295fc1e4a7e0ae4035871a267b2eca8b0429a48898803e702d199c067e13af1a1380acd923859f9ed777344ed912a7db9ef25c2028a14ef74827c941b33387a30c2c2933be977e7c042cd24ffd88fa2b48ac27359b3cfa49d5015bb4605f23e33aca9f7b69ab2e58d22d1c81504bd1beae9c1c4e04518d33134a0f0de6fb930323faaa268f7d469521b98b73a0d983e70f1b30d75bcdaec3d120616eb0e6555bd5c737cbac64cfe8c26c7f1dd0a50221580e4ce209819ace2797d670a3a3aa4039fb1580b0c6409fec0a3209c6efe29bd5f077d0bca34ad0d242d8eae91f410c4be355a8768c42fe42b2fe283f0617f1d1b1fbb7c077085fefacd865a0f1d91da9f42f1af21422c0c816aa74173a53cc532a3173a932b316edde8624ef51c7c993ddf85e13cc8b94b0e6fcfb8cdb7b00f15dee8333b16b28b6dd3c101a0efbfbf33ce2d195309bdbccfdb8336f3a7cadf18211923c4915619fcebc3a2ccf1d79b1968551db54b0c20990d47e8cb6d6745bd206944c9775aa2e9af3cb33348b4006be1498a3d6591bdb14e62546b5009bff31f6b28f43f0078eb231d1ff3ad0668e32d00d9ebe18151c2676dabf170891b5b0898b43359a6cc85007fb2c1b7a872ab67c86488998338333b846772cb99084fed629e7363c9ee76570e93e41c2abc629f93641ef251e892859567f6784b6ddb2ed0373f6e25c1f3c6cbefc7f49512b5eb2c91b4dc7830a8668a964f71bc7c0ef9c18dbece7dc4a30333db0a17eb1e9211634ed3540152c81d43a61bef9f02a50e236ef285d01b1ad7b5327a578d134d75d96cd658110687676d753a4d47914fb7e8ffef79a00aa6be8b0a901d20407d24c22733c807cc2bd9e4a0ebd9dce020f33614b29ecf76a0fcb637e8228d0ccd1150f672fe271909b12c45b908826773d8309b0cb4fed6f6cdfe91e6709ea5b24aac53904ed3eaaf6cfc59806687237500754342c96cb379ac3faf02bf93a35407357adaeff96c7eb8bfdde2ea4e506875a2d0d6d7f9637689c4d954649ea5b4b7bfcbce00000000000000000000000000000000000000060d161b1b24"
 }

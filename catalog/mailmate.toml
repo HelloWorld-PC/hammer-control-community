@@ -4,6 +4,7 @@ install_path = "/Applications/MailMate.app"
 installer_type = "tar"
 expected_team_id = "VP8UL4YCJC"
 vendor = "Freron Software"
+homepage_url = "https://freron.com/"
 category = "communication"
 tags = ["communication", "email"]
 channel = "stable"

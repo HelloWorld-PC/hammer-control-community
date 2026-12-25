@@ -4,6 +4,7 @@ install_path = "/Applications/BrowserStackLocal.app"
 installer_type = "tar_gz"
 expected_team_id = "YQ5FZQ855D"
 vendor = "BrowserStack"
+homepage_url = "https://www.browserstack.com/"
 category = "developer_tool"
 tags = ["developer-tools", "testing", "local-testing"]
 channel = "stable"

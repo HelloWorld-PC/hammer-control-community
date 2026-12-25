@@ -7,7 +7,9 @@ expected_team_id = "98LJ4XBGYK"
 blocking_processes = ["Support"]
 min_os = "14.0"
 vendor = "Root3"
+homepage_url = "https://github.com/root3nl/SupportApp"
 category = "utility"
+channel = "stable"
 tags = ["utility", "menu-bar", "system"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/support.png"

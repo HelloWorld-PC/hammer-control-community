@@ -4,6 +4,7 @@ install_path = "/Applications/Radio Silence.app"
 installer_type = "pkg"
 expected_team_id = "6JQLCT6DRB"
 vendor = "Juuso Salonen"
+homepage_url = "https://radiosilenceapp.com/"
 category = "security_agent"
 tags = ["security", "firewall", "network"]
 channel = "stable"

@@ -1637,7 +1637,7 @@
   "knockknock": {
     "kind": "installer",
     "source": "https://github.com/objective-see/KnockKnock/releases/download/v4.1.0/KnockKnock_4.1.0.zip",
-    "sha256": "453bf5740092b69e2999f493694bcc39a21cc00f58a9a966c9ddded6b972caf4"
+    "sha256": "e2515323b315216880a909c58fa68ade34c8290df9caea61eabb385af0fea38f"
   },
   "kodi": {
     "kind": "installer",

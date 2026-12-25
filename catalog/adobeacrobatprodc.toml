@@ -5,6 +5,7 @@ install_path = "/Applications/Adobe Acrobat DC/Adobe Acrobat.app"
 installer_type = "pkg_in_dmg"
 expected_team_id = "JQ525L2MZD"
 vendor = "Adobe"
+homepage_url = "https://www.adobe.com/acrobat/pdf-reader.html"
 category = "productivity"
 tags = ["productivity", "pdf"]
 channel = "stable"

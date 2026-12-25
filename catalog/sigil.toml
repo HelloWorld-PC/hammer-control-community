@@ -4,6 +4,7 @@ install_path = "/Applications/Sigil.app"
 installer_type = "tar"
 expected_team_id = "2SMCVQU3CJ"
 vendor = "Sigil-Ebook"
+homepage_url = "https://sigil-ebook.com/"
 category = "productivity"
 tags = ["productivity", "ebooks", "epub"]
 channel = "stable"

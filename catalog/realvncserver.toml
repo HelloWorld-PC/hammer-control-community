@@ -4,6 +4,7 @@ install_path = "/Applications/RealVNC/RealVNC Server.app"
 installer_type = "pkg"
 expected_team_id = "ZNCQ8JEH7X"
 vendor = "RealVNC"
+homepage_url = "https://www.realvnc.com/"
 category = "remote_access"
 tags = ["remote-access", "vnc", "server"]
 channel = "stable"

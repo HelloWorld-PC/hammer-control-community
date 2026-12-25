@@ -4,6 +4,7 @@ install_path = "/Applications/Vienna Assistant.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "XR8G94NNCL"
 vendor = "Vienna Symphonic Library"
+homepage_url = "https://www.vsl.co.at/manuals/getting-started/va"
 category = "utility"
 tags = ["utility", "audio", "license-management"]
 channel = "stable"

@@ -9,7 +9,9 @@ min_os = "14.0"
 self_updating = true
 blocking_processes = ["WhatRoute"]
 vendor = "Bryan Christianson"
+homepage_url = "https://www.whatroute.net/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "network", "diagnostics"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/whatroute.png"

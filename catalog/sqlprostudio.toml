@@ -4,6 +4,7 @@ install_path = "/Applications/SQLPro Studio.app"
 installer_type = "dmg"
 expected_team_id = "LKJB72232C"
 vendor = "Hankinsoft"
+homepage_url = "https://www.sqlprostudio.com/"
 category = "developer_tool"
 tags = ["developer-tools", "database", "sql"]
 channel = "stable"

@@ -5,6 +5,7 @@ install_path = "/Applications/CrashPlan.app"
 installer_type = "pkg_in_dmg"
 expected_team_id = "UGHXR79U6M"
 vendor = "CrashPlan"
+homepage_url = "https://www.crashplan.com/"
 category = "utility"
 tags = ["utility", "backup"]
 channel = "stable"

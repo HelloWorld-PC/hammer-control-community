@@ -7,7 +7,9 @@ expected_team_id = "VBG97UB4TA"
 
 blocking_processes = ["Netiquette"]
 vendor = "Objective-See"
+homepage_url = "https://objective-see.org/products/netiquette.html"
 category = "utility"
+channel = "stable"
 tags = ["utility", "network", "monitor"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/netiquette.png"

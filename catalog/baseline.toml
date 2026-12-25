@@ -8,6 +8,7 @@ expected_team_id = "7Q6XP5698G"
 installed_version_key = "command"
 version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.secondsonconsulting.Baseline"]
 vendor = "Second Son Consulting"
+homepage_url = "https://github.com/SecondSonConsulting/Baseline"
 category = "security_agent"
 tags = ["security", "mac-management", "baseline"]
 channel = "stable"

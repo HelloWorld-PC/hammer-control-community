@@ -4,6 +4,7 @@ install_path = "/Applications/Epson Print Layout.app"
 installer_type = "pkg_in_dmg"
 expected_team_id = "TXAEAV5RN4"
 vendor = "Epson"
+homepage_url = "https://epson.com/epson-print-layout"
 category = "productivity"
 tags = ["productivity", "printing", "design"]
 channel = "stable"

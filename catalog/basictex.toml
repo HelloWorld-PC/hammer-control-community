@@ -7,6 +7,7 @@ expected_team_id = "RBGCY5RJWM"
 installed_version_key = "command"
 version_command = ["/usr/sbin/pkgutil", "--pkg-info", "org.tug.mactex.basictex2026"]
 vendor = "TeX Users Group"
+homepage_url = "https://www.tug.org/mactex/morepackages.html"
 category = "productivity"
 tags = ["productivity", "typesetting", "latex"]
 channel = "stable"

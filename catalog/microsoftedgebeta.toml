@@ -5,6 +5,7 @@ install_path = "/Applications/Microsoft Edge Beta.app"
 installer_type = "dmg"
 expected_team_id = "UBF8T346G9"
 vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/en-us/edge/download/insider?form="
 category = "browser"
 tags = ["browser", "beta", "development"]
 channel = "beta"

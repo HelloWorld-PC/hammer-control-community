@@ -5,6 +5,7 @@ install_path = "/Applications/KiCad/KiCad.app"
 installer_type = "dmg"
 expected_team_id = "9FQDHNY6U2"
 vendor = "KiCad"
+homepage_url = "https://kicad.org/"
 category = "developer_tool"
 tags = ["developer-tools", "electronics", "pcb"]
 channel = "stable"

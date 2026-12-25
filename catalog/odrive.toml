@@ -7,7 +7,9 @@ expected_team_id = "N887K88VYZ"
 
 blocking_processes = ["odrive"]
 vendor = "Oxygen Cloud"
+homepage_url = "https://www.odrive.com/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "cloud", "storage", "sync"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/odrive.png"

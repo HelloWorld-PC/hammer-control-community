@@ -4,7 +4,7 @@ install_path = "/Applications/Globus Connect Personal.app"
 installer_type = "dmg"
 expected_team_id = "WYQ7U7YUC9"
 vendor = "Globus"
-category = "file_transfer"
+category = "utility"
 tags = ["file-transfer", "research", "grid"]
 channel = "stable"
 

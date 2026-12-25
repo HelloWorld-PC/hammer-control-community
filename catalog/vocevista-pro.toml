@@ -8,7 +8,9 @@ expected_team_id = "MZ25LZ65AM"
 min_os = "13.0"
 blocking_processes = ["VoceVista Pro"]
 vendor = "Sygyt Software"
+homepage_url = "https://www.vocevista.com/en/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "voice", "audio"]
 install_mode = "update_only"
 

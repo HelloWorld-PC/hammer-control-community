@@ -4,6 +4,7 @@ install_path = "/Applications/TextMate.app"
 installer_type = "tar"
 expected_team_id = "45TL96F76G"
 vendor = "MacroMates"
+homepage_url = "https://macromates.com/"
 category = "developer_tool"
 tags = ["developer-tools", "editor", "text"]
 channel = "stable"

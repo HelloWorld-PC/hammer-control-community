@@ -8,7 +8,9 @@ expected_team_id = "FWDH9W45C2"
 min_os = "13.0"
 blocking_processes = ["Amadeus Pro 3"]
 vendor = "HairerSoft"
+homepage_url = "https://www.hairersoft.com/pro.html"
 category = "utility"
+channel = "stable"
 tags = ["utility", "audio", "editing"]
 install_mode = "update_only"
 

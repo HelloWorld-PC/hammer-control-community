@@ -4,6 +4,7 @@ install_path = "/Applications/Screenflick.app"
 installer_type = "zip"
 expected_team_id = "28488A87JB"
 vendor = "Araelium Group"
+homepage_url = "https://www.araelium.com/screenflick-mac-screen-recorder"
 category = "utility"
 tags = ["utility", "video", "screen-recording"]
 channel = "stable"

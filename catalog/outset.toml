@@ -6,7 +6,9 @@ installer_type = "pkg"
 expected_team_id = "T4SK8ZXCXG"
 blocking_processes = ["Outset"]
 vendor = "MacAdmins"
+homepage_url = "https://github.com/macadmins/outset"
 category = "utility"
+channel = "stable"
 tags = ["utility", "automation", "setup"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/outset.png"

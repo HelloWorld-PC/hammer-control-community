@@ -5,6 +5,7 @@ install_path = "/Applications/Zoho WorkDrive.app"
 installer_type = "dmg"
 expected_team_id = "TZ824L8Y37"
 vendor = "Zoho"
+homepage_url = "https://www.zoho.com/workdrive/desktop-sync.html"
 category = "productivity"
 tags = ["productivity", "storage", "sync"]
 channel = "stable"

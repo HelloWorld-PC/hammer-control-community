@@ -4,6 +4,7 @@ install_path = "/Applications/RawTherapee.app"
 installer_type = "app_in_dmg_in_zip"
 expected_team_id = "5SJ86G6Q2R"
 vendor = "RawTherapee"
+homepage_url = "https://rawtherapee.com/"
 category = "productivity"
 tags = ["productivity", "photography", "raw"]
 channel = "stable"

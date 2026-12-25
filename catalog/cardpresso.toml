@@ -4,6 +4,7 @@ install_path = "/Applications/cardPresso.app"
 installer_type = "app_in_dmg_in_zip"
 expected_team_id = "QH48YJ244W"
 vendor = "cardPresso"
+homepage_url = "https://www.cardpresso.com/"
 category = "productivity"
 tags = ["productivity", "printing", "design"]
 channel = "stable"

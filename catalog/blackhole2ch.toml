@@ -7,6 +7,7 @@ installed_version_key = "command"
 version_command = ["/usr/sbin/pkgutil", "--pkg-info", "audio.existential.BlackHole2ch"]
 expected_team_id = "Q5C99V536K"
 vendor = "Existential Audio"
+homepage_url = "https://existential.audio/blackhole/"
 category = "utility"
 tags = ["utility", "audio", "driver"]
 channel = "stable"

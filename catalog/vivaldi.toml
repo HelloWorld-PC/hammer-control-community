@@ -4,6 +4,7 @@ install_path = "/Applications/Vivaldi.app"
 installer_type = "tar"
 expected_team_id = "4XF3XNRN6Y"
 vendor = "Vivaldi Technologies"
+homepage_url = "https://vivaldi.com/"
 category = "browser"
 tags = ["browser", "chromium"]
 channel = "stable"

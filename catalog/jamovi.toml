@@ -5,6 +5,7 @@ install_path = "/Applications/jamovi.app"
 installer_type = "dmg"
 expected_team_id = "9NCBP559AB"
 vendor = "jamovi"
+homepage_url = "https://www.jamovi.org/"
 category = "utility"
 tags = ["utility", "statistics", "data-analysis"]
 channel = "stable"

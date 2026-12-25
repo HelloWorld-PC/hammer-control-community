@@ -9,7 +9,9 @@ min_os = "13.0"
 self_updating = true
 blocking_processes = ["MindManager"]
 vendor = "Corel"
+homepage_url = "https://www.mindmanager.com/en/"
 category = "productivity"
+channel = "stable"
 tags = ["productivity", "mind-map", "planning"]
 install_mode = "update_only"
 

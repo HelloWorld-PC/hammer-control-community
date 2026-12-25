@@ -4,6 +4,7 @@ install_path = "/Applications/Emacs.app"
 installer_type = "dmg"
 expected_team_id = "5BRAQAFB8B"
 vendor = "GNU"
+homepage_url = "https://emacsformacosx.com/"
 category = "developer_tool"
 tags = ["developer-tools", "editor", "text"]
 channel = "stable"

@@ -8,6 +8,7 @@ expected_team_id = "T4SK8ZXCXG"
 installed_version_key = "command"
 version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.googlecode.munki.core"]
 vendor = "Munki"
+homepage_url = "https://www.munki.org/munki/"
 category = "utility"
 tags = ["utility", "mac-management"]
 channel = "stable"

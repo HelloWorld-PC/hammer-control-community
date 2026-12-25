@@ -7,7 +7,9 @@ expected_team_id = "YDJAW5GX9U"
 
 blocking_processes = ["SysEx Librarian"]
 vendor = "Snoize"
+homepage_url = "https://www.snoize.com/SysExLibrarian/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "audio", "midi"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sysex-librarian.png"

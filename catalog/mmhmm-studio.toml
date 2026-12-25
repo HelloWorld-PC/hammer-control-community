@@ -8,7 +8,9 @@ expected_team_id = "M3KUT44L48"
 self_updating = true
 blocking_processes = ["mmhmm Studio"]
 vendor = "mmhmm"
+homepage_url = "https://www.mmhmm.app/product"
 category = "communication"
+channel = "stable"
 tags = ["communication", "video", "meetings"]
 install_mode = "update_only"
 

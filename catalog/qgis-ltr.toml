@@ -5,6 +5,7 @@ install_path = "/Applications/QGIS-LTR.app"
 installer_type = "dmg"
 expected_team_id = "4F7N4UDA22"
 vendor = "QGIS"
+homepage_url = "https://www.qgis.org/"
 category = "utility"
 tags = ["utility", "gis", "mapping"]
 channel = "stable"

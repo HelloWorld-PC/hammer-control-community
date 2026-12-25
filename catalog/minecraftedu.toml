@@ -5,6 +5,7 @@ install_path = "/Applications/Minecraft Education.app"
 installer_type = "dmg"
 expected_team_id = "UBF8T346G9"
 vendor = "Microsoft"
+homepage_url = "https://education.minecraft.net/"
 category = "productivity"
 tags = ["productivity", "education", "games"]
 channel = "stable"

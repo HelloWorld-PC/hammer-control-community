@@ -7,6 +7,7 @@ installed_version_key = "command"
 version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.box.boxtools.installer.boxedit"]
 expected_team_id = "M683GB7CPW"
 vendor = "Box"
+homepage_url = "https://www.box.com/resources/downloads"
 category = "productivity"
 tags = ["productivity", "files", "collaboration"]
 channel = "stable"

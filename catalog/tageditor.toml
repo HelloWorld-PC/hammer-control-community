@@ -7,7 +7,9 @@ expected_team_id = "F2TH9XX9CJ"
 
 blocking_processes = ["Tag Editor"]
 vendor = "Amvidia"
+homepage_url = "https://amvidia.com/tag-editor"
 category = "utility"
+channel = "stable"
 tags = ["utility", "audio", "tags"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tageditor.png"

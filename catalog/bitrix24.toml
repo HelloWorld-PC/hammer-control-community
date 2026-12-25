@@ -4,6 +4,7 @@ install_path = "/Applications/Bitrix24.app"
 installer_type = "dmg"
 expected_team_id = "5B3T3A994N"
 vendor = "Bitrix24"
+homepage_url = "https://www.bitrix24.com/apps/mobile-and-desktop-apps.php#desktop_app"
 category = "communication"
 tags = ["communication", "collaboration", "crm"]
 channel = "stable"

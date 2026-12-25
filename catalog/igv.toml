@@ -5,6 +5,7 @@ install_path = "/Applications/IGV_2.19.9.app"
 installer_type = "zip"
 expected_team_id = "R787A9V6VV"
 vendor = "Broad Institute"
+homepage_url = "https://igv.org/doc/desktop/"
 category = "productivity"
 tags = ["productivity", "science", "bioinformatics"]
 channel = "stable"

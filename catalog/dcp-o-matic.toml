@@ -7,7 +7,9 @@ expected_team_id = "R82DXSR997"
 
 blocking_processes = ["DCP-o-matic 2"]
 vendor = "Carl Hetherington"
+homepage_url = "https://dcpomatic.com/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "video", "cinema"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dcp-o-matic.png"

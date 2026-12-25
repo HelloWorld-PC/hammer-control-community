@@ -5,6 +5,7 @@ install_path = "/Applications/Burp Suite Community Edition.app"
 installer_type = "dmg"
 expected_team_id = "N82YM748DZ"
 vendor = "PortSwigger"
+homepage_url = "https://portswigger.net/burp/"
 category = "developer_tool"
 tags = ["developer-tools", "security"]
 channel = "stable"

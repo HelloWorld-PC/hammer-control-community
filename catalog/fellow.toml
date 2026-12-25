@@ -9,7 +9,9 @@ min_os = "13.0"
 self_updating = true
 blocking_processes = ["Fellow"]
 vendor = "Fellow"
+homepage_url = "https://fellow.app/"
 category = "productivity"
+channel = "stable"
 tags = ["productivity", "meetings", "notes"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fellow.png"

@@ -4,6 +4,7 @@ install_path = "/Applications/ApE.app"
 installer_type = "dmg"
 expected_team_id = "F5459JB4SG"
 vendor = "Utah"
+homepage_url = "https://jorgensen.biology.utah.edu/wayned/ape/"
 category = "utility"
 tags = ["utility", "science", "biology"]
 channel = "stable"

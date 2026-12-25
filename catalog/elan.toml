@@ -5,6 +5,7 @@ install_path = "/Applications/ELAN_7.1.app"
 installer_type = "zip"
 expected_team_id = "P7N398ZW7F"
 vendor = "Max Planck Institute for Psycholinguistics"
+homepage_url = "https://archive.mpi.nl/tla/elan"
 category = "productivity"
 tags = ["productivity", "linguistics", "research"]
 channel = "stable"

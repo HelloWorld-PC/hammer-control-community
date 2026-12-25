@@ -5,6 +5,7 @@ install_path = "/Applications/Geneious Prime.app"
 installer_type = "dmg"
 expected_team_id = "3BTDDQD3L6"
 vendor = "Biomatters"
+homepage_url = "https://www.geneious.com/"
 category = "productivity"
 tags = ["productivity", "science", "bioinformatics"]
 channel = "stable"

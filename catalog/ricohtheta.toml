@@ -5,6 +5,7 @@ install_path = "/Applications/RICOH THETA.app"
 installer_type = "zip"
 expected_team_id = "5KACUT3YX8"
 vendor = "Ricoh"
+homepage_url = "https://theta360.com/en/support/download/pcmac/"
 category = "utility"
 tags = ["utility", "camera", "photo"]
 channel = "stable"

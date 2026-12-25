@@ -14,7 +14,7 @@ last_verified_at = "2026-12-25"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazonquick.png"
 logo_sha256 = "164522e2e9de636941152be0b6a0747d4b1966ba61fa029a902f11bd8ce19750"
 [download_url]
-arm64 = "https://desktop.downloads.quick.aws.com/darwin/arm64/quick-external-cloud/Amazon%20Quick-1.0.0-arm64.pkg"
+arm64 = "https://desktop.downloads.quick.aws.com/darwin/arm64/quick-external-cloud/Amazon%20Quick-1.2.5120-arm64.pkg"
 
 [version_source]
 type = "regex"

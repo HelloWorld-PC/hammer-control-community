@@ -4,6 +4,7 @@ install_path = "/Applications/RODE Central.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "Z9T72PWTJA"
 vendor = "RØDE"
+homepage_url = "https://rode.com/en/apps/rode-central"
 category = "utility"
 tags = ["utility", "audio", "hardware"]
 channel = "stable"

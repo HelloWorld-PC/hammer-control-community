@@ -5,6 +5,7 @@ installer_type = "pkg"
 expected_team_id = "T53ZHSF36C"
 installed_version_key = "bundle"
 vendor = "Arturia"
+homepage_url = "https://www.arturia.com/technology/asc"
 category = "utility"
 tags = ["utility", "audio", "license-management"]
 channel = "stable"

@@ -16,10 +16,9 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "1a61acaf1679cb75708be0ceb549142d4b3bbf6055aae32045cb9a475ee96956"
 last_verified_at = "2026-12-21"
 
-sha256_arm64 = "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c"
+sha256_arm64 = "2f00950dfbd24a56048d642c4b1fa1c7a97c0209d28d9483f2a4c40332dd1cf6"
 [download_url]
-arm64 = "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg"
-x86_64 = "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-x86_64.dmg"
+arm64 = "https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-arm64.dmg"
 
 [version_source]
 type = "vendor_json"

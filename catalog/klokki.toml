@@ -8,7 +8,9 @@ expected_team_id = "Q9SATZMHPG"
 self_updating = true
 blocking_processes = ["Klokki"]
 vendor = "Klokki"
+homepage_url = "https://klokki.com/"
 category = "productivity"
+channel = "stable"
 tags = ["productivity", "time-tracking", "menu-bar"]
 install_mode = "update_only"
 

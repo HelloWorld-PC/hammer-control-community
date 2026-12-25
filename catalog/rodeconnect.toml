@@ -4,6 +4,7 @@ install_path = "/Applications/RODE Connect.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "Z9T72PWTJA"
 vendor = "RØDE"
+homepage_url = "https://rode.com/en-us/software/rodeconnect"
 category = "utility"
 tags = ["utility", "audio", "podcast"]
 channel = "stable"

@@ -4,6 +4,7 @@ install_path = "/opt/osquery/lib/osquery.app"
 installer_type = "pkg"
 expected_team_id = "3522FA9PXF"
 vendor = "osquery"
+homepage_url = "https://osquery.io/"
 category = "security_agent"
 tags = ["security", "endpoint", "monitoring"]
 channel = "stable"

@@ -5,6 +5,7 @@ install_path = "/Applications/Zappy.app"
 installer_type = "app_in_dmg_in_zip"
 expected_team_id = "6LS97Q5E79"
 vendor = "Zapier"
+homepage_url = "https://zapier.com/zappy"
 category = "utility"
 tags = ["utility", "screenshots", "sharing"]
 channel = "stable"

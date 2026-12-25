@@ -7,6 +7,7 @@ installed_version_key = "command"
 version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.dymo.dymo-connect"]
 expected_team_id = "N3S6676K3E"
 vendor = "DYMO"
+homepage_url = "https://www.dymo.com/support?cfid=online-support"
 category = "utility"
 tags = ["utility", "printer", "label"]
 channel = "stable"

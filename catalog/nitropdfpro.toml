@@ -5,6 +5,7 @@ install_path = "/Applications/Nitro PDF Pro.app"
 installer_type = "dmg"
 expected_team_id = "37C4TX3D45"
 vendor = "Nitro"
+homepage_url = "https://www.gonitro.com/pdf"
 category = "productivity"
 tags = ["productivity", "pdf"]
 channel = "stable"

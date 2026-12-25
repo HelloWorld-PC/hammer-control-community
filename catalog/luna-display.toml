@@ -7,7 +7,9 @@ expected_team_id = "8356ZZ8Y5K"
 
 blocking_processes = ["Luna Display"]
 vendor = "Astro HQ"
+homepage_url = "https://astropad.com/product/lunadisplay/"
 category = "utility"
+channel = "stable"
 tags = ["utility", "display", "remote"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/luna-display.png"

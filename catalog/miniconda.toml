@@ -7,6 +7,7 @@ expected_team_id = "Z5788K4JT7"
 installed_version_key = "command"
 version_command = ["/opt/miniconda3/bin/conda", "--version"]
 vendor = "Anaconda"
+homepage_url = "https://www.anaconda.com/docs/getting-started/miniconda/main"
 category = "developer_tool"
 tags = ["developer-tools", "python", "environment"]
 channel = "stable"

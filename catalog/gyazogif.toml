@@ -5,6 +5,7 @@ install_path = "/Applications/Gyazo.app"
 installer_type = "pkg"
 expected_team_id = "9647Y3B7A4"
 vendor = "Nota"
+homepage_url = "https://gyazo.com/"
 category = "utility"
 tags = ["utility", "screenshots", "gif"]
 channel = "stable"

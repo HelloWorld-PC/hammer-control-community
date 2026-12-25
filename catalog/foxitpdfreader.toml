@@ -4,6 +4,7 @@ install_path = "/Applications/Foxit PDF Reader.app"
 installer_type = "pkg"
 expected_team_id = "8GN47HTP75"
 vendor = "Foxit"
+homepage_url = "https://www.foxit.com/pdf-reader/"
 category = "productivity"
 tags = ["productivity", "pdf"]
 channel = "stable"

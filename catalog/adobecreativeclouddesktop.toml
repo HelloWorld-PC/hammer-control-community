@@ -5,6 +5,7 @@ install_path = "/Applications/Utilities/Adobe Creative Cloud/ACC/Creative Cloud.
 installer_type = "dmg"
 expected_team_id = "JQ525L2MZD"
 vendor = "Adobe"
+homepage_url = "https://www.adobe.com/creativecloud.html"
 category = "utility"
 tags = ["utility", "creative-cloud"]
 channel = "stable"

@@ -1,0 +1,22 @@
+id = "gosign"
+name = "GoSign-Desktop"
+bundle_id = "it.infocert.desktop.gosign"
+install_path = "/Applications/GoSign-Desktop.app"
+installer_type = "dmg"
+expected_team_id = "QC25859FX9"
+vendor = "Infocert"
+category = "productivity"
+tags = ["productivity", "pdf", "signature"]
+channel = "stable"
+
+sha256_universal = "77d63984ac57aca219df6b5637d4af9612e301e8f60b3d1002b0f33dddbab379"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gosign.png"
+logo_sha256 = "80c523c37329c6c9cdf2be4b1ac7309033b2f238caf5c345ea050aba8090aeb1"
+[download_url]
+universal = "https://rinnovofirma.infocert.it/gosign/download/darwin/latest/"
+
+[version_source]
+type = "fixed_version"
+version = "3.0.1"

@@ -1,0 +1,22 @@
+id = "harmonysase"
+name = "Check Point SASE"
+bundle_id = "com.safervpn.osx.smb"
+install_path = "/Applications/Check Point SASE.app"
+installer_type = "pkg"
+expected_team_id = "924635PD62"
+vendor = "Check Point"
+category = "security_agent"
+tags = ["security", "vpn", "networking"]
+channel = "stable"
+
+sha256_universal = "3f148938672db7dae80ed5ceddbc185f966c6cbfa38b775fd2dc1aa0be217bf2"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/harmonysase.png"
+logo_sha256 = "54268bde5adaa3f26bec16e8e97dfecd03d9f4c66f511010a4428b215c010c94"
+[download_url]
+universal = "https://static.perimeter81.com/agents/mac/CheckPoint_SASE_13.4.0.15622.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "13.4.0"

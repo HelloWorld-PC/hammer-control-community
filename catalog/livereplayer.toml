@@ -1,0 +1,22 @@
+id = "livereplayer"
+name = "LiveReplayer"
+bundle_id = "com.fsm.mac.LiveReplayer"
+install_path = "/Applications/LiveReplayer.app"
+installer_type = "pkg"
+expected_team_id = "2H7P9E934F"
+vendor = "LiveReplayer"
+category = "productivity"
+tags = ["productivity", "video", "presentation"]
+channel = "stable"
+
+sha256_universal = "bdbcc9f45bb1c773f70377f6a41944264d36e9be5e2e1272f66703aedb79c4ed"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/livereplayer.png"
+logo_sha256 = "94429aaa89a4e9b534e88d48ef2a6e2fd96b5cd34d137e6f8c4221f1ac43610d"
+[download_url]
+universal = "https://s3-eu-west-1.amazonaws.com/fsm-livereplayer/update/stable/packages/LiveReplayer-1.11.7.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.11.7"

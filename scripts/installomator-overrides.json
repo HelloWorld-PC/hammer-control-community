@@ -84,7 +84,8 @@
     "globalprotect62": "globalprotect",
     "globalprotect63": "globalprotect",
     "globalprotect64": "globalprotect",
-    "cluefull": "cluefull"
+    "cluefull": "cluefull",
+    "jamfconnect": "jamfconnectlogin"
   },
   "duplicate_of": {
     "audacity3": "audacity4",
@@ -143,7 +144,10 @@
     "blackhole64ch": "blackhole-64ch",
     "boxtools": "box-tools",
     "burpsuitecommunityedition": "burp-suite",
-    "dymoconnectdesktop": "dymo-connect"
+    "dymoconnectdesktop": "dymo-connect",
+    "gyazogif": "gyazo",
+    "igv": "igv-desktop",
+    "ikproductmanager": "ik-product-manager"
   },
   "bundle_ids": {
     "blender": "org.blenderfoundation.blender",

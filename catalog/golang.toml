@@ -1,0 +1,27 @@
+id = "golang"
+name = "GoLang"
+bundle_id = "org.golang.go"
+install_path = "/usr/local/go"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/local/go/bin/go", "version"]
+expected_team_id = "EQHXZ8M8AV"
+vendor = "Google"
+category = "developer_tool"
+tags = ["developer-tools", "language", "compiler"]
+channel = "stable"
+
+sha256_arm64 = "43fef1a7f943c66f787a6faa68e63214c8b7005fe68545fc98316150dd1dc2f8"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/golang.png"
+logo_sha256 = "dceb9ae29807833140a65319c73e6491adb03e090a7e87e3823b9454c35c3e60"
+[download_url]
+arm64 = "https://go.dev/dl/go1.27.5.darwin-arm64.pkg"
+
+[version_source]
+type = "regex"
+url = "https://go.dev/dl/"
+pattern = "go([0-9.]+)\\.darwin-arm64\\.pkg"
+group = 1
+download_url_template = "https://go.dev/dl/go{version}.darwin-arm64.pkg"

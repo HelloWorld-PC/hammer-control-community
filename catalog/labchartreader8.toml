@@ -1,0 +1,22 @@
+id = "labchartreader8"
+name = "LabChart Reader"
+bundle_id = "com.ADInstruments.LabChartReader"
+install_path = "/Applications/LabChart 8 Reader/LabChart Reader.app"
+installer_type = "pkg"
+expected_team_id = "M74NZ7VL2C"
+vendor = "ADInstruments"
+category = "productivity"
+tags = ["productivity", "science", "data-analysis"]
+channel = "stable"
+
+sha256_universal = "3361dd77e1464e2371641f106a1d1066dde785fcf8ca62dbbcbba2bb1cce103e"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/labchartreader8.png"
+logo_sha256 = "5f6913e5f1a48af38b69088e364b4c69c063e92968fcd468294601dcecc16d13"
+[download_url]
+universal = "https://cdn.adinstruments.com/Installers/mac/LabChartReader_8.1.30.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "8.1.30"

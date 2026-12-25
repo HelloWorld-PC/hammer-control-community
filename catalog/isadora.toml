@@ -1,0 +1,22 @@
+id = "isadora"
+name = "Isadora"
+bundle_id = "com.troikatronix.isadora"
+install_path = "/Applications/Isadora 4/Isadora.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "Q5V96MD6S6"
+vendor = "TroikaTronix"
+category = "productivity"
+tags = ["productivity", "media", "interactive"]
+channel = "stable"
+
+sha256_universal = "adf88e414fb45ffd527e4b8f341f4c0ebfa07f6119fa85160339299d5f100adf"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/isadora.png"
+logo_sha256 = "5f42d1d123aa5cd05275f96dd50c5939a06c4d58557b5575429665bce706e961"
+[download_url]
+universal = "https://troikatronix.com/files/isadoramac-451f00-std.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "4.5.1"

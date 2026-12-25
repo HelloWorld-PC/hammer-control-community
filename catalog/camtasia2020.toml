@@ -1,0 +1,22 @@
+id = "camtasia2020"
+name = "Camtasia 2020"
+bundle_id = "com.techsmith.camtasia2020"
+install_path = "/Applications/Camtasia 2020.app"
+installer_type = "dmg"
+expected_team_id = "7TQL462TU8"
+vendor = "TechSmith"
+category = "productivity"
+tags = ["productivity", "video", "screen-recording"]
+channel = "stable"
+
+sha256_universal = "b44051fe780bbd9949208a95ca35d9356c5db64c2a5779e656294ca023c72e73"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/camtasia2020.png"
+logo_sha256 = "d63680bf335f7fb60931f2f298458e5d1bf151bf46a3f232fc4622ca2ec46291"
+[download_url]
+universal = "https://download.techsmith.com/camtasiamac/releases/2020.0.19/camtasia.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "2020.0.19"

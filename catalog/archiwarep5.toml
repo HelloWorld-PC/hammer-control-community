@@ -1,0 +1,24 @@
+id = "archiwarep5"
+name = "P5 Workstation"
+bundle_id = "com.archiware.presstore"
+install_path = "/usr/local/aw"
+installer_type = "pkg_in_dmg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.archiware.presstore"]
+expected_team_id = "5H5EU6F965"
+vendor = "Archiware"
+category = "utility"
+tags = ["utility", "backup", "mac-management"]
+channel = "stable"
+
+sha256_universal = "906c7dfefae4785a30e31e18789d56cc3b6d2ffb8a78efd244857bc5a5a2f24a"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/archiwarep5.png"
+logo_sha256 = "ccacb47e9846be62df237dbd9aa13e480874869b158be180f12490b451c7151a"
+[download_url]
+universal = "https://p5-downloads.s3.amazonaws.com/awpst806-darwin.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "8.0.6"

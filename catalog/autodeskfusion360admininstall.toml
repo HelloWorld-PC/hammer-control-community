@@ -1,0 +1,24 @@
+id = "autodeskfusion360admininstall"
+name = "Autodesk Fusion 360 Admin Install"
+bundle_id = "com.autodesk.edu.fusion360"
+install_path = "/Applications/Autodesk Fusion.app"
+installer_type = "pkg"
+expected_team_id = "XXKJ396S2Y"
+vendor = "Autodesk"
+category = "productivity"
+tags = ["productivity", "cad", "3d-modeling"]
+channel = "stable"
+
+sha256_universal = "3febd6e5eb09e24fbf96904e9c173fab26f8ab67577b458fc1bba857aea014cc"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/autodeskfusion360admininstall.png"
+logo_sha256 = "26c39716301f14ce7bb627164f82ccc791dc7bb1deb2c9f87fb75bbb7ae9c537"
+[download_url]
+universal = "https://dl.appstreaming.autodesk.com/production/installers/Autodesk%20Fusion%20Admin%20Install.pkg"
+
+[version_source]
+type = "regex"
+url = "https://dl.appstreaming.autodesk.com/production/97e6dd95735340d6ad6e222a520454db/73e72ada57b7480280f7a6f4a289729f/full.json"
+pattern = "\"build-version\":\\s*\"([^\"]+)\""
+group = 1

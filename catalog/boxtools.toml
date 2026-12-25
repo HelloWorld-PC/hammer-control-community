@@ -1,0 +1,25 @@
+id = "boxtools"
+name = "Box Tools"
+bundle_id = "com.box.boxtools.installer.boxedit"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.box.boxtools.installer.boxedit"]
+expected_team_id = "M683GB7CPW"
+vendor = "Box"
+category = "productivity"
+tags = ["productivity", "files", "collaboration"]
+channel = "stable"
+
+sha256_universal = "d6fa4a2285c05b82acb958106f908cb6a884bbb82e387a3bdf36d8c968dff406"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/boxtools.png"
+logo_sha256 = "11d11176220b6989cec28603aef3e5cac33f8bdaefd0528778b89186160ff8ac"
+[download_url]
+universal = "https://box-installers.s3.amazonaws.com/boxedit/mac/currentrelease/BoxToolsInstaller.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/box-tools.json"
+json_pointer = "/version"

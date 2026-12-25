@@ -1,0 +1,25 @@
+id = "axurerp10"
+name = "Axure RP 10"
+bundle_id = "com.axure.AxureRP10"
+install_path = "/Applications/Axure RP 10.app"
+installer_type = "dmg"
+installed_version_key = "bundle"
+expected_team_id = "HUMW6UU796"
+vendor = "Axure"
+category = "productivity"
+tags = ["productivity", "design", "prototyping"]
+channel = "stable"
+
+sha256_arm64 = "fdb1fe8fe8dd8252e08f009e502b7d7a918f673134972d5ae2907d16114f4d7a"
+sha256_x86_64 = "ebfec0f936cbbd420056653633071304edb6356a48d104c2a22e49b11cdf6d63"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/axurerp10.png"
+logo_sha256 = "afc122605f115a202c13a14d83f2c30508a43edd293a7adf054a5a8a40c83832"
+[download_url]
+arm64 = "https://axure.cachefly.net/versions/10-0/AxureRP-Setup-arm64-3929.dmg"
+x86_64 = "https://axure.cachefly.net/versions/10-0/AxureRP-Setup-3929.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "10.0.0.3929"

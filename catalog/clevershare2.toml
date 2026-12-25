@@ -1,0 +1,22 @@
+id = "clevershare2"
+name = "Clevershare"
+bundle_id = "com.cvte.clevershare.mac"
+install_path = "/Applications/Clevershare.app"
+installer_type = "dmg"
+expected_team_id = "LHZP4ZQ39M"
+vendor = "Clevershare"
+category = "communication"
+tags = ["communication", "screen-sharing"]
+channel = "stable"
+
+sha256_universal = "67186a203b428a655aa0d62c37cd82e961ee99153058cbc38284e110f9a9e707"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clevershare2.png"
+logo_sha256 = "44e7d00ebdb065f4deff5e6f82fab8b66713084bd34659cb30191a118cce9676"
+[download_url]
+universal = "https://saharaplc.s3.eu-west-2.amazonaws.com/Clevershare+5.14/Clevershare_Mac.5.14.1.7882.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "5.14.1"

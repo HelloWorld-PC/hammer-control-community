@@ -1,0 +1,22 @@
+id = "camtasia2019"
+name = "Camtasia 2019"
+bundle_id = "com.techsmith.camtasia2019"
+install_path = "/Applications/Camtasia 2019.app"
+installer_type = "dmg"
+expected_team_id = "7TQL462TU8"
+vendor = "TechSmith"
+category = "productivity"
+tags = ["productivity", "video", "screen-recording"]
+channel = "stable"
+
+sha256_universal = "ad45ac04998f674f22c9e1734b4be556033b1c8c5dc65ce3e5e98550b06c6dd2"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/camtasia2019.png"
+logo_sha256 = "e846081a850c35d78d6224bf8349b4e23b32631c0e63c052a2270438f5c71e4b"
+[download_url]
+universal = "https://download.techsmith.com/camtasiamac/releases/2019.0.11/camtasia.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "2019.0.11"

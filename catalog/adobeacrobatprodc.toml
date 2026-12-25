@@ -1,0 +1,22 @@
+id = "adobeacrobatprodc"
+name = "Adobe Acrobat Pro DC"
+bundle_id = "com.adobe.Acrobat.Pro"
+install_path = "/Applications/Adobe Acrobat DC/Adobe Acrobat.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "JQ525L2MZD"
+vendor = "Adobe"
+category = "productivity"
+tags = ["productivity", "pdf"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobeacrobatprodc.png"
+logo_sha256 = "3ae75a3a7d3c3f443ea05c8f56622ac43fe019dca903955e0d83b8b311ef5f57"
+[download_url]
+universal = "https://trials.adobe.com/AdobeProducts/APRO/Acrobat_HelpX/osx10/Acrobat_DC_Web_WWMUI.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/adobe-acrobat-pro.json"
+json_pointer = "/version"

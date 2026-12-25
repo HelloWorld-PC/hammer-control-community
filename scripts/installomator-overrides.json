@@ -98,7 +98,6 @@
     "firefox": "firefoxpkg"
   },
   "ignore": {
-    "1passwordcli": "CLI tool, not an app bundle",
     "microsoftlicenseremovaltool": "vendor removal tool, not an app",
     "microsoftonedrivereset": "vendor reset tool, not an app",
     "microsoftteamsreset": "vendor reset tool, not an app",

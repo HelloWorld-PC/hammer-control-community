@@ -1,0 +1,26 @@
+id = "baseline"
+name = "Baseline"
+bundle_id = "com.secondsonconsulting.Baseline"
+install_path = "/usr/local/Baseline"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "7Q6XP5698G"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.secondsonconsulting.Baseline"]
+vendor = "Second Son Consulting"
+category = "security_agent"
+tags = ["security", "mac-management", "baseline"]
+channel = "stable"
+
+sha256_universal = "ec9bcc7b1363638f87973c13198fa9a52f630999fbade71ce4637daafbf31dd3"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/baseline.png"
+logo_sha256 = "d154a47192aefe6629528d106b7783044ed937b940f83cb16f4c60fe90f380c6"
+[download_url]
+universal = "https://github.com/SecondSonConsulting/Baseline/releases/download/v3.0/Baseline_v3.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/baseline.json"
+json_pointer = "/version"

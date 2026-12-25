@@ -1,0 +1,21 @@
+id = "adobeconnect"
+name = "AdobeConnectInstaller"
+bundle_id = "com.adobe.adobeconnectinstaller.app"
+install_path = "/Applications/AdobeConnectInstaller.app"
+installer_type = "dmg"
+expected_team_id = "JQ525L2MZD"
+vendor = "Adobe"
+category = "communication"
+tags = ["communication", "video", "meetings"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobeconnect.png"
+logo_sha256 = "68f6c4c1906fe9e805b632dc982d1d4e0062f9d9f128249341ca13bd052583a8"
+[download_url]
+universal = "https://www.adobe.com/go/ConnectSetupMac"
+
+[version_source]
+type = "fixed_version"
+version = "12.6"

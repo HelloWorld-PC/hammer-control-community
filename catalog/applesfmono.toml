@@ -1,0 +1,13 @@
+id = "applesfmono"
+name = "San Francisco Mono"
+bundle_id = "com.apple.pkg.SFMonoFonts"
+install_path = "/Library/Fonts"
+managed_by = "softwareupdate"
+vendor = "Apple"
+category = "utility"
+tags = ["utility", "apple", "fonts"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfmono.png"
+logo_sha256 = "6b946a3a4acdf6ddf9cd09d5a9b959b3a0923eaa9efcce796a94c2f4e0970fb7"

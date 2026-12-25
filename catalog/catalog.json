@@ -101,6 +101,39 @@
         "last_verified_at": "2026-12-24"
       },
       {
+        "id": "1passwordcli",
+        "name": "1Password CLI",
+        "bundle_id": "com.1password.op",
+        "install_path": "/usr/local/bin/op",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/1password-cli.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_apple_universal_v2.44.0.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "2BUA8C4S2C",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/bin/op",
+          "-v"
+        ],
+        "blocking_processes": [],
+        "vendor": "AgileBits",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/1passwordcli.png",
+        "logo_sha256": "23a0981816e0eef3f86c9b653978d549496bd1cf89541a769b73e98afc48819f",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "cli",
+          "password-manager"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "4k-video-downloader",
         "name": "4K Video Downloader",
         "bundle_id": "com.openmedia.4kvideodownloader",
@@ -341,6 +374,35 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "abletonlive12trial",
+        "name": "Ableton Live 12 Trial",
+        "bundle_id": "com.ableton.live",
+        "install_path": "/Applications/Ableton Live 12 Trial.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ableton-live-suite.json",
+          "json_pointer": "/version",
+          "download_url_template": "https://cdn-downloads.ableton.com/channels/{version}/ableton_live_trial_{version}_universal.dmg"
+        },
+        "download_url": {
+          "universal": "https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_trial_12.4.17_universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "MWR434WD94",
+        "blocking_processes": [],
+        "vendor": "Ableton",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/abletonlive12trial.png",
+        "logo_sha256": "7a78ed6c885fd3206af3ffe2037798557f3b942837167d721f07b83d7bf09001",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "trial",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "acorn",
@@ -869,6 +931,88 @@
         "last_verified_at": "2026-12-15"
       },
       {
+        "id": "adobeacrobatprodc",
+        "name": "Adobe Acrobat Pro DC",
+        "bundle_id": "com.adobe.Acrobat.Pro",
+        "install_path": "/Applications/Adobe Acrobat DC/Adobe Acrobat.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/adobe-acrobat-pro.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://trials.adobe.com/AdobeProducts/APRO/Acrobat_HelpX/osx10/Acrobat_DC_Web_WWMUI.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "JQ525L2MZD",
+        "blocking_processes": [],
+        "vendor": "Adobe",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobeacrobatprodc.png",
+        "logo_sha256": "3ae75a3a7d3c3f443ea05c8f56622ac43fe019dca903955e0d83b8b311ef5f57",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "pdf"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "adobeconnect",
+        "name": "AdobeConnectInstaller",
+        "bundle_id": "com.adobe.adobeconnectinstaller.app",
+        "install_path": "/Applications/AdobeConnectInstaller.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "12.6"
+        },
+        "download_url": {
+          "universal": "https://www.adobe.com/go/ConnectSetupMac"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "JQ525L2MZD",
+        "blocking_processes": [],
+        "vendor": "Adobe",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobeconnect.png",
+        "logo_sha256": "68f6c4c1906fe9e805b632dc982d1d4e0062f9d9f128249341ca13bd052583a8",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "video",
+          "meetings"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "adobecreativeclouddesktop",
+        "name": "Adobe Creative Cloud",
+        "bundle_id": "com.adobe.acc.AdobeCreativeCloud",
+        "install_path": "/Applications/Utilities/Adobe Creative Cloud/ACC/Creative Cloud.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/adobe-creative-cloud.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://ccmdls.adobe.com/AdobeProducts/StandaloneBuilds/ACCC/ESD/6.11.1/1.9/macarm64/ACCCx6_11_1_1_9.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "JQ525L2MZD",
+        "sha256_universal": "b863dd8bedf952e8bea7b4dbf7c8414aa81e8c5dfe17d154e0fec97f17af2280",
+        "blocking_processes": [],
+        "vendor": "Adobe",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobecreativeclouddesktop.png",
+        "logo_sha256": "02f8206921d93fcb5e3d6be3ea9176011e7448dd1d404bea5f65c72888e829f5",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "creative-cloud"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "adobedigitaleditions",
         "name": "Adobe Digital Editions",
         "bundle_id": "com.adobe.adobedigitaleditions.app",
@@ -1110,6 +1254,42 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "aftermath",
+        "name": "Aftermath",
+        "bundle_id": "com.jamf.aftermath",
+        "install_path": "/usr/local/bin",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/jamf/aftermath/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/jamf/aftermath/releases/download/v2.3.0/aftermath-2.3.0.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "483DWKW443",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.jamf.aftermath"
+        ],
+        "blocking_processes": [],
+        "vendor": "Jamf",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aftermath.png",
+        "logo_sha256": "3555e6c02626cd3a1edf110501ce622c263eafa93140187e414fcd156cc074e6",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "incident-response",
+          "mac-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "agentsview",
@@ -1908,6 +2088,100 @@
         ],
         "channel": "lts",
         "last_verified_at": "2026-12-22"
+      },
+      {
+        "id": "amazonq",
+        "name": "Amazon Q",
+        "bundle_id": "com.amazon.codewhisperer",
+        "install_path": "/Applications/Amazon Q.app",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://github.com/aws/amazon-q-developer-cli-autocomplete/releases/latest",
+          "header": "location"
+        },
+        "download_url": {
+          "universal": "https://desktop-release.q.us-east-1.amazonaws.com/latest/Amazon%20Q.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "94KV3E626L",
+        "blocking_processes": [],
+        "vendor": "Amazon",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazonq.png",
+        "logo_sha256": "189e03eedb91202f0d2dde9a6e4883afba977cecf51986e1fb8cdd7e9e98fc48",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "assistant"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "amazonquick",
+        "name": "Amazon Quick",
+        "bundle_id": "com.amazon.QuickWork.mac",
+        "install_path": "/Applications/Amazon Quick.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://desktop.downloads.quick.aws.com/darwin/arm64/quick-external-cloud-mac.yml",
+          "pattern": "version:\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1,
+          "download_url_template": "https://desktop.downloads.quick.aws.com/darwin/arm64/quick-external-cloud/Amazon%20Quick-{version}-arm64.pkg"
+        },
+        "download_url": {
+          "arm64": "https://desktop.downloads.quick.aws.com/darwin/arm64/quick-external-cloud/Amazon%20Quick-1.0.0-arm64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "94KV3E626L",
+        "blocking_processes": [],
+        "vendor": "Amazon",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazonquick.png",
+        "logo_sha256": "164522e2e9de636941152be0b6a0747d4b1966ba61fa029a902f11bd8ce19750",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "ai",
+          "assistant"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "amazonredshiftodbcdriver",
+        "name": "Amazon Redshift ODBC Driver",
+        "bundle_id": "com.amazon.redshift.odbc2x64",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "regex",
+          "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/odbc20-install-mac.html",
+          "pattern": "https://s3\\.amazonaws\\.com/redshift-downloads/drivers/odbc/([0-9.]+)/AmazonRedshiftODBC-64-bit\\.[0-9.]+\\.universal\\.pkg",
+          "group": 1,
+          "download_url_template": "https://s3.amazonaws.com/redshift-downloads/drivers/odbc/{version}/AmazonRedshiftODBC-64-bit.{version}.universal.pkg"
+        },
+        "download_url": {
+          "universal": "https://s3.amazonaws.com/redshift-downloads/drivers/odbc/2.3.2.0/AmazonRedshiftODBC-64-bit.2.3.2.0.universal.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "94KV3E626L",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.amazon.redshift.odbc2x64"
+        ],
+        "blocking_processes": [],
+        "vendor": "Amazon Web Services",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazonredshiftodbcdriver.png",
+        "logo_sha256": "6f3d39027893cc3e78ec5c7928d7bc6f5c3600b69949614335531d651d5b82cd",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "odbc"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "amethyst",
@@ -2715,6 +2989,138 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "applenyfonts",
+        "name": "Apple New York Font Collection",
+        "bundle_id": "com.apple.pkg.NYFonts",
+        "install_path": "/Library/Fonts",
+        "download_url": {},
+        "installer_type": "pkg",
+        "managed_by": "softwareupdate",
+        "expected_team_id": "",
+        "blocking_processes": [],
+        "vendor": "Apple",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applenyfonts.png",
+        "logo_sha256": "8539d78afe274563cf2f60775675dd365f3d2bee53a53c38cacf76ee7a4d29be",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apple",
+          "fonts"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "appleprovideoformats",
+        "name": "ProVideoFormats",
+        "bundle_id": "com.apple.pkg.ProVideoFormats",
+        "install_path": "/Library/Application Support/Apple",
+        "download_url": {},
+        "installer_type": "pkg",
+        "managed_by": "softwareupdate",
+        "expected_team_id": "",
+        "blocking_processes": [],
+        "vendor": "Apple",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/appleprovideoformats.png",
+        "logo_sha256": "227cfd312415c29b5b0c8dab26e36da4649f31e6029835f2ab438c3271b3465f",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apple",
+          "fonts"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "applesfarabic",
+        "name": "San Francisco Arabic",
+        "bundle_id": "com.apple.pkg.SFArabicFonts",
+        "install_path": "/Library/Fonts",
+        "download_url": {},
+        "installer_type": "pkg",
+        "managed_by": "softwareupdate",
+        "expected_team_id": "",
+        "blocking_processes": [],
+        "vendor": "Apple",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfarabic.png",
+        "logo_sha256": "28f11b9ed063021486d2ac026291610c1586c00408dac225c7bc88dce014ce2d",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apple",
+          "fonts"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "applesfcompact",
+        "name": "San Francisco Compact",
+        "bundle_id": "com.apple.pkg.SanFranciscoCompact",
+        "install_path": "/Library/Fonts",
+        "download_url": {},
+        "installer_type": "pkg",
+        "managed_by": "softwareupdate",
+        "expected_team_id": "",
+        "blocking_processes": [],
+        "vendor": "Apple",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfcompact.png",
+        "logo_sha256": "12f192d54f9a20ac53f34f7476fecf62616c1cec3e6b6ed4bdf676755992c995",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apple",
+          "fonts"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "applesfmono",
+        "name": "San Francisco Mono",
+        "bundle_id": "com.apple.pkg.SFMonoFonts",
+        "install_path": "/Library/Fonts",
+        "download_url": {},
+        "installer_type": "pkg",
+        "managed_by": "softwareupdate",
+        "expected_team_id": "",
+        "blocking_processes": [],
+        "vendor": "Apple",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfmono.png",
+        "logo_sha256": "6b946a3a4acdf6ddf9cd09d5a9b959b3a0923eaa9efcce796a94c2f4e0970fb7",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apple",
+          "fonts"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "applesfpro",
+        "name": "San Francisco Pro",
+        "bundle_id": "com.apple.pkg.SanFranciscoPro",
+        "install_path": "/Library/Fonts",
+        "download_url": {},
+        "installer_type": "pkg",
+        "managed_by": "softwareupdate",
+        "expected_team_id": "",
+        "blocking_processes": [],
+        "vendor": "Apple",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfpro.png",
+        "logo_sha256": "34dee9687a6e330d3eff9f49412b17e1b1a8ed296c8cb297f87dfe8eaa787e64",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "apple",
+          "fonts"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "applite",
         "name": "Applite",
         "bundle_id": "dev.aerolite.Applite",
@@ -2743,6 +3149,34 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "appsanywhere",
+        "name": "AppsAnywhere",
+        "bundle_id": "com.aa.uk.AppsAnywhere",
+        "install_path": "/Applications/AppsAnywhere/AppsAnywhere.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.3.0"
+        },
+        "download_url": {
+          "universal": "https://files.appsanywhere.com/clients/appsanywhere/mac/2.3.0/apps-anywhere-setup-InstitutionId-2.3.0.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "9ZNX23CMVD",
+        "sha256_universal": "52d44a4377d6d79d021b5a52ce238af8f301d40b48fd55d57f0c7d1678b228d9",
+        "blocking_processes": [],
+        "vendor": "AppsAnywhere",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/appsanywhere.png",
+        "logo_sha256": "7ff615ba7a1d73d61d1a3d53342c08f508fc93603fd18a117acffdd1d220b832",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "education",
+          "software"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "aquamacs",
@@ -3838,6 +4272,42 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-19"
+      },
+      {
+        "id": "baseline",
+        "name": "Baseline",
+        "bundle_id": "com.secondsonconsulting.Baseline",
+        "install_path": "/usr/local/Baseline",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/baseline.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://github.com/SecondSonConsulting/Baseline/releases/download/v3.0/Baseline_v3.0.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "7Q6XP5698G",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.secondsonconsulting.Baseline"
+        ],
+        "sha256_universal": "ec9bcc7b1363638f87973c13198fa9a52f630999fbade71ce4637daafbf31dd3",
+        "blocking_processes": [],
+        "vendor": "Second Son Consulting",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/baseline.png",
+        "logo_sha256": "d154a47192aefe6629528d106b7783044ed937b940f83cb16f4c60fe90f380c6",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "mac-management",
+          "baseline"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "basictex",
@@ -8229,6 +8699,35 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "crashplan",
+        "name": "CrashPlan",
+        "bundle_id": "com.crashplan.desktop",
+        "install_path": "/Applications/CrashPlan.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/crashplan.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://download.crashplan.com/installs/agent/cloud/12.2.0/135/install/CrashPlan_12.2.0_135_Mac.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "UGHXR79U6M",
+        "sha256_universal": "ad77376b25121b26e70d0a0b1628cdb7b885956c8ea19036acac65ad4b3f7506",
+        "blocking_processes": [],
+        "vendor": "CrashPlan",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/crashplan.png",
+        "logo_sha256": "e7c4513d32f86777c0c6aedd1d96eafe311ed50cc6f89c3166b9b4730ede7199",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "backup"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "creativeforcehue",
@@ -29740,6 +30239,35 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "ricohtheta",
+        "name": "RICOH THETA",
+        "bundle_id": "com.ricoh.thetasphericalviewer",
+        "install_path": "/Applications/RICOH THETA.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/ricoh-theta.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://theta360-statics.s3.amazonaws.com/app/viewer/SphericalViewerUpdate/RICOH%20THETA.3.21.0.app.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "5KACUT3YX8",
+        "sha256_universal": "4c1d58b4bb1087c9129b99ac9cce1ff4cdc0439d1fa269b683b7f8b9e608f7a3",
+        "blocking_processes": [],
+        "vendor": "Ricoh",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ricohtheta.png",
+        "logo_sha256": "e66ff79a06ef26a32af6469fc5dedbdf26d19a205607c86f4581bc8c1d9f9f3b",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "camera",
+          "photo"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "rider",
         "name": "Rider",
         "bundle_id": "com.jetbrains.rider",
@@ -31209,6 +31737,41 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "silnite",
+        "name": "silnite",
+        "bundle_id": "co.eclecticlight.pkg.silniteInstaller",
+        "install_path": "/usr/local/bin/silnite",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/silnite.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://eclecticlight.co/wp-content/uploads/2023/07/silnite10.zip"
+        },
+        "installer_type": "pkg_in_zip",
+        "expected_team_id": "QWY4LRW926",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "co.eclecticlight.pkg.silniteInstaller"
+        ],
+        "sha256_universal": "2cf56007a9e0f4d420cc137afeb6811ded0918d74d49552e684218b7127cc976",
+        "blocking_processes": [],
+        "vendor": "Eclectic Light",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/silnite.png",
+        "logo_sha256": "04dbaf423a7fbf10b0f41beffa433b4b441068007888a1fdeebf86594a47094f",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mac-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
       },
       {
         "id": "sipgate",
@@ -38882,6 +39445,34 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "zohoworkdrive",
+        "name": "Zoho WorkDrive",
+        "bundle_id": "org.zoho.ZohoWorkDrive",
+        "install_path": "/Applications/Zoho WorkDrive.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/zoho-workdrive.json",
+          "json_pointer": "/version"
+        },
+        "download_url": {
+          "universal": "https://files-accl.zohopublic.com/public/wdbin/download/46f971e4fc4a32b68ad5d7dade38a7d2"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "TZ824L8Y37",
+        "blocking_processes": [],
+        "vendor": "Zoho",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zohoworkdrive.png",
+        "logo_sha256": "c8b3ecc9d84787cb77de985e4b828f66b7f5a63fea3103d7cd2de5e27cf2e9fc",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "storage",
+          "sync"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-25"
+      },
+      {
         "id": "zohoworkdrivegenie",
         "name": "Zoho WorkDrive Genie",
         "bundle_id": "com.zoho.workdrive.genie",
@@ -39074,6 +39665,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-24T21:59:43.202292Z",
-  "ml_dsa_65": "cb8b8dbcfb70810fd56ce8ddf71ac66630d5f4e62da0cfb2bd799f8df570f69876fa6d697df2386c3fc2ec664e5086547d1f309ceeae11317bba71177c5122dc836c421b8c28a61f42ed4ed050c2595f51a0464a9619d089c40757e5319c1223774c7537c1114dca4e1159a5254730a7274849bc17e1eb3e803e15f38b7a28fbbd4e33c499d1645050e807900c093991b52ed62040cd2ff022feb92a06da8ab6d8a3d10fa04164afeee913870513525da0ad8e319cd135957fcfd016f44479d408bb325d4114f5c5e191584f1ae75276ef3c5a1f22575149d68e8882b489c66e4c38149fc4b82e9953c14685943a02edaaa6e82f293a725a83c9e0513aa5d4922493918b906915587dfd04fe9263adae5f6024ea56d5bfc07e3bf3b34d137bddc4b09131b69636134d86c75edc11b5e478a3ed61505c82e1bcd9014c66abaa8a7ddd847d11c06e9e5554bb50e55264e53a0e8df72ea8d3dbe36de98214868b9aca16da0bf994077db6c1abbf7c0d9e390660b262c50f40309c983827a780cd71c84e31bc17979fc89ef6ac7555ebee0e8e52b29b67d6d13ba9ea0ccd2b76336ae624a9beb612eed4b0d3d5995d27e80d8ca70c543453a4fcd7524694d08e40cb01be91ffa34e19dc60ddee6ddfab7a38faf8bd585e75aca122bc99370248463d24453bce4622c547f9bf2ba2c3613620eefd229484058c483caf116642d8bf29ccf75cc47d7e90356f20d0fd5329d56270f4c7882d4c2876c295ec8690c631135a062d1b0eac5c3cf7d4d8c6f363a4667cec7df5e92404ecb24e416b6c7d62ae7308251bb59c5278f6b8623c9cb46114fc8e242e86850e1839ae8196c6c840cec82ec45f823188704766495981bee8872bca9ca1b8a70a8f9f53187e8aa66648fcd35f6e13e295d2a962c2b061b1141d1746bbf7ab22d7640e553b11fda08a685ef11d93b6d56c41b3641b92042b132954fdb77664fde4dd87c6f26f8959990b4eb90a3f9dbdb32e5053211398b19ea28a8b1ad19be7ac444fd3d5484bea5221095fe178adebe2f023e0a8c8355aa817401aeaf386f22f01f47242491950ea6e3c75a91ba4dec80337740cd93fb8c7b10970d9c7075425435e30473c9b706756631f39f554d3de679b8c38e941b5dbe0d14bd8414b962ac11f623d2951c32c08788221dd9cf77b823443b9f2923101ce3011d0edb7d590de5ec3fff4d1c3580b287c745e6cb31dab23e0a56aa5fcdbba6ac0cb94a834c625bb832a299dffcce9a576d4700dc46b09f0fac1257ae398cced3389df1621048664c49e473f6b91764b2aa04e77d73ba40d9045545fce0c50386d0fa66a127e177bb0c151aa0aa486bc30b53c2fdf68e0720d22a6138947b946e2faed883194a94fa038a150aecde4fb5905e381328285ede96b451cf307b34889244d2dd95a8811f7d34dbf563e6152e2c8f1ef1a15739380f2a83d1eb2d409938d757bf581605f2beef74b8329d1bfaf0e7d1448b317d893b3d5f35b737241dcb4b76c06f51b93d5caa6a99985f3e5e5d62a5faff45555d255e4d4fb0da927ac4f5e3d568816980c5193c1f47f7453161784a7d93cb5846a5a7e248466e1e14ed0f789cf7d3fd51db64e7738ddae12597272b200ecea26293086e0972591ebbf73fac006e9067fa46c8737f453a8de8bb77c2f972902740976835a06fcba8bd5f5a2ff30b341130d8e3bf2ab3410acf10ed4ec30b5f870afd0d935401dd6d9abb29d019dc6056719bfe4bdadc05f792bcdab26f6b51e3b0ef8cfee4d1e4c9835de7de21725811301c127b7a816f17a54c76102e18da69c930cbea4d5fb037bc207b68aac75ebcb422ee380135419e116c8a60f53cd139c18bdaa148ed5e8bb2fc86fed7a354f84a3a0a43c583f0263bb8dc5470963c7979b8a3558b2963e7b354842f0d9d52a15837ff824b34c677d9d59f17623fb1483fdfc6ddecce9b1c3e1af04228a0f5868116b279f9d71511ce754bd682b4257202680d818f26c41424df0597f0557e6087e875daa33e39c8774b1d1f5f26d89522791bff3ddda51cb667932bd9d1f8fceb6503fc53fab712cbda3cf531456a819e60ef8c082d16374f210bf92b2ccf901167ba81725550068b4d4427f16c60b9f73e4392d4c43de51f4cefe88598dfb226199e37004d35507312e53a07f331bfb90ac6d5cd5b36006c41439403f0ae6ace61052819050ffeca9a44fcfdcadc6bf1493c01df96d4ae2817c9658bcc81ad2bcc641a6b1fa1592ff20eb6d308423bc25b883e174c86224a1644f357ddb414c299373fb25f04694115d3ed8326ede71cb4c6cafecec6ece465f1242e3ea0681485e5edf2530e614e7e5b8157c384e64a4846f6030f34aaf8798f5c8db4e05428c3ad8de9e468ef2c30f9de106de47172003785560d4fac6765cf4b0b6dce68a2296a672a1bd440ce89e2afa27944a8f20777681abd0faf07cfd37b2ea7d32ff5e48e702c7eff96847fcc62ef0f35ed2d74e090e0cecaf00ab83b0141f01284cc8b8aacadc30981c0473dac07fb4d2425cfdac2caa74f70be7717500ba6467ebcc7e90547ae6c0040f7552a969a09b687a6e69d6b54da5ffe299fd9658b4bfe366620975cc1d7c9bdcbcee47167fde5ba63281013e0f302de8ba1d2640b7133f51613e4972625a902fc08e8093ead6dca7c6354d9ca6cc8db4ae120fe565d6b7150816fd93e8733d1af518978cbf685c75ce2bc54ad35dcf51cf56b23804e1eb2ed17d78a049df68637b1ad5e282c52b2f4feb7d871e404969d6463874278f15e6742d7389e3617fe876c96f9bdd98ca529b95a0a89f18282acf596572b580251fe307a03028a12b2f8d31cab652a568a765a0e3ce9101207b7094d6a6da887b0506345168d44f2fbd4ea6efa1aca2c303b6d9a32ec75c42fff5d98d90557dac59327f1b87c0f1642bebd561390b6942d8f61352e40f1071d81a0c47af693d101dfaef79de0852c244eb8f7615ece0ef445e998d412d3bb23b391c4f05996ef12c6e973dd0d8f4abf8da6d06783d7156ffce2b7e86e4b05694902706f38e6fc44a5ce35e5cd2b7b8e7675aecd4e0df5627cd3876ffbe7e075df2fb24434f7952fef1f08da7d327696a1cbdde38445b0fd4121325f08de67bda93b2bd90608997f248e90cfe749d86aca0becf0bdf3aecda412fbe6c6206c8b078c7e3fb2e223ae8d405459d8eed443acfb249b652c95ab88eb2093ceb86da8a369eeefcdd1f9a5172064a5d27f662299eec3b65cffb619a83fc8c798e1b93b4f3d97b84b3c87838cebf06415b97391a15b2bfa1ad7f06c9e8926e866c7095dd7ea66d28b59aa4f99731b845ae67267db1893260df25be9cd6d59ea6bff7381a4d82fa302103441615026d18dce75c66925423b2dfc0dae524d82bc7ce581e670f3721e92fb895ec564a1c904f8af38ae82227624dcf27d0126b0f8afb79cb7346352ee000ac3a97e852a0a5bb49a812c6f48e1cadfb422e54ce28fccc7de3f70ccb1c7f016317c93d0a4b3529b2b7622fc36175bd5b7a2e51de342c9d9ee20b90605091a17f22e5d6eb76ae246fa2174c60abf57e3698fb63a75d5e0c44b2529bf2f8a75446180007d027b8e93b04b9ffba346ede25e74644b0949d6ad8b93aace80f92536cc649882fffa4a38f966ce29c74f2bbf52189dd7e6ca50d8f6ab0d885c723af29957391ce83bbcf08848e43da7182432567bfb6f60ad2182452431832991e8dc63dbc400f01a178654344065d826e3bf97010e90aa0f3cd46036bf6c892d27e0a894f0af207ac9808bf45497d49c2ad29e0d770b021f933f58b18f454edc8cd066ad8c1ba4e31ecc9349170141f2c2d8981f1308de54e69cb8e66b56bfdf6d7ad71d529a79305e08323261548fbe7eac0d923f5ab4a2733cf5828586e5fcb542e1c8abba7b2fd63f74dfed0e60c7f6705335b3951506e24bc61a090eb93e0924795af9237eebb717b99e318a8e94f1027692c1b3c2290e90d3f4964b9b2c590b624cfc69be49646784be6508cb62650e549bece937572717d7e9284d69daa5ef26a0a910b443eff23b307c6f43128ec8f43ca0162e17cb0d0191f73e03cc868fc0061c8b78d3fe3adcba9a8d201531858bc871788b3a16116b119f539d0d174d06393a6827f8b4bf1f9a2d5f926e236d81c974a6eacf452e6c05ef6428c886fdfe32ae54a74855730dae54d649ef837aa4b4ec4bda2ce3dc2bb6aaa62d54abc4a512fc8a9a853e1963bdbe7a6f251a524ded640e9c064027e82c5e800fac01d3d519ecfd40219db77fa980c2d79d9862bd954fd32dd88e7860c9536e20dfbcfaca170de3c1a343755ba1ed3e41557ad16f496c1a22efecb89203f3ac0e2fdaa4880ba182e53be6bfb5c5f8c6ba5a25efb1eb9ea5bb7e36280c6e590b8d6f3e4825be895bbdb92bafe65d377d3fc6ac37b37a045d6fe3c8986b1b2bf90aa22f121b99220d3165f015a5a850e009397a716e52307bec6e814cf098645c38ca379d522ebb72660c1f735ac98c13344b7bdfbb8e06073120d3af8b50a24d7e48aa3266afe8ef7489669a21c626c58dfd82cbbecceaf499728083f252f696dc9dc2948697d7e8a9ece4b4f9cdbe10f73797c89b2baf31e326089bc48525a90b5d70000000000000000000000000000000000060e131b2026"
+  "generated_at": "2026-12-25T12:14:59.943702Z",
+  "ml_dsa_65": "bddc4739fb29d410c00c47a2f5deb281de0a3e64cc1e2e04365dd282b7c7f5d6f6e45656faeba83e7f410b5c3be59125fe50339a58589856fe6457242aa7641a2af35123f708ae6c2ac5f099be2c66f8b115e8ee0f3c259740dbfd1466c1192655e0178d2ac80e8d240255446e6bd01ba4dde30a2503555a626fd443b15b98a88a76efbabe38cd3cda683bc88778ac9ae80d4193aaa4c8b907e60c3ac83f8b7ca990f5c725932e7c920b51ce9b0e1e22b8986977ffa15f6a1d29651ed757d20acbd37803b81bd4028c9b675c3c04738da7163bf2cb0624f33dbed9319eb97faef0cbc27c340f0d58821ac7b7184a8aea861210a03168a9f60356c924795fac02a9ae9e3f0522c5345566a2db25d73f12d6984c177aac3b26b1b6c054cb9041fab90f22645d2b80610a92f9421cd9a18f46768ea7f6cba7804ae57d637a6435c9ecc61272b553f753a411efc61c90f1519533da8798cdf5e6bd5563ba25705229e2af49c694f5e0905ad380da9dd92d4721c75294b15412dcc5fff99f22e436743437f247b5d4d4f8df3fec0664638cf047d72e8efe1e029be86e28a5a923abba11eda7dcfe90e0bdca8c289da32e0347bbf730a0290fdd4f972650be0a92e23fef0db93e06db248e8f14efdc4b4516d1e72c3ddc8eaf4bf17670b0056dc59843a96e9bf83e53b71c82028bbc2c607b949b2e420558624c19e256ee9f37c71c0e83603480fd53db61b8ae3bf075c9e5e375499d07a67b549f6631b17f0306a797a39986609f10718b3c2d3af795b437f1f0db96dd3c4819ac45e11a88945873a0a778be18f81451d456225b508d0d496fb68c522513dd4c891f9b3c80bb8536f542512b4a85ab259aeb77961c4c8347338bfc7665f5d15e17b041b402b7f0d9c5461c467b8ac85a238ddb6f9d65cc2f4e435ffabd7fd03ee29c6f9f5f10515f88b8af9e81d329bdeded8cd2ff4d5e23e30258602f2a8b2ba0ae350afca04efb00500d67ebda25581908c84c3fe4c3547b1c722a8286ca71c2888018f32b96d75cdb9f1de3a99571db0593026bc5a8d25bd0d2d88a9ee606d81d790a8cb2d1e84c4d253bc49f02f6542a1a3bd58198a9cdbc5f67e54d3d10c8d40452dc90873f4d9935b62672e2f5d67db0fcdc2e8df4e342b4dd22e4fbb4d14bff750a27ff0f911b442d85f1019c99c81b75518d094058dba259c1760f59773c3256d215072063ddae785303e98f233cc0fe61a0e8d0411cbb13c17e6a182726247dec25347a9a8a1471ab456cf4f2a20bc7f4a28be10ec1bc74f2aecc595f8f6f3b670f77f0cff18b12af6b59fa1c5b106b8ff4cae9cc3e05e4973ea43d83e137ce672f61dbc150d7c3317fd7b0ac131a645b9b185b20e0d2a0fda2baf3c9d9152780b4143b64b87297a3a88b2fc4cbf278825df90ac14915f6df82a3816e25c87f5fb5b6432d4249fdd5691deac9bead1d49a82c8076095d79e8c3cbea49e4c86c6bc9a769157f87dae08d760646f0287740392ab5accef50d9bdd1be33aa0227a9a1329fe22b006efc8df9ea3efc8c7331cacb8861c2e0d20750dd47e9c614729fdd586d4d9f45177e3d1da12a816e0fef4d952811adca717b8a904fe332b0b1628caa70e7354f6bb34153255be04a5d5ed00c3358c8ad6cd07447cca1e195cb1c28a8698e7246105ee4784ae3b1dd3c490c9d7c014f5271b22e25b7a77218ee557150bf3448533b7c9b878467c550e17ab19449f6a4c2d577e3b3611dc6f4fde5559c8e8684324f8edead08f6b23e178fb5ebf2bd2ad78b7fb32212c5fad796f6b5bad0d671201493704caea36bd2952273eca71b5be0f0e2f8025f8325baec07bf10507f097c573d114b18af11f9a5384367aebdaa844b193db35974ac470b0508e1c8c69b72ab2baa5464cb6d232260a7d7f387576a0399d79b49d280dc00c5f546005e98b44ef1257171807c3b0c46f65b9a95747dd4d45936f4266d9d4b403019c949e272597befd30a07de9521e4c4bffe863b61b998f91c39c4773d90418cd09fed629c6d708bc37e7b581c88f51ccd338590866f7a578bcaefc50e738bcbdee9dd4c68a747e503f0a6f84945e226ee9b4f07cd8e87415d19b60b87d3bce484e73a37b6b1f5bc25016b41f28b386dc853cc86139f1aee2d4cce58146ff316ee78714f06ab3ebc6dc8f93b6363d0c7287517e4773a2bf841e178d00000605193d795bf39b2378e67e8e1c0fed95a05619757b61d77ac36c72302436dc4b4b758d6889edb84a5772368b36af9feb1baf7eb375e77b61c29173aad711b303d6c3eebaedaccbc596dd7cb915e99232de1ae49a9452c653a4566fda495af642b4af45897d3eb6ce839f0c2c5daca49deb1b413622bda33d7bc067bb650cc04015490f2b17cdcd269c3b6b4080d8fee28042af91f70d5dff0adbef759828b20074239ee0bd631c0357c9ac9859f347d039ca74829baae65141b6081d5e57478a3ed1115c758f06aad0eff72d4c2deac6e937bf7e401ec596f0574bd37aed539a2093ff341760b6295b39b10d806031f09c10786b22eb01c462857db855931cd50ab4ff3a97e6c010c0d8ebb5f4efa49ab92ea54230b474b766f008c259c52dbb4d0f36d681aaf0ddc63d30ddf99e31a696c2c80f1c2c96fe91a2ceafbfba1a6aae7edd75acd13dccd0bb3eefe14b5714402d22eda11f2e2d19dab7e386695890d54786250d1c158ec426d9fc935f3ca62d4435b8843ccaaf7eb786f3c4909ad79db11ed735224bde7c04dd216ae5d3a30dc807e6928dc8040557451ab21fc50d1b05fc36470a8b147c0ae8f141ebd86155bddc790ba99e642f9b4f2ab6199b89be3cbc0556ef50788fb1c68b6ddff737ff065dde543a248e95a4c547163bf885d5e777bd4ba95dfc9dc0325c7cd4078d1534c491a7531ca0ec5247f8d165a1bdc2fd7ccc69838318648d5b2c80ebcb13f0ea9c474b65866d5e171d78a3ea3f45870d6b6bc7d64a9f348e6a7ac44ddbf03ec2dc3d09cd9a33285e4d1f53b8f3335c3652f883648f177d24184fb18123410d9876e5b97ce03aec132a635ce3c1c8d5adbfd603cd14c79de92db2a382b7c3941944565ff4fedf99bc34ad505cb5163655c4ed152b3fb12b7d736fd88b65f9c44dbdb9f2b8538f210825a5b32a5210ee3fe269ac7cbd056b8397ff28fa8c9b84d3707d17fa1b4a65685d0337f3daaa7bd241c358c53332f1f880775156c64f0c0e73a323c04b7f28d3f2136364d6c8d52febded3f80bed825d010680627fa893e54040e1af80d7423331bcd46b2e7616e80553c5d87c8f309663e69487c990e1a5cf07da34d2448b81acdc07a9fa9736414971d43796de38b3dd221279cdcd6d5f479a41059c955672901c6b1224ba00a8d23db6b6bc1503bcc62a94b724f991673e855c0aee80f6e868c19a54fd5beb3e1ceabae69a28b07c2ed3ae2a43bdb399212806543a33a6f8efb5057c91c8d1cdaaed9f2985bf9ca216b8e560cc263d94a65467a447ba14c6c05d0b707e3a054b9f21f6b5cef3cee070f0050cf2edde18f675951a93908ab4a343f70c6de7e892177961a1cbf02323d6ad0b6937b0eed0db01bf9306849cad8d4a1928745221393e2aa83dc1c1d20e80830e9c2da6ea2b66450bb8a7b0b078d84a645031635a29f615690d7cb15ddf62cb203a7fac07ef7926acc27466c4a1edda8ef9f0bcbb8f7e0eed32166537d587acef9116c052c4ada61486b58144288ce8b9134f5da8a04187b89dfb2424ee77a204ca2d0371a08b47502781f826c4ace39c38ec9b427943960441a75f93b5a669d7b5e904dd1dbd9919e883dbc202f74b43b7238c97485d7f68878d6d15e01dcf847e253b6b3e525387a43b0582d34962c5436dda91e2cd7ca317153abd7c54000c23c508d4a990bc846461d3b15301adffbfa8dae7eb9840e1358ce765aefc0eaeb7147364203c12a48f2aa902ca5d493f23a90a7a9e55dde4b4a4b74ccafb748c7930cfe8ce6a4bf7b9258f3e65815ff7991ab00a5084d57aff13ce5e0fa01cbe91747b6770224cc0f2f8ec4138105b83803c3e924b67a1af37c620f3c0ac4a7cb8ab7430b35b5c0b7b44bb093424f57e124a421a8f25a1335e8248a2eb3f8826ffd7da94b8d1df2c16b70c1d6ac333488d244b4b8344e7d0d08fd07af576212a05f8c1826c272e9fdb2d31d48b30c2510595d30d53a8beb45636564d958f6c91ec8d39d1602e081ecac8d381b41d4c23db69579c88c3907e58e2b0b3051207ee833fa9a5b24319162f90366b40d3bc0ce9e0b8302878112ebad793bda49eba3b0a77b0ce8e051c090b4be4c361e20b87a83a96d8ec62d7375a00e0b1177e36987756417e41a8d161ee7b2ee274ddcd130fa2ad91981cee3ee9107f61c866c72538b72b86bc84d9efca9b05481bd258bbf2fba92eb01c6d937c516a0ee71852cbf21335530a35b298d0b5a2c8f407019289a7ff56d1edc24752cc47a8475be99ebb6a02afd5972c0f91a42b5d0d64d1accb64602972d8c169761620bc1ad0d568b75590ba0bcdac26904134d8023d27a1841366caf6f076006025346cd3c30b7f5b9a367374693795202434e00c14373f637caec9d6dce6435c6891b7163143444f687bbbd7e3edf72c3e646676b4d5d8164059686e77819fc7000000000000040f14202831"
 }

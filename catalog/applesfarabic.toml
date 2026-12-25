@@ -1,0 +1,13 @@
+id = "applesfarabic"
+name = "San Francisco Arabic"
+bundle_id = "com.apple.pkg.SFArabicFonts"
+install_path = "/Library/Fonts"
+managed_by = "softwareupdate"
+vendor = "Apple"
+category = "utility"
+tags = ["utility", "apple", "fonts"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfarabic.png"
+logo_sha256 = "28f11b9ed063021486d2ac026291610c1586c00408dac225c7bc88dce014ce2d"

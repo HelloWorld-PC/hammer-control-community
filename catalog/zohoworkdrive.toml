@@ -1,0 +1,22 @@
+id = "zohoworkdrive"
+name = "Zoho WorkDrive"
+bundle_id = "org.zoho.ZohoWorkDrive"
+install_path = "/Applications/Zoho WorkDrive.app"
+installer_type = "dmg"
+expected_team_id = "TZ824L8Y37"
+vendor = "Zoho"
+category = "productivity"
+tags = ["productivity", "storage", "sync"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zohoworkdrive.png"
+logo_sha256 = "c8b3ecc9d84787cb77de985e4b828f66b7f5a63fea3103d7cd2de5e27cf2e9fc"
+[download_url]
+universal = "https://files-accl.zohopublic.com/public/wdbin/download/46f971e4fc4a32b68ad5d7dade38a7d2"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/zoho-workdrive.json"
+json_pointer = "/version"

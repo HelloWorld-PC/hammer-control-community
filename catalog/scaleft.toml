@@ -1,0 +1,26 @@
+id = "scaleft"
+name = "ScaleFT"
+bundle_id = "com.scaleft.ScaleFT"
+install_path = "/Applications/ScaleFT.app"
+installer_type = "pkg"
+expected_team_id = "B7F62B65BN"
+blocking_processes = ["ScaleFT"]
+vendor = "Okta"
+homepage_url = "https://www.okta.com/advanced-server-access/"
+category = "security_agent"
+tags = ["security", "zero-trust", "remote-access"]
+channel = "stable"
+
+sha256_universal = "46d87a1442d31f9d104d2b2e4c23e3b2f36a5ad4aa18e02c1a6f39b00cfaefec"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scaleft.png"
+logo_sha256 = "a23585ecc2752995a83dab0cab97756574a4f39bd11427610730cd619a3df3df"
+[download_url]
+universal = "https://dist.scaleft.com/repos/macos/stable/all/macos-client/v1.118.1/ScaleFT-1.118.1.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/okta-advanced-server-access.json"
+json_pointer = "/version"
+download_url_template = "https://dist.scaleft.com/repos/macos/stable/all/macos-client/v{version}/ScaleFT-{version}.pkg"

@@ -1,0 +1,26 @@
+id = "symhelper"
+name = "SYM-Helper"
+bundle_id = "jamf.ie.SYM-Helper"
+install_path = "/Applications/SYM-Helper.app"
+installer_type = "zip"
+expected_team_id = "PS2F6S478M"
+vendor = "Setup Your Mac"
+homepage_url = "https://github.com/setup-your-mac/SYM-Helper"
+category = "utility"
+tags = ["utility", "mac-management", "jamf"]
+channel = "stable"
+
+sha256_universal = "ec3e1ec6048fea67e457b436aad03c0a65f99e75d5bf9b9f7319f8c7920e14e4"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/symhelper.png"
+logo_sha256 = "422d411f612ae70ecd4b6fdac339e46c5f68b2bdb3ebd2ff00063d9f629d92ac"
+[download_url]
+universal = "https://github.com/setup-your-mac/SYM-Helper/releases/download/v1.4.0/SYM-Helper.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/setup-your-mac/SYM-Helper/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_template = "https://github.com/setup-your-mac/SYM-Helper/releases/download/v{version}/SYM-Helper.zip"

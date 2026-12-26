@@ -1,0 +1,28 @@
+id = "utiluti"
+name = "utiluti"
+bundle_id = "com.scriptingosx.utiluti"
+install_path = "/usr/local/bin/utiluti"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.scriptingosx.utiluti"]
+expected_team_id = "JME5BW3F3R"
+vendor = "Armin Briegel"
+homepage_url = "https://github.com/scriptingosx/utiluti"
+category = "utility"
+tags = ["utility", "cli", "mac-management", "uti"]
+channel = "stable"
+
+sha256_universal = "70184b51e8ec0017ac6e2deae239ed82658902582982db574912ca8884fe061f"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/utiluti.png"
+logo_sha256 = "582724907c4739ed79926f702fd50533ede2af9f31bf735b7962eedf42e49645"
+[download_url]
+universal = "https://github.com/scriptingosx/utiluti/releases/download/v1.5/utiluti-1.5.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/scriptingosx/utiluti/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_template = "https://github.com/scriptingosx/utiluti/releases/download/v{version}/utiluti-{version}.pkg"

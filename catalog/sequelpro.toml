@@ -1,0 +1,26 @@
+id = "sequelpro"
+name = "Sequel Pro"
+bundle_id = "com.sequelpro.SequelPro"
+install_path = "/Applications/Sequel Pro.app"
+installer_type = "dmg"
+expected_team_id = "Y48LQG59RS"
+vendor = "Sequel Pro Contributors"
+homepage_url = "https://www.sequelpro.com/"
+category = "developer_tool"
+tags = ["developer-tools", "database", "mysql"]
+channel = "stable"
+
+sha256_universal = "7b34fd63c13e9e9ca4f87d548241ff9df9a266b554af23549efd7be006f387c6"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sequelpro.png"
+logo_sha256 = "7c294ab88440845a7b0105dddba1e4ff30705d76738b2a9ed6752e9cf933bae8"
+[download_url]
+universal = "https://github.com/sequelpro/sequelpro/releases/download/release-1.1.2/sequel-pro-1.1.2.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/sequelpro/sequelpro/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_template = "https://github.com/sequelpro/sequelpro/releases/download/release-{version}/sequel-pro-{version}.dmg"

@@ -1,0 +1,25 @@
+id = "zulujdk17"
+name = "Zulu JDK 17"
+bundle_id = "com.azulsystems.zulu.17"
+install_path = "/Library/Java/JavaVirtualMachines/zulu-17.jdk"
+installer_type = "pkg_in_dmg"
+installed_version_key = "java"
+expected_team_id = "TDTHCUPYFR"
+blocking_processes = ["java"]
+vendor = "Azul Systems"
+homepage_url = "https://www.azul.com/downloads/?package=jdk"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
+
+sha256_arm64 = "08da15c09b0b19580803ed527b1b22cf991826c80f8dae0be8face98aca34fab"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk17.png"
+logo_sha256 = "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1"
+[download_url]
+arm64 = "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jdk17.0.21.1-macosx_aarch64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "17.0.21.1"

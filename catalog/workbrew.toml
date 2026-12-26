@@ -1,0 +1,24 @@
+id = "workbrew"
+name = "Workbrew"
+bundle_id = "com.workbrew.desktop"
+install_path = "/Applications/Workbrew.app"
+installer_type = "pkg"
+expected_team_id = "676JW3JDLF"
+vendor = "Workbrew"
+homepage_url = "https://workbrew.com/"
+category = "developer_tool"
+tags = ["developer-tools", "homebrew", "mac-management"]
+channel = "stable"
+pkg_receipt_id = "com.workbrew.Workbrew"
+
+sha256_universal = "49ca52f77d4f666262d071be443b1a6e8ca4bc2f972bdfe71b64e27aa4cbed49"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/workbrew.png"
+logo_sha256 = "e615943679ac7f2336b92e0debbed929d12f404e34eb0d6c5835fb5fae93e2de"
+[download_url]
+universal = "https://console.workbrew.com/downloads/macos"
+
+[version_source]
+type = "redirect_header"
+url = "https://console.workbrew.com/downloads/macos"

@@ -1,0 +1,23 @@
+id = "synergyvideoexpress"
+name = "Synergy Video Express"
+bundle_id = "synergy.video.express.production"
+install_path = "/Applications/Synergy Video Express.app"
+installer_type = "dmg"
+expected_team_id = "BATB6XS52B"
+vendor = "Synergy Sports"
+homepage_url = "https://www.synergysportstech.com/"
+category = "utility"
+tags = ["utility", "sports", "video"]
+channel = "stable"
+
+sha256_universal = "e8ad04885fe5b82480a97a1dc59e4c6a979815a86c05c19052567d5b800fc7b6"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergyvideoexpress.png"
+logo_sha256 = "9648c7667e130f6a833d10f90428c7afd129a211f53e6cde3b56ff229d1eb798"
+[download_url]
+universal = "https://www.synergysportstech.com/apps/videoexpress/production/macOS/Synergy_Video_Express_1_1_4_256.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "1.1.4.256"

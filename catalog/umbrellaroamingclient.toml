@@ -1,0 +1,27 @@
+id = "umbrellaroamingclient"
+name = "Umbrella Roaming Client"
+bundle_id = "com.opendns.osx.RoamingClient"
+install_path = "/usr/local"
+installer_type = "pkg_in_zip"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.opendns.osx.RoamingClient"]
+expected_team_id = "7P7HQ8H646"
+vendor = "Cisco"
+homepage_url = "https://docs.umbrella.com/deployment-umbrella/docs/roaming-client"
+category = "security_agent"
+tags = ["security", "dns", "roaming-client"]
+channel = "stable"
+
+sha256_universal = "e66db2d93301a66e38941738e97ffd8fad023229c7b0bd00cee824b2eb3be00f"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/umbrellaroamingclient.png"
+logo_sha256 = "3a888b856331cf9d42c6713ce32169413c3b077df46e49aacca502ef6c9365c5"
+[download_url]
+universal = "https://disthost.umbrella.com/roaming/upgrade/mac/production/RoamingClient_MAC_3.0.29.pkg.zip"
+
+[version_source]
+type = "vendor_json"
+url = "https://disthost.umbrella.com/roaming/upgrade/mac/production/manifest.json"
+json_pointer = "/nextVersion"
+download_url_template = "https://disthost.umbrella.com/roaming/upgrade/mac/production/RoamingClient_MAC_{version}.pkg.zip"

@@ -1,0 +1,25 @@
+id = "soundly-placeit"
+name = "Placeit"
+bundle_id = "com.soundly.pkg.au.placeit"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.soundly.pkg.au.placeit"]
+expected_team_id = "67Y6N7VTDG"
+vendor = "Envato"
+homepage_url = "https://getsoundly.com/tools/"
+category = "utility"
+tags = ["utility", "audio", "plugin", "soundly"]
+channel = "stable"
+
+sha256_universal = "5aaaaae58edadb0ea43aad4a5179103627064b7573fabdcaabbc7a1db123109f"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soundly-placeit.png"
+logo_sha256 = "49d642833eabc97672813dc787b537fed8a801023fefcd3238a7981efe035cb2"
+[download_url]
+universal = "https://storage.googleapis.com/soundly-plugins/Placeit.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.0"

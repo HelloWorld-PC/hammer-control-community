@@ -1,0 +1,25 @@
+id = "patchomator"
+name = "patchomator"
+bundle_id = "com.option8.patchomator"
+install_path = "/usr/local/Installomator"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.option8.patchomator"]
+expected_team_id = "4VAAB6AM7X"
+vendor = "Option8"
+homepage_url = "https://github.com/Mac-Nerd/patchomator"
+category = "utility"
+tags = ["utility", "cli", "mac-management", "patching"]
+channel = "stable"
+
+sha256_universal = "7774cc4db062d6a7c468eb5314a3459d18dd3424d32fcb4542598ee4556cea55"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/patchomator.png"
+logo_sha256 = "3f8b9c56fdef4ed5203088565484827075dbba4b3456b5a536c9ccaa650a3796"
+[download_url]
+universal = "https://github.com/Mac-Nerd/patchomator/releases/download/1.2.0/patchomator-1.2.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.2"

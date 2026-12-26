@@ -1,0 +1,26 @@
+id = "stackfield"
+name = "Stackfield"
+bundle_id = "stackfield.app"
+install_path = "/Applications/Stackfield.app"
+installer_type = "dmg"
+expected_team_id = "LLK9S59M62"
+vendor = "Stackfield"
+homepage_url = "https://www.stackfield.com/"
+category = "communication"
+tags = ["communication", "collaboration", "chat"]
+channel = "stable"
+
+sha256_arm64 = "b67b0f4f71fb0eb1b3274313b48bd2e1161093c0601b73628153976f5532d621"
+sha256_x86_64 = "e379b84354605d465e5b4dbbe1c976d9f9d75edb51d3d9b320ca6ee33cf1ffb3"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/stackfield.png"
+logo_sha256 = "9bcfb54300914807bd3980241a99255eb00a11ba02982f3cf08af7c151a17144"
+[download_url]
+arm64 = "https://www.stackfield.com/desktopapp/stackfield-arm64-mac.dmg"
+x86_64 = "https://www.stackfield.com/desktopapp/stackfield-mac.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://www.stackfield.com/DesktopApp/macvers.js"
+json_pointer = "/ServerVersion"

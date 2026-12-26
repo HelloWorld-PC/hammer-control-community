@@ -1,0 +1,28 @@
+id = "podman"
+name = "Podman"
+bundle_id = "com.redhat.podman"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/opt/podman/bin/podman", "--version"]
+expected_team_id = "HYSCB8KRL2"
+vendor = "Red Hat"
+homepage_url = "https://podman.io/"
+category = "developer_tool"
+tags = ["developer-tools", "containers", "cli"]
+channel = "stable"
+
+sha256_arm64 = "bb8983a683ba4ef09c5fc468dc25ac9e68e50caa614a7620a95fbd37d7fb7408"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/podman.png"
+logo_sha256 = "9565c0b4c0e9412b3f66c9200a9fdc02e7da28cee51a8fcbc969616243068a09"
+[download_url]
+arm64 = "https://github.com/podman-container-tools/podman/releases/download/v6.2.1/podman-installer-macos-arm64.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/podman-container-tools/podman/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_template = "https://github.com/podman-container-tools/podman/releases/download/v{version}/podman-installer-macos-arm64.pkg"

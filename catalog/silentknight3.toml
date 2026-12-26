@@ -1,0 +1,24 @@
+id = "silentknight3"
+name = "SilentKnight 3"
+bundle_id = "co.eclecticlight.SilentKnight3"
+install_path = "/Applications/SilentKnight3.app"
+installer_type = "zip"
+expected_team_id = "QWY4LRW926"
+blocking_processes = ["SilentKnight3"]
+vendor = "Howard Oakley"
+homepage_url = "https://eclecticlight.co/downloads/"
+category = "utility"
+tags = ["utility", "macos", "updates", "diagnostics"]
+channel = "stable"
+
+sha256_universal = "41be69cccdcedb325edbe825b86bdea24b1bcfbbcde8bea9e57e7a82326ea157"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/silentknight3.png"
+logo_sha256 = "4ebe4452a27a69145d28335f84d341bd560e213c29b7671c31e4d60a2732770d"
+[download_url]
+universal = "https://eclecticlight.co/wp-content/uploads/2026/07/sk302.zip"
+
+[version_source]
+type = "fixed_version"
+version = "3.02"

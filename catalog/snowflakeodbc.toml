@@ -1,0 +1,27 @@
+id = "snowflakeodbc"
+name = "Snowflake ODBC Driver"
+bundle_id = "net.snowflake.odbc"
+install_path = "/usr/local"
+installer_type = "pkg_in_dmg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "net.snowflake.odbc"]
+expected_team_id = "W4NT6CRQ7U"
+vendor = "Snowflake"
+homepage_url = "https://www.snowflake.com/"
+category = "developer_tool"
+tags = ["developer-tools", "database", "odbc"]
+channel = "stable"
+
+sha256_universal = "8ed98a0001480f5a191b3e2affc2ebed7bb09ef7486b8bd26af277f2f958cc63"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/snowflakeodbc.png"
+logo_sha256 = "c00814efbc5b380ce2c2c2f322bdabad77a6432651583a7ac5c63dd1fab5803d"
+[download_url]
+universal = "https://sfc-repo.snowflakecomputing.com/odbc/macuniversal/4.5.0/snowflake-odbc-4.5.0.universal.dmg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/snowflake-odbc.json"
+json_pointer = "/version"
+download_url_template = "https://sfc-repo.snowflakecomputing.com/odbc/macuniversal/{version}/snowflake-odbc-{version}.universal.dmg"

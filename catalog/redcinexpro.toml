@@ -1,0 +1,27 @@
+id = "redcinexpro"
+name = "REDCINE-X PRO"
+bundle_id = "com.red.RedCineX"
+install_path = "/Applications/REDCINE-X Professional/REDCINE-X PRO.app"
+installer_type = "pkg"
+installed_version_key = "bundle"
+expected_team_id = "4ER5V66EKT"
+blocking_processes = ["REDCINE-X PRO", "RED PLAYER"]
+vendor = "RED Digital Cinema"
+homepage_url = "https://www.red.com/"
+category = "utility"
+tags = ["utility", "video", "color-grading"]
+channel = "stable"
+
+sha256_universal = "bd6690e37eedfb2a099c26fd77f0dcb43b5b1e14eaebd498bc3222ab698cfbc9"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/redcinexpro.png"
+logo_sha256 = "ae9909f3cb797e1607772358cb7567276b96770f99e2ce4e8ba1b524a1f531a5"
+[download_url]
+universal = "https://downloads.red.com/software/rcx/mac/release/65.2.1/REDCINE-X_PRO_Build_65.2.1.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/redcine-x-pro.json"
+json_pointer = "/version"
+download_url_template = "https://downloads.red.com/software/rcx/mac/release/{version}/REDCINE-X_PRO_Build_{version}.pkg"

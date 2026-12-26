@@ -1,0 +1,29 @@
+id = "pandoc"
+name = "Pandoc"
+bundle_id = "net.johnmacfarlane.pandoc"
+install_path = "/usr/local/bin/pandoc"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "net.johnmacfarlane.pandoc"]
+expected_team_id = "5U2WKE6DES"
+vendor = "John MacFarlane"
+homepage_url = "https://pandoc.org/"
+category = "utility"
+tags = ["utility", "document-conversion", "cli"]
+channel = "stable"
+
+sha256_arm64 = "26ae1eaa6cbd65c1295e98b6e19947f8062805c389330ff3a336f6447ef5128c"
+sha256_x86_64 = "7b3e937e82ee7c0333b2b96b1a62d68aca67074529cf441b2b761834d11ba33c"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pandoc.png"
+logo_sha256 = "8eb7a50f4e613df4b6be17663654ec654f4884fb81fc4564cc8795238840460b"
+[download_url]
+arm64 = "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-arm64-macOS.pkg"
+x86_64 = "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-x86_64-macOS.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/jgm/pandoc/releases/latest"
+json_pointer = "/tag_name"
+download_url_templates = { arm64 = "https://github.com/jgm/pandoc/releases/download/{version}/pandoc-{version}-arm64-macOS.pkg", x86_64 = "https://github.com/jgm/pandoc/releases/download/{version}/pandoc-{version}-x86_64-macOS.pkg" }

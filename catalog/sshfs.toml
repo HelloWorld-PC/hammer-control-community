@@ -1,0 +1,28 @@
+id = "sshfs"
+name = "SSHFS"
+bundle_id = "io.macfuse.installer.components.sshfs"
+install_path = "/usr/local/bin/sshfs"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "io.macfuse.installer.components.sshfs"]
+expected_team_id = "P8XNR2J2DW"
+vendor = "Miklos Szeredi"
+homepage_url = "https://github.com/libfuse/sshfs"
+category = "utility"
+tags = ["utility", "filesystem", "ssh", "cli"]
+channel = "stable"
+
+sha256_universal = "d261be0a7450eb19c144f6da6f7046a17e83bf94844e6f89f0a708cca0917720"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sshfs.png"
+logo_sha256 = "7d8e293b5804e1576adc160be129ed74c12c12b2a740fcb593b2a388e26efd68"
+[download_url]
+universal = "https://github.com/libfuse/sshfs/releases/download/sshfs-3.7.7/sshfs-3.7.7.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/libfuse/sshfs/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_template = "https://github.com/libfuse/sshfs/releases/download/sshfs-{version}/sshfs-{version}.pkg"

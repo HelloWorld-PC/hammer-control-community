@@ -1,0 +1,23 @@
+id = "plantronicshub"
+name = "Plantronics Hub"
+bundle_id = "Plantronics-Inc..Plantronics-Hub"
+install_path = "/Applications/Plantronics Hub.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "SKWK2Q7JJV"
+vendor = "Poly"
+homepage_url = "https://www.poly.com/us/en/support/downloads"
+category = "utility"
+tags = ["utility", "headset", "audio"]
+channel = "stable"
+
+sha256_universal = "eed83a70e05dde51ead7ae7bbd1c013864a8fd994cd1b576dd06de8b64524948"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/plantronicshub.png"
+logo_sha256 = "cdf5d6893b2b8766f6cec26aec01376811b56dc21ccbd80bbaeb052b2f7b6a35"
+[download_url]
+universal = "https://downloads.poly.com/headsets/PlantronicsHubInstaller.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.25.53799.37131"

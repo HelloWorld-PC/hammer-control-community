@@ -1,0 +1,26 @@
+id = "signiantapp"
+name = "Signiant App"
+bundle_id = "com.signiant.Signiant-App"
+install_path = "/Applications/Signiant App.app"
+installer_type = "dmg"
+expected_team_id = "U6ZZ4QLU4Q"
+vendor = "Signiant"
+homepage_url = "https://www.signiant.com/"
+category = "utility"
+tags = ["utility", "file-transfer"]
+channel = "stable"
+
+sha256_universal = "f419a2f310314285d7056f54dcd61ff43d70bd72a9aadd028e4e7188522d0501"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/signiantapp.png"
+logo_sha256 = "652db487e9a67dc41fe8c1b464e105ebe5eee99a4c0eaa4a32f615a1875d54f9"
+[download_url]
+universal = "https://updates.signiant.com/signiant_app/Signiant_App_1.5.1821.dmg"
+
+[version_source]
+type = "regex"
+url = "https://updates.signiant.com/signiant_app/signiant-app-info-mac.json"
+pattern = "\"version\": \"([0-9]+\\.[0-9]+\\.[0-9]+)"
+group = 1
+download_url_template = "https://updates.signiant.com/signiant_app/Signiant_App_{version}.dmg"

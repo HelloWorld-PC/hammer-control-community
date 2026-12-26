@@ -1,0 +1,25 @@
+id = "screencloudplayer"
+name = "ScreenCloud Player"
+bundle_id = "com.electron.screencloud-player"
+install_path = "/Applications/ScreenCloud Player.app"
+installer_type = "dmg"
+expected_team_id = "3C4F953K6P"
+vendor = "ScreenCloud"
+homepage_url = "https://screencloud.com/"
+category = "utility"
+tags = ["utility", "digital-signage", "player"]
+channel = "stable"
+
+sha256_arm64 = "d012ff78093f4b0ff904da9add5fda5a718ef5cd932839ab882745368d1c941f"
+sha256_x86_64 = "2e2720566ebd6bf486ab6fb8fae305cc260f80ac0b73bb8d0108318cac77ae4b"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/screencloudplayer.png"
+logo_sha256 = "318bccc3433e04947dcefc7c3eb5aecd702758785ca9e885a6617cabd06e3597"
+[download_url]
+arm64 = "https://release.screen.cloud/player/desktop/channel/stable/scplayer_darwin_arm64.dmg"
+x86_64 = "https://release.screen.cloud/player/desktop/channel/stable/scplayer_darwin_x64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.13.1"

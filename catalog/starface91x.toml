@@ -1,0 +1,24 @@
+id = "starface91x"
+name = "STARFACE 9.1"
+bundle_id = "de.starface.STARFACE-Client"
+install_path = "/Applications/STARFACE.app"
+installer_type = "dmg"
+installed_version_key = "bundle"
+expected_team_id = "Q965D3UXEW"
+vendor = "STARFACE"
+homepage_url = "https://www.starface.com/"
+category = "communication"
+tags = ["communication", "voip", "softphone"]
+channel = "stable"
+
+sha256_universal = "902ac6a66bf1cda21e2c611ca86292179075f80b569fdeed08ec99bd047906b4"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/starface91x.png"
+logo_sha256 = "f776b13eae01d656f00166da71e76e554d2f1ef2e415d0d7373a7815b70f57c1"
+[download_url]
+universal = "https://www.starface-cdn.de/starface/clients/mac/STARFACE_9.1.0_1297_d67785e.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "1297"

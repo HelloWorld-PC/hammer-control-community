@@ -1,0 +1,27 @@
+id = "yubikeymanager"
+name = "YubiKey Manager"
+bundle_id = "com.yubico.yubikey-manager"
+install_path = "/usr/local/ykman"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.yubico.yubikey-manager"]
+expected_team_id = "LQA3CS5MM7"
+vendor = "Yubico"
+homepage_url = "https://www.yubico.com/products/services-software/download/yubikey-manager/"
+category = "security_agent"
+tags = ["security", "authentication", "yubikey", "cli"]
+channel = "stable"
+
+sha256_universal = "7e67a3c96c0f951b059ee434c6d03e1acc6bf30fe056a2b86781aab58d09236f"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubikeymanager.png"
+logo_sha256 = "b2a46dea378b494f71dc04ffc0278ec1dce730121b27ef87c8ba6e1045079c4b"
+[download_url]
+universal = "https://github.com/Yubico/yubikey-manager/releases/download/5.9.2/yubikey-manager-5.9.2-mac.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/Yubico/yubikey-manager/releases/latest"
+json_pointer = "/tag_name"
+download_url_template = "https://github.com/Yubico/yubikey-manager/releases/download/{version}/yubikey-manager-{version}-mac.pkg"

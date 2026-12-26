@@ -34013,6 +34013,38 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "remiohost",
+        "name": "Remio Host",
+        "bundle_id": "com.remio.server",
+        "install_path": "/Applications/Remio Host.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://raw.githubusercontent.com/remioapp/releases/main/appcast.xml",
+          "pattern": "<sparkle:shortVersionString>([0-9]+(?:\\.[0-9]+)+)</sparkle:shortVersionString>",
+          "group": 1,
+          "download_url_template": "https://github.com/remioapp/releases/releases/download/v{version}/Remio-Host-{version}-mac.pkg"
+        },
+        "download_url": {
+          "universal": "https://github.com/remioapp/releases/releases/download/v4.3.0/Remio-Host-4.3.0-mac.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "7LK5U3KGAC",
+        "sha256_universal": "efd941781a3de0e16c8d60daa1770cf2cc8ac411c303d8041540f08e00c4f865",
+        "blocking_processes": [],
+        "vendor": "Remio",
+        "homepage_url": "https://remio.ai/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/remiohost.png",
+        "logo_sha256": "584503c5032ca7af76cfd9311e8c30acb49b48019a35a5f356bc0b6d7b2a27a2",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "ai",
+          "local"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "remote-desktop-manager",
         "name": "Remote Desktop Manager",
         "bundle_id": "com.devolutions.remotedesktopmanager",
@@ -35106,6 +35138,39 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "scaleft",
+        "name": "ScaleFT",
+        "bundle_id": "com.scaleft.ScaleFT",
+        "install_path": "/Applications/ScaleFT.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/okta-advanced-server-access.json",
+          "json_pointer": "/version",
+          "download_url_template": "https://dist.scaleft.com/repos/macos/stable/all/macos-client/v{version}/ScaleFT-{version}.pkg"
+        },
+        "download_url": {
+          "universal": "https://dist.scaleft.com/repos/macos/stable/all/macos-client/v1.118.1/ScaleFT-1.118.1.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "B7F62B65BN",
+        "sha256_universal": "46d87a1442d31f9d104d2b2e4c23e3b2f36a5ad4aa18e02c1a6f39b00cfaefec",
+        "blocking_processes": [
+          "ScaleFT"
+        ],
+        "vendor": "Okta",
+        "homepage_url": "https://www.okta.com/advanced-server-access/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scaleft.png",
+        "logo_sha256": "a23585ecc2752995a83dab0cab97756574a4f39bd11427610730cd619a3df3df",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "zero-trust",
+          "remote-access"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "scapple",
         "name": "Scapple",
         "bundle_id": "com.literatureandlatte.scapple",
@@ -35531,6 +35596,38 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "sequelpro",
+        "name": "Sequel Pro",
+        "bundle_id": "com.sequelpro.SequelPro",
+        "install_path": "/Applications/Sequel Pro.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/sequelpro/sequelpro/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true,
+          "download_url_template": "https://github.com/sequelpro/sequelpro/releases/download/release-{version}/sequel-pro-{version}.dmg"
+        },
+        "download_url": {
+          "universal": "https://github.com/sequelpro/sequelpro/releases/download/release-1.1.2/sequel-pro-1.1.2.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Y48LQG59RS",
+        "sha256_universal": "7b34fd63c13e9e9ca4f87d548241ff9df9a266b554af23549efd7be006f387c6",
+        "blocking_processes": [],
+        "vendor": "Sequel Pro Contributors",
+        "homepage_url": "https://www.sequelpro.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sequelpro.png",
+        "logo_sha256": "7c294ab88440845a7b0105dddba1e4ff30705d76738b2a9ed6752e9cf933bae8",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "database",
+          "mysql"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "session",
@@ -38257,6 +38354,45 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "swiftpkgcli",
+        "name": "swiftpkg",
+        "bundle_id": "com.codecarton.swiftpkg.cli.installer",
+        "install_path": "/usr/local/bin/swiftpkg",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/codecarton/swiftpkg/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true,
+          "download_url_template": "https://github.com/codecarton/swiftpkg/releases/download/v{version}/swiftpkg-{version}-cli.pkg"
+        },
+        "download_url": {
+          "universal": "https://github.com/codecarton/swiftpkg/releases/download/v0.4.1/swiftpkg-0.4.1-cli.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "DPXY7JLK67",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.codecarton.swiftpkg.cli.installer"
+        ],
+        "sha256_universal": "d8729d127b58747ab16e2090b9658551ee90df7da847afb6dbb6509c54df1a84",
+        "blocking_processes": [],
+        "vendor": "Code Carton",
+        "homepage_url": "https://github.com/codecarton/swiftpkg",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swiftpkgcli.png",
+        "logo_sha256": "779b5207119f1a3d612b1e6aa0cbc2bf1c54f9a2f3921f21ce215325ac0008c3",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "cli",
+          "mac-management",
+          "packages"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "swiftpkgr",
         "name": "Swiftpkgr",
         "bundle_id": "com.codecarton.Swiftpkgr",
@@ -38346,6 +38482,38 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "symhelper",
+        "name": "SYM-Helper",
+        "bundle_id": "jamf.ie.SYM-Helper",
+        "install_path": "/Applications/SYM-Helper.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/setup-your-mac/SYM-Helper/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true,
+          "download_url_template": "https://github.com/setup-your-mac/SYM-Helper/releases/download/v{version}/SYM-Helper.zip"
+        },
+        "download_url": {
+          "universal": "https://github.com/setup-your-mac/SYM-Helper/releases/download/v1.4.0/SYM-Helper.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "PS2F6S478M",
+        "sha256_universal": "ec3e1ec6048fea67e457b436aad03c0a65f99e75d5bf9b9f7319f8c7920e14e4",
+        "blocking_processes": [],
+        "vendor": "Setup Your Mac",
+        "homepage_url": "https://github.com/setup-your-mac/SYM-Helper",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/symhelper.png",
+        "logo_sha256": "422d411f612ae70ecd4b6fdac339e46c5f68b2bdb3ebd2ff00063d9f629d92ac",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mac-management",
+          "jamf"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "sync",
@@ -41188,6 +41356,45 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "utiluti",
+        "name": "utiluti",
+        "bundle_id": "com.scriptingosx.utiluti",
+        "install_path": "/usr/local/bin/utiluti",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/scriptingosx/utiluti/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true,
+          "download_url_template": "https://github.com/scriptingosx/utiluti/releases/download/v{version}/utiluti-{version}.pkg"
+        },
+        "download_url": {
+          "universal": "https://github.com/scriptingosx/utiluti/releases/download/v1.5/utiluti-1.5.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "JME5BW3F3R",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.scriptingosx.utiluti"
+        ],
+        "sha256_universal": "70184b51e8ec0017ac6e2deae239ed82658902582982db574912ca8884fe061f",
+        "blocking_processes": [],
+        "vendor": "Armin Briegel",
+        "homepage_url": "https://github.com/scriptingosx/utiluti",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/utiluti.png",
+        "logo_sha256": "582724907c4739ed79926f702fd50533ede2af9f31bf735b7962eedf42e49645",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "cli",
+          "mac-management",
+          "uti"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "utm",
         "name": "UTM",
         "bundle_id": "com.utmapp.UTM",
@@ -41339,6 +41546,76 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-23"
+      },
+      {
+        "id": "vcvrack2free",
+        "name": "VCV Rack 2 Free",
+        "bundle_id": "com.vcvrack.rack2",
+        "install_path": "/Applications/VCV Rack 2 Free.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://vcvrack.com/downloads/",
+          "pattern": "RackFree-([0-9]+(?:\\.[0-9]+)+)-mac-x64\\+arm64\\.pkg",
+          "group": 1,
+          "download_url_template": "https://vcvrack.com/downloads/RackFree-{version}-mac-x64+arm64.pkg"
+        },
+        "download_url": {
+          "universal": "https://vcvrack.com/downloads/RackFree-2.6.6-mac-x64+arm64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "V8SW9J626X",
+        "sha256_universal": "5ecbe5c0c1e66c8628c98d7902e6c7542204e0199168907a74e812d08423096c",
+        "blocking_processes": [],
+        "vendor": "VCV",
+        "homepage_url": "https://vcvrack.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vcvrack2free.png",
+        "logo_sha256": "6ada403a78a0e34912bc3e63a11c674695035068a20b58961cc1d3309c5e0f9f",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "modular-synth"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "venturablocker",
+        "name": "venturablocker",
+        "bundle_id": "dk.envo-it.venturablocker",
+        "install_path": "/usr/local/bin/venturablocker",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/Theile/venturablocker/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true,
+          "download_url_template": "https://github.com/Theile/venturablocker/releases/download/v{version}/venturablocker-{version}.pkg"
+        },
+        "download_url": {
+          "universal": "https://github.com/Theile/venturablocker/releases/download/v20221004/venturablocker-20221004.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "FXW6QXBFW5",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "dk.envo-it.venturablocker"
+        ],
+        "sha256_universal": "f026c58b543610a85a70f0dfc9aeb3cbea1a4d03ead26baccdc9e6c3f334c4b1",
+        "blocking_processes": [],
+        "vendor": "ENVO IT AS",
+        "homepage_url": "https://github.com/Theile/venturablocker",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/venturablocker.png",
+        "logo_sha256": "8900a2559609fb3d819809c63be38dc614cf0be429cc7f9e1e735b6b42b97b42",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "macos",
+          "updates"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "veracrypt-fuse-t",
@@ -43569,6 +43846,78 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "yubikeymanager",
+        "name": "YubiKey Manager",
+        "bundle_id": "com.yubico.yubikey-manager",
+        "install_path": "/usr/local/ykman",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/Yubico/yubikey-manager/releases/latest",
+          "json_pointer": "/tag_name",
+          "download_url_template": "https://github.com/Yubico/yubikey-manager/releases/download/{version}/yubikey-manager-{version}-mac.pkg"
+        },
+        "download_url": {
+          "universal": "https://github.com/Yubico/yubikey-manager/releases/download/5.9.2/yubikey-manager-5.9.2-mac.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "LQA3CS5MM7",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.yubico.yubikey-manager"
+        ],
+        "sha256_universal": "7e67a3c96c0f951b059ee434c6d03e1acc6bf30fe056a2b86781aab58d09236f",
+        "blocking_processes": [],
+        "vendor": "Yubico",
+        "homepage_url": "https://www.yubico.com/products/services-software/download/yubikey-manager/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubikeymanager.png",
+        "logo_sha256": "b2a46dea378b494f71dc04ffc0278ec1dce730121b27ef87c8ba6e1045079c4b",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "authentication",
+          "yubikey",
+          "cli"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "yubikeymanagerqt",
+        "name": "YubiKey Manager",
+        "bundle_id": "com.yubico.ykman",
+        "install_path": "/Applications/YubiKey Manager.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://developers.yubico.com/yubikey-manager-qt/Releases/atom.xml",
+          "pattern": "yubikey-manager-qt-([0-9]+(?:\\.[0-9]+)+)-mac\\.pkg",
+          "group": 1,
+          "download_url_template": "https://developers.yubico.com/yubikey-manager-qt/Releases/yubikey-manager-qt-{version}-mac.pkg"
+        },
+        "download_url": {
+          "universal": "https://developers.yubico.com/yubikey-manager-qt/Releases/yubikey-manager-qt-1.2.5-mac.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "LQA3CS5MM7",
+        "sha256_universal": "009d1ea2ddf98da0ea748df65c2dc88ae16106a684f444a25a49f542413f8732",
+        "blocking_processes": [
+          "ykman-gui"
+        ],
+        "vendor": "Yubico",
+        "homepage_url": "https://www.yubico.com/products/services-software/download/yubikey-manager/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubikeymanagerqt.png",
+        "logo_sha256": "776c05bc84f3ce1caac6ac761fccf74d2b554c9b298f0142d63dbe70f4ca6e60",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "authentication",
+          "yubikey"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "zap",
         "name": "ZAP",
         "bundle_id": "org.zaproxy.zap.ZAP",
@@ -44068,9 +44417,329 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "zulujdk11",
+        "name": "Zulu JDK 11",
+        "bundle_id": "com.azulsystems.zulu.11",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-11.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "11.0.33.1"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu11.92.201-ca-jdk11.0.33.1-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "b32f754e2e4f0fc04ac662aecd5fcb1b80c1692856b01b9261327de65906a31b",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk11.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdk13",
+        "name": "Zulu JDK 13",
+        "bundle_id": "com.azulsystems.zulu.13",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-13.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "13.0.14"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu13.54.17-ca-jdk13.0.14-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "b7b41f43f6a76f84d579e1d7b4abfd536928b6472e0ca3a8188f474235137b8e",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk13.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdk15",
+        "name": "Zulu JDK 15",
+        "bundle_id": "com.azulsystems.zulu.15",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-15.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "15.0.10"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu15.46.17-ca-jdk15.0.10-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "f5d123cd149f245792d0d807086f4c58c493bd52db8162ed2d2609f97e493ac1",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk15.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdk17",
+        "name": "Zulu JDK 17",
+        "bundle_id": "com.azulsystems.zulu.17",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-17.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "17.0.21.1"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jdk17.0.21.1-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "08da15c09b0b19580803ed527b1b22cf991826c80f8dae0be8face98aca34fab",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk17.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdk18",
+        "name": "Zulu JDK 18",
+        "bundle_id": "com.azulsystems.zulu.18",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-18.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "18.0.2.1"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "aa25a85a8a3e51b2a532753aaf1c8151f8af671d8885c4cc1e245cc2de523f6c",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk18.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdk21",
+        "name": "Zulu JDK 21",
+        "bundle_id": "com.azulsystems.zulu.21",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-21.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "21.0.13.1"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jdk21.0.13.1-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "8c3417bedff2ad9a0a46ebfe145347204a8dc509de3d07a39e3b0f740b1b29b0",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk21.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdk23",
+        "name": "Zulu JDK 23",
+        "bundle_id": "com.azulsystems.zulu.23",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-23.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "23.0.2"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu23.32.11-ca-jdk23.0.2-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "825084ccc10217136b2090a5b277cf693234cb7324d880a665ebcfb066f32a43",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk23.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdk25",
+        "name": "Zulu JDK 25",
+        "bundle_id": "com.azulsystems.zulu.25",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-25.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "25.0.5.1"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jdk25.0.5.1-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "ffea3880544ce317225c09c9ea2d152179e775845f47c71892690711373d38b8",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk25.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdk8",
+        "name": "Zulu JDK 8",
+        "bundle_id": "com.azulsystems.zulu.8",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-8.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "8.0.514"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java8",
+        "sha256_arm64": "c0454a505065df4f3a13a66402bf07263813cd29009483b571fbb4a9a1d640c9",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk8.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "zulujdkfx17",
+        "name": "Zulu JDK FX 17",
+        "bundle_id": "com.azulsystems.zulu.17",
+        "install_path": "/Library/Java/JavaVirtualMachines/zulu-17.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "17.0.21.1"
+        },
+        "download_url": {
+          "arm64": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-fx-jdk17.0.21.1-macosx_aarch64.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "TDTHCUPYFR",
+        "installed_version_key": "java",
+        "sha256_arm64": "0caa3a57e338112d30c330280f96f9d5f3195f8c87f8ec154f2a84dd8923d685",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Azul Systems",
+        "homepage_url": "https://www.azul.com/downloads/?package=jdk",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdkfx17.png",
+        "logo_sha256": "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
       }
     ]
   },
-  "generated_at": "2026-12-26T10:29:07.015324Z",
-  "ml_dsa_65": "1fadb4fe6e58d9b1f3c7ff647b7005b7d9be536e98952c8ad55e4cdcef53ee136708896c848fa7028164c6b24979adc08f25943d5428bad6c3ebd14e67da8496adb4bc1e3b0a0c4040831f4e9a4b5f54dc29f8c310eab09b86d6577b206165d61de3b26bad4cf4e51d4243e11c441b77bd2017a6c21fd012411b423fe8ba149e035cce511d6076cfdb5305976423ffdde7c21020cb666b6505bb778875392df63d7f587f32afffdb0796deefa7b26c50918a9b4ff0576a25316e662aa4e3a30b8b16d60543641df50263debf31f0dc2c8c535b3ecf4fd4b81b3b198e9f161368a2bb7bbb2c229720bff245c3a10027430065d40bbb8e16faa1a688c724db65be07eab22c7bc94c49f19e2dbf2e157436c8522fe788eda88c600736697dd2e310b2fca22593e7b9ddc17512602aab61b10e7688bed21fc19e456430be9a285efefdcd73c95529d99723d99da060bc8fe121a82189f08b0d6f41874b2437d831f8aa47f06849e3db007d3632849dec5dbd12d567449af41a0c45f46a34ef687fa6e20ecf9141b97ec5605f19292ab5b5dece8a5c7ab6b82de5b50281f0eb83841e0b223d51672b687fece3b84ede4f4d478c02ed25e8bac179ef854596d0938e95d4136def7228b7aa1746158d10fd1c864311d9411e61f9adf6d62e3728855aea7a19584c4b0bef7f529aaae130d450cf93d832b5b66ab2c39ef0e5ce2aae049795ff6c408bb530cb879108ab3c8b2c7b7d6af71739bb866f28c49ba8a17206b8016069fdcc21a67101f6fc652f8a98c4ad305e6cb8d50bf0eb8b8ba6d3e807b974fe4e5871603fa89dffe33a1afc185afb40a13fd0b5ae8f08d77c7fc042c5996e1eaae4f08e55b558de25816a7c2243c16e7b7d8a5e93e3b43cf8485ea378283ad8cbf5895d5075b8fc567d08e2d57a1c9b17dbaf67a8d832b9b665a848c38d671d6efacf57e88a134526bd585a37e8aabfb41625250953b5bca3a8356d2976f57283f6bf6e3198be5faeb4ede9589ff3b68900f2539c86d8189aa2680935cfbfb06e881fbd886d1f8c9bb645fd71867d49e64c733caed4b3a6d704d279785a223d48ecdb941905089196e1815523e5cc1eb4c0415808be9197a09cb89cae605cc1171ffaf38fc58f00ff6cc9aa6626a6fe86d0befbdd6eb96404f14f7ba23f983797f278017337c156a089af6ded947f0cd384073200e7f6dce3ee7592eb3ec96945f429cb0e9e7c2ee4c53ec8069d02dbcd67f3032db35fd19d633aefeff162f3f3725cf3f1ab6f8011e9b83f2d45922b3a7f446e80925fabcc16dbe655804a0a53d04271849458ee164c296646f2414d88041b67c88cbf879690b2b150b27275218a01fbdb446304d55515c786033b9167b3d71716aa0c9ee54579981930f1fe1d7bd7b6911117e7ecbef4d430840b8cba857c896aa0449919097dd5e10a282703cd6ce2bf26d15bd4e96532b1b3a404df359fa2fd10b75c0c527b528fa30bf3cd7b2caff33c56de6b8a49636857a8af17233e4b1523fe32c31f48b4c60862e880bff981c983233021bcd6338fb2f77906d57dd7f8334284d3f6a616ffe8c12d49b4205f293e4c10a7300b69b07294ae40f4e2999be556255bf2da5cf3a4eeb6f633b44f10ea61fa9be3fc0833a20a9896f1db3482f7d00af899e9c64d53b4d6347b1ce7f20fb10673f336c9d73ac7dc991e8c858e314501b5a549cd695e3cac50afb569581e181b2f22bffb5eece12e2014e99d268ae1a1429af7158c987306175b0c3652e80a40ce18ab31c50eca5afa856240e031962bd89afe9167177546eaa8e9ef945893c83cac32ec3ea19ce394421613a85718ad3d3126b4341326858533f750acd0bfd1d55bd3a84611525648cfa2073086c72611ec5525e2b7de65d5e0393050e56d973a1da70ef8251235144395b25382d058cdd5c26bdae890f720913340b195c12ced606bc2a718f97561e5ded2ca5076cef4ef7efa2d57ac6e4f8e013ed7dcd099b9d05842d009635a8ff2e8d54c592e6d92dc9639d9c62b23f20f1a9ea33cf554172ce09228f824b23d1591688cc811a03d1a464b675276734343486d2b71c7d0967448b231b328b7f9c8ce11f46f50482d2dbc4f1aa0731e954e8bfa370549c160474312ba3044a884610e31a1737584e45d4ca10a01d81492f69045253a3fe88c34c00cb884a5a1a778d4f5ea3e471cab396fd2f5d4ebbf1d95df87db645aaece39d1fac306ea85d0f20c9235f148eedc2c96104bc0d423e9bde9d18606dad5e33cf728441645a44a6857b4ca5bbf2664e26a474416a2a1e2ce1cab00436baf317980508ea8f9d2ddd1ceab6ddec1fd8366211621b0f05edf44c070fd551e2284b72363d98b0e05f99000a99fed7bec8f0ac4d9ae6fc39c0b365716f772b0a4a6cefbf957f0fbf9c04a036669d4b40c170ed7c3151f9ac04e69175def76a1fc8fc51484d5c143e33f36b60727d42144121fd6b67db6d83e759cbca57a7d4bf4352b7515eb842a2f1f0a6488b371c081cdd6a3efada7ea68661070b839d1bad4a4f52e6079c77a9306cc24af1598f67e820afdf628d6bad4bd21b921fde92f963554caa895c2ac4a5b251b0fb89a992f61021755dcd4aea6f9be76799be00033646689e807bb4cea26eb5f7905490e91152589b80cbc116022681eb9ca09a0296bb48aa71f6111b97d9a53a03a39d48f57b9bfde56ab1725c507032ccf0c2e1802baec929182adcbfee143da476b0b9b78065c87a4f2588211638b92aca3a17caa2029898f4718bac6c55cff5dbec6ea7e58383b4cc965f14b75a43c0a107982d02bda37f32c27600640e16fb88b44a7efe170fc489ac371b87add0257098fc19bafb4225c147433b91dbf4300e155ced6f7b4403c2321dda3db8228dca6060cf9c7982317bf651957a04ce38f5b5a47c9edcb0840bf3ecac915d0d81401ae0e8bf6bdd66c82c0124dd2c6aee05267ee0950b80ac9b6232d1212044c9e4138da44748c2f6ef9795dce69bbe358fec0d261fab67b4fd871612a47e5a213b9dc323cc46460b27ddeafed9cd9e2aa984d821144db9a4d747aee6a4dfcf51ce9665c37130bcc272e2b81676987556ff0112f3e43260157b9026f23d6bac441b6a903b29a983bb556efeb65ee372cdd4aaeb3cc68dc8e3467d4d8e1f306690e4d39e2c16437f0d03298486816f875e3082e07817fececa7a7b01e32cdfe18b9fc260d6591e1caa832d7c369ed05a4010232c0f28df625558939488bb4cc9ad6ea92fbd24de52ec3efabf1e580266d8e4e396b8e66e603f49728f58969200c0cfd176d9596cdfc66ad1ccff7ba8b6eb457b10f93c0d19eac8914cb655d57a1d1a59fb5c7aeeed03c5f4b9daf335acae8adce347e9be2161725b8c8d504e1f6f28eb0ea2ecff07dc15e055e5517616927af159fe171a7d096c868985c48f1f0a216bdd721aedb6b42a91e201cd3552501c37110d3b12efe84b976289b2ff55d26868d8fd254ef0b2e679893461c5752bad0e4e73ec29bb36911214c297fdecb5af8a975e924c67fdd5342bec60686b867fd45423727b9024ae8f918cbb3604879d847f620b59a541935f0cf79942ceb9ae87d66ae3cce9a8511edb6efc16f2a155d0e7fb7aab3d3af005b02effa7cbfeb94c74865db3023fc22a584437fa5bfd1017fd514c1876c74e7eb79031a1c223a6e702bb402be037c5b8447f3a603af5109d3b782c4f67b83f717256a0633b3fed6a4c28e202a8390564e68371987df9717a65b8840dfad1a435cb3f3bfd0ab154559d797631d92230e3cd384ba3091e52c4c6eca98ffed60b3a4c701ddeecf24538ddc1c0ee133520427fee3220bced8c3e4cc95e865f4a9e2553766dcee33497461806e4bfcc2d5b2da986550b81ae68d8fe0fec20910edaebf17b36a789f62c0686b4fd9be7aed9fb21de6e462b2b92e3ea872e695f70f51c1a64e675f1534af4475bfd1255c499b3cc6ec4fd43ea8128ec4d872c5497ab5238c2cfa87b8d5caa1e148ffa868c257a7989ec95944d3e33e3fd231804f107cd4cf81757f58bde7cf06961d2b79b5adf3746bdf81fde9ac6112328080b2765372d6d7c94ad3a2f566c4af94fa76dfaa0b2377d8ddd26df3491b6a53e45426c9f7408dbc0a2fdf6077b71e59e6cb0dead9f07f8ef45967c9bf087b4b9d92f8d393ed95b4d6a938a025e856ff995e859297ec6674b29787f2ca599f616509361df32cd7c261266d2a2a3a6549cd6c22f56f5f38966c9f07a30de53ac5d0799ce1e16a95a34cfb5632513814de5fa80b43a8755757ea8229a118ed81eb7659689ea6c8f727043532c41f0d7866563e5fcf61ca50d2c7a3c993dfb17a160da5acefdad7710df16ff259bd35752a67f4adf0511f5f7414a6193a76d1054bd3d77e3dcdc95b76df2e70e90ebd9770e53078044fef5f2975fd81203916d9d33f61a7f964550158f6629e42835e066d17a8829b2234103519196c19b3e7ca658e800bd4f46cf2d373c637683cd5f9c2efbd43d9261fccf563ab993122d1c4dd465a81eb574c40beb48ff0a0d8a66ecf1c33fc6890779f5fa030e67d61795bb730af96bc11889ba5bfc7d61c343c78266d8589ddfc081118287a091d616bbd107f80abb1b9bc000000000000000000000000000000000000000000070b11161b22"
+  "generated_at": "2026-12-26T11:04:59.936515Z",
+  "ml_dsa_65": "e3d52c7adfc3dc6bfa97c841fca2033d2d4bfe7feb9a32813b08524104e5bdde5f5b6cff12093cfa0b924b1d7317ea9193bf1434c3dfcf0cb621a0f8addd8169f3faa8c93a62791eff70587aeb6b5757a0cc797e3514e8149f0088a7fef824b951a23b26b21289d18d45472d9c8e3d87a1d8be7110fd7dca4edcdd9bb1d0c68207d9d679fa79a7fc60ceb6761fb3e31778f05c6bc4ce4282ef9853bb35b819aa0a4fa5661659965ed17f7ff5d6db778a9dfe9605accc9e011a5ca7e2bcd9eb6d7dfac96eda76db6ac5c7e7263c28a199c0ed1246edb17161fe5f0578e835ef641dbbdadb3bb7a673e593415667d83576477273c3b0cea7b0920b879210b439cd13a2ba5f62a4c94c606049dc738e614b391e90f4f0545087edbdd9b388cde105aae64eab09cf89c6ec635cc4e3c45ba4a01164812302d1d52aec54ae4388e20ca3363728a85f334c085a61a346e05a2ff03ee8f3646a134dab8dedfa4d964dcdb16ed6f5de4d6f42450461b45664be67ffb3972299d7f5209b67ca3291d52f29cdad7e28e43ee4ba81824391ec89c0c4053964302d97b59c9555ffb831dda7ff48617b4d17d4788afbb5e9052aaf968946ae7a0a0f70b5529c3cfa06a1361d5cc8400ff6fe8c8ad95ad26b8de331de4040c004786f29f405b61afd2162d1c77b992cb4593edc6035f3da8db87c13893d0b07c3291bb16df6b9b1f8dab9557b625980541613c441c959bdb41184755f513bd4e72c1da7558ce7e5656162ad2ce18693930d7b4c85485139327c23effe2f3f536c8840d19332d45c4808bfc711ac9b22bb1b6ec1bd8aa1be06b06210635b158b082acd5ce557adaf6097e8c505f78904305e426b8f3b8f4cb6f4ee27e62424d89fce95927da68f81d4b2e9eab47dc09c179e1c30badda391b63b8e0d23c44cd85df255b0562040cf0011a83c0db4eff6a18ce02aa03db3ce5dc67227e3b9a867466ea989b72d765b7da93cd5af084c32adf563f4ffe5ff7f95c4c374071dfe5e960f78c9a563bb8042f60292d0fc63b148e29dfcaf73a4abd4352b61f1f40cd062266155a1079e9e602480494136945e1399bfd0fb67cac7fc6fa93312b35a7b60212610e07a5a06dc1101cb4883ca0cb2eb3bb0d4c1293fa77d8349a919b7536638efe53a9f1705a5b1af89828454349b88bef52c1438fcb10f96a82ca7b2f15e26e4493ebdf1630711f97cb5f993095eec01d229ed37e1003e285953f1d6cb46b05f83f2904623e62953f7694e479842d8426762094ad27e460860909556f732adeeffacda75f3cf9e49c25d128c4930f6899efcca83ceb72fcbf3d13cc1347008930bbc16d545a9024202d5247cc53bd5d0d41a08bf89fbfb4183392c0c0284f897871261a258e8d2fd35e40fe1148137ddf7e2b51f3ef3c8fb36268c334745d1522ebb00b36cafb127ee5629859b8f0649dd38891e14f35c869a1c7468ad9e279e5f8705624cf46de72ee06c2e229d1271e6a17f42b9aa6edd2ec5a91c8ba2d08ed59f48a1acdb5f4f7648f97e4f3aef95937943f7d9fee07dd041e1ee8b8f294952dc8a41db77e1c46da0f376d9fb7de4a546e461f4fc77f67692416663eda44c78f0a8a58e6fc5efe770d85245a68a0e5232e0a66b80d9263c15e1a1e782f6d4fd9409b9515b47d4de3195572364987742646070b5f7765ffc5d453e8ceeb3e1d96ee084583cca8190e643b3b77c6cc682b713187801334ac3e5dae32a2ae611abbdaa610a260061a0719cab15d4d0e53824d1fdc587c29ad18ded6d9d462452e3bbaf8c1a36780efda8229192d819b3e0ab21c950fa888eb6a8f7031877b6436c13b9521c0d8ef49bb6d4717143f4d8f3b9ede30c33db7400a6c43a4299f8eefb112530de7566eba0f820cf55474556315c0fa801852a8b35b9c92baf2d895c84cc82684b889acb761f6fff3d2980bf6eb1f346903259333099718cc0fa96ea9c2afae4f17dd03b7f00ad865f6097fa09700e81fece0f3d6ed179450eddce8b7c9d9129484cf56c20f7962ef751bb6ccc4f60a4497798f949f221b56e0c8da4d06f81d381a9036d642a43e2fbea2918397bbb7f93bb449f6ef59b4a3f0c6c34860d884535a03242a55369c7170e1fa7f684e9ff0a746465f8f371671d12e20d7c3142c4af38012720855a380a4f10c71ba85c9623cd1015a906289724189e50212264ad641d315167e77d1e1510d73471dfaab8cd254e5c1fe1faef0fdd383e55718d9612ef95e474d003dd08ef236ffaddd3416c07689d0f14d75e0171f34d1205aa15725b33ba4f9cc3561f6cbf841f29fa146dc62c45a795122a15dddfbc9b6e6f5eeffb107fdfad4ae262388821f53673f035e52fcfbe0bdbe3d532a4c497a785e407f5d6a534aec6f9e45e0da4b0a39d046f13cacb1a51a101c216aa1460be146472acec5d7e9c7589ad0d0a849eacedff3b6fb8b3554ab949002e7468ce824b353a0655339bd13d21b57d378fc889f026c3e8be348d0b5a3e9a9cd61a373aca135f0f16f67c0f6f97de24ad671235bdddeb0337e3f3474ea7bcfd27543afaf6e77672bb272d281b76e26532750cc768e0a71e5cecad714dbfa68b4eea387137b89370b8c18a93812d1e4b41d23df6c816ba0288c43e14fbc31ec3b36cad220dc935e4e8498555357c1f54b083f728ffd36c39e2118e8a95880afab383752097ed56ede053b1310e57a3630a860b8f3013922bd9df6e4e96960820800b6836168db18a2d2d1d87170880f79e4670066ce3df8fc942590c4e8a980ba33fc082d651ab3671fe7a2928736193ecd95de7bd5e293eb40e27b977049327eac60de1ff9cc0c7a887f6a892f773d85228f872b636a404eb6f470cf5bea91cb9fcc6703daa09c32839b282399e81fef4577598d09c2d83de47e52e7e65ab3a72f7131de5f897ccc34b660ad9021cf87392278626f27188eb56aa7aa06826117a51b81889f89aa014fb44c23a63b80bb74c466fd815eb7752b923395b1fb2200dea889fcc3f86eca2def10227c59a108d2a43ea82f2b4856b29f17b3cbed6671231f372f2bbf61fad33a0cf4ffb546ef6729d4d1f1c642a15081f62da3e622697acf219c35195d840eb68422ca1ab958bab2bf74f77779561c95ee2e2c26df503020ee3b3a04bb736912c4cf2cef70b607c64fb53dc979712af8f45eab7a0b4e31dafd6928b0b658e6460becfac7054bdc4c3bbac4a969ae2b37c22948447db26eb5dd0963e45107afe5b361fb524d3547f8049db5a160d1ea7fba546bbf374ff908805ef039d884c95f4b722c9b12e6a1b81912945a3ed839cd030d5f40b4c4ab4c3e01bce53f4d5b48e3ab8d6bbb3425ea6d0b60c5dd53b52273e145d208968573eb9d8f0f4090e4773af082769f3cec03bb561c657bf9ca08e116636148f1f25c23583c183c1fe52bb270e77067c1ca66bd5c26a04d1cf084fa585d18254d1abb57daa391927fea3317649391ef5e646edee1998e4053c32865c7efb5f7dae2f8897dc1339fc26a4cfbaea0a887bbdf2a6c2adec950c1b43f87869f7c6f139215e87516ddc1f696e7d17c2b0d228fde88cd2f41b065228ac74d50a284664a901cffa30bcd355bb5cb7c8fdb296dcdbb8137b784e7ff03fe5556161bee49fb8e9e78176a8f067bde2e93444df1eb0aefce71f6395cbbb94e9a8331124fad9f24be715adf7f499a0d37f14a3fc679f76f0659aea25026e8939eb9f691e57b16cdebee0755f5eba81dbbae5ad3944c5b6201f9840048f6692e70feaeb571cba379a1b336d485771e1badb2b8743df9d11f452a737193d7be58883b4c19f39580a06538469266dd26c97840a0fb38fcbd22bf0a211b4c2797c25084b2c82a6424111217030c2de2298c1094389371f9d698e77445d5df3d46b64e1cddcd967aacab84f09846efe1d3c32bafb6b5d8dfae64b493a0eed69172daa5a4e42341be5192a01ee55ff19e00a15fda3dacddcb987ffc915f2907a1e4247a575fa340003d452d5c508f0f3ac4925966b7b51ef3165279d1edc072a14d8e10e486908e7b5c4f6caf338d699a6466522f92f65c87523c9c91c074059d708ff416e3335d35710cb070c821a28ba8a0b901818d5b4a2fbcb8881e8bbce0341f0424959e70de797cb3c33d67939cd0605aef25bb07c0f001c55b7d2cc2cf22bafb046ea2eefe93a474fa77537af0f7499c68b04575ba6c16a8fc6b25cb43b9b6aff8166df95be9ab3420ad3c0e5d5cef175e70babd4422721ee053cf0aea44e7602f87a62b6279691a392184c9c9b8c889b36cd78d18568e9ee84686ea808c46751d5b5a6c6f8e38f27648085d1b6c9844b60fe9c59647ad27cc135a83a1765dfc7c171468101b13d0ac472828ee671f59bc0744dcf007867c8111381b92e8c05a8d58b5d75a1369d72f2490aa9bc03c786e619e84d337e84619aa6a7070f0b7aad1e090175d7a217912494f464ae17f91c7f05bd964727b2e7fcc57d65fb7129ec19031087a1ac9dcc7de48064324dbf2e64fc9cbc15eebd1d88a968225921cd82258c3e1728ed6277e911a7a02ffb5c6c24730ca1e19e99bff995e9616f85b62453d6124da6fe013c5156626adde23d406582e0f0434e50bd04171b3395a6aab5d3d51d23293343a7aaacc2fc00000000000000000000000000040c1216202a"
 }

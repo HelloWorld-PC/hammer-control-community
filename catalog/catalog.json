@@ -23653,6 +23653,43 @@
         "last_verified_at": "2026-12-24"
       },
       {
+        "id": "macoslaps",
+        "name": "macOSLAPS",
+        "bundle_id": "edu.psu.macOSLAPS",
+        "install_path": "/usr/local/laps",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/joshua-d-miller/macOSLAPS/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/joshua-d-miller/macOSLAPS/releases/download/3.0.4%28781%29/macOSLAPS-3.0.4.781.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "9UYK4F9BSM",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "edu.psu.macOSLAPS"
+        ],
+        "sha256_universal": "7852ba95253aa262649a79c3b6ce2f003782b3b5ef561e654d05d0aa8456a3b5",
+        "blocking_processes": [],
+        "vendor": "Joshua Miller",
+        "homepage_url": "https://github.com/joshua-d-miller/macOSLAPS",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macoslaps.png",
+        "logo_sha256": "e631cbe317991ecfe553c0e56b118dd71de7c773664bc8246facc94e717fc8fe",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "password-management",
+          "mac-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "macpacker",
         "name": "MacPacker",
         "bundle_id": "com.sarensx.MacPacker",
@@ -24366,6 +24403,37 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "masv",
+        "name": "MASV",
+        "bundle_id": "io.masv.desktop",
+        "install_path": "/Applications/MASV.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://dl.massive.io/latest-mac.yml",
+          "pattern": "version:\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1,
+          "download_url_template": "https://dl.massive.io/masv-{version}-universal.dmg"
+        },
+        "download_url": {
+          "universal": "https://dl.massive.io/masv-2.12.7-universal.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2GPV5727MT",
+        "sha256_universal": "93e63c0d1a5fd5ecb2bd7f96fa8772af1449a3ca41be415b08bcfbc00986a586",
+        "blocking_processes": [],
+        "vendor": "MASV",
+        "homepage_url": "https://massive.io/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/masv.png",
+        "logo_sha256": "b39bf6664691074543c9ee82af3abc56a5e34b33678126451372c8b6b635bce6",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "file-transfer"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "mattermost",
         "name": "Mattermost",
         "bundle_id": "Mattermost.Desktop",
@@ -24485,6 +24553,41 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "mdmwatchdog",
+        "name": "Addigy MDM Watchdog",
+        "bundle_id": "com.addigy.mdm-watchdog",
+        "install_path": "/usr/local/bin/mdm-watchdog",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "25"
+        },
+        "download_url": {
+          "universal": "https://agents.addigy.com/tools/mdm-watchdog/latest/mdm-watchdog.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "R5LEJ8Y242",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.addigy.mdm-watchdog"
+        ],
+        "sha256_universal": "c4f3ca82d99190ec808285893ad6a26584444738af193f3e7953dcb9dd78f0a4",
+        "blocking_processes": [],
+        "vendor": "Addigy",
+        "homepage_url": "https://www.addigy.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mdmwatchdog.png",
+        "logo_sha256": "d318e33f0f82bb35ea3b37848e9c92f3230b55b7d63085b6ccef13ec65ef72a7",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "mdm",
+          "monitoring"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "medis",
         "name": "Medis",
         "bundle_id": "li.zihua.medis2",
@@ -24571,6 +24674,34 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "meistertask",
+        "name": "MeisterTask",
+        "bundle_id": "com.meisterlabs.meistertask.desktop",
+        "install_path": "/Applications/MeisterTask.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.0.10"
+        },
+        "download_url": {
+          "universal": "https://www.meistertask.com/files/MeisterTask_osx.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "4MX957DLH9",
+        "sha256_universal": "8c2761ee89155b9f2b865b5d2771ff2b698a0e6b81fea4b9254aba6a2f2292ee",
+        "blocking_processes": [],
+        "vendor": "MeisterLabs",
+        "homepage_url": "https://www.meistertask.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meistertask.png",
+        "logo_sha256": "a7193f6dba81fa6d28d2362a55f714ae3b32e07e18052d2d03f8b4556f0d800c",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "task-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "meld",
@@ -25165,6 +25296,77 @@
         "last_verified_at": "2026-12-24"
       },
       {
+        "id": "microsoftdefenderatp",
+        "name": "Microsoft Defender",
+        "bundle_id": "com.microsoft.wdav",
+        "install_path": "/Applications/Microsoft Defender.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409WDAV00.xml",
+          "pattern": "<key>Update Version</key>\\s*<string>([^<]+)</string>",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/wdav-upgrade.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "496963cded2f87f83c28420881cf0ed698f5087df6a0b02bc15921f8c48db316",
+        "blocking_processes": [
+          "Microsoft Defender"
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://www.microsoft.com/microsoft-365/security/endpoint-defender",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftdefenderatp.png",
+        "logo_sha256": "7c0eeb5d23efd87a4ee651766c1129c5b1a3d3d6b8b5d4afe9c0cfc4bc44794f",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "antivirus",
+          "endpoint"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "microsoftdotnetsdk10",
+        "name": "Microsoft .NET SDK 10",
+        "bundle_id": "com.microsoft.dotnet.dev.10.0.405.component.osx.arm64",
+        "install_path": "/usr/local/share/dotnet",
+        "version_source": {
+          "type": "regex",
+          "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0/latest.version",
+          "pattern": "([0-9]+\\.[0-9]+\\.[0-9]+)",
+          "group": 1,
+          "download_url_template": "https://builds.dotnet.microsoft.com/dotnet/Sdk/{version}/dotnet-sdk-{version}-osx-arm64.pkg"
+        },
+        "download_url": {
+          "arm64": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-osx-arm64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "UBF8T346G9",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/local/share/dotnet/dotnet",
+          "--version"
+        ],
+        "sha256_arm64": "b63f7e45dfc9109c616b21d066876e0811ce07ee3af93a11ebcb918a7ea842f7",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "homepage_url": "https://dotnet.microsoft.com/download/dotnet/10.0",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftdotnetsdk10.png",
+        "logo_sha256": "481c2eb5ed75116b145bb1372249646f1d50d5f9e6cdf4849c304bc6e4fbe211",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "sdk",
+          "dotnet"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "microsoftedgebeta",
         "name": "Microsoft Edge Beta",
         "bundle_id": "com.microsoft.edgemac.Beta",
@@ -25262,6 +25464,39 @@
         "last_verified_at": "2026-12-24"
       },
       {
+        "id": "microsoftglobalsecureaccessclient",
+        "name": "Global Secure Access Client",
+        "bundle_id": "com.microsoft.globalsecureaccess",
+        "install_path": "/Applications/GlobalSecureAccessClient/Global Secure Access Client.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/refs/heads/main/docs/global-secure-access/reference-macos-client-release-history.md",
+          "pattern": "## Version ([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://aka.ms/GlobalSecureAccess-macOS"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "8206b99ceed917d41ffe8450bf3d5e137d52e039a2a7b90519313044136aef28",
+        "blocking_processes": [
+          "Global Secure Access Client"
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://learn.microsoft.com/entra/global-secure-access/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftglobalsecureaccessclient.png",
+        "logo_sha256": "bcd2ea5f824682cb99a254f658298b58bb35ec61173e04cc080eee9514806056",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "network",
+          "zero-trust"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "microsoftlicensereset",
         "name": "Microsoft License Reset",
         "bundle_id": "com.microsoft.reset.Credentials",
@@ -25295,6 +25530,47 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "microsoftoffice365",
+        "name": "Microsoft Office 365",
+        "bundle_id": "com.microsoft.pkg.licensing",
+        "install_path": "/Applications/Microsoft Word.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/microsoft-office.json",
+          "json_pointer": "/version",
+          "download_url_template": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_{version}_Installer.pkg"
+        },
+        "download_url": {
+          "universal": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.118.26121929_Installer.pkg"
+        },
+        "installer_type": "pkg",
+        "install_mode": "update_only",
+        "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "ce51ea8748611f1f1f1578bee9d05d66f0d01c08108e74b64843ec8c76bff6b0",
+        "blocking_processes": [
+          "Microsoft AutoUpdate",
+          "Microsoft Word",
+          "Microsoft PowerPoint",
+          "Microsoft Excel",
+          "Microsoft OneNote",
+          "Microsoft Outlook",
+          "OneDrive"
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://www.microsoft.com/microsoft-365",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoffice365.png",
+        "logo_sha256": "08b55baf87c884db94476fd8bc26d7a88d11bc481f3d6b5b303e7aee73c470ba",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "office",
+          "suite"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "com.microsoft.pkg.licensing",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "microsoftofficefactoryreset",
@@ -25564,6 +25840,74 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "microsoftsharepointplugin",
+        "name": "Microsoft SharePoint Plugin",
+        "bundle_id": "com.microsoft.office.sharepointplugin",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://go.microsoft.com/fwlink/?linkid=800050",
+          "header": "location"
+        },
+        "download_url": {
+          "universal": "https://go.microsoft.com/fwlink/?linkid=800050"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "UBF8T346G9",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.microsoft.office.sharepointplugin"
+        ],
+        "sha256_universal": "f7f29202881a319fb249d15ab6125b5a1a94b303c649cbe3fafb37ecd4728ed8",
+        "blocking_processes": [],
+        "vendor": "Microsoft",
+        "homepage_url": "https://support.microsoft.com/office",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftsharepointplugin.png",
+        "logo_sha256": "90c59414bc827c2ade8f5c4a9a6d326da91280606b137f98294124adbfd7c3bc",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "browser",
+          "plugin"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "microsoftskypeforbusiness",
+        "name": "Skype for Business",
+        "bundle_id": "com.microsoft.SkypeForBusiness",
+        "install_path": "/Applications/Skype for Business.app",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://go.microsoft.com/fwlink/?linkid=832978",
+          "header": "location"
+        },
+        "download_url": {
+          "universal": "https://go.microsoft.com/fwlink/?linkid=832978"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "UBF8T346G9",
+        "sha256_universal": "81f484842e86a39c9f33abc4d35b4e7dbb87189ca3c424a6396e15d96ea2dbd5",
+        "blocking_processes": [
+          "Skype for Business"
+        ],
+        "vendor": "Microsoft",
+        "homepage_url": "https://www.microsoft.com/microsoft-teams/skype-for-business",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftskypeforbusiness.png",
+        "logo_sha256": "6df0b9a88a1e0d9ca99af799a17f05ab26440f4f58f586fd4a5fd7bf8d916461",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "chat",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "microsoftskypeforbusinessremovaltool",
@@ -26017,6 +26361,43 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "mist-cli",
+        "name": "Mist-CLI",
+        "bundle_id": "com.ninxsoft.pkg.mist-cli",
+        "install_path": "/usr/local/bin/mist",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/ninxsoft/mist-cli/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/ninxsoft/mist-cli/releases/download/v2.3/mist-cli.2.3.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "7K3HVCLV7Z",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.ninxsoft.pkg.mist-cli"
+        ],
+        "sha256_universal": "ad4200e342535e7744ed6db04226b28403fd44f4d031e255f1de8d532fc89a69",
+        "blocking_processes": [],
+        "vendor": "Nindi Gill",
+        "homepage_url": "https://github.com/ninxsoft/mist-cli",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mist-cli.png",
+        "logo_sha256": "0130ec44187c32259a82c5b21c4c7c392e84cded1c07ecdc77b278b6074c94ac",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "cli",
+          "mac-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "mixxx",
         "name": "Mixxx",
         "bundle_id": "org.mixxx.mixxx",
@@ -26043,6 +26424,43 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "mkuser",
+        "name": "mkuser",
+        "bundle_id": "org.freegeek.pkg.mkuser",
+        "install_path": "/usr/local/bin/mkuser",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/freegeek-pdx/mkuser/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/freegeek-pdx/mkuser/releases/download/2026.9.11-1/mkuser-2026.9.11-1.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "YRW6NUGA63",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "org.freegeek.pkg.mkuser"
+        ],
+        "sha256_universal": "e1415088281a560342c05b014f078d02f68694dcd3bb453315e20b4850b37aa2",
+        "blocking_processes": [],
+        "vendor": "Free Geek",
+        "homepage_url": "https://github.com/freegeek-pdx/mkuser",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mkuser.png",
+        "logo_sha256": "7f9a12e545b7bfb6b7260812c2fce13928c73074a6da2bb7c127415334ba01a4",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "cli",
+          "user-management"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "mkvtoolnix",
@@ -26273,6 +26691,35 @@
         "last_verified_at": "2026-12-24"
       },
       {
+        "id": "mochatn3812",
+        "name": "TN3812",
+        "bundle_id": "dk.mochasoft.tn3812",
+        "install_path": "/Applications/TN3812.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.3"
+        },
+        "download_url": {
+          "universal": "https://mochasoft.dk/tn3812.dmg.zip"
+        },
+        "installer_type": "app_in_dmg_in_zip",
+        "expected_team_id": "RR9F5EPNVW",
+        "sha256_universal": "c6857fb6b718c84cb0aac316f342cf16f3491e2bb0a6606500ac39a674ea407c",
+        "blocking_processes": [],
+        "vendor": "MochaSoft",
+        "homepage_url": "https://mochasoft.dk/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mochatn3812.png",
+        "logo_sha256": "07f9d963995bd15f6fc30a6af76d1a2e1c7be80a8f71d35aeed4031b67bb7d69",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "terminal",
+          "emulator"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "mochatn5250",
         "name": "TN5250",
         "bundle_id": "dk.mochasoft.tn5250",
@@ -26450,6 +26897,43 @@
         "channel": "stable",
         "self_updating": true,
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "montereyblocker",
+        "name": "montereyblocker",
+        "bundle_id": "dk.envo-it.montereyblocker",
+        "install_path": "/usr/local/bin/montereyblocker",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/Theile/montereyblocker/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://github.com/Theile/montereyblocker/releases/download/v20210611/montereyblocker-20210611.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "FXW6QXBFW5",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "dk.envo-it.montereyblocker"
+        ],
+        "sha256_universal": "bf98490239f817f412968603f0189f59318c5e0cb8095538fe88b986c0a7f289",
+        "blocking_processes": [],
+        "vendor": "ENVO IT AS",
+        "homepage_url": "https://github.com/Theile/montereyblocker",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/montereyblocker.png",
+        "logo_sha256": "8900a2559609fb3d819809c63be38dc614cf0be429cc7f9e1e735b6b42b97b42",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "macos",
+          "updates"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "moom",
@@ -28189,6 +28673,35 @@
         "last_verified_at": "2026-12-22"
       },
       {
+        "id": "nweasecuretestingbrowser",
+        "name": "NWEA Secure Testing Browser",
+        "bundle_id": "org.nwea.stb.client",
+        "install_path": "/Applications/NWEA Secure Testing Browser.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "5.6.1.4"
+        },
+        "download_url": {
+          "universal": "https://cdn.nwea.org/docs/NWEA-Secure-Testing-Browser-Mac.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "SRTXZJ7SQ3",
+        "sha256_universal": "a573dd7d0dd023d85371b96c712ca7b55998c2702148f2bb336cb306532d43fa",
+        "blocking_processes": [],
+        "vendor": "NWEA",
+        "homepage_url": "https://www.nwea.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nweasecuretestingbrowser.png",
+        "logo_sha256": "62d063c68dd58243ecca360545512e356fa8dc5a4d55f096de1ace2c2662cd04",
+        "category": "browser",
+        "tags": [
+          "browser",
+          "education",
+          "testing"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "obs",
         "name": "OBS",
         "bundle_id": "com.obsproject.obs-studio",
@@ -28257,6 +28770,51 @@
           "Obsidian"
         ],
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "obsioscamera",
+        "name": "iOS Camera for OBS Studio",
+        "bundle_id": "io.loftlabs.obs-ios-camera-source",
+        "install_path": "/Library/Application Support/obs-studio/plugins/obs-ios-camera-source.plugin",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/wtsnz/obs-ios-camera-source/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true,
+          "download_url_templates": {
+            "arm64": "https://github.com/wtsnz/obs-ios-camera-source/releases/download/v{version}/obs-ios-camera-source-{version}-macos-arm64.pkg",
+            "x86_64": "https://github.com/wtsnz/obs-ios-camera-source/releases/download/v{version}/obs-ios-camera-source-{version}-macos-x86_64.pkg"
+          }
+        },
+        "download_url": {
+          "arm64": "https://github.com/wtsnz/obs-ios-camera-source/releases/download/v2.12.0/obs-ios-camera-source-2.12.0-macos-arm64.pkg",
+          "x86_64": "https://github.com/wtsnz/obs-ios-camera-source/releases/download/v2.12.0/obs-ios-camera-source-2.12.0-macos-x86_64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "DQA7HX6GV3",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/bin/defaults",
+          "read",
+          "/Library/Application Support/obs-studio/plugins/obs-ios-camera-source.plugin/Contents/Info.plist",
+          "CFBundleShortVersionString"
+        ],
+        "sha256_arm64": "ea9e8194f33a8e310af1002cc6e8f3d1be63df72f76d5edbd6ded3e6ca868642",
+        "sha256_x86_64": "0443f1f062e6693b57f5d43fbd278844aba8554e7361cb0e663da43c807bb80f",
+        "blocking_processes": [],
+        "vendor": "loftlabs",
+        "homepage_url": "https://obs.camera/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/obsioscamera.png",
+        "logo_sha256": "e02fcb8c2204ac79c96222fe32ee7ec4e9aeddb93238b98c32bfcccd1645b2b7",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "video",
+          "obs",
+          "camera"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "ocenaudio",
@@ -28842,6 +29400,38 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "onscreencontrol",
+        "name": "OnScreen Control",
+        "bundle_id": "com.LGSI.OnScreen-Control",
+        "install_path": "/Applications/OnScreen Control.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://lmu.lge.com/ExternalService/onscreencontrol/mac/2.0/OnScreenControlLatestVersion.txt",
+          "pattern": "OnScreenControl_([0-9]+(?:\\.[0-9]+)+)\\.zip",
+          "group": 1,
+          "download_url_template": "https://lmu.lge.com/ExternalService/onscreencontrol/mac/2.0/OnScreenControl_{version}.zip"
+        },
+        "download_url": {
+          "universal": "https://lmu.lge.com/ExternalService/onscreencontrol/mac/2.0/OnScreenControl_6.34.zip"
+        },
+        "installer_type": "pkg_in_zip",
+        "expected_team_id": "5SKT5H4CPQ",
+        "sha256_universal": "744d28fc2cacda824e5c1448e44529ffc51a59eacb66b4f017c6df1d2746f09e",
+        "blocking_processes": [],
+        "vendor": "LG Electronics",
+        "homepage_url": "https://www.lg.com/us/support/software",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onscreencontrol.png",
+        "logo_sha256": "ebcc9347998b6516fbb68983e20fb9ede7056dd6cffe531cd11194ea670e8975",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "monitor",
+          "display"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "onyx",
@@ -42781,6 +43371,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-26T08:42:11.007023Z",
-  "ml_dsa_65": "f9aab9ce93b186d07fa94a3f1342a2693d5b22fadf36eed8ae944388b0b447ba4d011bcb681656c8cd78b1b61159b5ddaf1daaddeac6d60be7c725a891d4638fb6a6d6aa4e0a1bb4550b5d2b2ee5177c52c43d7743df2e2bf8fc2afa995a2d51ec2e46962ab24ed3bd5f6150fdb25f53dd2b865fa68fb366c03f4dbda259ba98f4b3ab67826d931af645fff301f293da886275fe38ca8a7387661ab0067598f7dd8fbaa90b15ed84c85a8b28c79f2f22fa479f3be54e420d13463b0a58eac9d4d03c79c5603dd2e96b6eccdc63164a850c8983ab64e0c724facbb901fa982527220fc887e6c047f2b9d221aaa10d07913416b8fc9d2c8703ebc9dfb870dba132556f4478e3121e41d69baf3de803d790f63e840a97e282ecc1296410ab328b3da50c10db48167ed3aa42a2dc03495cec3de6b58609cef946d95d06b7be9a70ed0233072185f3a51d3ec8e5bae9d024a0e3e496cff3254d1ca00f27778b127f8cf1711fba6249752661adb39511a9311c61095097b7cfe986665a531bf8f4716e5e2c63dc81b83c28b434b29d3a56af6a12529181a664166a326eb4c5cc2f533c41169cf7364be54605098ebd8951a760206c859ff0fb42838425781d2ffc1ae55eb3ac6a02aead0ec0979a237f5155379903429227e29b6ac7fd418217a1b722ece9a0b214f8b1ce3fe1104e125eaaef61458e656a97d68c5943e1def2c063a3861885f98551b05e930bd31a22615e166e5df78c8f7205596015fb3fb50ea90db5d104f1ff347323fe534bd8e57ce25160da19b87587389c771adaea61b79f856b3eb573a394b7b92360d5eac297feded9b1286a95ca249a458fe3699f41ef3e1809fa0aff8532442a3808c3674e595421a80167420245c354be24de8b0c128c5465b4ba0333408fbae8dd4ae7b17b5f6906709b6c99f8089ae95574d34930c8882fe92f7fd000520dd3e193df36bb63451e35719cac62a2fb80904b975423585fc8e266b2fa82259c03148e87103aa9ea7333ce40169c88d2a66717d7d06741f6b44d13155a2061a1651662bc2a80f096a6dba7a3b351ab64c8f7ffc7af9c557ef77063d325c508f1e45ea8a574c60501d330834e6d2b30759c9b7dbafc2c1e889fdfbe30aff10eecd434cbbc4b040c326272d64139f095870e150320f3f04d2bf54f0181612a66ee80ee324d626b2e2c67046dd9f14d63fefab9edf4b549a651126d651eb19e8227b4b01bda0956abca03ed21974d29665ef82737689e2c85f4ad6f46fddd463b32dec976f22472a0da319298dd036a257084b766030a8648127eff9391d89e0a91e439075229294307a53f4e2d928a02739353f948db2987046e9a826d8c71d0ac6bcaa636bb726d50740fa8c8d6f925d2a59ab29edde35c5c998df3850892314d26995790876a3ca951cc5e256da9958dd16ec63fa1f4ddfa825a4a7f3264a83d2381ef6609c1e7962f4382f0e706b00cba05e97268723ce343ed37a68cbfe07f21700a4d7505e2c74e4c1d9f352d65af301977520bf6cf6f89271eebf279d77bcd98475f907a087bbe9f54a2f29f855b55bd62d1add830904643f8185137b503acd4e8a29f45db276f72283b30d1c960ad3763cea54031b13a69d96e4aa99310d1f455e583be97c02c7544c6bd34227d4ce6014bf26752e41fd13bc6f6022d9012a5dbb9ea6f1723c0bbad6bb03e017b92d8bf7ef98ea751df491d19b2b41a78e0ec634febc54ecd415bb87ee5ca4ddca0488365305cbd9edef126d40b00628312391ae8cb1bd156f281f11be876f020df31210f6dd1d1b33149418114e42d918ba8f28c077809d515d67bcc81a08bee378083b0e0768457bd1e1c16a30c62c00e57e838f5a1cf00c48502ccb8d4d839e82e305786c9b46fabb73fcd4aa1bcd7205b2724dbce244ff1338fcb4393233406cbf50e67c1ed24e7dba078698755bad6677508adc9310cc4024b55fc04cd1d6941cb120e3d206bbf51f44a9a27ed8094c0a3878b98dd26de4f9674ad6a24f10eec7b8bf084858b6b46a1537eb477798ec74a536af9674453fd71cc9685e447e82950c309436044c9c877ba57dc6ebe412e5b26fa2358a1f27b8ad84857d37ff56d7c6b9919ad17a24ab53225ac817fc6e194067352be09a92b9ae0deda7cd498f932eb97ac082f9839e658307ccf2632d8b65d0296873bafd7961bcc86170486f7cacce0f9cbd36f1a8edbeeedcb5acfd0edca6058e60c6bc73ef63a41d8973f558ced87afbd9fd84a7aa7d7a2da516b427a67580369990a1bc020b103ce33259356086d6538b458fa602ca0bb65198670d403ec1380c9a0fb1f3a9c0d6fc09f31f420d73efec098b622bae9b90bd8635612b4399f5c0d9da268eac8215ce9edcba5386ae065c79140ff41dc3658084d410b3af542792e71840cba475d9477e115c99e833f4b0b54e185a02ce4a30b1c59fc0b7753b4559a7dca2e980f8b5832bc4b2e5a6158af92f7bd7fdf85aec3c06d1cc0d049e39179a68e5a320eae1c3ab30d2e2fa7c5943b780f126438c0c2b504971d823b6ad592adb0d9e82b32a9ef48750b6709dd4fd753a1d4a78cb4b8f3e9aa51159f83e9fb86139046de458ac264a079342ca851d86705e72d86722d10ae6702678e5f5d39aa484f6f187f84c3ef1de691f67d19f0f8fe3970da60e95dbbeaed36a93618380e5b4c4b67ff08286922d20e291a0aaf6166a05021b3fbd8ff5da4c8e4a5015f750bbf98086030f3b6a3ee766174bf8635d442a7530409a2a2033687153b9b01bbdcef602d992111edb95f130732f3c149e91da7b940523ae86212551352a7695ee1e83eb928387b5b50feeec29d711efdfaa391a71044c2de808cd840e382cd8069e2679f843b271c09629d75de22f59bd7dc905ca66f7db315744f644e10eca0f0af37151ab5e69be3cb1c1a8f9603687611c4397c2e0e0d2f9fe99630f4896848f3ad0c943f72f4daaeaa046cbe77de2b73f71b70a4e76d34da24b47b5a4f59924942257217b5d781579841c3aaeed29fa7664bd43e9dc54cbfd8c9c98cf661bceb1e15ca897e2b67e807ac18f7c484c294de634e8a9150e8c788cf96101ea0c3a282bd11813d3cf431dd6d8ed9d32ae72499d842656e09a8a72bd8ddb6b8e79e0e0d8beaa4bbd627553a72ed2b49278fb587fbb349a6ddcb62b71a8d0376174f6e65f61cb6534b557968829c3265080d9e4731f242a7902de14bbc314878d3ccaaaa60b0f4b1bd1f0d6e1812e601e10a53d7911f25b9241dcde24af891bd0f7e672bd4fe3a1658935e666655c51b05eb590eefdc50b7945957bcef99a208e9c25bd70a450a1a068477a4283e32fd9abe6323021c579480768a586f509c42d35ba618ce68c65844a9418e0bdf2e52c5a917f9f0469ecd2e4bc86534a0e8e8cdd7451572e4d1b3e57cba6603993b193262f9749d0058bd4ab07638b8fb3e72f667fe31985379e1eabee9a980b4a6a0115a468ef35f24f949be68b0b667b0dc8bc93d7c4e9130773ad010ac66492bfc1bdb04ea6e7284c59c7c37afd57657a22f7e92c6bc15af743502cb64f250b602fcb210f080f0444322d60e7a8d3ab0e6a1ac0c192f4b9cfce2be0ec2b0bb6693f74154ab0b9dd8aac5b6983934ed22393af69cd293b6839e9f1a9e2b2a0bb966c8bc82d758ab46c646bb40552bd8a0f8f5af7aabc09e897c14684cd62c78a2daf4405c0db71dd4545d032864e574631fc0a81d59cefe293fecf7ac106f868c92ebb27550417d3bae1fd8c28e474848a4ca2166706fbb799b50e5811b0c91e3341e9aa57cbae9a03a1d50f6cbb13d4c427e29ae09beb765261eaf33bd0a3d836753f49da71685f63c280476c1b2670c2c9059030c984467c1458264fdb6dc9ff3bf32cd960ae366e89885b532bad39ce58e8b924e40b1377710b11d6932be01e0cc4b6a5e38cd91d6c34009a503557cb0ee4cbf6335218da3a15e3e6df04eeed803299ec5c07bacd39ca754cdaf54fce5c9e44925b507587db79448383e582122155f5a3b3dd6b74a8c2afc7ba482fe0867f7424ae527087828fb88f03f5f3b452c7e7bfc67e06c73866f4b8ac9f70f222e5c21b0846d2bb5dbc401133e72ab2b3e120224874dbe866d29f40b305903ae9cce00cb41700b2374460f5b1806829122f3dd68cb19d7a004e3faad7aaec5469e32cb1e6d7f1276a367baa76680f010bace04145feee447318e28f1a0cfca06973c74910cb1f4d2c4a24fd768ba054b08026dd8fc146d8dbab4bb36a331fafaddb5988c6cc1a0b53bfa477e1e4fc5a3cd0b41cd00166923d03d45a32ed5469ed6e44716aabf44adc667943ab97bb1e5099b53e318546e7589b219cf276b0c75b218b8384b95d05a8ca99cb783486aef35c47d358db005d854585e5d5fa37f3fcce461dbf54f11e0a9428fd48867a7450b867d946e5afed669b3880ecb3a361768d3c06d38573593ddd178eaac21d1b96d9e0912f6d0521c72b59747e2be7233f7a282af307796b83e569d997da6c3e2ca1f5b0275379736cdba9366475ec5732a65f5a3d95ed971c7d66859541d64aaf3f56fb8910956e7a845619bd47e289293f103293e4a8081919ea1e6575b80dc26383e7f87a2d6f0f9668f9cb7c7e2000d337681839ed90000000000000000000000000000040e121b2129"
+  "generated_at": "2026-12-26T09:22:33.314661Z",
+  "ml_dsa_65": "2f3f7f5ceb778fe1327d09c88e680c30fd24136c8593819ac72552f2776c66dbd649fd7b1c3b158ad0fa7b20b5446f04452b87eb94c53def58355733ce8b3ab095161b4f9c796e09c71eba459d68568991ccbd07a4b940efd49d8bc5154163adfd3a2aa2bae95357d5c90bc49d4cd643dccd3f62424a29dd82349f35f9266bd7e419038bfdb47a7710bd63d0a1c85d77df2b6019669b2734f46cc5b559d3bea28f8a8bf4ba620c683d871f8553569a5876ee88ec64be865865d01228521d39b48fb2d4aaade470b87b84fd5251a7fd72627bc310d71d121a7f21aea2a8098fcec292417fc325a70054558fb3b75fb9329dfead2f4ee989c2de0017b5ec68bb0dd09ea6d410a76d28ab6a43f3d6e1d06ff40b7c0ded77b3f859cea502654efb53d256dba478c1f39514b4c59c58211e82e36a0bb5f40339824a27f70656b1694d5114d85c34130492997ea36004de7800a4da03a7354bfed6c693b18f9ca475e210cface53d0d9cbb70e68bc0fd534a5f366325e8ff1faffc9d0f4fc66d54f42add123117b0d5a8653b0f0195e4be07e4fd06b63ec955fae0baa1d0ba68d20930499e2f3f5ac9c0ac043881cc8f1f6cbd884f7105452f65e49d8e2f1d42925f2203ec2e3e04336ad9dd461355fe27e90e2d164e36e9c47048e0a50c9f35ff0261b3baaf7e44f94aaa03871ec78512aee9c97bfc8f363092cc8b69b7db330c07d3171f48adb70778d60449ec314ba0f636c859b7dd2f8b526a83082eab4da30eef0dc95dab20c3a6d79e961419aec101579a27577a1d6b6aded5bba18d30f4fc8d6853dfdc52066d686d1e86e1633fd4e77d94767633e29161554964b46eadd3be7545cb08412b8fe780fc665167f09020c0a03d910412b6714d6101fb9939499becdaebed6c71d68c655a5b09f9356fe3316209fea5ab2350cbae7d7a937f1cfbf45baa055766e9eabe3e926d8cf426fd6c1d3b2f5008e3682a90bdb54b60b15b5a67ff219a9be41daa2b4d77dd0b174ca5013a2505ab1ff9d7c02a6577fc7a0d39310932e8f3900fed4051d288be0228ba7143a6f48f35789addff357c6bcc6c2ae76a1f533d7fb6f2975bf7a6a72c55f51d41cd264583a695d926ad7a8205dee54ee09d61d823061d9f7e0c5d8db478107e47ec6aa277dab01527c014239abe1913f8551334b89acf3c31c9ff39357c1d45c63289ac38dea5e29c24b76b21398e9c5e315bf6058a9acc65e27cc88ed07b71be16f0c8b1afdf0745370c473ff2b22a59cadc09a4fabcff4454d60ac4f9f677d5c9537aa610e368e604f85d4cdebd7f9966021b24d587f60d30e33647b927e9119483621a4224055ead52577ac506d24d983daa06eadb4a7a142740ffd48ac5ee61485d912fd9693a07b113ae1825f8c22e02be4277ecb98ff650e80b5d0a4e3d72858bafc03355539bc67b2ec98cbfc8d999532321c7dfadd6c07e3a9d77aa5e3f5ce5dfb114141d64d43961445b57830880fe0e1298f8d8d01946b5205a2968341c4ed80505a1c2039f21fdf58a281abfcbf3c3565f467c1f5c559e01c2ab005e9cbd8d6bc088b0aa4c25fe3436e37588ef6ce6810956a1a4be4160faa77287e667750e0fecbcf52597366f3362c79aa52c44fb99896e5a31206c0deaa8306c3240ff100ec98d74dc592967a96c351082e2c497a4f92a65a443bc6ac12b6de6feaafa5b815d245df3cdc962f196c8bcaec2b1150b8969657a81d5e5f79edc890890421c0a6eaadeafdeba5bb4b67e53ca308b1fd024975cd96306457518db8c80b41a5d70e693943debd89d82484b0121d13eabf0c2f7d463e814f3cefa0d31958f92f16c475b64736fcd8eaa362be207bc176f08deef7f525ed41a2659f102a7b1ada8c5a89f4605d0c779c4510295ec3912f41988d0a10c005914a772498cfb38ed8e211da4adc77ebc1cfa7b57a9548ad0a6b52afc19d1f94a2acfe9c90e2cd3c412c47f4d0ac57a698c6371be267d8136b6c18ccfdcff50f69fdd27b2675c7dad07fba55842172ffa0e60c4eb5130c33d31f9b15876fc2305952b3daa40708e88e3c17df85e8a89a6d4095eaa3a026d6046bb5fb11fbbd93fc619f679300f261e58b76feb300af6dd4af600fcc5a72cbbfcaee97410294b39a6c8e98cb3771038f4f7d384f625af7a4039d323b1e27a6e2405a99415f64e88afbd098b0293c85e4bbf383b93ae921dcf26b4ff7c47aa48d00d2a785ab3938dcb82833bcfdbc77e331c5966f9042517d273aa28bb9379a037d7e1b4e83f8df4e71a8aae107a9a7c1aff53d7eeac157a428d968a45b9b18b81176b63283c7833efb5143eb9cb221ad8e0e47ce3cfc1f54eda287eef45252cc89d4e30f613c9b7a5eb678490c7656dfe0965a7992d0b9ce2930ad6b626bbfc7f43084cfc24625e73a560ded6bdcb2766902a3e0a1945fe78453e0feb12ed1d46ac9aaa4740dee56c965f9d00f754fbff2a1d6fffe3b8ed8170695221b3e86bcf2d6ec76417ece00f5e29b76c711856beb61173d88b175c8bae7043fd24c7f962bcbe8744dc1b17ae6ccf45fcdafc2142d56facaefb9580781ba6dd1aabf96e5da8bcc1f2c4efa16b66ee71215ebdb6d868b1a83c2f193e8635337cf8f2eb4628dbf92802c084d025838d6f90e61f517fb196c9631d25f963c0ad453bfe6eeb330d54c67d860026454dd116853d14a6fd927876299bc6fd5615da80dd7ee8fac21b01b5248c2321a215fac543926a406337c20b46674740652be876b5c7722e7d5db0dfb2829104c6853735fba86946bd39925b1f3e909bc314fee3e46abb437af5fd74d262f942ad2207d1e62606ad2422e8101abde5c81b194a6a48813c3a58e52b670c455521c6f33fcd03caf1f547bbab817a4ad750bbd3f9fc40a188bb7645e75d84f9e13144161e4e0ab058c581ffeba0c9e77ff17671d86d417b522e4aaa9f8fddfc1b9cc363436d52e356da2c57cb0541119002f621a901531e1430160342fbfe90881f004f8f1a13242e697a4f93f5c752241b1f688cae71ffd524fd52342b28622dfdd689e57b2dc1928688e485e0ecee04bfb711c820fad05db2c534f3e54d40831af9978ceaa01e7586e999c07e068657fecb429f34e56dab1f5f3de76654103d4d9da7c35580d717542ab1e659dedb7a09cbf3bb8614b4d8e698b9058d8193e980b6c86d1d6450723c6c52f587fddb935ae1cdbf400a3147e2e4cc91b630c61d4729444885130a78c05eebf17aca98c6bd83883f282690626f7235bdafb620e3d37305c74f9cc6d3787dc3dea9e6c4e4a8c9fca7dc2c2b1ec0b23791d45b3f6a047d899c8c52d30c6785eb319852f236432222259547f695d273e3becaeafef2da93436db1b4e9b742b1be4a1efab909ef427bcfab403c0931dd48baabfa810bb9704fab42ca554f4fcf2f9b2e1758ee7209d0a0fa2a8382e56ecfaf7ed119fe0de872161feb8770ace57d3923f4a39aa5f32dcfe68e5367fc388cc2b46f2a686f3c31de51a88b3c046fd575ba5d4b8b2c4ed5e1e18418392b649e55f1de8d53456ef9d7a18e3a98dc3f4a62e6848823788a429165198518dcc2fb6a410b28c055807f32a52c104a2bbbb7b656ca6af01f81ecf3b1d6df7bc4739e6e7dab524ae4bd160da254d6f00d1f8c225eeefe8c3c7993d778914caa4d967cb136653f8d2a35caa5c6e7a053fda4260974aa1320b2d986741c7456e368e7966ca8a9872ee319a0126b8554c26a704dbbc094218461619818b85bc2f5a5790b4f9bdc3830c3d337c53b96ae4a95589e618f87cc7470815bcd6a9fd13e077445d62879f6030fe724f6334f1997ba3dba6c66365e64de7aa77beeab08a0068d22dcd4be6e0824f9a12c3c33d07532155ecfbf1914545ca23669e03a72efc2864a23263ea0ff1dd47263b9ec9ac482790e2d98243536dab0ee0920216dd660b82c5b8bbf1fa3839ae370935883b80fd4d46786562103257f9afeeab0d8121b315777e52692d50d8632c4c9de480c6f440da4e66de9878ea49067db7d09d7b654d6011596063b13efa5e22e08ca9f6ecba14040a0162823f84d897503a26ed649364c23b66f7187cbc6802e46513c5e5379a376c30f26fd09ec3dee46e9156d72c3ff1c2cdd68570dc180ffe2e84a35df748859684deca00cad95a44b8a1f9cbf024a52c582c3f435d9e67be22b35b57589028963b5e521676002e765d08ecf12d8aaffce8652029f76a149b4f0ddf0e8126a234570f5f24a9faa906e1461b43f3e00e5e13ba8ce3a37b2208ffe1eca4222a51b9f76ac43e8c8d94f7d3a991aef9c6a19339b91dcc3bb2155e25b4b5a62304571eddf5a6ca25852e09d7539ec6d2f15dcdf852a52e1bbd8cd6bb8d2490786862b375c2d474f98c5c554be5d2255a07dcc3f1b93d02d3c59764419728aa1363d10e822a04e8fc913e24c001b591811a8203e37de9ec8aa9fbab29ab5dabd2f65cfe813f379394d2df1526e4755fbcf0fe192de6c0664a4acd47af4d370833d4515edb5268b55eb6a2f0f52b5a051426f269f00bd74bd669d6a192df4d4e9a1ca66821e3b9b22903f92f29332a501d4d797e57795c1cdea0e365099aedfee0c3f5a74b3e7647ef3f8164d9f05333f529ebcc6298e0000000000000000000000000000000000000000000000000000070d11141b1d"
 }

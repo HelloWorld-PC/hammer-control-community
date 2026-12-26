@@ -1,0 +1,27 @@
+id = "montereyblocker"
+name = "montereyblocker"
+bundle_id = "dk.envo-it.montereyblocker"
+install_path = "/usr/local/bin/montereyblocker"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "dk.envo-it.montereyblocker"]
+expected_team_id = "FXW6QXBFW5"
+vendor = "ENVO IT AS"
+homepage_url = "https://github.com/Theile/montereyblocker"
+category = "utility"
+tags = ["utility", "macos", "updates"]
+channel = "stable"
+
+sha256_universal = "bf98490239f817f412968603f0189f59318c5e0cb8095538fe88b986c0a7f289"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/montereyblocker.png"
+logo_sha256 = "8900a2559609fb3d819809c63be38dc614cf0be429cc7f9e1e735b6b42b97b42"
+[download_url]
+universal = "https://github.com/Theile/montereyblocker/releases/download/v20210611/montereyblocker-20210611.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/Theile/montereyblocker/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

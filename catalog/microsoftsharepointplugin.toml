@@ -1,0 +1,25 @@
+id = "microsoftsharepointplugin"
+name = "Microsoft SharePoint Plugin"
+bundle_id = "com.microsoft.office.sharepointplugin"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.microsoft.office.sharepointplugin"]
+expected_team_id = "UBF8T346G9"
+vendor = "Microsoft"
+homepage_url = "https://support.microsoft.com/office"
+category = "productivity"
+tags = ["productivity", "browser", "plugin"]
+channel = "stable"
+
+sha256_universal = "f7f29202881a319fb249d15ab6125b5a1a94b303c649cbe3fafb37ecd4728ed8"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftsharepointplugin.png"
+logo_sha256 = "90c59414bc827c2ade8f5c4a9a6d326da91280606b137f98294124adbfd7c3bc"
+[download_url]
+universal = "https://go.microsoft.com/fwlink/?linkid=800050"
+
+[version_source]
+type = "redirect_header"
+url = "https://go.microsoft.com/fwlink/?linkid=800050"

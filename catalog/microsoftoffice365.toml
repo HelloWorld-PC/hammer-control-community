@@ -1,0 +1,28 @@
+id = "microsoftoffice365"
+name = "Microsoft Office 365"
+bundle_id = "com.microsoft.pkg.licensing"
+install_path = "/Applications/Microsoft Word.app"
+installer_type = "pkg"
+install_mode = "update_only"
+expected_team_id = "UBF8T346G9"
+blocking_processes = ["Microsoft AutoUpdate", "Microsoft Word", "Microsoft PowerPoint", "Microsoft Excel", "Microsoft OneNote", "Microsoft Outlook", "OneDrive"]
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/microsoft-365"
+category = "productivity"
+tags = ["productivity", "office", "suite"]
+channel = "stable"
+pkg_receipt_id = "com.microsoft.pkg.licensing"
+
+sha256_universal = "ce51ea8748611f1f1f1578bee9d05d66f0d01c08108e74b64843ec8c76bff6b0"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoffice365.png"
+logo_sha256 = "08b55baf87c884db94476fd8bc26d7a88d11bc481f3d6b5b303e7aee73c470ba"
+[download_url]
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.118.26121929_Installer.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/microsoft-office.json"
+json_pointer = "/version"
+download_url_template = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_{version}_Installer.pkg"

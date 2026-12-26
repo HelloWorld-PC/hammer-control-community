@@ -1,0 +1,26 @@
+id = "microsoftglobalsecureaccessclient"
+name = "Global Secure Access Client"
+bundle_id = "com.microsoft.globalsecureaccess"
+install_path = "/Applications/GlobalSecureAccessClient/Global Secure Access Client.app"
+installer_type = "pkg"
+expected_team_id = "UBF8T346G9"
+blocking_processes = ["Global Secure Access Client"]
+vendor = "Microsoft"
+homepage_url = "https://learn.microsoft.com/entra/global-secure-access/"
+category = "security_agent"
+tags = ["security", "network", "zero-trust"]
+channel = "stable"
+
+sha256_universal = "8206b99ceed917d41ffe8450bf3d5e137d52e039a2a7b90519313044136aef28"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftglobalsecureaccessclient.png"
+logo_sha256 = "bcd2ea5f824682cb99a254f658298b58bb35ec61173e04cc080eee9514806056"
+[download_url]
+universal = "https://aka.ms/GlobalSecureAccess-macOS"
+
+[version_source]
+type = "regex"
+url = "https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/refs/heads/main/docs/global-secure-access/reference-macos-client-release-history.md"
+pattern = "## Version ([0-9]+(?:\\.[0-9]+)+)"
+group = 1

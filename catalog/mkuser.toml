@@ -1,0 +1,27 @@
+id = "mkuser"
+name = "mkuser"
+bundle_id = "org.freegeek.pkg.mkuser"
+install_path = "/usr/local/bin/mkuser"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "org.freegeek.pkg.mkuser"]
+expected_team_id = "YRW6NUGA63"
+vendor = "Free Geek"
+homepage_url = "https://github.com/freegeek-pdx/mkuser"
+category = "utility"
+tags = ["utility", "cli", "user-management"]
+channel = "stable"
+
+sha256_universal = "e1415088281a560342c05b014f078d02f68694dcd3bb453315e20b4850b37aa2"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mkuser.png"
+logo_sha256 = "7f9a12e545b7bfb6b7260812c2fce13928c73074a6da2bb7c127415334ba01a4"
+[download_url]
+universal = "https://github.com/freegeek-pdx/mkuser/releases/download/2026.9.11-1/mkuser-2026.9.11-1.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/freegeek-pdx/mkuser/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

@@ -1,0 +1,29 @@
+id = "obsioscamera"
+name = "iOS Camera for OBS Studio"
+bundle_id = "io.loftlabs.obs-ios-camera-source"
+install_path = "/Library/Application Support/obs-studio/plugins/obs-ios-camera-source.plugin"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/bin/defaults", "read", "/Library/Application Support/obs-studio/plugins/obs-ios-camera-source.plugin/Contents/Info.plist", "CFBundleShortVersionString"]
+expected_team_id = "DQA7HX6GV3"
+vendor = "loftlabs"
+homepage_url = "https://obs.camera/"
+category = "utility"
+tags = ["utility", "video", "obs", "camera"]
+channel = "stable"
+sha256_arm64 = "ea9e8194f33a8e310af1002cc6e8f3d1be63df72f76d5edbd6ded3e6ca868642"
+sha256_x86_64 = "0443f1f062e6693b57f5d43fbd278844aba8554e7361cb0e663da43c807bb80f"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/obsioscamera.png"
+logo_sha256 = "e02fcb8c2204ac79c96222fe32ee7ec4e9aeddb93238b98c32bfcccd1645b2b7"
+[download_url]
+arm64 = "https://github.com/wtsnz/obs-ios-camera-source/releases/download/v2.12.0/obs-ios-camera-source-2.12.0-macos-arm64.pkg"
+x86_64 = "https://github.com/wtsnz/obs-ios-camera-source/releases/download/v2.12.0/obs-ios-camera-source-2.12.0-macos-x86_64.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/wtsnz/obs-ios-camera-source/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_templates = { arm64 = "https://github.com/wtsnz/obs-ios-camera-source/releases/download/v{version}/obs-ios-camera-source-{version}-macos-arm64.pkg", x86_64 = "https://github.com/wtsnz/obs-ios-camera-source/releases/download/v{version}/obs-ios-camera-source-{version}-macos-x86_64.pkg" }

@@ -1,0 +1,26 @@
+id = "libericajdk17ltsfull"
+name = "Liberica JDK 17 Full LTS"
+bundle_id = "com.bell-sw.liberica.jdk17-full"
+install_path = "/Library/Java/JavaVirtualMachines/liberica-jdk-17-full.jdk"
+installer_type = "pkg"
+expected_team_id = "8LBATW8FZA"
+installed_version_key = "java"
+blocking_processes = ["java"]
+vendor = "BellSoft"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
+
+sha256_arm64 = "af91b881d81ba19ddc07a2a7a148afba2b48e631c6f6ece4725a2c748032c791"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk17ltsfull.png"
+logo_sha256 = "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9"
+[download_url]
+arm64 = "https://github.com/bell-sw/Liberica/releases/download/17.0.21.1%2B5/bellsoft-jdk17.0.21.1+5-macos-aarch64-full.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.bell-sw.com/v1/liberica/releases?version-modifier=latest&version-feature=17&bitness=64&release-type=lts&os=macos&arch=arm&package-type=pkg&bundle-type=jdk-full"
+json_pointer = "/0/version"
+download_url_pointer = "/0/downloadUrl"

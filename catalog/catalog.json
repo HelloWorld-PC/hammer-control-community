@@ -18870,6 +18870,37 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "insta360studio",
+        "name": "Insta360 Studio",
+        "bundle_id": "com.insta360.studio",
+        "install_path": "/Applications/Insta360 Studio.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/insta360-studio.json",
+          "json_pointer": "/version",
+          "leading_version": true
+        },
+        "download_url": {
+          "universal": "https://wassets.insta360.com/common/25be24d0b0be4d4d80b99c7cb7fb4aa1/Insta360_Studio_6.1.2_build101_20261209_214817_signed.zip"
+        },
+        "installer_type": "pkg_in_zip",
+        "expected_team_id": "847R5ZLN8S",
+        "sha256_universal": "67ad714687e6ab6845a7a99e9c04f04c59ea91acd1d89f1ba0fd2260a65de497",
+        "blocking_processes": [],
+        "vendor": "Insta360",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/insta360studio.png",
+        "logo_sha256": "c0cdc7831a05f14de462615fc2e748b14ceefe2cbdb808c5764370b30324312b",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "photo",
+          "video",
+          "360"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "installomator_theile",
         "name": "Installomator",
         "bundle_id": "com.scriptingosx.Installomator",
@@ -20136,6 +20167,138 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "jdk17",
+        "name": "Java SE Development Kit 17",
+        "bundle_id": "com.oracle.java.jdk",
+        "install_path": "/Library/Java/JavaVirtualMachines/jdk-17.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "17.0.12"
+        },
+        "download_url": {
+          "arm64": "https://download.oracle.com/java/17/archive/jdk-17.0.12_macos-aarch64_bin.dmg",
+          "x86_64": "https://download.oracle.com/java/17/archive/jdk-17.0.12_macos-x64_bin.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "VB5E2TV963",
+        "installed_version_key": "java",
+        "sha256_arm64": "a50e76afc6462c2c054f34903459a7cf416ad50a43440dd54593fde341b96957",
+        "sha256_x86_64": "ea460a93f4b3a7723fb6300366c83deed69246844337bc835e70e9e5a54a855e",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Oracle",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk17.png",
+        "logo_sha256": "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "archive",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "jdk18",
+        "name": "Java SE Development Kit 18",
+        "bundle_id": "com.oracle.java.jdk",
+        "install_path": "/Library/Java/JavaVirtualMachines/jdk-18.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "18.0.2.1"
+        },
+        "download_url": {
+          "arm64": "https://download.oracle.com/java/18/archive/jdk-18.0.2.1_macos-aarch64_bin.dmg",
+          "x86_64": "https://download.oracle.com/java/18/archive/jdk-18.0.2.1_macos-x64_bin.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "VB5E2TV963",
+        "installed_version_key": "java",
+        "sha256_arm64": "d9ee92a70ecb8f0058155734cb42a85a782f57b222293a27f1990e2962f15ce7",
+        "sha256_x86_64": "2aabcbbbbf7b6a40590d0ce467b3fb56d5871983a08ce5f9a45eba1b00d16e50",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Oracle",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk18.png",
+        "logo_sha256": "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "archive",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "jdk19",
+        "name": "Java SE Development Kit 19",
+        "bundle_id": "com.oracle.java.jdk",
+        "install_path": "/Library/Java/JavaVirtualMachines/jdk-19.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "19.0.2"
+        },
+        "download_url": {
+          "arm64": "https://download.oracle.com/java/19/archive/jdk-19.0.2_macos-aarch64_bin.dmg",
+          "x86_64": "https://download.oracle.com/java/19/archive/jdk-19.0.2_macos-x64_bin.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "VB5E2TV963",
+        "installed_version_key": "java",
+        "sha256_arm64": "1bd6d873e447651f4df8d4c8fb2c092ac6070a27d55bc3ab4c0f8d7efe69b8de",
+        "sha256_x86_64": "7af72f5235ad1edf8e49fcf6694004b50d06cc4b34bd2ad0e46c7af38ed57535",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Oracle",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk19.png",
+        "logo_sha256": "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "archive",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "jdk20",
+        "name": "Java SE Development Kit 20",
+        "bundle_id": "com.oracle.java.jdk",
+        "install_path": "/Library/Java/JavaVirtualMachines/jdk-20.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "20.0.2"
+        },
+        "download_url": {
+          "arm64": "https://download.oracle.com/java/20/archive/jdk-20.0.2_macos-aarch64_bin.dmg",
+          "x86_64": "https://download.oracle.com/java/20/archive/jdk-20.0.2_macos-x64_bin.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "VB5E2TV963",
+        "installed_version_key": "java",
+        "sha256_arm64": "c2084e8700ebfb94160a358a6c644f1a6a2f5bd9f209e848e983994bc4fbf7c5",
+        "sha256_x86_64": "2484604784c3d16100ecd7e8e0f0e497ea38325aeceb3e72ad5abb764d8e55c7",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Oracle",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk20.png",
+        "logo_sha256": "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "archive",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "jellyfin",
         "name": "Jellyfin Server",
         "bundle_id": "Jellyfin.Server",
@@ -20387,6 +20550,37 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "jre8",
+        "name": "Java Runtime Environment 8",
+        "bundle_id": "com.oracle.java.JavaAppletPlugin",
+        "install_path": "/Library/Internet Plug-Ins/JavaAppletPlugin.plugin",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.8.513.25"
+        },
+        "download_url": {
+          "x86_64": "https://javadl.oracle.com/webapps/download/GetFile/1.8.0_513-b25/0d75e87f2be44001b911a40e63560df4/unix-i586/jre-8u513-fcs-cb-bin-b25-macosx-x64-02_nov_2026_au.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "VB5E2TV963",
+        "installed_version_key": "bundle",
+        "sha256_x86_64": "46b70f8ffc3ba4ef7db2a525e0a375f8b4b3c54d5b3dad6837b58ef7a105ff0b",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "Oracle",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jre8.png",
+        "logo_sha256": "e3b8505791f2e96040f0bfd4ef847e18b78b5605fef169559aa51755aee0bf3a",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jre"
+        ],
+        "channel": "archive",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "jump-desktop",
@@ -21305,6 +21499,34 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "kirocli",
+        "name": "Kiro CLI",
+        "bundle_id": "com.amazon.codewhisperer",
+        "install_path": "/Applications/Kiro CLI.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.37.1"
+        },
+        "download_url": {
+          "arm64": "https://desktop-release.q.us-east-1.amazonaws.com/2.37.1/Kiro%20CLI.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "94KV3E626L",
+        "sha256_arm64": "3477707d09191f52c1d117dd92d79a6e57a793d577868cf5ce89315981314743",
+        "blocking_processes": [],
+        "vendor": "Amazon Web Services",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kirocli.png",
+        "logo_sha256": "44a19a15e9f93016dc66f0f6509cc5805a3f59c6657f1f5c9c5a3e05c035be0d",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "ai",
+          "assistant"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "kitty",
         "name": "kitty",
         "bundle_id": "net.kovidgoyal.kitty",
@@ -21546,6 +21768,37 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "kommodoscreenrecorder",
+        "name": "Kommodo Screen Recorder",
+        "bundle_id": "com.komodo.electron.app",
+        "install_path": "/Applications/Kommodo Screen Recorder.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://api.prod.komododecks.com/api/v2/releases/arm64/latest-mac.yml",
+          "pattern": "version:\\s*([0-9.]+)",
+          "group": 1,
+          "download_url_template": "https://releases.komododecks.com/prod/electron/{version}/kommodo-screen-recorder-{version}-arm.pkg"
+        },
+        "download_url": {
+          "arm64": "https://releases.komododecks.com/prod/electron/3.4.7/kommodo-screen-recorder-3.4.7-arm.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "3M6U87VP9P",
+        "sha256_arm64": "e4fa6e6484d403f0154ec3f590f0c2eaade87019df6843e6409b7fd0573ee427",
+        "blocking_processes": [],
+        "vendor": "KomodoDecks",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kommodoscreenrecorder.png",
+        "logo_sha256": "14687b4ea4bb0794e5dce656f58413fab02db46ca588567250ac800c2faf4b9f",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "video",
+          "screen-recording"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "kopiaui",
@@ -22085,6 +22338,34 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "levelscreenrecorder",
+        "name": "Level Screen Recorder",
+        "bundle_id": "LevelAI",
+        "install_path": "/Applications/Level Screen Recorder.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.1.4"
+        },
+        "download_url": {
+          "arm64": "https://sr-releases.thelevel.ai/download/flavor/default/3.1.4/osx_arm64?filetype=.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "2HBZBC3S5M",
+        "sha256_arm64": "b1521232b954dee8cdcbfcba859ce2dbe03ac97d1f85605871d64ec796da3a65",
+        "blocking_processes": [],
+        "vendor": "Level AI",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/levelscreenrecorder.png",
+        "logo_sha256": "42cb7b4cdb9e13fae446606ce55f1303220ced52fb65db5978ddd48d69ba4629",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "video",
+          "screen-recording"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "lexarrecoverytool",
         "name": "Lexar Recovery Tool",
         "bundle_id": "com.lexar.app",
@@ -22114,6 +22395,103 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "libericajdk11ltsfull",
+        "name": "Liberica JDK 11 Full LTS",
+        "bundle_id": "com.bell-sw.liberica.jdk11-full",
+        "install_path": "/Library/Java/JavaVirtualMachines/liberica-jdk-11-full.jdk",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.bell-sw.com/v1/liberica/releases?version-modifier=latest&version-feature=11&bitness=64&release-type=lts&os=macos&arch=arm&package-type=pkg&bundle-type=jdk-full",
+          "json_pointer": "/0/version",
+          "download_url_pointer": "/0/downloadUrl"
+        },
+        "download_url": {
+          "arm64": "https://github.com/bell-sw/Liberica/releases/download/11.0.33.1%2B5/bellsoft-jdk11.0.33.1+5-macos-aarch64-full.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "8LBATW8FZA",
+        "installed_version_key": "java",
+        "sha256_arm64": "04017d61b3e8cb6d784d419add272865d34689efaa2352e5633b8c999ec0a177",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "BellSoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk11ltsfull.png",
+        "logo_sha256": "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "libericajdk17ltsfull",
+        "name": "Liberica JDK 17 Full LTS",
+        "bundle_id": "com.bell-sw.liberica.jdk17-full",
+        "install_path": "/Library/Java/JavaVirtualMachines/liberica-jdk-17-full.jdk",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.bell-sw.com/v1/liberica/releases?version-modifier=latest&version-feature=17&bitness=64&release-type=lts&os=macos&arch=arm&package-type=pkg&bundle-type=jdk-full",
+          "json_pointer": "/0/version",
+          "download_url_pointer": "/0/downloadUrl"
+        },
+        "download_url": {
+          "arm64": "https://github.com/bell-sw/Liberica/releases/download/17.0.21.1%2B5/bellsoft-jdk17.0.21.1+5-macos-aarch64-full.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "8LBATW8FZA",
+        "installed_version_key": "java",
+        "sha256_arm64": "af91b881d81ba19ddc07a2a7a148afba2b48e631c6f6ece4725a2c748032c791",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "BellSoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk17ltsfull.png",
+        "logo_sha256": "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "libericajdk8ltsfull",
+        "name": "Liberica JDK 8 Full LTS",
+        "bundle_id": "com.bell-sw.liberica.jdk8-full",
+        "install_path": "/Library/Java/JavaVirtualMachines/liberica-jdk-8-full.jdk",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "8.0.514"
+        },
+        "download_url": {
+          "arm64": "https://github.com/bell-sw/Liberica/releases/download/8u514%2B5/bellsoft-jdk8u514+5-macos-aarch64-full.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "8LBATW8FZA",
+        "installed_version_key": "java8",
+        "sha256_arm64": "dfc416d82e5d6c2862187651c4ec058d075f0d17b7d22d1cb339182cf5f3f878",
+        "blocking_processes": [
+          "java"
+        ],
+        "vendor": "BellSoft",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk8ltsfull.png",
+        "logo_sha256": "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "runtime",
+          "jdk"
+        ],
+        "channel": "lts",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "libreoffice",
@@ -42403,6 +42781,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-25T18:03:31.566513Z",
-  "ml_dsa_65": "44318a6221275eb20b52d178be66eab78b16521abe360945fe8585732b5401ccf0f6a9ed63678e855c7ead6092069860c300ea64723f937df8a3690c58f6d1ff9acb0b0494987d523ae6acd0eb843ac9fb7c46d4799a24de0249075f28bd3395d4751d392320391d0f3ced7bbf1cde9dd13088a497cfede5392925cc22cc59c470d20716ee49a142eb756c560c1ae771d71160bc018f104bb274922789c3866bf14e52a18581ac5fdd999d38ff3e4a774bac0139d81a0648b57f99f1213ff2cbd7dda83dd1a89a23ce90e676d749880c1fa78e1d4abf0f5dd8fd516f235e6ab402fd7ac56008defdcceac8db4042169da016d40691d2eda9633a7c1f73af895894d6870fa01eb617784057974a5ec21427712e6d33ad0fb71d02e2c1d87d81e6b88b85c93a345d16df5d8e44e8e85e1850fd804f814cef70cecd582022750c91fb666d9df453a7ad36be4508de63206c9c0bbc8bb85378344b2bac2da240c9f347f17b1e1d20c7222bfebe3f76d75c6b6ca36a424c227cc96b5de74c2207027cf51dec6d7aca01d032a22b7e3f4ddd4c82417a99424d088f90e1b2f39ad998eb4c5a4280d24b5cdbdd56c092b530a3ebf764f07c782bf562a0fb4e486726139ec4f1adc361b1db55f2f96d325b9ac2187e34bbd8a5a6f160e8588d82708482f759222c6ccedc530290b03a80c166dec97e96d1fc0a2fcbe897d3744916dfde9c250b031c1fb134783555086be4a7f515ea0ebb0521420a549d6907b9e30077758225cacb26442046ddce9589f98b2ebd0f85d883d1168fbfa9324b9cf976e2302d1d7f4d00e13b0368d650167d3a53e152fbaec4c1f044126862ef2135b3431a313564cc935317d16d463b644c93a41454a06ea88a34559a1af7ef95e6c2da469cda317c35c2ab025fb15c39044cd10f6f78d387dfbac694025650cfac2e057ab634e41d1ed49d20e9f35cf74bbf031b97d7167e7ee0fd8d29c6da7d5c03d518212432bfb6bbc7b27cece9b452ee32d635f4cc544db8c17e4fd51827601431cadadc14b37ae64aa1cda6e10ec400d1a66c20e56235f959bf81fa4053ede5bfa8ac2d27551f075935cf6a4f39389b87327243411f2203dc9769e37463339c9e08966d7f9de6c67db048c109963d2b2542a605e31695a296ab9b65d864a1ee8f3505de7227e069251f6f25a548ebc6e515ef4d428f76c3db5b3f42c2c68df552601adbc3136d45a5000b80c957de16118386d9644c63d845e7d9f3fef6f510863b4f6af2c28f443bca72338b8f78651551a61dcb5d1f5ff1e6de137f2acc61607f4087877fe93ebe573ff59f9ba43a47dfe59f20ea5c514791dca78c9da54271aa8ed2925c8e58e752dcc2d9fd506193fd3c73214ef9842d3cf5d49dc55b32e5fb88832492a42066fd1fd9661c1e66973a500bb865c530ae7c42979906543fcae1cbb9a541d19e097f7ec8c4d30ec6ee14bb77174bcfcb5085a88515c58c38661fa4917e88e575e242b06ce875697301edb6d203d0294c857880a3095e87025cb8067012ac84c3deddf6fa4f594f14b0d22dbc7c210cc93abe30be8876a580bb727d9b8c33687bce9d14fc9b572e6176eac2cbb39b6d68032723ff02d4ef0a025e91f8436b624d02ca8a276d058c188f46f1f7c716f08212fa60245a3490366e832e6b1aa9c50aef0de8b7c310076ada64b0520aaecd32ac5faa64810a433a96d236c132bdf3623cd33aa7350ef76c9a0df0a02ba45f8ce3fbc1b03a4d64a0a2512535d1819c740f611d0445bd9e272626154c6f66e25f7ae54620fe303a277f6f7c8b75defa61a2978ce1a63344594bd3b46b0b7c0b290b922bd685f2f7f64a65840d3719683acd4bbc969a66f8c9663d16e8110ac14343c8e10072fb21f9f4eb075c8c43c40615feb8ef87dc84f02f65367c5ff9e0a4ee5b0f37707a4c0a8021c8734cf19f02459bd0d445975cf89a31be0795ff4f9661598424ce5a6004f9f0997d16cbde91a1f6cc17eaff42393a3d1d331a4f53a155f6807c7ad8d6ea4894b3358ae55a6f294a5cd2a037d1de50ec61a73ed01b3f452cd21cfe84998942ab7a21572626a9b606fa074cce5a7a19d73f8b0b8f42795b1973e422b43b1124d9e395e0d9383323547e2ff1d5d3ae72cc6dc32f094f1e88adaaeb9dd1e4c33d98d25777a62acffe502a3f5e401da5689e31421931be0990ae715af63782654fa1ddf902bfd52bc3c6766dde71e351ec613fb8b609ed3c188391c1fb1e63eec50fbeeb48e4b9d4542f4984bcfe79d41bcf22287bda1cd0b921663a087c9a5ffd4e2649582e4daa25e51a2dac55d735fb30138ad9c4ff2858b0741e078b77e9935fa4cbe2756eabc3a0f7c478f5849387298257603b8701a12359738a0afde6a25ecae0a4435eddc784efcd90ca4d8025c77323d7dab8ca8201000b0b59712df44854b613bfd9d877a09a7685efd32fa3e5c4a8104b2d5e57156d6d70717197b5ab2676a6b58d3667ee46fee72904db5991bede6b2d81c85c5d86effae78637e59305410d320d1f696d856521a328e173e3e4bf97ee771da848545d3e43c42d7f190c8927b727d1ef731182a98d06035fef756124bffcb1c2c682aa3e965ece61e153ee0ce40eb008400c9575350ed3f64b8e1880218ea7d0d878eac3a59b6654be8aa1169302b0da4eb60f844a22dd25151680aee2e7e20c0f176604e6f8f9813e9b24f0d8a97a4971663951e11432548e8e7e58081d570174d8ed92e23a355f2cfe55a33fb2790ae4613cd6e07f6d73441ca933b290ac7e954cf6c55a5d407c3879634a357c7a486192b0d8362f950236d4e6ab72f184e191297e5a8e93e5b515d615a181fbe182763f83f01de72f692f0b96787dce16933599bd1fc8b1834c5b740662060bffe1c52f3c50a1f0a3470197a64d0eabae4b01c48cde82dcb8b8a86e0c98de99af4871dbdfce47e12d9371eddcd9809f7f8f791d45ca84fa167317c8e6a891d32adc94932755baa8966646af8641b96650acdfa18e7194d9e4e3ca2fcbbf87bb4cbb565fdad7e031c8c947ed3b2c5f21bad595ee325f4f7ca83806dfa1227fd159778f6f7fc4862a2f4e6f6294d6bc1473b68721c7c2ffd3631060abdbe286dc02dc2faea3674049d756371522347e01b1a8dcc8ef8c6e8718fc4d8b26a7e5959e1989efc8850ca245d069f8cd164708a2dc7c01cde739c4a029af68d2b5935f9d122b2779dd9c24b89a09212bfc997ae4676101ecc5a135ea4f66a1ecf693ed5e135c4793acc5d7ff871db2f339eee3d59ed623feac1a515b23bf2b6f3cae1081580db28472084d2a4dcaba5b1a82a06eed26b73107d31390500c0e0486df52413034c8c22046685eb8947fe69610ffc25a22e2e1f02cd862b7ca61e1905dd0e7cbd8ab082c85b4fc8f6fe80ae6eb8ac80c81fff48d0f0f52921c66b539a97c24bbf946319dc8743cdec0d2a87ea9a763b2f3f9a1a761a2691dd37217722d5b0ee46221ad6eace0b12cbeaf4dd3cd760a600ce6944c56bee0e2a15acbc1ca03ae67006739ff9b25230d67dc8dc335f9de62ce56bacae8b0079a8238f6fe357cf3d4481244e81e87d008e9218e0e433700f31dc3a1298586306a37033d9a13ac1af5e1ad23ac33ab043c442767f33844a624917094e7199be5ae3d764fb39923a4f9b6d4667e63d097e31df869abf4bcc560c66b7292eb81abe4adbeac7a5cd679422fe134fd3c917cad2836460c0512f3e4bdaa4b15a41022c676d4f6827fc7e6f0d310d464a4036e460be43afcace2febbf3f025e89bb3f4713ad373932d7c196a1cefdf46577836160be4edbcd91f76a959433f5845ca196eb95112bc26b52be4c6e96f087bb535349fa3f6d113ba86e58db9e917db23adab96c3070ae8208d96cec4237ed85938bd08964b116f6deb446ed09e84760b3c786a28916faaabfdba956b97f549bb5318638899b0b1c9cc317e08d16f7d46593f9c54b642bdabc3eb4662d2056bfb98b9875957ec2f3414fbc386159076e68287ca029e2a81ac3daed88a933df6f6827a3b6f7658c15077aaab64603858b0f2ce8307fb6f736e6f1b6e4af839adeacfa481628f753f6f05040444b5a26088932196e6dd2027e539e4a1449fc21345f45722962b155cc28e0ae17577feac36d8eb80c9ea762f06fd63d92398eb3523611123b28bead97d89e23a8ca2b590b04bf486f351721bbb17897c599ed19a4173869394dce3196220d075c82a5e3d5393168401aa361f420a21c0ded3af5b797d6b046592019ecffa364ce09adf6c4abf87cf83ddbe04984ffd95c49f4ccef75a5205f4e5e2d88a649581cfcc60e7dce3d2e7ee5b3d4bdb8778c6a1b9864bed03e54faf482df119b07a5c32d4bae3a4163287afd79946be74bf8168d1299f2617c3f8389f201f56dce1c617c27b848c07f9b44b60337f21c7456258e5cb3ec1d22cac4ab26231e372bd5e03ead9772119cefa0b8260e49854f5d180de22f8d01c9326e365180f955e646fc33005f2c984f2f63fa2b9600fb8b3a46f2488d21c606a04108abb8bb85970c6a623a97b67b7f756b2e56dd227e559c855372975ca733bf41571798e919398a2dd235f656c80aabed3d9fe0e1b1f28296f7c8199d6e6e75561a6a9b01e222d67697cb0c13133446789f0000000000009131f242c32"
+  "generated_at": "2026-12-26T08:42:11.007023Z",
+  "ml_dsa_65": "f9aab9ce93b186d07fa94a3f1342a2693d5b22fadf36eed8ae944388b0b447ba4d011bcb681656c8cd78b1b61159b5ddaf1daaddeac6d60be7c725a891d4638fb6a6d6aa4e0a1bb4550b5d2b2ee5177c52c43d7743df2e2bf8fc2afa995a2d51ec2e46962ab24ed3bd5f6150fdb25f53dd2b865fa68fb366c03f4dbda259ba98f4b3ab67826d931af645fff301f293da886275fe38ca8a7387661ab0067598f7dd8fbaa90b15ed84c85a8b28c79f2f22fa479f3be54e420d13463b0a58eac9d4d03c79c5603dd2e96b6eccdc63164a850c8983ab64e0c724facbb901fa982527220fc887e6c047f2b9d221aaa10d07913416b8fc9d2c8703ebc9dfb870dba132556f4478e3121e41d69baf3de803d790f63e840a97e282ecc1296410ab328b3da50c10db48167ed3aa42a2dc03495cec3de6b58609cef946d95d06b7be9a70ed0233072185f3a51d3ec8e5bae9d024a0e3e496cff3254d1ca00f27778b127f8cf1711fba6249752661adb39511a9311c61095097b7cfe986665a531bf8f4716e5e2c63dc81b83c28b434b29d3a56af6a12529181a664166a326eb4c5cc2f533c41169cf7364be54605098ebd8951a760206c859ff0fb42838425781d2ffc1ae55eb3ac6a02aead0ec0979a237f5155379903429227e29b6ac7fd418217a1b722ece9a0b214f8b1ce3fe1104e125eaaef61458e656a97d68c5943e1def2c063a3861885f98551b05e930bd31a22615e166e5df78c8f7205596015fb3fb50ea90db5d104f1ff347323fe534bd8e57ce25160da19b87587389c771adaea61b79f856b3eb573a394b7b92360d5eac297feded9b1286a95ca249a458fe3699f41ef3e1809fa0aff8532442a3808c3674e595421a80167420245c354be24de8b0c128c5465b4ba0333408fbae8dd4ae7b17b5f6906709b6c99f8089ae95574d34930c8882fe92f7fd000520dd3e193df36bb63451e35719cac62a2fb80904b975423585fc8e266b2fa82259c03148e87103aa9ea7333ce40169c88d2a66717d7d06741f6b44d13155a2061a1651662bc2a80f096a6dba7a3b351ab64c8f7ffc7af9c557ef77063d325c508f1e45ea8a574c60501d330834e6d2b30759c9b7dbafc2c1e889fdfbe30aff10eecd434cbbc4b040c326272d64139f095870e150320f3f04d2bf54f0181612a66ee80ee324d626b2e2c67046dd9f14d63fefab9edf4b549a651126d651eb19e8227b4b01bda0956abca03ed21974d29665ef82737689e2c85f4ad6f46fddd463b32dec976f22472a0da319298dd036a257084b766030a8648127eff9391d89e0a91e439075229294307a53f4e2d928a02739353f948db2987046e9a826d8c71d0ac6bcaa636bb726d50740fa8c8d6f925d2a59ab29edde35c5c998df3850892314d26995790876a3ca951cc5e256da9958dd16ec63fa1f4ddfa825a4a7f3264a83d2381ef6609c1e7962f4382f0e706b00cba05e97268723ce343ed37a68cbfe07f21700a4d7505e2c74e4c1d9f352d65af301977520bf6cf6f89271eebf279d77bcd98475f907a087bbe9f54a2f29f855b55bd62d1add830904643f8185137b503acd4e8a29f45db276f72283b30d1c960ad3763cea54031b13a69d96e4aa99310d1f455e583be97c02c7544c6bd34227d4ce6014bf26752e41fd13bc6f6022d9012a5dbb9ea6f1723c0bbad6bb03e017b92d8bf7ef98ea751df491d19b2b41a78e0ec634febc54ecd415bb87ee5ca4ddca0488365305cbd9edef126d40b00628312391ae8cb1bd156f281f11be876f020df31210f6dd1d1b33149418114e42d918ba8f28c077809d515d67bcc81a08bee378083b0e0768457bd1e1c16a30c62c00e57e838f5a1cf00c48502ccb8d4d839e82e305786c9b46fabb73fcd4aa1bcd7205b2724dbce244ff1338fcb4393233406cbf50e67c1ed24e7dba078698755bad6677508adc9310cc4024b55fc04cd1d6941cb120e3d206bbf51f44a9a27ed8094c0a3878b98dd26de4f9674ad6a24f10eec7b8bf084858b6b46a1537eb477798ec74a536af9674453fd71cc9685e447e82950c309436044c9c877ba57dc6ebe412e5b26fa2358a1f27b8ad84857d37ff56d7c6b9919ad17a24ab53225ac817fc6e194067352be09a92b9ae0deda7cd498f932eb97ac082f9839e658307ccf2632d8b65d0296873bafd7961bcc86170486f7cacce0f9cbd36f1a8edbeeedcb5acfd0edca6058e60c6bc73ef63a41d8973f558ced87afbd9fd84a7aa7d7a2da516b427a67580369990a1bc020b103ce33259356086d6538b458fa602ca0bb65198670d403ec1380c9a0fb1f3a9c0d6fc09f31f420d73efec098b622bae9b90bd8635612b4399f5c0d9da268eac8215ce9edcba5386ae065c79140ff41dc3658084d410b3af542792e71840cba475d9477e115c99e833f4b0b54e185a02ce4a30b1c59fc0b7753b4559a7dca2e980f8b5832bc4b2e5a6158af92f7bd7fdf85aec3c06d1cc0d049e39179a68e5a320eae1c3ab30d2e2fa7c5943b780f126438c0c2b504971d823b6ad592adb0d9e82b32a9ef48750b6709dd4fd753a1d4a78cb4b8f3e9aa51159f83e9fb86139046de458ac264a079342ca851d86705e72d86722d10ae6702678e5f5d39aa484f6f187f84c3ef1de691f67d19f0f8fe3970da60e95dbbeaed36a93618380e5b4c4b67ff08286922d20e291a0aaf6166a05021b3fbd8ff5da4c8e4a5015f750bbf98086030f3b6a3ee766174bf8635d442a7530409a2a2033687153b9b01bbdcef602d992111edb95f130732f3c149e91da7b940523ae86212551352a7695ee1e83eb928387b5b50feeec29d711efdfaa391a71044c2de808cd840e382cd8069e2679f843b271c09629d75de22f59bd7dc905ca66f7db315744f644e10eca0f0af37151ab5e69be3cb1c1a8f9603687611c4397c2e0e0d2f9fe99630f4896848f3ad0c943f72f4daaeaa046cbe77de2b73f71b70a4e76d34da24b47b5a4f59924942257217b5d781579841c3aaeed29fa7664bd43e9dc54cbfd8c9c98cf661bceb1e15ca897e2b67e807ac18f7c484c294de634e8a9150e8c788cf96101ea0c3a282bd11813d3cf431dd6d8ed9d32ae72499d842656e09a8a72bd8ddb6b8e79e0e0d8beaa4bbd627553a72ed2b49278fb587fbb349a6ddcb62b71a8d0376174f6e65f61cb6534b557968829c3265080d9e4731f242a7902de14bbc314878d3ccaaaa60b0f4b1bd1f0d6e1812e601e10a53d7911f25b9241dcde24af891bd0f7e672bd4fe3a1658935e666655c51b05eb590eefdc50b7945957bcef99a208e9c25bd70a450a1a068477a4283e32fd9abe6323021c579480768a586f509c42d35ba618ce68c65844a9418e0bdf2e52c5a917f9f0469ecd2e4bc86534a0e8e8cdd7451572e4d1b3e57cba6603993b193262f9749d0058bd4ab07638b8fb3e72f667fe31985379e1eabee9a980b4a6a0115a468ef35f24f949be68b0b667b0dc8bc93d7c4e9130773ad010ac66492bfc1bdb04ea6e7284c59c7c37afd57657a22f7e92c6bc15af743502cb64f250b602fcb210f080f0444322d60e7a8d3ab0e6a1ac0c192f4b9cfce2be0ec2b0bb6693f74154ab0b9dd8aac5b6983934ed22393af69cd293b6839e9f1a9e2b2a0bb966c8bc82d758ab46c646bb40552bd8a0f8f5af7aabc09e897c14684cd62c78a2daf4405c0db71dd4545d032864e574631fc0a81d59cefe293fecf7ac106f868c92ebb27550417d3bae1fd8c28e474848a4ca2166706fbb799b50e5811b0c91e3341e9aa57cbae9a03a1d50f6cbb13d4c427e29ae09beb765261eaf33bd0a3d836753f49da71685f63c280476c1b2670c2c9059030c984467c1458264fdb6dc9ff3bf32cd960ae366e89885b532bad39ce58e8b924e40b1377710b11d6932be01e0cc4b6a5e38cd91d6c34009a503557cb0ee4cbf6335218da3a15e3e6df04eeed803299ec5c07bacd39ca754cdaf54fce5c9e44925b507587db79448383e582122155f5a3b3dd6b74a8c2afc7ba482fe0867f7424ae527087828fb88f03f5f3b452c7e7bfc67e06c73866f4b8ac9f70f222e5c21b0846d2bb5dbc401133e72ab2b3e120224874dbe866d29f40b305903ae9cce00cb41700b2374460f5b1806829122f3dd68cb19d7a004e3faad7aaec5469e32cb1e6d7f1276a367baa76680f010bace04145feee447318e28f1a0cfca06973c74910cb1f4d2c4a24fd768ba054b08026dd8fc146d8dbab4bb36a331fafaddb5988c6cc1a0b53bfa477e1e4fc5a3cd0b41cd00166923d03d45a32ed5469ed6e44716aabf44adc667943ab97bb1e5099b53e318546e7589b219cf276b0c75b218b8384b95d05a8ca99cb783486aef35c47d358db005d854585e5d5fa37f3fcce461dbf54f11e0a9428fd48867a7450b867d946e5afed669b3880ecb3a361768d3c06d38573593ddd178eaac21d1b96d9e0912f6d0521c72b59747e2be7233f7a282af307796b83e569d997da6c3e2ca1f5b0275379736cdba9366475ec5732a65f5a3d95ed971c7d66859541d64aaf3f56fb8910956e7a845619bd47e289293f103293e4a8081919ea1e6575b80dc26383e7f87a2d6f0f9668f9cb7c7e2000d337681839ed90000000000000000000000000000040e121b2129"
 }

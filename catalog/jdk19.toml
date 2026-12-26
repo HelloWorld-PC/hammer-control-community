@@ -1,0 +1,26 @@
+id = "jdk19"
+name = "Java SE Development Kit 19"
+bundle_id = "com.oracle.java.jdk"
+install_path = "/Library/Java/JavaVirtualMachines/jdk-19.jdk"
+installer_type = "pkg_in_dmg"
+expected_team_id = "VB5E2TV963"
+installed_version_key = "java"
+blocking_processes = ["java"]
+vendor = "Oracle"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "archive"
+
+sha256_arm64 = "1bd6d873e447651f4df8d4c8fb2c092ac6070a27d55bc3ab4c0f8d7efe69b8de"
+sha256_x86_64 = "7af72f5235ad1edf8e49fcf6694004b50d06cc4b34bd2ad0e46c7af38ed57535"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk19.png"
+logo_sha256 = "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79"
+[download_url]
+arm64 = "https://download.oracle.com/java/19/archive/jdk-19.0.2_macos-aarch64_bin.dmg"
+x86_64 = "https://download.oracle.com/java/19/archive/jdk-19.0.2_macos-x64_bin.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "19.0.2"

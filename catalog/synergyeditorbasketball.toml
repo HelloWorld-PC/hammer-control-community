@@ -1,0 +1,23 @@
+id = "synergyeditorbasketball"
+name = "Synergy Editor"
+bundle_id = "com.synergysportstech.maceditor"
+install_path = "/Applications/Synergy Editor.app"
+installer_type = "dmg"
+expected_team_id = "BATB6XS52B"
+vendor = "Synergy Sports"
+homepage_url = "https://www.synergysportstech.com/"
+category = "utility"
+tags = ["utility", "sports", "video-editing"]
+channel = "stable"
+
+sha256_arm64 = "9cfbca50e6d332287cb7510833db17981d9b4933f3786c72c3a8c7c0698c18c6"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergyeditorbasketball.png"
+logo_sha256 = "5abd426df4290490cfddeda314d39560db1722d756f87439cd396706a1e445e5"
+[download_url]
+arm64 = "https://www.synergysportstech.com/apps/editor/basketball/macos/arm64/Synergy_Editor_14_5_1_15555_arm64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "14.5.1.15555"

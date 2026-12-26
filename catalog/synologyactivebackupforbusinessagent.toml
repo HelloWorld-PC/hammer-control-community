@@ -1,0 +1,24 @@
+id = "synologyactivebackupforbusinessagent"
+name = "Synology Active Backup for Business Agent"
+bundle_id = "com.synology.activebackup-agent"
+install_path = "/Applications/Synology Active Backup for Business Agent.app"
+installer_type = "pkg_in_dmg"
+installed_version_key = "bundle"
+expected_team_id = "X85BAK35Y4"
+vendor = "Synology"
+homepage_url = "https://www.synology.com/en-us/products/ActiveBackup"
+category = "utility"
+tags = ["utility", "backup", "nas"]
+channel = "stable"
+
+sha256_universal = "7d5ff015a5bd38a0c94603028da94a2998527e298138b5716845d652323f381d"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologyactivebackupforbusinessagent.png"
+logo_sha256 = "09ccb27fbb27e4d57c1befb40a44a854e203f2cf78c2e153adeb612ed370dd24"
+[download_url]
+universal = "https://global.download.synology.com/download/Utility/ActiveBackupBusinessAgent/3.2.4-5568/Mac/x86_64/Synology%20Active%20Backup%20for%20Business%20Agent-3.2.4-5568.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "5568"

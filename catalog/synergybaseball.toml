@@ -1,0 +1,23 @@
+id = "synergybaseball"
+name = "Synergy Baseball"
+bundle_id = "synergy.baseball"
+install_path = "/Applications/Synergy Baseball.app"
+installer_type = "dmg"
+expected_team_id = "BATB6XS52B"
+vendor = "Synergy Sports"
+homepage_url = "https://www.synergysportstech.com/"
+category = "utility"
+tags = ["utility", "sports", "video-analysis"]
+channel = "stable"
+
+sha256_arm64 = "05f710b97817472b5f877a55dc61abc3579313322df7a97c5bdde55ac533ad3d"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergybaseball.png"
+logo_sha256 = "b84bb53232b0b0e0dab68b96ef6ae69d654a6d9aab60b6a42ad5e42d44f61767"
+[download_url]
+arm64 = "https://www.synergysportstech.com/baseballclient/MacOS/Synergy_Baseball_2_0_9_607_osx-arm64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "2.0.9.607"

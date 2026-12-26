@@ -1,0 +1,24 @@
+id = "synologyactiveprotectagent"
+name = "ActiveProtect Agent"
+bundle_id = "com.synology.activeprotect"
+install_path = "/Applications/ActiveProtect Agent.app"
+installer_type = "pkg"
+installed_version_key = "bundle"
+expected_team_id = "X85BAK35Y4"
+vendor = "Synology"
+homepage_url = "https://www.synology.com/en-us/products/ActiveProtect"
+category = "utility"
+tags = ["utility", "backup", "nas"]
+channel = "stable"
+
+sha256_universal = "0a49a22f88f9d68514cb8890805ca8dd24d78168859b7b7ea3a885a8b1816f12"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologyactiveprotectagent.png"
+logo_sha256 = "12527a00d381af1faf56b482735976d76bd87a10d78bf68469f63ee9474b5ec1"
+[download_url]
+universal = "https://global.synologydownload.com/download/Utility/ActiveProtectAgent/2.1.0-0818/Mac/x86_64/Synology%20ActiveProtect%20Agent-2.1.0-0818.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "0818"

@@ -1,0 +1,25 @@
+id = "relatel"
+name = "Relatel"
+bundle_id = "dk.firmafon.Junotron"
+install_path = "/Applications/Relatel.app"
+installer_type = "dmg"
+expected_team_id = "C2CY8G2Z53"
+vendor = "Relatel"
+homepage_url = "https://www.relatel.dk/"
+category = "communication"
+tags = ["communication", "voip", "phone"]
+channel = "stable"
+
+sha256_universal = "2c5c65827ab944e49e040bf1650ebf7c9009fcca84869affbd9b8d8cef38c2bc"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/relatel.png"
+logo_sha256 = "398b5a6a6419a88addaae069d599d8575a24095209cb182b5ca63abdd6bf1ce1"
+[download_url]
+universal = "https://cdn.rela.tel/www/public/junotron/Relatel.dmg"
+
+[version_source]
+type = "regex"
+url = "https://cdn.firmafon.dk/www/public/junotron/latest-mac.yml"
+pattern = "^version:\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1

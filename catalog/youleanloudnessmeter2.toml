@@ -1,0 +1,23 @@
+id = "youleanloudnessmeter2"
+name = "Youlean Loudness Meter 2"
+bundle_id = "com.Youlean.standalone.Youlean-Loudness-Meter-2"
+install_path = "/Applications/Youlean Loudness Meter 2.app"
+installer_type = "dmg"
+expected_team_id = "S7KN6P3F95"
+vendor = "Youlean"
+homepage_url = "https://youlean.co/youlean-loudness-meter/"
+category = "utility"
+tags = ["utility", "audio", "loudness-meter"]
+channel = "stable"
+
+sha256_universal = "0497a988c390e12ac4a7d71fe12aa11847af1787d972d40fc2ae03c25131eeab"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/youleanloudnessmeter2.png"
+logo_sha256 = "58ead8a7a2b542f18f4afccea10aaab97cfbc81683aaa8b48e9dba63857ff22c"
+[download_url]
+universal = "https://cdn.youlean.co/wp-content/uploads/2026/09/Youlean-Loudness-Meter-2-V2.5.15-macOS.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "2.5.15"

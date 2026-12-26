@@ -1,0 +1,23 @@
+id = "synergybasketball"
+name = "Synergy Basketball"
+bundle_id = "synergy.basketball"
+install_path = "/Applications/Synergy Basketball.app"
+installer_type = "dmg"
+expected_team_id = "BATB6XS52B"
+vendor = "Synergy Sports"
+homepage_url = "https://www.synergysportstech.com/"
+category = "utility"
+tags = ["utility", "sports", "video-analysis"]
+channel = "stable"
+
+sha256_universal = "cedbb9b3a4272391f8145951dc41d1654d415b03d5a711231324175285d827b2"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergybasketball.png"
+logo_sha256 = "d76f5792c9965eb60f4f5c2aa58a36babc28a67c5358cbeeff2c5d8be1f3fd60"
+[download_url]
+universal = "https://www.synergysportstech.com/Apps/Basketball/production/macOS/Synergy_Basketball_1_0_25_1760.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "1.0.25.1760"

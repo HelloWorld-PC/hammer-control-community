@@ -1,0 +1,26 @@
+id = "ujamportal"
+name = "UJAM"
+bundle_id = "com.ujam.ujam"
+install_path = "/Applications/UJAM.app"
+installer_type = "dmg"
+expected_team_id = "9PRN6T272N"
+vendor = "UJAM"
+homepage_url = "https://www.ujam.com/"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+sha256_arm64 = "5cdd4d9aeeb4bf9ba5f2993725ced09fb54634fd29efb8f4b00cfa133403e994"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ujamportal.png"
+logo_sha256 = "32b478e16214d5e0576538680a371710ae8258c54de17ea1be0007135a4e0e9e"
+[download_url]
+arm64 = "https://software.ujam.com/ujamapp/UJAM-1.2.13-arm64.dmg"
+
+[version_source]
+type = "regex"
+url = "https://software.ujam.com/ujamapp/latest-mac.yml"
+pattern = "version:\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1
+download_url_template = "https://software.ujam.com/ujamapp/UJAM-{version}-arm64.dmg"

@@ -1,0 +1,24 @@
+id = "synologydriveclient"
+name = "Synology Drive Client"
+bundle_id = "com.synology.CloudStation"
+install_path = "/Applications/Synology Drive Client.app"
+installer_type = "pkg_in_dmg"
+installed_version_key = "bundle"
+expected_team_id = "X85BAK35Y4"
+vendor = "Synology"
+homepage_url = "https://www.synology.com/en-us/support/download/DSM"
+category = "utility"
+tags = ["utility", "file-sync", "nas"]
+channel = "stable"
+
+sha256_universal = "25607bcdaeb6732b5531136526585879bf0ce49d6af0281e3442c1d00307c44d"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologydriveclient.png"
+logo_sha256 = "b4112b98cf7bb06484d32f2a9fc4ea2a6e60c2628b46052e1e09b3345758cc05"
+[download_url]
+universal = "https://global.download.synology.com/download/Utility/SynologyDriveClient/4.2.1-20062/Mac/Installer/synology-drive-client-20062.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "20062"

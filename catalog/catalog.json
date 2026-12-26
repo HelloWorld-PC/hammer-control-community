@@ -34013,6 +34013,37 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "relatel",
+        "name": "Relatel",
+        "bundle_id": "dk.firmafon.Junotron",
+        "install_path": "/Applications/Relatel.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://cdn.firmafon.dk/www/public/junotron/latest-mac.yml",
+          "pattern": "^version:\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1
+        },
+        "download_url": {
+          "universal": "https://cdn.rela.tel/www/public/junotron/Relatel.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "C2CY8G2Z53",
+        "sha256_universal": "2c5c65827ab944e49e040bf1650ebf7c9009fcca84869affbd9b8d8cef38c2bc",
+        "blocking_processes": [],
+        "vendor": "Relatel",
+        "homepage_url": "https://www.relatel.dk/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/relatel.png",
+        "logo_sha256": "398b5a6a6419a88addaae069d599d8575a24095209cb182b5ca63abdd6bf1ce1",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "voip",
+          "phone"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "remiohost",
         "name": "Remio Host",
         "bundle_id": "com.remio.server",
@@ -35418,6 +35449,35 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "sdnotary",
+        "name": "SD Notary",
+        "bundle_id": "com.latenightsw.Script-Notary",
+        "install_path": "/Applications/SD Notary.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.4.12"
+        },
+        "download_url": {
+          "universal": "https://s3.amazonaws.com/latenightsw.com/SDNotary1.4.12-71.zip"
+        },
+        "installer_type": "zip",
+        "expected_team_id": "Z7S6X96M3X",
+        "sha256_universal": "18464137c8511f5a08c8f060a7e2d5e63af045fd455af1d43a4ebed5c8b95e22",
+        "blocking_processes": [],
+        "vendor": "Late Night Software",
+        "homepage_url": "https://latenightsw.com/sd-notary-notarizing-made-easy/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sdnotary.png",
+        "logo_sha256": "64aad24f063240b79c692928a40ef6c9cad99ba48f0206e4c56139e08e816a29",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "notarization",
+          "developer-tools"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "sdnotary2",
         "name": "SD Notary 2",
         "bundle_id": "com.latenightsw.Script-Notary2",
@@ -36102,6 +36162,38 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-25"
+      },
+      {
+        "id": "simdesktop",
+        "name": "Sim",
+        "bundle_id": "ai.sim.desktop",
+        "install_path": "/Applications/Sim.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://api.github.com/repos/simstudioai/sim/releases/latest",
+          "json_pointer": "/tag_name",
+          "leading_version": true,
+          "download_url_template": "https://github.com/simstudioai/sim/releases/download/v{version}/Sim-{version}-universal.pkg"
+        },
+        "download_url": {
+          "universal": "https://github.com/simstudioai/sim/releases/download/v0.9.91/Sim-0.9.91-universal.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "6WS3G9X5U5",
+        "sha256_universal": "93dba9a5abb6bc7aa013e86f875ef71b366f675b365d6925c905305dbc298481",
+        "blocking_processes": [],
+        "vendor": "Sim",
+        "homepage_url": "https://www.sim.ai/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/simdesktop.png",
+        "logo_sha256": "c944e586dc1e2a2752d4608f6429fe0a6a64313ab4def1e336ee97684f49e177",
+        "category": "productivity",
+        "tags": [
+          "productivity",
+          "ai",
+          "automation"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "sipgate",
@@ -36837,6 +36929,35 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "solstice",
+        "name": "Mersive Solstice",
+        "bundle_id": "com.mersive.solstice.client",
+        "install_path": "/Applications/Mersive Solstice.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "6.3.39292"
+        },
+        "download_url": {
+          "universal": "https://mersive.com/downloads/SolsticeClient-6.3.4.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "63B5A5WDNG",
+        "sha256_universal": "7752289062c49cbf9ab9d467c7b6243247049a0fde27a5e65e355a914c7d33ef",
+        "blocking_processes": [],
+        "vendor": "Mersive",
+        "homepage_url": "https://www.mersive.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/solstice.png",
+        "logo_sha256": "1246ba110909ae4e00ce5e320006f5462380313750528dd0b7dd34b8fd5ced1d",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "wireless-display",
+          "presentations"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "sonic-pi",
         "name": "Sonic Pi",
         "bundle_id": "net.sonic-pi.app",
@@ -37025,6 +37146,109 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "soundly",
+        "name": "Soundly",
+        "bundle_id": "com.soundly.Soundly",
+        "install_path": "/Applications/Soundly.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2026.12.15"
+        },
+        "download_url": {
+          "arm64": "https://storage.googleapis.com/soundlyapp/arm/Soundly.dmg",
+          "x86_64": "https://storage.googleapis.com/soundlyapp/Soundly.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "67Y6N7VTDG",
+        "sha256_arm64": "1f6a44e2d44a813af7c33f02156efdc922f291c653d9e12a20c41b0af81064e7",
+        "sha256_x86_64": "7e07713f66bfe3871b160582892f010fa269e2cad923f2142a8469664ff74b55",
+        "blocking_processes": [],
+        "vendor": "Soundly",
+        "homepage_url": "https://getsoundly.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soundly.png",
+        "logo_sha256": "248f421196a50ed904d2bc397e705d7bd9027ba907bbc38f742874ec625b64eb",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "sound-effects"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "soundly-placeit",
+        "name": "Placeit",
+        "bundle_id": "com.soundly.pkg.au.placeit",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.0"
+        },
+        "download_url": {
+          "universal": "https://storage.googleapis.com/soundly-plugins/Placeit.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "67Y6N7VTDG",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.soundly.pkg.au.placeit"
+        ],
+        "sha256_universal": "5aaaaae58edadb0ea43aad4a5179103627064b7573fabdcaabbc7a1db123109f",
+        "blocking_processes": [],
+        "vendor": "Envato",
+        "homepage_url": "https://getsoundly.com/tools/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soundly-placeit.png",
+        "logo_sha256": "49d642833eabc97672813dc787b537fed8a801023fefcd3238a7981efe035cb2",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "plugin",
+          "soundly"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "soundlyshapeit",
+        "name": "Shapeit",
+        "bundle_id": "com.soundly.pkg.au.shapeit",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.0"
+        },
+        "download_url": {
+          "universal": "https://storage.googleapis.com/soundly-plugins/Shapeit.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "67Y6N7VTDG",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.soundly.pkg.au.shapeit"
+        ],
+        "sha256_universal": "439169c94355388eca9b7b01e7366e10e264bfa56a0566db7b6fa80364d50e40",
+        "blocking_processes": [],
+        "vendor": "Soundly",
+        "homepage_url": "https://getsoundly.com/tools/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soundlyshapeit.png",
+        "logo_sha256": "49d642833eabc97672813dc787b537fed8a801023fefcd3238a7981efe035cb2",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "plugin",
+          "soundly"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "soundsource",
@@ -38581,6 +38805,182 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "synergybaseball",
+        "name": "Synergy Baseball",
+        "bundle_id": "synergy.baseball",
+        "install_path": "/Applications/Synergy Baseball.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.0.9.607"
+        },
+        "download_url": {
+          "arm64": "https://www.synergysportstech.com/baseballclient/MacOS/Synergy_Baseball_2_0_9_607_osx-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "BATB6XS52B",
+        "sha256_arm64": "05f710b97817472b5f877a55dc61abc3579313322df7a97c5bdde55ac533ad3d",
+        "blocking_processes": [],
+        "vendor": "Synergy Sports",
+        "homepage_url": "https://www.synergysportstech.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergybaseball.png",
+        "logo_sha256": "b84bb53232b0b0e0dab68b96ef6ae69d654a6d9aab60b6a42ad5e42d44f61767",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "sports",
+          "video-analysis"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "synergybasketball",
+        "name": "Synergy Basketball",
+        "bundle_id": "synergy.basketball",
+        "install_path": "/Applications/Synergy Basketball.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.0.25.1760"
+        },
+        "download_url": {
+          "universal": "https://www.synergysportstech.com/Apps/Basketball/production/macOS/Synergy_Basketball_1_0_25_1760.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "BATB6XS52B",
+        "sha256_universal": "cedbb9b3a4272391f8145951dc41d1654d415b03d5a711231324175285d827b2",
+        "blocking_processes": [],
+        "vendor": "Synergy Sports",
+        "homepage_url": "https://www.synergysportstech.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergybasketball.png",
+        "logo_sha256": "d76f5792c9965eb60f4f5c2aa58a36babc28a67c5358cbeeff2c5d8be1f3fd60",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "sports",
+          "video-analysis"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "synergyeditorbasketball",
+        "name": "Synergy Editor",
+        "bundle_id": "com.synergysportstech.maceditor",
+        "install_path": "/Applications/Synergy Editor.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "14.5.1.15555"
+        },
+        "download_url": {
+          "arm64": "https://www.synergysportstech.com/apps/editor/basketball/macos/arm64/Synergy_Editor_14_5_1_15555_arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "BATB6XS52B",
+        "sha256_arm64": "9cfbca50e6d332287cb7510833db17981d9b4933f3786c72c3a8c7c0698c18c6",
+        "blocking_processes": [],
+        "vendor": "Synergy Sports",
+        "homepage_url": "https://www.synergysportstech.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergyeditorbasketball.png",
+        "logo_sha256": "5abd426df4290490cfddeda314d39560db1722d756f87439cd396706a1e445e5",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "sports",
+          "video-editing"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "synergyvideoexpress",
+        "name": "Synergy Video Express",
+        "bundle_id": "synergy.video.express.production",
+        "install_path": "/Applications/Synergy Video Express.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1.1.4.256"
+        },
+        "download_url": {
+          "universal": "https://www.synergysportstech.com/apps/videoexpress/production/macOS/Synergy_Video_Express_1_1_4_256.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "BATB6XS52B",
+        "sha256_universal": "e8ad04885fe5b82480a97a1dc59e4c6a979815a86c05c19052567d5b800fc7b6",
+        "blocking_processes": [],
+        "vendor": "Synergy Sports",
+        "homepage_url": "https://www.synergysportstech.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergyvideoexpress.png",
+        "logo_sha256": "9648c7667e130f6a833d10f90428c7afd129a211f53e6cde3b56ff229d1eb798",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "sports",
+          "video"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "synologyactivebackupforbusinessagent",
+        "name": "Synology Active Backup for Business Agent",
+        "bundle_id": "com.synology.activebackup-agent",
+        "install_path": "/Applications/Synology Active Backup for Business Agent.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "5568"
+        },
+        "download_url": {
+          "universal": "https://global.download.synology.com/download/Utility/ActiveBackupBusinessAgent/3.2.4-5568/Mac/x86_64/Synology%20Active%20Backup%20for%20Business%20Agent-3.2.4-5568.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "X85BAK35Y4",
+        "installed_version_key": "bundle",
+        "sha256_universal": "7d5ff015a5bd38a0c94603028da94a2998527e298138b5716845d652323f381d",
+        "blocking_processes": [],
+        "vendor": "Synology",
+        "homepage_url": "https://www.synology.com/en-us/products/ActiveBackup",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologyactivebackupforbusinessagent.png",
+        "logo_sha256": "09ccb27fbb27e4d57c1befb40a44a854e203f2cf78c2e153adeb612ed370dd24",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "backup",
+          "nas"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "synologyactiveprotectagent",
+        "name": "ActiveProtect Agent",
+        "bundle_id": "com.synology.activeprotect",
+        "install_path": "/Applications/ActiveProtect Agent.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "0818"
+        },
+        "download_url": {
+          "universal": "https://global.synologydownload.com/download/Utility/ActiveProtectAgent/2.1.0-0818/Mac/x86_64/Synology%20ActiveProtect%20Agent-2.1.0-0818.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "X85BAK35Y4",
+        "installed_version_key": "bundle",
+        "sha256_universal": "0a49a22f88f9d68514cb8890805ca8dd24d78168859b7b7ea3a885a8b1816f12",
+        "blocking_processes": [],
+        "vendor": "Synology",
+        "homepage_url": "https://www.synology.com/en-us/products/ActiveProtect",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologyactiveprotectagent.png",
+        "logo_sha256": "12527a00d381af1faf56b482735976d76bd87a10d78bf68469f63ee9474b5ec1",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "backup",
+          "nas"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "synologyassistant",
         "name": "SynologyAssistant",
         "bundle_id": "com.synology.DSAssistant",
@@ -38610,6 +39010,36 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "synologydriveclient",
+        "name": "Synology Drive Client",
+        "bundle_id": "com.synology.CloudStation",
+        "install_path": "/Applications/Synology Drive Client.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "20062"
+        },
+        "download_url": {
+          "universal": "https://global.download.synology.com/download/Utility/SynologyDriveClient/4.2.1-20062/Mac/Installer/synology-drive-client-20062.dmg"
+        },
+        "installer_type": "pkg_in_dmg",
+        "expected_team_id": "X85BAK35Y4",
+        "installed_version_key": "bundle",
+        "sha256_universal": "25607bcdaeb6732b5531136526585879bf0ce49d6af0281e3442c1d00307c44d",
+        "blocking_processes": [],
+        "vendor": "Synology",
+        "homepage_url": "https://www.synology.com/en-us/support/download/DSM",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologydriveclient.png",
+        "logo_sha256": "b4112b98cf7bb06484d32f2a9fc4ea2a6e60c2628b46052e1e09b3345758cc05",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "file-sync",
+          "nas"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "syntax-highlight",
@@ -41030,6 +41460,38 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "ujamportal",
+        "name": "UJAM",
+        "bundle_id": "com.ujam.ujam",
+        "install_path": "/Applications/UJAM.app",
+        "version_source": {
+          "type": "regex",
+          "url": "https://software.ujam.com/ujamapp/latest-mac.yml",
+          "pattern": "version:\\s*([0-9]+(?:\\.[0-9]+)+)",
+          "group": 1,
+          "download_url_template": "https://software.ujam.com/ujamapp/UJAM-{version}-arm64.dmg"
+        },
+        "download_url": {
+          "arm64": "https://software.ujam.com/ujamapp/UJAM-1.2.13-arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "9PRN6T272N",
+        "sha256_arm64": "5cdd4d9aeeb4bf9ba5f2993725ced09fb54634fd29efb8f4b00cfa133403e994",
+        "blocking_processes": [],
+        "vendor": "UJAM",
+        "homepage_url": "https://www.ujam.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ujamportal.png",
+        "logo_sha256": "32b478e16214d5e0576538680a371710ae8258c54de17ea1be0007135a4e0e9e",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "music"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "ukelele",
         "name": "Ukelele",
         "bundle_id": "org.sil.ukelele",
@@ -41169,6 +41631,43 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-24"
+      },
+      {
+        "id": "umbrellaroamingclient",
+        "name": "Umbrella Roaming Client",
+        "bundle_id": "com.opendns.osx.RoamingClient",
+        "install_path": "/usr/local",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://disthost.umbrella.com/roaming/upgrade/mac/production/manifest.json",
+          "json_pointer": "/nextVersion",
+          "download_url_template": "https://disthost.umbrella.com/roaming/upgrade/mac/production/RoamingClient_MAC_{version}.pkg.zip"
+        },
+        "download_url": {
+          "universal": "https://disthost.umbrella.com/roaming/upgrade/mac/production/RoamingClient_MAC_3.0.29.pkg.zip"
+        },
+        "installer_type": "pkg_in_zip",
+        "expected_team_id": "7P7HQ8H646",
+        "installed_version_key": "command",
+        "version_command": [
+          "/usr/sbin/pkgutil",
+          "--pkg-info",
+          "com.opendns.osx.RoamingClient"
+        ],
+        "sha256_universal": "e66db2d93301a66e38941738e97ffd8fad023229c7b0bd00cee824b2eb3be00f",
+        "blocking_processes": [],
+        "vendor": "Cisco",
+        "homepage_url": "https://docs.umbrella.com/deployment-umbrella/docs/roaming-client",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/umbrellaroamingclient.png",
+        "logo_sha256": "3a888b856331cf9d42c6713ce32169413c3b077df46e49aacca502ef6c9365c5",
+        "category": "security_agent",
+        "tags": [
+          "security",
+          "dns",
+          "roaming-client"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "ungoogled-chromium",
@@ -43202,6 +43701,37 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "workbrew",
+        "name": "Workbrew",
+        "bundle_id": "com.workbrew.desktop",
+        "install_path": "/Applications/Workbrew.app",
+        "version_source": {
+          "type": "redirect_header",
+          "url": "https://console.workbrew.com/downloads/macos",
+          "header": "location"
+        },
+        "download_url": {
+          "universal": "https://console.workbrew.com/downloads/macos"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "676JW3JDLF",
+        "sha256_universal": "49ca52f77d4f666262d071be443b1a6e8ca4bc2f972bdfe71b64e27aa4cbed49",
+        "blocking_processes": [],
+        "vendor": "Workbrew",
+        "homepage_url": "https://workbrew.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/workbrew.png",
+        "logo_sha256": "e615943679ac7f2336b92e0debbed929d12f404e34eb0d6c5835fb5fae93e2de",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "homebrew",
+          "mac-management"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "com.workbrew.Workbrew",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "workspaces",
         "name": "Workspaces",
         "bundle_id": "com.apptorium.Workspaces2-paddle",
@@ -43784,6 +44314,35 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "youleanloudnessmeter2",
+        "name": "Youlean Loudness Meter 2",
+        "bundle_id": "com.Youlean.standalone.Youlean-Loudness-Meter-2",
+        "install_path": "/Applications/Youlean Loudness Meter 2.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "2.5.15"
+        },
+        "download_url": {
+          "universal": "https://cdn.youlean.co/wp-content/uploads/2026/09/Youlean-Loudness-Meter-2-V2.5.15-macOS.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "S7KN6P3F95",
+        "sha256_universal": "0497a988c390e12ac4a7d71fe12aa11847af1787d972d40fc2ae03c25131eeab",
+        "blocking_processes": [],
+        "vendor": "Youlean",
+        "homepage_url": "https://youlean.co/youlean-loudness-meter/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/youleanloudnessmeter2.png",
+        "logo_sha256": "58ead8a7a2b542f18f4afccea10aaab97cfbc81683aaa8b48e9dba63857ff22c",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "audio",
+          "loudness-meter"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "yt-music",
@@ -44740,6 +45299,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-26T11:04:59.936515Z",
-  "ml_dsa_65": "e3d52c7adfc3dc6bfa97c841fca2033d2d4bfe7feb9a32813b08524104e5bdde5f5b6cff12093cfa0b924b1d7317ea9193bf1434c3dfcf0cb621a0f8addd8169f3faa8c93a62791eff70587aeb6b5757a0cc797e3514e8149f0088a7fef824b951a23b26b21289d18d45472d9c8e3d87a1d8be7110fd7dca4edcdd9bb1d0c68207d9d679fa79a7fc60ceb6761fb3e31778f05c6bc4ce4282ef9853bb35b819aa0a4fa5661659965ed17f7ff5d6db778a9dfe9605accc9e011a5ca7e2bcd9eb6d7dfac96eda76db6ac5c7e7263c28a199c0ed1246edb17161fe5f0578e835ef641dbbdadb3bb7a673e593415667d83576477273c3b0cea7b0920b879210b439cd13a2ba5f62a4c94c606049dc738e614b391e90f4f0545087edbdd9b388cde105aae64eab09cf89c6ec635cc4e3c45ba4a01164812302d1d52aec54ae4388e20ca3363728a85f334c085a61a346e05a2ff03ee8f3646a134dab8dedfa4d964dcdb16ed6f5de4d6f42450461b45664be67ffb3972299d7f5209b67ca3291d52f29cdad7e28e43ee4ba81824391ec89c0c4053964302d97b59c9555ffb831dda7ff48617b4d17d4788afbb5e9052aaf968946ae7a0a0f70b5529c3cfa06a1361d5cc8400ff6fe8c8ad95ad26b8de331de4040c004786f29f405b61afd2162d1c77b992cb4593edc6035f3da8db87c13893d0b07c3291bb16df6b9b1f8dab9557b625980541613c441c959bdb41184755f513bd4e72c1da7558ce7e5656162ad2ce18693930d7b4c85485139327c23effe2f3f536c8840d19332d45c4808bfc711ac9b22bb1b6ec1bd8aa1be06b06210635b158b082acd5ce557adaf6097e8c505f78904305e426b8f3b8f4cb6f4ee27e62424d89fce95927da68f81d4b2e9eab47dc09c179e1c30badda391b63b8e0d23c44cd85df255b0562040cf0011a83c0db4eff6a18ce02aa03db3ce5dc67227e3b9a867466ea989b72d765b7da93cd5af084c32adf563f4ffe5ff7f95c4c374071dfe5e960f78c9a563bb8042f60292d0fc63b148e29dfcaf73a4abd4352b61f1f40cd062266155a1079e9e602480494136945e1399bfd0fb67cac7fc6fa93312b35a7b60212610e07a5a06dc1101cb4883ca0cb2eb3bb0d4c1293fa77d8349a919b7536638efe53a9f1705a5b1af89828454349b88bef52c1438fcb10f96a82ca7b2f15e26e4493ebdf1630711f97cb5f993095eec01d229ed37e1003e285953f1d6cb46b05f83f2904623e62953f7694e479842d8426762094ad27e460860909556f732adeeffacda75f3cf9e49c25d128c4930f6899efcca83ceb72fcbf3d13cc1347008930bbc16d545a9024202d5247cc53bd5d0d41a08bf89fbfb4183392c0c0284f897871261a258e8d2fd35e40fe1148137ddf7e2b51f3ef3c8fb36268c334745d1522ebb00b36cafb127ee5629859b8f0649dd38891e14f35c869a1c7468ad9e279e5f8705624cf46de72ee06c2e229d1271e6a17f42b9aa6edd2ec5a91c8ba2d08ed59f48a1acdb5f4f7648f97e4f3aef95937943f7d9fee07dd041e1ee8b8f294952dc8a41db77e1c46da0f376d9fb7de4a546e461f4fc77f67692416663eda44c78f0a8a58e6fc5efe770d85245a68a0e5232e0a66b80d9263c15e1a1e782f6d4fd9409b9515b47d4de3195572364987742646070b5f7765ffc5d453e8ceeb3e1d96ee084583cca8190e643b3b77c6cc682b713187801334ac3e5dae32a2ae611abbdaa610a260061a0719cab15d4d0e53824d1fdc587c29ad18ded6d9d462452e3bbaf8c1a36780efda8229192d819b3e0ab21c950fa888eb6a8f7031877b6436c13b9521c0d8ef49bb6d4717143f4d8f3b9ede30c33db7400a6c43a4299f8eefb112530de7566eba0f820cf55474556315c0fa801852a8b35b9c92baf2d895c84cc82684b889acb761f6fff3d2980bf6eb1f346903259333099718cc0fa96ea9c2afae4f17dd03b7f00ad865f6097fa09700e81fece0f3d6ed179450eddce8b7c9d9129484cf56c20f7962ef751bb6ccc4f60a4497798f949f221b56e0c8da4d06f81d381a9036d642a43e2fbea2918397bbb7f93bb449f6ef59b4a3f0c6c34860d884535a03242a55369c7170e1fa7f684e9ff0a746465f8f371671d12e20d7c3142c4af38012720855a380a4f10c71ba85c9623cd1015a906289724189e50212264ad641d315167e77d1e1510d73471dfaab8cd254e5c1fe1faef0fdd383e55718d9612ef95e474d003dd08ef236ffaddd3416c07689d0f14d75e0171f34d1205aa15725b33ba4f9cc3561f6cbf841f29fa146dc62c45a795122a15dddfbc9b6e6f5eeffb107fdfad4ae262388821f53673f035e52fcfbe0bdbe3d532a4c497a785e407f5d6a534aec6f9e45e0da4b0a39d046f13cacb1a51a101c216aa1460be146472acec5d7e9c7589ad0d0a849eacedff3b6fb8b3554ab949002e7468ce824b353a0655339bd13d21b57d378fc889f026c3e8be348d0b5a3e9a9cd61a373aca135f0f16f67c0f6f97de24ad671235bdddeb0337e3f3474ea7bcfd27543afaf6e77672bb272d281b76e26532750cc768e0a71e5cecad714dbfa68b4eea387137b89370b8c18a93812d1e4b41d23df6c816ba0288c43e14fbc31ec3b36cad220dc935e4e8498555357c1f54b083f728ffd36c39e2118e8a95880afab383752097ed56ede053b1310e57a3630a860b8f3013922bd9df6e4e96960820800b6836168db18a2d2d1d87170880f79e4670066ce3df8fc942590c4e8a980ba33fc082d651ab3671fe7a2928736193ecd95de7bd5e293eb40e27b977049327eac60de1ff9cc0c7a887f6a892f773d85228f872b636a404eb6f470cf5bea91cb9fcc6703daa09c32839b282399e81fef4577598d09c2d83de47e52e7e65ab3a72f7131de5f897ccc34b660ad9021cf87392278626f27188eb56aa7aa06826117a51b81889f89aa014fb44c23a63b80bb74c466fd815eb7752b923395b1fb2200dea889fcc3f86eca2def10227c59a108d2a43ea82f2b4856b29f17b3cbed6671231f372f2bbf61fad33a0cf4ffb546ef6729d4d1f1c642a15081f62da3e622697acf219c35195d840eb68422ca1ab958bab2bf74f77779561c95ee2e2c26df503020ee3b3a04bb736912c4cf2cef70b607c64fb53dc979712af8f45eab7a0b4e31dafd6928b0b658e6460becfac7054bdc4c3bbac4a969ae2b37c22948447db26eb5dd0963e45107afe5b361fb524d3547f8049db5a160d1ea7fba546bbf374ff908805ef039d884c95f4b722c9b12e6a1b81912945a3ed839cd030d5f40b4c4ab4c3e01bce53f4d5b48e3ab8d6bbb3425ea6d0b60c5dd53b52273e145d208968573eb9d8f0f4090e4773af082769f3cec03bb561c657bf9ca08e116636148f1f25c23583c183c1fe52bb270e77067c1ca66bd5c26a04d1cf084fa585d18254d1abb57daa391927fea3317649391ef5e646edee1998e4053c32865c7efb5f7dae2f8897dc1339fc26a4cfbaea0a887bbdf2a6c2adec950c1b43f87869f7c6f139215e87516ddc1f696e7d17c2b0d228fde88cd2f41b065228ac74d50a284664a901cffa30bcd355bb5cb7c8fdb296dcdbb8137b784e7ff03fe5556161bee49fb8e9e78176a8f067bde2e93444df1eb0aefce71f6395cbbb94e9a8331124fad9f24be715adf7f499a0d37f14a3fc679f76f0659aea25026e8939eb9f691e57b16cdebee0755f5eba81dbbae5ad3944c5b6201f9840048f6692e70feaeb571cba379a1b336d485771e1badb2b8743df9d11f452a737193d7be58883b4c19f39580a06538469266dd26c97840a0fb38fcbd22bf0a211b4c2797c25084b2c82a6424111217030c2de2298c1094389371f9d698e77445d5df3d46b64e1cddcd967aacab84f09846efe1d3c32bafb6b5d8dfae64b493a0eed69172daa5a4e42341be5192a01ee55ff19e00a15fda3dacddcb987ffc915f2907a1e4247a575fa340003d452d5c508f0f3ac4925966b7b51ef3165279d1edc072a14d8e10e486908e7b5c4f6caf338d699a6466522f92f65c87523c9c91c074059d708ff416e3335d35710cb070c821a28ba8a0b901818d5b4a2fbcb8881e8bbce0341f0424959e70de797cb3c33d67939cd0605aef25bb07c0f001c55b7d2cc2cf22bafb046ea2eefe93a474fa77537af0f7499c68b04575ba6c16a8fc6b25cb43b9b6aff8166df95be9ab3420ad3c0e5d5cef175e70babd4422721ee053cf0aea44e7602f87a62b6279691a392184c9c9b8c889b36cd78d18568e9ee84686ea808c46751d5b5a6c6f8e38f27648085d1b6c9844b60fe9c59647ad27cc135a83a1765dfc7c171468101b13d0ac472828ee671f59bc0744dcf007867c8111381b92e8c05a8d58b5d75a1369d72f2490aa9bc03c786e619e84d337e84619aa6a7070f0b7aad1e090175d7a217912494f464ae17f91c7f05bd964727b2e7fcc57d65fb7129ec19031087a1ac9dcc7de48064324dbf2e64fc9cbc15eebd1d88a968225921cd82258c3e1728ed6277e911a7a02ffb5c6c24730ca1e19e99bff995e9616f85b62453d6124da6fe013c5156626adde23d406582e0f0434e50bd04171b3395a6aab5d3d51d23293343a7aaacc2fc00000000000000000000000000040c1216202a"
+  "generated_at": "2026-12-26T15:32:53.801486Z",
+  "ml_dsa_65": "fc1958c02b523bf527d69015371e162f0ab9660c1cc9935ebe130335e165324b92fbb80387744668c153d5d7935ce72620c32bf7d66f29234882e2da090b38b9260b31d79d0bbd9cf46648a0b68d78c10780515b620cb230e2595f705162fe0a9ad91aa715c073c832fc099985a645e2016d43316e72933b899d599e1d6261e5b72c469c3b7d9399614771f549621b6c291024a56c511256a3f7c7dd5ec686952aa0d982c20c1ac183534356dc145bbe227755d2fccc2a5e99d6c61fd0a3649940c0ec1e84c779db2e825262b4f42a644b6a482bef8302c3064ce721266ce47f611d82501f6239e4c1639d6a7570a85a4eff3cb8adade6977b5d026cfa942893156776ce6b094dd925ae0079c223720a056be1a62b0d18ec517674f0fbfcc73aafab372b9ded204dcd44c542656f2c9ffd557cf0c457114bca009ac42e497bd3e9a56b09cf1e3bbbc9f60297f338038ca71371254a77d88cfb7e484f8492a156a45c1db88a36b3d07b693513c379d80224b662b914d886d91ff7cd7e4db1709562d65123e1c85901e13a08583d474bc4b2b978eccf1210e0759667370a8466ceb16877ec3ca2b66574c5de2edd6728832260d2e1e55ae3df84d59fea735e7a85c0342cd4a4637264e13e545a23d01689a33e6acb25a00ca95501e3693f4ac4b94743fbe48ee10514c76f317639371e3ffbd10eed782c636c19ee8340427d0c8b6349645f8d3cb534da98151dab8aea942bfb26ba3ddfe601e38b75b2ee6887977e19d7c1bc86420584b800ca3f86a22df6178091a213e45d84618291b770bcaf0307d4d60ee3dce1d68fce145b7546f9b39d48cdc292666d2704f6f4b406829d64144acc89a4f76eb6732c2c0dfe83600a159282504f8b2872de4c4fd7c1e61ec1f6acf6c1027e4be327ffd88d3ba63b888f24556d8ab71849356bd9ce68692ee235f9a9df0209cd9c4881b5faa5ea02175709bd1474996174be66c79efe5a44778fc9576327b7a56b33b4c78c9218db58b017cfc90837ddfc87f0667ab7d96bbd5098bc911d3849d04e02658d0c47c430d79052904a142da2db85c6c683908a09fc0716dd181e557b3fd315d4f4809d8c72f9318ac78c18ec5b55a5f4d58cd4608856dc826aadc2784b672ecdca8aeea8883fc3823d6ac32660a2220a544babb633061c66c3f8949afe4c0db704904ad6ceb06f6c48a6ea06a32c30e2dcc892709a39f708756451b29838b738695df5799457e4532dcd43559a5f4c9e14c172097b48e726266045846567c3afde455f2cee25bdaba4107bfb63a8836b4c237865ce8057ec35fde49df1f06571166099e1cbc0e8ae924da55e67c06c14aa45f218088f2d4e87c36000a32d81c2d2a25fdcc0f64d265c9fb001b0c677ae29481bdcbd09760a4f5632288c9674776c5cd366c6c5118ed6fb15ce08755e79e7431a96d17ca7b8e7359f01f48a9a7c00fac27a00f33f735545ff8f73f224ecbd374f3c1545d946833cd4757a656d4ff6093d8321196eb22ce8d4abf317febf950e2aec165147f83dcc773d19aef83565a8b4f10c967615fe8282ff9c58a8804678319de4d7677e0c404257c6bdeac4c60df23784fe896f8908de3129a0fe109c1c5591a12c4cd9d386c1dfde5ee7388b913d1bbcb7a7f62a865125c7bcc26b59ba7c6f68e16f3f6704cd5ca9b32f9d4feab75659f7f1d3027e4e45e054eb77784736d87078b3aad0adede63e3d74e6d2e96a9914126f665d310acc6513adcdb8a6ade46a438a2c76f4368fcb4e4d7b2190ae32889873559a9b93ad8c9e2bcee31f9fbb0764c11db3ac6f6e761fc363eecd6db53b91c41a0bfb6c3612fba4f251189546eb045129750eedfedda70690dd6d83a343290136484d6a7af6e948970e34ca25d9e03dd7e71aa0b1fed2f6aafd4972701897efa07ba66207ac046b804746275fd07f5078af27a7ff359b07e1cea6732d65fb371e48b1f056e5b98e02c8246624d188261ddab4fdfcb071e122fdbec2f101ffa151c087aeca49193f53dc03ebdccba4e6b48819ff61230b61e59cd30e7e662db310439b1dbe05eada61ea824f0be160cd3329de74fa094288e085937a199541bae07aeaf10ca1c95b865bf87d5725e9cc2cd5e6e352f1d4a196c0cf69286cecb25dfad49e3d75a1ecd9b0fb60ad14772b07f844650f954b4ffb63fff2a0ad9673c904661567b4f73c25d63dd2c1205b827c471474c99c6d9025afc8926a119c5b92f3fc7ad98dcaa7c72e0046684a7699e39ae5d1b79636b8c3bf7d3267493bd035d9a50d8cb4b4ef3d9ac0eb9c16dec96dd8f584d5886c2993eb5bdb6501c85e07838c3f3f04798b9d0951feb5180c1a54fc9b83f14a2dd8e7e1ee5d7826288a5c2e89237ae58479029333acb1909643a778de1c52ea242f6c714743c38ca44ba75582cf8e16a004753d0664598e898cce4711c05a82bd1439f99517db9bffe3d5d095069d39a53e6e1dd0aaf3ee87954b350f3476c3dd83a612849dae9991ccbde7146bf3a1718ed94ad2df112ff74cbd13e671301ea6f5712d4af88607a11eef1120784cf27ebc10af2b714876731a2966f3dd2c85ee21a1b86e45b83915427feecffdc4437aace34eff3d337ade420884ff59e83d74c101002f703b2e0d10642433b344880bf6eb838df8890327eecee101633f35c5bd8da7c2f00cbd66f8683a5aa45d10cdbcdb9fb66691002376abde6fb513ddf6c5ac292e5580031b65f61fa7b478919c72b3def2f617851ed549f84aa1586026d53c30704b2c52e6360b8184ed806a7ef87214ee2d73c97f6ce0422f5d2a23cc2b1f826fae17ef5f2140bd60f93b56391da5ce7b8f67fc0595baa6676cf39bc3e9618b51ccfec322cb2759960557eb4e5641bed3866c23313969c3d3f67f611f773e5b78a6db88e802f3454c19897140008e9478bcc8c4d2a29d59a9347ca3f68596e8a13f5882bcfefb6ea3e9d19eb74b6bcb941b86fac8d76dffb6f59cbb6067ce88da6fd5f356f97b38dc4a6734d9f84cf73ef3d5b8b546d00d7d552c6adff8debe3bd1ecabd70203af14d470f4e25ddef671a9618622e40cde1d65ae6086f5ec8a6e70dce6193c867f9133f5982120edcf2cf11b5e4015e7c29312c474eabf33e1a5f699801cdc4e473b7387dcf2590fe43a254faf67b25343a960a6153f4e95a981a8d3f39f7bda60d714d2ab8b3c16f5399b6253f5b14689a552822bcbf412994eb3339ee7ee3e79a0bcb1b25a31035b61e7b3d75cc1fca4065b74873026dd5ce85202787be2c9ae2604b5e068ec4dc56b3b2be04fa987bac25c7112c2552f514c8ba1f6d5ccdec17654ac4f16070f81f4420c6d34c6bf0b642a57f937a66e9e6a25f4db2f4bcaca245c47bc8d9b2cab6846b51bc6b48b73bd1ae047f3873b6ac78a6ac1c04eba4d14e02e506a78297b0d509b39dcf49b953f41b86a1a676c3e6fb3b4f853a767d17258c13604d71c4a0ed427e19023d9bd7b311035f8b5ae1c3ead5e3cb57d47499ef3487f0c240113113d89c485108a8ecaff9969d09cf6565057b4050c639d716b463e5d63cfcf5c26ff54bb9f742fe3a730a91a7cd116e5d92ae3e0a9552e98d167ec32ab7294aef1616c157239a4f4b0a28e232fefa97185e2eafb5bf83711b37166e378ffc43d41269f660baef2b4413560d3161aa7f31a3e56cfb77bfab41c86aaf84ae1fd32b435f4610dbc1899518f2e55c12aba75ff07b8205e29b09575081c0933365f090242a21a5b489a50cdb1518ba47b02eaa15d82681a33af9f131c4e9162a4c29bd6e7523c401afea5565fe93c6455843ce8ea9b3cb72518e132ca700919610171fa0e2676e8d2df49114e7c8a4cffdac1755e82df7703ae654c0419d8e80fea104110fc0484f9c7a6dd1f146da52f7769bd5bab5104cc71f983999993975a893bafa65183d1458cace0a8aaca133cd3df5f274e87e3d962f7bbf2df374e31ed83ffaaf7ceb1a6ad9cf8e21b9508057875426bc869477ad5ec6972f99f39327dd5b008c0756bda807faad34419b405dbad5b56360f69e86d7ef79cc89384d7740de75fa9320127f7bec0937d46681988291ca738161ad56744bd0de235511e21d05478ba97bf77ecbb08a7ae5f3b95e8c8dcb4d1036c5aa04791c94cbdc68aa9e2c96d78a42263e988cb2c826f90184a0f9891c26732013e2b52869f525e6deffe8ba3be6e731fae4b53c24b2e2e30f7f0d3354e6146cd110578dd5589c818e5bbe95419900ea8eacc2c0da99c3fa9e946bf583bfc123581c65ce74dc9f1a658865c75d569d0b1dfb589705731baeb1ece60e0c738130fd164844eda9781b11ecb1a075fdcfb82934338082648d09a18188e4fcd4afb80dde839e1b6365004ade499a0a24b49ad41cc2d288c64f0bd3faf2bf0c868c96cd4f28a84f60000211028bfcc051a9245791204aae5276a04f794a561d73122682325313655e4b86ff82ee42c6f74df6d81bb1a84fbb6212e36a18d3018d468d50341764927d1a8844680853e58df6e4dfc1eaff76dad0f391a9c03049c01ef88bdda441fc9e4efbf092c05f527715459d87b495c6406a0840cdd08d72879ccd146c5e224343a69c51e23313f64d00f4b5293afe6fb2a555e73d60000000000000000000000000000000000000000000000000004070c12191e"
 }

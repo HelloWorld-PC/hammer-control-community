@@ -1,0 +1,22 @@
+id = "kirocli"
+name = "Kiro CLI"
+bundle_id = "com.amazon.codewhisperer"
+install_path = "/Applications/Kiro CLI.app"
+installer_type = "dmg"
+expected_team_id = "94KV3E626L"
+vendor = "Amazon Web Services"
+category = "developer_tool"
+tags = ["developer-tools", "ai", "assistant"]
+channel = "stable"
+
+sha256_arm64 = "3477707d09191f52c1d117dd92d79a6e57a793d577868cf5ce89315981314743"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kirocli.png"
+logo_sha256 = "44a19a15e9f93016dc66f0f6509cc5805a3f59c6657f1f5c9c5a3e05c035be0d"
+[download_url]
+arm64 = "https://desktop-release.q.us-east-1.amazonaws.com/2.37.1/Kiro%20CLI.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "2.37.1"

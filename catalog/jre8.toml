@@ -1,0 +1,24 @@
+id = "jre8"
+name = "Java Runtime Environment 8"
+bundle_id = "com.oracle.java.JavaAppletPlugin"
+install_path = "/Library/Internet Plug-Ins/JavaAppletPlugin.plugin"
+installer_type = "pkg_in_dmg"
+expected_team_id = "VB5E2TV963"
+installed_version_key = "bundle"
+blocking_processes = ["java"]
+vendor = "Oracle"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jre"]
+channel = "archive"
+
+sha256_x86_64 = "46b70f8ffc3ba4ef7db2a525e0a375f8b4b3c54d5b3dad6837b58ef7a105ff0b"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jre8.png"
+logo_sha256 = "e3b8505791f2e96040f0bfd4ef847e18b78b5605fef169559aa51755aee0bf3a"
+[download_url]
+x86_64 = "https://javadl.oracle.com/webapps/download/GetFile/1.8.0_513-b25/0d75e87f2be44001b911a40e63560df4/unix-i586/jre-8u513-fcs-cb-bin-b25-macosx-x64-02_nov_2026_au.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "1.8.513.25"

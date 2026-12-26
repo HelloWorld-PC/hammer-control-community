@@ -1,0 +1,26 @@
+id = "jdk20"
+name = "Java SE Development Kit 20"
+bundle_id = "com.oracle.java.jdk"
+install_path = "/Library/Java/JavaVirtualMachines/jdk-20.jdk"
+installer_type = "pkg_in_dmg"
+expected_team_id = "VB5E2TV963"
+installed_version_key = "java"
+blocking_processes = ["java"]
+vendor = "Oracle"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "archive"
+
+sha256_arm64 = "c2084e8700ebfb94160a358a6c644f1a6a2f5bd9f209e848e983994bc4fbf7c5"
+sha256_x86_64 = "2484604784c3d16100ecd7e8e0f0e497ea38325aeceb3e72ad5abb764d8e55c7"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk20.png"
+logo_sha256 = "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79"
+[download_url]
+arm64 = "https://download.oracle.com/java/20/archive/jdk-20.0.2_macos-aarch64_bin.dmg"
+x86_64 = "https://download.oracle.com/java/20/archive/jdk-20.0.2_macos-x64_bin.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "20.0.2"

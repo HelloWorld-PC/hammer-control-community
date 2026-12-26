@@ -1,0 +1,27 @@
+id = "nessusagent"
+name = "Nessus Agent"
+bundle_id = "com.tenablesecurity.NessusAgent"
+install_path = "/usr/local"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/Library/NessusAgent/run/sbin/nessuscli", "--version"]
+expected_team_id = "4B8J598M7U"
+vendor = "Tenable"
+homepage_url = "https://www.tenable.com/products/nessus-agent/nessus-agent-for-macos"
+category = "security_agent"
+tags = ["security", "vulnerability-scanner", "agent"]
+channel = "stable"
+pkg_receipt_id = "com.tenablesecurity.NessusAgent.Preferences"
+
+sha256_universal = "e4290e33a7dcd234f5853b23ca79bd82c6008497ddf21c910284ad24b8a5f3a7"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nessusagent.png"
+logo_sha256 = "398172fa488a123c462d91f218adbdaec3df7147a1918ef9412a7d02f0f484fd"
+[download_url]
+universal = "https://www.tenable.com/downloads/api/v2/pages/nessus-agents/files/NessusAgent-latest.dmg"
+
+[version_source]
+type = "redirect_header"
+url = "https://www.tenable.com/downloads/api/v2/pages/nessus-agents/files/NessusAgent-latest.dmg"
+header = "Content-Disposition"

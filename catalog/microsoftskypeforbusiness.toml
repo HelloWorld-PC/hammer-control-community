@@ -1,0 +1,24 @@
+id = "microsoftskypeforbusiness"
+name = "Skype for Business"
+bundle_id = "com.microsoft.SkypeForBusiness"
+install_path = "/Applications/Skype for Business.app"
+installer_type = "pkg"
+expected_team_id = "UBF8T346G9"
+blocking_processes = ["Skype for Business"]
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/microsoft-teams/skype-for-business"
+category = "communication"
+tags = ["communication", "chat", "video"]
+channel = "stable"
+
+sha256_universal = "81f484842e86a39c9f33abc4d35b4e7dbb87189ca3c424a6396e15d96ea2dbd5"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftskypeforbusiness.png"
+logo_sha256 = "6df0b9a88a1e0d9ca99af799a17f05ab26440f4f58f586fd4a5fd7bf8d916461"
+[download_url]
+universal = "https://go.microsoft.com/fwlink/?linkid=832978"
+
+[version_source]
+type = "redirect_header"
+url = "https://go.microsoft.com/fwlink/?linkid=832978"

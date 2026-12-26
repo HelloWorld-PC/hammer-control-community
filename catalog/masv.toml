@@ -1,0 +1,26 @@
+id = "masv"
+name = "MASV"
+bundle_id = "io.masv.desktop"
+install_path = "/Applications/MASV.app"
+installer_type = "dmg"
+expected_team_id = "2GPV5727MT"
+vendor = "MASV"
+homepage_url = "https://massive.io/"
+category = "utility"
+tags = ["utility", "file-transfer"]
+channel = "stable"
+
+sha256_universal = "93e63c0d1a5fd5ecb2bd7f96fa8772af1449a3ca41be415b08bcfbc00986a586"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/masv.png"
+logo_sha256 = "b39bf6664691074543c9ee82af3abc56a5e34b33678126451372c8b6b635bce6"
+[download_url]
+universal = "https://dl.massive.io/masv-2.12.7-universal.dmg"
+
+[version_source]
+type = "regex"
+url = "https://dl.massive.io/latest-mac.yml"
+pattern = "version:\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1
+download_url_template = "https://dl.massive.io/masv-{version}-universal.dmg"

@@ -1,0 +1,23 @@
+id = "nweasecuretestingbrowser"
+name = "NWEA Secure Testing Browser"
+bundle_id = "org.nwea.stb.client"
+install_path = "/Applications/NWEA Secure Testing Browser.app"
+installer_type = "dmg"
+expected_team_id = "SRTXZJ7SQ3"
+vendor = "NWEA"
+homepage_url = "https://www.nwea.org/"
+category = "browser"
+tags = ["browser", "education", "testing"]
+channel = "stable"
+
+sha256_universal = "a573dd7d0dd023d85371b96c712ca7b55998c2702148f2bb336cb306532d43fa"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nweasecuretestingbrowser.png"
+logo_sha256 = "62d063c68dd58243ecca360545512e356fa8dc5a4d55f096de1ace2c2662cd04"
+[download_url]
+universal = "https://cdn.nwea.org/docs/NWEA-Secure-Testing-Browser-Mac.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "5.6.1.4"

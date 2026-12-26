@@ -1,0 +1,23 @@
+id = "meistertask"
+name = "MeisterTask"
+bundle_id = "com.meisterlabs.meistertask.desktop"
+install_path = "/Applications/MeisterTask.app"
+installer_type = "dmg"
+expected_team_id = "4MX957DLH9"
+vendor = "MeisterLabs"
+homepage_url = "https://www.meistertask.com/"
+category = "productivity"
+tags = ["productivity", "task-management"]
+channel = "stable"
+
+sha256_universal = "8c2761ee89155b9f2b865b5d2771ff2b698a0e6b81fea4b9254aba6a2f2292ee"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meistertask.png"
+logo_sha256 = "a7193f6dba81fa6d28d2362a55f714ae3b32e07e18052d2d03f8b4556f0d800c"
+[download_url]
+universal = "https://www.meistertask.com/files/MeisterTask_osx.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.0.10"

@@ -1,0 +1,27 @@
+id = "mist-cli"
+name = "Mist-CLI"
+bundle_id = "com.ninxsoft.pkg.mist-cli"
+install_path = "/usr/local/bin/mist"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.ninxsoft.pkg.mist-cli"]
+expected_team_id = "7K3HVCLV7Z"
+vendor = "Nindi Gill"
+homepage_url = "https://github.com/ninxsoft/mist-cli"
+category = "utility"
+tags = ["utility", "cli", "mac-management"]
+channel = "stable"
+
+sha256_universal = "ad4200e342535e7744ed6db04226b28403fd44f4d031e255f1de8d532fc89a69"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mist-cli.png"
+logo_sha256 = "0130ec44187c32259a82c5b21c4c7c392e84cded1c07ecdc77b278b6074c94ac"
+[download_url]
+universal = "https://github.com/ninxsoft/mist-cli/releases/download/v2.3/mist-cli.2.3.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/ninxsoft/mist-cli/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true

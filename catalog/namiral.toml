@@ -1,0 +1,23 @@
+id = "namiral"
+name = "Namirial Sign"
+bundle_id = "com.namirial.namirialsign"
+install_path = "/Applications/Namirial Sign.app"
+installer_type = "dmg"
+expected_team_id = "V7PV54FASQ"
+vendor = "Namirial"
+homepage_url = "https://www.namirial.com/"
+category = "productivity"
+tags = ["productivity", "e-signature", "documents"]
+channel = "stable"
+
+sha256_universal = "3e8daa3ba95c7c978adee37c8d1f48fd800fb07d8ed23586028df6a173fce3dc"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/namiral.png"
+logo_sha256 = "1cd1dc9bb22c1b1a4c912c2362adb0c266de234c16b08c6317f8a75afa430d2f"
+[download_url]
+universal = "https://sign-be.namirial.app/download/macos"
+
+[version_source]
+type = "redirect_header"
+url = "https://sign-be.namirial.app/download/macos"

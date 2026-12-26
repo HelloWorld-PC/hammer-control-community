@@ -1,0 +1,27 @@
+id = "shutterencoder"
+name = "Shutter Encoder"
+bundle_id = "com.paulpacifico.shutterencoder"
+install_path = "/Applications/Shutter Encoder.app"
+installer_type = "pkg"
+expected_team_id = "LZ28YRG3Q4"
+vendor = "Paul Pacifico"
+homepage_url = "https://www.shutterencoder.com/"
+category = "utility"
+tags = ["utility", "video", "encoding"]
+channel = "stable"
+pkg_receipt_id = "com.paulpacifico.shutterencoder"
+
+sha256_universal = "891e67663c3f40bff9f3dd4efb874897363d2cae51f8ce45c8d222639d0702c0"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/shutterencoder.png"
+logo_sha256 = "26d9f1d9537ab06979b6871310bba78b261f258f4a19c9470e59ed8d7cb8914e"
+[download_url]
+universal = "https://www.shutterencoder.com/Shutter%20Encoder%2020.6%20Apple%20Silicon.pkg"
+
+[version_source]
+type = "regex"
+url = "https://www.shutterencoder.com/"
+pattern = "sdc-meta-version\">([0-9]+(?:\\.[0-9]+)+)"
+group = 1
+download_url_template = "https://www.shutterencoder.com/Shutter%20Encoder%20{version}%20Apple%20Silicon.pkg"

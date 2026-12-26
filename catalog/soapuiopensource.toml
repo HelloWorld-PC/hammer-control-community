@@ -1,0 +1,25 @@
+id = "soapuiopensource"
+name = "SoapUI"
+bundle_id = "com.install4j.5517-2803-0637-4585.7979"
+install_path = "/Applications/SoapUI-5.10.1.app"
+installer_type = "dmg"
+expected_team_id = "HVA5GNL2LF"
+vendor = "SmartBear"
+homepage_url = "https://www.soapui.org/"
+category = "developer_tool"
+tags = ["developer-tools", "api-testing", "soap", "rest"]
+channel = "stable"
+
+sha256_arm64 = "f106c827cea60d53ab56661c4289a10ec284fc947359c15def431a2afd992c01"
+sha256_x86_64 = "db85014a40e46623e8fb6ff986ba0768df4aee6f95ba7444c7326a42171c6848"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soapuiopensource.png"
+logo_sha256 = "855320a9b65a71941d3f4f8ac44efd20d3ff05a5666e7990403b022d78532f0e"
+[download_url]
+arm64 = "https://dl.eviware.com/soapuios/5.10.1/SoapUI-arm64-5.10.1.dmg"
+x86_64 = "https://dl.eviware.com/soapuios/5.10.1/SoapUI-x64-5.10.1.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "5.10.1"

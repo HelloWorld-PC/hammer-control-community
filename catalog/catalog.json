@@ -35328,6 +35328,37 @@
         "last_verified_at": "2026-12-21"
       },
       {
+        "id": "screencloudplayer",
+        "name": "ScreenCloud Player",
+        "bundle_id": "com.electron.screencloud-player",
+        "install_path": "/Applications/ScreenCloud Player.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "3.13.1"
+        },
+        "download_url": {
+          "arm64": "https://release.screen.cloud/player/desktop/channel/stable/scplayer_darwin_arm64.dmg",
+          "x86_64": "https://release.screen.cloud/player/desktop/channel/stable/scplayer_darwin_x64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "3C4F953K6P",
+        "sha256_arm64": "d012ff78093f4b0ff904da9add5fda5a718ef5cd932839ab882745368d1c941f",
+        "sha256_x86_64": "2e2720566ebd6bf486ab6fb8fae305cc260f80ac0b73bb8d0108318cac77ae4b",
+        "blocking_processes": [],
+        "vendor": "ScreenCloud",
+        "homepage_url": "https://screencloud.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/screencloudplayer.png",
+        "logo_sha256": "318bccc3433e04947dcefc7c3eb5aecd702758785ca9e885a6617cabd06e3597",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "digital-signage",
+          "player"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "screenflick",
         "name": "Screenflick",
         "bundle_id": "com.araeliumgroup.screenflick",
@@ -36841,6 +36872,38 @@
         "last_verified_at": "2026-12-26"
       },
       {
+        "id": "soapuiopensource",
+        "name": "SoapUI",
+        "bundle_id": "com.install4j.5517-2803-0637-4585.7979",
+        "install_path": "/Applications/SoapUI-5.10.1.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "5.10.1"
+        },
+        "download_url": {
+          "arm64": "https://dl.eviware.com/soapuios/5.10.1/SoapUI-arm64-5.10.1.dmg",
+          "x86_64": "https://dl.eviware.com/soapuios/5.10.1/SoapUI-x64-5.10.1.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "HVA5GNL2LF",
+        "sha256_arm64": "f106c827cea60d53ab56661c4289a10ec284fc947359c15def431a2afd992c01",
+        "sha256_x86_64": "db85014a40e46623e8fb6ff986ba0768df4aee6f95ba7444c7326a42171c6848",
+        "blocking_processes": [],
+        "vendor": "SmartBear",
+        "homepage_url": "https://www.soapui.org/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soapuiopensource.png",
+        "logo_sha256": "855320a9b65a71941d3f4f8ac44efd20d3ff05a5666e7990403b022d78532f0e",
+        "category": "developer_tool",
+        "tags": [
+          "developer-tools",
+          "api-testing",
+          "soap",
+          "rest"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "sococo",
         "name": "Sococo",
         "bundle_id": "com.electron.sococo",
@@ -37777,6 +37840,126 @@
           "communication",
           "collaboration",
           "chat"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "starface10x",
+        "name": "STARFACE 10",
+        "bundle_id": "de.starface.STARFACE-Client",
+        "install_path": "/Applications/STARFACE.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1789"
+        },
+        "download_url": {
+          "universal": "https://www.starface-cdn.de/starface/clients/mac/STARFACE_10.0.0_1789_d191cf7.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Q965D3UXEW",
+        "installed_version_key": "bundle",
+        "sha256_universal": "e46a2055a2e126d34194777378716ef438542144fd48898447a762a2304108cd",
+        "blocking_processes": [],
+        "vendor": "STARFACE",
+        "homepage_url": "https://www.starface.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/starface10x.png",
+        "logo_sha256": "08320ce1252b8dd123064fa37674c0118cab8e8b438cddc2730915fdab9e6e62",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "voip",
+          "softphone"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "starface11x",
+        "name": "STARFACE 11",
+        "bundle_id": "de.starface.STARFACE-Client",
+        "install_path": "/Applications/STARFACE.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1913"
+        },
+        "download_url": {
+          "universal": "https://www.starface-cdn.de/starface/clients/mac/STARFACE_11.0.0_1913_0afd74f.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Q965D3UXEW",
+        "installed_version_key": "bundle",
+        "sha256_universal": "873b04f5303d62a157c4109dcf61a936baf7ad9e236008468ffabee912fd261b",
+        "blocking_processes": [],
+        "vendor": "STARFACE",
+        "homepage_url": "https://www.starface.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/starface11x.png",
+        "logo_sha256": "08320ce1252b8dd123064fa37674c0118cab8e8b438cddc2730915fdab9e6e62",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "voip",
+          "softphone"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "starface90x",
+        "name": "STARFACE 9.0",
+        "bundle_id": "de.starface.STARFACE-Client",
+        "install_path": "/Applications/STARFACE.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1181"
+        },
+        "download_url": {
+          "universal": "https://www.starface-cdn.de/starface/clients/mac/STARFACE_9.0.1_1181_1f18d85.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Q965D3UXEW",
+        "installed_version_key": "bundle",
+        "sha256_universal": "0aefd2b6fff59bfc9bef4106ba5737c48c55f145b87da5f70b8e5a72593e9065",
+        "blocking_processes": [],
+        "vendor": "STARFACE",
+        "homepage_url": "https://www.starface.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/starface90x.png",
+        "logo_sha256": "e2d943fc1df644c51d2b1f61bd244acf11d7cde7983c1f616a95793bcdf4c895",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "voip",
+          "softphone"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
+        "id": "starface91x",
+        "name": "STARFACE 9.1",
+        "bundle_id": "de.starface.STARFACE-Client",
+        "install_path": "/Applications/STARFACE.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "1297"
+        },
+        "download_url": {
+          "universal": "https://www.starface-cdn.de/starface/clients/mac/STARFACE_9.1.0_1297_d67785e.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "Q965D3UXEW",
+        "installed_version_key": "bundle",
+        "sha256_universal": "902ac6a66bf1cda21e2c611ca86292179075f80b569fdeed08ec99bd047906b4",
+        "blocking_processes": [],
+        "vendor": "STARFACE",
+        "homepage_url": "https://www.starface.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/starface91x.png",
+        "logo_sha256": "f776b13eae01d656f00166da71e76e554d2f1ef2e415d0d7373a7815b70f57c1",
+        "category": "communication",
+        "tags": [
+          "communication",
+          "voip",
+          "softphone"
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-26"
@@ -40611,6 +40794,38 @@
         "last_verified_at": "2026-12-24"
       },
       {
+        "id": "topazgigapixel",
+        "name": "Topaz Gigapixel",
+        "bundle_id": "com.topazlabs.TopazGigapixel",
+        "install_path": "/Applications/Topaz Gigapixel.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/topaz-gigapixel.json",
+          "json_pointer": "/version",
+          "download_url_template": "https://downloads.topazlabs.com/deploy/TopazGigapixel/{version}/TopazGigapixel-{version}-arm64.pkg"
+        },
+        "download_url": {
+          "arm64": "https://downloads.topazlabs.com/deploy/TopazGigapixel/1.5.2/TopazGigapixel-1.5.2-arm64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "3G3JE37ZHF",
+        "sha256_arm64": "9a055c70a84c5636bf1cea609aeb6ccbb667d6abcf0d16f7a35e3295b0eac4e4",
+        "blocking_processes": [],
+        "vendor": "Topaz Labs",
+        "homepage_url": "https://www.topazlabs.com/gigapixel",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazgigapixel.png",
+        "logo_sha256": "de8f6054926421ee13e5bd889622cc247c452930eb1a320c3c6cf36282441ec7",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "photo-editing",
+          "video",
+          "ai"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "topazgigapixelai",
         "name": "Topaz Gigapixel AI",
         "bundle_id": "com.topazlabs.TopazGigapixelAI",
@@ -40640,6 +40855,38 @@
         "last_verified_at": "2026-12-22"
       },
       {
+        "id": "topazphoto",
+        "name": "Topaz Photo",
+        "bundle_id": "com.topazlabs.TopazPhoto",
+        "install_path": "/Applications/Topaz Photo.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/topaz-photo.json",
+          "json_pointer": "/version",
+          "download_url_template": "https://downloads.topazlabs.com/deploy/TopazPhoto/{version}/TopazPhoto-{version}-arm64.pkg"
+        },
+        "download_url": {
+          "arm64": "https://downloads.topazlabs.com/deploy/TopazPhoto/1.8.3/TopazPhoto-1.8.3-arm64.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "3G3JE37ZHF",
+        "sha256_arm64": "23aeeb44bbc16bbeedc1ae4364c7b607a9d0a5af97ea7138bfaff9a361bba195",
+        "blocking_processes": [],
+        "vendor": "Topaz Labs",
+        "homepage_url": "https://www.topazlabs.com/topaz-photo",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazphoto.png",
+        "logo_sha256": "c6fc685976a956db975b7d6fa8434b8cab432bb1d4b0500888b353dc2a1baa7a",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "photo-editing",
+          "video",
+          "ai"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "topazphotoai",
         "name": "Topaz Photo AI",
         "bundle_id": "com.topazlabs.TopazPhotoAI",
@@ -40667,6 +40914,38 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-22"
+      },
+      {
+        "id": "topazvideo",
+        "name": "Topaz Video",
+        "bundle_id": "com.topazlabs.Topaz-Video",
+        "install_path": "/Applications/Topaz Video.app",
+        "version_source": {
+          "type": "vendor_json",
+          "url": "https://formulae.brew.sh/api/cask/topaz-video.json",
+          "json_pointer": "/version",
+          "download_url_template": "https://downloads.topazlabs.com/deploy/TopazVideoStudio/{version}/TopazVideo-{version}.pkg"
+        },
+        "download_url": {
+          "universal": "https://downloads.topazlabs.com/deploy/TopazVideoStudio/1.8.0/TopazVideo-1.8.0.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "3G3JE37ZHF",
+        "sha256_universal": "d9917ae447498b50a166a825e71a37a1cbde5c48104658f804c0a1d780e047eb",
+        "blocking_processes": [],
+        "vendor": "Topaz Labs",
+        "homepage_url": "https://www.topazlabs.com/topaz-video",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazvideo.png",
+        "logo_sha256": "b258b8e880ebb07d8d11a7858c3eef7380174e3cdd25d3053947eab32d03c5fc",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "photo-editing",
+          "video",
+          "ai"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "topazvideoai",
@@ -41700,6 +41979,37 @@
         ],
         "channel": "stable",
         "last_verified_at": "2026-12-21"
+      },
+      {
+        "id": "unifiendpoint",
+        "name": "UniFi Endpoint",
+        "bundle_id": "com.ui.uid.standard-desktop",
+        "install_path": "/Applications/UniFi Endpoint.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "4.4.1"
+        },
+        "download_url": {
+          "universal": "https://fw-download.ubnt.com/data/uid-identity-standard-desktop-app/ff7d-macOS-4.4.1-04407979-c91f-5102-a99d-5697af241213.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "4P645293E8",
+        "sha256_universal": "ae20185f70fb88f7a48786808905f41ae20dcf413c15e38dab5c7224da0c6bc8",
+        "blocking_processes": [],
+        "vendor": "Ubiquiti",
+        "homepage_url": "https://www.ui.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/unifiendpoint.png",
+        "logo_sha256": "b90ba758d83ce8df16ee968af61d140b3b74ce2be7b4544e254ef16fa3239c30",
+        "category": "remote_access",
+        "tags": [
+          "security",
+          "network",
+          "vpn",
+          "unifi"
+        ],
+        "channel": "stable",
+        "pkg_receipt_id": "com.ui.uid.standard-desktop",
+        "last_verified_at": "2026-12-26"
       },
       {
         "id": "unity-hub",
@@ -43575,6 +43885,36 @@
         "last_verified_at": "2026-12-19"
       },
       {
+        "id": "wisenetwave",
+        "name": "Wisenet WAVE",
+        "bundle_id": "com.hanwhasecurity.wisenetwave2",
+        "install_path": "/Applications/Wisenet WAVE.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "42921"
+        },
+        "download_url": {
+          "arm64": "https://updates.wavevms.com/hanwha/42921/macos/wave-client-6.1.2.42921-macos_arm64.dmg"
+        },
+        "installer_type": "dmg",
+        "expected_team_id": "L6FE34GJWM",
+        "installed_version_key": "bundle",
+        "sha256_arm64": "ce9765ebec85be4916a173352894b6770291115504398f7b994c59a733a8b37c",
+        "blocking_processes": [],
+        "vendor": "Hanwha Vision",
+        "homepage_url": "https://www.wavevms.com/",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wisenetwave.png",
+        "logo_sha256": "89818b2fd81ee9ff159d6cef846fb85b4c861d39ca706db2c41f241ff2d48d0c",
+        "category": "utility",
+        "tags": [
+          "utility",
+          "video",
+          "surveillance"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "wispr-flow",
         "name": "Wispr Flow",
         "bundle_id": "com.electron.wispr-flow",
@@ -44915,6 +45255,39 @@
         "last_verified_at": "2026-12-22"
       },
       {
+        "id": "zoomvdiplugin",
+        "name": "ZoomVDI",
+        "bundle_id": "us.zoom.ZoomVDI",
+        "install_path": "/Applications/ZoomVDI.app",
+        "version_source": {
+          "type": "fixed_version",
+          "version": "7.2.10.27220"
+        },
+        "download_url": {
+          "universal": "https://zoom.us/download/vdi/7.2.10.27220/ZoomVDI_7.2.10.universal.pkg"
+        },
+        "installer_type": "pkg",
+        "expected_team_id": "BJ4HAAB9B3",
+        "installed_version_key": "bundle",
+        "sha256_universal": "8c50a8b73dc6ac72e08901ca8e90c4374ee66cd87a37b2785dbba22ca22d70f4",
+        "blocking_processes": [
+          "ZoomVDI",
+          "zoom.us"
+        ],
+        "vendor": "Zoom",
+        "homepage_url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063810",
+        "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoomvdiplugin.png",
+        "logo_sha256": "b3e0d0e3c128fdb14607f08b37cf1907eb5022ad191e7d9af06cb96e9330f7e0",
+        "category": "remote_access",
+        "tags": [
+          "utility",
+          "vdi",
+          "zoom"
+        ],
+        "channel": "stable",
+        "last_verified_at": "2026-12-26"
+      },
+      {
         "id": "zotero",
         "name": "Zotero",
         "bundle_id": "org.zotero.zotero",
@@ -45299,6 +45672,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-26T15:32:53.801486Z",
-  "ml_dsa_65": "fc1958c02b523bf527d69015371e162f0ab9660c1cc9935ebe130335e165324b92fbb80387744668c153d5d7935ce72620c32bf7d66f29234882e2da090b38b9260b31d79d0bbd9cf46648a0b68d78c10780515b620cb230e2595f705162fe0a9ad91aa715c073c832fc099985a645e2016d43316e72933b899d599e1d6261e5b72c469c3b7d9399614771f549621b6c291024a56c511256a3f7c7dd5ec686952aa0d982c20c1ac183534356dc145bbe227755d2fccc2a5e99d6c61fd0a3649940c0ec1e84c779db2e825262b4f42a644b6a482bef8302c3064ce721266ce47f611d82501f6239e4c1639d6a7570a85a4eff3cb8adade6977b5d026cfa942893156776ce6b094dd925ae0079c223720a056be1a62b0d18ec517674f0fbfcc73aafab372b9ded204dcd44c542656f2c9ffd557cf0c457114bca009ac42e497bd3e9a56b09cf1e3bbbc9f60297f338038ca71371254a77d88cfb7e484f8492a156a45c1db88a36b3d07b693513c379d80224b662b914d886d91ff7cd7e4db1709562d65123e1c85901e13a08583d474bc4b2b978eccf1210e0759667370a8466ceb16877ec3ca2b66574c5de2edd6728832260d2e1e55ae3df84d59fea735e7a85c0342cd4a4637264e13e545a23d01689a33e6acb25a00ca95501e3693f4ac4b94743fbe48ee10514c76f317639371e3ffbd10eed782c636c19ee8340427d0c8b6349645f8d3cb534da98151dab8aea942bfb26ba3ddfe601e38b75b2ee6887977e19d7c1bc86420584b800ca3f86a22df6178091a213e45d84618291b770bcaf0307d4d60ee3dce1d68fce145b7546f9b39d48cdc292666d2704f6f4b406829d64144acc89a4f76eb6732c2c0dfe83600a159282504f8b2872de4c4fd7c1e61ec1f6acf6c1027e4be327ffd88d3ba63b888f24556d8ab71849356bd9ce68692ee235f9a9df0209cd9c4881b5faa5ea02175709bd1474996174be66c79efe5a44778fc9576327b7a56b33b4c78c9218db58b017cfc90837ddfc87f0667ab7d96bbd5098bc911d3849d04e02658d0c47c430d79052904a142da2db85c6c683908a09fc0716dd181e557b3fd315d4f4809d8c72f9318ac78c18ec5b55a5f4d58cd4608856dc826aadc2784b672ecdca8aeea8883fc3823d6ac32660a2220a544babb633061c66c3f8949afe4c0db704904ad6ceb06f6c48a6ea06a32c30e2dcc892709a39f708756451b29838b738695df5799457e4532dcd43559a5f4c9e14c172097b48e726266045846567c3afde455f2cee25bdaba4107bfb63a8836b4c237865ce8057ec35fde49df1f06571166099e1cbc0e8ae924da55e67c06c14aa45f218088f2d4e87c36000a32d81c2d2a25fdcc0f64d265c9fb001b0c677ae29481bdcbd09760a4f5632288c9674776c5cd366c6c5118ed6fb15ce08755e79e7431a96d17ca7b8e7359f01f48a9a7c00fac27a00f33f735545ff8f73f224ecbd374f3c1545d946833cd4757a656d4ff6093d8321196eb22ce8d4abf317febf950e2aec165147f83dcc773d19aef83565a8b4f10c967615fe8282ff9c58a8804678319de4d7677e0c404257c6bdeac4c60df23784fe896f8908de3129a0fe109c1c5591a12c4cd9d386c1dfde5ee7388b913d1bbcb7a7f62a865125c7bcc26b59ba7c6f68e16f3f6704cd5ca9b32f9d4feab75659f7f1d3027e4e45e054eb77784736d87078b3aad0adede63e3d74e6d2e96a9914126f665d310acc6513adcdb8a6ade46a438a2c76f4368fcb4e4d7b2190ae32889873559a9b93ad8c9e2bcee31f9fbb0764c11db3ac6f6e761fc363eecd6db53b91c41a0bfb6c3612fba4f251189546eb045129750eedfedda70690dd6d83a343290136484d6a7af6e948970e34ca25d9e03dd7e71aa0b1fed2f6aafd4972701897efa07ba66207ac046b804746275fd07f5078af27a7ff359b07e1cea6732d65fb371e48b1f056e5b98e02c8246624d188261ddab4fdfcb071e122fdbec2f101ffa151c087aeca49193f53dc03ebdccba4e6b48819ff61230b61e59cd30e7e662db310439b1dbe05eada61ea824f0be160cd3329de74fa094288e085937a199541bae07aeaf10ca1c95b865bf87d5725e9cc2cd5e6e352f1d4a196c0cf69286cecb25dfad49e3d75a1ecd9b0fb60ad14772b07f844650f954b4ffb63fff2a0ad9673c904661567b4f73c25d63dd2c1205b827c471474c99c6d9025afc8926a119c5b92f3fc7ad98dcaa7c72e0046684a7699e39ae5d1b79636b8c3bf7d3267493bd035d9a50d8cb4b4ef3d9ac0eb9c16dec96dd8f584d5886c2993eb5bdb6501c85e07838c3f3f04798b9d0951feb5180c1a54fc9b83f14a2dd8e7e1ee5d7826288a5c2e89237ae58479029333acb1909643a778de1c52ea242f6c714743c38ca44ba75582cf8e16a004753d0664598e898cce4711c05a82bd1439f99517db9bffe3d5d095069d39a53e6e1dd0aaf3ee87954b350f3476c3dd83a612849dae9991ccbde7146bf3a1718ed94ad2df112ff74cbd13e671301ea6f5712d4af88607a11eef1120784cf27ebc10af2b714876731a2966f3dd2c85ee21a1b86e45b83915427feecffdc4437aace34eff3d337ade420884ff59e83d74c101002f703b2e0d10642433b344880bf6eb838df8890327eecee101633f35c5bd8da7c2f00cbd66f8683a5aa45d10cdbcdb9fb66691002376abde6fb513ddf6c5ac292e5580031b65f61fa7b478919c72b3def2f617851ed549f84aa1586026d53c30704b2c52e6360b8184ed806a7ef87214ee2d73c97f6ce0422f5d2a23cc2b1f826fae17ef5f2140bd60f93b56391da5ce7b8f67fc0595baa6676cf39bc3e9618b51ccfec322cb2759960557eb4e5641bed3866c23313969c3d3f67f611f773e5b78a6db88e802f3454c19897140008e9478bcc8c4d2a29d59a9347ca3f68596e8a13f5882bcfefb6ea3e9d19eb74b6bcb941b86fac8d76dffb6f59cbb6067ce88da6fd5f356f97b38dc4a6734d9f84cf73ef3d5b8b546d00d7d552c6adff8debe3bd1ecabd70203af14d470f4e25ddef671a9618622e40cde1d65ae6086f5ec8a6e70dce6193c867f9133f5982120edcf2cf11b5e4015e7c29312c474eabf33e1a5f699801cdc4e473b7387dcf2590fe43a254faf67b25343a960a6153f4e95a981a8d3f39f7bda60d714d2ab8b3c16f5399b6253f5b14689a552822bcbf412994eb3339ee7ee3e79a0bcb1b25a31035b61e7b3d75cc1fca4065b74873026dd5ce85202787be2c9ae2604b5e068ec4dc56b3b2be04fa987bac25c7112c2552f514c8ba1f6d5ccdec17654ac4f16070f81f4420c6d34c6bf0b642a57f937a66e9e6a25f4db2f4bcaca245c47bc8d9b2cab6846b51bc6b48b73bd1ae047f3873b6ac78a6ac1c04eba4d14e02e506a78297b0d509b39dcf49b953f41b86a1a676c3e6fb3b4f853a767d17258c13604d71c4a0ed427e19023d9bd7b311035f8b5ae1c3ead5e3cb57d47499ef3487f0c240113113d89c485108a8ecaff9969d09cf6565057b4050c639d716b463e5d63cfcf5c26ff54bb9f742fe3a730a91a7cd116e5d92ae3e0a9552e98d167ec32ab7294aef1616c157239a4f4b0a28e232fefa97185e2eafb5bf83711b37166e378ffc43d41269f660baef2b4413560d3161aa7f31a3e56cfb77bfab41c86aaf84ae1fd32b435f4610dbc1899518f2e55c12aba75ff07b8205e29b09575081c0933365f090242a21a5b489a50cdb1518ba47b02eaa15d82681a33af9f131c4e9162a4c29bd6e7523c401afea5565fe93c6455843ce8ea9b3cb72518e132ca700919610171fa0e2676e8d2df49114e7c8a4cffdac1755e82df7703ae654c0419d8e80fea104110fc0484f9c7a6dd1f146da52f7769bd5bab5104cc71f983999993975a893bafa65183d1458cace0a8aaca133cd3df5f274e87e3d962f7bbf2df374e31ed83ffaaf7ceb1a6ad9cf8e21b9508057875426bc869477ad5ec6972f99f39327dd5b008c0756bda807faad34419b405dbad5b56360f69e86d7ef79cc89384d7740de75fa9320127f7bec0937d46681988291ca738161ad56744bd0de235511e21d05478ba97bf77ecbb08a7ae5f3b95e8c8dcb4d1036c5aa04791c94cbdc68aa9e2c96d78a42263e988cb2c826f90184a0f9891c26732013e2b52869f525e6deffe8ba3be6e731fae4b53c24b2e2e30f7f0d3354e6146cd110578dd5589c818e5bbe95419900ea8eacc2c0da99c3fa9e946bf583bfc123581c65ce74dc9f1a658865c75d569d0b1dfb589705731baeb1ece60e0c738130fd164844eda9781b11ecb1a075fdcfb82934338082648d09a18188e4fcd4afb80dde839e1b6365004ade499a0a24b49ad41cc2d288c64f0bd3faf2bf0c868c96cd4f28a84f60000211028bfcc051a9245791204aae5276a04f794a561d73122682325313655e4b86ff82ee42c6f74df6d81bb1a84fbb6212e36a18d3018d468d50341764927d1a8844680853e58df6e4dfc1eaff76dad0f391a9c03049c01ef88bdda441fc9e4efbf092c05f527715459d87b495c6406a0840cdd08d72879ccd146c5e224343a69c51e23313f64d00f4b5293afe6fb2a555e73d60000000000000000000000000000000000000000000000000004070c12191e"
+  "generated_at": "2026-12-26T19:03:57.288307Z",
+  "ml_dsa_65": "3f133dc6b3e2f77796d98ed36f61841c6a9da6928f45f71903b9f262d88422350278f32737feff91b88832d91677af067a466c882ef7d89c876485d4a93f4d7ef45b82b42abf4b16ed0a954a9ddc0fff6d047b13569ddd4f1d3a79d4574bba634743f2f6f10542fce2f29466d0f49a5e9e4ba591d2a91940e0ea974f8ecd4f894db0fcf47d0afe56b1140390a68857c2e8e80925edbcd35713783b21f541084e91c52c5e21f16e810b5acbeb2661780da32ae7dd4ec3f8a96814ddea01ab7636ad5d050b41a1f5ad6619892703dd06e83e6cf8bb9f489ff6c1600e62980c24440250e3d547c56492713382a030f644db8c162567960dba4d54d045256820bbea345c6b5d1fb94ae4c19b531d7ceba9767a92c9ee030d3dc7403ddf5b7c6481e612dacc25cf450794fb01fccefe2f402838befe80379a6c4beeb12cad3efbd6799524a44be2e8c3cd91b5e5ce87e7276b276f66d80338e501a33d82818a31663c627c5891e22e30fb8a50ed118d8cf04d973c23c5ef9596d513faf65bab144668b9073dfde408e87fa30760865cdd0fdc339f68077e372b75a1f586ef033e836424cebe494ef566d876e48f74dc8ef176b1c1511b569fd36a644a8f3b99f4dc8f0d47dfa11c92c91c8cdc1ca327d804e22ecdd20afa74ff098c81d653ef9077370343e0f4f23a9aa1ffdf2d55ed9105a48d6e78dc8b5bd0bb65ebd4ad210f68cdf55b4a6c4bb0299f1ce1c42d20ef39d520432e908a175639681b499b062ec5e48b38e392dffd7b9015856df98fbe4ffe8a490410d0fca08078d1e102f43734672d37b3122d4c939105f64084b229d63fbb9c64527919e73e9155fd2bf8874e9add99e47f29aec1b1f7f33871bf5546113b70da06e1a3d05337e530d65814716248d2f56fdfddc79f351c36e17cf1e6e8d8edf279d0b8704915d8445aa2ff754c379d0afb6fe922c097da8bf9a02f9646f465be5e28dd3798b0726b684b3ea25da813a196577245b431a548c44c174243077a19720e30930cd0a41925a67ca6121adb0d9d3374d4e844b690001a71b0dfd31fc724f2f20b3dc6dc7b70fd9058137a092385967a09010ab90e909cba1c10c91b7e1495a86db05d7c8112b38431e4badb81e1acdc3b60b8a8dd9cfecc80289d0d576b06fac1dfa5e7252fbb839a5a9a8f8ef408698d499105f7b018692d8d3ed1acfa16b6ab9efc6475a71c57818e8b77ebd18e85e89e049b6a4846dc9cf0164f72e61d08e183d36b953fb3fbcf00956ede30fbcb58dd58b580865980d9416bf825a9de6e6d3b03ad824c5e0994a611e93558b99728dcd2b27025dc540afdbbe2729cf8b97798ce3ae08de78162d4795bfaa2c3120f1c8cb32374e6526cf50326d0ffd8ac4b23d4c3bc3cac42e78a5240fed996955155e0b3b0fdc9c1a506d7afe022c3dcb1be2039eeb9b5fd13075369f9bbc90e2ded789e02ecc30189e6e2167d7a709988cb7692e7ebda347524a717cdfdead2f4d595a81e69ec3671cd07d266ceb073077364d487b9f04b39d13796766045c64c6489b2583bcf53ea266a7618c3a63e5c56b683466a8804fcaf704663f78716aaba099acb409df977c492e99f6868957a2bbcffec8af28511657040d92573b6be02bc9f1b4571249e71a213df62bb124cab98af28b9141e2383f24bd0eeca6145c8732a28bed94ee6cf3effd67a49caa835179030ce28f96c169d7d016f41b2d9a7d6ea2c18930f919af729c143bc36042d34eee7c61436a7c2ae25d74dcafb14f441d3c24c082258c846aa4b4aa0398e033f6e1efd363c99288be2564d12257032886b631cff53bb61e59cb92d9f6a9482794f957a27159f3266fa24a8d961bd400baad8473396cbb7b13f341dce80f48a46f76a21747536ec35058401f677e02540598a521047f72f52c7b9692310d7c1552746e387fb0950337cd601d204a0d8b5e65974553673d0dd4d1bb3f4e771806177595f118ec4c53cd07646cfa5044c4652eaa78473697b88faedd7f88be5a4e8e92897ab452a6dc9a4c68b23ecc3f09069eecead8398fdb99b07698a7a8ecd498a77e53d6e35e197844b81701803dea8cb585a9801bdd0580b623104d01b05d10180464b4f26668419a199e243d18a3937f51f8be9243c2545f1bf12ee2b07722f9cd7a7253d655fa7352e93ee9f15a1937e587aa9c428d06fa72146ecf70a39affe4902a745dcd766ddce404e222aa9efd0bb5fa6f696babc715075ddd0c33282305aaa210a79d64c9801dd5e4b75a7805e6d943e244db16cd798152e6a44388222dd4b822e9115fc0a1b64bf6dbe9c3018b2b96cf9b93dc04b2a0c3c90f24c7ef4697687a09eacb5ccf0aff811a5c5019286f1f7d7f8ff15fd506cae58889f5940e2d3d065a1e8228cdb026a190f8e93259c40d56dee975427bab8691c89dc8a26713134a41ccd54e74bee3e3dbeb49f243eeb42b1b927ac21194f878e721d85bd6c7ce2795c0d69296e9f9710dce0f4c991c802e2d3293a55e1f7b38cea634262cf94a3edd000c52abe54f3425be2101acfaaf559fcad374f97f2b41318789e8605869ca9d2063d1426f7c9fd6cc41f71d2c9dfd2c39ec7afa0ef446bc8043af84e741da60c6d8fad8bf6f691c768796f7b81970dfad32e3e93747fec5b45e8e9fd8cb11874f50b9c47ec18fb08697c9bd393b744f60ba80d97805eec4ce02eccaf74973de59c63ba9ac253208bd033ca2c4b8a8759c2ffd16e336b6fe940d18ecb17f3273253a66798d3206ac2e506adffe02f11ea66a735553f6d11c57fcb6f9e1dbc63c65ea32d0acc6dd83e4acee36cb38ddbc7710bf58d265b1a4c2996d79bdd3e9395ca434e2fae85e6b71575f7b29c9ba77e0a5a2375f0bf74a3b03aa9caa2ee19221c2c3007e75e9f238e642ea1eeb040d222a317328b6fd065624db289fc3976dff218ffe215eebbdb2401a148eb74931f9b295e63603915d7d9997614f698b33ff4e85ac0ae979a87cd471404ad76bed164c13af9828b7e35fdf58b5b19706dce1003a415639d26e0998690aa9f08c7ebc2d8ec8af8474ec9c03a6a2fbd83bb587aea43b38ce8a65abbf39152de8d28ed7845a559fae5254005d570be2af2eee73b09e962557fc4ccf4086a1451b160bc3a5f9e796263b5b676489a4ca312e0792d6d4dee8dcddaee54623d62b4895a352a18a1417c0547ad58b7f41b4f624516d9b531c052dde54a7301dc5d12290a7fee23a82a7706f3090bf0e188bfe7b0f0f90487e1988849833943439f3e4becb94c6ecd677d57902376ad09f3ce530ba8a4af883cf9fc563c3a68b461ef4719226ec29efd29ee7144310697025272d838f8a1ab99e48c60c99ab795c9320026a5fcdb95cbf425bfeb74b221e05992ea28e92537a9a99b43f1a34099a707988be626168cf30f60658036f4957e45a2ddb017ad7a175729f3ec97903fa9c1f61e4cf49f1ca3ac9ca71bad80fe0e253575ea4be41bd9ee0973040ac1b999356ad7d8e0b3ef1d6bab1e4382cbf6aa969e5176b5a31deff086b33cac7cf3d816c607799ab58b9ee6c7a868864b912026d05542c02c174779f25432e8b099f11320469bb81cbe01c10597d83059feb4fa0c382e68b6ef9b6f842ce843bd75c857c50b9442c11479d34d239f4bbfc337dc210424c7f0135ab324f629c2cdc3fcf779aa361f08424fce25c158bf4e18bf415607e97c7f5749530729fb8226e442687d5ed6f2e2b547ede2e392be8397ae1dfe7c0f9ab6cc2c81b1a4cca816b334c0fa3c589f911d646d8151d2a67f83a6a7b8d84a6ab3e4a42b57bd2343856ee6f75bb86f2aff1c3325891ace4fd5828e6eba1d90ad008599740c53135d88bffc6ffa3f223a124a8fd8883c96e5a04e1f3dc30b6110b0053751dd686afc5315e655625ba088d283fc1799579db0f08ecd492b88b140aa59b192652baf0940eb03639948c70a5b483734655492551452f9d78fc02d4b23963a860003269fd4b56c01c4b9bb934475e118b1daf83c136b9c17365584fcf267bad19b5b9843d7c081e3f136badff205b1f88ce1667579692f4d04bbacd6dd764a088a0fde6ee0be846fccb84fc6425deb72d8f0d59acae3b12529af98d7bd9c717e6a8d37cf33ede7dcea0e08ceef1b65ca989a5bfa46e1e09cf09a629931f2c8c227ff14251a5dc6473d81f256a1d26f8e4f786304243e8b2636aa86d68f10917bfbbaa75fd91f95a7ec3dbb51c946ebcd4620dea4fe62c72eb782dfe09d575cf7ae71acadaa2c2658a31ac8a598bf3bf18b0c17b13faf2a43daabd4e9261cfe14c569a698c03764f4f20fb057c07cfed44431c4271075a3702a43e85e4db3dc4cad96c5c75f3acb51da20d8ef09c2f1abe085611b2bd9fdd93878b4227a109e1197caab81c4f64e1eb951b4e20f27094234a1e53c6dd9771fc9f2824e440362dcdbe1823f8e8f94f3101d5ef55bf5a534aab88fe9dacb6fd825794bbba6d432b9d4f03868d3847dbc8248875ef599aa9848513a69254ffe55b47e516508ca4bc7e6e5f6f35161892e3471de2865b87aa2e6ba13a0f095ffcc53ae0fe5784479b6235f2edb61eac8c838d13105132d778fb8c9124e7f82c0203049acb5cbeb6b87ff7b971fa0c500000000000000000000000000000000000000000000000000000000070c1316181b"
 }

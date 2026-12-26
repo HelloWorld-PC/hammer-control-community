@@ -1,0 +1,24 @@
+id = "wisenetwave"
+name = "Wisenet WAVE"
+bundle_id = "com.hanwhasecurity.wisenetwave2"
+install_path = "/Applications/Wisenet WAVE.app"
+installer_type = "dmg"
+installed_version_key = "bundle"
+expected_team_id = "L6FE34GJWM"
+vendor = "Hanwha Vision"
+homepage_url = "https://www.wavevms.com/"
+category = "utility"
+tags = ["utility", "video", "surveillance"]
+channel = "stable"
+
+sha256_arm64 = "ce9765ebec85be4916a173352894b6770291115504398f7b994c59a733a8b37c"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/wisenetwave.png"
+logo_sha256 = "89818b2fd81ee9ff159d6cef846fb85b4c861d39ca706db2c41f241ff2d48d0c"
+[download_url]
+arm64 = "https://updates.wavevms.com/hanwha/42921/macos/wave-client-6.1.2.42921-macos_arm64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "42921"

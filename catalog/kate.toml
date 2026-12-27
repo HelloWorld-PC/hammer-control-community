@@ -11,12 +11,12 @@ category = "developer_tool"
 tags = ["developer-tools", "editor"]
 channel = "stable"
 
-sha256_arm64 = "bcd0434a9b54654b17443ebb578fe905447e78bfd89429cd85a0a8a1013a445f"
-last_verified_at = "2026-12-21"
+sha256_arm64 = "169283038dfa342cd75a6cf811b911e2175608d3271fc62e9e9f1d1adb62b39d"
+last_verified_at = "2026-12-27"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kate.png"
 logo_sha256 = "1cb7d8913fbdb9115361d1172fa486de11e61819bbc483723ebd4b0c18d71be3"
 [download_url]
-arm64 = "https://cdn.kde.org/ci-builds/utilities/kate/release-26.12/macos-arm64/kate-release_26.12-13186-macos-clang-arm64.dmg"
+arm64 = "https://cdn.kde.org/ci-builds/utilities/kate/release-26.12/macos-arm64/kate-release_26.12-13266-macos-clang-arm64.dmg"
 
 [version_source]
 type = "vendor_json"

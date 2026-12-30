@@ -14,7 +14,7 @@ sha256_universal = "8c2761ee89155b9f2b865b5d2771ff2b698a0e6b81fea4b9254aba6a2f22
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meistertask.png"
-logo_sha256 = "a7193f6dba81fa6d28d2362a55f714ae3b32e07e18052d2d03f8b4556f0d800c"
+logo_sha256 = "f0b9626245ced9ec35171b96df607ad3d1ef8834589be9fdaa2ae781b688c3fd"
 [download_url]
 universal = "https://www.meistertask.com/files/MeisterTask_osx.dmg"
 

@@ -16,7 +16,7 @@ sha256_universal = "5aaaaae58edadb0ea43aad4a5179103627064b7573fabdcaabbc7a1db123
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soundly-placeit.png"
-logo_sha256 = "49d642833eabc97672813dc787b537fed8a801023fefcd3238a7981efe035cb2"
+logo_sha256 = "8bdadaa39be7378d7ebebbfb80325b2763d89120222d5f10f8ea0857d1dca0b0"
 [download_url]
 universal = "https://storage.googleapis.com/soundly-plugins/Placeit.pkg"
 

@@ -13,7 +13,7 @@ sha256_universal = "c46b9a5abac555a427d5e1a6fab11577495c4fd5dbc536ff001b80166170
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/brosix.png"
-logo_sha256 = "24d60bd3b3e15364011f1f8117f86e434b5e1d1585a1419653b15ac8acff755a"
+logo_sha256 = "dc6fcdf68f4640a1a213e185a3f7f5f837b769d4fbcb442c900590739cbe5cd6"
 [download_url]
 universal = "https://downloads.brosix.com/builds/official/Brosix.pkg"
 

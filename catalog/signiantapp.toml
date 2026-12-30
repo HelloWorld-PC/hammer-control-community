@@ -14,7 +14,7 @@ sha256_universal = "f419a2f310314285d7056f54dcd61ff43d70bd72a9aadd028e4e7188522d
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/signiantapp.png"
-logo_sha256 = "652db487e9a67dc41fe8c1b464e105ebe5eee99a4c0eaa4a32f615a1875d54f9"
+logo_sha256 = "72069b2ff77ed30c2fffde57cf58d9b9a49ecb92670d8533dcdb737311c78325"
 [download_url]
 universal = "https://updates.signiant.com/signiant_app/Signiant_App_1.5.1821.dmg"
 

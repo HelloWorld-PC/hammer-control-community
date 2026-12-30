@@ -16,7 +16,7 @@ sha256_universal = "7e67a3c96c0f951b059ee434c6d03e1acc6bf30fe056a2b86781aab58d09
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubikeymanager.png"
-logo_sha256 = "b2a46dea378b494f71dc04ffc0278ec1dce730121b27ef87c8ba6e1045079c4b"
+logo_sha256 = "30ad1bb4484ef339e3aa9a3fff525c13595a42f794cc5b15749232319ec79926"
 [download_url]
 universal = "https://github.com/Yubico/yubikey-manager/releases/download/5.9.2/yubikey-manager-5.9.2-mac.pkg"
 

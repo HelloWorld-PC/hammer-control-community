@@ -15,7 +15,7 @@ sha256_universal = "d2250bb935b787ba3c0bad46858c7799c1f00b7db014d31ea07d8df57321
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/installomator_theile.png"
-logo_sha256 = "0fc48242562804f7d6d2beb4918aadd146794bfa36365ad160da4420e17ff34e"
+logo_sha256 = "8e2008594356a313e405b2bc7a5b1b024840023bbec260abfeb48a800a470a22"
 [download_url]
 universal = "https://github.com/Installomator/Installomator/releases/download/v10.10/Installomator-10.10.pkg"
 

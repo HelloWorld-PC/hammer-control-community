@@ -16,7 +16,7 @@ sha256_universal = "8ed98a0001480f5a191b3e2affc2ebed7bb09ef7486b8bd26af277f2f958
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/snowflakeodbc.png"
-logo_sha256 = "c00814efbc5b380ce2c2c2f322bdabad77a6432651583a7ac5c63dd1fab5803d"
+logo_sha256 = "457f2188a5996d531d696a579dc6928a7915b6a5f4ce68e4dcc5f965caabbce7"
 [download_url]
 universal = "https://sfc-repo.snowflakecomputing.com/odbc/macuniversal/4.5.0/snowflake-odbc-4.5.0.universal.dmg"
 

@@ -28,6 +28,9 @@ BASE_URL = (
     "catalog/logos"
 )
 SIZE = 256
+TILE_MARGIN = 26
+TILE_SIZE = SIZE - TILE_MARGIN * 2
+TILE_RADIUS = round(TILE_SIZE * 0.2237)
 PALETTE = [
     "#0f172a",
     "#1e3a8a",
@@ -68,14 +71,14 @@ def color_for(app_id: str) -> str:
 
 
 def font_size(text: str) -> int:
-    return {1: 124, 2: 104, 3: 80}.get(len(text), 68)
+    return {1: 104, 2: 88, 3: 68}.get(len(text), 58)
 
 
 def svg_for(app_id: str, name: str) -> str:
     text = INITIALS.get(app_id, initials(name))
     color = color_for(app_id)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}">
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="{color}"/>
+  <rect x="{TILE_MARGIN}" y="{TILE_MARGIN}" width="{TILE_SIZE}" height="{TILE_SIZE}" rx="{TILE_RADIUS}" fill="{color}"/>
   <text x="128" y="128" fill="#ffffff" font-family="SF Pro Display, Helvetica, Arial, sans-serif"
         font-size="{font_size(text)}" font-weight="700" text-anchor="middle"
         dominant-baseline="middle">{text}</text>
@@ -92,6 +95,13 @@ def png_size(path: Path) -> tuple[int, int] | None:
     if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
         return None
     return struct.unpack(">II", data[16:24])
+
+
+def png_color_type(path: Path) -> int | None:
+    data = path.read_bytes()[:29]
+    if len(data) < 29 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return data[25]
 
 
 def set_top_level(text: str, key: str, value: str) -> str:
@@ -195,6 +205,8 @@ def verify(base_url: str) -> int:
             problems.append(f"{app_id}: logo_sha256 does not match the file")
         if png_size(logo) != (SIZE, SIZE):
             problems.append(f"{app_id}: logo is not {SIZE}x{SIZE}")
+        if png_color_type(logo) != 6:
+            problems.append(f"{app_id}: logo is not an RGBA PNG")
     if problems:
         print("catalog logos: FAILED", file=sys.stderr)
         for problem in problems:

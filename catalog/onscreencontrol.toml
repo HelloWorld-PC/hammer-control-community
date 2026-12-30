@@ -14,7 +14,7 @@ sha256_universal = "744d28fc2cacda824e5c1448e44529ffc51a59eacb66b4f017c6df1d2746
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onscreencontrol.png"
-logo_sha256 = "ebcc9347998b6516fbb68983e20fb9ede7056dd6cffe531cd11194ea670e8975"
+logo_sha256 = "be1b8275cdee5495ac5a2101fe30f9a61501313c99a5711fbe1978bb5c06cbad"
 [download_url]
 universal = "https://lmu.lge.com/ExternalService/onscreencontrol/mac/2.0/OnScreenControl_6.34.zip"
 

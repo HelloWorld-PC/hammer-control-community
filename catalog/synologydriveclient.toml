@@ -15,7 +15,7 @@ sha256_universal = "25607bcdaeb6732b5531136526585879bf0ce49d6af0281e3442c1d00307
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologydriveclient.png"
-logo_sha256 = "b4112b98cf7bb06484d32f2a9fc4ea2a6e60c2628b46052e1e09b3345758cc05"
+logo_sha256 = "b35b4be7d2fabaebfe377d61f00f8c066a871a96d3878ad84d5c63a173bdb257"
 [download_url]
 universal = "https://global.download.synology.com/download/Utility/SynologyDriveClient/4.2.1-20062/Mac/Installer/synology-drive-client-20062.dmg"
 

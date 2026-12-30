@@ -16,7 +16,7 @@ sha256_universal = "e1415088281a560342c05b014f078d02f68694dcd3bb453315e20b4850b3
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mkuser.png"
-logo_sha256 = "7f9a12e545b7bfb6b7260812c2fce13928c73074a6da2bb7c127415334ba01a4"
+logo_sha256 = "46164bc94d2b2830e76ae707dee60a1bfcc3c56ea4ed7edf0e5b90ee6060f499"
 [download_url]
 universal = "https://github.com/freegeek-pdx/mkuser/releases/download/2026.9.11-1/mkuser-2026.9.11-1.pkg"
 

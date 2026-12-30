@@ -17,7 +17,7 @@ sha256_x86_64 = "7b3e937e82ee7c0333b2b96b1a62d68aca67074529cf441b2b761834d11ba33
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pandoc.png"
-logo_sha256 = "8eb7a50f4e613df4b6be17663654ec654f4884fb81fc4564cc8795238840460b"
+logo_sha256 = "447fde4a15674bc1c6e533aa41ad902b6a30d9020ca42bf5721da033a9e10ec3"
 [download_url]
 arm64 = "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-arm64-macOS.pkg"
 x86_64 = "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-x86_64-macOS.pkg"

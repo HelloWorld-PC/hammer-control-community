@@ -14,7 +14,7 @@ sha256_universal = "8240a9bd17f60442caa028fe827ce584a21ff9a2239829a97ed5f0f57eee
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ikproductmanager.png"
-logo_sha256 = "6ac0eabfd273cc70663858741ae1df7190a9756e17c2f05a9fe03362dec2ac03"
+logo_sha256 = "72711f9e72a4e9f8b6e05e6b759f4b398e14aa67ac0cacf0e310ba0dd3399437"
 [download_headers]
 Referer = "https://www.ikmultimedia.com/"
 

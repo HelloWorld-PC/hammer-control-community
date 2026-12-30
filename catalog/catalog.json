@@ -124,7 +124,7 @@
         "blocking_processes": [],
         "vendor": "AgileBits",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/1passwordcli.png",
-        "logo_sha256": "23a0981816e0eef3f86c9b653978d549496bd1cf89541a769b73e98afc48819f",
+        "logo_sha256": "20b23bf114b1f7be060db852fa72600d723028acc6656b527038e87e097111e0",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -950,7 +950,7 @@
         "vendor": "Adobe",
         "homepage_url": "https://www.adobe.com/acrobat/pdf-reader.html",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobeacrobatprodc.png",
-        "logo_sha256": "3ae75a3a7d3c3f443ea05c8f56622ac43fe019dca903955e0d83b8b311ef5f57",
+        "logo_sha256": "4c9e40ae203a72e190f3f5fca5c75d05ce67dba295fabb2ce8824abb93803699",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -977,7 +977,7 @@
         "blocking_processes": [],
         "vendor": "Adobe",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobeconnect.png",
-        "logo_sha256": "68f6c4c1906fe9e805b632dc982d1d4e0062f9d9f128249341ca13bd052583a8",
+        "logo_sha256": "a16baf6ef1581392866319f21e36909450198e9600de7d16c230b2851e39963b",
         "category": "communication",
         "tags": [
           "communication",
@@ -1007,7 +1007,7 @@
         "vendor": "Adobe",
         "homepage_url": "https://www.adobe.com/creativecloud.html",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobecreativeclouddesktop.png",
-        "logo_sha256": "02f8206921d93fcb5e3d6be3ea9176011e7448dd1d404bea5f65c72888e829f5",
+        "logo_sha256": "ed11222b9dea696d6933869e31699861cc4faa7c50b72414b0f069925c427f0d",
         "category": "utility",
         "tags": [
           "utility",
@@ -1286,7 +1286,7 @@
         "blocking_processes": [],
         "vendor": "Jamf",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aftermath.png",
-        "logo_sha256": "3555e6c02626cd3a1edf110501ce622c263eafa93140187e414fcd156cc074e6",
+        "logo_sha256": "0b7792af69dc9964633348e3d6a9445f4e4c305f433bc2a01dd099be98ea64fa",
         "category": "security_agent",
         "tags": [
           "security",
@@ -2182,7 +2182,7 @@
         "blocking_processes": [],
         "vendor": "Amazon Web Services",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amazonredshiftodbcdriver.png",
-        "logo_sha256": "6f3d39027893cc3e78ec5c7928d7bc6f5c3600b69949614335531d651d5b82cd",
+        "logo_sha256": "d61df820becdbb406921e954510502d66572f06aac25179463a08c50d0f6ee80",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -2269,7 +2269,7 @@
         "vendor": "William Gustafson",
         "homepage_url": "https://amphetamine.app/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/amphetamine.png",
-        "logo_sha256": "b20a9b71b9dc776d9901a14980ac18abf9f7e662bd6323ee8e9afbcbcb4b06bd",
+        "logo_sha256": "e5cfbf03b54b2ee008faf6e381adb29efe2781e98d5bcf6055e07ee994880296",
         "category": "utility",
         "tags": [
           "utility",
@@ -3013,7 +3013,7 @@
         "blocking_processes": [],
         "vendor": "Apple",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applenyfonts.png",
-        "logo_sha256": "8539d78afe274563cf2f60775675dd365f3d2bee53a53c38cacf76ee7a4d29be",
+        "logo_sha256": "a6854b2d100ca13eaefeedd9e3b674f23d6662bf56470c3c26106e889220718e",
         "category": "utility",
         "tags": [
           "utility",
@@ -3035,7 +3035,7 @@
         "blocking_processes": [],
         "vendor": "Apple",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/appleprovideoformats.png",
-        "logo_sha256": "227cfd312415c29b5b0c8dab26e36da4649f31e6029835f2ab438c3271b3465f",
+        "logo_sha256": "050bca653b69a5920f3e9ced65d266f05a517e16f6ef71266b18c8ad1ffa4e4e",
         "category": "utility",
         "tags": [
           "utility",
@@ -3057,7 +3057,7 @@
         "blocking_processes": [],
         "vendor": "Apple",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfarabic.png",
-        "logo_sha256": "28f11b9ed063021486d2ac026291610c1586c00408dac225c7bc88dce014ce2d",
+        "logo_sha256": "fc174451dcaf5a27c955016eec8f99ab68fc80c81795a248bccf4f474a217df5",
         "category": "utility",
         "tags": [
           "utility",
@@ -3079,7 +3079,7 @@
         "blocking_processes": [],
         "vendor": "Apple",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfcompact.png",
-        "logo_sha256": "12f192d54f9a20ac53f34f7476fecf62616c1cec3e6b6ed4bdf676755992c995",
+        "logo_sha256": "ba5f86da6bfbbaa62598bde5aab4f27e0d3de72d501febc839190978aa86d613",
         "category": "utility",
         "tags": [
           "utility",
@@ -3101,7 +3101,7 @@
         "blocking_processes": [],
         "vendor": "Apple",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfmono.png",
-        "logo_sha256": "6b946a3a4acdf6ddf9cd09d5a9b959b3a0923eaa9efcce796a94c2f4e0970fb7",
+        "logo_sha256": "0c21691a07d12f15571d5140a828e7ad2fcb74388407aee5b15996a8a66f956e",
         "category": "utility",
         "tags": [
           "utility",
@@ -3123,7 +3123,7 @@
         "blocking_processes": [],
         "vendor": "Apple",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfpro.png",
-        "logo_sha256": "34dee9687a6e330d3eff9f49412b17e1b1a8ed296c8cb297f87dfe8eaa787e64",
+        "logo_sha256": "0f7baedabb8b0a4b0c95f7a1d358091ecd3a9625d1a731e1c1ed77821034fcf9",
         "category": "utility",
         "tags": [
           "utility",
@@ -3369,7 +3369,7 @@
         "blocking_processes": [],
         "vendor": "Archiware",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/archiwarep5.png",
-        "logo_sha256": "ccacb47e9846be62df237dbd9aa13e480874869b158be180f12490b451c7151a",
+        "logo_sha256": "552b5e11c68d3049a69b67a3bdb5dbc5598b85d3c5badb39b82147bce4ebd17c",
         "category": "utility",
         "tags": [
           "utility",
@@ -3703,7 +3703,7 @@
         "blocking_processes": [],
         "vendor": "Atlassian",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/atlassiancompanion.png",
-        "logo_sha256": "ebfbdeadc59f789bfd97e2af64b4a8b4943559eba94e716fcdf661039d034f86",
+        "logo_sha256": "fb247f22c72ddec7bccc8e0993394611e847e5f0fff623da96665dffbe46bb10",
         "category": "utility",
         "tags": [
           "utility",
@@ -4495,7 +4495,7 @@
         "vendor": "Second Son Consulting",
         "homepage_url": "https://github.com/SecondSonConsulting/Baseline",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/baseline.png",
-        "logo_sha256": "d154a47192aefe6629528d106b7783044ed937b940f83cb16f4c60fe90f380c6",
+        "logo_sha256": "832fecbb179fc46510aaf4fd91240aec6db527e351165f510d4ea8defd1e76d4",
         "category": "security_agent",
         "tags": [
           "security",
@@ -4655,7 +4655,7 @@
         "blocking_processes": [],
         "vendor": "FLUX",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/beamstudio.png",
-        "logo_sha256": "ff7ef78e9f250fdbb086c8b943642a563fb618ef4c88a936444bf996be9c5393",
+        "logo_sha256": "cec2d828d96ee9610fe5823ed7a6240bae69af1fe98cf880551b7e8d414d7f5c",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -5155,7 +5155,7 @@
         "vendor": "Existential Audio",
         "homepage_url": "https://existential.audio/blackhole/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/blackhole16ch.png",
-        "logo_sha256": "3d04770978c31f95b976618e06936a82ce5591b614c2d61831b3ee6616f5f257",
+        "logo_sha256": "c965f3cfa981c9fa649ebcb48a25c98cc78e295242e11757d542cfddcf9ba414",
         "category": "utility",
         "tags": [
           "utility",
@@ -5191,7 +5191,7 @@
         "vendor": "Existential Audio",
         "homepage_url": "https://existential.audio/blackhole/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/blackhole2ch.png",
-        "logo_sha256": "3d04770978c31f95b976618e06936a82ce5591b614c2d61831b3ee6616f5f257",
+        "logo_sha256": "c965f3cfa981c9fa649ebcb48a25c98cc78e295242e11757d542cfddcf9ba414",
         "category": "utility",
         "tags": [
           "utility",
@@ -5227,7 +5227,7 @@
         "vendor": "Existential Audio",
         "homepage_url": "https://existential.audio/blackhole/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/blackhole64ch.png",
-        "logo_sha256": "3d04770978c31f95b976618e06936a82ce5591b614c2d61831b3ee6616f5f257",
+        "logo_sha256": "c965f3cfa981c9fa649ebcb48a25c98cc78e295242e11757d542cfddcf9ba414",
         "category": "utility",
         "tags": [
           "utility",
@@ -5645,7 +5645,7 @@
         "vendor": "Box",
         "homepage_url": "https://www.box.com/resources/downloads",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/boxtools.png",
-        "logo_sha256": "11d11176220b6989cec28603aef3e5cac33f8bdaefd0528778b89186160ff8ac",
+        "logo_sha256": "5fc98ca04260e4f8f9da59a447980e80307e642481f03d194a1b2a88bf32df8f",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -5742,7 +5742,7 @@
         "blocking_processes": [],
         "vendor": "Brosix",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/brosix.png",
-        "logo_sha256": "24d60bd3b3e15364011f1f8117f86e434b5e1d1585a1419653b15ac8acff755a",
+        "logo_sha256": "dc6fcdf68f4640a1a213e185a3f7f5f837b769d4fbcb442c900590739cbe5cd6",
         "category": "communication",
         "tags": [
           "communication",
@@ -6396,7 +6396,7 @@
         "blocking_processes": [],
         "vendor": "TechSmith",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/camtasia2019.png",
-        "logo_sha256": "e846081a850c35d78d6224bf8349b4e23b32631c0e63c052a2270438f5c71e4b",
+        "logo_sha256": "7f15bc239758d592d4740b4569a8d00623c8d09fa13c628d3f1e27182d3e6a80",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -9054,7 +9054,7 @@
         "blocking_processes": [],
         "vendor": "Wildlife Designs",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clue.png",
-        "logo_sha256": "467fa05bc941b083a25fd4b0634f063d6fb0bb19c90ecdd9bc66cc56237071c6",
+        "logo_sha256": "eb3f9f449113dc159bc7c09df62e6f7b0dd9a8f1d4385f251157676702190dcf",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -9092,7 +9092,7 @@
         "blocking_processes": [],
         "vendor": "Wildlife Designs",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cluefull.png",
-        "logo_sha256": "467fa05bc941b083a25fd4b0634f063d6fb0bb19c90ecdd9bc66cc56237071c6",
+        "logo_sha256": "eb3f9f449113dc159bc7c09df62e6f7b0dd9a8f1d4385f251157676702190dcf",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -9500,7 +9500,7 @@
         "blocking_processes": [],
         "vendor": "Apple",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/container.png",
-        "logo_sha256": "071aa0610887dfcdca4dc37471ca76ad69d243c518dbc9bf49d14e86dc241aeb",
+        "logo_sha256": "c04722f9c419f160255d591bf9a96cc0ec09dcb4c658fb28e9b18e62f3447eb4",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -9677,7 +9677,7 @@
         "vendor": "CrashPlan",
         "homepage_url": "https://www.crashplan.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/crashplan.png",
-        "logo_sha256": "e7c4513d32f86777c0c6aedd1d96eafe311ed50cc6f89c3166b9b4730ede7199",
+        "logo_sha256": "59cd22e8c9a8aa1040bdb5e6a657d67bec26c9ebb951cf6ed578ac4cd651f15a",
         "category": "utility",
         "tags": [
           "utility",
@@ -10907,7 +10907,7 @@
         "blocking_processes": [],
         "vendor": "Determinate Systems",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/determinate.png",
-        "logo_sha256": "24b16e7dad5bf03a448846ce6d4a4eb91b4e2575702bca60965f2405d651dfcd",
+        "logo_sha256": "dcde51b28b87d05da59a0c7e3baca900039c9224c9de7cc463c859e8d722b0ac",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -11311,7 +11311,7 @@
         "vendor": "Scripting OS X",
         "homepage_url": "https://github.com/scriptingosx/diskspace",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/diskspace.png",
-        "logo_sha256": "582724907c4739ed79926f702fd50533ede2af9f31bf735b7962eedf42e49645",
+        "logo_sha256": "e69168a9c80a46026e7c3ad3a03318bfec9258713fe2dedb314bc5ad43401a44",
         "category": "utility",
         "tags": [
           "utility",
@@ -11570,7 +11570,7 @@
         "blocking_processes": [],
         "vendor": "kcrawford",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockutil.png",
-        "logo_sha256": "b8a8a719811cf1731da43d9b5afe087b5728d43ed542b6f26b481f5a013e625b",
+        "logo_sha256": "e4edb94da06d6e7fcf24f4d1e37b59e8057246bb045fd07110678823fc34809e",
         "category": "utility",
         "tags": [
           "utility",
@@ -12190,7 +12190,7 @@
         "vendor": "DYMO",
         "homepage_url": "https://www.dymo.com/support?cfid=online-support",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dymoconnectdesktop.png",
-        "logo_sha256": "a5d4749df051a4b535a11d95319bd74de43ec573155cf5904f4c3f01b76976ef",
+        "logo_sha256": "c4043fdbd75368e9b0c4225ca4e2475540e2e9756d830faebd17b838ffd74877",
         "category": "utility",
         "tags": [
           "utility",
@@ -12249,7 +12249,7 @@
         "blocking_processes": [],
         "vendor": "EastWest Sounds",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eastwestinstallationcenter.png",
-        "logo_sha256": "d5f54cb8a08e18693b07388553bf5eae85a7b63d539414e42f568b0c0ee5a7a7",
+        "logo_sha256": "adbd1e0fc260f64b94300b58bdd253eefbe13c09aac91eab6633de8e9bd35490",
         "category": "utility",
         "tags": [
           "utility",
@@ -12287,7 +12287,7 @@
         "blocking_processes": [],
         "vendor": "EastWest Sounds",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eastwestopus.png",
-        "logo_sha256": "22ef01f4d4ef88b49e66b859f22a0b2fc20f8804aab8a7f266fe3d859f83155f",
+        "logo_sha256": "cebd0e0ac81e27262bf9b551f0cd322c414582816fc7e222f6f96066ce217515",
         "category": "utility",
         "tags": [
           "utility",
@@ -12317,7 +12317,7 @@
         "blocking_processes": [],
         "vendor": "EastWest Sounds",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eastwestplay.png",
-        "logo_sha256": "d4418ea453392ed10b03dff49632dd816e110193989172fc23675dff5106965e",
+        "logo_sha256": "ac22eb94aebc36015b48668881a64f598abcb08dc2b4a4493e37555cda2b0950",
         "category": "utility",
         "tags": [
           "utility",
@@ -13080,7 +13080,7 @@
         "blocking_processes": [],
         "vendor": "Mac Admins",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/escrowbuddy.png",
-        "logo_sha256": "1227b568598c9a0c765750bc5eeb76d13e54520f784f51b5e654d9f096ed6da2",
+        "logo_sha256": "4101fd972f25c597a454beeccebaf957ed59569d1477759598f5cebb1264ac55",
         "category": "security_agent",
         "tags": [
           "security",
@@ -13166,7 +13166,7 @@
         "blocking_processes": [],
         "vendor": "ETS",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/etssecurebrowser.png",
-        "logo_sha256": "1ddd41e12e942781f6fe619c07d6cedfe6ffea24088a49c2c9cb4251801c73d1",
+        "logo_sha256": "27cd624db914da7f72ba4269b856c789f423e87bfee25d1ec9b95937a87614a6",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -13287,7 +13287,7 @@
         "blocking_processes": [],
         "vendor": "ExamSoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/examplify.png",
-        "logo_sha256": "60668b6bbf79aa113832e671418260bee56bf654bc0db824b9e095e724a1baae",
+        "logo_sha256": "5d4fab65a792e27448261c756f52c645930f9d7d812b9b0c1145c9ae587d90c6",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -13630,7 +13630,7 @@
         "blocking_processes": [],
         "vendor": "Martin Riedl",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ffmpegmartinriedl.png",
-        "logo_sha256": "3017d93abcd4bb224709772e3869526c69d6e6dbb3747e53702f0a2d7cc3b75b",
+        "logo_sha256": "87a810dee4b2176af6a16c82c0546f40217a9a9a535fccf94f2089632dbc6d5e",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -13793,7 +13793,7 @@
         "blocking_processes": [],
         "vendor": "FileOpen",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fileopen.png",
-        "logo_sha256": "c14880efca69f9d64a0950be277b4891b077ccf1d7aa6878eff58bfd5ac735b5",
+        "logo_sha256": "136b6cea851e2c43fd1e5445c0cbb0e34f1e3963376c4b5671aa5c0f722e31ac",
         "category": "utility",
         "tags": [
           "utility",
@@ -13846,7 +13846,7 @@
         "blocking_processes": [],
         "vendor": "Apple",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finalcutprocontent.png",
-        "logo_sha256": "679ff2c028d676be11842f164815be5c2497f13f0a68215692300428dbc045db",
+        "logo_sha256": "39f9aa95e2c8c8acc22c04f648e3dc5f0ea28531e1fd0c84a17c890fa5398a40",
         "category": "utility",
         "tags": [
           "utility",
@@ -13874,7 +13874,7 @@
         "blocking_processes": [],
         "vendor": "Final Draft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft11.png",
-        "logo_sha256": "0779a87f0b04e153e36cbe1fc7ed8c02e3a0a0711a3704bc74ba7b62ccac6662",
+        "logo_sha256": "10c70c716e979a8b8a5ceb8cadef5fa1fc855dd6811795237f9d8d7686c70905",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -13901,7 +13901,7 @@
         "blocking_processes": [],
         "vendor": "Final Draft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft12.png",
-        "logo_sha256": "bf41a9974bde09e82c4782d06966417bff24a7d931b6e202c5547d7314718290",
+        "logo_sha256": "00aa5a7c094d6b280289d002c4b438207bd4ae71edc50483484f20ed087c2297",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -13928,7 +13928,7 @@
         "blocking_processes": [],
         "vendor": "Final Draft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft13.png",
-        "logo_sha256": "8fd21dce6f6ff2496fc17dadd649d272e5bf841fead4d64a0519071419e6f12a",
+        "logo_sha256": "5b9647eb3a8b0b8abfc0a2aaa3f62340cf086e57260acc98b8369254dce55b9d",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -14081,7 +14081,7 @@
         "blocking_processes": [],
         "vendor": "FireCut",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/firecutforpremierepro.png",
-        "logo_sha256": "782bfd94d57bfaf88cdad9c335ea846cfd83e701ceeed2936efd2edf16afdea1",
+        "logo_sha256": "ae0d7bcac7a8a03a5d7001ba4fc6b4ee06df643047913dfaea70b01c34813f9a",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -15039,7 +15039,7 @@
         "blocking_processes": [],
         "vendor": "FUJIFILM",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fujifilmwebcam.png",
-        "logo_sha256": "693b4ca629305d7321220376e55e105156197324284f5759f263b6eacbdd75fe",
+        "logo_sha256": "57c78b4cf1779c677ebd8fe8bc6ab4d689dcf9b9623f6df5dc2412d282d7fbb7",
         "category": "utility",
         "tags": [
           "utility",
@@ -15102,7 +15102,7 @@
         "blocking_processes": [],
         "vendor": "Garmin",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/garminaviationdatabasemanager.png",
-        "logo_sha256": "1ce4298e7c731aa7f3cd9887af7b26ef231aaa9fcb96b3b6d854613e4cda0eca",
+        "logo_sha256": "d19c09a27ec9427726ab462bdb615b9cd491c1855a9d368add43646f51ff5fd9",
         "category": "utility",
         "tags": [
           "utility",
@@ -15131,7 +15131,7 @@
         "blocking_processes": [],
         "vendor": "Garmin",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/garminexpress.png",
-        "logo_sha256": "d038c2f0afcc9703db7e58c86799a2362828dce46424eb1cf3598f64fd9258da",
+        "logo_sha256": "6193b79ff927b76666ca05fef5fcb24ebffbd9f932a6866d7eb7b84b3e1d5a19",
         "category": "utility",
         "tags": [
           "utility",
@@ -15595,7 +15595,7 @@
         "blocking_processes": [],
         "vendor": "Git",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gitcredentialmanager.png",
-        "logo_sha256": "b4b12f09ade8c458953bf228f0a0faf91904d171acec06a58ce5738c98624260",
+        "logo_sha256": "01cf55171e6eca129c21167d7c04ef1dd8adb50fc1c2474a4c351e78558fa2a1",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -15867,7 +15867,7 @@
         "blocking_processes": [],
         "vendor": "Palo Alto Networks",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/globalprotect.png",
-        "logo_sha256": "bd79bf0e0d5fb58608ecbe636d515f6f4c37641a3ba4da026e5649418e6a7c59",
+        "logo_sha256": "93616d4b2b6677fd958aaef18acdd9cf798837d33f408b9f282f9ea17250feb9",
         "category": "security_agent",
         "tags": [
           "security",
@@ -15929,7 +15929,7 @@
         "blocking_processes": [],
         "vendor": "Teclib",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/glpiagent.png",
-        "logo_sha256": "a0050d2c3d90be119e95bedf00cf4b84ad7bdd03eeb7358fb8eaca0df87d3bab",
+        "logo_sha256": "67f9a7fd3d43b17cf6a19bb811815e6bd02097decb3afa1074c276b537950ab2",
         "category": "security_agent",
         "tags": [
           "security",
@@ -16118,7 +16118,7 @@
         "blocking_processes": [],
         "vendor": "Google",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/golang.png",
-        "logo_sha256": "dceb9ae29807833140a65319c73e6491adb03e090a7e87e3823b9454c35c3e60",
+        "logo_sha256": "e2f66e3c84e1dbd59c9820cd476e156196c2d6edf20e2d6f2bb035525fae4b2d",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -16406,7 +16406,7 @@
         "blocking_processes": [],
         "vendor": "Google",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/googlejapaneseinput.png",
-        "logo_sha256": "16aa7af9dc038b2a48c54192c49b6268645f90be8e2f9969cc5df3b72b9e4ca2",
+        "logo_sha256": "de6fc122ffaca8f933020b226d4c0cad2378d4577d470e416cafeb9cf4cee4d6",
         "category": "utility",
         "tags": [
           "utility",
@@ -16440,7 +16440,7 @@
         "blocking_processes": [],
         "vendor": "Google",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/googlesoftwareupdate.png",
-        "logo_sha256": "e73322e45ee3dd600c3b397821ffc39c171bd200e70bc1c5b1bee00c383f46e2",
+        "logo_sha256": "632d6fda3f14a40712b12e6449013508225abbf01b79fa4c7945267a0edd6c8e",
         "category": "utility",
         "tags": [
           "utility",
@@ -16827,7 +16827,7 @@
         "blocking_processes": [],
         "vendor": "McNeel",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/grasshopper.png",
-        "logo_sha256": "15b0639c202d2d0d14344bb3d779de0443a9801a2733b889defcdd4a56bafde6",
+        "logo_sha256": "de406cbec09808b453f55e60b0328515060d1973c0752e4cd5859c0e8f17d842",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -18344,7 +18344,7 @@
         "vendor": "IK Multimedia",
         "homepage_url": "https://www.ikmultimedia.com/products/productmanager/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ikproductmanager.png",
-        "logo_sha256": "6ac0eabfd273cc70663858741ae1df7190a9756e17c2f05a9fe03362dec2ac03",
+        "logo_sha256": "72711f9e72a4e9f8b6e05e6b759f4b398e14aa67ac0cacf0e310ba0dd3399437",
         "category": "utility",
         "tags": [
           "utility",
@@ -18925,7 +18925,7 @@
         "blocking_processes": [],
         "vendor": "Installomator",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/installomator_theile.png",
-        "logo_sha256": "0fc48242562804f7d6d2beb4918aadd146794bfa36365ad160da4420e17ff34e",
+        "logo_sha256": "8e2008594356a313e405b2bc7a5b1b024840023bbec260abfeb48a800a470a22",
         "category": "utility",
         "tags": [
           "utility",
@@ -19138,7 +19138,7 @@
         "blocking_processes": [],
         "vendor": "Free Geek",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ipswupdater.png",
-        "logo_sha256": "89bd7508b7ca386c3ca99cea8b0bd82c61442ae1c2e3b8062627d597221d70a4",
+        "logo_sha256": "9441920df0a1680cdf50fabfa581fa016384a1760e3ab0534c028e4d2732ec4a",
         "category": "utility",
         "tags": [
           "utility",
@@ -19227,7 +19227,7 @@
         "blocking_processes": [],
         "vendor": "TroikaTronix",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/isadora.png",
-        "logo_sha256": "5f42d1d123aa5cd05275f96dd50c5939a06c4d58557b5575429665bce706e961",
+        "logo_sha256": "356456e1078a7c7ea5aa7e7d0180a7129d335e739c186eb48b9f67fc436549b4",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -19441,7 +19441,7 @@
         "vendor": "Jabra",
         "homepage_url": "https://www.jabra.com/software-and-services/jabra-direct",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jabra-direct.png",
-        "logo_sha256": "37683baa7819ce36452920241167c44d4f998e8fb1932ecc9b8f98abb8bc36d1",
+        "logo_sha256": "5b86c65e83c5b2a837290d734d17e6f6edfccef77b0b34997e10eb827b224b05",
         "category": "utility",
         "tags": [
           "utility",
@@ -20188,7 +20188,7 @@
         ],
         "vendor": "Oracle",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk17.png",
-        "logo_sha256": "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79",
+        "logo_sha256": "d034b2c03239bcc273b3dbf2a9d7b80fb6c971f13ae3914bc0f2002ea7de112a",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -20221,7 +20221,7 @@
         ],
         "vendor": "Oracle",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk18.png",
-        "logo_sha256": "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79",
+        "logo_sha256": "d034b2c03239bcc273b3dbf2a9d7b80fb6c971f13ae3914bc0f2002ea7de112a",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -20254,7 +20254,7 @@
         ],
         "vendor": "Oracle",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk19.png",
-        "logo_sha256": "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79",
+        "logo_sha256": "d034b2c03239bcc273b3dbf2a9d7b80fb6c971f13ae3914bc0f2002ea7de112a",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -20287,7 +20287,7 @@
         ],
         "vendor": "Oracle",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jdk20.png",
-        "logo_sha256": "447ebeced392d6d607b0265e5e3e0352c0ed9230294ec18cdb8bf0ae48504c79",
+        "logo_sha256": "d034b2c03239bcc273b3dbf2a9d7b80fb6c971f13ae3914bc0f2002ea7de112a",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -21936,7 +21936,7 @@
         "blocking_processes": [],
         "vendor": "ADInstruments",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/labchartreader8.png",
-        "logo_sha256": "5f6913e5f1a48af38b69088e364b4c69c063e92968fcd468294601dcecc16d13",
+        "logo_sha256": "d57930958effd81ac036920674b881457c2c23501937a22e5b005407da1310c4",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -22230,7 +22230,7 @@
         "blocking_processes": [],
         "vendor": "LANCOM Systems",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lcadvancedvpnclient.png",
-        "logo_sha256": "ea39120e163925c65cc8b5b9edf0bc4908a5ad0304abfa70987533371a3da5d5",
+        "logo_sha256": "7d2fbb8d246f372a62ba14c5e3cfb06deb33d2b27e4f81560763ba5f8d0678c1",
         "category": "security_agent",
         "tags": [
           "security",
@@ -22418,7 +22418,7 @@
         ],
         "vendor": "BellSoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk11ltsfull.png",
-        "logo_sha256": "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9",
+        "logo_sha256": "1ab4df6098f88f25b7050ebff5601662dd4b5c555b0f86bf1c045bf2451d0618",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -22451,7 +22451,7 @@
         ],
         "vendor": "BellSoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk17ltsfull.png",
-        "logo_sha256": "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9",
+        "logo_sha256": "1ab4df6098f88f25b7050ebff5601662dd4b5c555b0f86bf1c045bf2451d0618",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -22482,7 +22482,7 @@
         ],
         "vendor": "BellSoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk8ltsfull.png",
-        "logo_sha256": "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9",
+        "logo_sha256": "1ab4df6098f88f25b7050ebff5601662dd4b5c555b0f86bf1c045bf2451d0618",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -22820,7 +22820,7 @@
         "blocking_processes": [],
         "vendor": "LiveReplayer",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/livereplayer.png",
-        "logo_sha256": "94429aaa89a4e9b534e88d48ef2a6e2fd96b5cd34d137e6f8c4221f1ac43610d",
+        "logo_sha256": "b8bb01996b50ed24a5ede0bc3202e5b6a14e76bc68e73f04b2eb450954c33b91",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -23678,7 +23678,7 @@
         "vendor": "Joshua Miller",
         "homepage_url": "https://github.com/joshua-d-miller/macOSLAPS",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macoslaps.png",
-        "logo_sha256": "e631cbe317991ecfe553c0e56b118dd71de7c773664bc8246facc94e717fc8fe",
+        "logo_sha256": "dc37ba4e06c65a6b19f99b8e820fd8f3184b06e031b23fd7211df3672a24630f",
         "category": "security_agent",
         "tags": [
           "security",
@@ -24162,7 +24162,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mailtooutlook.png",
-        "logo_sha256": "a5a05566e5230862496df2b535777332a91dcde47e41c261695e1c78bd992829",
+        "logo_sha256": "a841efec6b3ca17a704e91afb21e6df4ecb7254cc13b759e5867d6f37742ee95",
         "category": "utility",
         "tags": [
           "utility",
@@ -24605,7 +24605,7 @@
         "vendor": "Addigy",
         "homepage_url": "https://www.addigy.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mdmwatchdog.png",
-        "logo_sha256": "d318e33f0f82bb35ea3b37848e9c92f3230b55b7d63085b6ccef13ec65ef72a7",
+        "logo_sha256": "f40912c6ac2681b7963f7a23af136012d30dde9ad6e185767daec3f19b937759",
         "category": "utility",
         "tags": [
           "utility",
@@ -24722,7 +24722,7 @@
         "vendor": "MeisterLabs",
         "homepage_url": "https://www.meistertask.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meistertask.png",
-        "logo_sha256": "a7193f6dba81fa6d28d2362a55f714ae3b32e07e18052d2d03f8b4556f0d800c",
+        "logo_sha256": "f0b9626245ced9ec35171b96df607ad3d1ef8834589be9fdaa2ae781b688c3fd",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -25383,7 +25383,7 @@
         "vendor": "Microsoft",
         "homepage_url": "https://dotnet.microsoft.com/download/dotnet/10.0",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftdotnetsdk10.png",
-        "logo_sha256": "481c2eb5ed75116b145bb1372249646f1d50d5f9e6cdf4849c304bc6e4fbe211",
+        "logo_sha256": "b889d79b1a355bf03c642f4779ae54a38c6964f65e7075509f6e20a726f748e1",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -25481,7 +25481,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftexcelreset.png",
-        "logo_sha256": "410ee6fefcd4a834c31717558c9b7ff18c106ea2b9ad2886616deff6eb6ed4ff",
+        "logo_sha256": "6911ccf3ecf97aac0af9db6efe3e5b308948eb51fe74791ec3794c9839716dd2",
         "category": "utility",
         "tags": [
           "utility",
@@ -25514,7 +25514,7 @@
         "vendor": "Microsoft",
         "homepage_url": "https://learn.microsoft.com/entra/global-secure-access/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftglobalsecureaccessclient.png",
-        "logo_sha256": "bcd2ea5f824682cb99a254f658298b58bb35ec61173e04cc080eee9514806056",
+        "logo_sha256": "8c701221112644eb9498e4db717d09b7d57731965a8a27a81d5716b1fe24b9ca",
         "category": "security_agent",
         "tags": [
           "security",
@@ -25549,7 +25549,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftlicensereset.png",
-        "logo_sha256": "4d5ea3b71a9bacf859dde0be79ec4218209d40a3017e4fa6d58f2efe1fda1466",
+        "logo_sha256": "219ac044ce0c6a3a2bee4826f512fe27fec816f2da337cd9f1a94435c626a743",
         "category": "utility",
         "tags": [
           "utility",
@@ -25589,7 +25589,7 @@
         "vendor": "Microsoft",
         "homepage_url": "https://www.microsoft.com/microsoft-365",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoffice365.png",
-        "logo_sha256": "08b55baf87c884db94476fd8bc26d7a88d11bc481f3d6b5b303e7aee73c470ba",
+        "logo_sha256": "219ac044ce0c6a3a2bee4826f512fe27fec816f2da337cd9f1a94435c626a743",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -25625,7 +25625,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftofficefactoryreset.png",
-        "logo_sha256": "a5e92487850adf98fba7b42cb33f1df85892fff9b7df8edf98d44c62a118a479",
+        "logo_sha256": "219ac044ce0c6a3a2bee4826f512fe27fec816f2da337cd9f1a94435c626a743",
         "category": "utility",
         "tags": [
           "utility",
@@ -25660,7 +25660,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftofficeremoval.png",
-        "logo_sha256": "7db439ea870f127dccf650823eb0747fbb593faa187a773b8c9151f117f116f3",
+        "logo_sha256": "219ac044ce0c6a3a2bee4826f512fe27fec816f2da337cd9f1a94435c626a743",
         "category": "utility",
         "tags": [
           "utility",
@@ -25695,7 +25695,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftonenotereset.png",
-        "logo_sha256": "a36dcf761f4fb86e4acd683d1b7095733ebe92078ae02124f37fd3d71c7013fa",
+        "logo_sha256": "3454c8254ff8db76d8ceb220eba22b8fb3ed101b31e3373b4b929eac35d9af7e",
         "category": "utility",
         "tags": [
           "utility",
@@ -25730,7 +25730,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoutlookdataremoval.png",
-        "logo_sha256": "94fb1eda00cb2cd5dfa8ee4763a694a29217e9ce63883124a10a052a066e89f7",
+        "logo_sha256": "a841efec6b3ca17a704e91afb21e6df4ecb7254cc13b759e5867d6f37742ee95",
         "category": "utility",
         "tags": [
           "utility",
@@ -25765,7 +25765,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoutlookreset.png",
-        "logo_sha256": "572fe54d8fe5f5a3540bbe639be3b47775f289400724f55a096f3927f2196fac",
+        "logo_sha256": "a841efec6b3ca17a704e91afb21e6df4ecb7254cc13b759e5867d6f37742ee95",
         "category": "utility",
         "tags": [
           "utility",
@@ -25800,7 +25800,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftpowerpointreset.png",
-        "logo_sha256": "c9bb689382952821df621f394a3c1a373f1ddcd17182b5d47461714ce29fd384",
+        "logo_sha256": "df9cd692a95c3cdd59489a70bb734c1060850f0531177a45113a1ccfdbd5bcb6",
         "category": "utility",
         "tags": [
           "utility",
@@ -25895,7 +25895,7 @@
         "vendor": "Microsoft",
         "homepage_url": "https://support.microsoft.com/office",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftsharepointplugin.png",
-        "logo_sha256": "90c59414bc827c2ade8f5c4a9a6d326da91280606b137f98294124adbfd7c3bc",
+        "logo_sha256": "56a0200cb20214a0d7c27335313c86cad63f9806609b63a5f36c7c30ea23ffee",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -25927,7 +25927,7 @@
         "vendor": "Microsoft",
         "homepage_url": "https://www.microsoft.com/microsoft-teams/skype-for-business",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftskypeforbusiness.png",
-        "logo_sha256": "6df0b9a88a1e0d9ca99af799a17f05ab26440f4f58f586fd4a5fd7bf8d916461",
+        "logo_sha256": "12a2d0df14ee048bfb367c93f286f1c45c4be482627f3ea8e9df494e1e66de80",
         "category": "communication",
         "tags": [
           "communication",
@@ -25962,7 +25962,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftskypeforbusinessremovaltool.png",
-        "logo_sha256": "194dc6942597fa51de933bd9bf4357cc5a2c749d9dd8af9c34a5e434ec461b19",
+        "logo_sha256": "12a2d0df14ee048bfb367c93f286f1c45c4be482627f3ea8e9df494e1e66de80",
         "category": "utility",
         "tags": [
           "utility",
@@ -25997,7 +25997,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftwordreset.png",
-        "logo_sha256": "e9626ef5494782b0a10e3893481498e0219248a55a4138f56eb02ef2c358a83c",
+        "logo_sha256": "53c9919c6c09ce3f6ed5e70ade3182eec83d3774289c0e1661089118d1b5ed4a",
         "category": "utility",
         "tags": [
           "utility",
@@ -26480,7 +26480,7 @@
         "vendor": "Free Geek",
         "homepage_url": "https://github.com/freegeek-pdx/mkuser",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mkuser.png",
-        "logo_sha256": "7f9a12e545b7bfb6b7260812c2fce13928c73074a6da2bb7c127415334ba01a4",
+        "logo_sha256": "46164bc94d2b2830e76ae707dee60a1bfcc3c56ea4ed7edf0e5b90ee6060f499",
         "category": "utility",
         "tags": [
           "utility",
@@ -26984,7 +26984,7 @@
         "vendor": "ENVO IT AS",
         "homepage_url": "https://github.com/Theile/montereyblocker",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/montereyblocker.png",
-        "logo_sha256": "8900a2559609fb3d819809c63be38dc614cf0be429cc7f9e1e735b6b42b97b42",
+        "logo_sha256": "cd3ca768c402b87e18faa2dc9abb7f98198e976d112e39c6fc7f7ebeb5040187",
         "category": "utility",
         "tags": [
           "utility",
@@ -27506,7 +27506,7 @@
         "vendor": "Munki",
         "homepage_url": "https://www.munki.org/munki/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/munki.png",
-        "logo_sha256": "824a7b73defa6803e9e39f40de2d466dd293ba28ebe423e8ee631bd7b8a7dcbc",
+        "logo_sha256": "2c4adc001e46ef9c7284764adc8eaecd1b6b646703902545585d0940ab4b0585",
         "category": "utility",
         "tags": [
           "utility",
@@ -27720,7 +27720,7 @@
         "vendor": "Namirial",
         "homepage_url": "https://www.namirial.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/namiral.png",
-        "logo_sha256": "1cd1dc9bb22c1b1a4c912c2362adb0c266de234c16b08c6317f8a75afa430d2f",
+        "logo_sha256": "680cbf5b2e7e7da688ea48d3a86225a675dcf136355813ce70ebb7a4a5a2af40",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -27967,7 +27967,7 @@
         "vendor": "Tenable",
         "homepage_url": "https://www.tenable.com/products/nessus-agent/nessus-agent-for-macos",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nessusagent.png",
-        "logo_sha256": "398172fa488a123c462d91f218adbdaec3df7147a1918ef9412a7d02f0f484fd",
+        "logo_sha256": "167917151b2b805bc797fecf4ff381c5625ee2698f10c175e4be3169604d04f5",
         "category": "security_agent",
         "tags": [
           "security",
@@ -28816,7 +28816,7 @@
         "vendor": "NWEA",
         "homepage_url": "https://www.nwea.org/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nweasecuretestingbrowser.png",
-        "logo_sha256": "62d063c68dd58243ecca360545512e356fa8dc5a4d55f096de1ace2c2662cd04",
+        "logo_sha256": "49cab8a1fa4bd270aa50196f8fe859bee94294ac9940ad87585339b2c5cb6d07",
         "category": "browser",
         "tags": [
           "browser",
@@ -28930,7 +28930,7 @@
         "vendor": "loftlabs",
         "homepage_url": "https://obs.camera/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/obsioscamera.png",
-        "logo_sha256": "e02fcb8c2204ac79c96222fe32ee7ec4e9aeddb93238b98c32bfcccd1645b2b7",
+        "logo_sha256": "7a62ef40d918ce02baf9409ad275e6a98ab7cecdaa00f266b06bbaadeec8b990",
         "category": "utility",
         "tags": [
           "utility",
@@ -29548,7 +29548,7 @@
         "vendor": "LG Electronics",
         "homepage_url": "https://www.lg.com/us/support/software",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onscreencontrol.png",
-        "logo_sha256": "ebcc9347998b6516fbb68983e20fb9ede7056dd6cffe531cd11194ea670e8975",
+        "logo_sha256": "be1b8275cdee5495ac5a2101fe30f9a61501313c99a5711fbe1978bb5c06cbad",
         "category": "utility",
         "tags": [
           "utility",
@@ -30677,7 +30677,7 @@
         "vendor": "John MacFarlane",
         "homepage_url": "https://pandoc.org/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pandoc.png",
-        "logo_sha256": "8eb7a50f4e613df4b6be17663654ec654f4884fb81fc4564cc8795238840460b",
+        "logo_sha256": "447fde4a15674bc1c6e533aa41ad902b6a30d9020ca42bf5721da033a9e10ec3",
         "category": "utility",
         "tags": [
           "utility",
@@ -30960,7 +30960,7 @@
         "vendor": "Option8",
         "homepage_url": "https://github.com/Mac-Nerd/patchomator",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/patchomator.png",
-        "logo_sha256": "3f8b9c56fdef4ed5203088565484827075dbba4b3456b5a536c9ccaa650a3796",
+        "logo_sha256": "d609e65f472105253697550392a5e3fede0137416aee2a78ec9b6b7e8cd91750",
         "category": "utility",
         "tags": [
           "utility",
@@ -32256,7 +32256,7 @@
         "vendor": "GraphPad",
         "homepage_url": "https://www.graphpad.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prism10.png",
-        "logo_sha256": "c5907ebf656a5b55f835a670c87e0fdd8f09f9a6986689fae69caecfcecc1296",
+        "logo_sha256": "7c12e24f7979431991994f2585ce0cb2ca72f700caa0568cc658584ea92ee763",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -32955,7 +32955,7 @@
         "vendor": "Schrodinger",
         "homepage_url": "https://pymol.org/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pymol.png",
-        "logo_sha256": "e12daa274bd7962b1429853dfc24ae9cdc477055bb001b81c119f4c3a969d22a",
+        "logo_sha256": "600a3ab79d116d09246aa803b70e448dc00b0346365606a06c31ddcbb52ee97d",
         "category": "utility",
         "tags": [
           "utility",
@@ -33998,7 +33998,7 @@
         "vendor": "RED Digital Cinema",
         "homepage_url": "https://www.red.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/redcinexpro.png",
-        "logo_sha256": "ae9909f3cb797e1607772358cb7567276b96770f99e2ce4e8ba1b524a1f531a5",
+        "logo_sha256": "ce3a528ecd349abb6cb822352aece4cf485a72f83d02d15faa3e0f58e3ae1a31",
         "category": "utility",
         "tags": [
           "utility",
@@ -34122,7 +34122,7 @@
         "vendor": "Remio",
         "homepage_url": "https://remio.ai/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/remiohost.png",
-        "logo_sha256": "584503c5032ca7af76cfd9311e8c30acb49b48019a35a5f356bc0b6d7b2a27a2",
+        "logo_sha256": "9732df4d224dbeeec753f9c413622b360ba29619f9f51136200bf097621ba621",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -35248,7 +35248,7 @@
         "vendor": "Okta",
         "homepage_url": "https://www.okta.com/advanced-server-access/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/scaleft.png",
-        "logo_sha256": "a23585ecc2752995a83dab0cab97756574a4f39bd11427610730cd619a3df3df",
+        "logo_sha256": "c03d0ab17ba8c6cb94fe588f2b46bfacef7d257f022d223b0112bfe8280f860b",
         "category": "security_agent",
         "tags": [
           "security",
@@ -35405,7 +35405,7 @@
         "vendor": "ScreenCloud",
         "homepage_url": "https://screencloud.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/screencloudplayer.png",
-        "logo_sha256": "318bccc3433e04947dcefc7c3eb5aecd702758785ca9e885a6617cabd06e3597",
+        "logo_sha256": "220cbfa2cd2f63a26c8a4f9c4a47152b3142c4a251aff47dbaa6d6e6c721d7c3",
         "category": "utility",
         "tags": [
           "utility",
@@ -35555,7 +35555,7 @@
         "vendor": "Late Night Software",
         "homepage_url": "https://latenightsw.com/sd-notary-notarizing-made-easy/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sdnotary.png",
-        "logo_sha256": "64aad24f063240b79c692928a40ef6c9cad99ba48f0206e4c56139e08e816a29",
+        "logo_sha256": "b0cdfbe62deab374a4d7770e70d5f0eb8667bfddf044a36b3ba874d0bb79451f",
         "category": "utility",
         "tags": [
           "utility",
@@ -35767,7 +35767,7 @@
         "vendor": "Sequel Pro Contributors",
         "homepage_url": "https://www.sequelpro.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sequelpro.png",
-        "logo_sha256": "7c294ab88440845a7b0105dddba1e4ff30705d76738b2a9ed6752e9cf933bae8",
+        "logo_sha256": "4c42e7b055c39a1d6c79a36f15c7c2f4f3f20aed90532cbb5458a9920bab4eb2",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -36119,7 +36119,7 @@
         "vendor": "Signiant",
         "homepage_url": "https://www.signiant.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/signiantapp.png",
-        "logo_sha256": "652db487e9a67dc41fe8c1b464e105ebe5eee99a4c0eaa4a32f615a1875d54f9",
+        "logo_sha256": "72069b2ff77ed30c2fffde57cf58d9b9a49ecb92670d8533dcdb737311c78325",
         "category": "utility",
         "tags": [
           "utility",
@@ -36951,7 +36951,7 @@
         "vendor": "Snowflake",
         "homepage_url": "https://www.snowflake.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/snowflakeodbc.png",
-        "logo_sha256": "c00814efbc5b380ce2c2c2f322bdabad77a6432651583a7ac5c63dd1fab5803d",
+        "logo_sha256": "457f2188a5996d531d696a579dc6928a7915b6a5f4ce68e4dcc5f965caabbce7",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -36982,7 +36982,7 @@
         "vendor": "SmartBear",
         "homepage_url": "https://www.soapui.org/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soapuiopensource.png",
-        "logo_sha256": "855320a9b65a71941d3f4f8ac44efd20d3ff05a5666e7990403b022d78532f0e",
+        "logo_sha256": "69e24139a539afb39bd167650b3ddb897a2b7264c9da8870bba16ca459ab9e70",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -37356,7 +37356,7 @@
         "vendor": "Envato",
         "homepage_url": "https://getsoundly.com/tools/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soundly-placeit.png",
-        "logo_sha256": "49d642833eabc97672813dc787b537fed8a801023fefcd3238a7981efe035cb2",
+        "logo_sha256": "8bdadaa39be7378d7ebebbfb80325b2763d89120222d5f10f8ea0857d1dca0b0",
         "category": "utility",
         "tags": [
           "utility",
@@ -37392,7 +37392,7 @@
         "vendor": "Soundly",
         "homepage_url": "https://getsoundly.com/tools/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soundlyshapeit.png",
-        "logo_sha256": "49d642833eabc97672813dc787b537fed8a801023fefcd3238a7981efe035cb2",
+        "logo_sha256": "8bdadaa39be7378d7ebebbfb80325b2763d89120222d5f10f8ea0857d1dca0b0",
         "category": "utility",
         "tags": [
           "utility",
@@ -37891,7 +37891,7 @@
         "vendor": "Miklos Szeredi",
         "homepage_url": "https://github.com/libfuse/sshfs",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sshfs.png",
-        "logo_sha256": "7d8e293b5804e1576adc160be129ed74c12c12b2a740fcb593b2a388e26efd68",
+        "logo_sha256": "cee40f7cf99fd807b974d6fbbbe32b0d28a135e0970f93a4e28a415e3f243552",
         "category": "utility",
         "tags": [
           "utility",
@@ -38014,7 +38014,7 @@
         "vendor": "STARFACE",
         "homepage_url": "https://www.starface.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/starface90x.png",
-        "logo_sha256": "e2d943fc1df644c51d2b1f61bd244acf11d7cde7983c1f616a95793bcdf4c895",
+        "logo_sha256": "c411b9d342486fe1d12209bb8aab73a0f9d593fc8f36a6c05d8802b8f7f36216",
         "category": "communication",
         "tags": [
           "communication",
@@ -39124,7 +39124,7 @@
         "vendor": "Synergy Sports",
         "homepage_url": "https://www.synergysportstech.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergybasketball.png",
-        "logo_sha256": "d76f5792c9965eb60f4f5c2aa58a36babc28a67c5358cbeeff2c5d8be1f3fd60",
+        "logo_sha256": "4df3f151a51be68c47674a48576c5da17a8edfff09ed0c7d51e3576aac2042f1",
         "category": "utility",
         "tags": [
           "utility",
@@ -39153,7 +39153,7 @@
         "vendor": "Synergy Sports",
         "homepage_url": "https://www.synergysportstech.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergyeditorbasketball.png",
-        "logo_sha256": "5abd426df4290490cfddeda314d39560db1722d756f87439cd396706a1e445e5",
+        "logo_sha256": "e28d9b62edd245cadf376c85f99bb592c769c8c28a6b2b122ee63f1538c87b4b",
         "category": "utility",
         "tags": [
           "utility",
@@ -39182,7 +39182,7 @@
         "vendor": "Synergy Sports",
         "homepage_url": "https://www.synergysportstech.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synergyvideoexpress.png",
-        "logo_sha256": "9648c7667e130f6a833d10f90428c7afd129a211f53e6cde3b56ff229d1eb798",
+        "logo_sha256": "c080563fa50c44f8b737dcaa206f61d23f08e3057b656da5f0c351f55810caf1",
         "category": "utility",
         "tags": [
           "utility",
@@ -39212,7 +39212,7 @@
         "vendor": "Synology",
         "homepage_url": "https://www.synology.com/en-us/products/ActiveBackup",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologyactivebackupforbusinessagent.png",
-        "logo_sha256": "09ccb27fbb27e4d57c1befb40a44a854e203f2cf78c2e153adeb612ed370dd24",
+        "logo_sha256": "4ecc4a623f08c2b22c0deb89cb48a02a7c2d4f1708d5b4b06b8f4549f171495f",
         "category": "utility",
         "tags": [
           "utility",
@@ -39303,7 +39303,7 @@
         "vendor": "Synology",
         "homepage_url": "https://www.synology.com/en-us/support/download/DSM",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/synologydriveclient.png",
-        "logo_sha256": "b4112b98cf7bb06484d32f2a9fc4ea2a6e60c2628b46052e1e09b3345758cc05",
+        "logo_sha256": "b35b4be7d2fabaebfe377d61f00f8c066a871a96d3878ad84d5c63a173bdb257",
         "category": "utility",
         "tags": [
           "utility",
@@ -41025,7 +41025,7 @@
         "vendor": "Topaz Labs",
         "homepage_url": "https://www.topazlabs.com/topaz-video",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazvideo.png",
-        "logo_sha256": "b258b8e880ebb07d8d11a7858c3eef7380174e3cdd25d3053947eab32d03c5fc",
+        "logo_sha256": "eae25231665766e9940400a4737e46cca2963885eec9873791372ac94e04da17",
         "category": "utility",
         "tags": [
           "utility",
@@ -42027,7 +42027,7 @@
         "vendor": "Cisco",
         "homepage_url": "https://docs.umbrella.com/deployment-umbrella/docs/roaming-client",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/umbrellaroamingclient.png",
-        "logo_sha256": "3a888b856331cf9d42c6713ce32169413c3b077df46e49aacca502ef6c9365c5",
+        "logo_sha256": "771d87bb40c7008a048d2159ac666688f1ed3dbe624843a0cc5c47edd543fb0d",
         "category": "security_agent",
         "tags": [
           "security",
@@ -42088,7 +42088,7 @@
         "vendor": "Ubiquiti",
         "homepage_url": "https://www.ui.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/unifiendpoint.png",
-        "logo_sha256": "b90ba758d83ce8df16ee968af61d140b3b74ce2be7b4544e254ef16fa3239c30",
+        "logo_sha256": "c0db0f9d5948a09f037407676c9a0537b9c855214830a130726f7a417db321c6",
         "category": "remote_access",
         "tags": [
           "security",
@@ -42281,7 +42281,7 @@
         "vendor": "Armin Briegel",
         "homepage_url": "https://github.com/scriptingosx/utiluti",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/utiluti.png",
-        "logo_sha256": "582724907c4739ed79926f702fd50533ede2af9f31bf735b7962eedf42e49645",
+        "logo_sha256": "e69168a9c80a46026e7c3ad3a03318bfec9258713fe2dedb314bc5ad43401a44",
         "category": "utility",
         "tags": [
           "utility",
@@ -42505,7 +42505,7 @@
         "vendor": "ENVO IT AS",
         "homepage_url": "https://github.com/Theile/venturablocker",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/venturablocker.png",
-        "logo_sha256": "8900a2559609fb3d819809c63be38dc614cf0be429cc7f9e1e735b6b42b97b42",
+        "logo_sha256": "cd3ca768c402b87e18faa2dc9abb7f98198e976d112e39c6fc7f7ebeb5040187",
         "category": "utility",
         "tags": [
           "utility",
@@ -42932,7 +42932,7 @@
         "vendor": "Vivi",
         "homepage_url": "https://www.vivi.io/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vivi.png",
-        "logo_sha256": "84933ae53ee4048136345f718848bf3c63f743a14cdcfbdaf978b7d23e0d9a8e",
+        "logo_sha256": "5eb5355b3083c6ab8eecebc563687413e509b079aa2216551dd0b6f41d01656a",
         "category": "utility",
         "tags": [
           "utility",
@@ -43609,7 +43609,7 @@
         "vendor": "Cisco",
         "homepage_url": "https://help.webex.com/en-us/article/ntp1us7/Webex-App-%7C-VDI-release-notes",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/webexvdiplugin.png",
-        "logo_sha256": "777552ed7f9b30aa6ab85aab8addb277e6036d81dae57cc0e77958ed0c395c33",
+        "logo_sha256": "eff1242edfc3c3c41f553a2876e60b96602e59fd24674d603ccdd2c95a542a16",
         "category": "communication",
         "tags": [
           "communication",
@@ -44244,7 +44244,7 @@
         "vendor": "Workbrew",
         "homepage_url": "https://workbrew.com/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/workbrew.png",
-        "logo_sha256": "e615943679ac7f2336b92e0debbed929d12f404e34eb0d6c5835fb5fae93e2de",
+        "logo_sha256": "29a00873427fafabf541f0ea0bf97270318b62bd7d8c4a18b7486bfbaf9cc619",
         "category": "developer_tool",
         "tags": [
           "developer-tools",
@@ -44858,7 +44858,7 @@
         "vendor": "Youlean",
         "homepage_url": "https://youlean.co/youlean-loudness-meter/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/youleanloudnessmeter2.png",
-        "logo_sha256": "58ead8a7a2b542f18f4afccea10aaab97cfbc81683aaa8b48e9dba63857ff22c",
+        "logo_sha256": "a010a6625bbd1559fa02e98dfca0a1563bb213e5e145d4bb32720a17873e3526",
         "category": "utility",
         "tags": [
           "utility",
@@ -44955,7 +44955,7 @@
         "vendor": "Yubico",
         "homepage_url": "https://www.yubico.com/products/services-software/download/yubikey-manager/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubikeymanager.png",
-        "logo_sha256": "b2a46dea378b494f71dc04ffc0278ec1dce730121b27ef87c8ba6e1045079c4b",
+        "logo_sha256": "30ad1bb4484ef339e3aa9a3fff525c13595a42f794cc5b15749232319ec79926",
         "category": "security_agent",
         "tags": [
           "security",
@@ -44990,7 +44990,7 @@
         "vendor": "Yubico",
         "homepage_url": "https://www.yubico.com/products/services-software/download/yubikey-manager/",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubikeymanagerqt.png",
-        "logo_sha256": "776c05bc84f3ce1caac6ac761fccf74d2b554c9b298f0142d63dbe70f4ca6e60",
+        "logo_sha256": "369823ed187eeef71adfc0967cdcc4541add798fd37e276f791c648387917447",
         "category": "security_agent",
         "tags": [
           "security",
@@ -45052,7 +45052,7 @@
         "vendor": "Zapier",
         "homepage_url": "https://zapier.com/zappy",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zappy.png",
-        "logo_sha256": "38fec443867c4366f0efaa2a10c4c15129efa34c883f0448783262ff5f63f864",
+        "logo_sha256": "45832ac4f14e6b8bd0ae4d0319354084bdeffe21692769d7afb06e08fcfddc1b",
         "category": "utility",
         "tags": [
           "utility",
@@ -45300,7 +45300,7 @@
         "vendor": "Zoho",
         "homepage_url": "https://www.zoho.com/workdrive/desktop-sync.html",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zohoworkdrive.png",
-        "logo_sha256": "c8b3ecc9d84787cb77de985e4b828f66b7f5a63fea3103d7cd2de5e27cf2e9fc",
+        "logo_sha256": "ed6607ff9ff2b48e9b5e35f80f568dbd8077f713d31de9559a1e13dc597e8f5c",
         "category": "productivity",
         "tags": [
           "productivity",
@@ -45399,7 +45399,7 @@
         "blocking_processes": [],
         "vendor": "Microsoft",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoomoutlookpluginremoval.png",
-        "logo_sha256": "3a4f2fbe49a8f0bb93d7a73348ec242160fbba8d46139542236fcf18a34d128a",
+        "logo_sha256": "97f241831e052e54a78e69c6abc71181219b0a003155068ee546b6d38812201b",
         "category": "utility",
         "tags": [
           "utility",
@@ -45461,7 +45461,7 @@
         "vendor": "Zoom",
         "homepage_url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063810",
         "logo_url": "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoomvdiplugin.png",
-        "logo_sha256": "b3e0d0e3c128fdb14607f08b37cf1907eb5022ad191e7d9af06cb96e9330f7e0",
+        "logo_sha256": "6292309d6b95d1bcaac7abbd779df34aaaaa11df0bad0dae818fd20874992362",
         "category": "remote_access",
         "tags": [
           "utility",
@@ -45856,6 +45856,6 @@
       }
     ]
   },
-  "generated_at": "2026-12-30T16:40:58.559891Z",
-  "ml_dsa_65": "5d08d337b6a0ce1c755b8e80272f388d3b6b2de77850b155fbfa98943fc84985bb1fccaca991dfef7cdb096c16435a955682b9a710399023d79ee5455feb8fdffd8cb38f701c49eee7d192c80ca04899fd05c12b2f8ba22812cace2909ac7344016c18c1e0963ce739b8e2806c47124deb93d71c6a3b810c18d2f1aeb9e5f0ee7962ba82448db33a4f3a7f6b359aecc1c75bab31b6a865ee378f1fcd58ed7a792be28f3d899e98373627876e78b7be80bbf38493482186c31586525ff8ccf1198c4e36ad29b2cb579230fd99865ae6d82fd307a4834ec5f099d570f163b3d1e0f75461a77e6e82c47364aff1f0973b78703905939c5b4cfb45f90cbb5190e21eb9ca86e215a65ec4e25d2fcd318ab1b184e8c0207871a67b2899cc9b142d9eaa10c0877bae12fb6997913d9a68516b82e918de47c99df19681b34199b592ab6488c03bffcd11fdab8286c935fc4504567222b37f34ba66d298442e07369a1278bbc0bb48d82d55d96e4f3af8b625f351b12599afb8a2d9703d7fdc550064489146c2fec8555897f90c5a476c932ce9bde5f5883f7d9c3bef28f34df0c1d4da3c3d0030fdf15120c4677245ea31499c966e45cbc236fa4d2483d0924f013aed3140afbbbd8f784ab9dde0142f7a8ca7045f9071bad21b21d80e951bf4ca11f07a6ee7afef60663a3e2d5f31191d82836918b67083693352614141bb9f1a3fb5a41db9dcaa6578ab5d8374a9e34a118582a457ba80b3da720c7d1098a8ed039567fa1165c214411f61518b860d461aacea6feeb056b19c2e25a3f47265c8b14edc9c3ba89efb5f953fad284198aa8c367f1e5ca380c6e470673947690e8bffb86f648df9b97b56dd9eb9091e24a31528180c8910bda409d008ccc359b96d3be234929ecf9fe572aab173a13f1890844e1977ac262189163e4b68cde96befbabbeacfca8e93daadd5fa1a88c2eb56d8ad4cff21ebf8fecb6e1fb5389193e47e069b40fa16c6e5b777bcb9cba69418075ab64824b5e37ad348326d71bb834867ce26130e6b4e635def1cc98a4228df380b2fcafdc0dd5e91187b620b7def77105458822ed677a308509cfd5201b1b1b5e5a0f4008842a2a0d79963b5704ea6617f72a4ad5057d5bb2da168ae03d4ddafa8e06897aabbba7c06cb245b9bcf5a8291b24712a71f036650cdf42616ab6b2d760d424e256bcdada3a8f8115f1401b845201b8f4d6a5c651e57b04acda1109a9b126226406082d0b36041ac417ab83673dfef703126290becd3da6c84c181bce8dfd90e4ac3beeadda1b607db287a4dce530584288cf35322ed8fb3ebb85d3da81915a12c6f61fd3695938b4da4163f41b3b818519eaadea323768b9dfd1eb5732400dbe0e76a6701823053dce1ea65b1b0954360ad42985b53d5ed8658524a9dcfcea57ea7162f0ae45daa5f7ffa579945d679214c8b20b4a9392e767fcffa4abde3b10e76f1a161462bb2c5c6f99f7efe2d1afdfc8a44e3aa2ee3034a6c50d710d523f797e92e76338b585e89c52e3df7e3b8fb785788483a9ead0805af7c02d472cb9da86a117b9e7dbdd820e4e59456e117c0256736b3197930bef082f7ff5253368e45a0b2aea93d53ff87edcac7287062dd966182d90bedb19bfee472c6d3e7d27c1e886bed89c1f959686f26b2da2f50c63ca815b03612bbfe66ff863e24bdf58c0823883fb5ef6e5bb60f22ac2f06dc64b45e859890ce6b81e89cc7612dad58c6cf4a6056a7979a70286b909c29aed105ec67b88a91eb96d7f52ffb3ac9b0fc031583649f7499abaeceefe5e039132be3eb271e2bf9693557c4b77609d2479ce55ff91b8da63a4dd2fa078310f37e8830098f814e92951223b4c8796da284b983e80e09d98abb1ccd6822303b3be7794df7528246a01a61b61fd377253c2ef3124bd550af08372083be57a0b178a8b3068070f83a7f034667f22bf85dc25321d72276f44dbe4e21d33406fe60782726700861fd358d8b567bed3da7eb5d1340f7c56e28cad83902025f13957b95c4572b96290ac815284a924d66ab1fe42ade176126b1303d4c1bcb7cc2844758af0b0dd0134360477109e040f6500aa80dd447a2c50db88b1bfd8e43c7939524dce120f40c39415274813ec28d1ced3114db60585c2f1b6ede85a80a95e71c82b329758c4c2cc5972fb97d8128c74ac86cdd2780ac7e6f19361dffbc9b3d25dd68fff67288e2276167296db127c903998c5e3e068950463aa5956a3a358c1416c85cc4419519f2b4b562bdeea38be18c4cff821aa51e428d97fd7648d8c8da957549729909f787216ae4f09e3a8a3c7e8e3626152fac89fddf331a0568fc16d1a724decedba1119ee1f0ed26a45c9b920c3598a62fd2fed9132d109df82d6018f2bca496859f455e6f3fa95f62ac3bc5ac3c6325bed88a61e6bb5b557bbcb815f8f1c6d15d31f5dc42c35952291e25fd455db006a964224c987127b62c78d659c0e90fba1fb53783aba51201dc46628ff32ac8461fee91381ff6ca750fe6bca52f9e9fbf75ed8f81a2da83a31ff27d6d2d19e438a6e881362f8558437c52126cc0ab786498728f61e0e79e58eb1435de4143bb986dd938cfe60b638a03bd6f8335caca6811244722a6487283b5f84a32941eafbc259d6d813fb34cb5af12c1c46e9602216d5456bd6f4b2f916e3dc88d6eb2e198f57eaca42ff6366245d71ecc4d1de42bc69df7d6eca4a863422500efcf7732f84137334a0710e0c2f8fc63d47668fe4e581551d2164aaea0bf888a99cd3e612d1c6179cbe9547aa2fcd9c4bee8be3f5493dff29113bd897bd69be0b3f385b7bdd1da86a2fc1b6f20346a6e2d7e9cef88e69ad6bcaf5c80dd7fc1881b823e47a6b9de21ea06d6f8ee88557820202650705980cb7946d902bc416a965e309cea18446af3d2e4004efceffd8a0bc6b32a881ed845e97b44d2c2d9a106c9d6be29ee1d393a3e801815b6610ec9c5de153897bae7664f82fc476cda8110b6e5f6b9e4acb927588e459c26f895ed6edfb93b5f453306cab5c14639508d7b738b1a8f4d173b24c8fdf246aa7e517cb72d2a31629896bb5569f747f05a07df5ca87128b6d12845d57c70a8f155cce18b960829b0297c6ab4dc9db15c9115f45ab3b829686a578cfcbf24ea348c490d3b1ad664c6cb6c4c789e82cb29b7eefca30ab7f50c1f68da9e0476a75362c89b5d793556a8a009d5a202f4357463e58b0d7c2b63d282944a0185297c838c95060f7c0de1f2f9d36b6a51d13ef113649ee5e033e93124127ad5509ba637008cd27bbff6992ceddcc76ae915fbc6450e180502ae691bfc1e3f22f0dbbefedd46791eb9b824819c40e571040daab014afa5e79426eefb6e0378e39c0d6a41990e8d85a5138c2dd85b63da3b71d6c86ccb5652556f9b85fd0f2ec1d6aae32d3a0776f1c4753cf69920f636c16b403937eb51b22f657c290142734645ff963958ac1154b5e380ebf81204b18086e0e40b3c9edd9f43792c0190a3b1ed6b2fdea148b3e3ef5217d54431fd3b213a8c2617b5386cd331181ab9160f1614ce60b21956f14c9a2df1480ba34d14d8748e64556cfbcd10977ca031312b181a98eb05f073aa0ad1eaeb5662a72d8056c0ead9556b345556fe4af451bb23da2873be1087ee5fa362470ffb53a291e16cbfeb8d370f5e32593967dd1d54845564dc5deb42672be92476b7600d67cc3e2da510e640a66b1d32ef1925914af875f1c0d9f0cdff16b0d978f6892312c302312a61efb3a1dd72eca30c6025153cca48b19531c560018eb424ae5f871a7057fd1d17a71959dd41a0662164c13c38472f303644b90f8608198676e771fa8104c1034468c0b5dccecdc027fc39c2831b701c9fa849f32bb37dc405623f418647c16842f80e0f1a8f1344976d429674705f83f4f4e8b649d148a1927f844379ba3a7ab46497c8b8a6ee7ee4d5e84831586f94b8613a35a8b70412c4e0b8bb05a98dc64ddb45d3ceb7c5857c0dcf3bd84b629abdf91ea16f736b74d5365adc11c0d554701c701437d4a3b80fbf67ef0ffea36ac182417a53bf4d4dc7f814a00cefc2b4eca4776f60cbd63349491bb085c804212926f9f1bdf2781aaff1ffad20fc80876f9323190b166e7875f40d1df033b23696d32994c8b0979101daf50dc30d58086917cf1603b6bbc63fa0dde71758a7c4a99dfdd4a829c1816dbc6e32643ad2599b1dad5f290cd513cd32b3ed5e1d128a3c437aeeb8fdf94daaccea441141fbe171da69f392a65ddc33c5e18ea055e5d421d7674c901ac9250ca673e1208864075dd2a33988a9adc3c94fa46a0f3705f3bae80c982563d6e017da4f7162303531a4975866131e0a84e52ebac5941f2e4ad76579fd4b2a67e078c5571f42d0d129091015698688ac49950438aa1af40c61acbe22b9cffe127f17d464d3a01da9aed92bc7b2c6864d5ef91d6a8482f7d3e7fd200bc0bf4cc4b3a50e7aa0a7d603ce96de04ae785d6cd6be2c320d09fdbab8e8d607c7fba61d735822d1155134fb403da7b51cc319c09e75f87203cfaf46b05f0a344d38b97fd7933bbbd0e4f74a944c70b3721ecb3b3c4288a7aa01094c86acef0217114c8ad6e2fa1a93bad1497dcedbdeecedff0000000000000000000000000000000000000000000000060c0e141820"
+  "generated_at": "2026-12-30T17:44:16.739461Z",
+  "ml_dsa_65": "dda45bc9c1e781c983b8e4374643647cbf6de92de26d677c61b593b2a0154f94b814b9cf7fc69bd6078a17e78973ca46a7f8160037912dcbff1ca34a8b2791f27fc4d2db5b0b37dc043fad44c28d7deaf3b186e04d573a713bce8371c1d11df4aaf98fd9e819ee6ab84950db10b8361744723aee980ea70653e5f57dd4e6e1e62f6d4dc6bae9953849da4baba3fe0ab105a49d93941277ca146c05fd48811ab65398e3d8444ae3c216f41278c40c07e9e1e8f859d0d86d7b8b4ab09c798608d59676605298884d309cac04f7e9aeb22cc2edbd72b4c13742cb302e3731fc6c9ec999d264e79fde62a8e9d2d242a0a3d5cd418a16fbaecfecd686a1729fe34d70b324cc81aca3623214172e07b5bd2f15d982a09efee2d61a0f3aca8824ec86dceab5e9f401f0a89059b66abbb878cd43965976dac99240b15098ac93952475c9a932ca380e5bf6112d5c7323976c5f2c8a6217c794de309fbefab6cc0b6a3213c6ca28406792e69a021b6cf942c0bdf3063a974c247cddfd6d74547bce97cfa99f4d69b8c9a30b51d689283d308467dff569102d74f1ce10a67db9b951fa1cd6999a23deb6f03cd8feadea76133cb464e8c60ab102fc0b278a3eeda0dffb7329bd1344f93c1e53da5f074ab28de55dc98fa52d00c67fa63fbb9568179d9349108de965c8b22c51ea54bdbb6fe1f69c30c427fdac006d145b3c8427f96f8c0de30071e0689a310c1fea8935bb131cb4a70a7e0bdd654ec585da1eeed6ce862f3248f1a8c708cc541ce87cf8492fb9252e613d6e335442081e1acf67385e7e62157cdcd5a899e8b3eb47045cd13bc4a92fe6087a83bd6dc4722f073afe49e9378eeec125bfb1b90c6deeee064aa575e94dd746e34c3d7683d0f38925bd4e6362480adce9bbfabf3a7afc12bc7a7ab81ea16ad2ea7d577b13cfadddba08236dabe9f347455c06473dc450073f0f6f07d466decb0fd7a08cdf8fd0ff7d1d0a13772b1fbbeb66bb9e0b997f2774f7aa91e0fa348b571309193fea20f04a836c9dea0d986159b7155603dd0e4fab833ab858bd3406c15fa3ca5dfa6307395e687625b1a8718d929374ee741342386b7aeb1ccb1eddeb5ca63ef81a618252d06c537c049f4ba2b6a869b5b5b9be5d871b1ca5c66f97fce36d9fee8609acdf97732b544be347711d43feed9712e28d68ee09898e5f8d0db64a2240ce621503718eb2b6771bb0ae81dccda52eff461c0d3f197ed87799cd0912ef16976f7469c4e4fcf2cb870e5b23f1e95dc38fd3d2e73d2c43ebbb816f1900d820e553856201ea513c50097206fac4a84a50ff32c16fb9b97d2eac4d7a27543c5da2016527e1ebdca432c8815dd8f70f4de891693852aa548e712738144bcee112989fd6e84095b27c640950c3768bf859c4fa49c964051614c82da8eed10c516e7eb246cf4bff5f48d307c8ff3cefff54021bd333c29783898e8c46b910e51037f97b97771e03cb7719f90d3f52f781a9e2d1f914dcfaa61ae69567c249be9ba8106634c7ff83e845bdc1b81bb8afe48376e0c37b578363bc45e958ac69140874032f444224be564d0e27be19ebc7bf06320666cbdd10ec6cf21760c4780d63dc9c7c38b231d7e26372dc919f74e1aa2674a6998a80d89e879375ccfad8c03bd131dd070eada8f3b440ac764fe80543c3dd399deca037eee4da784170a69343709f96a1f2c821efc8e3550ef4aaa23a06455f6da7f20694b375cf625d4ddee11a3149a2e2a2e28bbcbd03ef32c459e8bf9c46926df74369124be8a89227f7a00b2f3236377e13fa19e58f1c74c128d4ad1f0bb56302960b3138cd53db5afcf561c3b9aa8727fdc6932330e90773327067c2b3267909439fbbed3ebeb2bc63bd24a04a1c121fbd0489a0cd9198e8cf6b381bc6d918f99a0289755736a459baf5655a199aef36f49dde68e98379a082b78ea2179bbfe5a3abab45ca1752881c542956c9f26ed6354a9e886177ac195798f68ab67903daefd64d842f212f5086cd8eed89db2a24c926801a5552c7f4f76a8bca3a933b7b496ceb14d50dc73a762cdab689b753472f683c8f2081af1c72a4a533469754a02a5839df972ee2bc2e017642cb6ab1405a9eb74048c25727721eb0969471f4b279cd3239c82619b96738b8ccc7ccd12f16e48184e400820d03e9c45dd45fa01104065bbadeca6f6ebaaec0522f246cb6f497acb6e8de04a9f584dc3497ab5b7a8a447b0dfaa7a1e22317636e17c154fb0b6ffdc538b874dd0dea8d8bd67ead572b4fdcdc8eb7c15da32dece400f4f68805497b2f40b556230ba593665ed637e19b2975abde3960b2f26657d1eb42f2df84904d368d144ea35e89edf0aeab7283f138c1340c4d15cbe8ac2dd5006c067c37e1f55dc224f357548d64de3c1e94210ad2a27f98746104cf6dcf5f312127ff01952a050257b909f1b36847de795699973e81fce6296fc654c9fbbaf90cac53248ecc4e542bf1113e5d08392fcc44ad076fa733c0470387134b577f798032516eb12f6940d3882b226cd716b54732d500c854f8cbcbd4eb7c27ab07103c25de8d7641ea5178e2fa2cb35d252275858ac5cab6b1268a3b17eff3dba2e382f17f150a0b517b7750b31bb05359615365f9a63287f03ee8d28c9c09f2999e7c9c2701aac13a1395dec02459478db693390608a6eb07b263768458fddb2deaab56dd6f6e45449c7ab3de393e5ae9575407e2e68aebb1d95bab9d89721113a3d8058b71df0fc16f2e7de9c028b7a4a11db5a4ef685a1402d1c16724c9297cbf6486781ca1472929444f56e96b998fac10492ac1412a141f00b3b0242922c64f154f206aff1482c521c501a57b110c28412353fde4a33696cc4c1108a16f9d1164b9bdcff5012530e4cf51a026e7fdf7caa99d41d97b73b79c5096d451915720cfda428c7cc2bbb4f609f8211abdaafebe61610177cb154487b4c24d4f0f8088686ae0407bd58527869a1f7273240e9ae22610640932e99bf899839472848797dfb108f59bc41d5ff0086306f6c9270a276fd2dfd5e6b1fd846981228e47d8e75cd1222e20b7a14d43ee0f67a82e48308b0cc1a647abe5c2451d13e6575f35d06bd87dadd8bb690da5fdf25438afbba6df312802ee0d6c1db3e7120d6c8b100904dab89b421f8df5ebb2284b3dbc1e7661f0fed5bd4ea8064a193183a2f21235ef877da61d6176cb1dfc6d4b83fe23d7cc0c9eddd4d9baad07a4d519cfa556b47c4bf41de11773edfbf91d8d42b7f06cf6fe6e3406ecd67be4100fe00af09eb1935d512fd8ed8d16c4b22a40c2d9ae94af7b12d00432230a567ffe601d68999c11641f37a4fbceca4cfd8f1efda39a46d3602e812d8772178cff91a5024948eb3edf2810ad1b056740aefd88c9d0bf6b00687d8b5e6769439e1e2ad8a57150c3e46ba79d9eddd7177b2206bb3042dd17be8749bb77c0de0d5369002b549a6b6d10bc3ad0f94a3c7a0baad7c3b3d4faccda6a6288530fdfd370c3e72df8eed274a375b78d4dda4d7ae038759bd890e53c538366f7b3216606a579e1d95c8d0500808c067902c63ad798f46d8fb38327cd96b53829cc2d95dc7bfd4f0c5005f19c3959bccca0b45c3f40629b884139acc359ce4944ce28e4b8e946fc1a7b8e7481fd0b4798da8f44f028c92269b3bef6bbba5c6ad9d0a0780838d921fcb2fdbba7c8262242ceac67f00a7ad2fd2ea9c9d5d4011581924a4aa7440b9d53cb76fa627adeb8d83d27f1232313af838348bbc6a89187172103a35f828a9a39fd727d78a94cae2324ce17b5e8b274db7c41c8f9edd40f8e9c5ac5905f42aa0058462f692c67e3ff42bdc9281727463fe13f0e93e6dde8c05354955a508016ba01e2c5637ad48afdff52f578e59e239099520c858e01842db8d686f58800d403cfd498470cce9790932823988011c6d8f53b0fa46b8f749412551655533e1be69454c2f05c0ad0f0e8c8f7038ef9e26feace1897f0f501dfb6b3f430bc4d5393b2ae27f1f09063e3c14a1dd153016718f3898c9f5cf30b0d673bbb5d246a6507025239929d5428e2c45f6c350cf004522281fffb4ea11191354f2b5d0ac8a092cb4fbdbf5dc033393dd281441f6b9841df4910c67dfd8e59dcc8fc3bcf5a29a93c2e8d5cb04586e5687446996c8c6d6200527294e40de20ce090625329987ea924fc7649f2e28a5434b36f2167e80737ae7cb6f9b01758f84e7353ad0d3c28c7225e744edecf56b35e329b0c378878caf4678ff15dd74b57d6f18b8b07c4d354a3ea1ecc752bef58dff49b8f238177ed96fde89cbbd408a96232bce4ec7bc2817677baaf1394604ca7bb9d3193497cae9901b442288e2ec4840e651c26980610024c90adaa6b37607ed1e59ac54d65424169cd2a3dfd318b96e7a38c4f2335e1b4093167f671fc760aec6f3f2f83f61ca35509fe490bb5b8cd5ddafe8d3c0a5a8f6240e774e3d72b5d870c51bac45dede59b96b381931a5b25538ffbbaf78a51bb4a0a22177c9451387b74b36efd631cd522eeac900c92458e35f7a01f70a20e7923d4aff286cd14d68dff2caa1e6184425264ba9a67b3888ce21c073070284d6b94a2aace08495d622889fc13171b579a10245b606a789dc8e9000000000000000000000000000000000000000000000000030a0e11161f"
 }

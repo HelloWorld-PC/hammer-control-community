@@ -13,7 +13,7 @@ sha256_universal = "3361dd77e1464e2371641f106a1d1066dde785fcf8ca62dbbcbba2bb1cce
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/labchartreader8.png"
-logo_sha256 = "5f6913e5f1a48af38b69088e364b4c69c063e92968fcd468294601dcecc16d13"
+logo_sha256 = "d57930958effd81ac036920674b881457c2c23501937a22e5b005407da1310c4"
 [download_url]
 universal = "https://cdn.adinstruments.com/Installers/mac/LabChartReader_8.1.30.pkg"
 

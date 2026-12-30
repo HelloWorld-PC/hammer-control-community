@@ -14,7 +14,7 @@ sha256_universal = "0497a988c390e12ac4a7d71fe12aa11847af1787d972d40fc2ae03c25131
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/youleanloudnessmeter2.png"
-logo_sha256 = "58ead8a7a2b542f18f4afccea10aaab97cfbc81683aaa8b48e9dba63857ff22c"
+logo_sha256 = "a010a6625bbd1559fa02e98dfca0a1563bb213e5e145d4bb32720a17873e3526"
 [download_url]
 universal = "https://cdn.youlean.co/wp-content/uploads/2026/09/Youlean-Loudness-Meter-2-V2.5.15-macOS.dmg"
 

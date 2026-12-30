@@ -16,7 +16,7 @@ sha256_universal = "57b540f27a3e29c37e310e01bee0fdfab76733087e47f997ef9dccf85140
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/blackhole2ch.png"
-logo_sha256 = "3d04770978c31f95b976618e06936a82ce5591b614c2d61831b3ee6616f5f257"
+logo_sha256 = "c965f3cfa981c9fa649ebcb48a25c98cc78e295242e11757d542cfddcf9ba414"
 [download_url]
 universal = "https://existential.audio/downloads/BlackHole2ch-0.7.1.pkg"
 

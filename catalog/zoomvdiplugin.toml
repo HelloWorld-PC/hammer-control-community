@@ -16,7 +16,7 @@ sha256_universal = "8c50a8b73dc6ac72e08901ca8e90c4374ee66cd87a37b2785dbba22ca22d
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoomvdiplugin.png"
-logo_sha256 = "b3e0d0e3c128fdb14607f08b37cf1907eb5022ad191e7d9af06cb96e9330f7e0"
+logo_sha256 = "6292309d6b95d1bcaac7abbd779df34aaaaa11df0bad0dae818fd20874992362"
 [download_url]
 universal = "https://zoom.us/download/vdi/7.2.10.27220/ZoomVDI_7.2.10.universal.pkg"
 

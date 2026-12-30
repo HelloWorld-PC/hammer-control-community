@@ -16,7 +16,7 @@ sha256_universal = "d261be0a7450eb19c144f6da6f7046a17e83bf94844e6f89f0a708cca091
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sshfs.png"
-logo_sha256 = "7d8e293b5804e1576adc160be129ed74c12c12b2a740fcb593b2a388e26efd68"
+logo_sha256 = "cee40f7cf99fd807b974d6fbbbe32b0d28a135e0970f93a4e28a415e3f243552"
 [download_url]
 universal = "https://github.com/libfuse/sshfs/releases/download/sshfs-3.7.7/sshfs-3.7.7.pkg"
 

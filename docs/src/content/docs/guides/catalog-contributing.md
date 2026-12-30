@@ -53,8 +53,12 @@ logo_sha256 = "…64 hex…"
 The checked-in tiles are the real app icons extracted from the vendor
 installers by `scripts/fetch_catalog_logos.py`. `scripts/logo-sources.json`
 records the source URL and hash. For a runtime tool without an app bundle, use
-the vendor's official logo. Run `python3 scripts/catalog_logos.py update-hashes`
-after replacing a tile and rebuild the signed catalog.
+the vendor's official logo. `scripts/normalize_logo.swift` centers vendor
+artwork in the same 204×204 rounded tile with a 26px transparent margin and
+RGBA alpha as the app icons. A generated monogram is only a fallback when no
+official icon is reachable, and uses the same tile geometry. Run
+`python3 scripts/catalog_logos.py update-hashes` after replacing a tile and
+rebuild the signed catalog.
 
 The reference catalog fills `vendor`, `homepage_url`, `category`, `tags`,
 `channel` and `self_updating` where the publisher or Homebrew gives a

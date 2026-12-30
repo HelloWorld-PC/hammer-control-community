@@ -15,7 +15,7 @@ sha256_universal = "009d1ea2ddf98da0ea748df65c2dc88ae16106a684f444a25a49f542413f
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yubikeymanagerqt.png"
-logo_sha256 = "776c05bc84f3ce1caac6ac761fccf74d2b554c9b298f0142d63dbe70f4ca6e60"
+logo_sha256 = "369823ed187eeef71adfc0967cdcc4541add798fd37e276f791c648387917447"
 [download_url]
 universal = "https://developers.yubico.com/yubikey-manager-qt/Releases/yubikey-manager-qt-1.2.5-mac.pkg"
 

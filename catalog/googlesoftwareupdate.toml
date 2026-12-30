@@ -15,7 +15,7 @@ sha256_universal = "08f94b5056bd8045387d1db5e1e6710a76279b018a37b796921ba8f8949b
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/googlesoftwareupdate.png"
-logo_sha256 = "e73322e45ee3dd600c3b397821ffc39c171bd200e70bc1c5b1bee00c383f46e2"
+logo_sha256 = "632d6fda3f14a40712b12e6449013508225abbf01b79fa4c7945267a0edd6c8e"
 [download_url]
 universal = "https://dl.google.com/mac/install/googlesoftwareupdate.dmg"
 

@@ -1,0 +1,22 @@
+id = "uviportal"
+name = "UVI Portal"
+install_path = "/Applications/UVI Portal.app"
+installer_type = "pkg_in_dmg"
+expected_team_id = "BB6L4C84AT"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "net.uvi.UVIPortal"
+sha256_universal = "7a64b9b58a6e3a0d0909c21048e5fa70823e990d23faaa41dc95cb554b18cea8"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/uviportal.png"
+logo_sha256 = "bdb2d2a0aa9d1807e9a4b47c4fd3a14ba5005180ee8bef605439646203fec8ef"
+[download_url]
+universal = "https://www.uvi.net/dl-portal.php?p=mac"
+
+[version_source]
+type = "fixed_version"
+version = "3.1.8"

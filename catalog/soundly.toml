@@ -1,0 +1,25 @@
+id = "soundly"
+name = "Soundly"
+bundle_id = "com.soundly.Soundly"
+install_path = "/Applications/Soundly.app"
+installer_type = "dmg"
+expected_team_id = "67Y6N7VTDG"
+vendor = "Soundly"
+homepage_url = "https://getsoundly.com/"
+category = "utility"
+tags = ["utility", "audio", "sound-effects"]
+channel = "stable"
+
+sha256_arm64 = "1f6a44e2d44a813af7c33f02156efdc922f291c653d9e12a20c41b0af81064e7"
+sha256_x86_64 = "7e07713f66bfe3871b160582892f010fa269e2cad923f2142a8469664ff74b55"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/soundly.png"
+logo_sha256 = "248f421196a50ed904d2bc397e705d7bd9027ba907bbc38f742874ec625b64eb"
+[download_url]
+arm64 = "https://storage.googleapis.com/soundlyapp/arm/Soundly.dmg"
+x86_64 = "https://storage.googleapis.com/soundlyapp/Soundly.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "2026.12.15"

@@ -1,0 +1,23 @@
+id = "prism10"
+name = "Prism 10"
+bundle_id = "com.GraphPad.Prism"
+install_path = "/Applications/Prism 10.app"
+installer_type = "dmg"
+expected_team_id = "YQ2D36NS9M"
+vendor = "GraphPad"
+homepage_url = "https://www.graphpad.com/"
+category = "productivity"
+tags = ["productivity", "statistics", "scientific"]
+channel = "stable"
+
+sha256_universal = "ffe37a1f9937b0d043b692f13881709bde5834f9eb4eab4701dbcfd6daa7126b"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prism10.png"
+logo_sha256 = "7c12e24f7979431991994f2585ce0cb2ca72f700caa0568cc658584ea92ee763"
+[download_url]
+universal = "https://cdn.graphpad.com/downloads/prism/10/InstallPrism10.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "10.6.1"

@@ -12,7 +12,7 @@ category = "productivity"
 tags = ["productivity", "office", "spreadsheet"]
 channel = "stable"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoft-excel.png"
 logo_sha256 = "6911ccf3ecf97aac0af9db6efe3e5b308948eb51fe74791ec3794c9839716dd2"
 

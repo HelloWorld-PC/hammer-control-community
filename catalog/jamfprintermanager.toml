@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.jamf.ce.printermanager"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfprintermanager.png"
 logo_sha256 = "d6845008172cc850366e2694f623686680d013ccbbfd1af14b169b21c9974237"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "00aef2be1b28bc9fd02b2c58ff27841aadfe56454625441ef9124104f8c56b05"
 

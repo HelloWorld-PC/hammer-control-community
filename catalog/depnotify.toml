@@ -1,0 +1,22 @@
+id = "depnotify"
+name = "DEPNotify"
+install_path = "/Applications/Utilities/DEPNotify.app"
+installer_type = "pkg"
+expected_team_id = "VRPY9KHGX6"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "menu.nomad.DEPNotify"
+sha256_universal = "b1382d3fe604ce703a00e02fb7fea0ee2300e66bbd70d6c01adccc50babe02a9"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/depnotify.png"
+logo_sha256 = "48d85ba1947f9fa80b253bc4bd5dea99f1072f63899b1f7705269cad228081ef"
+[download_url]
+universal = "https://files.jamfconnect.com/DEPNotify.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.1.6"

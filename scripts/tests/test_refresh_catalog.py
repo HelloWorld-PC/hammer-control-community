@@ -754,5 +754,133 @@ download_url_pointer = "/url"
         hasher.assert_not_called()
 
 
+class RegexRefreshTests(unittest.TestCase):
+    def test_builds_download_url_from_regex_template(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+sha256_universal = "1111111111111111111111111111111111111111111111111111111111111111"
+
+[download_url]
+universal = "https://example.test/App-1.0.dmg"
+
+[version_source]
+type = "regex"
+url = "https://example.test/changelog"
+pattern = "Version: ([0-9.]+)"
+group = 1
+download_url_template = "https://example.test/App-{version}.dmg"
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(
+                    refresh, "fetch", return_value="Version: 2.0"
+                ), mock.patch.object(
+                    refresh, "download_sha256", return_value="c" * 64
+                ):
+                    changed = refresh.refresh_regex_downloads(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 2)
+        self.assertEqual(failed, set())
+        self.assertIn("https://example.test/App-2.0.dmg", text)
+        self.assertIn(f'sha256_universal = "{"c" * 64}"', text)
+
+    def test_updates_per_architecture_templates_and_ignores_unchanged(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "dmg"
+expected_team_id = "TEAM123456"
+sha256_arm64 = "1111111111111111111111111111111111111111111111111111111111111111"
+sha256_x86_64 = "2222222222222222222222222222222222222222222222222222222222222222"
+
+[download_url]
+arm64 = "https://example.test/2.0/app-arm.dmg"
+x86_64 = "https://example.test/1.0/app-x64.dmg"
+
+[version_source]
+type = "regex"
+url = "https://example.test/changelog"
+pattern = "release ([0-9.]+)"
+download_url_templates = { arm64 = "https://example.test/{version}/app-arm.dmg", x86_64 = "https://example.test/{version}/app-x64.dmg" }
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(
+                    refresh, "fetch", return_value="release 2.0"
+                ) as fetch, mock.patch.object(
+                    refresh, "download_sha256", return_value="d" * 64
+                ) as hasher:
+                    changed = refresh.refresh_regex_downloads(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 2)
+        self.assertEqual(failed, set())
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(hasher.call_count, 1)
+        self.assertIn("https://example.test/2.0/app-arm.dmg", text)
+        self.assertIn("https://example.test/2.0/app-x64.dmg", text)
+        self.assertIn(f'sha256_x86_64 = "{"d" * 64}"', text)
+
+    def test_missing_regex_match_marks_app_failed(self) -> None:
+        from unittest import mock
+
+        entry = """id = "sample"
+name = "Sample"
+bundle_id = "com.example.sample"
+install_path = "/Applications/Sample.app"
+installer_type = "pkg"
+expected_team_id = "TEAM123456"
+
+[download_url]
+universal = "https://example.test/App-1.0.pkg"
+
+[version_source]
+type = "regex"
+url = "https://example.test/changelog"
+pattern = "Version: ([0-9.]+)"
+download_url_template = "https://example.test/App-{version}.pkg"
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp)
+            path = catalog / "sample.toml"
+            path.write_text(entry)
+            original = refresh.CATALOG
+            refresh.CATALOG = catalog
+            failed: set[str] = set()
+            try:
+                with mock.patch.object(refresh, "fetch", return_value="nothing here"):
+                    changed = refresh.refresh_regex_downloads(failed)
+            finally:
+                refresh.CATALOG = original
+            text = path.read_text()
+        self.assertEqual(changed, 0)
+        self.assertEqual(failed, {"sample"})
+        self.assertIn("https://example.test/App-1.0.pkg", text)
+
+
 if __name__ == "__main__":
     unittest.main()

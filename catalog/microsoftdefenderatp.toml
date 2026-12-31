@@ -1,0 +1,26 @@
+id = "microsoftdefenderatp"
+name = "Microsoft Defender"
+bundle_id = "com.microsoft.wdav"
+install_path = "/Applications/Microsoft Defender.app"
+installer_type = "pkg"
+expected_team_id = "UBF8T346G9"
+blocking_processes = ["Microsoft Defender"]
+vendor = "Microsoft"
+homepage_url = "https://www.microsoft.com/microsoft-365/security/endpoint-defender"
+category = "security_agent"
+tags = ["security", "antivirus", "endpoint"]
+channel = "stable"
+
+sha256_universal = "496963cded2f87f83c28420881cf0ed698f5087df6a0b02bc15921f8c48db316"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftdefenderatp.png"
+logo_sha256 = "7c0eeb5d23efd87a4ee651766c1129c5b1a3d3d6b8b5d4afe9c0cfc4bc44794f"
+[download_url]
+universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/wdav-upgrade.pkg"
+
+[version_source]
+type = "regex"
+url = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409WDAV00.xml"
+pattern = "<key>Update Version</key>\\s*<string>([^<]+)</string>"
+group = 1

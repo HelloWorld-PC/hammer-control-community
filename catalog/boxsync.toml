@@ -1,0 +1,23 @@
+id = "boxsync"
+name = "Box Sync"
+install_path = "/Applications/Box Sync.app"
+installer_type = "dmg"
+expected_team_id = "M683GB7CPW"
+vendor = "Unknown"
+category = "productivity"
+tags = ["productivity"]
+channel = "stable"
+
+bundle_id = "com.box.sync"
+installed_version_key = "bundle"
+sha256_universal = "2e131add1ae52151bbc70ad0119a3add92f775f90d6836a9de3558ea7f7a9d37"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/boxsync.png"
+logo_sha256 = "1136ef49b4844652df7eec81f9572b116c8a64e7b3da07685be58a835cd4ad56"
+[download_url]
+universal = "https://e3.boxcdn.net/box-installers/sync/Sync+4+External/Box%20Sync%20Installer.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "4.0.8131"

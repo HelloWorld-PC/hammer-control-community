@@ -39,26 +39,24 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def download(url: str, destination: Path) -> None:
-    subprocess.run(
-        [
-            "curl",
-            "-fsSL",
-            "--http1.1",
-            "--retry",
-            "3",
-            "--connect-timeout",
-            "20",
-            "--max-time",
-            "3600",
-            "-A",
-            "hammer-control-catalog/1",
-            "-o",
-            str(destination),
-            url,
-        ],
-        check=True,
-    )
+def download(url: str, destination: Path, headers: dict[str, str] | None = None) -> None:
+    command = [
+        "curl",
+        "-fsSL",
+        "--http1.1",
+        "--retry",
+        "3",
+        "--connect-timeout",
+        "20",
+        "--max-time",
+        "3600",
+        "-A",
+        "hammer-control-catalog/1",
+    ]
+    for name, value in (headers or {}).items():
+        command.extend(["-H", f"{name}: {value}"])
+    command.extend(["-o", str(destination), url])
+    subprocess.run(command, check=True)
 
 
 def top_level(text: str, key: str) -> str | None:
@@ -77,6 +75,22 @@ def download_urls(text: str) -> dict[str, str]:
         if match:
             urls[arch] = match.group(1)
     return urls
+
+
+def download_headers(text: str) -> dict[str, str]:
+    section = text.split("[download_headers]", 1)
+    if len(section) != 2:
+        return {}
+    body = section[1].split("\n[", 1)[0]
+    headers: dict[str, str] = {}
+    for line in body.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        match = re.match(r'^([A-Za-z0-9-]+)\s*=\s*"(.*)"\s*$', line)
+        if match:
+            headers[match.group(1)] = match.group(2)
+    return headers
 
 
 def has_digest(text: str) -> bool:
@@ -111,13 +125,14 @@ def hash_entry(path: Path, force: bool) -> dict:
     urls = download_urls(text)
     if not urls:
         return {"id": app_id, "status": "no_urls"}
+    headers = download_headers(text)
 
     hashes: dict[str, str] = {}
     with tempfile.TemporaryDirectory() as tmp:
         for arch, url in urls.items():
             destination = Path(tmp) / "artifact"
             try:
-                download(url, destination)
+                download(url, destination, headers)
                 hashes[arch] = sha256_file(destination)
             except subprocess.CalledProcessError as error:
                 return {"id": app_id, "status": "failed", "error": f"{arch}: {error}"}

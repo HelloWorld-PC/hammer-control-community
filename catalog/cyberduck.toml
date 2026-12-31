@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "G69SCX94XU"
 blocking_processes = ["Cyberduck"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "iterate GmbH"
 homepage_url = "https://cyberduck.io/"
 release_notes_url = "https://cyberduck.io/changelog/"

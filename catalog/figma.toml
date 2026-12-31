@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "T8RA8NE3B7"
 blocking_processes = ["Figma"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Figma"
 homepage_url = "https://www.figma.com/"
 category = "productivity"

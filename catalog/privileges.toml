@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "7R5ZEU67FQ"
 blocking_processes = ["Privileges"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "SAP"
 homepage_url = "https://github.com/SAP/macOS-enterprise-privileges"
 category = "security_agent"

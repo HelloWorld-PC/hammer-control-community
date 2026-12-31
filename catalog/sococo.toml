@@ -12,7 +12,7 @@ channel = "stable"
 bundle_id = "com.electron.sococo"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sococo.png"
 logo_sha256 = "e130146fe02946c40fd4854df6f5618ae9c55515192506cc852bb633dcb3b933"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "5f98f143fbbde959f35cb6d5fb3bab7caa5ec1659452fa5e82e5b306355f033a"
 

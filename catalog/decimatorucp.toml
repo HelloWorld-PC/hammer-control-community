@@ -1,0 +1,22 @@
+id = "decimatorucp"
+name = "Decimator UCP"
+install_path = "/Applications/UCP 3.0.6 ARM.app"
+installer_type = "dmg"
+expected_team_id = "XQ28RQTB52"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "ucp"
+sha256_universal = "b105b11ddb93e114505a54ec2f0ea9e1d44c013ae83e2a7cc6f3f24cc4ad5d18"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/decimatorucp.png"
+logo_sha256 = "45e93645dbedf75af16c0fb5f795e59b0557a338f318fd317217157432e1ffb6"
+[download_url]
+universal = "https://decimator.com/specs/UCP%203.0.6%20ARM.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.0.2"

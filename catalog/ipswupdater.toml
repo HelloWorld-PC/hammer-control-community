@@ -1,0 +1,22 @@
+id = "ipswupdater"
+name = "IPSW Updater"
+bundle_id = "org.freegeek.IPSW-Updater"
+install_path = "/Applications/IPSW Updater.app"
+installer_type = "zip"
+expected_team_id = "YRW6NUGA63"
+vendor = "Free Geek"
+category = "utility"
+tags = ["utility", "apple", "firmware"]
+channel = "stable"
+
+sha256_universal = "9359200daf74f5dac011d17bfcea05e6a3cbc388c9bb7dc143271292134c3144"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ipswupdater.png"
+logo_sha256 = "9441920df0a1680cdf50fabfa581fa016384a1760e3ab0534c028e4d2732ec4a"
+[download_url]
+universal = "https://ipsw.app/download/IPSWUpdater-v202609111.zip"
+
+[version_source]
+type = "fixed_version"
+version = "2026.9.11-1"

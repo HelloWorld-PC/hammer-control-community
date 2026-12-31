@@ -1,0 +1,28 @@
+id = "swiftpkgcli"
+name = "swiftpkg"
+bundle_id = "com.codecarton.swiftpkg.cli.installer"
+install_path = "/usr/local/bin/swiftpkg"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.codecarton.swiftpkg.cli.installer"]
+expected_team_id = "DPXY7JLK67"
+vendor = "Code Carton"
+homepage_url = "https://github.com/codecarton/swiftpkg"
+category = "developer_tool"
+tags = ["developer-tools", "cli", "mac-management", "packages"]
+channel = "stable"
+
+sha256_universal = "d8729d127b58747ab16e2090b9658551ee90df7da847afb6dbb6509c54df1a84"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swiftpkgcli.png"
+logo_sha256 = "779b5207119f1a3d612b1e6aa0cbc2bf1c54f9a2f3921f21ce215325ac0008c3"
+[download_url]
+universal = "https://github.com/codecarton/swiftpkg/releases/download/v0.4.1/swiftpkg-0.4.1-cli.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/codecarton/swiftpkg/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_template = "https://github.com/codecarton/swiftpkg/releases/download/v{version}/swiftpkg-{version}-cli.pkg"

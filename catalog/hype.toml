@@ -7,14 +7,16 @@ expected_team_id = "8J356DM772"
 blocking_processes = ["Hype 4"]
 self_updating = true
 vendor = "Tumult"
+homepage_url = "https://tumult.com/hype/"
 category = "developer_tool"
+channel = "stable"
 tags = ["developer-tools", "design", "animation"]
 install_mode = "update_only"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/hype.png"
 logo_sha256 = "c813d1eb84332d15056b03ac5cecde903e955d9ced441be729a5938180e48e04"
 sha256_universal = "23023187c7ed7b0ca2f70eb7f6e38b5d319396815880132b859acb7e1bbbbb0c"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 universal = "https://tumult.com/hype/download/Hype-786.dmg"

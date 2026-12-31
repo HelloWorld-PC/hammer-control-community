@@ -13,7 +13,7 @@ self_updating = true
 bundle_id = "com.lastpass.lastpassmacdesktop"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lastpass.png"
 logo_sha256 = "45011245c187fa6c53a615ff606f2ee256f176f16bcf52fdf47ed9805ce55829"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "e57596149e25c5edc4f4997e12b553f1e02b790824cc9cf6ef3f270b5488ef8e"
 

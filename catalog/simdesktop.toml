@@ -1,0 +1,26 @@
+id = "simdesktop"
+name = "Sim"
+bundle_id = "ai.sim.desktop"
+install_path = "/Applications/Sim.app"
+installer_type = "pkg"
+expected_team_id = "6WS3G9X5U5"
+vendor = "Sim"
+homepage_url = "https://www.sim.ai/"
+category = "productivity"
+tags = ["productivity", "ai", "automation"]
+channel = "stable"
+
+sha256_universal = "93dba9a5abb6bc7aa013e86f875ef71b366f675b365d6925c905305dbc298481"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/simdesktop.png"
+logo_sha256 = "c944e586dc1e2a2752d4608f6429fe0a6a64313ab4def1e336ee97684f49e177"
+[download_url]
+universal = "https://github.com/simstudioai/sim/releases/download/v0.9.91/Sim-0.9.91-universal.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/simstudioai/sim/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_template = "https://github.com/simstudioai/sim/releases/download/v{version}/Sim-{version}-universal.pkg"

@@ -1,0 +1,25 @@
+id = "kommodoscreenrecorder"
+name = "Kommodo Screen Recorder"
+bundle_id = "com.komodo.electron.app"
+install_path = "/Applications/Kommodo Screen Recorder.app"
+installer_type = "pkg"
+expected_team_id = "3M6U87VP9P"
+vendor = "KomodoDecks"
+category = "productivity"
+tags = ["productivity", "video", "screen-recording"]
+channel = "stable"
+
+sha256_arm64 = "e4fa6e6484d403f0154ec3f590f0c2eaade87019df6843e6409b7fd0573ee427"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kommodoscreenrecorder.png"
+logo_sha256 = "14687b4ea4bb0794e5dce656f58413fab02db46ca588567250ac800c2faf4b9f"
+[download_url]
+arm64 = "https://releases.komododecks.com/prod/electron/3.4.7/kommodo-screen-recorder-3.4.7-arm.pkg"
+
+[version_source]
+type = "regex"
+url = "https://api.prod.komododecks.com/api/v2/releases/arm64/latest-mac.yml"
+pattern = "version:\\s*([0-9.]+)"
+group = 1
+download_url_template = "https://releases.komododecks.com/prod/electron/{version}/kommodo-screen-recorder-{version}-arm.pkg"

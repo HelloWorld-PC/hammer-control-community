@@ -4,6 +4,8 @@ One 256×256 PNG per catalog id: `catalog/logos/<id>.png`.
 
 - **Format:** PNG-24 with alpha, sRGB.
 - **Canvas:** 256×256, square, transparent outside the rounded tile.
+- **Padding:** center the artwork in a 204×204 rounded tile with a 26px transparent margin so it matches macOS app icons and `NSWorkspace` output.
+- **Color:** RGBA PNG (8-bit) so the transparent corners and margins survive.
 - **Use:** catalog/browse views and apps that are not installed.
 - **Installed apps:** prefer the real icon from `NSWorkspace`; the catalog logo is a fallback.
 - **Integrity:** each TOML pins `logo_url` and `logo_sha256`. The URL is covered by the catalog signature; the hash verifies the image bytes.

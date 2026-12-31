@@ -1,0 +1,22 @@
+id = "ultracompare"
+name = "UltraCompare"
+install_path = "/Applications/UltraCompare.app"
+installer_type = "dmg"
+expected_team_id = "2T4C9Y59FF"
+vendor = "Unknown"
+category = "developer_tool"
+tags = ["developer_tool"]
+channel = "stable"
+
+bundle_id = "com.idmcomp.UltraCompare"
+sha256_universal = "d9edc0519deec01c57714142446dc2846a6600a1f1b641b20029fd211ba498b0"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ultracompare.png"
+logo_sha256 = "6175643112d19464c94da9d36dd7a136077a91451bfd47d3093bded9a10107ff"
+[download_url]
+universal = "https://downloads.ultraedit.com/main/uc/mac/UltraCompare.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "26.0.0.25"

@@ -229,7 +229,11 @@ fn lint_apps_at(apps: &[catalog::App], now: jiff::Timestamp) -> Vec<LintIssue> {
             );
         }
 
-        if !app.install_path.starts_with("/Applications/") {
+        let standard_install_path = app.install_path.starts_with("/Applications/")
+            || app.install_path.starts_with("/Library/")
+            || app.install_path.starts_with("/usr/")
+            || app.install_path.starts_with("/opt/");
+        if !standard_install_path {
             issue("warning", "install_path is outside /Applications".into());
         }
 
@@ -601,6 +605,43 @@ mod tests {
         assert!(issues
             .iter()
             .any(|issue| issue.level == "warning" && issue.message.contains("blocking_processes")));
+    }
+
+    #[test]
+    fn cli_and_system_install_paths_do_not_warn() {
+        let base = r#"
+            id = "op"
+            name = "1Password CLI"
+            bundle_id = "com.1password.op"
+            install_path = "PATH"
+            installer_type = "pkg"
+            expected_team_id = "2BUA8C4S2C"
+            sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            last_verified_at = "2026-12-13"
+            installed_version_key = "command"
+            version_command = ["/usr/local/bin/op", "-v"]
+
+            [download_url]
+            universal = "https://downloads.example.test/op.pkg"
+
+            [version_source]
+            type = "fixed_url"
+            url = "https://downloads.example.test/op-2.44.0.pkg"
+            "#;
+        let now = "2026-12-13T12:00:00Z".parse::<jiff::Timestamp>().unwrap();
+        for path in [
+            "/usr/local/bin/op",
+            "/Library/Java/JavaVirtualMachines/temurin-21.jdk",
+            "/opt/osquery/lib/osquery.app",
+        ] {
+            let entry = app(&base.replace("PATH", path));
+            assert!(
+                !lint_apps_at(&[entry], now)
+                    .iter()
+                    .any(|issue| issue.message.contains("install_path")),
+                "{path} should be accepted"
+            );
+        }
     }
 
     #[test]

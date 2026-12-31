@@ -1,0 +1,28 @@
+id = "renew"
+name = "Renew"
+bundle_id = "com.secondsonconsulting.pkg.Renew"
+install_path = "/usr/local/Renew.sh"
+installer_type = "pkg"
+installed_version_key = "command"
+version_command = ["/usr/sbin/pkgutil", "--pkg-info", "com.secondsonconsulting.pkg.Renew"]
+expected_team_id = "7Q6XP5698G"
+vendor = "Second Son Consulting"
+homepage_url = "https://github.com/SecondSonConsulting/Renew"
+category = "utility"
+tags = ["utility", "mac-management", "automation"]
+channel = "stable"
+
+sha256_universal = "57435e303caca6d9055f7f39afc0f82464ec6433b28701d572d3bbb84201398b"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/renew.png"
+logo_sha256 = "c9a5edb2bc0a2c18a2f4d1838da4df6b9970f3b27e488f4eb4095c87400f3595"
+[download_url]
+universal = "https://github.com/SecondSonConsulting/Renew/releases/download/v2.0/Renew_v2.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://api.github.com/repos/SecondSonConsulting/Renew/releases/latest"
+json_pointer = "/tag_name"
+leading_version = true
+download_url_template = "https://github.com/SecondSonConsulting/Renew/releases/download/v{version}/Renew_v{version}.pkg"

@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "jamf.ie.jamfcpr"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfcpr.png"
 logo_sha256 = "72d5194ea4c11ae3d1339d6a7ef8d50f031cfd6b0b3d55069da352de0e97a039"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "d3c254866978b4502c7bd14d1d193cd49d5649983fe7148d2199f0abee418125"
 

@@ -7,7 +7,7 @@ install_path = "/Applications/Hidden Bar.app"
 installer_type = "zip"
 expected_team_id = "W777S7V8TN"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Console Labs"
 homepage_url = "https://github.com/consolelabs/hidden/"
 release_notes_url = "https://github.com/consolelabs/hidden/releases"

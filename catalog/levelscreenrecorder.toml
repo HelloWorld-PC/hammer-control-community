@@ -1,0 +1,22 @@
+id = "levelscreenrecorder"
+name = "Level Screen Recorder"
+bundle_id = "LevelAI"
+install_path = "/Applications/Level Screen Recorder.app"
+installer_type = "dmg"
+expected_team_id = "2HBZBC3S5M"
+vendor = "Level AI"
+category = "productivity"
+tags = ["productivity", "video", "screen-recording"]
+channel = "stable"
+
+sha256_arm64 = "b1521232b954dee8cdcbfcba859ce2dbe03ac97d1f85605871d64ec796da3a65"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/levelscreenrecorder.png"
+logo_sha256 = "42cb7b4cdb9e13fae446606ce55f1303220ced52fb65db5978ddd48d69ba4629"
+[download_url]
+arm64 = "https://sr-releases.thelevel.ai/download/flavor/default/3.1.4/osx_arm64?filetype=.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.1.4"

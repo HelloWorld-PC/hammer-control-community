@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "H7H8Q7M5CK"
 blocking_processes = ["Postman"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Postman"
 homepage_url = "https://www.postman.com/"
 support_url = "https://support.postman.com/"

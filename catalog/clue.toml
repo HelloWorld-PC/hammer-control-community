@@ -1,0 +1,27 @@
+id = "clue"
+name = "Clue"
+bundle_id = "uk.co.neutral.Clue"
+install_path = "/Applications/Clue.app"
+installer_type = "dmg"
+installed_version_key = "command"
+version_command = ["/usr/bin/defaults", "read", "/Applications/Clue.app/Contents/Info.plist", "CFBundleShortVersionString"]
+expected_team_id = "3NX6B9TB2F"
+vendor = "Wildlife Designs"
+category = "productivity"
+tags = ["productivity", "education", "notes"]
+channel = "stable"
+
+sha256_universal = "9a47c9f4c9fa384cd5ac208f10d308cf970c02528aaf25d1dd9274fe3e23f46a"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/clue.png"
+logo_sha256 = "eb3f9f449113dc159bc7c09df62e6f7b0dd9a8f1d4385f251157676702190dcf"
+[download_url]
+universal = "https://updates.clue.no/downloads/mac/Clue10.17.0.dmg"
+
+[version_source]
+type = "regex"
+url = "https://clue.no/en/download"
+pattern = "Clue([0-9.]+)\\.dmg"
+group = 1
+download_url_template = "https://updates.clue.no/downloads/mac/Clue{version}.dmg"

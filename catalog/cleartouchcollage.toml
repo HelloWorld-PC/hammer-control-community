@@ -1,0 +1,22 @@
+id = "cleartouchcollage"
+name = "Collage"
+bundle_id = "com.cvte.cleartouch.mac"
+install_path = "/Applications/Collage.app"
+installer_type = "pkg_in_zip"
+expected_team_id = "P76M9BE8DQ"
+vendor = "Cleartouch"
+category = "utility"
+tags = ["utility", "collaboration", "education"]
+channel = "stable"
+
+sha256_universal = "646c46dd0bdcd5b9317c4f722c534f77b98ece39775d32c03208a7c18610b09e"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cleartouchcollage.png"
+logo_sha256 = "d2b630e08a0d7ec7112f55470fa520a99c830ea7193eafc3c1cb58784663f92f"
+[download_url]
+universal = "https://www.getcleartouch.com/download/collage-for-mac/?wpdmdl=412&ind=1778782174749&refresh=3f3e4b7a&filename=Collage_Mac_5.13.0.7689.PKG_.zip"
+
+[version_source]
+type = "fixed_version"
+version = "5.13.0"

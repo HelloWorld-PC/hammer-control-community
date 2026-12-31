@@ -1,0 +1,26 @@
+id = "vcvrack2free"
+name = "VCV Rack 2 Free"
+bundle_id = "com.vcvrack.rack2"
+install_path = "/Applications/VCV Rack 2 Free.app"
+installer_type = "pkg"
+expected_team_id = "V8SW9J626X"
+vendor = "VCV"
+homepage_url = "https://vcvrack.com/"
+category = "utility"
+tags = ["utility", "audio", "modular-synth"]
+channel = "stable"
+
+sha256_universal = "5ecbe5c0c1e66c8628c98d7902e6c7542204e0199168907a74e812d08423096c"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vcvrack2free.png"
+logo_sha256 = "6ada403a78a0e34912bc3e63a11c674695035068a20b58961cc1d3309c5e0f9f"
+[download_url]
+universal = "https://vcvrack.com/downloads/RackFree-2.6.6-mac-x64+arm64.pkg"
+
+[version_source]
+type = "regex"
+url = "https://vcvrack.com/downloads/"
+pattern = "RackFree-([0-9]+(?:\\.[0-9]+)+)-mac-x64\\+arm64\\.pkg"
+group = 1
+download_url_template = "https://vcvrack.com/downloads/RackFree-{version}-mac-x64+arm64.pkg"

@@ -7,7 +7,7 @@ install_path = "/Applications/LM Studio.app"
 installer_type = "dmg"
 expected_team_id = "D65G88RHWN"
 
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 vendor = "Element Labs"
 homepage_url = "https://lmstudio.ai/"
 category = "developer_tool"

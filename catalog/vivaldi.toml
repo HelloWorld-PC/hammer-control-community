@@ -4,12 +4,13 @@ install_path = "/Applications/Vivaldi.app"
 installer_type = "tar"
 expected_team_id = "4XF3XNRN6Y"
 vendor = "Vivaldi Technologies"
+homepage_url = "https://vivaldi.com/"
 category = "browser"
 tags = ["browser", "chromium"]
 channel = "stable"
 
 bundle_id = "com.vivaldi.Vivaldi"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vivaldi.png"
 logo_sha256 = "525f158c01efdc87a72dd14275c6d76ebb4f01be6382ad08a3368a08a2fd013c"

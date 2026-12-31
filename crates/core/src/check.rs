@@ -1,8 +1,10 @@
 //! Compare installed versions with the latest catalog versions.
 
 use std::fmt;
+use std::sync::Arc;
 use std::time::Duration;
 
+use tokio::sync::Semaphore;
 use tokio::time::{timeout_at, Instant};
 
 use crate::catalog::{App, InstallMode, ManagedBy};
@@ -161,25 +163,30 @@ pub fn evaluate(
     }
 }
 
-/// Check every app, one at a time, within [`CHECK_DEADLINE`]. An app-level
-/// error becomes an `Error` row.
+/// Check every app within [`CHECK_DEADLINE`]. An app-level error becomes an
+/// `Error` row. Version lookups run concurrently so the large catalog does not
+/// spend its whole deadline waiting on slow vendors one by one.
 pub async fn check_apps(
     apps: &[App],
     fetcher: &Fetcher,
     installed_version: impl Fn(&App) -> Result<Option<String>>,
     current_os: Option<&str>,
 ) -> Vec<CheckRow> {
-    let mut rows = Vec::with_capacity(apps.len());
+    let installed: Vec<Result<Option<String>>> = apps.iter().map(installed_version).collect();
+    let mut rows: Vec<Option<CheckRow>> = (0..apps.len()).map(|_| None).collect();
     let deadline = Instant::now() + check_deadline();
+    let current_os = current_os.map(str::to_string);
+    let permits = Arc::new(Semaphore::new(24));
+    let mut handles = Vec::new();
 
-    for app in apps {
+    for (index, app) in apps.iter().enumerate() {
         if let Some(managed_by) = app.managed_by {
-            let installed = installed_version(app).ok().flatten();
-            rows.push(CheckRow {
+            let current_installed = installed[index].as_ref().ok().cloned().flatten();
+            rows[index] = Some(CheckRow {
                 app_id: app.id.clone(),
                 app_name: app.name.clone(),
                 logo_url: app.logo_url.clone(),
-                installed,
+                installed: current_installed,
                 latest: None,
                 status: CheckStatus::ManagedElsewhere,
                 install_mode: app.install_mode,
@@ -189,10 +196,10 @@ pub async fn check_apps(
             continue;
         }
 
-        let installed = match installed_version(app) {
-            Ok(version) => version,
+        let current_installed = match &installed[index] {
+            Ok(version) => version.clone(),
             Err(error) => {
-                rows.push(CheckRow {
+                rows[index] = Some(CheckRow {
                     app_id: app.id.clone(),
                     app_name: app.name.clone(),
                     logo_url: app.logo_url.clone(),
@@ -207,20 +214,50 @@ pub async fn check_apps(
             }
         };
 
-        let latest = match &app.version_source {
-            Some(source) if Instant::now() < deadline => {
-                match timeout_at(deadline, fetcher.latest(source)).await {
-                    Ok(result) => result,
-                    Err(_) => Err(deadline_error()),
+        let app = app.clone();
+        let fetcher = fetcher.clone();
+        let permits = permits.clone();
+        let current_os = current_os.clone();
+        let handle = tokio::spawn(async move {
+            let _permit = permits.acquire_owned().await.ok();
+            let latest = match &app.version_source {
+                Some(source) if Instant::now() < deadline => {
+                    match timeout_at(deadline, fetcher.latest(source)).await {
+                        Ok(result) => result,
+                        Err(_) => Err(deadline_error()),
+                    }
                 }
-            }
-            Some(_) => Err(deadline_error()),
-            None => Err(format!("{}: version_source is required", app.id).into()),
-        };
-        rows.push(evaluate(app, installed, latest, current_os));
+                Some(_) => Err(deadline_error()),
+                None => Err(format!("{}: version_source is required", app.id).into()),
+            };
+            evaluate(&app, current_installed, latest, current_os.as_deref())
+        });
+        handles.push((index, handle));
     }
 
-    rows
+    for (index, handle) in handles {
+        match handle.await {
+            Ok(row) => rows[index] = Some(row),
+            Err(error) => {
+                let app = &apps[index];
+                rows[index] = Some(CheckRow {
+                    app_id: app.id.clone(),
+                    app_name: app.name.clone(),
+                    logo_url: app.logo_url.clone(),
+                    installed: installed[index].as_ref().ok().cloned().flatten(),
+                    latest: None,
+                    status: CheckStatus::Error,
+                    install_mode: app.install_mode,
+                    managed_by: None,
+                    error: Some(format!("check task failed: {error}")),
+                });
+            }
+        }
+    }
+
+    rows.into_iter()
+        .map(|row| row.expect("every catalog row is populated"))
+        .collect()
 }
 
 fn deadline_error() -> Box<dyn std::error::Error + Send + Sync> {
@@ -358,6 +395,28 @@ mod tests {
         row.status = CheckStatus::Blocked;
         assert!(!row.needs_update());
         assert!(!row.is_update_only_absent());
+    }
+
+    #[tokio::test]
+    async fn check_apps_preserves_order_and_managed_rows() {
+        let mut fixed = app();
+        fixed.id = "fixed".into();
+        fixed.version_source = Some(VersionSource::FixedVersion {
+            version: "1.2.3".into(),
+        });
+        let mut managed = app();
+        managed.id = "managed".into();
+        managed.managed_by = Some(ManagedBy::AppStore);
+
+        let fetcher = Fetcher::new().unwrap();
+        let rows = check_apps(&[fixed, managed], &fetcher, |_| Ok(None), None).await;
+
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0].app_id, "fixed");
+        assert_eq!(rows[0].status, CheckStatus::NotInstalled);
+        assert_eq!(rows[1].app_id, "managed");
+        assert_eq!(rows[1].status, CheckStatus::ManagedElsewhere);
+        assert!(rows[1].latest.is_none());
     }
 }
 

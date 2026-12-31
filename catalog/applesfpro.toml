@@ -1,0 +1,13 @@
+id = "applesfpro"
+name = "San Francisco Pro"
+bundle_id = "com.apple.pkg.SanFranciscoPro"
+install_path = "/Library/Fonts"
+managed_by = "softwareupdate"
+vendor = "Apple"
+category = "utility"
+tags = ["utility", "apple", "fonts"]
+channel = "stable"
+
+last_verified_at = "2026-12-25"
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/applesfpro.png"
+logo_sha256 = "0f7baedabb8b0a4b0c95f7a1d358091ecd3a9625d1a731e1c1ed77821034fcf9"

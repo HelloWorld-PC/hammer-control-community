@@ -1,0 +1,25 @@
+id = "drracket"
+name = "DrRacket"
+bundle_id = "org.racket-lang.DrRacket"
+install_path = "/Applications/Racket v9.3/DrRacket.app"
+installer_type = "dmg"
+expected_team_id = "MHDH6AFHDR"
+vendor = "PLT"
+category = "developer_tool"
+tags = ["developer-tools", "education", "programming"]
+channel = "stable"
+
+sha256_arm64 = "21f4937ca0bf37c31e60c1d77f5fd20f175e3ad51f6197f27149055bc222e559"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/drracket.png"
+logo_sha256 = "ecbf5cc9ae20b4dcda72a8d3310c45e22b4d56a7c4e28ca3aba04ac814b9769d"
+[download_url]
+arm64 = "https://download.racket-lang.org/installers/9.3/racket-9.3-aarch64-macosx-cs.dmg"
+
+[version_source]
+type = "regex"
+url = "https://racket-lang.org/download/"
+pattern = "racket-([0-9.]+)-aarch64-macosx-cs\\.dmg"
+group = 1
+download_url_template = "https://download.racket-lang.org/installers/{version}/racket-{version}-aarch64-macosx-cs.dmg"

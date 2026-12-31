@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rider.png"
 logo_sha256 = "b388ac336076994354daaaa3537b790e5deaa0221e76cb0bc9b6766ccf9e37bf"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "a81343a8ea95f2733638ce467e794b7add667f1c8ae33886a43b718a85b496f6"
 sha256_x86_64 = "560951ddb90bae9d7646a101017c2adbc700f1ec2730fc9dc1d7343dd0d3c51a"

@@ -1,0 +1,22 @@
+id = "arturiamcc"
+name = "MIDI Control Center"
+bundle_id = "com.arturia.midicontrolcenter"
+install_path = "/Applications/Arturia/MIDI Control Center.app"
+installer_type = "pkg"
+expected_team_id = "T53ZHSF36C"
+vendor = "Arturia"
+category = "utility"
+tags = ["utility", "audio", "music"]
+channel = "stable"
+
+sha256_universal = "fb3ea50bbaa8365c57aa1e3edb4b459813465dabef33f1594b839d1c32334a39"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/arturiamcc.png"
+logo_sha256 = "f2435c22a31ada6f5085dfd314ae44090a8f9759acb7b91907299fb3c9606075"
+[download_url]
+universal = "https://dl.arturia.net/products/mccu/soft/MIDI_Control_Center__1_23_1_152.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "1.23.1.152"

@@ -1,0 +1,22 @@
+id = "keyaccess"
+name = "KeyAccess"
+install_path = "/Applications/KeyAccess/KeyAccess.app"
+installer_type = "pkg"
+expected_team_id = "7Z2KSDFMVY"
+vendor = "Unknown"
+category = "security_agent"
+tags = ["security_agent"]
+channel = "stable"
+
+bundle_id = "com.sassafras.KeyAccess"
+sha256_universal = "2bb89dd759d5a3ed553fa9345da5dbc3a702f4eed408bc4d44c72fadda62de50"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/keyaccess.png"
+logo_sha256 = "1a738ebe5b07f54d99ce5fe8c6a0fc04e28c6b4e7d6737902e7d53a7530fe285"
+[download_url]
+universal = "https://download.sassafras.com/software/release/current/Installers/MacOS/Client/ksp-client.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "8.2.0.4"

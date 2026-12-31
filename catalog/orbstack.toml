@@ -7,7 +7,7 @@ install_path = "/Applications/OrbStack.app"
 installer_type = "dmg"
 expected_team_id = "HUAQ24HBR6"
 
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 vendor = "OrbStack"
 homepage_url = "https://orbstack.dev/"
 category = "developer_tool"

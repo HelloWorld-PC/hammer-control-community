@@ -16,7 +16,7 @@ bundle_id = "org.m0k.transmission"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/transmission.png"
 logo_sha256 = "8a3573f8cc8ceb485b49c2c428a97202c8fb0eb2bdc89edb0cdc40108e1e4aa7"
 sha256_universal = "84c012b4660c33a1b511f7e8cfce45192e7131f399ff4744de348ad922e50782"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 universal = "https://github.com/transmission/transmission/releases/download/4.1.5/Transmission-4.1.5.dmg"
 

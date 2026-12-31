@@ -1,0 +1,23 @@
+id = "captureonepro"
+name = "Capture One"
+bundle_id = "com.captureone.captureone16"
+install_path = "/Applications/Capture One.app"
+installer_type = "dmg"
+expected_team_id = "5WTDB5F65L"
+vendor = "Capture One"
+category = "productivity"
+tags = ["productivity", "photo", "image-editing"]
+channel = "stable"
+
+sha256_universal = "69185e5f0791de0ee49e15d7d9777397572e3e4dd07a705630760aa3fd0e08a3"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/captureonepro.png"
+logo_sha256 = "6ab0ada8cc7f521fb425b032731f5995972fb9b289d49c7952d9cc4da7ce9092"
+[download_url]
+universal = "https://downloads.captureone.pro/d/mac/5b5829e7478dd7f7efde6cb5df1a51aa2a2148c3/CaptureOne.Mac.16.9.3.21.dmg"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://www.captureone.com/update/capture-one-mac.xml"
+use_enclosure_url = true

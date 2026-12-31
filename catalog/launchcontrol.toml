@@ -4,12 +4,13 @@ install_path = "/Applications/LaunchControl.app"
 installer_type = "tar"
 expected_team_id = "H665B6EEXC"
 vendor = "Soma Zone"
+homepage_url = "https://www.soma-zone.com/LaunchControl/"
 category = "utility"
 tags = ["utility", "launchd", "mac-management"]
 channel = "stable"
 
 bundle_id = "com.soma-zone.LaunchControl"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/launchcontrol.png"
 logo_sha256 = "bb9d2e18f40f0219c9b20230d2a1368c3267438b7b95a26d76244975a25d8374"

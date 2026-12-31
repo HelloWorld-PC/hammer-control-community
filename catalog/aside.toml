@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "231f0d924ec6e662aa480800d99209636d757643a6f2534685f19a66b317d9b3"
 sha256_x86_64 = "8fa271fcfb95136df42917eedf872672f05caad45ee057f19c762b0a278c9c8a"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aside.png"
 logo_sha256 = "16317e500277f29a0cb3e681711c525f7e7babc56aa0edaa58238a2713102a25"
 [download_url]

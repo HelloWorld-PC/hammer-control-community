@@ -16,7 +16,7 @@ bundle_id = "com.inin.purecloud.directory"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/genesys-cloud.png"
 logo_sha256 = "51dd40aff777aea5dc14d8251d6181d85a84de3ce86954256eff488ce4a4de1b"
 sha256_universal = "7e0d15f157f7382a8e7e0db3e5382fe0a6328f7a461e3c9df11ef78b91ebf1a3"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 universal = "https://app.mypurecloud.com/directory-mac/build-assets/2.58.68-223/genesys-cloud-mac-2.58.68.dmg"
 

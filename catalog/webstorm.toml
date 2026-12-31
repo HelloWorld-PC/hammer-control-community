@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "2ZEFAR8TH3"
 blocking_processes = ["webstorm", "WebStorm"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "JetBrains"
 homepage_url = "https://www.jetbrains.com/webstorm/"
 support_url = "https://www.jetbrains.com/support/"

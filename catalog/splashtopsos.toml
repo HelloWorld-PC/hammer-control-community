@@ -1,0 +1,22 @@
+id = "splashtopsos"
+name = "Splashtop SOS"
+install_path = "/Applications/Splashtop SOS.app"
+installer_type = "dmg"
+expected_team_id = "CPQQ3AW49Y"
+vendor = "Unknown"
+category = "remote_access"
+tags = ["remote_access"]
+channel = "stable"
+
+bundle_id = "com.splashtop.Splashtop-SOS"
+sha256_universal = "52e1f6bb2ae13dc1335528ab0908352e2dbe27d078c00e15110bb25de624a17a"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/splashtopsos.png"
+logo_sha256 = "452f2b715f829dafe57b3b4e704275fea54f0eb744cb4a98516b278dd10a1d9d"
+[download_url]
+universal = "https://download.splashtop.com/sos/SplashtopSOS.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.8.6.6"

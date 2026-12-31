@@ -1,0 +1,25 @@
+id = "zulujdk25"
+name = "Zulu JDK 25"
+bundle_id = "com.azulsystems.zulu.25"
+install_path = "/Library/Java/JavaVirtualMachines/zulu-25.jdk"
+installer_type = "pkg_in_dmg"
+installed_version_key = "java"
+expected_team_id = "TDTHCUPYFR"
+blocking_processes = ["java"]
+vendor = "Azul Systems"
+homepage_url = "https://www.azul.com/downloads/?package=jdk"
+category = "developer_tool"
+tags = ["developer-tools", "runtime", "jdk"]
+channel = "lts"
+
+sha256_arm64 = "ffea3880544ce317225c09c9ea2d152179e775845f47c71892690711373d38b8"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zulujdk25.png"
+logo_sha256 = "7b1d7d4a7d33983230a2270caecd102aded2fe00d75f0192575ed36ce779b7c1"
+[download_url]
+arm64 = "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jdk25.0.5.1-macosx_aarch64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "25.0.5.1"

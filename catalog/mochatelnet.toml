@@ -1,0 +1,22 @@
+id = "mochatelnet"
+name = "Telnet"
+install_path = "/Applications/Telnet.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "RR9F5EPNVW"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "dk.mochasoft.mochatelnet"
+sha256_universal = "df086831056a872c69acb259cf4c80c0585661a24db2b3f399804f77ae420e35"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mochatelnet.png"
+logo_sha256 = "cbc3ebc4c1dfd1d3f1b16a0465259437e3fe6911e1d88a3bf7f091e2afb55d6b"
+[download_url]
+universal = "https://mochasoft.dk/telnet.dmg.zip"
+
+[version_source]
+type = "fixed_version"
+version = "2.3.1"

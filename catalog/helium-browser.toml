@@ -17,7 +17,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "d78f0da83964255ecee60b50c229be8ced64c266b6afd8acbd474788cca6ee7a"
 sha256_arm64 = "58cfa73de95d0a0ee843680797baa93819bd82e33dff40a266162f550ef85337"
 sha256_x86_64 = "f824ecced3350b65df7c2a21e2259a63418dcfcc4097a6708ceb99be08648e41"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://github.com/imputnet/helium-macos/releases/download/0.23.4.1/helium_0.23.4.1_arm64-macos.dmg"
 x86_64 = "https://github.com/imputnet/helium-macos/releases/download/0.23.4.1/helium_0.23.4.1_x86_64-macos.dmg"

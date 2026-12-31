@@ -492,8 +492,14 @@ def sparkle_latest(
     return best[1], best[2], best[3]
 
 
-def download_sha256(url: str, timeout: int = 900) -> str:
-    request = urllib.request.Request(url, headers=request_headers(url))
+def download_sha256(
+    url: str,
+    timeout: int = 900,
+    headers: dict[str, str] | None = None,
+) -> str:
+    request = urllib.request.Request(
+        url, headers={**request_headers(url), **(headers or {})}
+    )
     digest = hashlib.sha256()
     with urllib.request.urlopen(request, timeout=timeout) as response:
         content_type = response.headers.get_content_type()
@@ -540,7 +546,12 @@ def refresh_sparkle_feeds(failed: set[str]) -> int:
             print(f"sparkle {app_id}: {version}")
             continue
         try:
-            digest = download_sha256(enclosure)
+            headers = data.get("download_headers") or {}
+            digest = (
+                download_sha256(enclosure, headers=headers)
+                if headers
+                else download_sha256(enclosure)
+            )
         except Exception as error:  # noqa: BLE001 - keep the rest moving
             failed.add(app_id)
             print(f"failed sparkle download {app_id}: {error}")
@@ -678,7 +689,12 @@ def refresh_vendor_json_downloads(failed: set[str]) -> int:
             if value == old_url:
                 continue
             try:
-                digest = download_sha256(value)
+                headers = data.get("download_headers") or {}
+                digest = (
+                    download_sha256(value, headers=headers)
+                    if headers
+                    else download_sha256(value)
+                )
             except Exception as error:  # noqa: BLE001 - keep the rest moving
                 failed.add(app_id)
                 print(
@@ -689,6 +705,93 @@ def refresh_vendor_json_downloads(failed: set[str]) -> int:
             changed += update_top_level(path, f"sha256_{architecture}", digest)
             print(f"vendor_json {app_id} [{architecture}]: {value}")
     return changed
+
+
+def regex_capture(value: str, pattern: str, group: int = 1) -> str:
+    match = re.search(pattern, value)
+    if not match:
+        raise ValueError(f"regex pattern {pattern!r} did not match")
+    try:
+        captured = match.group(group)
+    except IndexError as error:
+        raise ValueError(f"regex group {group} does not exist") from error
+    captured = captured.strip()
+    if not captured:
+        raise ValueError(f"regex pattern {pattern!r} matched an empty version")
+    return captured
+
+
+def resolve_regex_downloads(source: dict, body: str, urls: dict) -> dict[str, str]:
+    template = source.get("download_url_template")
+    templates = source.get("download_url_templates")
+    version = regex_capture(
+        body,
+        str(source.get("pattern") or ""),
+        int(source.get("group") or 1),
+    )
+    resolved: dict[str, str] = {}
+    for arch in urls:
+        arch_template = None
+        if isinstance(templates, dict) and isinstance(templates.get(arch), str):
+            arch_template = templates[arch]
+        elif isinstance(template, str) and template and len(urls) == 1:
+            arch_template = template
+        if not arch_template:
+            continue
+        value = arch_template.replace("{version}", version)
+        if not value.startswith("https://"):
+            raise ValueError(f"{arch} download URL is not https: {value}")
+        resolved[arch] = value
+    return resolved
+
+
+def refresh_regex_downloads(failed: set[str]) -> int:
+    """Follow regex-gated download URL templates and update digests."""
+    changed = 0
+    cache: dict[str, str] = {}
+    for path in sorted(CATALOG.glob("*.toml")):
+        data = parse_toml(path.read_text())
+        source = data.get("version_source") or {}
+        if source.get("type") != "regex":
+            continue
+        if not (source.get("download_url_template") or source.get("download_url_templates")):
+            continue
+        app_id = str(data.get("id") or path.stem)
+        urls = data.get("download_url") or {}
+        if not urls:
+            continue
+        source_url = str(source.get("url") or "")
+        try:
+            if source_url not in cache:
+                cache[source_url] = fetch(source_url)
+            resolved = resolve_regex_downloads(source, cache[source_url], urls)
+        except Exception as error:  # noqa: BLE001 - report and keep going
+            failed.add(app_id)
+            print(f"failed regex {app_id}: {error}")
+            continue
+        if not resolved:
+            print(f"regex {app_id}: no per-architecture download rule matched")
+            continue
+        for architecture, value in resolved.items():
+            old_url = urls.get(architecture)
+            if value == old_url:
+                continue
+            try:
+                headers = data.get("download_headers") or {}
+                digest = (
+                    download_sha256(value, headers=headers)
+                    if headers
+                    else download_sha256(value)
+                )
+            except Exception as error:  # noqa: BLE001 - keep the rest moving
+                failed.add(app_id)
+                print(f"failed regex download {app_id} [{architecture}]: {error}")
+                continue
+            changed += update(path, "download_url", architecture, value)
+            changed += update_top_level(path, f"sha256_{architecture}", digest)
+            print(f"regex {app_id} [{architecture}]: {value}")
+    return changed
+
 
 def update_download_urls(path: Path, cask: dict) -> int:
     """Update every architecture URL the entry already has."""
@@ -864,6 +967,11 @@ def main(argv: list[str] | None = None) -> int:
         refresh_vendor_json_downloads(failed)
     except Exception as error:  # noqa: BLE001 - report and keep going
         print(f"failed vendor json downloads: {error}")
+
+    try:
+        refresh_regex_downloads(failed)
+    except Exception as error:  # noqa: BLE001 - report and keep going
+        print(f"failed regex downloads: {error}")
 
     refresh_published_dates()
 

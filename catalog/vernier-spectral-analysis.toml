@@ -16,7 +16,7 @@ bundle_id = "Vernier.SpectralAnalysis"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vernier-spectral-analysis.png"
 logo_sha256 = "8ee8587a5485f7491f6905eea8d5c87ac0b93252e094747cd38200474f35bba2"
 sha256_universal = "afd7f5c5b62b4c989b08c0166af2f652c2843592dbd2c48386bef317872da554"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 universal = "https://software-releases.graphicalanalysis.com/sa/mac/release/Vernier-Spectral-Analysis-5.1.0-2993.dmg"
 

@@ -19,6 +19,9 @@ pub struct App {
     pub version_source: Option<VersionSource>,
     #[serde(default)]
     pub download_url: DownloadUrls,
+    /// Optional HTTP request headers for downloading the installer.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub download_headers: BTreeMap<String, String>,
     #[serde(default)]
     pub installer_type: InstallerType,
     /// Whether the app may be installed when absent. Defaults to `install`.
@@ -124,6 +127,16 @@ impl App {
         }
         if self.managed_by.is_none() && self.download_url.is_empty() {
             return Err(format!("{}: at least one download_url is required", self.id).into());
+        }
+        for (name, value) in &self.download_headers {
+            if reqwest::header::HeaderName::from_bytes(name.as_bytes()).is_err() {
+                return Err(format!("{}: invalid download header name {name:?}", self.id).into());
+            }
+            if reqwest::header::HeaderValue::from_str(value).is_err() {
+                return Err(
+                    format!("{}: invalid download header value for {name:?}", self.id).into(),
+                );
+            }
         }
         for (field, value) in [
             ("sha256", self.sha256.as_deref()),
@@ -513,6 +526,13 @@ pub enum VersionSource {
         /// Capture group holding the version; defaults to the first group.
         #[serde(default = "default_regex_group")]
         group: usize,
+        /// HTTPS download URL template with a `{version}` placeholder filled
+        /// from the capture group by the nightly refresh.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        download_url_template: Option<String>,
+        /// Per-architecture download URL templates (`arm64`, `x86_64`, `universal`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        download_url_templates: Option<BTreeMap<String, String>>,
     },
     /// The version is part of a fixed URL.
     FixedUrl { url: String },
@@ -625,6 +645,8 @@ impl VersionSource {
                 url,
                 pattern,
                 group,
+                download_url_template,
+                download_url_templates,
             } => {
                 if pattern.trim().is_empty() {
                     return Err(format!("{app_id}: regex pattern is empty").into());
@@ -637,6 +659,20 @@ impl VersionSource {
                         compiled.captures_len().saturating_sub(1)
                     )
                     .into());
+                }
+                if let Some(template) = download_url_template {
+                    validate_download_template(app_id, template)?;
+                }
+                if let Some(templates) = download_url_templates {
+                    if templates.is_empty() {
+                        return Err(
+                            format!("{app_id}: regex download_url_templates is empty").into()
+                        );
+                    }
+                    for (arch, template) in templates {
+                        validate_arch(app_id, "download_url_templates", arch)?;
+                        validate_download_template(app_id, template)?;
+                    }
                 }
                 url
             }
@@ -1088,6 +1124,8 @@ mod tests {
             url: "https://example.com/changelog".into(),
             pattern: r"Version ([0-9.]+)".into(),
             group: 1,
+            download_url_template: None,
+            download_url_templates: None,
         });
         app.validate().unwrap();
 
@@ -1095,6 +1133,8 @@ mod tests {
             url: "https://example.com/changelog".into(),
             pattern: "(unclosed".into(),
             group: 1,
+            download_url_template: None,
+            download_url_templates: None,
         });
         assert!(app.validate().is_err());
 
@@ -1102,8 +1142,64 @@ mod tests {
             url: "https://example.com/changelog".into(),
             pattern: r"Version ([0-9.]+)".into(),
             group: 2,
+            download_url_template: None,
+            download_url_templates: None,
         });
         assert!(app.validate().is_err());
+
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: r"Version ([0-9.]+)".into(),
+            group: 1,
+            download_url_template: Some("https://example.com/App-{version}.dmg".into()),
+            download_url_templates: None,
+        });
+        app.validate().unwrap();
+
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: r"Version ([0-9.]+)".into(),
+            group: 1,
+            download_url_template: Some("http://example.com/App-{version}.dmg".into()),
+            download_url_templates: None,
+        });
+        assert!(app.validate().is_err());
+
+        app.version_source = Some(VersionSource::Regex {
+            url: "https://example.com/changelog".into(),
+            pattern: r"Version ([0-9.]+)".into(),
+            group: 1,
+            download_url_template: None,
+            download_url_templates: Some(BTreeMap::from([(
+                "ppc".into(),
+                "https://example.com/App-{version}.dmg".into(),
+            )])),
+        });
+        assert!(app.validate().is_err());
+    }
+
+    #[test]
+    fn parses_download_headers_and_rejects_invalid_values() {
+        let mut text = FULL_ENTRY.to_string();
+        text.push_str("\n[download_headers]\nReferer = \"https://example.com/download.html\"\n");
+        let app: App = toml::from_str(&text).unwrap();
+        assert_eq!(
+            app.download_headers.get("Referer").map(String::as_str),
+            Some("https://example.com/download.html")
+        );
+        app.validate().unwrap();
+
+        let mut bad_name = app.clone();
+        bad_name
+            .download_headers
+            .insert("Bad Name".into(), "value".into());
+        assert!(bad_name.validate().is_err());
+
+        let mut bad_value = app;
+        bad_value
+            .download_headers
+            .insert("Referer".into(), "value\r\nInjected".into());
+        assert!(bad_value.validate().is_err());
     }
 
     #[test]

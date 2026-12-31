@@ -4,12 +4,13 @@ install_path = "/Applications/Softube Central.app"
 installer_type = "pkg"
 expected_team_id = "MQ5XL2PNWK"
 vendor = "Softube"
+homepage_url = "https://www.softube.com/"
 category = "utility"
 tags = ["utility", "audio", "license-management"]
 channel = "stable"
 
 bundle_id = "org.softube.com.softubecentral"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/softubecentral.png"
 logo_sha256 = "b2af81e04eadd2c1729d8f51cc15586670d587d9663a641351f0f838641d5c9a"

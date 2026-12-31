@@ -53,10 +53,25 @@ VENDOR_LOGOS = {
         "svg",
     ),
     "node-lts": ("https://cdn.simpleicons.org/nodedotjs/5FA04E", "svg"),
+    "anaconda": ("https://cdn.simpleicons.org/anaconda/44A833", "svg"),
     "aws-cli": (
         "https://awsfundamentals.com/assets/aws-icons/Arch_AWS-Command-Line-Interface_64.svg",
         "svg",
     ),
+    "kicad": ("https://cdn.simpleicons.org/kicad/0B6B3A", "svg"),
+    "microsoftedgebeta": (
+        "https://upload.wikimedia.org/wikipedia/commons/9/98/Microsoft_Edge_logo_%282019%29.svg",
+        "svg",
+    ),
+    "microsoftedgedev": (
+        "https://upload.wikimedia.org/wikipedia/commons/9/98/Microsoft_Edge_logo_%282019%29.svg",
+        "svg",
+    ),
+    "qgis-ltr": ("https://cdn.simpleicons.org/qgis/589632", "svg"),
+    "basictex": ("https://cdn.simpleicons.org/latex/008080", "svg"),
+    "desktoppr": ("https://github.com/scriptingosx.png?size=512", "png"),
+    "miniconda": ("https://cdn.simpleicons.org/anaconda/44A833", "svg"),
+    "vagrant": ("https://cdn.simpleicons.org/vagrant/1868F2", "svg"),
     "python-3.14": ("https://cdn.simpleicons.org/python/3776AB", "svg"),
     "python-3.15": ("https://cdn.simpleicons.org/python/3776AB", "svg"),
 }
@@ -65,7 +80,16 @@ VENDOR_LOGOS = {
 # directly; they are tools, not application bundles.
 VENDOR_ONLY = {
     "adobe-acrobat-reader",
+    "anaconda",
     "aws-cli",
+    "kicad",
+    "microsoftedgebeta",
+    "microsoftedgedev",
+    "qgis-ltr",
+    "basictex",
+    "desktoppr",
+    "miniconda",
+    "vagrant",
     "java-8",
     "java-21",
     "java-25",
@@ -94,24 +118,23 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def download(url: str, destination: Path) -> None:
-    run(
-        [
-            "curl",
-            "-fL",
-            "--retry",
-            "2",
-            "--connect-timeout",
-            "20",
-            "--max-time",
-            "1800",
-            "-A",
-            "hammer-control-catalog/1",
-            "-o",
-            str(destination),
-            url,
-        ]
-    )
+def download(url: str, destination: Path, headers: dict[str, str] | None = None) -> None:
+    command = [
+        "curl",
+        "-fL",
+        "--retry",
+        "2",
+        "--connect-timeout",
+        "20",
+        "--max-time",
+        "1800",
+        "-A",
+        "hammer-control-catalog/1",
+    ]
+    for name, value in (headers or {}).items():
+        command.extend(["-H", f"{name}: {value}"])
+    command.extend(["-o", str(destination), url])
+    run(command)
 
 
 def find_app(root: Path, preferred: list[str]) -> Path | None:
@@ -411,7 +434,7 @@ def fetch_one(path: Path, data: dict, force: bool, verify: bool = False) -> dict
         work = Path(tmp_name)
         artifact = work / f"{app_id}-artifact"
         try:
-            download(str(url), artifact)
+            download(str(url), artifact, data.get("download_headers") or {})
             app, actual, actual_team = extract_from_artifact(data, artifact, target, work, render=not verify)
             if verify:
                 return {

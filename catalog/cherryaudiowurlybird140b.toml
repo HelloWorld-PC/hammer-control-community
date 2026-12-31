@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.wb140b"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiowurlybird140b.png"
 logo_sha256 = "b3f569b9b917658066e582922f1538451596e8a855c3229809d4d9d977f98f54"

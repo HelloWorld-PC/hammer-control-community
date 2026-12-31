@@ -14,7 +14,7 @@ sha256_universal = "efd941781a3de0e16c8d60daa1770cf2cc8ac411c303d8041540f08e00c4
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/remiohost.png"
-logo_sha256 = "584503c5032ca7af76cfd9311e8c30acb49b48019a35a5f356bc0b6d7b2a27a2"
+logo_sha256 = "9732df4d224dbeeec753f9c413622b360ba29619f9f51136200bf097621ba621"
 [download_url]
 universal = "https://github.com/remioapp/releases/releases/download/v4.3.0/Remio-Host-4.3.0-mac.pkg"
 

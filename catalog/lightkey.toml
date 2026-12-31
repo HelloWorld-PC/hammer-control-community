@@ -11,7 +11,7 @@ blocking_processes = ["Lightkey", "Lightkey Graphics and Media", "Lightkey Netwo
 channel = "stable"
 
 bundle_id = "de.monospc.Lightkey"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lightkey.png"
 logo_sha256 = "e150f850212aadc2099ea5ed22952d85692088363294f25580cdca1be67afb89"

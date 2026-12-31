@@ -16,7 +16,7 @@ sha256_universal = "b67344cf645e708e44aa4bb6b996106748366b907ad95a2a5abb5d9713a6
 last_verified_at = "2026-12-24"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftofficeremoval.png"
-logo_sha256 = "7db439ea870f127dccf650823eb0747fbb593faa187a773b8c9151f117f116f3"
+logo_sha256 = "219ac044ce0c6a3a2bee4826f512fe27fec816f2da337cd9f1a94435c626a743"
 [download_url]
 universal = "https://office-reset.com/download/Microsoft_Office_Removal_1.9.1.pkg"
 

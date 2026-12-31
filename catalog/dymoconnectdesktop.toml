@@ -16,7 +16,7 @@ sha256_arm64 = "5b3b201c99235aadc6178f0dd0dae30d6edb64e7cef6e1de5faa875c5fb5967b
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dymoconnectdesktop.png"
-logo_sha256 = "a5d4749df051a4b535a11d95319bd74de43ec573155cf5904f4c3f01b76976ef"
+logo_sha256 = "c4043fdbd75368e9b0c4225ca4e2475540e2e9756d830faebd17b838ffd74877"
 [download_url]
 arm64 = "https://dymoreleasecontent.blob.core.windows.net/dymo-release/DCDMAC/DCDMac1.6.1.4-Arm64.pkg"
 

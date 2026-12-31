@@ -7,7 +7,7 @@ install_path = "/Applications/Discord.app"
 installer_type = "dmg"
 expected_team_id = "53Q6R32WPB"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Discord"
 homepage_url = "https://discord.com/"
 support_url = "https://support.discord.com/"

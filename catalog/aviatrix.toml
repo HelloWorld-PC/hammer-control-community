@@ -10,7 +10,7 @@ tags = ["remote-access", "vpn", "security"]
 channel = "stable"
 
 bundle_id = "org.pythonmac.unspecified.AviatrixVPNClient"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aviatrix.png"
 logo_sha256 = "574084659f0df830a357c1d1537202a3a6349b07cfc0ca0aff514f9bd122b74f"

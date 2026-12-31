@@ -15,7 +15,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "2ecba036e8f05ca212cae1f81f43aa622628a7890856c2f9c7bca81dc65622b7"
 sha256_arm64 = "ae6e50eac61e826b7beb48502f612f7ab7b28c0306a79f4e6c9625f047dfbb42"
 sha256_x86_64 = "77a6b4b424a71227ed71fc09c05acb9f7becdd08df55fee8d2792cadb667d00b"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-macOS15-arm64.dmg"
 x86_64 = "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-macOS10-x86_64.dmg"

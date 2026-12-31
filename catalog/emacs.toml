@@ -10,7 +10,7 @@ tags = ["developer-tools", "editor", "text"]
 channel = "stable"
 
 bundle_id = "org.gnu.Emacs"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 installed_version_key = "command"
 version_command = ["/Applications/Emacs.app/Contents/MacOS/Emacs", "--version"]
 

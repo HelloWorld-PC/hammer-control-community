@@ -9,7 +9,7 @@ tags = ["communication", "sales", "meetings"]
 channel = "stable"
 
 bundle_id = "com.strings.wingman"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/claricopilot.png"
 logo_sha256 = "9b430a15344d984817ca65a8be893e6e7a479146b3465a20b36a6fc310dbcdc6"

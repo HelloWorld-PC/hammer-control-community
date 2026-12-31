@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "42B6MDKMW8"
 blocking_processes = ["DBeaver"]
 
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 vendor = "DBeaver"
 homepage_url = "https://dbeaver.io/"
 category = "developer_tool"

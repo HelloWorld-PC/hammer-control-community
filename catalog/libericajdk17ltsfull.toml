@@ -15,7 +15,7 @@ sha256_arm64 = "af91b881d81ba19ddc07a2a7a148afba2b48e631c6f6ece4725a2c748032c791
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk17ltsfull.png"
-logo_sha256 = "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9"
+logo_sha256 = "1ab4df6098f88f25b7050ebff5601662dd4b5c555b0f86bf1c045bf2451d0618"
 [download_url]
 arm64 = "https://github.com/bell-sw/Liberica/releases/download/17.0.21.1%2B5/bellsoft-jdk17.0.21.1+5-macos-aarch64-full.pkg"
 

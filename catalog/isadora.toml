@@ -13,7 +13,7 @@ sha256_universal = "adf88e414fb45ffd527e4b8f341f4c0ebfa07f6119fa85160339299d5f10
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/isadora.png"
-logo_sha256 = "5f42d1d123aa5cd05275f96dd50c5939a06c4d58557b5575429665bce706e961"
+logo_sha256 = "356456e1078a7c7ea5aa7e7d0180a7129d335e739c186eb48b9f67fc436549b4"
 [download_url]
 universal = "https://troikatronix.com/files/isadoramac-451f00-std.dmg"
 

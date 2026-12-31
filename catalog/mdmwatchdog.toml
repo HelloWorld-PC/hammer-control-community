@@ -16,7 +16,7 @@ sha256_universal = "c4f3ca82d99190ec808285893ad6a26584444738af193f3e7953dcb9dd78
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mdmwatchdog.png"
-logo_sha256 = "d318e33f0f82bb35ea3b37848e9c92f3230b55b7d63085b6ccef13ec65ef72a7"
+logo_sha256 = "f40912c6ac2681b7963f7a23af136012d30dde9ad6e185767daec3f19b937759"
 [download_url]
 universal = "https://agents.addigy.com/tools/mdm-watchdog/latest/mdm-watchdog.pkg"
 

@@ -16,7 +16,7 @@ tags = ["utility", "notifications", "privacy"]
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/muzzle.png"
 logo_sha256 = "d1c8c8b5874467a8d8cbfe5cba07ccb802d6aed1bf90f54e9cccb8816d47d03f"
 sha256_universal = "f1b4e3d75d8b8de5b6217594c627e58a35e43049267b4eb82716393adefc5fa5"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 universal = "https://muzzleapp.com/binaries/muzzle-426.zip"

@@ -15,7 +15,7 @@ install_mode = "update_only"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/chronoagent.png"
 logo_sha256 = "83effe9bcf258ef1695a5b8ec4994a599bcaa79334933be91fb5fac47fad4f0a"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "1cb4ad244de18e87bf9b8b8add0759d54b8b216b73c677b52b548d08d8e315c2"
 

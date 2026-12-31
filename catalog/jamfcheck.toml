@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.txhaflaire.JamfCheck"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfcheck.png"
 logo_sha256 = "52ddcd51f9d94c769c87e7abf4426f8d7704cc21bc93b7ccf3e7a3e6d92c3e44"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "4ad920fe3573cf8e3c44f7fa33d5bd93b352689b1425e0a7a2adc85dcc68f061"
 

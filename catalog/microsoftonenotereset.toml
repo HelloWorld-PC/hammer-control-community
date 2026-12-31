@@ -16,7 +16,7 @@ sha256_universal = "6dbbf35427f1e3335d50554f725dde1d7cf8e67fa310bc396266583edd24
 last_verified_at = "2026-12-24"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftonenotereset.png"
-logo_sha256 = "a36dcf761f4fb86e4acd683d1b7095733ebe92078ae02124f37fd3d71c7013fa"
+logo_sha256 = "3454c8254ff8db76d8ceb220eba22b8fb3ed101b31e3373b4b929eac35d9af7e"
 [download_url]
 universal = "https://office-reset.com/download/Microsoft_OneNote_Reset_1.9.1.pkg"
 

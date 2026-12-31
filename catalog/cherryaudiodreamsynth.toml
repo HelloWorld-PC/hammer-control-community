@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.dreamsynth"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiodreamsynth.png"
 logo_sha256 = "2b95ab57e065a17ee246c8fbfc8aca2029b8b9215213f75fa77b79eca934134c"

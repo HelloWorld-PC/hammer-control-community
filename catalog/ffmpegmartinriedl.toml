@@ -15,7 +15,7 @@ sha256_arm64 = "fe2276e7a40a1e91d45bac8cad8eb506c422e3c56c9907a9ad6587bf215cfb7b
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ffmpegmartinriedl.png"
-logo_sha256 = "3017d93abcd4bb224709772e3869526c69d6e6dbb3747e53702f0a2d7cc3b75b"
+logo_sha256 = "87a810dee4b2176af6a16c82c0546f40217a9a9a535fccf94f2089632dbc6d5e"
 [download_url]
 arm64 = "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffmpeg.pkg"
 

@@ -14,7 +14,7 @@ sha256_universal = "18464137c8511f5a08c8f060a7e2d5e63af045fd455af1d43a4ebed5c8b9
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sdnotary.png"
-logo_sha256 = "64aad24f063240b79c692928a40ef6c9cad99ba48f0206e4c56139e08e816a29"
+logo_sha256 = "b0cdfbe62deab374a4d7770e70d5f0eb8667bfddf044a36b3ba874d0bb79451f"
 [download_url]
 universal = "https://s3.amazonaws.com/latenightsw.com/SDNotary1.4.12-71.zip"
 

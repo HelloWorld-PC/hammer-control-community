@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thebrowsercompany-dia.png"
 logo_sha256 = "7ca91cf0917fefbf986bba0f130211eeb1784142dd7b01527cdd9d5bfaae088f"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "5571f287963588eb3d67099422c11de9dbb9e187276061ba07bbf86720c9c2ed"
 [download_url]

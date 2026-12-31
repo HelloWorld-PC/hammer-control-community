@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "XSYZ3E4B7D"
 blocking_processes = ["Rectangle"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Ryan Hanson"
 homepage_url = "https://rectangleapp.com/"
 category = "utility"

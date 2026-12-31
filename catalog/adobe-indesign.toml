@@ -12,4 +12,4 @@ tags = ["productivity", "creative-cloud", "design", "publishing"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobe-indesign.png"
 logo_sha256 = "15a11748abed9fa4b6d11a8f63ac39ed6c76b482dadbd950d4d709793bf0f796"
-last_verified_at = "2026-12-15"
+last_verified_at = "2026-12-31"

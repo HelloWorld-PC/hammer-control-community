@@ -15,7 +15,7 @@ sha256_arm64 = "b63f7e45dfc9109c616b21d066876e0811ce07ee3af93a11ebcb918a7ea842f7
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftdotnetsdk10.png"
-logo_sha256 = "481c2eb5ed75116b145bb1372249646f1d50d5f9e6cdf4849c304bc6e4fbe211"
+logo_sha256 = "b889d79b1a355bf03c642f4779ae54a38c6964f65e7075509f6e20a726f748e1"
 [download_url]
 arm64 = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-osx-arm64.pkg"
 

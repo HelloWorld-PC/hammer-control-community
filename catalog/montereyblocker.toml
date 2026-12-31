@@ -16,7 +16,7 @@ sha256_universal = "bf98490239f817f412968603f0189f59318c5e0cb8095538fe88b986c0a7
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/montereyblocker.png"
-logo_sha256 = "8900a2559609fb3d819809c63be38dc614cf0be429cc7f9e1e735b6b42b97b42"
+logo_sha256 = "cd3ca768c402b87e18faa2dc9abb7f98198e976d112e39c6fc7f7ebeb5040187"
 [download_url]
 universal = "https://github.com/Theile/montereyblocker/releases/download/v20210611/montereyblocker-20210611.pkg"
 

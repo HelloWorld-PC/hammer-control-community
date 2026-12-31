@@ -12,7 +12,7 @@ bundle_id = "com.electron.trint"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/trint.png"
 logo_sha256 = "d750bc2f636ad90589079284de9c5a208883d6f3abe67d2c526b7369cf4026a4"
-last_verified_at = "2026-12-22"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "400f7109b92d5d37f80af8bceb92480948d67d947c4e5ca4bbf00162eb2f9079"
 sha256_x86_64 = "1ccfca15279eaf7326c246f3c524a68bb84a1affa34b6cfda1b07e74b5124521"

@@ -14,7 +14,7 @@ self_updating = true
 bundle_id = "com.nvidia.gfnpc.mall"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nvidia-geforce-now.png"
 logo_sha256 = "7889ca8521c1d7f45b222986f7d32c01ebcb688a2aa4830fca5c89aadb6692ba"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "a44f84ee09793152e4a9597388659ec66a507e948a3cca4dff16d6cc717d076a"
 

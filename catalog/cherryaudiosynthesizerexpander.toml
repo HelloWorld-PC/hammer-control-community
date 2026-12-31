@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.synthesizerexpandermodule"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiosynthesizerexpander.png"
 logo_sha256 = "1fb406356023ec5a83044c191ecd572be2633e8e547d69dd3cb0711ea98617a3"

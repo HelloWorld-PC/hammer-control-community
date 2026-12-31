@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/trae.png"
 logo_sha256 = "53470eb268321198325876531297ca17f8b242ef0802e42da7c9683bccdba0f1"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "5c300c75d3d6beb2d4275176f443b4f79e0501e201ad63693e14df493935124b"
 sha256_x86_64 = "7a954939b23ef6faf39e06e910c4801e52b8134cdd417175b09c9b34aeb1ff33"

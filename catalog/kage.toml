@@ -9,7 +9,7 @@ tags = ["utility", "productivity", "focus"]
 channel = "stable"
 
 bundle_id = "com.kage.shield"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kage.png"
 logo_sha256 = "54910385f56d53c6121af2268516503bec12e6b82fde08d19e5630c81f6bd7ae"

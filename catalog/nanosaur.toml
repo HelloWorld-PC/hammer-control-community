@@ -13,7 +13,7 @@ bundle_id = "io.jor.nanosaur"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/nanosaur.png"
 logo_sha256 = "545bad943ea0ff26be0bfb29226b8bbf1c39d9532bbe57130349cc86b88834d6"
 sha256_universal = "fac89eae8f51d3b4462e6aae1c858f017ed7b2738b4d8a99852933b1d5d7dc12"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 universal = "https://github.com/jorio/Nanosaur/releases/download/v1.4.4/Nanosaur-1.4.4-mac.dmg"

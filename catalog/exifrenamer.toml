@@ -12,7 +12,7 @@ channel = "stable"
 bundle_id = "de.qdev.ExifRenamer"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/exifrenamer.png"
 logo_sha256 = "cee8854a12549a492612bc6602b9994622c82986e04305c70466f6bd6a61254a"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "b49a84bb74c02065561d55a38002d4db62495dcbead41ac4b528e5ead12ece2c"
 

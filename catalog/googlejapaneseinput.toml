@@ -15,7 +15,7 @@ sha256_universal = "e3c407dad204e24318e74b371d2d4ba32b60dd2f7d710a35e2c6e0144738
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/googlejapaneseinput.png"
-logo_sha256 = "16aa7af9dc038b2a48c54192c49b6268645f90be8e2f9969cc5df3b72b9e4ca2"
+logo_sha256 = "de6fc122ffaca8f933020b226d4c0cad2378d4577d470e416cafeb9cf4cee4d6"
 [download_url]
 universal = "https://dl.google.com/japanese-ime/latest/GoogleJapaneseInput.dmg"
 

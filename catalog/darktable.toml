@@ -14,7 +14,7 @@ tags = ["productivity", "photo", "raw"]
 channel = "stable"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/darktable.png"
 logo_sha256 = "1a61acaf1679cb75708be0ceb549142d4b3bbf6055aae32045cb9a475ee96956"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "2f00950dfbd24a56048d642c4b1fa1c7a97c0209d28d9483f2a4c40332dd1cf6"
 [download_url]

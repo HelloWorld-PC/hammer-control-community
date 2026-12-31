@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.toggl.toggldesktop.TogglDesktop"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/toggltrack.png"
 logo_sha256 = "7856257f23dd171f7785551118b3ee38532cf1119d881df6836d10d5cd80d559"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "eff4d6f27c555b93c5681788c9b93e5a31d3dff130f39e9227b432cf9455e4a9"
 

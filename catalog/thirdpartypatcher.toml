@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.gilburns.AvailableSoftware"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/thirdpartypatcher.png"
 logo_sha256 = "30819dbcacbe56df066f42cff91bba2a61dda6cf36f84ac63e4bd580770ef674"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "7649357aad84cd5f227b9ddf18ae64e8bddb7ef19d2d12a56f09e5d9ae090721"
 

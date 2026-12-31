@@ -13,7 +13,7 @@ sha256_universal = "efcab36e41ef23026b292574faf10fa4b3f03d686c3c39afb62a835cc854
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/finaldraft12.png"
-logo_sha256 = "bf41a9974bde09e82c4782d06966417bff24a7d931b6e202c5547d7314718290"
+logo_sha256 = "00aa5a7c094d6b280289d002c4b438207bd4ae71edc50483484f20ed087c2297"
 [download_url]
 universal = "https://www.finaldraft.com/downloads/finaldraft12011Mac.zip"
 

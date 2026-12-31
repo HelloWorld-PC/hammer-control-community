@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.eightvoice"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudioeightvoice.png"
 logo_sha256 = "46a6cf065802e33af028f9ea6e7fabd2fdd390aabc2d24fac93e73c3d9a5625b"

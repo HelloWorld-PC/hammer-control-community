@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.mg1"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiosurrealisticmg1plus.png"
 logo_sha256 = "a293c03e414caa479732909438e5f04224f81de95bc8ad4f99f624e5c04687ee"

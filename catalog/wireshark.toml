@@ -8,7 +8,7 @@ expected_team_id = "7Z6EMTD2C6"
 blocking_processes = ["Wireshark"]
 
 published_at = "2026-12-16"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Wireshark Foundation"
 homepage_url = "https://www.wireshark.org/"
 support_url = "https://www.wireshark.org/#support"

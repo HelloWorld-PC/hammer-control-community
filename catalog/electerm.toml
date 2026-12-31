@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "terminal", "ssh"]
 channel = "stable"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/electerm.png"
 logo_sha256 = "72e09ecc99f5e47ee8b35b8a79444d33ffeadae7efc6653b1cc621690ac5ffbf"
 

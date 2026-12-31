@@ -8,7 +8,7 @@ installer_type = "dmg"
 expected_team_id = "EQHXZ8M8AV"
 blocking_processes = ["studio"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Google"
 homepage_url = "https://developer.android.com/studio/"
 category = "developer_tool"

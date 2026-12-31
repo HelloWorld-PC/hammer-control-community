@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "au.mdmmagic.MagicToolbox"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/magictoolbox.png"
 logo_sha256 = "369a0135cebd83ee52e3405ec3c2339e0c41fc27e277a8da5c89cb413414e5c5"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "8917b6aca9536ea7cb55ad3cd88b469d618e94356fbffccdd38380d1cef62692"
 

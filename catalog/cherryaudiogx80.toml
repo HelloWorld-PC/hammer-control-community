@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.gx80"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiogx80.png"
 logo_sha256 = "9e8b3582d3b0ff4c583727d0a0129717ad96d3899c1a74281cdd7cb2f1d16a65"

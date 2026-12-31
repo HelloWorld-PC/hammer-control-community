@@ -17,7 +17,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "da561c590af1d766b848d7d6b4556586cebbadc51c474482c28571e7c8ad18cc"
 sha256_arm64 = "dab686a6798e1307de3bbfbb709a05dfe4ce4c704c0618c2adf7300c25de32c4"
 sha256_x86_64 = "f9f2044a782f7723376b9c3f81f274f85f2d784bfe5fb3b617bccb7efb283e33"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://github.com/pedramamini/Maestro/releases/download/v1.0.6/Maestro-1.0.6-arm64-mac.dmg"
 x86_64 = "https://github.com/pedramamini/Maestro/releases/download/v1.0.6/Maestro-1.0.6-x64-mac.dmg"

@@ -7,7 +7,7 @@ install_path = "/Applications/Stats.app"
 installer_type = "dmg"
 expected_team_id = "RP2S87B72W"
 
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 vendor = "Stats"
 homepage_url = "https://github.com/exelban/stats"
 release_notes_url = "https://github.com/exelban/stats/releases"

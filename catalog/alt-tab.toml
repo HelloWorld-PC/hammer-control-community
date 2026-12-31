@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "QXD7GW8FHY"
 blocking_processes = ["AltTab"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "AltTab"
 homepage_url = "https://alt-tab.app/"
 release_notes_url = "https://github.com/lwouis/alt-tab-macos/releases"

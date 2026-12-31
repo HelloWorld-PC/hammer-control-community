@@ -7,7 +7,7 @@ install_path = "/Applications/MongoDB Compass.app"
 installer_type = "dmg"
 expected_team_id = "4XWMY46275"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "MongoDB"
 homepage_url = "https://www.mongodb.com/products/compass"
 category = "developer_tool"

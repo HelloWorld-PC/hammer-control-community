@@ -7,7 +7,7 @@ expected_team_id = "UZEUFB4N53"
 blocking_processes = ["draw.io"]
 
 published_at = "2026-12-20"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 vendor = "JGraph"
 homepage_url = "https://www.drawio.com/"
 release_notes_url = "https://github.com/jgraph/drawio-desktop/releases"

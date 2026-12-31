@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cork.png"
 logo_sha256 = "7881917661ae336b974319ffac2348a4442964e8cbf56bfd2c85884f87fedd6d"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "7142e2b0b3bb2531bc6690e17fe58e1cca777abde5f7ea300806761582cc2e44"
 [download_url]

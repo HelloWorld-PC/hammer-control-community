@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.mercury6"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiomercury6.png"
 logo_sha256 = "149189a87d5f0d4b5b97ad324b801a8210314d94e274ccfac4749ff1e4ad398e"

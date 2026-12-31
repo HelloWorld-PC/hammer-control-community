@@ -16,6 +16,7 @@ last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/aftermath.png"
 logo_sha256 = "0b7792af69dc9964633348e3d6a9445f4e4c305f433bc2a01dd099be98ea64fa"
+sha256_universal = "bdc161cfaa82726b753809982c1c4f6ab7cacdf20cf64c75b81f36ed3fdf843a"
 [download_url]
 universal = "https://github.com/jamf/aftermath/releases/download/v2.3.0/aftermath-2.3.0.pkg"
 

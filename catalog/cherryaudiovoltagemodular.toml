@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.VoltageModularApp"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiovoltagemodular.png"
 logo_sha256 = "f92c6d0d85c149096f8f15d0005c1b579e2e1258b64ce49384870e548c2d7a56"

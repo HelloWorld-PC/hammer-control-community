@@ -16,7 +16,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "981454d5305aab29f36e53bb55660d1a766c891a17f7d38c3ea2a089d01b425c"
 sha256_arm64 = "2c53fa3ccf383e10c8a711ba23a6277800415173ba45ef12597b656c9d818e29"
 sha256_x86_64 = "64096d012fd4ff18789024fbbd0f8d1c0cd657bcf4b84e463102021ca49d8fc9"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://github.com/MuhammedKalkan/OpenLens/releases/download/v6.5.2-366/OpenLens-6.5.2-366-arm64.dmg"
 x86_64 = "https://github.com/MuhammedKalkan/OpenLens/releases/download/v6.5.2-366/OpenLens-6.5.2-366.x86_64.AppImage"

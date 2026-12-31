@@ -7,7 +7,7 @@ install_path = "/Applications/WeChat.app"
 installer_type = "dmg"
 expected_team_id = "5A4RE8SF68"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Tencent"
 homepage_url = "https://www.wechat.com/en/"
 category = "communication"

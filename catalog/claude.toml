@@ -6,7 +6,7 @@ installer_type = "zip"
 expected_team_id = "Q6L2SF6YDW"
 blocking_processes = ["Claude", "Claude Helper"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Anthropic"
 homepage_url = "https://claude.com/download"
 category = "productivity"

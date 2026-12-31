@@ -15,7 +15,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "6f5fcda3d9dac2b4f92c5fc719b67e9570e7b24ca0b85e672d85640458593e59"
 sha256_arm64 = "726768f07e7a088be03f2272215166064aba341abdd2bc70bc6ded453b0f37aa"
 sha256_x86_64 = "0fb1cf8077a167d207462739a4164ec19177b3b5875682c4b48729fd8690be6b"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://downloads.dbeaver.net/team/26.3.0/dbeaver-te-26.3.0-macos-aarch64.dmg"
 x86_64 = "https://downloads.dbeaver.net/team/26.3.0/dbeaver-te-26.3.0-macos-x86_64.dmg"

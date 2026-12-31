@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.CherryAudio.CherryAudioSync"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiosync.png"
 logo_sha256 = "41f68561ede868f269fbb7488f55e2cafbaa926f4f77e99b05e8008a7cb9f5a0"

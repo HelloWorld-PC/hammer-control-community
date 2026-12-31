@@ -7,7 +7,7 @@ install_path = "/Applications/Notion.app"
 installer_type = "dmg"
 expected_team_id = "LBQJ96FQ8D"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Notion Labs"
 homepage_url = "https://www.notion.com/"
 support_url = "https://www.notion.com/help"

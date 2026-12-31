@@ -14,7 +14,7 @@ bundle_id = "com.lifesize.cloud"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/lifesize.png"
 logo_sha256 = "51b90dde03207d27d35ccd27c8d2afb1ee0ffdc22cdd2071459443d61266857a"
 sha256_universal = "9b07d199a5ac304fb4edbaea31e027d5c8769aca56a10aa0ddd12670e9504c95"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 universal = "https://download.lifesizecloud.com/Lifesize-3.0.21-mac.zip"

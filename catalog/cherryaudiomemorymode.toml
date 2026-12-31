@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.memorymode"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiomemorymode.png"
 logo_sha256 = "63a043d5964f9f70c5773f83b80b64a75b499a6fbcf9bfb289f3c3740160d1ea"

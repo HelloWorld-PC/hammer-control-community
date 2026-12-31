@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.joshlin.itspaint"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/itspaint.png"
 logo_sha256 = "0c60f8f880899046a8cf8283b7696dac600842d09906b005261b623e8ce2b6a2"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "560e1775290824a687f7ae2507e04c21a386fb65f2f5dc4d6976f4050addd081"
 

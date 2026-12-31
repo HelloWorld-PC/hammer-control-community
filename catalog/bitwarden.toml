@@ -7,7 +7,7 @@ install_path = "/Applications/Bitwarden.app"
 installer_type = "dmg"
 expected_team_id = "LTZ2PFU5D6"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Bitwarden"
 homepage_url = "https://bitwarden.com/"
 support_url = "https://bitwarden.com/help/"

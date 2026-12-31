@@ -1,0 +1,23 @@
+id = "mochatn3812"
+name = "TN3812"
+bundle_id = "dk.mochasoft.tn3812"
+install_path = "/Applications/TN3812.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "RR9F5EPNVW"
+vendor = "MochaSoft"
+homepage_url = "https://mochasoft.dk/"
+category = "utility"
+tags = ["utility", "terminal", "emulator"]
+channel = "stable"
+
+sha256_universal = "c6857fb6b718c84cb0aac316f342cf16f3491e2bb0a6606500ac39a674ea407c"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mochatn3812.png"
+logo_sha256 = "07f9d963995bd15f6fc30a6af76d1a2e1c7be80a8f71d35aeed4031b67bb7d69"
+[download_url]
+universal = "https://mochasoft.dk/tn3812.dmg.zip"
+
+[version_source]
+type = "fixed_version"
+version = "1.3"

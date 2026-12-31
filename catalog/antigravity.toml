@@ -7,7 +7,7 @@ install_path = "/Applications/Antigravity.app"
 installer_type = "dmg"
 expected_team_id = "EQHXZ8M8AV"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Google"
 homepage_url = "https://antigravity.google/product/antigravity-2"
 category = "developer_tool"

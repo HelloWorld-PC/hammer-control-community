@@ -1,0 +1,25 @@
+id = "leexi"
+name = "Leexi"
+install_path = "/Applications/Leexi.app"
+installer_type = "dmg"
+expected_team_id = "STC2S2H6T4"
+vendor = "Leexi"
+category = "communication"
+tags = ["communication", "meetings"]
+channel = "stable"
+
+bundle_id = "ai.leexi.desktop"
+sha256_universal = "23ef5736476545b650ed1282b81285bed0931a8d833897248536541a3f55403a"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/leexi.png"
+logo_sha256 = "7b8c4bfdae49a21f222fdebfd52405532c451acd784b07043fbc683715f1a943"
+[download_url]
+universal = "https://download.leexi.ai/desktop-releases/Leexi-Mac-0.5.0-Installer.dmg"
+
+[version_source]
+type = "regex"
+url = "https://download.leexi.ai/desktop-releases/latest-mac.yml"
+pattern = "version:\\s*([0-9]+(?:\\.[0-9]+)+)"
+group = 1
+download_url_template = "https://download.leexi.ai/desktop-releases/Leexi-Mac-{version}-Installer.dmg"

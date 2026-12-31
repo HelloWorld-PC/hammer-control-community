@@ -7,7 +7,7 @@ install_path = "/Applications/calibre.app"
 installer_type = "dmg"
 expected_team_id = "NTY7FVCEKP"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Kovid Goyal"
 homepage_url = "https://calibre-ebook.com/"
 category = "utility"

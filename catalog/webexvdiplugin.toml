@@ -1,0 +1,24 @@
+id = "webexvdiplugin"
+name = "Cisco Webex VDI Plugin"
+bundle_id = "com.cisco.webex.vdi.launcher"
+install_path = "/Applications/WebexVDIPlugin.app"
+installer_type = "pkg"
+expected_team_id = "DE8Y96K9QP"
+vendor = "Cisco"
+homepage_url = "https://help.webex.com/en-us/article/ntp1us7/Webex-App-%7C-VDI-release-notes"
+category = "communication"
+tags = ["communication", "vdi", "webex", "meetings"]
+channel = "stable"
+sha256_arm64 = "99511f3dd48ee4832e3314604b6efc69a5322e1d575e5bf7ef1e758c9f18c705"
+sha256_x86_64 = "0c478c45b0a68ba19df063ba3ffcf3039a9d64505e644fda1ef625eb99b9c828"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/webexvdiplugin.png"
+logo_sha256 = "eff1242edfc3c3c41f553a2876e60b96602e59fd24674d603ccdd2c95a542a16"
+[download_url]
+arm64 = "https://binaries.webex.com/vdi-mac-aws-gold/20261103013942/WebexVDIPlugin_arm64.pkg"
+x86_64 = "https://binaries.webex.com/vdi-mac-aws-gold/20261103013942/WebexVDIPlugin_x64.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "46.10.0.36183"

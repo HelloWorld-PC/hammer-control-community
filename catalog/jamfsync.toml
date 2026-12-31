@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.jamf.jamfsync"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfsync.png"
 logo_sha256 = "19bc3f9ca9f5c673a95d21d1f67c4129ddf91aebb29de9a7413e57186777e3f9"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "18031e49ec28d7505e620f4c3ca1de6451404e7df0ce55d588032c7c1661f73c"
 

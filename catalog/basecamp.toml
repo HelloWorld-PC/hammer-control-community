@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/basecamp.png"
 logo_sha256 = "bbe7ec87533aeffec1c41c95729f5cf6cd6891b4353a1aa41a56bb2a5a723e59"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "12c8bf3e6b5bac85bdeb11ff6e4a6927d6d2989cd23f13e7605014a6695e502a"
 [download_url]

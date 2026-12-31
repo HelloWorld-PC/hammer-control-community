@@ -1,0 +1,22 @@
+id = "gotowebinar"
+name = "GoTo"
+bundle_id = "com.logmein.goto"
+install_path = "/Applications/GoTo.app"
+installer_type = "dmg"
+expected_team_id = "GFNFVT632V"
+vendor = "GoTo"
+category = "communication"
+tags = ["communication", "meetings", "webinar"]
+channel = "stable"
+
+sha256_arm64 = "86d4bab611c2571790d7715e764ef80b6a14c6f545d71510a1ddce5bec62d20e"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gotowebinar.png"
+logo_sha256 = "4ed33460af265831e07982f6eeedd89ab71f58e3abe877e9ca037ddd46be20c5"
+[download_url]
+arm64 = "https://goto-desktop.goto.com/GoTo-arm64.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "4.21.0"

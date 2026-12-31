@@ -1,0 +1,22 @@
+id = "dragonframe2024"
+name = "DragonFrame 2024"
+bundle_id = "com.dzed.dragonframe2024"
+install_path = "/Applications/Dragonframe 2024/Dragonframe 2024.app"
+installer_type = "pkg"
+expected_team_id = "PG7SM8SD8M"
+vendor = "DZED Systems"
+category = "productivity"
+tags = ["productivity", "animation", "video"]
+channel = "stable"
+
+sha256_universal = "5be14182b1319b7693790ff881996798e036219e6f47a16477f4ba983f296d73"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dragonframe2024.png"
+logo_sha256 = "8efddbef52ce2ac048fa8098cf5b066fd364e1471b7d6d87d2b1cfb077e32e38"
+[download_url]
+universal = "https://www.dragonframe.com/download/Dragonframe_2024.09.3.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "2024.09.3"

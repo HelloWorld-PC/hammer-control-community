@@ -16,7 +16,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "611c942a94cdd539de71306bbbf424096072515eda8cef2c0a3d91cccbfd497c"
 sha256_arm64 = "41962b9739cf5c4d305da486f5a116cc93300875d0e0fd19da732608d42520b8"
 sha256_x86_64 = "b02c210d75bfccddfe3b3cd64733136645215d1e8ed77a2d4956c2cd3ac788fc"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 arm64 = "https://flexbox.reconfigure.me/download/electron/mac/arm64/FLEXOPTIX%20App-5.72.0-latest-arm64.dmg"

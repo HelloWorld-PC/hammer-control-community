@@ -7,7 +7,7 @@ install_path = "/Applications/Raycast.app"
 installer_type = "dmg"
 expected_team_id = "SY64MV22J9"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Raycast"
 homepage_url = "https://raycast.com/"
 support_url = "https://manual.raycast.com/"

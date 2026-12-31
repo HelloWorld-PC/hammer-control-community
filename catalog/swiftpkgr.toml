@@ -9,7 +9,7 @@ tags = ["developer-tools", "packaging", "mac-management"]
 channel = "stable"
 
 bundle_id = "com.codecarton.Swiftpkgr"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/swiftpkgr.png"
 logo_sha256 = "8a944397c2dd90c2deda881306faf28b5c573aa93154cc286a3f6279a9cc7cd0"

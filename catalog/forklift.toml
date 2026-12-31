@@ -14,7 +14,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/forklift.png"
 logo_sha256 = "02308a49f01d705f9c8dbe12954262587cefed3fceb2d3d681d801cd24ddfad4"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "d0abe18a613be855b2f991f4e985bdf706bdf6b7ed34d89e873b2e954c8d144d"
 [download_url]

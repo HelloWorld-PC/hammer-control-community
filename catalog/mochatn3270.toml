@@ -1,0 +1,22 @@
+id = "mochatn3270"
+name = "TN3270"
+install_path = "/Applications/TN3270.app"
+installer_type = "app_in_dmg_in_zip"
+expected_team_id = "RR9F5EPNVW"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "dk.mochasoft.tn3270"
+sha256_universal = "d23c09a241c43b6b3aabb41157bc260ca569ba7411fe613969f500622a6c2e43"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mochatn3270.png"
+logo_sha256 = "8fe5e35381cca63384eb94c9beca7dd8adc0157a0456b60d63de4d054414aa86"
+[download_url]
+universal = "https://mochasoft.dk/tn3270.dmg.zip"
+
+[version_source]
+type = "fixed_version"
+version = "3.2"

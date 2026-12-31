@@ -1,0 +1,23 @@
+id = "mobikinassistantforandroid"
+name = "MobiKin Assistant for Android"
+install_path = "/Applications/MobiKin Assistant for Android.app"
+installer_type = "dmg"
+expected_team_id = "YNL42PA5C4"
+vendor = "Unknown"
+category = "utility"
+tags = ["utility"]
+channel = "stable"
+
+bundle_id = "com.mobikin.SiteAndroidAssistant"
+installed_version_key = "bundle"
+sha256_universal = "354fa010f557b1bbf2a228ef7c4d232e66fd1834fb17758768c2165a03663ed7"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mobikinassistantforandroid.png"
+logo_sha256 = "09883bfd77d90ef6baaf55de1140d338bf4d96476f9bb5efb726ef0d04a32cb3"
+[download_url]
+universal = "https://www.mobikin.com/downloads/mobikin-android-assistant.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "5.2.1"

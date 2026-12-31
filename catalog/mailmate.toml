@@ -4,13 +4,14 @@ install_path = "/Applications/MailMate.app"
 installer_type = "tar"
 expected_team_id = "VP8UL4YCJC"
 vendor = "Freron Software"
+homepage_url = "https://freron.com/"
 category = "communication"
 tags = ["communication", "email"]
 channel = "stable"
 
 bundle_id = "com.freron.MailMate"
 installed_version_key = "bundle"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/mailmate.png"
 logo_sha256 = "e25bd37391de73cb314e42677d59f80900cdce6a3d4b4b85c7d13eff1b297492"

@@ -1,0 +1,23 @@
+id = "solstice"
+name = "Mersive Solstice"
+bundle_id = "com.mersive.solstice.client"
+install_path = "/Applications/Mersive Solstice.app"
+installer_type = "dmg"
+expected_team_id = "63B5A5WDNG"
+vendor = "Mersive"
+homepage_url = "https://www.mersive.com/"
+category = "communication"
+tags = ["communication", "wireless-display", "presentations"]
+channel = "stable"
+
+sha256_universal = "7752289062c49cbf9ab9d467c7b6243247049a0fde27a5e65e355a914c7d33ef"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/solstice.png"
+logo_sha256 = "1246ba110909ae4e00ce5e320006f5462380313750528dd0b7dd34b8fd5ced1d"
+[download_url]
+universal = "https://mersive.com/downloads/SolsticeClient-6.3.4.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "6.3.39292"

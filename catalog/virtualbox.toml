@@ -6,7 +6,7 @@ installer_type = "pkg_in_dmg"
 expected_team_id = "VB5E2TV963"
 blocking_processes = ["VirtualBox", "VirtualBoxVM", "VBoxHeadless"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Oracle"
 homepage_url = "https://www.virtualbox.org/"
 support_url = "https://www.virtualbox.org/wiki/Community"

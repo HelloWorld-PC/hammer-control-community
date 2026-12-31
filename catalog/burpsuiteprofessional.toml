@@ -1,0 +1,22 @@
+id = "burpsuiteprofessional"
+name = "Burp Suite Professional"
+bundle_id = "com.install4j.7318-9294-3757-1226.70"
+install_path = "/Applications/Burp Suite Professional.app"
+installer_type = "dmg"
+expected_team_id = "N82YM748DZ"
+vendor = "PortSwigger"
+category = "developer_tool"
+tags = ["developer-tools", "security"]
+channel = "stable"
+
+sha256_arm64 = "7766b12ce4d09eadb538836af9762bd61cfb80cb5fb095b8399ec9d17501dc0f"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/burpsuiteprofessional.png"
+logo_sha256 = "493a7302a611838c7e30e72f6db18e2df8f4eaa9308ae6e607f8671ca125c2d8"
+[download_url]
+arm64 = "https://portswigger.net/burp/releases/download?product=pro&version=2026.3.3&type=macosarm64"
+
+[version_source]
+type = "fixed_version"
+version = "2026.3.3"

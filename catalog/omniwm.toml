@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omniwm.png"
 logo_sha256 = "5df2b692ab9073c4b7cae9b257618ae6ce97c2da9c0d823c0b2fc44e86f4193b"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "316f7ce0334c4ddf25f47506f17a60e32f52416621e9cbe86093875352e2bb25"
 [download_url]

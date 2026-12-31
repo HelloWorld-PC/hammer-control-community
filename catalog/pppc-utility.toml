@@ -8,13 +8,15 @@ expected_team_id = "483DWKW443"
 min_os = "13.0"
 blocking_processes = ["PPPC Utility"]
 vendor = "Jamf"
+homepage_url = "https://github.com/jamf/PPPC-Utility"
 category = "security_agent"
+channel = "stable"
 tags = ["security", "privacy", "mdm", "tcc"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pppc-utility.png"
 logo_sha256 = "b2f028ae312d40be02f14c866f5ccb8d63c936ec8b40bff9b6c861658f62ddcd"
 sha256_universal = "acf3bf97f79f1a9cbd51b5bc13eb88e7608eb55a32b3e281042824b04a8a98c5"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 universal = "https://github.com/jamf/PPPC-Utility/releases/download/2.0.0/PPPC-Utility.zip"

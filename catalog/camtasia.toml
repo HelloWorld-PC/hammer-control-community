@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/camtasia.png"
 logo_sha256 = "25375b0bceab057f5b771be95eb7962a5cecdc879be688b9a472ee526bf68248"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "edec6254ab6c703c191a839207a92a71a8b96a40f28b9b5c28e0ee2a9eee2234"
 [download_url]

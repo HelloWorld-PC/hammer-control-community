@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deepseek-harness.png"
 logo_sha256 = "be05f75a694f370d3da4449b83aa5eb90da0061c164686edfe5357e0c4c9e3a1"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "f471d98b2b1568e134fe593510e8d3cbec0d26621ceae6a47c7ccdd09ecdfef2"
 [download_url]

@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pareto-security.png"
 logo_sha256 = "b5e7fe73ab5d47a837340b977de41b6e46726349f9edbbec72f8caae05e902c5"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "fab639b404c724082db521d7c066373c85f86f17f464695d58097cf80f97ea1a"
 [download_url]

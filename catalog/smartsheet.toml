@@ -13,7 +13,7 @@ self_updating = true
 bundle_id = "com.smartsheet.desktopapp"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/smartsheet.png"
 logo_sha256 = "b652dd4c2fe52c067ae810215008d61644f692bbdf1e868256e3d129e037c617"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "4a108900a0d6316cbefb7202d3461dc8006fb262d6e83ae9bc90010241505ce0"
 

@@ -4,13 +4,14 @@ install_path = "/Applications/i1Profiler/i1Profiler.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "2K7GT73B4R"
 vendor = "X-Rite"
+homepage_url = "https://www.xrite.com/service-support/product-support/formulation-and-qc-software/i1profiler"
 category = "utility"
 tags = ["utility", "color", "calibration"]
 channel = "stable"
 
 bundle_id = "com.x-rite.i1Profiler"
 installed_version_key = "bundle"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/i1profiler.png"
 logo_sha256 = "ebb7b7bc22e7616e61f4f65c7b1a0bb1fccc33e437d9ae50def6f0521171281f"

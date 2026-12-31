@@ -14,7 +14,7 @@ self_updating = true
 bundle_id = "app.kadomaru.daruma"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/daruma.png"
 logo_sha256 = "3c0a654ba5ed7c7986badf0fa724396aa5a1534ecbe342fcd9368c1c7e488804"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "6c95abf9a46b7a273237621617308ca0ed3d695c330f204c66e5f7e3c375d0ca"
 

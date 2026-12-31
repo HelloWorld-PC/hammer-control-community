@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kdenlive.png"
 logo_sha256 = "760a55c316d48c8ae8d77474a65b2c3798f53847cc402a2ecf52c0da6cc52920"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "cce81689424ecc5a8b70ba442d4c8bdb7e7842724f3675dd4b7ec690fa860b65"
 sha256_x86_64 = "914bca6397b898dd7eec632bc7be4e55bf8dcfdaf754a84f269c114a3c5b82cc"

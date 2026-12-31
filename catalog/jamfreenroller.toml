@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.jamf.pse.ReEnroller"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfreenroller.png"
 logo_sha256 = "75bca15c27ae2b8cd4a4555dba91e8e9490db5ee04046a9981613de97c5d69e9"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "98f24ece35e5a855965dda49051dda768cc5c850c3a47e4ef83c969b526608eb"
 

@@ -1,0 +1,25 @@
+id = "topazvideo"
+name = "Topaz Video"
+bundle_id = "com.topazlabs.Topaz-Video"
+install_path = "/Applications/Topaz Video.app"
+installer_type = "pkg"
+expected_team_id = "3G3JE37ZHF"
+vendor = "Topaz Labs"
+homepage_url = "https://www.topazlabs.com/topaz-video"
+category = "utility"
+tags = ["utility", "photo-editing", "video", "ai"]
+channel = "stable"
+
+sha256_universal = "d9917ae447498b50a166a825e71a37a1cbde5c48104658f804c0a1d780e047eb"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazvideo.png"
+logo_sha256 = "eae25231665766e9940400a4737e46cca2963885eec9873791372ac94e04da17"
+[download_url]
+universal = "https://downloads.topazlabs.com/deploy/TopazVideoStudio/1.8.0/TopazVideo-1.8.0.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/topaz-video.json"
+json_pointer = "/version"
+download_url_template = "https://downloads.topazlabs.com/deploy/TopazVideoStudio/{version}/TopazVideo-{version}.pkg"

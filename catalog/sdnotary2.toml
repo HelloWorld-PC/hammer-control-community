@@ -1,0 +1,23 @@
+id = "sdnotary2"
+name = "SD Notary 2"
+bundle_id = "com.latenightsw.Script-Notary2"
+install_path = "/Applications/SD Notary 2.app"
+installer_type = "zip"
+expected_team_id = "Z7S6X96M3X"
+vendor = "Late Night Software"
+homepage_url = "https://latenightsw.com/sd-notary-2-released/"
+category = "utility"
+tags = ["utility", "notarization", "developer-tools"]
+channel = "stable"
+
+sha256_universal = "28ebfa1441732698bb8c27c0fea481457315c90c65beee4e7b81544bb8b4b8dc"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sdnotary2.png"
+logo_sha256 = "69a8d6d30b3bc483e653cd014107fce8769699fd3e998da31db2ec9306a46cdd"
+[download_url]
+universal = "https://s3.amazonaws.com/latenightsw.com/SDNotary2-2.0-104.zip"
+
+[version_source]
+type = "fixed_version"
+version = "2.0"

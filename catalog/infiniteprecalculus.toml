@@ -12,7 +12,7 @@ bundle_id = "com.kutasoftware.InfinitePrecalculus"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/infiniteprecalculus.png"
 logo_sha256 = "7e767bc9f5f9525d0195011e6b49df5589c8988582c00a86bf34d1a3f78c7427"
-last_verified_at = "2026-12-22"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "9c8a103c725f71e406369e6425cb90de8542889f02eb969d9d6b8e2143a5b7d8"
 

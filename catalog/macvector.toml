@@ -1,0 +1,23 @@
+id = "macvector"
+name = "MacVector"
+bundle_id = "com.macvector.MacVector"
+install_path = "/Applications/MacVector.app"
+installer_type = "dmg"
+expected_team_id = "BK85R8X44N"
+vendor = "MacVector"
+homepage_url = "https://macvector.com/"
+category = "utility"
+tags = ["utility", "science", "bioinformatics"]
+channel = "stable"
+
+sha256_universal = "3674a8674dc866fc4dc6830ba0861ebb7257680dfb43a177000b19e1a2ca1fb5"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/macvector.png"
+logo_sha256 = "1226e8594c0062b23beda3a56cbfc77f29a3a3a2388f8d9565b7ae9c26530630"
+[download_url]
+universal = "https://macvector.net/MacVector26.1.1(13).dmg"
+
+[version_source]
+type = "fixed_url"
+url = "https://macvector.net/MacVector26.1.1(13).dmg"

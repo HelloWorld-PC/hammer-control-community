@@ -17,7 +17,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "1296d3ff6a77621a9b24a4f9fb105729c282e96ec9e845f9625a53327e8c2b0f"
 sha256_arm64 = "cc238bab7283b756937d3af2b960f61fd894b4ac36c20d9b585e3a0cc0c07f05"
 sha256_x86_64 = "00e9f271051a77cf4d38fd8e4d16395b5358139e8876c26e05d9c5213515873e"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.1-2429.dmg"
 x86_64 = "https://blob.superlogical.com/public/rex-app/stable-x86_64/Rex-1.0.1-2429.dmg"

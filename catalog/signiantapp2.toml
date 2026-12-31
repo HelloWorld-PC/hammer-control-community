@@ -1,0 +1,24 @@
+id = "signiantapp2"
+name = "SigniantApp"
+bundle_id = "com.signiant.SigniantApp"
+install_path = "/Applications/SigniantApp.app"
+installer_type = "pkg"
+expected_team_id = "U6ZZ4QLU4Q"
+vendor = "Signiant"
+homepage_url = "https://www.signiant.com/"
+category = "utility"
+tags = ["utility", "file-transfer"]
+channel = "stable"
+pkg_receipt_id = "com.signiant.SigniantApp"
+
+sha256_universal = "d0dd220d11be8d0668401275ad1a2c95c5ac3a6f8eb445477162c1749aca9fb0"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/signiantapp2.png"
+logo_sha256 = "e2d4b8d4394e0b8492c20ab9fd7993b72b31c38ba6d7883ffa5bef5e31602b67"
+[download_url]
+universal = "https://updates.signiant.com/signiant-app-v2/2-4-1-4/SigniantApp_2.4.1.4.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "2.4.1.4"

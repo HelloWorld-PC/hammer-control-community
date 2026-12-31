@@ -1,0 +1,25 @@
+id = "jamfconnectconfiguration"
+name = "Jamf Connect Configuration"
+install_path = "/Applications/Jamf Connect Configuration.app"
+installer_type = "dmg"
+expected_team_id = "483DWKW443"
+vendor = "Jamf"
+category = "utility"
+tags = ["utility", "identity", "configuration"]
+channel = "stable"
+
+bundle_id = "com.jamf.connect.configuration"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/jamfconnectconfiguration.png"
+logo_sha256 = "5d66346321c59790800ef0921bd8fa9e7e6af59e1d1142956abf681cdbdc738b"
+
+sha256_universal = "3d9b0344d5b53239c3cc1161243d71634947e34d14afa72f1e00f2d65121b41a"
+
+[download_url]
+universal = "https://files.jamfconnect.com/JamfConnect.dmg"
+
+[version_source]
+type = "redirect_header"
+url = "https://files.jamfconnect.com/JamfConnect.dmg"
+header = "x-amz-meta-version"

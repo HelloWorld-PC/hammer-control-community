@@ -42,6 +42,7 @@ jobs:
           toolchain: stable
       - name: Verify every catalog entry
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           HAMMER_CONTROL_CHECK_DEADLINE_SECS: "900"
         run: |
           set -o pipefail
@@ -63,6 +64,8 @@ jobs:
           )
           PY
       - name: Refresh URLs, hashes and freshness
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/refresh-catalog.py \
             --check-report "$RUNNER_TEMP/catalog-check.json" \
@@ -130,6 +133,8 @@ jobs:
             ${{ runner.temp }}/catalog-diff.json
           if-no-files-found: warn
       - name: Live catalog check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           output=$(cargo run -q -p hammer-control -- check --catalog catalog/catalog.json --catalog-key catalog/catalog.pub 2>&1)
           printf '%s\n' "$output"
@@ -210,7 +215,7 @@ jobs:
 
           ${refresh_summary}
 
-          Every catalog entry was resolved through \`hammer-control check\`. Python, Node, Cursor, Sublime, draw.io, Homebrew-backed, Sparkle-feed entries with \`use_enclosure_url\` and vendor-JSON entries with \`download_url_pointer\`, \`download_url_template\` or their per-architecture maps were refreshed from their vendor endpoints; the remaining vendor-specific entries were verified only and are not claimed as URL-automated. Homebrew entries also receive per-architecture SHA-256 values when the cask publishes them, and Sparkle and vendor-JSON entries download and hash the new artifact when its URL changes.
+          Every catalog entry was resolved through \`hammer-control check\`. Python, Node, Cursor, Sublime, draw.io, Homebrew-backed, Sparkle-feed entries with \`use_enclosure_url\` and vendor-JSON entries with \`download_url_pointer\`, \`download_url_template\` or their per-architecture maps, and regex entries with download URL templates were refreshed from their vendor endpoints; the remaining vendor-specific entries were verified only and are not claimed as URL-automated. Homebrew entries also receive per-architecture SHA-256 values when the cask publishes them, and Sparkle, vendor-JSON and regex-template entries download and hash the new artifact when its URL changes.
 
           ${note}
 

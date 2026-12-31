@@ -1,0 +1,23 @@
+id = "slido"
+name = "Slido"
+bundle_id = "com.slido.SlidoApp"
+install_path = "/Applications/Slido.app"
+installer_type = "dmg"
+expected_team_id = "44X73QA89R"
+vendor = "Cisco"
+homepage_url = "https://www.slido.com/"
+category = "productivity"
+tags = ["productivity", "presentations", "polling"]
+channel = "stable"
+
+sha256_universal = "1d7f91f19b9fcbd12209de2903878fb44252efde8360ece8d0c1135135e268a7"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/slido.png"
+logo_sha256 = "e4cb26293d77a6f67f6e16e7e80f8df1796200fa8018c3847ea21c98f795abf1"
+[download_url]
+universal = "https://www.slido.com/api/download?application=powerpoint-mac"
+
+[version_source]
+type = "fixed_version"
+version = "1.14.2"

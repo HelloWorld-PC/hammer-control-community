@@ -1,0 +1,22 @@
+id = "kalturacapture"
+name = "KalturaCapture"
+bundle_id = "com.electron.kalturacapture"
+install_path = "/Applications/KalturaCapture.app"
+installer_type = "dmg"
+expected_team_id = "X8RDCFJK95"
+vendor = "Kaltura"
+category = "productivity"
+tags = ["productivity", "video", "screen-recording"]
+channel = "stable"
+
+sha256_universal = "303bb24807a07b1e6df1618f40ba0fa2f8e0c66498994c61ca7640efb6bf022e"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kalturacapture.png"
+logo_sha256 = "2902d3f34a12d25fb5d4ff471c2e6566b630f6c6b446f7e4742932ef2ea375b8"
+[download_url]
+universal = "https://cdnapisec.kaltura.com/content/static/classroom/v5.2.3/KalturaCapture_5.2.3.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "5.2.3"

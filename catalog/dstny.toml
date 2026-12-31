@@ -1,0 +1,22 @@
+id = "dstny"
+name = "Dstny"
+install_path = "/Applications/Dstny.app"
+installer_type = "dmg"
+expected_team_id = "5RLWBLKGL2"
+vendor = "Unknown"
+category = "communication"
+tags = ["communication"]
+channel = "stable"
+
+bundle_id = "com.telepo.softphone"
+sha256_universal = "74a10914855594a2b772858a8a55c0f761339ce7e8070c2a5772133b84282c6c"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dstny.png"
+logo_sha256 = "1657d690ab850402bbedc6cec029bd0fc107fd877c345effa612f00e7cc4d939"
+[download_url]
+universal = "https://soft.dstny.se/dstny_mac.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "5.10.5.9143"

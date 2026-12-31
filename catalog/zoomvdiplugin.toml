@@ -1,0 +1,25 @@
+id = "zoomvdiplugin"
+name = "ZoomVDI"
+bundle_id = "us.zoom.ZoomVDI"
+install_path = "/Applications/ZoomVDI.app"
+installer_type = "pkg"
+installed_version_key = "bundle"
+expected_team_id = "BJ4HAAB9B3"
+blocking_processes = ["ZoomVDI", "zoom.us"]
+vendor = "Zoom"
+homepage_url = "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063810"
+category = "remote_access"
+tags = ["utility", "vdi", "zoom"]
+channel = "stable"
+
+sha256_universal = "8c50a8b73dc6ac72e08901ca8e90c4374ee66cd87a37b2785dbba22ca22d70f4"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoomvdiplugin.png"
+logo_sha256 = "6292309d6b95d1bcaac7abbd779df34aaaaa11df0bad0dae818fd20874992362"
+[download_url]
+universal = "https://zoom.us/download/vdi/7.2.10.27220/ZoomVDI_7.2.10.universal.pkg"
+
+[version_source]
+type = "fixed_version"
+version = "7.2.10.27220"

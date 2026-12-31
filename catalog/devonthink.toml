@@ -4,12 +4,13 @@ install_path = "/Applications/DEVONthink.app"
 installer_type = "zip"
 expected_team_id = "679S2QUWR8"
 vendor = "DEVONtechnologies"
+homepage_url = "https://www.devontechnologies.com/apps/devonthink"
 category = "productivity"
 tags = ["productivity", "documents", "knowledge-management"]
 channel = "stable"
 
 bundle_id = "com.devon-technologies.think"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/devonthink.png"
 logo_sha256 = "ada2c07bc78211d1a51b47e8ddbd4cb8006820bcf6edeba6c098e6efc0d74c47"

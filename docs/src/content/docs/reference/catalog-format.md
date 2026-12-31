@@ -33,7 +33,7 @@ json_pointer = "/version"
 | `id` | yes | Stable identifier, unique in the catalog |
 | `name` | yes | Display name |
 | `bundle_id` | yes | The app's bundle identifier |
-| `install_path` | yes | Absolute path to the `.app`, normally under `/Applications`; must not contain `..` |
+| `install_path` | yes | Absolute path to the `.app` under `/Applications`, or a CLI/system package path under `/Library`, `/usr`, or `/opt`; must not contain `..` |
 | `installer_type` | yes, unless `managed_by` | One of `dmg`, `pkg`, `zip`, `pkg_in_dmg`, `tar_gz`, `tar`, `pkg_in_zip`, `app_in_dmg_in_zip`, `pkg_in_dmg_in_zip`; defaults to `pkg` |
 | `install_mode` | no | `install` (default) or `update_only`; see [Update-only entries](#update-only-entries) |
 | `managed_by` | no | `mdm`, `app_store` or `softwareupdate`; the engine never installs or updates it |
@@ -182,6 +182,13 @@ universal = "https://example.com/App-universal.dmg"
 ```
 
 Use `universal` when one file covers both architectures. The engine prefers an exact architecture match and falls back to `universal`.
+
+When a vendor download requires a request header, add a `[download_headers]` table. Header names and values are validated by the catalog loader:
+
+```toml
+[download_headers]
+Referer = "https://www.jamovi.org/download.html"
+```
 
 Google Drive and Gemini use the Omaha update endpoint with an arm64/macOS 26 request body. Drive is universal, so that version applies across the fleet. Gemini is Apple-silicon-only and intentionally has no `x86_64` URL.
 
@@ -359,11 +366,19 @@ Fetch a text or HTML page and extract the version with a regular expression capt
 [version_source]
 type = "regex"
 url = "https://example.com/products/widget/version-history"
-pattern = "(?s)<section id=\"info\".*?<strong>\s*([0-9]+(?:\.[0-9]+)+)"
+pattern = "(?s)<section id=\"info\".*?<strong>\\s*([0-9]+(?:\\.[0-9]+)+)"
 group = 1
 ```
 
 Use it when a vendor only publishes its version in an HTML page or a plain-text endpoint.
+
+Add `download_url_template` with a `{version}` placeholder when the download URL is versioned; the nightly refresh then updates the URL and SHA-256 whenever the captured version changes. Use `download_url_templates` for per-architecture URLs:
+
+```toml
+download_url_template = "https://example.com/download/App-{version}.dmg"
+# or
+download_url_templates = { arm64 = "https://example.com/App-{version}-arm64.dmg", x86_64 = "https://example.com/App-{version}-x64.dmg" }
+```
 
 ### `fixed_url`
 

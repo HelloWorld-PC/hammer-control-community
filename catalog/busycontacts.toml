@@ -4,12 +4,13 @@ install_path = "/Applications/BusyContacts.app"
 installer_type = "pkg_in_zip"
 expected_team_id = "N4RA379GBW"
 vendor = "BusyMac"
+homepage_url = "https://www.busymac.com/busycontacts/index.html"
 category = "productivity"
 tags = ["productivity", "contacts", "crm"]
 channel = "stable"
 
 bundle_id = "com.busymac.busycontacts"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/busycontacts.png"
 logo_sha256 = "a0ec59fde3ebb06554a8ce75ec4ad331fb5a440eccc41f66ed62eaa1a7fd526f"

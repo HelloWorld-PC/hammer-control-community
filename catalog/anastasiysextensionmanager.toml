@@ -1,0 +1,22 @@
+id = "anastasiysextensionmanager"
+name = "ExtensionManager"
+install_path = "/Applications/ExtensionManager.app"
+installer_type = "zip"
+expected_team_id = "D3SBBNFWTC"
+vendor = "Anastasiy"
+category = "utility"
+tags = ["utility", "design", "photoshop"]
+channel = "stable"
+
+bundle_id = "anastasiy.safari.installer"
+sha256_universal = "76428d30674605a650d6ef105993e8bf8b340bdf4118dd6a313d10aca0aa1968"
+last_verified_at = "2026-12-24"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/anastasiysextensionmanager.png"
+logo_sha256 = "b45e1cb5a8242de08764140e5f88577d67be8945ea151ce9c35f198c66366457"
+[download_url]
+universal = "https://f000.backblazeb2.com/file/anastasiy-downloads/EM/ExtensionManager.zip"
+
+[version_source]
+type = "sparkle_feed"
+url = "https://anastasiy.com/checkupdates.sp.xml?product=ExtensionManager"

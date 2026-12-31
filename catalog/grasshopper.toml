@@ -1,0 +1,22 @@
+id = "grasshopper"
+name = "Grasshopper"
+bundle_id = "com.grasshopper.ghclient"
+install_path = "/Applications/Grasshopper.app"
+installer_type = "dmg"
+expected_team_id = "KD6L2PTK2Q"
+vendor = "McNeel"
+category = "developer_tool"
+tags = ["developer-tools", "education", "programming"]
+channel = "stable"
+
+sha256_universal = "086c45aea44b276c21d66286fc88b33316a795a633d79c145d2fd3458ce22db5"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/grasshopper.png"
+logo_sha256 = "de406cbec09808b453f55e60b0328515060d1973c0752e4cd5859c0e8f17d842"
+[download_url]
+universal = "https://dl.grasshopper.com/Grasshopper.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "2.1.1"

@@ -7,7 +7,7 @@ install_path = "/Applications/Zed.app"
 installer_type = "dmg"
 expected_team_id = "MQ55VZLNZQ"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Zed Industries"
 homepage_url = "https://zed.dev/"
 support_url = "https://zed.dev/docs"

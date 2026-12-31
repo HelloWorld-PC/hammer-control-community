@@ -1,0 +1,25 @@
+id = "topazgigapixel"
+name = "Topaz Gigapixel"
+bundle_id = "com.topazlabs.TopazGigapixel"
+install_path = "/Applications/Topaz Gigapixel.app"
+installer_type = "pkg"
+expected_team_id = "3G3JE37ZHF"
+vendor = "Topaz Labs"
+homepage_url = "https://www.topazlabs.com/gigapixel"
+category = "utility"
+tags = ["utility", "photo-editing", "video", "ai"]
+channel = "stable"
+
+sha256_arm64 = "9a055c70a84c5636bf1cea609aeb6ccbb667d6abcf0d16f7a35e3295b0eac4e4"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazgigapixel.png"
+logo_sha256 = "de8f6054926421ee13e5bd889622cc247c452930eb1a320c3c6cf36282441ec7"
+[download_url]
+arm64 = "https://downloads.topazlabs.com/deploy/TopazGigapixel/1.5.2/TopazGigapixel-1.5.2-arm64.pkg"
+
+[version_source]
+type = "vendor_json"
+url = "https://formulae.brew.sh/api/cask/topaz-gigapixel.json"
+json_pointer = "/version"
+download_url_template = "https://downloads.topazlabs.com/deploy/TopazGigapixel/{version}/TopazGigapixel-{version}-arm64.pkg"

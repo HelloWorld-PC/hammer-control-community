@@ -1,0 +1,23 @@
+id = "pymol"
+name = "PyMOL"
+bundle_id = "com.schrodinger.pymol"
+install_path = "/Applications/PyMOL.app"
+installer_type = "dmg"
+expected_team_id = "26SDDJ756N"
+vendor = "Schrodinger"
+homepage_url = "https://pymol.org/"
+category = "utility"
+tags = ["utility", "science", "molecular-visualization"]
+channel = "stable"
+
+sha256_arm64 = "e951e4d7a9a978dc78ba7c86e053ad09fd16d4f80b51d407d2d99edcf6867e34"
+last_verified_at = "2026-12-26"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/pymol.png"
+logo_sha256 = "600a3ab79d116d09246aa803b70e448dc00b0346365606a06c31ddcbb52ee97d"
+[download_url]
+arm64 = "https://storage.googleapis.com/pymol-storage/installers/PyMOL-3.2.0_0-MacOS-arm64-py314.dmg"
+
+[version_source]
+type = "fixed_version"
+version = "3.2.0"

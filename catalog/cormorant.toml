@@ -1,0 +1,22 @@
+id = "cormorant"
+name = "Cormorant"
+bundle_id = "co.eclecticlight.Cormorant"
+install_path = "/Applications/Cormorant.app"
+installer_type = "zip"
+expected_team_id = "QWY4LRW926"
+vendor = "Eclectic Light"
+category = "utility"
+tags = ["utility", "mac-management"]
+channel = "stable"
+
+sha256_universal = "57f8020130d04902b7af61766f36f6c5e4629b17db6fae86f1b938c9b4594589"
+last_verified_at = "2026-12-25"
+
+logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cormorant.png"
+logo_sha256 = "d096cbb18edff9a09f6943f1cae1fd210eec23c6f9788cace35826f71bef2288"
+[download_url]
+universal = "https://eclecticlight.co/wp-content/uploads/2025/07/cormorant16.zip"
+
+[version_source]
+type = "fixed_version"
+version = "1.6"

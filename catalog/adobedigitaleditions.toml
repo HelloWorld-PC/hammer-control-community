@@ -4,12 +4,13 @@ install_path = "/Applications/Adobe Digital Editions 4.5.app"
 installer_type = "pkg_in_dmg"
 expected_team_id = "JQ525L2MZD"
 vendor = "Adobe"
+homepage_url = "https://www.adobe.com/solutions/ebook/digital-editions.html"
 category = "productivity"
 tags = ["productivity", "ebooks", "epub"]
 channel = "stable"
 
 bundle_id = "com.adobe.adobedigitaleditions.app"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobedigitaleditions.png"
 logo_sha256 = "eedf0ec5c32189c5c25666bdb5b67371494ce879107b468bdcdf3755e151b5c9"

@@ -15,7 +15,7 @@ sha256_universal = "debde4b5c68ff39dd3b82753f58aa9be2d9f20a6ef61f5e785ec607ac90e
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fileopen.png"
-logo_sha256 = "c14880efca69f9d64a0950be277b4891b077ccf1d7aa6878eff58bfd5ac735b5"
+logo_sha256 = "136b6cea851e2c43fd1e5445c0cbb0e34f1e3963376c4b5671aa5c0f722e31ac"
 [download_url]
 universal = "https://plugin.fileopen.com/current-mac/FileOpenInstaller.dmg"
 

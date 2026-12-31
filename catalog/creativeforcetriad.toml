@@ -9,7 +9,7 @@ tags = ["utility", "production", "creative"]
 channel = "stable"
 
 bundle_id = "com.creativeforce.app.triad"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/creativeforcetriad.png"
 logo_sha256 = "393d17c1c3003dc5309e64c4751770422340a78465e3ddc094d5173049981184"

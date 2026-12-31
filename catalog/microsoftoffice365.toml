@@ -17,7 +17,7 @@ sha256_universal = "ce51ea8748611f1f1f1578bee9d05d66f0d01c08108e74b64843ec8c76bf
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftoffice365.png"
-logo_sha256 = "08b55baf87c884db94476fd8bc26d7a88d11bc481f3d6b5b303e7aee73c470ba"
+logo_sha256 = "219ac044ce0c6a3a2bee4826f512fe27fec816f2da337cd9f1a94435c626a743"
 [download_url]
 universal = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.118.26121929_Installer.pkg"
 

@@ -15,7 +15,7 @@ bundle_id = "com.gdevelop-app.ide"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gdevelop.png"
 logo_sha256 = "1a26eccf736e02c6df0285dd2cebb624f199be15a261543ae5bf8d8b5af3852e"
 sha256_universal = "7e31f49c5e27f8b3aa578594ec80b32bc66b7a9eb4d7aeb2a55eb925feaba98b"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 universal = "https://github.com/4ian/GDevelop/releases/download/v5.6.289/GDevelop-5-5.6.289-universal.dmg"
 

@@ -14,7 +14,7 @@ sha256_universal = "7b34fd63c13e9e9ca4f87d548241ff9df9a266b554af23549efd7be006f3
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/sequelpro.png"
-logo_sha256 = "7c294ab88440845a7b0105dddba1e4ff30705d76738b2a9ed6752e9cf933bae8"
+logo_sha256 = "4c42e7b055c39a1d6c79a36f15c7c2f4f3f20aed90532cbb5458a9920bab4eb2"
 [download_url]
 universal = "https://github.com/sequelpro/sequelpro/releases/download/release-1.1.2/sequel-pro-1.1.2.dmg"
 

@@ -15,7 +15,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "9c6bd11bf22c329e3e0c6c9e4b7056972472d15860388f483fae4d35b2eb4023"
 sha256_arm64 = "9db30c35e74a2b71fd752d9f2656afc2e41da06590b53d2fe0d419bf931676a6"
 sha256_x86_64 = "e2537b95ae6a491e8f91a827bfcb6eed47657f2b4e8148f1fd4c7eb0c22e449b"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 arm64 = "https://dl.wrike.com/download/WrikeDesktopApp_ARM.v4.6.3.dmg"

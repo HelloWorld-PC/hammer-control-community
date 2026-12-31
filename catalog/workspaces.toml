@@ -17,7 +17,7 @@ install_mode = "update_only"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/workspaces.png"
 logo_sha256 = "a0cb2e54afc5168624250d110ae201f9428b3bf3666556a464f033bf0f9d0330"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "f479d12775836d749e1fc5a38e019bff8019362940a0d322c346383e3fc519ed"
 

@@ -12,7 +12,7 @@ tags = ["productivity", "meetings", "ai"]
 channel = "stable"
 
 sha256_arm64 = "d5eb43969012cc8020f8b4850ddda80685b263ddbec90db9d73be4333d75b6e9"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/meetily.png"
 logo_sha256 = "75251f5c1c6c942a86add8716477aeccdffa178c614f1d0c5d09eb11ed3a0a47"
 [download_url]

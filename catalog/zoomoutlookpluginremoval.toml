@@ -16,7 +16,7 @@ sha256_universal = "c184555575c7fc1775ae3d42b9686a4daeb6e0c04a821ef80a1c9000121e
 last_verified_at = "2026-12-24"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zoomoutlookpluginremoval.png"
-logo_sha256 = "3a4f2fbe49a8f0bb93d7a73348ec242160fbba8d46139542236fcf18a34d128a"
+logo_sha256 = "97f241831e052e54a78e69c6abc71181219b0a003155068ee546b6d38812201b"
 [download_url]
 universal = "https://office-reset.com/download/ZoomPlugin_Removal_1.9.pkg"
 

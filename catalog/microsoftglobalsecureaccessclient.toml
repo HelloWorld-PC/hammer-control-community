@@ -15,7 +15,7 @@ sha256_universal = "8206b99ceed917d41ffe8450bf3d5e137d52e039a2a7b90519313044136a
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftglobalsecureaccessclient.png"
-logo_sha256 = "bcd2ea5f824682cb99a254f658298b58bb35ec61173e04cc080eee9514806056"
+logo_sha256 = "8c701221112644eb9498e4db717d09b7d57731965a8a27a81d5716b1fe24b9ca"
 [download_url]
 universal = "https://aka.ms/GlobalSecureAccess-macOS"
 

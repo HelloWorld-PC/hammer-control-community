@@ -14,7 +14,7 @@ tags = ["utility", "audio", "tags"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tageditor.png"
 logo_sha256 = "6b43311ba04bf70e9c69a39ca9cfb700c090ba7502832ab79e3411abc6388f4b"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "fe431a6c354258eba585e30c522d053beb2b9324a8ed1a71b6f8a377f5d8e914"
 

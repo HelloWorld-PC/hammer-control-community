@@ -25,6 +25,10 @@ class InitialTests(unittest.TestCase):
         self.assertIn("J21", logos.svg_for("java-21", "Java 21 (Temurin)"))
         self.assertIn("Py3", logos.svg_for("python-3.14", "Python 3.14"))
 
+    def test_generated_tile_matches_catalog_padding(self) -> None:
+        svg = logos.svg_for("slack", "Slack")
+        self.assertIn('x="26" y="26" width="204" height="204" rx="46"', svg)
+
 
 class AssetTests(unittest.TestCase):
     def test_colors_are_deterministic(self) -> None:

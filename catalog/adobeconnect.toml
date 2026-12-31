@@ -9,13 +9,14 @@ category = "communication"
 tags = ["communication", "video", "meetings"]
 channel = "stable"
 
-last_verified_at = "2026-12-25"
-
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobeconnect.png"
-logo_sha256 = "68f6c4c1906fe9e805b632dc982d1d4e0062f9d9f128249341ca13bd052583a8"
+logo_sha256 = "a16baf6ef1581392866319f21e36909450198e9600de7d16c230b2851e39963b"
+sha256_universal = "f3f70e8451806394e5385d77ee653c54ec4ad79ab00e228de9e9d4addacbbc68"
+last_verified_at = "2026-12-30"
+
 [download_url]
-universal = "https://www.adobe.com/go/ConnectSetupMac"
+universal = "https://download.adobe.com/pub/connect/updaters/meeting/11/AdobeConnect_2026_10_66.dmg"
 
 [version_source]
 type = "fixed_version"
-version = "12.6"
+version = "2026.10.66"

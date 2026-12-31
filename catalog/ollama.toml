@@ -7,7 +7,7 @@ install_path = "/Applications/Ollama.app"
 installer_type = "zip"
 expected_team_id = "3MU9H2V9Y9"
 
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 vendor = "Ollama"
 homepage_url = "https://ollama.com/"
 release_notes_url = "https://github.com/ollama/ollama/releases"

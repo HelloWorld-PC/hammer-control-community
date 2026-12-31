@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/onlyswitch.png"
 logo_sha256 = "62c671c8c7bcae9f701430bf588a50d5e4f83fcc11b60e9b486654c23946fa40"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "2878e1297dc3955cce60c7cafca81430dfe8ca765c46c25d053633bca292ff37"
 [download_url]

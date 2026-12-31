@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/franz.png"
 logo_sha256 = "3b87f8cebb758e5a94b386391a6c717955e47506f124b67a332e0758e3fcc5c0"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "7dee021dfee36edb4db67674164a73502aae85fc96a139cb8b6b3c0379b201b8"
 sha256_x86_64 = "cb74113a54c72550e70888fbb44f10f5702feffa512d05237030f5ed6045b9a8"

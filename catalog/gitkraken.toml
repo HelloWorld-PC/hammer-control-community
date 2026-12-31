@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "git"]
 channel = "stable"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gitkraken.png"
 logo_sha256 = "0bbec5da1edf36a9c2d68be286555af390abbe3da574661a4fe0102a9540b369"
 

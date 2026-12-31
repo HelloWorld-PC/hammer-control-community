@@ -16,7 +16,7 @@ bundle_id = "com.deezer.deezer-desktop"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deezer.png"
 logo_sha256 = "4949ba7a61422f58736af76f12f772e218f475fdca3b4fc6e3def577eebe0ec0"
 sha256_x86_64 = "ce9e1196eaa30d904ae71e327a3b107a5a222cf27d3728bdd994317e89d49fdf"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 x86_64 = "https://www.deezer.com/desktop/download/artifact-darwin-x64-8.0.10"
 

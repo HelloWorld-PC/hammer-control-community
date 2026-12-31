@@ -12,7 +12,7 @@ tags = ["developer-tools", "keyboard", "firmware"]
 channel = "stable"
 
 sha256_universal = "41df050d29e1eba3191afaf00abbbd6cd8ccdc517111eed80860c8ea72af8246"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qmk-toolbox.png"
 logo_sha256 = "58c078b6bc30fe35f3b2672918014fd8e85165e175aa2593659140b49334392b"
 [download_url]

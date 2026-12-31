@@ -13,7 +13,7 @@ category = "developer_tool"
 tags = ["developer-tools", "ai", "ide"]
 channel = "stable"
 self_updating = true
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/kiro.png"
 logo_sha256 = "df24f219314c594dcae8b0412b77b3a6e0b07cecf45f1f3b9360bc1cca558529"
 

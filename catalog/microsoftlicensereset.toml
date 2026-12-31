@@ -16,7 +16,7 @@ sha256_universal = "f9ce73afdd0ed8f9e950a3d5790166f2035cc2c994ecf9190471c2b98eca
 last_verified_at = "2026-12-24"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftlicensereset.png"
-logo_sha256 = "4d5ea3b71a9bacf859dde0be79ec4218209d40a3017e4fa6d58f2efe1fda1466"
+logo_sha256 = "219ac044ce0c6a3a2bee4826f512fe27fec816f2da337cd9f1a94435c626a743"
 [download_url]
 universal = "https://office-reset.com/download/Microsoft_License_Reset_1.9.1.pkg"
 

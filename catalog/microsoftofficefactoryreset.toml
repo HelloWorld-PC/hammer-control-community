@@ -16,7 +16,7 @@ sha256_universal = "8fb141fa136163dc8e7e704268e53865511e199f8abd8ae721518b03d781
 last_verified_at = "2026-12-24"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/microsoftofficefactoryreset.png"
-logo_sha256 = "a5e92487850adf98fba7b42cb33f1df85892fff9b7df8edf98d44c62a118a479"
+logo_sha256 = "219ac044ce0c6a3a2bee4826f512fe27fec816f2da337cd9f1a94435c626a743"
 [download_url]
 universal = "https://office-reset.com/download/Microsoft_Office_Factory_Reset_1.9.1.pkg"
 

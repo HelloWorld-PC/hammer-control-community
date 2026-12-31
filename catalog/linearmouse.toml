@@ -7,7 +7,7 @@ install_path = "/Applications/LinearMouse.app"
 installer_type = "dmg"
 expected_team_id = "C5686NKYJ7"
 
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 vendor = "LinearMouse"
 homepage_url = "https://linearmouse.org/"
 category = "utility"

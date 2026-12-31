@@ -15,7 +15,7 @@ sha256_x86_64 = "2e2720566ebd6bf486ab6fb8fae305cc260f80ac0b73bb8d0108318cac77ae4
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/screencloudplayer.png"
-logo_sha256 = "318bccc3433e04947dcefc7c3eb5aecd702758785ca9e885a6617cabd06e3597"
+logo_sha256 = "220cbfa2cd2f63a26c8a4f9c4a47152b3142c4a251aff47dbaa6d6e6c721d7c3"
 [download_url]
 arm64 = "https://release.screen.cloud/player/desktop/channel/stable/scplayer_darwin_arm64.dmg"
 x86_64 = "https://release.screen.cloud/player/desktop/channel/stable/scplayer_darwin_x64.dmg"

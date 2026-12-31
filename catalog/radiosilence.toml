@@ -10,7 +10,7 @@ tags = ["security", "firewall", "network"]
 channel = "stable"
 
 bundle_id = "com.radiosilenceapp.client"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/radiosilence.png"
 logo_sha256 = "207e4fc8d162d6d163be870e520817e9d50fbfaa0c5b14c2662dc64bd96e5840"

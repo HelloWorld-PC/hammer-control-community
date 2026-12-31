@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "QJ4XPRK37C"
 blocking_processes = ["Tableau Desktop"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Salesforce"
 homepage_url = "https://www.tableau.com/products/desktop"
 support_url = "https://www.tableau.com/support"

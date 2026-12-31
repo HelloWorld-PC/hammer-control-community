@@ -12,7 +12,7 @@ tags = ["developer-tools", "database", "graph"]
 channel = "stable"
 
 sha256_universal = "1d084000c4eb1fc651699967021c5bac9487ec63086c5297b4bc9acfc2654262"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/neo4j-desktop.png"
 logo_sha256 = "5ef383f66e1b926ba259fda64d94b93d0943593e97a5ecc72a1d3c6d26d7da6c"
 [download_url]

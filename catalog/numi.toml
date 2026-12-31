@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/numi.png"
 logo_sha256 = "071f839e902601a886926dbb18d5f9d445c2204695054fc7fae53bffad699b8a"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "7171ae8a82bd180c0e6f8913d7ceb4f14ffc5e0aa3ff51f2cfbc2719f72ad597"
 [download_url]

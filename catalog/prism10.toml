@@ -14,7 +14,7 @@ sha256_universal = "ffe37a1f9937b0d043b692f13881709bde5834f9eb4eab4701dbcfd6daa7
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/prism10.png"
-logo_sha256 = "c5907ebf656a5b55f835a670c87e0fdd8f09f9a6986689fae69caecfcecc1296"
+logo_sha256 = "7c12e24f7979431991994f2585ce0cb2ca72f700caa0568cc658584ea92ee763"
 [download_url]
 universal = "https://cdn.graphpad.com/downloads/prism/10/InstallPrism10.dmg"
 

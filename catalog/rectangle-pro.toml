@@ -14,7 +14,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/rectangle-pro.png"
 logo_sha256 = "623e789d70e48283813aedfc5bd82a7a2177397447b0e77ce0a7e2936ce10d9f"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "4139b4998d8cc13cd963aa8774eb3d94d47239f70bdfd42ffd7fc5cb8349201a"
 [download_url]

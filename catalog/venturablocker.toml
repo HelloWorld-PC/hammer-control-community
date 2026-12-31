@@ -16,7 +16,7 @@ sha256_universal = "f026c58b543610a85a70f0dfc9aeb3cbea1a4d03ead26baccdc9e6c3f334
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/venturablocker.png"
-logo_sha256 = "8900a2559609fb3d819809c63be38dc614cf0be429cc7f9e1e735b6b42b97b42"
+logo_sha256 = "cd3ca768c402b87e18faa2dc9abb7f98198e976d112e39c6fc7f7ebeb5040187"
 [download_url]
 universal = "https://github.com/Theile/venturablocker/releases/download/v20221004/venturablocker-20221004.pkg"
 

@@ -15,7 +15,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "4fbecc5306b5a3c7767756e4173d2b6f6058ae48e13bfd2310bc59cf392306bc"
 sha256_arm64 = "5cb93aa3e91c774b5a393da1e9e41094b64eb40b9072cd85b1b8c0385b5785db"
 sha256_x86_64 = "4cb3af9ed1a481e06291c35dc5a229fed2bd84944599f73791a201906cd9af2f"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 arm64 = "https://download.owncloud.com/desktop/ownCloud/stable/7.2.0.20063/mac/ownCloud-7.2.0.20063-arm64.pkg"

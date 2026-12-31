@@ -15,7 +15,7 @@ sha256_universal = "21af344a582581fccccfc6e62bfaabce991343a71c3fef9fe49fcbd0c3a3
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/vivi.png"
-logo_sha256 = "84933ae53ee4048136345f718848bf3c63f743a14cdcfbdaf978b7d23e0d9a8e"
+logo_sha256 = "5eb5355b3083c6ab8eecebc563687413e509b079aa2216551dd0b6f41d01656a"
 [download_url]
 universal = "https://api.vivi.io/mac"
 

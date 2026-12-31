@@ -13,7 +13,7 @@ channel = "stable"
 
 sha256_arm64 = "fc8b908a7add4fbfa8a8b1a594f0becb3187c191311df42799de63926e9871cd"
 sha256_x86_64 = "6949d438b52fc994ebfd720f6c2dfcca037a77802a57eafa0c4b0dc8fdfe9ca6"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/bitfocus-companion.png"
 logo_sha256 = "5dbcbe85f8e03b5cc1d4506649ab3e8a8a684a4dbd42d5896a0e27afabd979c1"
 [download_url]

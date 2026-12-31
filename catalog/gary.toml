@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.maggiezirnhelt.gary"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/gary.png"
 logo_sha256 = "af8b1d5bbb6dd1c32891a236ae2ac7979cea7614ddda9b647414655f279ba8c7"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "ece8d0b30e7f551909ac2b991c655ac89601d384f4e8f08f0201fbe18ca48edd"
 

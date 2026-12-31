@@ -11,7 +11,7 @@ category = "productivity"
 tags = ["productivity", "cad", "3d"]
 channel = "stable"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/shapr3d.png"
 logo_sha256 = "8fb0cf3b5ecbfdb7f36c690b9b868d1e0d05935fab2f217e1aad5a58b3da155c"
 

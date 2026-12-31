@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.jamf.pse.ManagedAppSchemaBuilder"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/managedappschemabuilder.png"
 logo_sha256 = "69986fcdb7a3b0f0ab87e376589683663c7429376978615b3acec9d422aa5013"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "a86adbded2a773860782c863a2e0e98675dac0f3b45f201e97995af73ceb15ec"
 

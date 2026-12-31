@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "runtime", "jdk"]
 channel = "lts"
 
-last_verified_at = "2026-12-22"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "59a76664d3de70042f4ac37d28a53eb2e3cf7aecc085a8e89ef1955c1e36cdee"
 sha256_x86_64 = "9da41fc16749791b0b122da9566b56fa7a58b3835bf5be1ec3a0b44363e1ffe7"

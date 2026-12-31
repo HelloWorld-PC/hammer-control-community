@@ -17,7 +17,7 @@ sha256_universal = "ec9bcc7b1363638f87973c13198fa9a52f630999fbade71ce4637daafbf3
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/baseline.png"
-logo_sha256 = "d154a47192aefe6629528d106b7783044ed937b940f83cb16f4c60fe90f380c6"
+logo_sha256 = "832fecbb179fc46510aaf4fd91240aec6db527e351165f510d4ea8defd1e76d4"
 [download_url]
 universal = "https://github.com/SecondSonConsulting/Baseline/releases/download/v3.0/Baseline_v3.0.pkg"
 

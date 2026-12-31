@@ -19,7 +19,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "9f6e81e5dbe00fab8eda12817689e66d047dff19a707f225990b075fedc6a90b"
 sha256_arm64 = "6671d1ae5c0faf47e4009d4eb8474a1379b058ba8674f9f77aa39795f3c34614"
 sha256_x86_64 = "570f9f13204614b9dcd449e1995357fc581f2655afa662ae6b29c529cb6b38b9"
-last_verified_at = "2026-12-18"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://download.smartgit.dev/smartgit/smartgit-26_2_030-macos-arm64.dmg"
 x86_64 = "https://download.smartgit.dev/smartgit/smartgit-26_2_030-macos-x86_64.dmg"

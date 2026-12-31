@@ -13,7 +13,7 @@ sha256_universal = "95549343595c92bc919035073139eefa1560edbdda6a81065ffa3e53031b
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fujifilmwebcam.png"
-logo_sha256 = "693b4ca629305d7321220376e55e105156197324284f5759f263b6eacbdd75fe"
+logo_sha256 = "57c78b4cf1779c677ebd8fe8bc6ab4d689dcf9b9623f6df5dc2412d282d7fbb7"
 [download_url]
 universal = "https://dl.fujifilm-x.com/support/software/x-webcam-mac210-z0lr203j/XWebcamIns210.pkg"
 

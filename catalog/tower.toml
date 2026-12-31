@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tower.png"
 logo_sha256 = "cda0115ddd7c24874b78be53a0378bc347d44c414b1c77a61b1e71331e147f4d"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "569c5760cac0d5436ead425bac6e01c5a9222b459808025b5c193ad7a9426ff8"
 [download_url]

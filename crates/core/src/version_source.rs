@@ -17,10 +17,12 @@ const MAX_BODY: usize = 10 * 1024 * 1024;
 ///
 /// Two clients are kept because `redirect_header` must see the redirect
 /// response itself, while the other sources follow redirects normally.
+#[derive(Clone)]
 pub struct Fetcher {
     client: Client,
     no_redirect: Client,
     download: Client,
+    github_token: Option<String>,
 }
 
 impl Fetcher {
@@ -45,7 +47,28 @@ impl Fetcher {
             client,
             no_redirect,
             download,
+            github_token: std::env::var("GITHUB_TOKEN")
+                .ok()
+                .map(|token| token.trim().to_string())
+                .filter(|token| !token.is_empty()),
         })
+    }
+
+    fn authenticated(
+        &self,
+        request: reqwest::RequestBuilder,
+        url: &str,
+    ) -> reqwest::RequestBuilder {
+        let github_api = reqwest::Url::parse(url)
+            .ok()
+            .and_then(|parsed| parsed.host_str().map(|host| host == "api.github.com"))
+            .unwrap_or(false);
+        if github_api {
+            if let Some(token) = &self.github_token {
+                return request.header(reqwest::header::AUTHORIZATION, format!("Bearer {token}"));
+            }
+        }
+        request
     }
 
     pub(crate) fn download_client(&self) -> &Client {
@@ -54,19 +77,28 @@ impl Fetcher {
 
     /// Fetch a URL as text, failing on a non-2xx status or an oversized body.
     pub async fn text(&self, url: &str) -> Result<String> {
-        let response = self
-            .client
-            .get(url)
-            .send()
-            .await
-            .map_err(|e| format!("{url}: {e}"))?;
-        read_text(url, response).await
+        let mut last_error = None;
+        for attempt in 0..3 {
+            let result = match self.authenticated(self.client.get(url), url).send().await {
+                Ok(response) => read_text(url, response).await,
+                Err(error) => Err(format!("{url}: {error}").into()),
+            };
+            match result {
+                Ok(body) => return Ok(body),
+                Err(error) => {
+                    last_error = Some(error);
+                    if attempt < 2 {
+                        tokio::time::sleep(Duration::from_millis(250 * (attempt + 1))).await;
+                    }
+                }
+            }
+        }
+        Err(last_error.unwrap_or_else(|| format!("{url}: request failed").into()))
     }
 
     async fn post_text(&self, url: &str, body: &str) -> Result<String> {
         let response = self
-            .client
-            .post(url)
+            .authenticated(self.client.post(url), url)
             .header(reqwest::header::CONTENT_TYPE, "application/json")
             .body(body.to_owned())
             .send()
@@ -122,12 +154,35 @@ impl Fetcher {
                 }
             }
             VersionSource::RedirectHeader { url, header } => {
-                let response = self
-                    .no_redirect
-                    .get(url)
-                    .send()
-                    .await
-                    .map_err(|e| format!("{url}: {e}"))?;
+                let mut response = None;
+                let mut last_error = None;
+                for attempt in 0..3 {
+                    match self
+                        .authenticated(self.no_redirect.get(url), url)
+                        .send()
+                        .await
+                    {
+                        Ok(value) => {
+                            response = Some(value);
+                            break;
+                        }
+                        Err(error) => {
+                            last_error = Some(error);
+                            if attempt < 2 {
+                                tokio::time::sleep(Duration::from_millis(250 * (attempt + 1)))
+                                    .await;
+                            }
+                        }
+                    }
+                }
+                let response = response.ok_or_else(|| {
+                    format!(
+                        "{url}: {}",
+                        last_error
+                            .map(|error| error.to_string())
+                            .unwrap_or_else(|| "request failed".to_string())
+                    )
+                })?;
                 let header_name = HeaderName::from_bytes(header.as_bytes())
                     .map_err(|e| format!("invalid header {header:?}: {e}"))?;
                 let value = response.headers().get(&header_name).ok_or_else(|| {

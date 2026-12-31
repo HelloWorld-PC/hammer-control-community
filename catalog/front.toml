@@ -11,7 +11,7 @@ category = "communication"
 tags = ["communication", "email", "shared-inbox"]
 channel = "stable"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/front.png"
 logo_sha256 = "d046c855285fc4e56cb2e6d46a0e9de614677de503b03ac7e29185a3f49ead3c"
 

@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.polymode"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiopolymode.png"
 logo_sha256 = "e18d957cf1f2ecde53d02a4e5389c1357bab14e4c96cf95ee0e80569cf0ad7e9"

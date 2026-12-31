@@ -14,7 +14,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "9f3654b2f48347e3976bfd0eb575cf10511a8ae0a7d146fd5c453207766fbb10"
 sha256_arm64 = "1073ee59e09635aa879eb59f981cf9de949b8c3207124869cde816bd0cfe532c"
 sha256_x86_64 = "21895d3d96f1037078852151b8c94a9b4b69a64ecdd966b54313d28f9b0e8286"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 arm64 = "https://github.com/tropy/tropy/releases/download/v1.17.3/tropy-1.17.3-arm64.dmg"

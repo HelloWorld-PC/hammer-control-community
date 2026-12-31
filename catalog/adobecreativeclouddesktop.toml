@@ -14,7 +14,7 @@ sha256_universal = "b863dd8bedf952e8bea7b4dbf7c8414aa81e8c5dfe17d154e0fec97f17af
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/adobecreativeclouddesktop.png"
-logo_sha256 = "02f8206921d93fcb5e3d6be3ea9176011e7448dd1d404bea5f65c72888e829f5"
+logo_sha256 = "ed11222b9dea696d6933869e31699861cc4faa7c50b72414b0f069925c427f0d"
 [download_url]
 universal = "https://ccmdls.adobe.com/AdobeProducts/StandaloneBuilds/ACCC/ESD/6.11.1/1.9/macarm64/ACCCx6_11_1_1_9.dmg"
 

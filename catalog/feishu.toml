@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/feishu.png"
 logo_sha256 = "76e986849134816496bd8f37e35b401ef74ebca39aabb54ac93d779bcb6fc406"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "b65212949017b2639769766c4a9a2ad638a2e325b78f3d1b97ffa5e2b06654ad"
 [download_url]

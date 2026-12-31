@@ -10,7 +10,7 @@ installed_version_key = "bundle"
 blocking_processes = ["Brave Browser"]
 
 published_at = "2026-12-18"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Brave Software"
 homepage_url = "https://brave.com/"
 support_url = "https://support.brave.com/"

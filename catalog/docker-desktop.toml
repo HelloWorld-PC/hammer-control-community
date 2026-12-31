@@ -7,7 +7,7 @@ install_mode = "update_only"
 expected_team_id = "9BNSXJN65R"
 blocking_processes = ["Docker Desktop", "Docker"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Docker"
 homepage_url = "https://www.docker.com/products/docker-desktop"
 support_url = "https://docs.docker.com/desktop/"

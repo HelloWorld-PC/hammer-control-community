@@ -15,7 +15,7 @@ sha256_arm64 = "dfc416d82e5d6c2862187651c4ec058d075f0d17b7d22d1cb339182cf5f3f878
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/libericajdk8ltsfull.png"
-logo_sha256 = "2fa895fda50102f95f3cbb45291a49a53bd7fbc9fbe5a998eaebb77d7692a2f9"
+logo_sha256 = "1ab4df6098f88f25b7050ebff5601662dd4b5c555b0f86bf1c045bf2451d0618"
 [download_url]
 arm64 = "https://github.com/bell-sw/Liberica/releases/download/8u514%2B5/bellsoft-jdk8u514+5-macos-aarch64-full.pkg"
 

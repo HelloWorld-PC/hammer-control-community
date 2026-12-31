@@ -7,7 +7,7 @@ install_path = "/Applications/OpenCode.app"
 installer_type = "dmg"
 expected_team_id = "5NZ4Q7NXJ4"
 
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 vendor = "OpenCode"
 homepage_url = "https://opencode.ai/"
 release_notes_url = "https://github.com/sst/opencode/releases"

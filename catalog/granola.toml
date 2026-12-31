@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/granola.png"
 logo_sha256 = "14b7bafb05b9e23a1c7f26e3354276ce6e185cd95405fad4335e07da7498abe3"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "019f763617991b84a7aab35cb9533f6693a4c6cebb755f40758f38c89eba8dfb"
 [download_url]

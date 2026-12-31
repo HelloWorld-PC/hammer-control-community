@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnifocus.png"
 logo_sha256 = "70faae3d8f6d8f0e3905bf50b748c450fedecf7703c9208d43b4d430ab90d7ec"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "aa354f6d428e682108e833e25ac52174b89d19cb01e2c7009a2e4aed37c8ee1e"
 [download_url]

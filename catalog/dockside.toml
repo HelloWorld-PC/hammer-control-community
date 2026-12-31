@@ -14,7 +14,7 @@ self_updating = true
 bundle_id = "com.hachipoo.Dockside"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dockside.png"
 logo_sha256 = "31ec5e8948416e290ac012263cb6095fbdf79e582581d1a302610485a03cc341"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "8b264953a84cafb123db157412b1901a7c09b6fbeb8ab9d8cf7755f1b07b0c6b"
 

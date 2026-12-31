@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/updatest.png"
 logo_sha256 = "a56390f9fdfa10fd3ed1f2e3ca5c8e708a60bc5f0348edecd6fb1cdec8bdb194"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "2e3ced8e6df970f86704e313eacc8cc62ac79690e1e2ff2667f9b4c721421f45"
 [download_url]

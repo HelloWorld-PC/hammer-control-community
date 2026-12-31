@@ -7,7 +7,7 @@ install_path = "/Applications/Signal.app"
 installer_type = "zip"
 expected_team_id = "U68MSDN6DR"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Signal Foundation"
 homepage_url = "https://signal.org/"
 support_url = "https://support.signal.org/"

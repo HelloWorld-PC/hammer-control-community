@@ -13,7 +13,7 @@ channel = "stable"
 bundle_id = "com.swiftlydetecting.agent"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/redcanarymacmonitor.png"
 logo_sha256 = "27a951b7ba2dc22a6e7af5647237080ee958df36e66940ef4e337f2fc241c31b"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "4f2acdd1d82be88ddab1e76cac6b6bc78b8dbf9692b65eb39d89f8f285aa4489"
 

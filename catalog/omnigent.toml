@@ -15,7 +15,7 @@ bundle_id = "ai.omnigent.desktop"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/omnigent.png"
 logo_sha256 = "bac6236a338d89aa1c54452d6fe9e76019bbd8a9459b487712e7bd322c5cb487"
 sha256_universal = "0bb78e8e27061843432b0932e016f8cb76338e9cee7533b0fa1ee923473d34fc"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 universal = "https://omnigent.ai/download/mac/v0.26.0"

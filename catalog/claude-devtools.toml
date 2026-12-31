@@ -11,7 +11,7 @@ category = "developer_tool"
 tags = ["developer-tools", "ai", "claude"]
 channel = "stable"
 
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/claude-devtools.png"
 logo_sha256 = "327c42433bf47db0cb3073b22b0cf1509c8823e81292fe2f713954de817f6b0e"
 

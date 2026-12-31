@@ -15,7 +15,7 @@ tags = ["productivity", "notes", "sync"]
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/evernote.png"
 logo_sha256 = "be9407a8f499d51a326be131344d6a993920ee0b88d3ade2190dd20271ac4620"
 sha256_universal = "98d1f6d52718a0b05222b7cdce14a3755ece619edf0a1b8557af75afbfe2cd73"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 [download_url]
 universal = "https://mac.desktop.evernote.com/builds/Evernote-10.105.4-mac-ddl-stage-20240910164757-a2e60a8d876a07eded5d212fa56ba45214114ad0.dmg"

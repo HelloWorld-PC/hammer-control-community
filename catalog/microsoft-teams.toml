@@ -6,7 +6,7 @@ installer_type = "pkg"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["MSTeams", "Microsoft Teams"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Microsoft"
 homepage_url = "https://www.microsoft.com/microsoft-teams/group-chat-software"
 support_url = "https://support.microsoft.com/teams"

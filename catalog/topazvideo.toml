@@ -14,7 +14,7 @@ sha256_universal = "d9917ae447498b50a166a825e71a37a1cbde5c48104658f804c0a1d780e0
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/topazvideo.png"
-logo_sha256 = "b258b8e880ebb07d8d11a7858c3eef7380174e3cdd25d3053947eab32d03c5fc"
+logo_sha256 = "eae25231665766e9940400a4737e46cca2963885eec9873791372ac94e04da17"
 [download_url]
 universal = "https://downloads.topazlabs.com/deploy/TopazVideoStudio/1.8.0/TopazVideo-1.8.0.pkg"
 

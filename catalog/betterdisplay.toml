@@ -7,7 +7,7 @@ install_path = "/Applications/BetterDisplay.app"
 installer_type = "dmg"
 expected_team_id = "299YSU96J7"
 
-last_verified_at = "2026-12-14"
+last_verified_at = "2026-12-31"
 vendor = "BetterDisplay"
 homepage_url = "https://betterdisplay.pro/"
 category = "utility"

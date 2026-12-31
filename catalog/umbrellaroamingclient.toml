@@ -16,7 +16,7 @@ sha256_universal = "e66db2d93301a66e38941738e97ffd8fad023229c7b0bd00cee824b2eb3b
 last_verified_at = "2026-12-26"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/umbrellaroamingclient.png"
-logo_sha256 = "3a888b856331cf9d42c6713ce32169413c3b077df46e49aacca502ef6c9365c5"
+logo_sha256 = "771d87bb40c7008a048d2159ac666688f1ed3dbe624843a0cc5c47edd543fb0d"
 [download_url]
 universal = "https://disthost.umbrella.com/roaming/upgrade/mac/production/RoamingClient_MAC_3.0.29.pkg.zip"
 

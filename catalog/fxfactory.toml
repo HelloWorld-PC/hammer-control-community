@@ -11,7 +11,7 @@ blocking_processes = ["FxFactory", "Final Cut Pro", "Motion"]
 channel = "stable"
 
 bundle_id = "com.fxfactory.FxFactory"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/fxfactory.png"
 logo_sha256 = "221617f854045c8e8e74a70bbf4e0b9f2f91b2459faf244e5036d1a2efdcc291"

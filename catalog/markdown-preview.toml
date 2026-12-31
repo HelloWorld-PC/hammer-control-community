@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/markdown-preview.png"
 logo_sha256 = "45a57c87aede4835c45c46d2500ed057dd3c479da205094246e502cdf106d2bb"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "76ab90ec5596cc216895c7c2467b93ace196799d152388e5ddd5ec020afab136"
 [download_url]

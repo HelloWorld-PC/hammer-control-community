@@ -14,7 +14,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/charles-proxy.png"
 logo_sha256 = "6bf14e0827d50892d7275381e20d84ade440d4123a9db288f8186503a8bf545c"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "e8a6a54b60fdd9fd8b60adae8007487edd98bcdb51c90e97d07694ff84a29e8d"
 [download_url]

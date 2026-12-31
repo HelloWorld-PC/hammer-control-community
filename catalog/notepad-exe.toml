@@ -12,7 +12,7 @@ tags = ["productivity", "editor"]
 channel = "stable"
 
 sha256_universal = "b9616f2ade6af6caa4610bfdfb936b15d0eafbb9c8663038283f1ceeee3ffdde"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/notepad-exe.png"
 logo_sha256 = "1b85452a57170cc77258209d847a28b6a8b604a02e4375156ca5228b266ed0a5"
 [download_url]

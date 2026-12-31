@@ -13,7 +13,7 @@ sha256_universal = "9682682d87a29b5daa28379e4dd311101c36e7ec9869d76b6ffa67ade796
 last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/eastwestinstallationcenter.png"
-logo_sha256 = "d5f54cb8a08e18693b07388553bf5eae85a7b63d539414e42f568b0c0ee5a7a7"
+logo_sha256 = "adbd1e0fc260f64b94300b58bdd253eefbe13c09aac91eab6633de8e9bd35490"
 [download_url]
 universal = "https://software.soundsonline.com/Products/IC/IC_2.0.0_Mac.zip"
 

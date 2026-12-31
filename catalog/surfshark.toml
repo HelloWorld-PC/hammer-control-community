@@ -13,7 +13,7 @@ tags = ["security", "vpn", "privacy"]
 channel = "stable"
 
 sha256_universal = "a7c0a7f559c2e2e1fc15438e9b3c47274edebdf45e931f3223190e13ca0f93b0"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/surfshark.png"
 logo_sha256 = "87dddea9f2d339b44ca1bd30a1084a44df301a5e80d507a3a43a402236a68f0c"
 [download_url]

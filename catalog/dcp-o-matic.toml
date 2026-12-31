@@ -14,7 +14,7 @@ tags = ["utility", "video", "cinema"]
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/dcp-o-matic.png"
 logo_sha256 = "2d29942cf28b4f69a8e52382dbf3e91faf9fc18b4a85805700a67ae33f488839"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "2337465f4438773dadb206c0d17f48f0fad31692aca5f7f321a590e9222f3fdf"
 

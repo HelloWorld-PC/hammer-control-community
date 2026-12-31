@@ -9,7 +9,7 @@ tags = ["productivity", "website", "design"]
 channel = "stable"
 
 bundle_id = "com.ragesw.everweb"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/everweb.png"
 logo_sha256 = "287f45d4a05f60eebfa6014738141ee547020d29109cf4fb4f27ddc2111b060c"

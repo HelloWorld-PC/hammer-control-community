@@ -14,6 +14,7 @@ last_verified_at = "2026-12-25"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/zohoworkdrive.png"
 logo_sha256 = "ed6607ff9ff2b48e9b5e35f80f568dbd8077f713d31de9559a1e13dc597e8f5c"
+sha256_universal = "bd04537ffe1eee737734a960cb0227ca160ba95e8aeafaf2ff6eef2467b72233"
 [download_url]
 universal = "https://files-accl.zohopublic.com/public/wdbin/download/46f971e4fc4a32b68ad5d7dade38a7d2"
 

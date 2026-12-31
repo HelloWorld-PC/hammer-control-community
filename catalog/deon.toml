@@ -12,7 +12,7 @@ bundle_id = "de.deon.macos"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/deon.png"
 logo_sha256 = "3ab9277534e44275a8e7ca4f094f86bf05e579b4e797a0bfdf8b23f8ef5a8754"
-last_verified_at = "2026-12-22"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "d7e3a34a7b8ee2cc7bb0ab98bb27f8204e5036bbe403aee1abc006c00dbc4f33"
 sha256_x86_64 = "d372d16a8e3839fb0038fae82230d279ffa78170f9c0601894318752c795fecd"

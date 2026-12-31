@@ -12,7 +12,7 @@ channel = "stable"
 bundle_id = "de.verbi.MAXQDA"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/maxqda26.png"
 logo_sha256 = "e7edd3295fb01135a5af058dda256a0dd251bb7a546a73cc5a863f1032d96543"
-last_verified_at = "2026-12-22"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "f506af40baec9b47ea370b354b9b9ef24ef97bf2d1c093cfc9869bf20ab871fd"
 

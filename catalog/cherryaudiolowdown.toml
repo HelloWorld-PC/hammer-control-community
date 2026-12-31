@@ -9,7 +9,7 @@ tags = ["utility", "audio", "music"]
 channel = "stable"
 
 bundle_id = "com.cherryaudio.lowdown"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cherryaudiolowdown.png"
 logo_sha256 = "82c53f2841a2acbb61ab427e5154d5164568faac0830643dc4144a097449c69d"

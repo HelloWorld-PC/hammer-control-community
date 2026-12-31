@@ -17,7 +17,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "da1be5c7b63d0f80c3fa87c6a86bfe1890463445bfe10aa63a720f4082e99f45"
 sha256_arm64 = "308b676d94be48c8a55f4953cd81699945d0d8740da06881d986a9f289837012"
 sha256_x86_64 = "49b5e36e1d3c6887f2b9568646714fc5a64d99adf4ae370e734ad6880eb3ec19"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://updates.openlogi.org/releases/v0.9.0/OpenLogi-v0.9.0-macos-arm64.dmg"
 x86_64 = "https://updates.openlogi.org/releases/v0.9.0/OpenLogi-v0.9.0-macos-x86_64.dmg"

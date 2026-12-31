@@ -13,7 +13,7 @@ self_updating = true
 bundle_id = "com.sqwarq.DetectX-Swift"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/detectx-swift.png"
 logo_sha256 = "76a90b2af05033d579dcd22b37ae9dfcd35d2a9b53d3e7038fa0bc406ac030b5"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "f159f22aa152881ea92e3e332a33fe2d69afc30b31a1fe3355fc5f6893efe4fb"
 

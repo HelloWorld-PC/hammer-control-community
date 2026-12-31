@@ -9,7 +9,7 @@ tags = ["utility", "barcode", "label"]
 channel = "stable"
 
 bundle_id = "com.cristallight.ibar"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/ibarcoder.png"
 logo_sha256 = "46ce0015ae015ae5471e79822456d0ef98f699c4f1b5d0154acce36e4201c9cb"

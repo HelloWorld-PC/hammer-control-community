@@ -13,7 +13,7 @@ channel = "stable"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/qt-creator.png"
 logo_sha256 = "f78774337aa1959fd4cc94401e20fee7dd96ddb79da8e169907803311cd7b3c1"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "3545e07be1178e9a32bf848e9fca74bc433b557903ac85504857fa6209757fb2"
 [download_url]

@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/tuple.png"
 logo_sha256 = "d014311ab8c273d0779ebbdad8c8dd18a08696972c7a1d259adcc3ed904a627c"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "3dbbf93e9d50be1f5977674240b936ae6c41457401729844f93a9e18e24ccdf1"
 [download_url]

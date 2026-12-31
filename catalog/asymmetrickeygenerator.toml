@@ -12,7 +12,7 @@ tags = ["utility"]
 bundle_id = "asymmetric-key-generator"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/asymmetrickeygenerator.png"
 logo_sha256 = "a7bd7fb3f1c684a5d0cb75669e093e5f7b7e73be7fff61528be47fa877c39472"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 sha256_universal = "a2f6baee7e4aa7aad079debef7c22efeed303e3a5050f71f17bdf70850eb93fb"
 published_at = "2026-11-02"
 

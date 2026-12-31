@@ -12,7 +12,7 @@ tags = ["utility", "music", "streaming"]
 channel = "stable"
 
 sha256_universal = "ad9e3cf04c5f803310d28ed42c7e98fe01f7589915a8ebbb70b8a2d98ec6e144"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/yandex-music.png"
 logo_sha256 = "e3b3c9f72ad3ba22fcf1ff2685fd83499bb0e238291c5cd343e150d3c7c73627"
 [download_url]

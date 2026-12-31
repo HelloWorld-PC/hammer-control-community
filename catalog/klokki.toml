@@ -16,7 +16,7 @@ install_mode = "update_only"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/klokki.png"
 logo_sha256 = "21efc9f992d80fc147b740ecd5ca4c80840438fef1ddcb97a7620a05cb7d0d3b"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "da70cfbca4248d40c84269a5230ab5d5045c71a7dfca8f445418c5a82a5d0032"
 

@@ -9,7 +9,7 @@ tags = ["communication", "voip", "phone"]
 channel = "stable"
 
 bundle_id = "com.cloudtalk-phone.app"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/cloudtalk.png"
 logo_sha256 = "4b3eca318b622c5d3964da8397f209c2cd92bc3e9cdd88e5714e79953f018cab"

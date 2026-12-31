@@ -9,7 +9,7 @@ installer_type = "dmg"
 expected_team_id = "VDXQ22DGB9"
 blocking_processes = ["Cursor", "Grok Build"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Anysphere"
 homepage_url = "https://cursor.com/"
 support_url = "https://docs.cursor.com/"

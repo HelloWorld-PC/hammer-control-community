@@ -7,7 +7,7 @@ install_path = "/Applications/WhatsApp.app"
 installer_type = "zip"
 expected_team_id = "57T9237FN3"
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Meta"
 homepage_url = "https://www.whatsapp.com/"
 support_url = "https://faq.whatsapp.com/"

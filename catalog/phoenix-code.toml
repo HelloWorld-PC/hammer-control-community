@@ -15,7 +15,7 @@ channel = "stable"
 self_updating = true
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/phoenix-code.png"
 logo_sha256 = "aa0c50de334c09237b297abf01009161fcfadaa0078f5779607d27aa311bd623"
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 
 sha256_arm64 = "7419ea32a4b1fbc92ad46407ce3dea6ac93655206a36e3a7c4a134b129434acf"
 sha256_x86_64 = "ad205024ef79d43566310a0213509295a6ade4e48d85cc938c50b6f9e057294d"

@@ -9,7 +9,7 @@ tags = ["utility", "photo", "film"]
 channel = "stable"
 
 bundle_id = "com.developandfix.filmlab.desktop"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-31"
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/filmlab.png"
 logo_sha256 = "0a0637f3383d656b5ffff0a0b3834a1c3f96fd3705fb86f2741b16f767ebea29"

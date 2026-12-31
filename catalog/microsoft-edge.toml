@@ -6,7 +6,7 @@ installer_type = "dmg"
 expected_team_id = "UBF8T346G9"
 blocking_processes = ["Microsoft Edge"]
 
-last_verified_at = "2026-12-19"
+last_verified_at = "2026-12-31"
 vendor = "Microsoft"
 homepage_url = "https://www.microsoft.com/edge"
 support_url = "https://support.microsoft.com/microsoft-edge"

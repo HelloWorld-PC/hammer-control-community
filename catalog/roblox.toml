@@ -16,7 +16,7 @@ logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/ca
 logo_sha256 = "a986f368df5b63e71a7c3abe66e4179991667c22f5a0d55d4079c6b5351496b8"
 sha256_arm64 = "97bc653b6e7d6fc1ce1826a1c4b3eaa82416781d76eafaa298aac4cee168c702"
 sha256_x86_64 = "20cf49ecc68ce9b2da699ce5397d67076bd9ab2c7c220e5f3c4189edd6d79396"
-last_verified_at = "2026-12-21"
+last_verified_at = "2026-12-31"
 [download_url]
 arm64 = "https://setup.rbxcdn.com/mac/arm64/version-946bb971ab374656-RobloxPlayer.zip"
 x86_64 = "https://setup.rbxcdn.com/mac/version-946bb971ab374656-RobloxPlayer.zip"

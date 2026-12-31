@@ -113,7 +113,7 @@ check for more than 14 days is listed as stale in the refresh issue.
 - the URL must serve the artifact without a login
 - `expected_team_id` must match the signed app
 - `bundle_id` must match the app bundle
-- `install_path` must be under `/Applications` (or `/Applications/Utilities` for a system app bundle) unless the app is a CLI tool
+- `install_path` must be under `/Applications` (or `/Applications/Utilities` for a system app bundle) unless the app is a CLI tool or system-level package installed under `/Library`, `/usr`, or `/opt`
 - `min_os` is the oldest macOS the current artifact supports
 - blocked and managed apps keep their entry, but must not be installed
 - `logo_url` must be HTTPS and `logo_sha256` must match the checked-in 256x256 PNG

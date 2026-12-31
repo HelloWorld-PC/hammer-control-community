@@ -14,7 +14,7 @@ version_command = ["/bin/sh", "-c", "v=$(/usr/bin/defaults read '/Applications/C
 
 logo_url = "https://raw.githubusercontent.com/HelloWorld-PC/patch-engine/main/catalog/logos/catoclient.png"
 logo_sha256 = "5f6d9efb380c5d2bdd26592a8846470a63a481b9731945f245a8b90e2a18108a"
-last_verified_at = "2026-12-22"
+last_verified_at = "2026-12-31"
 
 sha256_universal = "14db2d1e825d7e68df5aaf0c8899b840bc694130fc5549ba6000f8ca0c329116"
 

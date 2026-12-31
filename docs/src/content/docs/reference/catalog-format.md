@@ -33,7 +33,7 @@ json_pointer = "/version"
 | `id` | yes | Stable identifier, unique in the catalog |
 | `name` | yes | Display name |
 | `bundle_id` | yes | The app's bundle identifier |
-| `install_path` | yes | Absolute path to the `.app`, normally under `/Applications`; must not contain `..` |
+| `install_path` | yes | Absolute path to the `.app` under `/Applications`, or a CLI/system package path under `/Library`, `/usr`, or `/opt`; must not contain `..` |
 | `installer_type` | yes, unless `managed_by` | One of `dmg`, `pkg`, `zip`, `pkg_in_dmg`, `tar_gz`, `tar`, `pkg_in_zip`, `app_in_dmg_in_zip`, `pkg_in_dmg_in_zip`; defaults to `pkg` |
 | `install_mode` | no | `install` (default) or `update_only`; see [Update-only entries](#update-only-entries) |
 | `managed_by` | no | `mdm`, `app_store` or `softwareupdate`; the engine never installs or updates it |
